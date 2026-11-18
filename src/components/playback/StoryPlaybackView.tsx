@@ -121,8 +121,13 @@ export function StoryPlaybackView(
       cancelled = true;
     };
   }, [storeImages, channelGroups]);
-  const { loaderList, mainSettingsList, imageLayers, lensImageLayers, lens } =
-    useStoryPlaybackLayers(props, displayImages);
+  const {
+    loaderList,
+    mainSettingsList,
+    imageLayers,
+    buildLensImageLayers,
+    lens,
+  } = useStoryPlaybackLayers(props, displayImages);
   const {
     overlayLayers,
     activeTool,
@@ -136,7 +141,7 @@ export function StoryPlaybackView(
       <ImageViewer
         omeLoaderEntries={omeLoaderEntries}
         imageLayers={imageLayers}
-        lensImageLayers={lensImageLayers}
+        buildLensImageLayers={buildLensImageLayers}
         lens={lens}
         playback
         mainSettingsList={mainSettingsList}

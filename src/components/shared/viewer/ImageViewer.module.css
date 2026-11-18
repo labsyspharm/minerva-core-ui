@@ -16,6 +16,100 @@
   pointer-events: auto;
 }
 
+/* Waypoint lens, after Minerva Story 1.x: a white edge with opacity sliding
+   over the top, resize at the lower right and magnification sliding under the
+   bottom (angles in LensRing). */
+/* Only the body and the caps take the pointer; the rest inherits none. */
+.lensRing {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lensBody {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lensBody:active {
+  cursor: grabbing;
+}
+
+.lensRingSvg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.lensEdge,
+.lensCap {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.lensEdge {
+  fill: none;
+}
+
+.lensCap {
+  fill: hsla(0, 0%, 0%, 0.8);
+  pointer-events: all;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lensCap:active {
+  cursor: grabbing;
+}
+
+.lensResizeCap,
+.lensResizeCap:active {
+  cursor: nwse-resize;
+}
+
+.lensResizeArrow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The lens's own spinner while tiles under it load, on a disc like the caps
+   so it reads on light and dark images. It waits a moment before showing, so
+   tiles that arrive quickly (a pan, a zoom step) do not make it flash. */
+.lensSpinner {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: hsla(0, 0%, 0%, 0.6);
+  transform: translate(-50%, -50%);
+  animation: lensSpinnerIn 0.15s ease-out 0.25s both;
+}
+
+@keyframes lensSpinnerIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Cap labels (opacity percentage, magnification); sized to fit inside a cap. */
+.lensLabel {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+
 /* Playback: names the lens group and turns the lens off/on (also "L"). */
 .lensChip {
   position: absolute;

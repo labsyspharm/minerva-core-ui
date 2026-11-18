@@ -814,37 +814,37 @@ const WaypointsList = (props: WaypointsListProps) => {
               />
             </div>
             {channelGroups.length > 0 ? (
-              <div
-                className={`${minervaTheme.surface} ${styles.detailTitleFieldWrap}`}
-              >
-                <label
-                  className={styles.detailTitleLabel}
-                  htmlFor={detailGroupFieldId}
+              <>
+                <div
+                  className={`${minervaTheme.surface} ${styles.detailTitleFieldWrap}`}
                 >
-                  Channel group
-                </label>
-                <ChannelGroupDropdown
+                  <label
+                    className={styles.detailTitleLabel}
+                    htmlFor={detailGroupFieldId}
+                  >
+                    Channel group
+                  </label>
+                  <ChannelGroupDropdown
+                    key={detailStory.id}
+                    id={detailGroupFieldId}
+                    groups={channelGroups}
+                    sourceChannels={sourceChannels}
+                    selectedId={selectedGroupUuid}
+                    onSelect={selectChannelGroupByUuid}
+                    disabled={!canEdit}
+                    ariaLabel="Channel groups"
+                  />
+                </div>
+                <WaypointLensSettings
                   key={detailStory.id}
-                  id={detailGroupFieldId}
+                  lens={detailStory.lens}
+                  baseGroupId={selectedGroupUuid}
                   groups={channelGroups}
                   sourceChannels={sourceChannels}
-                  selectedId={selectedGroupUuid}
-                  onSelect={selectChannelGroupByUuid}
                   disabled={!canEdit}
-                  ariaLabel="Channel groups"
+                  onChange={(lens) => updateStory(detailStoryIndex, { lens })}
                 />
-              </div>
-            ) : null}
-            {channelGroups.length > 0 ? (
-              <WaypointLensSettings
-                key={detailStory.id}
-                lens={detailStory.lens}
-                baseGroupId={selectedGroupUuid}
-                groups={channelGroups}
-                sourceChannels={sourceChannels}
-                disabled={!canEdit}
-                onChange={(lens) => updateStory(detailStoryIndex, { lens })}
-              />
+              </>
             ) : null}
             <div
               className={[

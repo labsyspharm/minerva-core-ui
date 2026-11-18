@@ -2065,7 +2065,7 @@ const Content = (props: Props) => {
   );
 
   const lens = useWaypointLens(presenting);
-  const { loaderList, mainSettingsList, imageLayers, lensImageLayers } =
+  const { loaderList, mainSettingsList, imageLayers, buildLensImageLayers } =
     useViewerLayers({
       dicomIndexList,
       omeLoaderEntries,
@@ -2091,7 +2091,7 @@ const Content = (props: Props) => {
       omeLoaderEntries,
       showSquareViewportOverlay,
       lens,
-      lensImageLayers,
+      buildLensImageLayers,
       playback: presenting,
     };
   }, [
@@ -2101,7 +2101,7 @@ const Content = (props: Props) => {
     loaderList,
     omeLoaderEntries,
     lens,
-    lensImageLayers,
+    buildLensImageLayers,
     presenting,
   ]);
 

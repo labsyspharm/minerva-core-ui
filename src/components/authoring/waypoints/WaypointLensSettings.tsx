@@ -1,19 +1,70 @@
 import * as React from "react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import {
+  formatMagnification,
+  LENS_MAGNIFICATION_MAX,
+  LENS_RADIUS_MIN_PX,
+} from "@/components/shared/viewer/LensRing";
 import type {
   Channel,
   ChannelGroup,
   WaypointLens,
 } from "@/lib/stores/documentStore";
+import { patchLens } from "@/lib/waypoints/useWaypointLens";
 import { ChannelGroupDropdown } from "./ChannelGroupDropdown";
 import styles from "./WaypointsList.module.css";
 
 /** Minerva Story 1.x's documented `"Rad": 100`. */
 const DEFAULT_RADIUS_PX = 100;
-const MIN_RADIUS_PX = 40;
-const MAX_RADIUS_PX = 300;
 
-/** Waypoint detail: show another channel group inside a circle at the cursor. */
+/** A labelled range that saves on release, so a drag is one undo step. */
+function LensSlider(props: {
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  format: (value: number) => string;
+  disabled: boolean;
+  onSave: (value: number) => void;
+}) {
+  const id = React.useId();
+  const [draft, setDraft] = React.useState<number | null>(null);
+  // Save the input's own value: a release can land before the last change renders.
+  const save = (event: React.SyntheticEvent<HTMLInputElement>) => {
+    const next = event.currentTarget.valueAsNumber;
+    setDraft(null);
+    if (next !== props.value) props.onSave(next);
+  };
+  const value = draft ?? props.value;
+  return (
+    <>
+      <label className={styles.lensFieldLabel} htmlFor={id}>
+        {props.label}
+      </label>
+      <span className={styles.lensSliderRow}>
+        <input
+          id={id}
+          type="range"
+          className={styles.lensSlider}
+          min={Math.min(props.min, props.value)}
+          max={Math.max(props.max, props.value)}
+          step={props.step}
+          value={value}
+          disabled={props.disabled}
+          onChange={(event) => setDraft(event.target.valueAsNumber)}
+          onPointerUp={save}
+          onPointerCancel={() => setDraft(null)}
+          onKeyUp={save}
+          onBlur={save}
+        />
+        <span className={styles.lensSliderValue}>{props.format(value)}</span>
+      </span>
+    </>
+  );
+}
+
+/** Waypoint detail: show another channel group inside a circle on the image. */
 export function WaypointLensSettings(props: {
   lens: WaypointLens | undefined;
   /** The waypoint's own group; a lens on it would show nothing new. */
@@ -26,22 +77,7 @@ export function WaypointLensSettings(props: {
   const { lens, baseGroupId, groups, sourceChannels, disabled, onChange } =
     props;
   const groupFieldId = React.useId();
-  const radiusFieldId = React.useId();
   const choices = groups.filter((group) => group.id !== baseGroupId);
-
-  // Save the radius on release, not per step, so a drag is one undo step.
-  const savedRadius = lens?.radius ?? DEFAULT_RADIUS_PX;
-  const [radius, setRadius] = React.useState(savedRadius);
-  // Release can land in the same render as the last change; save from a ref.
-  const radiusRef = React.useRef(savedRadius);
-  React.useEffect(() => {
-    radiusRef.current = savedRadius;
-    setRadius(savedRadius);
-  }, [savedRadius]);
-  const saveRadius = () => {
-    const next = radiusRef.current;
-    if (lens && next !== lens.radius) onChange({ ...lens, radius: next });
-  };
 
   return (
     <section
@@ -52,6 +88,7 @@ export function WaypointLensSettings(props: {
         <span className={styles.detailTitleLabel}>Lens</span>
         <input
           type="checkbox"
+          aria-label="Show a lens on this waypoint"
           checked={lens != null}
           disabled={disabled || (lens == null && choices.length === 0)}
           onChange={() =>
@@ -77,29 +114,28 @@ export function WaypointLensSettings(props: {
             disabled={disabled}
             ariaLabel="Lens channel group"
           />
-          <label className={styles.lensFieldLabel} htmlFor={radiusFieldId}>
-            Size
-          </label>
-          <span className={styles.lensRadiusRow}>
-            <input
-              id={radiusFieldId}
-              type="range"
-              className={styles.lensRadiusSlider}
-              min={MIN_RADIUS_PX}
-              max={Math.max(MAX_RADIUS_PX, savedRadius)}
-              step={5}
-              value={radius}
-              disabled={disabled}
-              onChange={(event) => {
-                radiusRef.current = Number(event.target.value);
-                setRadius(radiusRef.current);
-              }}
-              onPointerUp={saveRadius}
-              onKeyUp={saveRadius}
-              onBlur={saveRadius}
-            />
-            <span className={styles.lensRadiusValue}>{radius} px</span>
-          </span>
+          <LensSlider
+            label="Size"
+            min={LENS_RADIUS_MIN_PX}
+            max={300}
+            step={1}
+            value={lens.radius}
+            format={(radius) => `${radius} px`}
+            disabled={disabled}
+            onSave={(radius) => onChange({ ...lens, radius })}
+          />
+          <LensSlider
+            label="Magnification"
+            min={1}
+            max={LENS_MAGNIFICATION_MAX}
+            step={0.01}
+            value={lens.magnification ?? 1}
+            format={formatMagnification}
+            disabled={disabled}
+            onSave={(magnification) =>
+              onChange(patchLens(lens, { magnification }))
+            }
+          />
         </>
       ) : null}
       {choices.length === 0 ? (

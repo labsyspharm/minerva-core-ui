@@ -526,20 +526,20 @@
   line-height: 1.2;
 }
 
-.lensRadiusRow {
+.lensSliderRow {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.lensRadiusSlider {
+.lensSlider {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   accent-color: var(--minerva-ink);
 }
 
-.lensRadiusValue {
+.lensSliderValue {
   flex: none;
   min-width: 46px;
   text-align: right;

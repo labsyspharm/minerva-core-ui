@@ -112,7 +112,7 @@ function createDicomTileLayer(args: {
   entry: DicomIndex;
   settings: unknown;
   remountKey?: string | number;
-  idPrefix?: string;
+  idPrefix: string;
   orientation?: ImageOrientation | null;
   opacity: number;
 }): Layer | null {
@@ -124,7 +124,7 @@ function createDicomTileLayer(args: {
     dicomLoader: args.entry.loader,
     settings: args.settings,
     rgbImage,
-    imageID: `${args.idPrefix ?? ""}${imageKey}${remount}`,
+    imageID: `${args.idPrefix}${imageKey}${remount}`,
     modelMatrix: layerModelMatrix(args.entry.loader, args.orientation),
     opacity: args.opacity,
   });
@@ -194,7 +194,7 @@ function createEncodedImageLayer(args: {
   entry: JpegLoaderEntry;
   settings: unknown;
   remountKey?: string | number;
-  idPrefix?: string;
+  idPrefix: string;
   orientation?: ImageOrientation | null;
   opacity: number;
 }): Layer {
@@ -203,10 +203,51 @@ function createEncodedImageLayer(args: {
     jpegLoader: args.entry.loader.data,
     settings: args.settings,
     transfer: args.entry.transfer ?? "contrast",
-    layerId: `${args.idPrefix ?? ""}jpeg-${args.entry.sourceImageId}${remount}`,
+    layerId: `${args.idPrefix}jpeg-${args.entry.sourceImageId}${remount}`,
     modelMatrix: layerModelMatrix(args.entry.loader, args.orientation),
     opacity: args.opacity,
   });
+}
+
+type LoaderEntries = {
+  dicomIndexList: DicomIndex[];
+  omeLoaderEntries: OmeLoaderEntry[];
+  jpegLoaderEntries: JpegLoaderEntry[];
+};
+
+/** One group's Viv settings for every loader, in `buildImageLayers` order. */
+function settingsListsFor(
+  toDocSettings: ReturnType<typeof toSettings>,
+  groupId: string | null,
+  visibilities: Record<string, boolean>,
+  rowVisibilities: Record<string, boolean>,
+  { dicomIndexList, omeLoaderEntries, jpegLoaderEntries }: LoaderEntries,
+) {
+  const settingsFor = (
+    modality: string,
+    loader: Loader | undefined,
+    sourceImageId?: string,
+  ) =>
+    toDocSettings(
+      groupId,
+      modality,
+      loader,
+      visibilities,
+      sourceImageId,
+      rowVisibilities,
+    ) as MainSettings;
+  return {
+    dicomSettingsList: dicomIndexList.map(
+      ({ loader, modality, sourceImageId }) =>
+        settingsFor(modality, loader, sourceImageId || undefined),
+    ),
+    omeSettingsList: omeLoaderEntries.map(({ loader, sourceImageId }) =>
+      settingsFor("Colorimetric", loader, sourceImageId),
+    ),
+    jpegSettingsList: jpegLoaderEntries.map(({ loader, sourceImageId }) =>
+      settingsFor("Colorimetric", loader, sourceImageId),
+    ),
+  };
 }
 
 function buildImageLayers(args: {
@@ -222,6 +263,8 @@ function buildImageLayers(args: {
   opacityPreview?: ImageOpacityPreview | null;
   /** Keeps a second set of layers (the waypoint lens) apart from the first. */
   idPrefix?: string;
+  /** Multiplies every image's opacity (the lens fade). */
+  opacityScale?: number;
 }): Layer[] {
   const dicomIndexList = args.dicomIndexList ?? [];
   const omeLoaderEntries = args.omeLoaderEntries ?? [];
@@ -229,9 +272,15 @@ function buildImageLayers(args: {
   const dicomSettingsList = args.dicomSettingsList ?? [];
   const omeSettingsList = args.omeSettingsList ?? [];
   const jpegSettingsList = args.jpegSettingsList ?? [];
-  const { images, orientationPreview, opacityPreview, idPrefix = "" } = args;
+  const {
+    images,
+    orientationPreview,
+    opacityPreview,
+    idPrefix = "",
+    opacityScale = 1,
+  } = args;
   const opacityOf = (sourceImageId: string | undefined) =>
-    opacityForImage(images, sourceImageId, opacityPreview);
+    opacityForImage(images, sourceImageId, opacityPreview) * opacityScale;
 
   let omeVisiblePainted = 0;
   return [
@@ -317,7 +366,7 @@ export function useViewerLayers(args: {
   opacityPreview?: ImageOpacityPreview | null;
   /** Authoring: bump after export to recreate GL layers (CDN omits). */
   remountKey?: string | number;
-  /** Waypoint lens group, drawn as a second set of layers (`lensImageLayers`). */
+  /** Waypoint lens group, drawn as a second set of layers (`buildLensImageLayers`). */
   lensGroupId?: string | null;
 }) {
   const {
@@ -367,35 +416,16 @@ export function useViewerLayers(args: {
     [dicomIndexList, omeLoaderEntries, jpegLoaderEntries],
   );
 
-  const { dicomSettingsList, omeSettingsList, jpegSettingsList } =
-    useMemo(() => {
-      const settingsFor = (
-        modality: string,
-        loader: Loader | undefined,
-        sourceImageId?: string,
-      ) =>
-        toDocSettings(
-          activeChannelGroupId,
-          modality,
-          loader,
-          channelVisibilities,
-          sourceImageId,
-          channelGroupRowVisibilities,
-        ) as MainSettings;
-
-      return {
-        dicomSettingsList: dicomIndexList.map(
-          ({ loader, modality, sourceImageId }) =>
-            settingsFor(modality, loader, sourceImageId || undefined),
-        ),
-        omeSettingsList: omeLoaderEntries.map(({ loader, sourceImageId }) =>
-          settingsFor("Colorimetric", loader, sourceImageId),
-        ),
-        jpegSettingsList: jpegLoaderEntries.map(({ loader, sourceImageId }) =>
-          settingsFor("Colorimetric", loader, sourceImageId),
-        ),
-      };
-    }, [
+  const { dicomSettingsList, omeSettingsList, jpegSettingsList } = useMemo(
+    () =>
+      settingsListsFor(
+        toDocSettings,
+        activeChannelGroupId,
+        channelVisibilities,
+        channelGroupRowVisibilities,
+        { dicomIndexList, omeLoaderEntries, jpegLoaderEntries },
+      ),
+    [
       dicomIndexList,
       omeLoaderEntries,
       jpegLoaderEntries,
@@ -403,7 +433,8 @@ export function useViewerLayers(args: {
       activeChannelGroupId,
       channelVisibilities,
       channelGroupRowVisibilities,
-    ]);
+    ],
+  );
 
   const dicomSettingsWithLive = useMemo(
     () =>
@@ -482,8 +513,8 @@ export function useViewerLayers(args: {
 
   // An empty visibility map means "first group". The lens has to name its group.
   // Live contrast/colour preview stays on the base image.
-  const lensImageLayers = useMemo(() => {
-    if (!lensGroup) return [] as Layer[];
+  const lensSettings = useMemo(() => {
+    if (!lensGroup) return null;
     const { sourceChannels, channelGroups } = channelsRef.current;
     const only = visibilitiesShowingOnlyGroup({
       group: lensGroup,
@@ -491,52 +522,59 @@ export function useViewerLayers(args: {
       sourceChannels,
       stackVisibilities: {},
     });
-    const settingsFor = (
-      modality: string,
-      loader: Loader | undefined,
-      sourceImageId?: string,
-    ) =>
-      toDocSettings(
-        lensGroup.id,
-        modality,
-        loader,
-        only.channelVisibilities,
-        sourceImageId,
-        only.channelGroupRowVisibilities,
-      ) as MainSettings;
-    return buildImageLayers({
-      dicomIndexList,
-      omeLoaderEntries,
-      jpegLoaderEntries: lensJpegLoaderEntries,
-      dicomSettingsList: dicomIndexList.map(
-        ({ loader, modality, sourceImageId }) =>
-          settingsFor(modality, loader, sourceImageId || undefined),
-      ),
-      omeSettingsList: omeLoaderEntries.map(({ loader, sourceImageId }) =>
-        settingsFor("Colorimetric", loader, sourceImageId),
-      ),
-      jpegSettingsList: lensJpegLoaderEntries.map(({ loader, sourceImageId }) =>
-        settingsFor("Colorimetric", loader, sourceImageId),
-      ),
-      remountKey,
-      images,
-      orientationPreview,
-      opacityPreview,
-      idPrefix: LENS_LAYER_ID_PREFIX,
-    });
+    return settingsListsFor(
+      toDocSettings,
+      lensGroup.id,
+      only.channelVisibilities,
+      only.channelGroupRowVisibilities,
+      {
+        dicomIndexList,
+        omeLoaderEntries,
+        jpegLoaderEntries: lensJpegLoaderEntries,
+      },
+    );
   }, [
     lensGroup,
     toDocSettings,
     dicomIndexList,
     omeLoaderEntries,
     lensJpegLoaderEntries,
-    remountKey,
-    images,
-    orientationPreview,
-    opacityPreview,
   ]);
 
-  return { loaderList, mainSettingsList, imageLayers, lensImageLayers };
+  /**
+   * The lens group's layers at a given fade. The viewer owns the fade, so a
+   * drag rebuilds these layers there instead of re-rendering the app shell.
+   */
+  const buildLensImageLayers = useMemo(
+    () =>
+      lensSettings
+        ? (opacity: number) =>
+            buildImageLayers({
+              dicomIndexList,
+              omeLoaderEntries,
+              jpegLoaderEntries: lensJpegLoaderEntries,
+              ...lensSettings,
+              remountKey,
+              images,
+              orientationPreview,
+              opacityPreview,
+              idPrefix: LENS_LAYER_ID_PREFIX,
+              opacityScale: opacity,
+            })
+        : null,
+    [
+      lensSettings,
+      dicomIndexList,
+      omeLoaderEntries,
+      lensJpegLoaderEntries,
+      remountKey,
+      images,
+      orientationPreview,
+      opacityPreview,
+    ],
+  );
+
+  return { loaderList, mainSettingsList, imageLayers, buildLensImageLayers };
 }
 
 const EMPTY_IMAGES: Image[] = [];

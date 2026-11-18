@@ -280,12 +280,14 @@ const ClassViewSchema = z.object({
     .default([]),
 });
 
-/** Circle that follows the cursor and shows another channel group inside it. */
+/** A circle on the image that shows another channel group; readers drag it. */
 const WaypointLensSchema = z.object({
   /** Group drawn inside the lens; references {@link ChannelGroup.id}. */
   groupId: IdSchema,
   /** Screen pixels, independent of zoom. */
   radius: z.number().positive(),
+  /** How much larger the lens group draws than the view. Missing means 1. */
+  magnification: z.number().min(1).optional(),
 });
 
 const waypointObjectZ = z.object({

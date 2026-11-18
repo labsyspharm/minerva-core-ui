@@ -29,7 +29,7 @@ export type JpegLoaderEntry = {
    * A second loader for the same pyramid reading other folders. The waypoint
    * lens draws another group, whose baked contrast lives in other folders.
    */
-  loaderForFolders?: (channelFolders: Record<number, string>) => Loader;
+  loaderForFolders: (channelFolders: Record<number, string>) => Loader;
 };
 
 export type LoaderListItem = {
