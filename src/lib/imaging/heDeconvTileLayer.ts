@@ -7,7 +7,10 @@ import {
   type HeSplitMode,
   type HeStainView,
 } from "@/lib/imaging/heDeconvView";
-import { heStainVectors } from "@/lib/imaging/heStainColors";
+import {
+  heStainVectors,
+  stainVectorForColor,
+} from "@/lib/imaging/heStainColors";
 import {
   DEFAULT_STAIN_INVERSE,
   type GlslMat3,
@@ -344,7 +347,12 @@ export function createHeDeconvLayer(args: {
   const vectors = heStainVectors(uStainInverse);
   const uHStain = args.hematoxylin.visible ? vectors.hematoxylin : NO_STAIN;
   const uEStain = args.eosin.visible ? vectors.eosin : NO_STAIN;
-  const uRStain = args.residual.visible ? vectors.residual : NO_STAIN;
+  const residualColor = args.residual.brightfieldColor;
+  const uRStain = !args.residual.visible
+    ? NO_STAIN
+    : residualColor
+      ? stainVectorForColor(residualColor)
+      : vectors.residual;
   // Opaque: best-available covers holes. Additive: no-overlap or LODs flash 2×.
   const { overlay, opacity } = args;
   const refinementStrategy =

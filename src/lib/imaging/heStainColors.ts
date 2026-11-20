@@ -35,6 +35,24 @@ export function heStainVectors(inverse: GlslMat3): HeStainVectors {
   };
 }
 
+/** Lowest transmittance a picked color may ask for (a 0 is infinite density). */
+const PICKED_TRANSMITTANCE_FLOOR = 0.05;
+
+/**
+ * The unit optical-density direction of a picked brightfield color, so a
+ * restained component darkens in that hue by the same unmixed amounts as
+ * before (the fitted vectors are unit length too). Black is neutral grey;
+ * white absorbs nothing.
+ */
+export function stainVectorForColor(color: readonly number[]): Vec3 {
+  const od = [0, 1, 2].map(
+    (k) => -Math.log10(Math.max(PICKED_TRANSMITTANCE_FLOOR, color[k] / 255)),
+  );
+  const length = Math.hypot(od[0], od[1], od[2]);
+  if (!(length > 1e-9)) return [0, 0, 0];
+  return [od[0] / length, od[1] / length, od[2] / length];
+}
+
 /** White glass seen through `density` (log10 OD per RGB channel). */
 function colorOnGlass(density: Vec3, strength: number): RgbColor {
   const t = (k: number) =>

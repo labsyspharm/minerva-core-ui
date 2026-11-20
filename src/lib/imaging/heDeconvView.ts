@@ -42,6 +42,12 @@ export type HeStainView = {
   visible: boolean;
   /** The window still follows the slide's fit; set until the user moves it. */
   autoContrast?: true;
+  /**
+   * Hue it is drawn in as brightfield: black, which the residual's swatch
+   * toggles for neutral debris. Absent: its fitted direction, which rebuilds
+   * the scan exactly.
+   */
+  brightfieldColor?: [number, number, number];
 };
 
 /** An RGB H&E source separated into its stains and residual, and how they draw. */

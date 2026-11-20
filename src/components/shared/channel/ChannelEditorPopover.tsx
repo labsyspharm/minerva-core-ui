@@ -42,6 +42,7 @@ import {
   type HeStainView,
 } from "@/lib/imaging/heDeconvView";
 import { heStainColorsForFit } from "@/lib/imaging/heStainColors";
+import type { HeStainFit } from "@/lib/imaging/heStainFit";
 import { sourceDistributionYValuesLength } from "@/lib/imaging/histogramLazy";
 import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
 import {
@@ -130,6 +131,19 @@ export function commitChannelColorTarget(target: ChannelColorTarget | null) {
     }
   }
   useAppStore.getState().clearChannelRendering();
+}
+
+/** A separated stain's brightfield color: black if toggled, else its fitted one. */
+function brightfieldStainColor(
+  stain: HeStainView,
+  component: HeDeconvComponent,
+  fit: HeStainFit | undefined,
+): { r: number; g: number; b: number } {
+  if (stain.brightfieldColor) {
+    const [r, g, b] = stain.brightfieldColor;
+    return { r, g, b };
+  }
+  return heStainColorsForFit(fit)[component];
 }
 
 function hexForColorTarget(
@@ -374,13 +388,17 @@ export function HeStainRows(props: {
   const patchHeDeconv = useAppStore((s) => s.patchHeDeconv);
   if (!split) return null;
   const brightfield = split.mode === "brightfield";
-  const fittedColors = brightfield ? heStainColorsForFit(fit) : null;
   return (
     <ul className={rowStyles.heStainList}>
       {HE_DECONV_COMPONENTS.map((component) => {
         const stain = split[component];
         const label = HE_DECONV_LABELS[component];
-        const c = heStainColor(stain, channelRendering, sc.id, component);
+        // As brightfield the residual's swatch toggles it between its fitted
+        // hue and black (neutral debris); hematoxylin and eosin stay fitted.
+        const toggleBlack = brightfield && component === "residual";
+        const c = brightfield
+          ? brightfieldStainColor(stain, component, fit)
+          : heStainColor(stain, channelRendering, sc.id, component);
         return (
           <li key={component}>
             <ChannelRow
@@ -398,19 +416,38 @@ export function HeStainRows(props: {
                 title: label,
                 className: rowStyles.stainName,
               }}
-              {...(fittedColors
-                ? { fixedColorHex: rgbToHex(fittedColors[component]) }
-                : {
-                    colorHex: rgbToHex(c),
-                    colorTitle: `Pick color for ${label}`,
-                    onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-                      e.stopPropagation();
-                      onPickColor(
-                        { scope: "he", sourceId: sc.id, component },
-                        e.currentTarget.getBoundingClientRect(),
-                      );
-                    },
-                  })}
+              {...(brightfield && !toggleBlack
+                ? { fixedColorHex: rgbToHex(c) }
+                : toggleBlack
+                  ? {
+                      colorHex: rgbToHex(c),
+                      colorTitle: stain.brightfieldColor
+                        ? `Draw ${label} in its fitted color`
+                        : `Draw ${label} in black`,
+                      onColorClick: (
+                        e: React.MouseEvent<HTMLButtonElement>,
+                      ) => {
+                        e.stopPropagation();
+                        patchHeDeconv(sc.id, component, {
+                          brightfieldColor: stain.brightfieldColor
+                            ? undefined
+                            : [0, 0, 0],
+                        });
+                      },
+                    }
+                  : {
+                      colorHex: rgbToHex(c),
+                      colorTitle: `Pick color for ${label}`,
+                      onColorClick: (
+                        e: React.MouseEvent<HTMLButtonElement>,
+                      ) => {
+                        e.stopPropagation();
+                        onPickColor(
+                          { scope: "he", sourceId: sc.id, component },
+                          e.currentTarget.getBoundingClientRect(),
+                        );
+                      },
+                    })}
               contrast={
                 contrastEditable && stain.visible && !brightfield
                   ? {
