@@ -4,13 +4,6 @@ import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import type { UploadSlots } from "@/components/shared/Upload";
-import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
-import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
-import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
-import { ChannelSearch } from "./ChannelSearch";
-import { ClampedChips } from "./ClampedChips";
-import { Groups } from "./Groups";
-import { ImageEye } from "./ImageEye";
 import {
   type ChannelState,
   canShowChannel,
@@ -25,7 +18,17 @@ import {
   rowInGroup,
   shownHex,
   useChannelState,
-} from "./kit";
+} from "@/lib/imaging/channelState";
+import { groupsUsing, imageUnits, type Unit } from "@/lib/imaging/channelUnits";
+import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
+import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
+import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
+import { ChannelSearch } from "./ChannelSearch";
+import { ClampedChips } from "./ClampedChips";
+import { cx } from "./cx";
+import { useRemoveOnDropOutside } from "./dragDrop";
+import { Groups } from "./Groups";
+import { ImageEye } from "./ImageEye";
 import {
   EditorActions,
   InlineEditor,
@@ -34,13 +37,6 @@ import {
   UnitChip,
 } from "./parts";
 import styles from "./Split.module.css";
-import {
-  cx,
-  groupsUsing,
-  imageUnits,
-  type Unit,
-  useRemoveOnDropOutside,
-} from "./units";
 
 /** Drawn: some channel of the image is on screen, at an opacity above 0. */
 function isImageDrawn(state: ChannelState, units: Unit[], image: Image) {
@@ -186,11 +182,12 @@ type Look = ReturnType<typeof imageLooks>[number];
 /**
  * How an image's channels look. A channel shows its color only while it is
  * on: pale when a group shows it (that group's line has it at full
- * strength), full when shown here in its own style. Off, it is plain (dashed
- * when in no group, while a group is selected). A click hides it however it
- * is shown, or shows it in its own style (a line under the image), even a
- * member of the selected group (see `channelActions.setChannelShown`). A
- * click never adds a channel to a group: drag it onto the group's line, or
+ * strength), full when shown here in its own style. Off, a member of the
+ * selected group is outlined in its color; others are plain (dashed when in
+ * no group, while a group is selected). A click hides it however it is
+ * shown, or shows it: through the selected group if a member, else in its
+ * own style (a line under the image; see `channelActions.toggleFromImage`).
+ * A click never adds a channel to a group: drag it onto the group's line, or
  * use the dashed "+" chip at the end of an open group.
  */
 function imageLooks(state: ChannelState, units: Unit[]) {
@@ -209,7 +206,9 @@ function imageLooks(state: ChannelState, units: Unit[]) {
           ? displayHex(state, u.id, row)
           : shownHex(state, u.id);
     const tone: ChannelChipTone = !on
-      ? "neutral"
+      ? row
+        ? "outlined"
+        : "neutral"
       : !isChannelPainted(state, u.id)
         ? "outlined"
         : !hex
@@ -219,7 +218,8 @@ function imageLooks(state: ChannelState, units: Unit[]) {
             : "on";
     return {
       ...u,
-      hex: on ? hex : "",
+      // Off, a member of the selected group keeps its row's color (outlined).
+      hex: on ? hex : row && !u.rgb ? displayHex(state, u.id, row) : "",
       tone,
       unused: Boolean(target) && !row && groups.length === 0,
       pressed: on,
@@ -268,8 +268,7 @@ function clickUnit(
     channelActions.toggleMembership(addTo.id, u.id);
     return false;
   }
-  // Off however it is shown; on in its own style, even a group member.
-  const shown = channelActions.toggleChannelShown(u.id);
+  const shown = channelActions.toggleFromImage(u.id);
   if (shown && !u.rgb) onWarm(u.id);
   return shown;
 }

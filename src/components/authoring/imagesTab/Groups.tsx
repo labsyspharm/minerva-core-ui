@@ -8,9 +8,7 @@ import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
 import { ScrollName } from "@/components/shared/ScrollName";
-import type { ChannelGroup } from "@/lib/stores/documentStore";
-import { ClampedChips } from "./ClampedChips";
-import { canOptimize, OPTIMIZE_NEEDS } from "./colorTools";
+import { canOptimize, OPTIMIZE_NEEDS } from "@/lib/imaging/channelColorTools";
 import {
   canShowChannel,
   canShowGroup,
@@ -21,7 +19,12 @@ import {
   isGroupShown,
   isRowVisible,
   RGB_UNIT_CHIP_HEX,
-} from "./kit";
+} from "@/lib/imaging/channelState";
+import { groupMembers, type Member } from "@/lib/imaging/channelUnits";
+import type { ChannelGroup } from "@/lib/stores/documentStore";
+import { ClampedChips } from "./ClampedChips";
+import { cx } from "./cx";
+import { useGroupDrop } from "./dragDrop";
 import { MoreMenu } from "./MoreMenu";
 import { OptimizePanel } from "./OptimizePanel";
 import {
@@ -32,7 +35,6 @@ import {
   UnitChip,
 } from "./parts";
 import styles from "./Split.module.css";
-import { cx, groupMembers, type Member, useGroupDrop } from "./units";
 
 /** Filled when drawn, outlined when not; no color yet reads as such. */
 const toneOf = (hex: string, drawn: boolean): ChannelChipTone =>

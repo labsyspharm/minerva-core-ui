@@ -48,7 +48,7 @@ import {
   patchSourceChannelOnImages,
   uniqueImageDisplayLabels,
 } from "@/lib/stores/storeUtils";
-import { optimizeGroupColors } from "./colorTools";
+import { optimizeGroupColors } from "./channelColorTools";
 
 /** H&E / packed-RGB unit chip — same magenta as the `samples === 3` default tint. */
 export const RGB_UNIT_CHIP_HEX = "cc00ff";
@@ -678,10 +678,20 @@ export const channelActions = {
     return channelActions.setRowShown(groupId, sourceId, show) && show;
   },
 
-  /** Flip a channel outside the selected group. True when it is now shown. */
-  toggleChannelShown(sourceId: string): boolean {
-    const show = !isChannelShown(getChannelState(), sourceId);
-    return channelActions.setChannelShown(sourceId, show) && show;
+  /**
+   * A channel's image tile: off however it is shown; on through the selected
+   * group's row when it is a member, else in its own style. True when shown.
+   */
+  toggleFromImage(sourceId: string): boolean {
+    const state = getChannelState();
+    if (isChannelShown(state, sourceId)) {
+      channelActions.setChannelShown(sourceId, false);
+      return false;
+    }
+    const group = state.activeGroup;
+    return group && rowInGroup(group, sourceId)
+      ? channelActions.setRowShown(group.id, sourceId, true)
+      : channelActions.setChannelShown(sourceId, true);
   },
 
   /** Add a channel to a group, or remove it if it is in it. */

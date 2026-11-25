@@ -15,13 +15,14 @@ import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover"
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { RenamePencil } from "@/components/shared/ScrollName";
+import { lockRow, resetContrastToAuto } from "@/lib/imaging/channelColorTools";
 import { isGmmEligible } from "@/lib/imaging/channelKind";
+import { type ChannelState, findChannel } from "@/lib/imaging/channelState";
 import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
-import { lockRow, resetContrastToAuto } from "./colorTools";
-import { type ChannelState, findChannel } from "./kit";
+import { cx } from "./cx";
+import { dragSource } from "./dragDrop";
 import { MoreMenu } from "./MoreMenu";
 import styles from "./Split.module.css";
-import { cx, dragSource } from "./units";
 
 export type Shared = {
   state: ChannelState;

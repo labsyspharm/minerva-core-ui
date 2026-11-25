@@ -327,6 +327,17 @@ function pointPopupPosition(el: Element): PopupAt {
   };
 }
 
+/**
+ * The add fly-out: under its "+", right-aligned to the panel's edge, so it
+ * stays over the panel and off the viewer.
+ */
+function besidePanel(el: Element, panelEl: Element | null): PopupAt {
+  const at = pointPopupPosition(el);
+  if (!panelEl) return at;
+  const right = panelEl.getBoundingClientRect().right;
+  return { ...at, left: Math.max(8, right - 328) };
+}
+
 /** What the panel strip shows while the popup owns the shared strip state. */
 const IDLE_STRIP = {
   draft: "",
@@ -368,7 +379,9 @@ const Upload = (props: UploadProps) => {
   const [addAt, setAddAt] = useState<PopupAt | null>(null);
   const toggleAdd = (el: Element) => {
     setPointTarget(null);
-    setAddAt(addAt ? null : pointPopupPosition(el));
+    setAddAt(
+      addAt ? null : besidePanel(el, el.closest(`.${panel.authorPanel}`)),
+    );
     setUrlDraft("");
     setImportError(null);
   };

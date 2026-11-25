@@ -1,7 +1,7 @@
 import type { RefObject } from "react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import styles from "./ChannelSearch.module.css";
-import { cx } from "./units";
+import { cx } from "./cx";
 
 /**
  * The channel search box beside each image's name: it filters that image's

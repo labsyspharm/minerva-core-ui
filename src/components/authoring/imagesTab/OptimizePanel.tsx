@@ -3,7 +3,6 @@ import LockIcon from "@/components/shared/icons/lock.svg?react";
 import LockOpenIcon from "@/components/shared/icons/lock-open.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
-import type { ChannelGroup } from "@/lib/stores/documentStore";
 import {
   canOptimize,
   lockedRows,
@@ -12,10 +11,15 @@ import {
   recolorableRows,
   toggleLock,
   useColorTools,
-} from "./colorTools";
-import { type ChannelState, displayHex, findChannel } from "./kit";
+} from "@/lib/imaging/channelColorTools";
+import {
+  type ChannelState,
+  displayHex,
+  findChannel,
+} from "@/lib/imaging/channelState";
+import type { ChannelGroup } from "@/lib/stores/documentStore";
+import { cx } from "./cx";
 import styles from "./Split.module.css";
-import { cx } from "./units";
 
 /**
  * Optimize colors for one group: the channels it recolors as chips, each a

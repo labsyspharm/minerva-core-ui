@@ -9,8 +9,8 @@ import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
 import { useAppStore } from "@/lib/stores/appStore";
 import { type Image, useDocumentStore } from "@/lib/stores/documentStore";
 import { setImageOpacity } from "@/lib/stores/storeUtils";
+import { cx } from "./cx";
 import styles from "./ImageEye.module.css";
-import { cx } from "./units";
 
 function clearOpacityPreview(imageId: string) {
   const app = useAppStore.getState();

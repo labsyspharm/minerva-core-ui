@@ -5,7 +5,6 @@
  * session-only.
  */
 import { useSyncExternalStore } from "react";
-import { writeContrastRange } from "@/components/shared/channel/ChannelContrastEditor";
 import { isImageChannel, isRgbDisplayChannel } from "@/lib/imaging/channelKind";
 import { ensureGmm } from "@/lib/imaging/gmmScheduler";
 import {
@@ -24,6 +23,10 @@ import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import {
+  applyGroupChannelRange,
+  patchSourceChannelOnImages,
+} from "@/lib/stores/storeUtils";
 
 type ToolState = {
   /** Locked row ids, per group. */
@@ -179,4 +182,35 @@ export async function resetContrastToAuto(
     (await ensureGmm([sourceId])).get(sourceId);
   if (!fit || !(fit.upper > fit.lower)) return;
   writeContrastRange(row ?? { sourceId }, fit.lower, fit.upper);
+}
+
+/**
+ * Write contrast limits: a group's row, or a channel's own style (its fitted
+ * range stays, for Reset to auto limits). Ends any in-flight drag preview.
+ */
+export function writeContrastRange(
+  target: { groupId: string; rowId: string } | { sourceId: string },
+  lower: number,
+  upper: number,
+) {
+  // Read at write time: a drag's closures can be stale by then.
+  const doc = useDocumentStore.getState();
+  if ("rowId" in target) {
+    doc.setChannelGroups(
+      applyGroupChannelRange(doc.channelGroups, {
+        LowerRange: lower,
+        UpperRange: upper,
+        group_uuid: target.groupId,
+        channel_uuid: target.rowId,
+      }),
+    );
+  } else {
+    doc.setImages(
+      patchSourceChannelOnImages(doc.images, target.sourceId, {
+        lowerLimit: lower,
+        upperLimit: upper,
+      }),
+    );
+  }
+  useAppStore.getState().clearChannelRendering();
 }

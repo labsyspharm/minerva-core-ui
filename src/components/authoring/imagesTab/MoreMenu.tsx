@@ -12,8 +12,8 @@ import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { useClickOutside } from "@/components/shared/useClickOutside";
 import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
+import { cx } from "./cx";
 import styles from "./Split.module.css";
-import { cx } from "./units";
 
 type MoreMenuItem = {
   label: string;

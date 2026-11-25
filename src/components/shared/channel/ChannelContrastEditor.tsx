@@ -1,17 +1,13 @@
 import * as React from "react";
 import AxisBreakIcon from "@/components/shared/icons/axis-break.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { writeContrastRange } from "@/lib/imaging/channelColorTools";
 import { sourceDtypeMax } from "@/lib/imaging/channelKind";
 import { channelFloatRange } from "@/lib/imaging/floatRange";
 import { resolveHistogramChartView } from "@/lib/imaging/histogramChartView";
 import { type ChannelRendering, useAppStore } from "@/lib/stores/appStore";
 import type { SourceDistributionData } from "@/lib/stores/documentSchema";
 import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
-import { useDocumentStore } from "@/lib/stores/documentStore";
-import {
-  applyGroupChannelRange,
-  patchSourceChannelOnImages,
-} from "@/lib/stores/storeUtils";
 import styles from "./ChannelContrastEditor.module.css";
 
 /** Internal slider resolution; not tied to histogram bin count so handles move smoothly. */
@@ -221,37 +217,6 @@ export function contrastEditorPropsForGroupRow(
     sourceDataTypeId: sc?.sourceDataTypeId,
     floatRange: sc ? channelFloatRange(sc) : null,
   };
-}
-
-/**
- * Write contrast limits: a group's row, or a channel's own style (its fitted
- * range stays, for Reset to auto limits). Ends any in-flight drag preview.
- */
-export function writeContrastRange(
-  target: { groupId: string; rowId: string } | { sourceId: string },
-  lower: number,
-  upper: number,
-) {
-  // Read at write time: a drag's closures can be stale by then.
-  const doc = useDocumentStore.getState();
-  if ("rowId" in target) {
-    doc.setChannelGroups(
-      applyGroupChannelRange(doc.channelGroups, {
-        LowerRange: lower,
-        UpperRange: upper,
-        group_uuid: target.groupId,
-        channel_uuid: target.rowId,
-      }),
-    );
-  } else {
-    doc.setImages(
-      patchSourceChannelOnImages(doc.images, target.sourceId, {
-        lowerLimit: lower,
-        upperLimit: upper,
-      }),
-    );
-  }
-  useAppStore.getState().clearChannelRendering();
 }
 
 export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
