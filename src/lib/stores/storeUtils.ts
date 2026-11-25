@@ -444,28 +444,6 @@ export function uniquifyMaskChannelNames<T extends { name?: string }>(
   });
 }
 
-/** Update contrast limits on a source channel row (napari layer list). */
-export function applySourceChannelRange(
-  images: Image[],
-  sourceChannelId: string,
-  lower: number,
-  upper: number,
-): Image[] {
-  return images.map((im) => ({
-    ...im,
-    channels: im.channels.map((ch) =>
-      ch.id === sourceChannelId
-        ? {
-            ...ch,
-            lowerLimit: lower,
-            upperLimit: upper,
-            gmmContrastLimits: { lower, upper },
-          }
-        : ch,
-    ),
-  }));
-}
-
 export function patchSourceChannelOnImages(
   images: Image[],
   sourceChannelId: string,

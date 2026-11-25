@@ -43,8 +43,8 @@ function ChannelColorSwatchButton(props: {
             ? ({ "--swatch-color": `#${hex}` } as CSSProperties)
             : undefined
       }
-      title={busy ? "Optimizing color" : title}
-      aria-label={busy ? "Optimizing color" : ariaLabel}
+      title={busy ? "Optimizing color…" : title}
+      aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
       onClick={onClick}
     />
@@ -54,7 +54,6 @@ function ChannelColorSwatchButton(props: {
 function MaskVizButton(props: {
   active: boolean;
   label: string;
-  title?: string;
   onClick: () => void;
   iconClass: string;
 }) {
@@ -65,7 +64,7 @@ function MaskVizButton(props: {
         props.active ? ` ${styles.maskVizOptionActive}` : ""
       }`}
       aria-pressed={props.active}
-      title={props.title ?? props.label}
+      title={props.label}
       aria-label={props.label}
       onClick={props.onClick}
     >
@@ -83,14 +82,8 @@ function MaskModeControls(props: {
   const { value, onChange, ariaLabel, classColors } = props;
   const colored = value.color === "random";
   let colorLabel = "Random colors";
-  let colorTitle = "Random colors";
-  if (classColors) {
-    colorLabel = "Colored";
-    colorTitle = "Class colors";
-  } else if (colored) {
-    colorLabel = "Random colors, re-seed";
-    colorTitle = "Random colors (click to re-seed)";
-  }
+  if (classColors) colorLabel = "Class colors";
+  else if (colored) colorLabel = "Shuffle colors";
   return (
     <div className={styles.maskModeControls}>
       <div className={styles.maskModeGroup}>
@@ -127,7 +120,6 @@ function MaskModeControls(props: {
           <MaskVizButton
             active={colored}
             label={colorLabel}
-            title={colorTitle}
             iconClass={styles.maskVizSwatchRandom}
             onClick={() =>
               onChange(
@@ -293,8 +285,8 @@ export function ChannelRow(props: ChannelRowProps) {
             hex={colorHex}
             busy={busy}
             filled={visible}
-            title={colorTitle ?? `Pick color`}
-            ariaLabel={colorTitle ?? `Pick color`}
+            title="Change color"
+            ariaLabel={colorTitle ?? "Change color"}
             onClick={onColorClick}
           />
         ) : null}

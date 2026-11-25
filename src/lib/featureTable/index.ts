@@ -510,7 +510,9 @@ export async function ingestFeatureCsvFile(
     return {
       ok: false,
       error:
-        e instanceof Error ? e.message : "Could not index feature table CSV",
+        e instanceof Error && e.message
+          ? `Couldn't read the feature table: ${e.message.replace(/\.$/, "")}.`
+          : "Couldn't read the feature table.",
     };
   }
 }

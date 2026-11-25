@@ -2223,12 +2223,13 @@ export const useAppStore = create<AppStore>()(
       },
 
       setChannelVisibilities: (vis: Record<string, boolean>) => {
-        const { images } = useDocumentStore.getState();
+        const { images, channelGroups } = useDocumentStore.getState();
         set({
           channelVisibilities: applyStackVisibilities(
             flattenImageChannelsInDocumentOrder(images),
             vis,
             { kind: Object.keys(vis).length === 0 ? "fresh" : "sync" },
+            channelGroups.length > 0,
           ),
         });
       },

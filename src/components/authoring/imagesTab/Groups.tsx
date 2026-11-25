@@ -1,38 +1,29 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { TrashIcon } from "@/components/shared/common/TrashIcon";
-import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
-import { useClickOutside } from "@/components/shared/useClickOutside";
-import { isGroupEligibleForPsudoOptimize } from "@/lib/imaging/psudoPalette";
+import { ScrollName } from "@/components/shared/ScrollName";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
-import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
 import { ClampedChips } from "./ClampedChips";
-import {
-  lockedRows,
-  optimizeGroupColors,
-  toggleLock,
-  useColorTools,
-} from "./colorTools";
+import { canOptimize, OPTIMIZE_NEEDS } from "./colorTools";
 import {
   canShowChannel,
   canShowGroup,
   channelActions,
   displayHex,
   editorChip,
-  findChannel,
   isChannelPainted,
   isGroupShown,
-  isImageChannel,
   isRowVisible,
   RGB_UNIT_CHIP_HEX,
 } from "./kit";
+import { MoreMenu } from "./MoreMenu";
+import { OptimizePanel } from "./OptimizePanel";
 import {
   EditorActions,
   InlineEditor,
@@ -57,8 +48,10 @@ type Board = Shared & {
  * line; each group is a line of its channel chips ("+N" past the fit). The
  * selected group is the open one: a line per channel, its chip beside its
  * histogram and color. Expanding a group (its chevron or "+N") selects it,
- * as clicking its name does; collapsing it deselects it. Its "+" turns the
- * image tiles into its add list (`adding`, owned by the tab). Each line's
+ * as clicking its name does; collapsing it deselects it (so does clicking
+ * the open group's name). Its name's pencil, or F2, renames it. The dashed "+"
+ * chip after its last channel turns the image tiles into its add list
+ * (`adding`, owned by the tab) and reads "Done" until then. Each line's
  * eye shows or hides all of that group, leaving the others (and the
  * selection) alone.
  */
@@ -107,22 +100,7 @@ function Group(props: Board & { group: ChannelGroup }) {
   const collapse = () => channelActions.clearGroup(group.id);
   const { over, dropProps } = useGroupDrop(group.id);
   const ref = useRef<HTMLLIElement>(null);
-  // A click on the selected name deselects it, unless it was the first half
-  // of a double-click (rename).
-  const deselect = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(
-    () => () => {
-      if (deselect.current) clearTimeout(deselect.current);
-    },
-    [],
-  );
-  const tools = useColorTools();
-  const optimizing = tools.optimizing.has(group.id);
-  const optimizable = isGroupEligibleForPsudoOptimize(
-    group,
-    state.sourceChannels,
-  );
-  const locked = lockedRows(group);
+  const optimizable = canOptimize(group, state.sourceChannels);
   const shown = isGroupShown(state, group);
   const adding = props.adding === group.id;
   const members = groupMembers(state, group);
@@ -149,7 +127,6 @@ function Group(props: Board & { group: ChannelGroup }) {
         tone={toneOf(hex, visible && isChannelPainted(state, m.id))}
         pressed={visible}
         ariaLabel={`${visible ? "Hide" : "Show"} ${m.name}`}
-        title={`${m.name} · ${state.imageLabels.get(m.imageId) ?? ""}`}
         blocked={!visible && !canShowChannel(state, m.id)}
         onClick={() => {
           if (channelActions.toggleRowShown(group.id, m.id) && !m.rgb) {
@@ -163,6 +140,22 @@ function Group(props: Board & { group: ChannelGroup }) {
     );
   };
 
+  // A line's end: remove it from the group, then its "⋯" (a slot kept
+  // empty without one, so every line's trash lines up).
+  const lineActs = (m: Member, more: ReactNode) => (
+    <span className={styles.lineActs}>
+      <PanelIconButton
+        variant="row"
+        title="Remove from group"
+        aria-label={`Remove ${m.name} from ${group.name}`}
+        onClick={() => channelActions.removeFromGroup(group.id, m.id)}
+      >
+        <TrashIcon size={14} />
+      </PanelIconButton>
+      <span className={styles.moreSlot}>{more}</span>
+    </span>
+  );
+
   // Opened: one line per channel, its chip beside its histogram and color.
   const channelLine = (m: Member) => {
     const editing = m.rgb ? null : editorChip(state, m.id, group.id);
@@ -170,33 +163,17 @@ function Group(props: Board & { group: ChannelGroup }) {
       return (
         <div key={m.key} className={styles.chLine}>
           <div className={styles.chLabel}>{chip(m)}</div>
+          {lineActs(m, null)}
         </div>
       );
     }
-    const rowId = editing.groupRowId;
-    // Optimize colors recolors intensity rows only, so masks get no lock.
-    const sc = findChannel(state, m.id);
-    const lockable = Boolean(rowId && sc && isImageChannel(sc));
     return (
       <InlineEditor
         key={m.key}
         chip={editing}
         className={styles.chLine}
         label={chip(m)}
-        actions={
-          <EditorActions
-            chip={editing}
-            state={state}
-            lock={
-              rowId && lockable
-                ? {
-                    locked: locked.has(rowId),
-                    onToggle: () => toggleLock(group.id, rowId),
-                  }
-                : undefined
-            }
-          />
-        }
+        actions={lineActs(m, <EditorActions chip={editing} state={state} />)}
       />
     );
   };
@@ -210,11 +187,7 @@ function Group(props: Board & { group: ChannelGroup }) {
       <button
         type="button"
         className={cx(minervaTheme.focusRing, styles.bare, styles.disclose)}
-        title={
-          open
-            ? "Collapse (deselects it)"
-            : "Expand: select it, every channel with its histogram"
-        }
+        title={open ? "Collapse" : "Expand"}
         aria-label={`${open ? "Collapse" : "Expand"} ${group.name}`}
         aria-expanded={open}
         onClick={open ? collapse : expand}
@@ -241,58 +214,30 @@ function Group(props: Board & { group: ChannelGroup }) {
           }}
         />
       ) : (
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.bare, styles.name)}
-          title={
-            open
-              ? "Click to deselect · double-click or F2 to rename"
-              : `Show ${group.name}`
-          }
-          onClick={(e) => {
-            if (!open) {
-              channelActions.showGroup(group.id);
-              return;
-            }
-            if (e.detail > 1) return;
-            deselect.current = setTimeout(() => {
-              deselect.current = null;
-              channelActions.clearGroup(group.id);
-            }, 250);
-          }}
-          onDoubleClick={() => {
-            if (deselect.current) clearTimeout(deselect.current);
-            deselect.current = null;
-            props.setRenaming(group.id);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "F2") {
-              e.preventDefault();
-              props.setRenaming(group.id);
-            }
-          }}
+        <ScrollName
+          name={group.name}
+          className={styles.nameBox}
+          renameTitle="Rename (F2)"
+          onRename={() => props.setRenaming(group.id)}
         >
-          {group.name}
-        </button>
+          {(text) => (
+            <button
+              type="button"
+              className={cx(minervaTheme.focusRing, styles.bare, styles.name)}
+              onClick={open ? collapse : expand}
+              onKeyDown={(e) => {
+                if (e.key === "F2") {
+                  e.preventDefault();
+                  props.setRenaming(group.id);
+                }
+              }}
+            >
+              {text}
+            </button>
+          )}
+        </ScrollName>
       )}
-      {open ? (
-        <div className={styles.openTools}>
-          <button
-            type="button"
-            className={cx(minervaTheme.focusRing, styles.bare, styles.add)}
-            title={
-              adding
-                ? "Done adding channels"
-                : "Add channels: pick them in the image lists below"
-            }
-            aria-label={`Add channels to ${group.name}`}
-            aria-pressed={adding}
-            onClick={() => props.setAdding(adding ? null : group.id)}
-          >
-            <PlusIcon size={12} />
-          </button>
-        </div>
-      ) : (
+      {open ? null : (
         <ClampedChips
           rows={1}
           className={styles.line}
@@ -319,20 +264,11 @@ function Group(props: Board & { group: ChannelGroup }) {
       <div className={styles.acts}>
         <ChannelVisibilitySwatch
           visible={shown}
-          title={
-            shown ? `Hide all of ${group.name}` : `Show all of ${group.name}`
-          }
+          title={shown ? "Hide all" : "Show all"}
           ariaLabel={`${shown ? "Hide" : "Show"} all of ${group.name}`}
           blocked={!canShowGroup(state, group)}
           disabled={group.channels.length === 0}
           onClick={() => channelActions.setGroupShown(group.id, !shown)}
-        />
-        <GroupMenu
-          name={group.name}
-          optimizable={optimizable}
-          optimizing={optimizing}
-          onOptimize={() => void optimizeGroupColors(group.id)}
-          onRename={() => props.setRenaming(group.id)}
         />
         <PanelIconButton
           variant="row"
@@ -343,14 +279,32 @@ function Group(props: Board & { group: ChannelGroup }) {
         >
           <TrashIcon size={14} />
         </PanelIconButton>
+        {/* The open group's menu: its lines are the panel's chips. */}
+        {open ? (
+          <MoreMenu
+            name={group.name}
+            className={styles.idle}
+            items={[
+              {
+                label: "Optimize colors",
+                disabled: !optimizable,
+                title: optimizable ? undefined : OPTIMIZE_NEEDS,
+                panel: {
+                  label: `Optimize colors for ${group.name}`,
+                  render: (done: () => void) => (
+                    <OptimizePanel group={group} state={state} onDone={done} />
+                  ),
+                },
+              },
+            ]}
+          />
+        ) : (
+          // Its slot stays, so every line's eye and trash line up.
+          <span className={styles.moreSlot} />
+        )}
       </div>
       {open ? (
         <div className={styles.chLines}>
-          {members.length === 0 ? (
-            <div className={styles.chEmpty}>
-              No channels yet: press + and pick them below, or drag them here
-            </div>
-          ) : null}
           {byImage.flatMap(({ id, ms }) => [
             byImage.length > 1 ? (
               <div key={`sep:${id}`} className={styles.chImage}>
@@ -359,145 +313,29 @@ function Group(props: Board & { group: ChannelGroup }) {
             ) : null,
             ...ms.map(channelLine),
           ])}
+          {/* Where the next channel lands: adds from the image tiles. */}
+          <div className={styles.chLine}>
+            <button
+              type="button"
+              className={cx(
+                minervaTheme.focusRing,
+                styles.bare,
+                styles.addChip,
+              )}
+              title={adding ? undefined : "Add channels"}
+              aria-label={
+                adding
+                  ? "Done adding channels"
+                  : `Add channels to ${group.name}`
+              }
+              aria-pressed={adding}
+              onClick={() => props.setAdding(adding ? null : group.id)}
+            >
+              {adding ? "Done" : <PlusIcon size={12} />}
+            </button>
+          </div>
         </div>
       ) : null}
     </li>
-  );
-}
-
-/**
- * A group line's "⋯" menu: Optimize colors (keeps locked rows) and Rename.
- * It opens under the button, or above it when the panel has no room below,
- * and closes on a pick, Escape, a click elsewhere or a scroll.
- */
-function GroupMenu(props: {
-  name: string;
-  optimizable: boolean;
-  optimizing: boolean;
-  onOptimize: () => void;
-  onRename: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const [at, setAt] = useState<{ top: number; left: number } | null>(null);
-  const buttonRef = useRef<HTMLSpanElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const close = (refocus = false) => {
-    setOpen(false);
-    setAt(null);
-    if (refocus) buttonRef.current?.querySelector("button")?.focus();
-  };
-  useClickOutside(open, () => close(), [buttonRef, menuRef]);
-  // Measured before paint: under the button, right edges lined up, or above
-  // it near the window's bottom.
-  useLayoutEffect(() => {
-    if (!open || !buttonRef.current || !menuRef.current) return;
-    setAt(
-      anchoredMenuPosition(
-        buttonRef.current.getBoundingClientRect(),
-        menuRef.current.getBoundingClientRect(),
-        { align: "end" },
-      ),
-    );
-  }, [open]);
-  // Focus its first item once placed (it is hidden until then).
-  const placed = at !== null;
-  useEffect(() => {
-    if (placed) {
-      menuRef.current
-        ?.querySelector<HTMLButtonElement>("button:not(:disabled)")
-        ?.focus();
-    }
-  }, [placed]);
-  useEffect(() => {
-    if (!open) return;
-    const menu = menuRef.current;
-    const onScroll = (e: Event) => {
-      if (e.target instanceof Node && menu?.contains(e.target)) return;
-      setOpen(false);
-      setAt(null);
-    };
-    addEventListener("scroll", onScroll, true);
-    addEventListener("resize", onScroll);
-    return () => {
-      removeEventListener("scroll", onScroll, true);
-      removeEventListener("resize", onScroll);
-    };
-  }, [open]);
-  const pick = (run: () => void) => () => {
-    close();
-    run();
-  };
-  return (
-    <>
-      <span ref={buttonRef} className={styles.moreWrap}>
-        <PanelIconButton
-          variant="row"
-          className={cx(styles.idle, open && styles.held)}
-          title="More"
-          aria-label={`More for ${props.name}`}
-          aria-haspopup="menu"
-          aria-expanded={open}
-          onClick={() => (open ? close() : setOpen(true))}
-        >
-          <MoreIcon aria-hidden />
-        </PanelIconButton>
-      </span>
-      {open
-        ? createPortal(
-            <div
-              ref={menuRef}
-              role="menu"
-              aria-label={`${props.name} actions`}
-              className={cx(minervaTheme.menuFixed, styles.groupMenu)}
-              style={
-                at
-                  ? { top: at.top, left: at.left }
-                  : { top: 0, left: 0, visibility: "hidden" }
-              }
-              onKeyDown={(e) => {
-                if (e.key === "Escape") {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  close(true);
-                } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                  e.preventDefault();
-                  const items = [
-                    ...(menuRef.current?.querySelectorAll<HTMLButtonElement>(
-                      "button:not(:disabled)",
-                    ) ?? []),
-                  ];
-                  const i = items.indexOf(document.activeElement as never);
-                  const step = e.key === "ArrowDown" ? 1 : -1;
-                  items[(i + step + items.length) % items.length]?.focus();
-                }
-              }}
-            >
-              <button
-                type="button"
-                role="menuitem"
-                className={minervaTheme.menuItem}
-                disabled={!props.optimizable || props.optimizing}
-                title={
-                  props.optimizable
-                    ? "Recolor the channels to tell them apart; locked colors stay"
-                    : "Needs at least two image channels"
-                }
-                onClick={pick(props.onOptimize)}
-              >
-                {props.optimizing ? "Optimizing colors…" : "Optimize colors"}
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                className={minervaTheme.menuItem}
-                onClick={pick(props.onRename)}
-              >
-                Rename
-              </button>
-            </div>,
-            document.body,
-          )
-        : null}
-    </>
   );
 }

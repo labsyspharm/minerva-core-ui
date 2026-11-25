@@ -387,7 +387,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         if (cancelled) return;
         console.error("[minerva] jpeg export setup failed", e);
         setExportError(
-          e instanceof Error ? e.message : "Failed to prepare JPEG export",
+          e instanceof Error ? e.message : "Couldn't prepare export.",
         );
       });
     return () => {
@@ -437,11 +437,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
       } catch (e) {
         if (cancelled) return;
         console.error("[minerva] failed to write story bundle sidecars", e);
-        setExportError(
-          e instanceof Error
-            ? e.message
-            : "Failed to write document.json / index.html",
-        );
+        setExportError(e instanceof Error ? e.message : "Couldn't save story.");
       }
     })();
     return () => {
@@ -555,7 +551,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         if (cancelled || abort.signal.aborted) return;
         console.error("[minerva] jpeg-ome-tiff export failed", e);
         setExportError(
-          e instanceof Error ? e.message : "Failed to export OME-TIFF",
+          e instanceof Error ? e.message : "Couldn't export images.",
         );
       }
     })();
@@ -596,7 +592,9 @@ export const ImageExporter = (props: ImageExporterProps) => {
       const failExport = (e: unknown) => {
         if (exportFailed || cancelled) return;
         exportFailed =
-          e instanceof Error ? e : new Error(String(e ?? "JPEG export failed"));
+          e instanceof Error
+            ? e
+            : new Error(String(e ?? "Couldn't export images."));
         abort.abort();
       };
 
@@ -662,11 +660,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         useDocumentStore.getState().setMetadata({ imageSource: nextSource });
       } catch (e) {
         console.error("[minerva] failed to write story bundle sidecars", e);
-        setExportError(
-          e instanceof Error
-            ? e.message
-            : "Failed to write document.json / index.html",
-        );
+        setExportError(e instanceof Error ? e.message : "Couldn't save story.");
         return;
       }
       setProgress({
@@ -679,7 +673,9 @@ export const ImageExporter = (props: ImageExporterProps) => {
     void run().catch((e) => {
       if (cancelled) return;
       console.error("[minerva] jpeg-export failed", e);
-      setExportError(e instanceof Error ? e.message : "JPEG export failed");
+      setExportError(
+        e instanceof Error ? e.message : "Couldn't export images.",
+      );
     });
 
     return () => {
@@ -720,7 +716,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     ratio = 0;
   }
 
-  const percentLabel = `${(ratio * 100).toFixed(3)}%`;
+  const percentLabel = `${Math.floor(ratio * 100)}%`;
   let etaLabel = "";
   if (done) {
     etaLabel = "Done";
@@ -734,7 +730,8 @@ export const ImageExporter = (props: ImageExporterProps) => {
   const skippedNote =
     done && skippedTables.length > 0 ? (
       <div className={styles.exportMessage}>
-        Feature tables not loaded, left out: {skippedTables.join(", ")}
+        Some feature tables weren't loaded and were left out:{" "}
+        {skippedTables.join(", ")}.
       </div>
     ) : null;
 
@@ -743,7 +740,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
       {exportError ? (
         <div className={styles.exportStatus}>
           <div className={styles.exportMessage}>
-            Export failed: {exportError}
+            Couldn't export. {exportError}
           </div>
           <button
             type="button"
@@ -756,9 +753,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
       ) : mode === "remote-url" ? (
         <div className={styles.exportStatus}>
           <div className={styles.exportMessage}>
-            {done
-              ? "Exported document.json + index.html (remote URLs)"
-              : "Writing document.json + index.html…"}
+            {done ? "Story saved." : "Saving story…"}
           </div>
           {skippedNote}
           {done ? (
@@ -773,12 +768,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         </div>
       ) : !exportArmed ? (
         <div className={styles.exportStatus}>
-          <div className={styles.exportMessage}>
-            <div>Export JPEG OME-TIFF</div>
-            <div className={styles.exportHint}>
-              Brightfield: RGB. Fluorescence: cube-root.
-            </div>
-          </div>
+          <div className={styles.exportMessage}>Export images</div>
           <div className={styles.confirmActions}>
             <button
               type="button"
@@ -798,14 +788,12 @@ export const ImageExporter = (props: ImageExporterProps) => {
                       e,
                     );
                     setExportError(
-                      e instanceof Error
-                        ? e.message
-                        : "Failed to write document.json / index.html",
+                      e instanceof Error ? e.message : "Couldn't save story.",
                     );
                   });
                 }}
               >
-                Update document.json only
+                Update story only
               </button>
             ) : null}
             <button

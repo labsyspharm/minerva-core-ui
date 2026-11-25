@@ -801,13 +801,18 @@ export const channelActions = {
   },
 
   /**
-   * Create a group from what is drawn now (so it saves the current view, in
-   * the styles shown) and make it the one being edited. Returns its id.
+   * Create a group from the channels drawn outside any group (so it saves
+   * that view, in the styles shown; empty when there are none), select it
+   * and show only it. Returns its id.
    */
   createGroupFromView(): string {
     const state = getChannelState();
+    // Channels drawn outside any group's rows; those shown by a group stay
+    // with it (a channel shows through one row at a time).
     const ids = state.sourceChannels
-      .filter((sc) => state.paintedIds.has(sc.id))
+      .filter(
+        (sc) => state.paintedIds.has(sc.id) && !isShownViaRow(state, sc.id),
+      )
       .map((sc) => sc.id);
     const unique = [...new Set(ids.flatMap((id) => unitSourceIds(state, id)))];
     const rows = unique.flatMap((id, i) => {
@@ -821,26 +826,9 @@ export const channelActions = {
       name: `Group ${state.groups.length + 1}`,
       channels: rows,
     };
-    const nextGroups = [...state.groups, group];
-    commitGroups(nextGroups);
-    useAppStore.getState().setActiveChannelGroup(group.id);
-    if (rows.length > 0) {
-      // The new group takes over showing its channels.
-      const after = getChannelState();
-      let nextRows = { ...after.groupRowVisibilities };
-      const stack = { ...after.stackVisibilities };
-      for (const row of rows) {
-        const wasShown = isChannelShown(state, row.channelId);
-        nextRows = wasShown
-          ? withGroupRowVisible(nextRows, nextGroups, row.id, true)
-          : { ...nextRows, [row.id]: false };
-        if (wasShown) {
-          stack[row.channelId] = false;
-          delete stack[ownStyleKey(row.channelId)];
-        }
-      }
-      commitVis({ stack, rows: nextRows });
-    }
+    commitGroups([...state.groups, group]);
+    // As if selected: only the new group (its channels, just drawn) shows.
+    channelActions.showGroup(group.id);
     return group.id;
   },
 

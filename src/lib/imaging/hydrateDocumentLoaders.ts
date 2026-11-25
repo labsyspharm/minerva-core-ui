@@ -186,7 +186,7 @@ export async function hydrateDocumentLoaders(
       };
     } catch (e) {
       loaderErrors.push(
-        e instanceof Error ? e.message : `Could not load ${im.basename}`,
+        e instanceof Error ? e.message : `Couldn't load “${im.basename}”.`,
       );
     }
     settle(index, entry);

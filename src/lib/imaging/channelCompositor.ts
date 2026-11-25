@@ -365,8 +365,15 @@ function preservedStackVisibilities(
   return out;
 }
 
+/**
+ * What's on when a story opens with no visibility yet. Without groups, the
+ * first few intensity channels; with groups, those draw what's on screen
+ * and every intensity channel starts off (an ungrouped one on by default
+ * would count as shown, yet without a color it isn't drawn).
+ */
 function freshStackDefaults(
   sourceChannels: Channel[],
+  hasGroups: boolean,
 ): Record<string, boolean> {
   const out: Record<string, boolean> = {};
   let intensitySeen = 0;
@@ -376,7 +383,8 @@ function freshStackDefaults(
       continue;
     }
     if (isImageChannel(sc)) {
-      const show = intensitySeen < DEFAULT_VISIBLE_INTENSITY_CHANNELS;
+      const show =
+        !hasGroups && intensitySeen < DEFAULT_VISIBLE_INTENSITY_CHANNELS;
       out[sc.id] = show;
       if (show) intensitySeen++;
       continue;
@@ -391,10 +399,12 @@ export function applyStackVisibilities(
   sourceChannels: Channel[],
   prev: Record<string, boolean>,
   transition: VisibilityTransition,
+  /** Whether the document has channel groups (see `freshStackDefaults`). */
+  hasGroups: boolean,
 ): Record<string, boolean> {
   switch (transition.kind) {
     case "fresh":
-      return freshStackDefaults(sourceChannels);
+      return freshStackDefaults(sourceChannels, hasGroups);
     case "remove":
       return preservedStackVisibilities(sourceChannels, prev);
     case "appendMask": {
@@ -417,7 +427,7 @@ export function applyStackVisibilities(
       // Visibility is session-only. A restored document can inherit a non-empty
       // map containing only ids from the previously open story.
       if (!sourceChannels.some((sc) => prev[sc.id] !== undefined)) {
-        return freshStackDefaults(sourceChannels);
+        return freshStackDefaults(sourceChannels, hasGroups);
       }
       const out = preservedStackVisibilities(sourceChannels, prev);
       for (const sc of sourceChannels) {
@@ -508,6 +518,7 @@ export function applyVisibilityTransition(
     sourceChannels,
     stackVisibilities,
     useStored ? visibilityKindForMap(stackVisibilities) : transition,
+    channelGroups.length > 0,
   );
   return {
     channelVisibilities,

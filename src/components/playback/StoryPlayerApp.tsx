@@ -81,8 +81,7 @@ export function StoryPlayerApp({
   if (imagesReady && sourceCount === 0) {
     return (
       <div className={styles.status}>
-        No image sources in document.json. Re-export the story from Minerva
-        Author.
+        This story has no images. Export it again from Minerva Author.
       </div>
     );
   }

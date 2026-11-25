@@ -284,7 +284,12 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
     const stackVisibilities =
       Object.keys(channelVisibilities).length > 0
         ? channelVisibilities
-        : applyStackVisibilities(sourceChannels, {}, { kind: "fresh" });
+        : applyStackVisibilities(
+            sourceChannels,
+            {},
+            { kind: "fresh" },
+            docChannelGroups.length > 0,
+          );
     const sc = findSourceChannel(sourceChannels, c.source_uuid);
     if (sc && isRgbDisplayChannel(sc, sourceChannels)) {
       const nextVisible =

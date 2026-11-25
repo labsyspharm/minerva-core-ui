@@ -15,10 +15,7 @@ export function DocumentUndoControls() {
   const canRedo = useCanDocumentRedo();
 
   return (
-    <fieldset
-      className={styles.clusterFieldset}
-      aria-label="Document undo and redo"
-    >
+    <fieldset className={styles.clusterFieldset} aria-label="Undo and redo">
       <PanelIconButton
         onClick={() => documentUndo()}
         disabled={!canUndo}

@@ -70,9 +70,7 @@ export function assertLabelDtype(dtype: string): LabelDtype {
   ) {
     return dtype;
   }
-  throw new Error(
-    `Mask OME-TIFF export requires integer pixels (got ${dtype})`,
-  );
+  throw new Error(`Masks need integer pixel values (got ${dtype}).`);
 }
 
 export type OmePixelsMeta = {

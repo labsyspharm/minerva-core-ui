@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
 import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
-import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { PlusIcon } from "@/components/shared/common/PlusIcon";
+import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import type { UploadSlots } from "@/components/shared/Upload";
 import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
 import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
@@ -111,7 +112,7 @@ export function ImagesTab(props: {
     dockAfter: hasGroups ? (
       <Groups {...shared} folded={groupsFolded} onFold={setGroupsFolded} />
     ) : null,
-    bodyBefore:
+    bodyBefore: (addImage) =>
       state.images.length > 0 ? (
         <>
           <SectionHead
@@ -120,20 +121,20 @@ export function ImagesTab(props: {
             folded={imagesFolded}
             count={state.images.length}
             onToggle={() => setImagesFolded(!imagesFolded)}
-          />
+          >
+            <PanelIconButton
+              variant="row"
+              title="Add image"
+              aria-label="Add image"
+              aria-haspopup="dialog"
+              onClick={(e) => addImage(e.currentTarget)}
+            >
+              <PlusIcon />
+            </PanelIconButton>
+          </SectionHead>
           {addingGroup ? (
             <output className={styles.addingBar}>
-              <span>
-                Adding to <b>{addingGroup.name}</b>: click channels to add or
-                remove
-              </span>
-              <button
-                type="button"
-                className={cx(minervaTheme.focusRing, styles.bare, styles.done)}
-                onClick={() => setAdding(null)}
-              >
-                Done
-              </button>
+              Choose channels for <b>{addingGroup.name}</b>.
             </output>
           ) : null}
         </>
@@ -190,7 +191,7 @@ type Look = ReturnType<typeof imageLooks>[number];
  * is shown, or shows it in its own style (a line under the image), even a
  * member of the selected group (see `channelActions.setChannelShown`). A
  * click never adds a channel to a group: drag it onto the group's line, or
- * use the line's "+".
+ * use the dashed "+" chip at the end of an open group.
  */
 function imageLooks(state: ChannelState, units: Unit[]) {
   const target = state.activeGroup;
@@ -218,7 +219,6 @@ function imageLooks(state: ChannelState, units: Unit[]) {
             : "on";
     return {
       ...u,
-      groups,
       hex: on ? hex : "",
       tone,
       unused: Boolean(target) && !row && groups.length === 0,
@@ -246,7 +246,6 @@ function addLooks(state: ChannelState, units: Unit[], group: ChannelGroup) {
     const tone: ChannelChipTone = !row ? "neutral" : hex ? "on" : "unassigned";
     return {
       ...u,
-      groups,
       hex,
       tone,
       unused: groups.length === 0,
@@ -330,7 +329,6 @@ function ImageChips(
       tone={u.tone}
       pressed={u.pressed}
       ariaLabel={u.label}
-      title={[u.name, ...u.groups].join(" · ")}
       blocked={u.blocked}
       onClick={() => {
         if (clickUnit(props, u, addTo)) setShownNow(u.id);
@@ -357,7 +355,7 @@ function ImageChips(
       >
         {q && looks.length === 0 ? (
           <div data-aux="" className={styles.noMatch}>
-            No match
+            No matches.
           </div>
         ) : null}
         {looks.map((u) => chip(u, cx(u.unused && styles.unused)))}

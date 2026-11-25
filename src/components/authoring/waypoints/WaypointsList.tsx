@@ -46,7 +46,7 @@ const countWaypointAnnotations = (story: Waypoint) =>
   story.shapeIds?.length ?? 0;
 
 const annotationCountLabel = (count: number) =>
-  `${count} ${count === 1 ? "shape" : "shapes"}`;
+  `${count} ${count === 1 ? "annotation" : "annotations"}`;
 
 function channelNamesForGroup(
   group: ChannelGroup,
@@ -567,7 +567,7 @@ const WaypointsList = (props: WaypointsListProps) => {
         canEdit ? (
           <PanelIconButton
             onClick={handleAddWaypoint}
-            title="Add"
+            title="Add waypoint"
             aria-label="Add waypoint"
           >
             <PlusIcon />
@@ -622,8 +622,8 @@ const WaypointsList = (props: WaypointsListProps) => {
                     type="button"
                     className={styles.dragHandle}
                     draggable
-                    title={`Drag ${story.title}`}
-                    aria-label={`Drag ${story.title}`}
+                    title="Reorder"
+                    aria-label={`Reorder ${story.title}`}
                     onDragStart={(e) => handleDragStart(storyId, e)}
                     onDragEnd={handleDragEnd}
                   >
@@ -634,7 +634,7 @@ const WaypointsList = (props: WaypointsListProps) => {
                   <PanelIconButton
                     variant="row"
                     className={styles.rowOpenDetailButton}
-                    title="Open waypoint details"
+                    title="Edit waypoint"
                     onClick={() => openDetailForStoryId(storyId)}
                   >
                     <ChevronIcon direction="right" />
@@ -646,7 +646,7 @@ const WaypointsList = (props: WaypointsListProps) => {
                 <button
                   type="button"
                   className={`${minervaTheme.focusRing} ${styles.rowMainHit}`}
-                  aria-label={`Select waypoint: ${story.title}`}
+                  aria-label={`Select ${story.title}`}
                   onClick={() => activateStoryIndex(index, true)}
                   onDoubleClick={() => openDetailForStoryId(storyId)}
                 >
@@ -699,15 +699,14 @@ const WaypointsList = (props: WaypointsListProps) => {
                     <PanelIconButton
                       variant="row"
                       title="Delete waypoint"
-                      aria-label={`Delete waypoint: ${story.title}`}
+                      aria-label={`Delete ${story.title}`}
                       onClick={() => removeStory(index)}
                     >
-                      <TrashIcon title="Delete" size={14} />
+                      <TrashIcon size={14} />
                     </PanelIconButton>
                   ) : null}
                   <PanelIconButton
                     variant="row"
-                    title="Jump to waypoint view"
                     onClick={() => activateStoryIndex(index)}
                   >
                     <JumpToViewIcon width={14} height={14} aria-hidden />
@@ -717,7 +716,6 @@ const WaypointsList = (props: WaypointsListProps) => {
                   </PanelIconButton>
                   <PanelIconButton
                     variant="row"
-                    title="Update viewport"
                     onClick={(event) => handleOverwriteView(index, event)}
                   >
                     <OverwriteViewIcon width={14} height={14} aria-hidden />
@@ -738,7 +736,6 @@ const WaypointsList = (props: WaypointsListProps) => {
     if (!detailStory) return renderList();
 
     const detailAnnotationCount = countWaypointAnnotations(detailStory);
-    const detailAnnotationText = annotationCountLabel(detailAnnotationCount);
 
     const handleDetailTitleBlur = (
       event: React.FocusEvent<HTMLInputElement>,
@@ -792,7 +789,6 @@ const WaypointsList = (props: WaypointsListProps) => {
             type="button"
             className={`${minervaTheme.focusRing} ${styles.backButton}`}
             onClick={() => setDetailStoryId(null)}
-            title="Back to waypoint list"
           >
             <ChevronIcon direction="left" />
             <span>Back</span>
@@ -1004,7 +1000,6 @@ const WaypointsList = (props: WaypointsListProps) => {
                 type="button"
                 className={`${minervaTheme.focusRing} ${styles.detailCollapsibleHeader}`}
                 aria-expanded={detailAnnotationsExpanded}
-                title={detailAnnotationText}
                 onClick={() => setDetailAnnotationsExpanded((prev) => !prev)}
               >
                 <ChevronIcon className={styles.detailCollapsibleChevron} />

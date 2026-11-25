@@ -288,7 +288,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     if (annotation.text) {
       const textPreview =
         annotation.text.length > 20
-          ? `${annotation.text.substring(0, 20)}...`
+          ? `${annotation.text.substring(0, 20)}…`
           : annotation.text;
       return `${baseLabel}: ${textPreview}`;
     }
@@ -377,7 +377,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     return {
       id: group.id,
       title: group.name,
-      subtitle: `${groupAnnotations.length} shapes`,
+      subtitle: `${groupAnnotations.length} ${groupAnnotations.length === 1 ? "annotation" : "annotations"}`,
       isHidden: groupIsHidden,
       isExpanded: group.isExpanded,
       isActive: selectedGroupId === group.id,
@@ -678,7 +678,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
                   startBrushEdit(annotation.id, "add");
                 }
               }}
-              title="Brush add to polygon"
+              title="Add with brush"
             >
               <AddBrushIcon className={styles.brushEditIcon} />
             </PanelIconButton>
@@ -703,7 +703,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
                   startBrushEdit(annotation.id, "subtract");
                 }
               }}
-              title="Brush subtract from polygon"
+              title="Erase with brush"
             >
               <EraserIcon className={styles.brushEditIcon} />
             </PanelIconButton>
@@ -724,19 +724,15 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     <>
       <PanelIconButton
         onClick={() => createGroup()}
-        title="Add"
-        aria-label="Add group"
+        title="Add annotation group"
+        aria-label="Add annotation group"
       >
         <FolderIcon />
       </PanelIconButton>
       <PanelIconButton
         onClick={handleHeaderEditTextClick}
         disabled={headerEditTextDisabled}
-        title={
-          headerEditTextDisabled
-            ? "Select an annotation to edit text"
-            : "Edit text — selected annotation"
-        }
+        title="Edit text"
       >
         <CursorIcon />
       </PanelIconButton>
@@ -745,12 +741,11 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
         disabled={headerColorDisabled}
         title={
           layerColorLocked
-            ? "Color is fixed for arrows and text shapes"
-            : headerColorDisabled
-              ? "Select a layer or group to change color"
-              : shapes.some((a) => a.id === selectedLayerId)
-                ? "Color — selected annotation"
-                : "Color — global (group selected)"
+            ? "Color locked"
+            : headerColorDisabled ||
+                shapes.some((a) => a.id === selectedLayerId)
+              ? "Color"
+              : "New annotation color"
         }
       >
         <AnnotationColorIcon />
@@ -759,11 +754,11 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
         onClick={handleHeaderDeleteClick}
         disabled={!selectedGroupId && selectedShapeIds.length === 0}
         title={
-          selectedGroupId || selectedShapeIds.length > 0
-            ? selectedShapeIds.length > 1
-              ? "Delete selected shapes"
-              : "Delete selected layer or group"
-            : "Select a layer or group to delete"
+          selectedGroupId
+            ? "Delete annotation group"
+            : selectedShapeIds.length > 1
+              ? "Delete annotations"
+              : "Delete annotation"
         }
       >
         <TrashIcon />
@@ -788,9 +783,9 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
           className={className}
           variant={itemListVariant}
           items={allItems}
-          title="Layers"
+          title="Annotations"
           noHeader={hasUnifiedToolbar}
-          emptyMessage="No layers yet"
+          emptyMessage="No annotations yet"
           onItemClick={handleItemClick}
           onToggleVisibility={handleToggleVisibility}
           onItemDoubleClick={handleItemDoubleClick}
@@ -818,14 +813,14 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
       {/* Text Edit Modal */}
       {editingTextId && (
         <TextEditPanel
-          title={editingIsShape ? "Edit Shape Label" : "Edit Text Shape"}
+          title={editingIsShape ? "Edit label" : "Edit text"}
           textValue={editTextValue}
           fontSize={editFontSize}
           onTextChange={setEditTextValue}
           onFontSizeChange={setEditFontSize}
           onSubmit={handleSubmitTextEdit}
           onCancel={handleCancelTextEdit}
-          submitButtonText={editingIsShape ? "Update Label" : "Update Text"}
+          submitButtonText={editingIsShape ? "Update label" : "Update text"}
           allowEmpty={editingIsShape} // Allow empty text for shapes (to remove labels)
         />
       )}
@@ -833,7 +828,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
       {/* Name (label) Edit Modal */}
       {editingLabelId && (
         <TextEditPanel
-          title="Rename Shape"
+          title="Rename annotation"
           textValue={editLabelValue}
           onTextChange={setEditLabelValue}
           onSubmit={handleSubmitLabelEdit}
@@ -841,7 +836,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
           submitButtonText="Save"
           showFontSize={false}
           singleLine
-          placeholder="Enter layer name"
+          placeholder="Name"
         />
       )}
     </div>

@@ -1,6 +1,15 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  useRef,
+} from "react";
 import { CursorHint } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import {
+  revealName,
+  scrollNameStyles as scroll,
+} from "@/components/shared/ScrollName";
 import { VIEWER_INTENSITY_LIMIT_HINT } from "@/lib/imaging/channelKind";
 import styles from "./ChannelChip.module.css";
 
@@ -28,6 +37,13 @@ function inkOnHex(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 110 ? "#000" : "#fff";
 }
 
+/** A chip's color variables (`--ch` and its label ink); none without one. */
+function chipColorStyle(hex?: string): CSSProperties | undefined {
+  return hex
+    ? ({ "--ch": `#${hex}`, "--ch-ink": inkOnHex(hex) } as CSSProperties)
+    : undefined;
+}
+
 const TONE_CLASS: Record<ChannelChipTone, string> = {
   on: styles.on,
   faded: styles.faded,
@@ -44,21 +60,33 @@ export function ChannelChip(props: {
   tone: ChannelChipTone;
   pressed: boolean;
   ariaLabel: string;
-  title?: string;
   /** Turning on would pass the viewer's channel cap. */
   blocked?: boolean;
   onClick?: () => void;
   /** Keys on the chip's button (e.g. F2 to rename). */
   onKeyDown?: (e: KeyboardEvent<HTMLButtonElement>) => void;
-  /** Overlaid at the right edge, e.g. the Images tab's editor chevron. */
+  /**
+   * Shown at the chip's right edge on hover or focus (e.g. a rename pencil);
+   * the name then scrolls, within the space left, to show its end.
+   */
   trailing?: ReactNode;
 }) {
-  const { hex, tone, blocked } = props;
-  const style = hex
-    ? ({ "--ch": `#${hex}`, "--ch-ink": inkOnHex(hex) } as CSSProperties)
-    : undefined;
+  const { hex, tone, blocked, trailing } = props;
+  const textRef = useRef<HTMLSpanElement>(null);
+  const reveal = (e: { currentTarget: HTMLDivElement }) =>
+    revealName(e.currentTarget, textRef.current);
   return (
-    <div className={`${styles.cell} ${TONE_CLASS[tone]}`} style={style}>
+    // biome-ignore lint/a11y/noStaticElementInteractions: hover only measures the name for scrolling; the button is the control.
+    <div
+      className={[
+        styles.cell,
+        TONE_CLASS[tone],
+        trailing ? `${styles.scrolls} ${scroll.host}` : "",
+      ].join(" ")}
+      style={chipColorStyle(hex)}
+      onPointerEnter={trailing ? reveal : undefined}
+      onFocus={trailing ? reveal : undefined}
+    >
       <CursorHint
         enabled={Boolean(blocked)}
         label={VIEWER_INTENSITY_LIMIT_HINT}
@@ -67,7 +95,6 @@ export function ChannelChip(props: {
         <button
           type="button"
           className={`${minervaTheme.focusRing} ${styles.button}`}
-          title={props.title}
           aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
           aria-pressed={props.pressed}
           aria-disabled={blocked || undefined}
@@ -77,12 +104,36 @@ export function ChannelChip(props: {
             props.onClick?.();
           }}
         >
-          {props.name}
+          {trailing ? (
+            <span ref={textRef} className={scroll.text}>
+              {props.name}
+            </span>
+          ) : (
+            props.name
+          )}
         </button>
       </CursorHint>
-      {props.trailing}
+      {trailing ? (
+        <span className={`${scroll.trailing} ${styles.trailing}`}>
+          {trailing}
+        </span>
+      ) : null}
     </div>
   );
 }
 
-export const channelChipStyles = styles;
+/** A chip's face alone, not a control (e.g. inside a row that is one). */
+export function ChipFace(props: {
+  name: string;
+  hex?: string;
+  tone: ChannelChipTone;
+}) {
+  return (
+    <span
+      className={`${styles.cell} ${TONE_CLASS[props.tone]}`}
+      style={chipColorStyle(props.hex)}
+    >
+      <span className={styles.button}>{props.name}</span>
+    </span>
+  );
+}

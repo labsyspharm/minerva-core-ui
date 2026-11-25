@@ -1,34 +1,29 @@
 /**
  * Color tools for the Images tab: per-group color locks, Optimize colors
- * (recolor a group's unlocked channels so they stay distinct) and Fit
- * contrast (re-fit one channel's automatic contrast). Locks and busy state
- * are session-only; a fit's busy state is the GMM scheduler's own.
+ * (recolor a group's unlocked channels so they stay distinct) and Reset to
+ * auto limits (the channel's fitted range). Locks and busy state are
+ * session-only.
  */
 import { useSyncExternalStore } from "react";
-import {
-  isGmmEligible,
-  isImageChannel,
-  isRgbDisplayChannel,
-} from "@/lib/imaging/channelKind";
-import {
-  getGmmPendingIds,
-  refitGmm,
-  subscribeGmmFit,
-} from "@/lib/imaging/gmmScheduler";
+import { writeContrastRange } from "@/components/shared/channel/ChannelContrastEditor";
+import { isImageChannel, isRgbDisplayChannel } from "@/lib/imaging/channelKind";
+import { ensureGmm } from "@/lib/imaging/gmmScheduler";
 import {
   applyOptimizedColorsToChannelGroup,
-  isGroupEligibleForPsudoOptimize,
   optimizeChannelGroupWithLocks,
   setStackPalettePendingMany,
 } from "@/lib/imaging/psudoPalette";
 import { useAppStore } from "@/lib/stores/appStore";
-import type { Channel, ChannelGroup } from "@/lib/stores/documentStore";
+import type {
+  Channel,
+  ChannelGroup,
+  ChannelGroupChannel,
+} from "@/lib/stores/documentStore";
 import {
   findSourceChannel,
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
-import { applySourceChannelRange } from "@/lib/stores/storeUtils";
 
 type ToolState = {
   /** Locked row ids, per group. */
@@ -78,12 +73,18 @@ export function lockedRows(group: ChannelGroup): ReadonlySet<string> {
 }
 
 export function toggleLock(groupId: string, rowId: string) {
+  setLock(groupId, rowId, !tools.locks.get(groupId)?.has(rowId));
+}
+
+/** A color picked by hand: Optimize colors keeps it. */
+export function lockRow(groupId: string, rowId: string) {
+  setLock(groupId, rowId, true);
+}
+
+function setLock(groupId: string, rowId: string, on: boolean) {
+  if (Boolean(tools.locks.get(groupId)?.has(rowId)) === on) return;
   const locks = new Map(tools.locks);
-  const set = withId(
-    locks.get(groupId) ?? NO_LOCKS,
-    rowId,
-    !locks.get(groupId)?.has(rowId),
-  );
+  const set = withId(locks.get(groupId) ?? NO_LOCKS, rowId, on);
   if (set.size) locks.set(groupId, set);
   else locks.delete(groupId);
   update({ locks });
@@ -95,22 +96,38 @@ function sourceChannels(): Channel[] {
   );
 }
 
-/** Image channels whose swatches wait on the optimizer (not locked, not H&E or masks). */
+/** The rows Optimize colors recolors: intensity channels, not H&E or masks. */
+export function recolorableRows(
+  group: ChannelGroup,
+  channels: Channel[],
+): ChannelGroupChannel[] {
+  return group.channels.filter((gc) => {
+    const sc = findSourceChannel(channels, gc.channelId);
+    return Boolean(
+      sc &&
+        isImageChannel(sc) &&
+        sc.samples !== 3 &&
+        !isRgbDisplayChannel(sc, channels),
+    );
+  });
+}
+
+/** Optimize colors needs two rows to tell apart. */
+export const OPTIMIZE_NEEDS = "Needs at least two image channels";
+
+export function canOptimize(group: ChannelGroup, channels: Channel[]): boolean {
+  return recolorableRows(group, channels).length >= 2;
+}
+
+/** Channels whose swatches wait on the optimizer: recolorable, not locked. */
 function pendingIds(
   group: ChannelGroup,
   channels: Channel[],
   locked: ReadonlySet<string>,
 ): string[] {
-  return group.channels.flatMap((gc) => {
-    if (locked.has(gc.id)) return [];
-    const sc = findSourceChannel(channels, gc.channelId);
-    return sc &&
-      isImageChannel(sc) &&
-      sc.samples !== 3 &&
-      !isRgbDisplayChannel(sc, channels)
-      ? [sc.id]
-      : [];
-  });
+  return recolorableRows(group, channels)
+    .filter((gc) => !locked.has(gc.id))
+    .map((gc) => gc.channelId);
 }
 
 /**
@@ -126,7 +143,7 @@ export async function optimizeGroupColors(
     .getState()
     .channelGroups.find((g) => g.id === groupId);
   const channels = sourceChannels();
-  if (!group || !isGroupEligibleForPsudoOptimize(group, channels)) return;
+  if (!group || !canOptimize(group, channels)) return;
   const keep = locked ?? lockedRows(group);
   const pending = pendingIds(group, channels, keep);
   update({ optimizing: withId(tools.optimizing, groupId, true) });
@@ -148,53 +165,18 @@ export async function optimizeGroupColors(
   }
 }
 
-/** Contrast can be fit where the GMM fit applies (intensity, not 8-bit or H&E). */
-export function canFitContrast(sourceId: string, channels: Channel[]): boolean {
-  const sc = findSourceChannel(channels, sourceId);
-  return Boolean(sc && isGmmEligible(sc, channels));
-}
-
-/** Whether a contrast fit for this channel is running (any caller's). */
-export function useFitting(sourceId: string): boolean {
-  return useSyncExternalStore(subscribeGmmFit, getGmmPendingIds).includes(
-    sourceId,
-  );
-}
-
 /**
- * Re-fit a channel's automatic contrast and apply it to the style being
- * edited: the row `rowId`, or (none) the channel's own style.
+ * Set the style being edited back to the channel's fitted contrast: a
+ * group's row, or (none) the channel's own style. A channel not fitted yet
+ * (rows loaded with a story skip the automatic fit) is fitted first.
  */
-export async function fitContrast(sourceId: string, rowId?: string) {
-  if (getGmmPendingIds().includes(sourceId)) return;
-  if (!canFitContrast(sourceId, sourceChannels())) return;
-  useAppStore.getState().clearChannelRendering();
-  try {
-    const limits = await refitGmm(sourceId);
-    if (!limits) return;
-    const doc = useDocumentStore.getState();
-    if (rowId) {
-      doc.setChannelGroups(
-        doc.channelGroups.map((g) => ({
-          ...g,
-          channels: g.channels.map((gc) =>
-            gc.id === rowId
-              ? { ...gc, lowerLimit: limits.lower, upperLimit: limits.upper }
-              : gc,
-          ),
-        })),
-      );
-    } else {
-      doc.setImages(
-        applySourceChannelRange(
-          doc.images,
-          sourceId,
-          limits.lower,
-          limits.upper,
-        ),
-      );
-    }
-  } catch {
-    // Contrast stays as it was.
-  }
+export async function resetContrastToAuto(
+  sourceId: string,
+  row?: { groupId: string; rowId: string },
+) {
+  const fit =
+    findSourceChannel(sourceChannels(), sourceId)?.gmmContrastLimits ??
+    (await ensureGmm([sourceId])).get(sourceId);
+  if (!fit || !(fit.upper > fit.lower)) return;
+  writeContrastRange(row ?? { sourceId }, fit.lower, fit.upper);
 }

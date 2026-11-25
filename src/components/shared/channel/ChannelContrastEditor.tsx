@@ -10,7 +10,7 @@ import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import {
   applyGroupChannelRange,
-  applySourceChannelRange,
+  patchSourceChannelOnImages,
 } from "@/lib/stores/storeUtils";
 import styles from "./ChannelContrastEditor.module.css";
 
@@ -223,10 +223,38 @@ export function contrastEditorPropsForGroupRow(
   };
 }
 
-export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
-  const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
-  const setImages = useDocumentStore((s) => s.setImages);
+/**
+ * Write contrast limits: a group's row, or a channel's own style (its fitted
+ * range stays, for Reset to auto limits). Ends any in-flight drag preview.
+ */
+export function writeContrastRange(
+  target: { groupId: string; rowId: string } | { sourceId: string },
+  lower: number,
+  upper: number,
+) {
+  // Read at write time: a drag's closures can be stale by then.
+  const doc = useDocumentStore.getState();
+  if ("rowId" in target) {
+    doc.setChannelGroups(
+      applyGroupChannelRange(doc.channelGroups, {
+        LowerRange: lower,
+        UpperRange: upper,
+        group_uuid: target.groupId,
+        channel_uuid: target.rowId,
+      }),
+    );
+  } else {
+    doc.setImages(
+      patchSourceChannelOnImages(doc.images, target.sourceId, {
+        lowerLimit: lower,
+        upperLimit: upper,
+      }),
+    );
+  }
+  useAppStore.getState().clearChannelRendering();
+}
 
+export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
   const dist = props.distribution ?? EMPTY_DIST;
 
   const [expanded, setExpanded] = React.useState(false);
@@ -322,25 +350,13 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
       return;
     }
     lastCommittedRangeRef.current = [lo, hi];
-    // Read document slices at commit time — avoid stale closures from drag start.
-    const doc = useDocumentStore.getState();
-    if (props.groupId) {
-      setChannelGroups(
-        applyGroupChannelRange(doc.channelGroups, {
-          LowerRange: lo,
-          UpperRange: hi,
-          group_uuid: props.groupId,
-          channel_uuid: props.channelId,
-        }),
-      );
-    } else {
-      // Keep gmmContrastLimits in sync: stack/ungrouped display uses
-      // effectiveSourceLimits → gmm when present.
-      setImages(
-        applySourceChannelRange(doc.images, props.sourceChannelId, lo, hi),
-      );
-    }
-    useAppStore.getState().clearChannelRendering();
+    writeContrastRange(
+      props.groupId
+        ? { groupId: props.groupId, rowId: props.channelId }
+        : { sourceId: props.sourceChannelId },
+      lo,
+      hi,
+    );
   };
 
   React.useEffect(() => {
@@ -606,7 +622,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
             className={`${styles.histogramLoading}${
               props.histogramLoading ? ` ${styles.histogramLoadingVisible}` : ""
             }`}
-            title="Loading histogram"
+            title="Loading histogram…"
           >
             <div className={minervaTheme.spinnerSm} />
           </div>

@@ -221,13 +221,13 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
     <>
       <PanelIconButton
         disabled={layersPanelSelectedShapeIds.length === 0}
-        title="Copy selected shapes to the clipboard"
+        title="Copy annotations"
         onClick={() => void copySelectedWaypointShapes()}
       >
         <CopyAnnotationsIcon />
       </PanelIconButton>
       <PanelIconButton
-        title="Paste shapes from the clipboard"
+        title="Paste annotations"
         onClick={() => void pasteWaypointShapesFromClipboard()}
       >
         <PasteAnnotationsIcon />
@@ -243,7 +243,7 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
     <>
       <PanelIconButton
         active={activeTool === TOOLS.MOVE}
-        title="Move Tool"
+        title="Move"
         onClick={() => handleToolChangeLocal(TOOLS.MOVE)}
       >
         <MoveIcon />
@@ -260,7 +260,7 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
           {
             id: TOOLS.LASSO,
             icon: <PolygonIcon />,
-            title: "Lasso Polygon",
+            title: "Lasso",
           },
         ]}
         activeTool={activeTool}
@@ -291,7 +291,7 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
 
       <PanelIconButton
         active={activeTool === TOOLS.TEXT}
-        title="Text Tool"
+        title="Text"
         onClick={() => handleToolChangeLocal(TOOLS.TEXT)}
       >
         <TextIcon />
@@ -299,7 +299,7 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
 
       <PanelIconButton
         active={activeTool === TOOLS.POINT}
-        title="Point Tool"
+        title="Point"
         onClick={() => handleToolChangeLocal(TOOLS.POINT)}
       >
         <PointIcon />
@@ -307,7 +307,7 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
 
       <PanelIconButton
         active={activeTool === TOOLS.MAGIC_WAND}
-        title="Magic Wand"
+        title="Magic wand"
         onClick={() => handleToolChangeLocal(TOOLS.MAGIC_WAND)}
       >
         <MagicWandIcon />

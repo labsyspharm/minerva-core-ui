@@ -33,6 +33,8 @@ import { validateDocumentData } from "@/lib/stores/validateDocument";
 import { fetchStoryDocument } from "@/lib/story/loadStoryDocument";
 import { withPortableJpegSources } from "./storyBundle";
 
+const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
+
 export { jpegSourceNeedsLocalRoot };
 
 const STORY_ROOT_HANDLE_SUFFIX = ":storyRoot";
@@ -202,7 +204,7 @@ async function assertPyramidFoldersExist(
   const missing = [...needed].filter((name) => !existing.has(name));
   if (missing.length > 0) {
     throw new Error(
-      "Missing JPEG pyramid folders. Pick the folder created by Export (document.json plus channel directories).",
+      "Couldn't find the story's image folders. Choose the folder the story was exported to.",
     );
   }
 }
@@ -215,14 +217,18 @@ async function readDocumentJson(
     fh = await root.getFileHandle("document.json");
   } catch (e) {
     if (e instanceof DOMException && e.name === "NotFoundError") {
-      throw new Error("Pick the export folder that contains document.json.");
+      throw new Error(
+        "Couldn't find document.json. Choose the folder the story was exported to.",
+      );
     }
     throw e;
   }
   const file = await fh.getFile();
   const raw = JSON.parse(await file.text()) as unknown;
   if (!looksLikeStoryJson(raw)) {
-    throw new Error("document.json is not a Minerva story.");
+    throw new Error(
+      "Couldn't import story. This document.json isn't a Minerva story.",
+    );
   }
   return validateDocumentData(raw);
 }
@@ -247,7 +253,7 @@ async function persistImportedStory(
   root?: FileSystemDirectoryHandle,
 ): Promise<string> {
   const title =
-    data.metadata.title?.trim() || titleFallback || "Imported Story";
+    data.metadata.title?.trim() || titleFallback || "Imported story";
   const hasLocalSources = data.images.some((im) => im.source?.kind === "local");
   const imagesBase = portableImportImages(data);
   const rec = await createStoryRecord(title);
@@ -362,11 +368,13 @@ function looksLikeStoryJson(raw: unknown): boolean {
 export async function importStoryJsonFile(file: File): Promise<string> {
   const raw = JSON.parse(await file.text()) as unknown;
   if (!looksLikeStoryJson(raw)) {
-    throw new Error(`${file.name} is not a Minerva story.`);
+    throw new Error(
+      `Couldn't import story. “${file.name}” isn't a Minerva story.`,
+    );
   }
   const data = validateDocumentData(raw);
   const base = file.name.replace(/\.json$/i, "").trim();
-  const fallback = /^(document|story)$/i.test(base) ? "Imported Story" : base;
+  const fallback = /^(document|story)$/i.test(base) ? "Imported story" : base;
   return persistImportedStory(data, fallback);
 }
 
@@ -428,9 +436,7 @@ export async function importStoryFromUrl(documentUrl: string): Promise<string> {
  */
 export async function importStoryFolderFromPicker(): Promise<string> {
   if (!hasDirectoryPickerAccess()) {
-    throw new Error(
-      "Importing a story folder needs the File System Access API (Chrome or Edge).",
-    );
+    throw new Error(NO_FOLDER_ACCESS);
   }
   const root = await window.showDirectoryPicker({
     id: "minerva-story-import",
@@ -445,9 +451,7 @@ export async function reconnectStoryRootFromPicker(
   storyId: string,
 ): Promise<FileSystemDirectoryHandle> {
   if (!hasDirectoryPickerAccess()) {
-    throw new Error(
-      "Reconnecting a story folder needs the File System Access API (Chrome or Edge).",
-    );
+    throw new Error(NO_FOLDER_ACCESS);
   }
   const root = await window.showDirectoryPicker({
     id: "minerva-story-import",

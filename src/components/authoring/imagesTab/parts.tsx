@@ -10,17 +10,16 @@ import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNa
 import {
   ChannelChip,
   type ChannelChipTone,
-  channelChipStyles,
 } from "@/components/shared/channel/ChannelChip";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
-import LockIcon from "@/components/shared/icons/lock.svg?react";
-import LockOpenIcon from "@/components/shared/icons/lock-open.svg?react";
-import PencilIcon from "@/components/shared/icons/pencil.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { RenamePencil } from "@/components/shared/ScrollName";
+import { isGmmEligible } from "@/lib/imaging/channelKind";
 import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
-import { canFitContrast, fitContrast, useFitting } from "./colorTools";
-import type { ChannelState } from "./kit";
+import { lockRow, resetContrastToAuto } from "./colorTools";
+import { type ChannelState, findChannel } from "./kit";
+import { MoreMenu } from "./MoreMenu";
 import styles from "./Split.module.css";
 import { cx, dragSource } from "./units";
 
@@ -43,7 +42,7 @@ export function SectionHead(props: {
 }) {
   return (
     <div className={cx(styles.head, props.className)}>
-      <h2 className={channelChipStyles.label}>
+      <h2 className={styles.sectionLabel}>
         <button
           type="button"
           className={cx(minervaTheme.focusRing, styles.bare, styles.fold)}
@@ -64,9 +63,9 @@ export function SectionHead(props: {
 
 /**
  * One channel chip, as group lines and image tiles draw it: draggable onto
- * any group (from `fromGroupId`, if in one). With `onRename`, a pencil shows
- * at its end on hover or focus (F2 too) and opens a rename box laid over its
- * line, wider than the chip. (A double-click's two clicks toggle it there and back.)
+ * any group (from `fromGroupId`, if in one). With `onRename`, a pencil takes
+ * its right edge on hover or focus (the name scrolling to show its end) and,
+ * like F2, opens a rename box laid over its line, wider than the chip.
  */
 export function UnitChip(props: {
   id: string;
@@ -77,7 +76,6 @@ export function UnitChip(props: {
   tone: ChannelChipTone;
   pressed: boolean;
   ariaLabel: string;
-  title: string;
   blocked: boolean;
   onClick: () => void;
   /** The new name, from a rename in place. */
@@ -108,6 +106,7 @@ export function UnitChip(props: {
     const width = Math.max(chip.width, Math.min(192, line.width));
     setBox({ width, left: Math.min(0, line.right - chip.left - width) });
   }, [renaming]);
+
   return (
     <div
       ref={ref}
@@ -121,7 +120,6 @@ export function UnitChip(props: {
         tone={props.tone}
         pressed={props.pressed}
         ariaLabel={props.ariaLabel}
-        title={props.title}
         blocked={props.blocked}
         onClick={props.onClick}
         onKeyDown={(e) => {
@@ -132,19 +130,11 @@ export function UnitChip(props: {
         }}
         trailing={
           rename && !renaming ? (
-            <button
-              type="button"
-              className={cx(
-                minervaTheme.focusRing,
-                channelChipStyles.trailing,
-                styles.pencil,
-              )}
-              title={`Rename ${props.name}`}
-              aria-label={`Rename ${props.name}`}
+            <RenamePencil
+              name={props.name}
+              title="Rename (F2)"
               onClick={() => setRenaming(true)}
-            >
-              <PencilIcon aria-hidden />
-            </button>
+            />
           ) : null
         }
       />
@@ -201,61 +191,47 @@ export function InlineEditor(props: {
         look="compact"
         actions={props.actions}
         label={props.label}
+        onGroupColorPicked={lockRow}
       />
     </div>
   );
 }
 
 /**
- * The editor's end: Fit contrast (when contrast is editable here) for the
- * style `chip` edits, and, for a group's intensity row, its color lock
- * (Optimize colors leaves locked rows alone).
+ * The editor's end: a "⋯" menu (when contrast is editable here) whose Reset
+ * to auto limits sets the style `chip` edits to the channel's fitted range.
  */
 export function EditorActions(props: {
   chip: ImageChannelChip;
   state: ChannelState;
-  lock?: { locked: boolean; onToggle: () => void };
 }) {
-  const { chip } = props;
+  const { chip, state } = props;
   const nav = useAuthorChannelNav();
-  const busy = useFitting(chip.sourceId);
-  const fit =
-    nav?.contrastEditable !== false &&
-    canFitContrast(chip.sourceId, props.state.sourceChannels);
+  // Where the GMM fit applies: intensity, not 8-bit or H&E.
+  const sc = findChannel(state, chip.sourceId);
+  if (
+    nav?.contrastEditable === false ||
+    !sc ||
+    !isGmmEligible(sc, state.sourceChannels)
+  ) {
+    return null;
+  }
+  const { groupId, groupRowId: rowId } = chip;
   return (
-    <>
-      {fit ? (
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.bare, styles.textAction)}
-          title="Fit contrast to this channel's histogram"
-          aria-busy={busy || undefined}
-          disabled={busy}
-          onClick={() => void fitContrast(chip.sourceId, chip.groupRowId)}
-        >
-          {busy ? "Fitting…" : "Fit"}
-        </button>
-      ) : null}
-      {props.lock ? (
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.bare, styles.lock)}
-          title={
-            props.lock.locked
-              ? "Color locked: Optimize colors keeps it"
-              : "Lock color: Optimize colors keeps it"
-          }
-          aria-label={props.lock.locked ? "Unlock color" : "Lock color"}
-          aria-pressed={props.lock.locked}
-          onClick={props.lock.onToggle}
-        >
-          {props.lock.locked ? (
-            <LockIcon aria-hidden />
-          ) : (
-            <LockOpenIcon aria-hidden />
-          )}
-        </button>
-      ) : null}
-    </>
+    <MoreMenu
+      name={sc.name}
+      items={[
+        {
+          label: "Reset to auto limits",
+          // Not fitted yet (rows loaded with a story skip the automatic
+          // fit): the pick fits it first.
+          onSelect: () =>
+            void resetContrastToAuto(
+              sc.id,
+              groupId && rowId ? { groupId, rowId } : undefined,
+            ),
+        },
+      ]}
+    />
   );
 }

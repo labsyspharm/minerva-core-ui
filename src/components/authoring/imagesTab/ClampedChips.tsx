@@ -96,7 +96,7 @@ export function ClampedChips(props: {
     };
     measure();
     // Measure again when the box or any chip changes size (the web font
-    // arriving, a chip gaining or losing its edit chevron, a line wrapping).
+    // arriving, a line wrapping).
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     for (const c of el.querySelectorAll(":scope > div")) ro.observe(c);

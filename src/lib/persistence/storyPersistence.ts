@@ -7,7 +7,8 @@ import { storyDb } from "./db";
 import type { StoryRecord, StorySummary } from "./types";
 import { SETTINGS_ACTIVE_STORY_KEY } from "./types";
 
-const UNTITLED = "Untitled Story";
+/** A story's title until it's given one. */
+export const UNTITLED_STORY = "Untitled story";
 
 /**
  * Which story to load on startup: Dexie global active id (shared across tabs),
@@ -32,12 +33,12 @@ export function isBlankOrUntitledStoryTitle(
   title: string | undefined | null,
 ): boolean {
   const t = title?.trim() ?? "";
-  return t.length === 0 || t.toLowerCase() === UNTITLED.toLowerCase();
+  return t.length === 0 || t.toLowerCase() === UNTITLED_STORY.toLowerCase();
 }
 
 export function deriveTitle(data: DocumentData): string {
   const t = data.metadata?.title?.trim();
-  return t && t.length > 0 ? t : UNTITLED;
+  return t && t.length > 0 ? t : UNTITLED_STORY;
 }
 
 /** Listing preview: first non-empty `waypoint.thumbnail` (any row), not only index 0. */

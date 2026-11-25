@@ -45,13 +45,16 @@ type ChannelColorTarget =
   | { scope: "source"; sourceId: string }
   | { scope: "group"; groupId: string; rowId: string };
 
-function commitChannelColorTarget(target: ChannelColorTarget | null) {
-  if (!target) return;
+/** Writes a picked color to the document; true when there was one. */
+function commitChannelColorTarget(target: ChannelColorTarget | null): boolean {
+  if (!target) return false;
+  let picked = false;
   const live = useAppStore.getState().channelRendering;
   const doc = useDocumentStore.getState();
   if (target.scope === "source") {
     const colorLive = renderingForSource(live, target.sourceId, "color");
     if (colorLive) {
+      picked = true;
       doc.setImages(
         patchSourceChannelOnImages(doc.images, target.sourceId, {
           color: { r: colorLive.r, g: colorLive.g, b: colorLive.b },
@@ -66,6 +69,7 @@ function commitChannelColorTarget(target: ChannelColorTarget | null) {
       ? renderingForSource(live, groupRow.channelId, "color")
       : null;
     if (colorLive) {
+      picked = true;
       doc.setChannelGroups(
         doc.channelGroups.map((g) =>
           g.id !== target.groupId
@@ -90,6 +94,7 @@ function commitChannelColorTarget(target: ChannelColorTarget | null) {
     }
   }
   useAppStore.getState().clearChannelRendering();
+  return picked;
 }
 
 function hexForColorTarget(
@@ -143,9 +148,12 @@ function previewLiveColor(target: ChannelColorTarget, hex: string) {
 function ChannelColorPicker(props: {
   target: ChannelColorTarget | null;
   position: { top: number; left: number } | null;
+  commit: (target: ChannelColorTarget | null) => void;
   onDismiss: () => void;
 }) {
   const { target, position, onDismiss } = props;
+  const commitRef = React.useRef(props.commit);
+  commitRef.current = props.commit;
   const images = useDocumentStore((s) => s.images);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const channelRendering = useAppStore((s) => s.channelRendering);
@@ -162,13 +170,13 @@ function ChannelColorPicker(props: {
 
   React.useEffect(
     () => () => {
-      commitChannelColorTarget(targetRef.current);
+      commitRef.current(targetRef.current);
     },
     [],
   );
 
   const close = () => {
-    commitChannelColorTarget(target);
+    props.commit(target);
     targetRef.current = null;
     onDismiss();
   };
@@ -192,10 +200,12 @@ export function ChannelEditor(props: {
   chip: ImageChannelChip;
   /** See `ChannelRow`'s `look`. */
   look?: "inline" | "compact";
-  /** Extra controls at the row's end (e.g. Fit contrast, a color lock). */
+  /** Extra controls at the row's end (e.g. a "⋯" with Reset to auto limits). */
   actions?: React.ReactNode;
   /** Shown in place of the editable name; see `ChannelRow`'s `label`. */
   label?: React.ReactNode;
+  /** A color was picked for a group's row (e.g. to lock it). */
+  onGroupColorPicked?: (groupId: string, rowId: string) => void;
 }) {
   const { chip } = props;
   const nav = useAuthorChannelNav();
@@ -300,8 +310,14 @@ export function ChannelEditor(props: {
     setImagesAndChannelGroups(nextImages, nextGroups);
   };
 
+  const commitColor = (target: ChannelColorTarget | null) => {
+    if (commitChannelColorTarget(target) && target?.scope === "group") {
+      props.onGroupColorPicked?.(target.groupId, target.rowId);
+    }
+  };
+
   const openColor = (el: HTMLButtonElement) => {
-    commitChannelColorTarget(colorTarget);
+    commitColor(colorTarget);
     setColorTarget(colorTargetForRow);
     setColorPos(colorPickerAnchorPosition(el.getBoundingClientRect()));
   };
@@ -354,7 +370,7 @@ export function ChannelEditor(props: {
             ? {
                 busy: palettePending,
                 colorHex: hex,
-                colorTitle: `Pick color for ${sc.name}`,
+                colorTitle: `Change color of ${sc.name}`,
                 onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => {
                   e.stopPropagation();
                   openColor(e.currentTarget);
@@ -366,6 +382,7 @@ export function ChannelEditor(props: {
         <ChannelColorPicker
           target={colorTarget}
           position={colorPos}
+          commit={commitColor}
           onDismiss={() => {
             setColorTarget(null);
             setColorPos(null);

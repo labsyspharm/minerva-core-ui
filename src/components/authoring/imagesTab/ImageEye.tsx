@@ -137,7 +137,7 @@ export function ImageEye(props: {
           styles.eye,
           !props.visible && styles.off,
         )}
-        title={`${props.visible ? "On screen" : "Not on screen"} · click for opacity`}
+        title="Opacity"
         aria-label={`${label} opacity, ${pct}%`}
         aria-expanded={Boolean(at)}
         aria-haspopup="dialog"

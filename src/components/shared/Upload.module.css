@@ -8,25 +8,19 @@
   box-sizing: border-box;
 }
 
-.panelDock {
-  flex: 0 0 auto;
-  min-width: 0;
-  padding: 10px var(--minerva-inset) 8px;
-  border-bottom: 1px solid var(--minerva-edge);
-}
-
 /*
- * splitPanel: under the add strip, `dockAfter` and the body each take the
- * height their content needs, up to 50% of the panel, and scroll inside
- * themselves past that. A folded one (`splitFixed`) keeps only its header
- * and the other may then take all the room.
+ * splitPanel: `dockAfter` and the body each take the height their content
+ * needs, up to 50% of the panel, and scroll inside themselves past that. A
+ * folded one (`splitFixed`) keeps only its header and the other may then
+ * take all the room.
  */
-.panelDockSplit {
-  padding-bottom: 0;
-  border-bottom: 0;
+
+/* The add strip in the Images section while there are no images. */
+.addDock {
+  padding: 8px var(--minerva-inset);
 }
 
-/* The room under the add strip, which the two halves' 50% is of. */
+/* The panel's room, which the two halves' 50% is of. */
 .splitArea {
   display: flex;
   flex: 1 1 0;
@@ -375,17 +369,16 @@
   min-width: 0;
 }
 
-.fileAccessOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+/* A file to allow or locate: the whole row, its name then its actions
+   (filling the row's padding too). */
+.fileAccessRow {
   display: flex;
-  flex-direction: column;
+  grid-column: 1 / -1;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  padding: 12px;
-  text-align: center;
+  min-height: 34px;
+  margin: -2px -6px -2px 0;
+  padding: 0 8px;
   background: color-mix(
     in srgb,
     var(--minerva-danger-surface) 88%,
@@ -395,11 +388,13 @@
 }
 
 .fileAccessName {
-  max-width: 100%;
-  font-size: var(--minerva-size);
-  line-height: 1.3;
-  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   color: var(--minerva-danger);
+  font-size: var(--minerva-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fileAccessAction {
@@ -477,10 +472,9 @@
   white-space: nowrap;
 }
 
+/* An image's name (ScrollName: "…" at rest, its pencil and slide on hover). */
 .imageCardTitleCompact {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  height: 100%;
   color: var(--minerva-ink);
 }
 
@@ -529,32 +523,6 @@
   .imageCardActions:not(:has([aria-pressed="true"])) {
   opacity: 0;
   pointer-events: none;
-}
-
-/* A file to allow or locate: one line across the row, inside it. */
-.imageCardRow:has(> .fileAccessOverlay) {
-  min-height: 34px;
-  overflow: hidden;
-}
-
-.imageCardRow .fileAccessOverlay {
-  flex-direction: row;
-  justify-content: flex-start;
-  padding: 0 8px;
-}
-
-.imageCardRow .fileAccessName {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: left;
-}
-
-/* Double-click an image's name to rename it. */
-.imageCardTextCompact .imageCardTitleCompact {
-  cursor: text;
 }
 
 .imageCardRename {

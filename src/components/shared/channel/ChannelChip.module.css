@@ -47,8 +47,7 @@
   min-width: 0;
 }
 
-.button,
-.trailing {
+.button {
   appearance: none;
   margin: 0;
   border: none;
@@ -56,9 +55,6 @@
   color: inherit;
   cursor: pointer;
   font: inherit;
-}
-
-.button {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -73,36 +69,18 @@
   text-align: center;
 }
 
+/* A chip with a trailing control: its column while shown (ScrollName's
+   styles show it and slide the name). */
+.scrolls:is(:hover, :focus-within) {
+  grid-template-columns: minmax(0, 1fr) 14px;
+}
+
 .trailing {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1;
-  z-index: 1;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 100%;
-  padding: 0;
 }
 
-.trailing svg {
-  width: 8px;
-  height: 8px;
-}
-
-/* Section label above a chip list ("Channels", a group, an image). */
-.label {
-  margin: 0;
-  min-width: 0;
-  flex: 0 1 auto;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.scrolls:is(:hover, :focus-within) .button {
+  padding-right: 2px;
+  text-overflow: clip;
 }

@@ -70,7 +70,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
               onReturnToLibrary();
             }}
           >
-            Return to Library
+            Back to library
           </button>
           <button
             type="button"
@@ -84,7 +84,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
               setExportChoice((v) => !v);
             }}
           >
-            Export Story
+            Export story
           </button>
           {exportChoice ? (
             <>
@@ -98,7 +98,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
                   onExport();
                 }}
               >
-                Full Export
+                Full export
               </button>
               <button
                 type="button"
@@ -112,7 +112,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
                   );
                 }}
               >
-                Save Config JSON
+                Save config JSON
               </button>
             </>
           ) : null}

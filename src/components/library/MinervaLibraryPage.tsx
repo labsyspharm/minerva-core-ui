@@ -285,7 +285,7 @@ export function MinervaLibraryPage() {
       .then(setSummaries)
       .catch((e: unknown) => {
         setSummaries([]);
-        setError(e instanceof Error ? e.message : "Failed to load stories");
+        setError(e instanceof Error ? e.message : "Couldn't load stories.");
       });
   }, []);
 
@@ -297,7 +297,7 @@ export function MinervaLibraryPage() {
   }, [storyOpen, refresh]);
 
   React.useEffect(() => {
-    document.title = `${APP_TAB_TITLE_PREFIX} | Minerva Library`;
+    document.title = `${APP_TAB_TITLE_PREFIX} | Library`;
   }, []);
 
   useClickOutside(addOpen, () => setAddOpen(false), [addRef]);
@@ -327,7 +327,7 @@ export function MinervaLibraryPage() {
         await switchStory(id);
         goToStory(id);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : "Could not open story");
+        setError(e instanceof Error ? e.message : "Couldn't open story.");
       } finally {
         setBusyId(null);
       }
@@ -347,7 +347,7 @@ export function MinervaLibraryPage() {
     try {
       goToStory(await openNewStory());
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Could not create story");
+      setError(e instanceof Error ? e.message : "Couldn't create story.");
     } finally {
       setShelfBusy(false);
     }
@@ -365,7 +365,7 @@ export function MinervaLibraryPage() {
         goToStory(id, src);
         return { ok: true };
       } catch (e: unknown) {
-        const error = e instanceof Error ? e.message : "Could not create story";
+        const error = e instanceof Error ? e.message : "Couldn't create story.";
         setError(error);
         return { ok: false, error };
       }
@@ -384,7 +384,7 @@ export function MinervaLibraryPage() {
       } catch (e: unknown) {
         // AbortError = user cancelled the picker; finally still clears busy.
         if (!(e instanceof DOMException && e.name === "AbortError")) {
-          setError(e instanceof Error ? e.message : "Could not import story");
+          setError(e instanceof Error ? e.message : "Couldn't import story.");
         }
       } finally {
         setShelfBusy(false);
@@ -408,9 +408,7 @@ export function MinervaLibraryPage() {
           useAppStore.getState().resetStoryViewerSession();
           goToStory(await importStoryFromUrl(launch.url), launchUrl);
         } catch (e: unknown) {
-          setError(
-            e instanceof Error ? e.message : "Could not open config.json",
-          );
+          setError(e instanceof Error ? e.message : "Couldn't open story.");
         }
       })();
       return;
@@ -429,7 +427,7 @@ export function MinervaLibraryPage() {
 
   const handleDelete = React.useCallback(
     (id: string, title: string) => {
-      if (!window.confirm(`Remove “${title}” from the shelf?`)) return;
+      if (!window.confirm(`Delete “${title}”?`)) return;
       setBusyId(id);
       setError(null);
       void (async () => {
@@ -437,7 +435,7 @@ export function MinervaLibraryPage() {
           await deleteStory(id);
           refresh();
         } catch (e: unknown) {
-          setError(e instanceof Error ? e.message : "Could not delete");
+          setError(e instanceof Error ? e.message : "Couldn't delete story.");
         } finally {
           setBusyId(null);
         }
@@ -497,8 +495,8 @@ export function MinervaLibraryPage() {
                     type="button"
                     className={`${minervaTheme.focusRing} ${styles.addTrigger}`}
                     disabled={shelfBusy}
-                    aria-label="Add story"
-                    title="New or import story"
+                    aria-label="New story"
+                    title="New story"
                     aria-expanded={addOpen}
                     aria-haspopup="menu"
                     onClick={() => setAddOpen((v) => !v)}
@@ -583,7 +581,7 @@ export function MinervaLibraryPage() {
                     <GhostBooks bayIndex={index} />
                   ) : null}
                   {bay.kind === "loading" ? (
-                    <p className={styles.whisper}>Opening the stacks…</p>
+                    <p className={styles.whisper}>Loading stories…</p>
                   ) : null}
                   {bay.kind === "story" ? (
                     <div className={styles.storyRow}>
@@ -617,7 +615,8 @@ export function MinervaLibraryPage() {
                         type="button"
                         className={`${minervaTheme.focusRing} ${styles.scrap}`}
                         disabled={busyId === bay.story.id}
-                        aria-label={`Remove ${bay.story.title}`}
+                        aria-label={`Delete ${bay.story.title}`}
+                        title="Delete story"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleDelete(bay.story.id, bay.story.title);
