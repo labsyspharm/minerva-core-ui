@@ -98,7 +98,9 @@
 
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
 .addingBar {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   position: sticky;
   top: 24px;
   z-index: 2;
@@ -107,6 +109,32 @@
   background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
   color: var(--minerva-ink);
   font-size: 12px;
+  /* The frame's top edge: the images body's outline starts under the sticky
+     header and bar, which cover it. */
+  box-shadow:
+    inset 0 2px 0 var(--minerva-blue),
+    inset 2px 0 0 var(--minerva-blue),
+    inset -2px 0 0 var(--minerva-blue);
+}
+
+.addingText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While adding, a frame ties the group being added to and the images; the
+   other groups dim. */
+.addingFrame {
+  outline: 2px solid var(--minerva-blue);
+  outline-offset: -2px;
+  padding-bottom: 8px;
+}
+
+.addingDim {
+  opacity: 0.35;
 }
 
 /*
@@ -166,7 +194,7 @@
   padding-right: 6px;
 }
 
-/* The "⋯" menu and trash: active line, hover or focus only. */
+/* A group's "⋯" menu: open group, hover or focus only. */
 .group:not(.active, :hover, :focus-within) .idle:not([aria-expanded="true"]) {
   opacity: 0;
 }
@@ -216,6 +244,12 @@
 .chLine > .lineActs {
   grid-column: -2;
   justify-self: end;
+}
+
+/* A channel line's trash and "⋯": only on hover or focus (or while its
+   menu, portaled out of the line, is open), so lines show no buttons at rest. */
+.chLine:not(:hover, :focus-within, :has([aria-expanded="true"])) .lineActs {
+  opacity: 0;
 }
 
 .moreSlot {
@@ -292,7 +326,7 @@
   background: var(--minerva-edge);
 }
 
-/* The dashed "+" chip ending an open group's lines; "Done" while adding. */
+/* The dashed "+" chip ending an open group's lines. */
 /* On .bare: a chip-sized dashed box. */
 .addChip {
   grid-column: 1;
@@ -304,13 +338,6 @@
 
 .addChip:hover {
   border-color: var(--minerva-ink);
-}
-
-.addChip[aria-pressed="true"] {
-  border-style: solid;
-  border-color: var(--minerva-blue);
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  color: var(--minerva-ink);
 }
 
 /* Images: the body's half; its header stays put while the cards scroll. */
@@ -437,4 +464,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* A group's chip dragged out: a drop here would remove it from the group. */
+.groups [data-leaving] {
+  opacity: 0.45;
+}
+
+.groups [data-leaving] button {
+  text-decoration: line-through;
 }

@@ -48,7 +48,13 @@ import {
   patchSourceChannelOnImages,
   uniqueImageDisplayLabels,
 } from "@/lib/stores/storeUtils";
-import { optimizeGroupColors } from "./channelColorTools";
+import {
+  AWAITING_COLOR,
+  canOptimize,
+  colorAwaitingRows,
+  isAwaitingColor,
+  recolorableRows,
+} from "./channelColorTools";
 
 /** H&E / packed-RGB unit chip — same magenta as the `samples === 3` default tint. */
 export const RGB_UNIT_CHIP_HEX = "cc00ff";
@@ -301,7 +307,7 @@ export function displayHex(
   row?: ChannelGroupChannel | null,
 ): string {
   const sc = findChannel(state, sourceId);
-  if (!sc) return "";
+  if (!sc || (row && isAwaitingColor(row.color))) return "";
   return (
     assignedDisplayHex(
       sc,
@@ -402,9 +408,9 @@ function syncRowVisibilities(nextGroups: ChannelGroup[]) {
 
 /**
  * Commit groups after removing rows. A channel left in no group falls back
- * to its own style: it adopts the color it was drawn in when it has none, and
- * stays shown only if it was shown through one of its rows. Otherwise it
- * could be "on" but undrawn (no color) and still count toward the limit.
+ * to its own style: it adopts the color it was drawn in when it has none.
+ * One that was on only through a group turns off; one drawn in its own style
+ * stays on.
  */
 function commitGroupsDroppingRows(
   before: ChannelState,
@@ -433,10 +439,7 @@ function commitGroupsDroppingRows(
   if (orphans.length === 0) return;
   const stack = { ...useAppStore.getState().channelVisibilities };
   for (const sc of orphans) {
-    // Shown through a row or in its own style stays shown, now by its eye.
-    stack[sc.id] =
-      isShownViaRow(before, sc.id) ||
-      isOwnStyleShown(before.stackVisibilities, sc.id);
+    stack[sc.id] = isOwnStyleShown(before.stackVisibilities, sc.id);
     delete stack[ownStyleKey(sc.id)];
   }
   useAppStore.getState().setChannelVisibilities(stack);
@@ -444,13 +447,18 @@ function commitGroupsDroppingRows(
 
 /**
  * New rows keep the style the channel is drawn in now: its home row's, or
- * (drawn in its own style) the channel's own, which they start with.
+ * (drawn in its own style) the channel's own, which they start with. Rows in
+ * `recolor` take only the home row's limits.
  */
-function adoptHomeStyle(state: ChannelState, rows: ChannelGroupChannel[]) {
+function adoptHomeStyle(
+  state: ChannelState,
+  rows: ChannelGroupChannel[],
+  recolor: ReadonlySet<string> = new Set(),
+) {
   for (const row of rows) {
     const home = homeMembership(state, row.channelId);
     if (!home || isDrawnOwnStyle(state, row.channelId)) continue;
-    row.color = { ...home.row.color };
+    if (!recolor.has(row.id)) row.color = { ...home.row.color };
     row.lowerLimit = home.row.lowerLimit;
     row.upperLimit = home.row.upperLimit;
     if (home.row.maskVisualization) {
@@ -694,16 +702,6 @@ export const channelActions = {
       : channelActions.setChannelShown(sourceId, true);
   },
 
-  /** Add a channel to a group, or remove it if it is in it. */
-  toggleMembership(groupId: string, sourceId: string) {
-    const group = getChannelState().groups.find((g) => g.id === groupId);
-    if (rowInGroup(group, sourceId)) {
-      channelActions.removeFromGroup(groupId, sourceId);
-    } else {
-      channelActions.addToGroup(groupId, sourceId);
-    }
-  },
-
   /** Rename a channel everywhere (it has one name across groups). */
   renameChannel(sourceId: string, name: string) {
     const trimmed = name.trim();
@@ -731,11 +729,9 @@ export const channelActions = {
   },
 
   /**
-   * Add a channel to a group (H&E: every plane of its image). The new row
-   * starts in the color and contrast the channel is drawn in; a channel in no
-   * group yet gets a color picked to stand apart from the group's others. It
-   * is shown when the group is active or the channel is already on, unless
-   * that would pass the limit.
+   * Add a channel to a group (H&E: every plane of its image). It is shown
+   * when the group is active or the channel is already on, unless that would
+   * pass the limit.
    */
   addToGroup(groupId: string, sourceId: string) {
     const state = getChannelState();
@@ -758,16 +754,32 @@ export const channelActions = {
           ]
         : [];
     });
-    // Rows with no style to keep get an optimized color (below).
-    const fresh = new Set(
+    const nextGroup = { ...group, channels: [...group.channels, ...newRows] };
+    // A channel on screen keeps the color it's drawn in. Any other gets an
+    // optimized color, with none shown until then (alone in the group, which
+    // can't be optimized, its seed color): never one copied from another group.
+    const recolorable = new Set(
+      recolorableRows(nextGroup, state.sourceChannels).map((gc) => gc.id),
+    );
+    const recolor = new Set(
       newRows
-        .filter((row) => !homeMembership(state, row.channelId))
+        .filter(
+          (row) =>
+            recolorable.has(row.id) && !isChannelPainted(state, row.channelId),
+        )
         .map((row) => row.id),
     );
-    adoptHomeStyle(state, newRows);
+    const optimize =
+      recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
+    adoptHomeStyle(state, newRows, recolor);
+    if (optimize) {
+      for (const row of newRows) {
+        if (recolor.has(row.id)) row.color = { ...AWAITING_COLOR };
+      }
+    }
     awaitGroupRowFits(newRows);
     const nextGroups = state.groups.map((g) =>
-      g.id === groupId ? { ...g, channels: [...g.channels, ...newRows] } : g,
+      g.id === groupId ? nextGroup : g,
     );
     commitGroups(nextGroups);
     const show = wasShown || state.activeGroupId === groupId;
@@ -784,13 +796,7 @@ export const channelActions = {
       for (const row of newRows) rows[row.id] = false;
     }
     commitVis(next);
-    if (fresh.size > 0) {
-      const keep = nextGroups
-        .find((g) => g.id === groupId)
-        ?.channels.filter((gc) => !fresh.has(gc.id))
-        .map((gc) => gc.id);
-      void optimizeGroupColors(groupId, new Set(keep));
-    }
+    if (optimize) colorAwaitingRows(groupId);
   },
 
   /** Remove a channel from a group (H&E: every plane of its image). */

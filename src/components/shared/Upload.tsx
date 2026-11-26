@@ -134,6 +134,10 @@ export type UploadSlots = {
    * and the other may take all the room.
    */
   split?: { dock: boolean; body: boolean };
+  /** Picking channels for a group: each image's rename and actions are off. */
+  picking?: boolean;
+  /** On the scrolling body (e.g. a frame while picking). */
+  bodyClassName?: string;
 };
 
 type UploadProps = UploadSlots & {
@@ -372,6 +376,8 @@ const Upload = (props: UploadProps) => {
     dockAfter,
     bodyBefore,
     split = { dock: true, body: true },
+    picking = false,
+    bodyClassName,
   } = props;
 
   const [pointTarget, setPointTarget] = useState<PointTarget | null>(null);
@@ -1090,40 +1096,44 @@ const Upload = (props: UploadProps) => {
                   <ScrollName
                     name={title}
                     className={styles.imageCardTitleCompact}
-                    onRename={() => setRenamingImageId(im.id)}
+                    onRename={
+                      picking ? undefined : () => setRenamingImageId(im.id)
+                    }
                   />
                 )}
               </div>
               {renderImageHeaderExtra?.(im)}
-              <div className={styles.imageCardActions}>
-                <PanelIconButton
-                  title="Arrange"
-                  aria-label={`Arrange ${title}`}
-                  aria-pressed={arrangeImageId === im.id}
-                  active={arrangeImageId === im.id}
-                  onClick={() =>
-                    setArrangeImageId(arrangeImageId === im.id ? null : im.id)
-                  }
-                >
-                  <MoveIcon aria-hidden />
-                </PanelIconButton>
-                {onReplaceImage &&
-                im.source?.kind !== "jpeg" &&
-                im.source?.kind !== "dicomWeb" ? (
+              {picking ? null : (
+                <div className={styles.imageCardActions}>
                   <PanelIconButton
-                    title="Replace image"
-                    aria-label={`Replace ${title}`}
-                    aria-pressed={pointing === "replace"}
-                    active={pointing === "replace"}
-                    onClick={(e) =>
-                      togglePoint(im.id, "replace", e.currentTarget)
+                    title="Arrange"
+                    aria-label={`Arrange ${title}`}
+                    aria-pressed={arrangeImageId === im.id}
+                    active={arrangeImageId === im.id}
+                    onClick={() =>
+                      setArrangeImageId(arrangeImageId === im.id ? null : im.id)
                     }
                   >
-                    <BrowseIcon />
+                    <MoveIcon aria-hidden />
                   </PanelIconButton>
-                ) : null}
-                {deleteButton()}
-              </div>
+                  {onReplaceImage &&
+                  im.source?.kind !== "jpeg" &&
+                  im.source?.kind !== "dicomWeb" ? (
+                    <PanelIconButton
+                      title="Replace image"
+                      aria-label={`Replace ${title}`}
+                      aria-pressed={pointing === "replace"}
+                      active={pointing === "replace"}
+                      onClick={(e) =>
+                        togglePoint(im.id, "replace", e.currentTarget)
+                      }
+                    >
+                      <BrowseIcon />
+                    </PanelIconButton>
+                  ) : null}
+                  {deleteButton()}
+                </div>
+              )}
             </div>
             {renderImageBody?.(im)}
           </>
@@ -1311,6 +1321,7 @@ const Upload = (props: UploadProps) => {
                 panel.authorPanelBody,
                 panel.thinScrollbar,
                 split.body ? styles.splitGrow : styles.splitFixed,
+                bodyClassName,
               ].join(" ")}
             >
               {bodyBefore?.(toggleAdd)}

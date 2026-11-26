@@ -53,7 +53,9 @@ type Board = Shared & {
  * as clicking its name does; collapsing it deselects it (so does clicking
  * the open group's name). Its name's pencil, or F2, renames it. The dashed "+"
  * chip after its last channel turns the image tiles into its add list
- * (`adding`, owned by the tab) and reads "Done" until then. Each line's
+ * (`adding`, owned by the tab), ended by the bar's Done; the chip hides
+ * meanwhile. A channel line's trash and "⋯" show on hover or focus; a
+ * group's "⋯" holds Delete (and, open, Optimize colors). Each line's
  * eye shows or hides all of that group, leaving the others (and the
  * selection) alone.
  */
@@ -183,7 +185,13 @@ function Group(props: Board & { group: ChannelGroup }) {
   return (
     <li
       ref={ref}
-      className={cx(styles.group, open && styles.active, over && styles.over)}
+      className={cx(
+        styles.group,
+        open && styles.active,
+        over && styles.over,
+        // While adding: the group being added to is framed, the rest dim.
+        props.adding && (adding ? styles.addingFrame : styles.addingDim),
+      )}
       {...dropProps}
     >
       <button
@@ -272,38 +280,36 @@ function Group(props: Board & { group: ChannelGroup }) {
           disabled={group.channels.length === 0}
           onClick={() => channelActions.setGroupShown(group.id, !shown)}
         />
-        <PanelIconButton
-          variant="row"
+        {/* Optimize colors only for the open group (its lines are the panel's chips). */}
+        <MoreMenu
+          name={group.name}
           className={styles.idle}
-          title="Delete group"
-          aria-label={`Delete ${group.name}`}
-          onClick={() => channelActions.deleteGroup(group.id)}
-        >
-          <TrashIcon size={14} />
-        </PanelIconButton>
-        {/* The open group's menu: its lines are the panel's chips. */}
-        {open ? (
-          <MoreMenu
-            name={group.name}
-            className={styles.idle}
-            items={[
-              {
-                label: "Optimize colors",
-                disabled: !optimizable,
-                title: optimizable ? undefined : OPTIMIZE_NEEDS,
-                panel: {
-                  label: `Optimize colors for ${group.name}`,
-                  render: (done: () => void) => (
-                    <OptimizePanel group={group} state={state} onDone={done} />
-                  ),
-                },
-              },
-            ]}
-          />
-        ) : (
-          // Its slot stays, so every line's eye and trash line up.
-          <span className={styles.moreSlot} />
-        )}
+          items={[
+            ...(open
+              ? [
+                  {
+                    label: "Optimize colors",
+                    disabled: !optimizable,
+                    title: optimizable ? undefined : OPTIMIZE_NEEDS,
+                    panel: {
+                      label: `Optimize colors for ${group.name}`,
+                      render: (done: () => void) => (
+                        <OptimizePanel
+                          group={group}
+                          state={state}
+                          onDone={done}
+                        />
+                      ),
+                    },
+                  },
+                ]
+              : []),
+            {
+              label: "Delete group",
+              onSelect: () => channelActions.deleteGroup(group.id),
+            },
+          ]}
+        />
       </div>
       {open ? (
         <div className={styles.chLines}>
@@ -316,26 +322,23 @@ function Group(props: Board & { group: ChannelGroup }) {
             ...ms.map(channelLine),
           ])}
           {/* Where the next channel lands: adds from the image tiles. */}
-          <div className={styles.chLine}>
-            <button
-              type="button"
-              className={cx(
-                minervaTheme.focusRing,
-                styles.bare,
-                styles.addChip,
-              )}
-              title={adding ? undefined : "Add channels"}
-              aria-label={
-                adding
-                  ? "Done adding channels"
-                  : `Add channels to ${group.name}`
-              }
-              aria-pressed={adding}
-              onClick={() => props.setAdding(adding ? null : group.id)}
-            >
-              {adding ? "Done" : <PlusIcon size={12} />}
-            </button>
-          </div>
+          {adding ? null : (
+            <div className={styles.chLine}>
+              <button
+                type="button"
+                className={cx(
+                  minervaTheme.focusRing,
+                  styles.bare,
+                  styles.addChip,
+                )}
+                title="Add channels"
+                aria-label={`Add channels to ${group.name}`}
+                onClick={() => props.setAdding(group.id)}
+              >
+                <PlusIcon size={12} />
+              </button>
+            </div>
+          )}
         </div>
       ) : null}
     </li>

@@ -5,6 +5,8 @@ import {
   useRef,
 } from "react";
 import { CursorHint } from "@/components/shared/channel/ChannelVisibilitySwatch";
+import { PlusIcon } from "@/components/shared/common/PlusIcon";
+import CheckIcon from "@/components/shared/icons/check.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   revealName,
@@ -52,6 +54,8 @@ const TONE_CLASS: Record<ChannelChipTone, string> = {
   unassigned: styles.unassigned,
 };
 
+export type ChannelChipMark = "added" | "addable";
+
 /** One channel as a compact toggle (the author Images tab's chips and tiles). */
 export function ChannelChip(props: {
   name: string;
@@ -62,6 +66,11 @@ export function ChannelChip(props: {
   ariaLabel: string;
   /** Turning on would pass the viewer's channel cap. */
   blocked?: boolean;
+  /**
+   * In a group's add list: "added" shows a check and a click does nothing;
+   * "addable" shows a plus.
+   */
+  mark?: ChannelChipMark;
   onClick?: () => void;
   /** Keys on the chip's button (e.g. F2 to rename). */
   onKeyDown?: (e: KeyboardEvent<HTMLButtonElement>) => void;
@@ -71,7 +80,8 @@ export function ChannelChip(props: {
    */
   trailing?: ReactNode;
 }) {
-  const { hex, tone, blocked, trailing } = props;
+  const { hex, tone, blocked, mark, trailing } = props;
+  const added = mark === "added";
   const textRef = useRef<HTMLSpanElement>(null);
   const reveal = (e: { currentTarget: HTMLDivElement }) =>
     revealName(e.currentTarget, textRef.current);
@@ -82,6 +92,7 @@ export function ChannelChip(props: {
         styles.cell,
         TONE_CLASS[tone],
         trailing ? `${styles.scrolls} ${scroll.host}` : "",
+        mark ? styles.marked : "",
       ].join(" ")}
       style={chipColorStyle(hex)}
       onPointerEnter={trailing ? reveal : undefined}
@@ -97,10 +108,10 @@ export function ChannelChip(props: {
           className={`${minervaTheme.focusRing} ${styles.button}`}
           aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
           aria-pressed={props.pressed}
-          aria-disabled={blocked || undefined}
+          aria-disabled={blocked || added || undefined}
           onKeyDown={props.onKeyDown}
           onClick={() => {
-            if (blocked) return;
+            if (blocked || added) return;
             props.onClick?.();
           }}
         >
@@ -108,6 +119,13 @@ export function ChannelChip(props: {
             <span ref={textRef} className={scroll.text}>
               {props.name}
             </span>
+          ) : mark ? (
+            <>
+              <span className={styles.markText}>{props.name}</span>
+              <span className={styles.mark} aria-hidden="true">
+                {added ? <CheckIcon /> : <PlusIcon />}
+              </span>
+            </>
           ) : (
             props.name
           )}

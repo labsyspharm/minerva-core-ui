@@ -84,3 +84,33 @@
   padding-right: 2px;
   text-overflow: clip;
 }
+
+/* In a group's add list: the name and its check (already in it) or plus,
+   centered together. */
+.marked .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 3px;
+}
+
+.marked .button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.markText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mark {
+  flex: none;
+  display: flex;
+}
+
+.mark svg {
+  width: 10px;
+  height: 10px;
+}

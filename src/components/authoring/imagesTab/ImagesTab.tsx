@@ -1,8 +1,14 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
-import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
+import type {
+  ChannelChipMark,
+  ChannelChipTone,
+} from "@/components/shared/channel/ChannelChip";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
-import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
+import {
+  PanelActionButton,
+  PanelIconButton,
+} from "@/components/shared/panel/PanelButtons";
 import type { UploadSlots } from "@/components/shared/Upload";
 import {
   type ChannelState,
@@ -53,7 +59,7 @@ function isImageDrawn(state: ChannelState, units: Unit[], image: Image) {
  * name on one row, an image its channels as tiles on two ("+N" shows all).
  * Each image's eye is crossed when none of its channels are on screen and
  * opens its opacity. A group's "+" turns the image tiles into its add list
- * (`adding`): a click adds or removes a channel, until Done or Escape.
+ * (`adding`): a click adds a channel, until Done or Escape.
  */
 export function ImagesTab(props: {
   renderUpload: (slots: UploadSlots) => ReactNode;
@@ -105,6 +111,8 @@ export function ImagesTab(props: {
   const unitsOf = (image: Image) => units.get(image.id) ?? [];
   return props.renderUpload({
     split: { dock: !groupsFolded, body: !imagesFolded },
+    picking: Boolean(addingGroup),
+    bodyClassName: addingGroup ? styles.addingFrame : undefined,
     dockAfter: hasGroups ? (
       <Groups {...shared} folded={groupsFolded} onFold={setGroupsFolded} />
     ) : null,
@@ -129,9 +137,14 @@ export function ImagesTab(props: {
             </PanelIconButton>
           </SectionHead>
           {addingGroup ? (
-            <output className={styles.addingBar}>
-              Choose channels for <b>{addingGroup.name}</b>.
-            </output>
+            <div className={styles.addingBar}>
+              <output className={styles.addingText}>
+                Adding to <b>{addingGroup.name}</b>
+              </output>
+              <PanelActionButton onClick={() => setAdding(null)}>
+                Done
+              </PanelActionButton>
+            </div>
           ) : null}
         </>
       ) : null,
@@ -151,11 +164,13 @@ export function ImagesTab(props: {
           </span>
         ) : null}
         <span className={styles.imageEyeCell}>
-          <ImageEye
-            image={image}
-            label={label(image)}
-            visible={isImageDrawn(state, unitsOf(image), image)}
-          />
+          {addingGroup ? null : (
+            <ImageEye
+              image={image}
+              label={label(image)}
+              visible={isImageDrawn(state, unitsOf(image), image)}
+            />
+          )}
         </span>
       </>
     ),
@@ -225,14 +240,15 @@ function imageLooks(state: ChannelState, units: Unit[]) {
       pressed: on,
       label: `${on ? "Hide" : "Show"} ${u.name}`,
       blocked: !on && !canShowChannel(state, u.id),
+      mark: undefined as ChannelChipMark | undefined,
     };
   });
 }
 
 /**
  * The same tiles as a group's add list: a member of `group` is filled in its
- * color there, any other channel plain (dashed when in no group); a click
- * adds or removes it.
+ * color there with a check, any other channel plain (dashed when in no
+ * group); a click adds one. Removing is the trash on its group line.
  */
 function addLooks(state: ChannelState, units: Unit[], group: ChannelGroup) {
   return units.map((u) => {
@@ -251,9 +267,10 @@ function addLooks(state: ChannelState, units: Unit[], group: ChannelGroup) {
       unused: groups.length === 0,
       pressed: Boolean(row),
       label: row
-        ? `Remove ${u.name} from ${group.name}`
+        ? `${u.name} · in ${group.name}`
         : `Add ${u.name} to ${group.name}`,
       blocked: false,
+      mark: row ? "added" : "addable",
     };
   });
 }
@@ -265,7 +282,7 @@ function clickUnit(
   addTo: ChannelGroup | undefined,
 ): boolean {
   if (addTo) {
-    channelActions.toggleMembership(addTo.id, u.id);
+    channelActions.addToGroup(addTo.id, u.id);
     return false;
   }
   const shown = channelActions.toggleFromImage(u.id);
@@ -277,7 +294,7 @@ function clickUnit(
  * An image's channels in document order: tiles under its name, two rows
  * until opened ("+N"), or one chip on the name line for a one-channel image.
  * Drag one onto any group line to add it. As a group's add list (`addTo`)
- * all of them show and a click adds or removes one. Under the tiles, a line
+ * all of them show and a click adds one. Under the tiles, a line
  * per channel drawn in its own style (on, but not through a group): its chip
  * beside its histogram and color, as a group's lines are. One a click turns
  * on scrolls into view.
@@ -329,6 +346,7 @@ function ImageChips(
       pressed={u.pressed}
       ariaLabel={u.label}
       blocked={u.blocked}
+      mark={u.mark}
       onClick={() => {
         if (clickUnit(props, u, addTo)) setShownNow(u.id);
       }}

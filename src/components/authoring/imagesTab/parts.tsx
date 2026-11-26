@@ -9,6 +9,7 @@ import {
 import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
 import {
   ChannelChip,
+  type ChannelChipMark,
   type ChannelChipTone,
 } from "@/components/shared/channel/ChannelChip";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover";
@@ -78,6 +79,7 @@ export function UnitChip(props: {
   pressed: boolean;
   ariaLabel: string;
   blocked: boolean;
+  mark?: ChannelChipMark;
   onClick: () => void;
   /** The new name, from a rename in place. */
   onRename?: (name: string) => void;
@@ -122,6 +124,7 @@ export function UnitChip(props: {
         pressed={props.pressed}
         ariaLabel={props.ariaLabel}
         blocked={props.blocked}
+        mark={props.mark}
         onClick={props.onClick}
         onKeyDown={(e) => {
           if (e.key === "F2" && rename && !renaming) {

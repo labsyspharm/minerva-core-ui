@@ -1,7 +1,8 @@
 /**
  * Images tab drag and drop: any chip or list row can be dragged onto any
  * group, at any time; a chip dragged out of a group and dropped outside
- * every group leaves it.
+ * every group leaves it. While it would leave, its chip in the group fades
+ * and is struck through (`data-leaving`).
  */
 import {
   type DragEvent,
@@ -14,6 +15,11 @@ import { channelActions } from "@/lib/imaging/channelState";
 const DRAG_MIME = "application/x-minerva-channel";
 const FROM_MIME = "application/x-minerva-from-group";
 
+/** A group's chip being dragged, to mark while a drop would remove it. */
+let leaving: HTMLElement | null = null;
+const markLeaving = (on: boolean) =>
+  leaving?.toggleAttribute("data-leaving", on);
+
 /** Spread on a chip/row wrapper to make it draggable. */
 export function dragSource(sourceId: string, fromGroupId?: string) {
   return {
@@ -24,6 +30,11 @@ export function dragSource(sourceId: string, fromGroupId?: string) {
         e.dataTransfer.setData(FROM_MIME, `${fromGroupId} ${sourceId}`);
       }
       e.dataTransfer.effectAllowed = fromGroupId ? "copyMove" : "copy";
+      leaving = fromGroupId ? (e.currentTarget as HTMLElement) : null;
+    },
+    onDragEnd: () => {
+      markLeaving(false);
+      leaving = null;
     },
   };
 }
@@ -72,10 +83,17 @@ export function useGroupDrop(groupId: string): {
 export function useRemoveOnDropOutside() {
   useEffect(() => {
     const over = (e: globalThis.DragEvent) => {
-      if (e.defaultPrevented || !e.dataTransfer?.types.includes(FROM_MIME))
-        return;
+      // Over a group (which took the event), it stays or is copied there.
+      const out =
+        !e.defaultPrevented && !!e.dataTransfer?.types.includes(FROM_MIME);
+      markLeaving(out);
+      if (!out || !e.dataTransfer) return;
       e.preventDefault();
       e.dataTransfer.dropEffect = "move";
+    };
+    // Off the window, a drop does nothing.
+    const leave = (e: globalThis.DragEvent) => {
+      if (!e.relatedTarget) markLeaving(false);
     };
     const drop = (e: globalThis.DragEvent) => {
       const raw = e.dataTransfer?.getData(FROM_MIME);
@@ -85,9 +103,11 @@ export function useRemoveOnDropOutside() {
       channelActions.removeFromGroup(groupId, sourceId);
     };
     window.addEventListener("dragover", over);
+    window.addEventListener("dragleave", leave);
     window.addEventListener("drop", drop);
     return () => {
       window.removeEventListener("dragover", over);
+      window.removeEventListener("dragleave", leave);
       window.removeEventListener("drop", drop);
     };
   }, []);

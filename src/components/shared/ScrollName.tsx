@@ -52,7 +52,8 @@ export function RenamePencil(props: {
  */
 export function ScrollName(props: {
   name: string;
-  onRename: () => void;
+  /** Without it, no pencil. */
+  onRename?: () => void;
   renameTitle?: string;
   className?: string;
   children?: (text: ReactNode) => ReactNode;
@@ -75,13 +76,15 @@ export function ScrollName(props: {
       ) : (
         <span className={styles.clip}>{text}</span>
       )}
-      <span className={styles.trailing}>
-        <RenamePencil
-          name={props.name}
-          title={props.renameTitle}
-          onClick={props.onRename}
-        />
-      </span>
+      {props.onRename ? (
+        <span className={styles.trailing}>
+          <RenamePencil
+            name={props.name}
+            title={props.renameTitle}
+            onClick={props.onRename}
+          />
+        </span>
+      ) : null}
     </span>
   );
 }
