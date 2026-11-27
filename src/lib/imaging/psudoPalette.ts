@@ -244,19 +244,6 @@ export async function optimizeDistinctPalette(
   });
 }
 
-export function isGroupEligibleForPsudoOptimize(
-  group: ChannelGroup,
-  sourceChannels: Channel[],
-): boolean {
-  let imageChannelCount = 0;
-  for (const gc of group.channels ?? []) {
-    const sc = findSourceChannel(sourceChannels, gc.channelId);
-    if (!sc || sc.samples === 3 || !isImageChannel(sc)) continue;
-    imageChannelCount++;
-  }
-  return imageChannelCount >= 2;
-}
-
 export function seedRgbForGroupChannelIndex(index: number): RgbColor {
   return hexToRgb(
     IMPORT_DEFAULT_SEED_HEX[index % IMPORT_DEFAULT_SEED_HEX.length],
@@ -273,12 +260,8 @@ function currentGroupColors(group: ChannelGroup): RgbColor[] {
 
 export async function optimizeChannelGroupWithLocks(
   group: ChannelGroup,
-  sourceChannels: Channel[],
   lockedChannelRowIds: ReadonlySet<string> = new Set(),
 ): Promise<RgbColor[]> {
-  if (!isGroupEligibleForPsudoOptimize(group, sourceChannels)) {
-    return currentGroupColors(group);
-  }
   const slots: PaletteSlot[] = (group.channels ?? []).map((gc) => ({
     id: gc.id,
     color: asRgbColor(gc.color),
@@ -607,41 +590,6 @@ export function getStackPalettePendingIds(): readonly string[] {
   return stackPalettePendingSnapshot;
 }
 
-export function assignUngroupedStackSeedColor(
-  sourceChannelId: string,
-): boolean {
-  const doc = useDocumentStore.getState();
-  if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
-  const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-  const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
-  if (
-    !shown ||
-    shown.color ||
-    !isImageChannel(shown) ||
-    shown.samples === 3 ||
-    isRgbDisplayChannel(shown, sourceChannels)
-  ) {
-    return false;
-  }
-  const locked: RgbColor[] = [];
-  for (const sc of sourceChannels) {
-    if (sc.color) locked.push(asRgbColor(sc.color));
-  }
-  for (const group of doc.channelGroups) {
-    for (const gc of group.channels) locked.push(asRgbColor(gc.color));
-  }
-  const color = startingColorAwayFromLocked(locked);
-  doc.setImages(
-    applySourceChannelsToImages(
-      doc.images,
-      sourceChannels.map((sc) =>
-        sc.id === sourceChannelId ? { ...sc, color } : sc,
-      ),
-    ),
-  );
-  return true;
-}
-
 function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
   const doc = useDocumentStore.getState();
   if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
@@ -786,7 +734,6 @@ function slotsOnScreen(
     channelGroups: groups,
     stackVisibilities: visibility.channelVisibilities,
     groupRowVisibilities: visibility.channelGroupRowVisibilities,
-    hasVisibilityMap: true,
   })) {
     if (seen.has(sc.id)) continue;
     if (sc.samples === 3 || isRgbDisplayChannel(sc, sourceChannels)) continue;

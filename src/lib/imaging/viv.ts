@@ -334,7 +334,6 @@ const toSettings = (opts: ToSettingsOpts) => {
       channelGroups,
       stackVisibilities: filled.channelVisibilities,
       groupRowVisibilities: filled.channelGroupRowVisibilities,
-      hasVisibilityMap: true,
     });
 
     if (composited.length > MAX_VIV_INTENSITY_CHANNELS && import.meta.env.DEV) {

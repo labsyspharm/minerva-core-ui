@@ -408,7 +408,7 @@ const Upload = (props: UploadProps) => {
   };
 
   const images = useDocumentStore((s) => s.images);
-  // The image whose name is being edited (double-click a compact title).
+  // The image whose name is being edited (its pencil).
   const [renamingImageId, setRenamingImageId] = useState<string | null>(null);
   /** `shown`: the name on screen before editing (the file's, if unnamed). */
   const renameImage = (imageId: string, value: string, shown: string) => {

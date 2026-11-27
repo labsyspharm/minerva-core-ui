@@ -209,7 +209,7 @@ function imageLooks(state: ChannelState, units: Unit[]) {
   const target = state.activeGroup;
   return units.map((u) => {
     const row = rowInGroup(target, u.id);
-    const groups = groupsUsing(state, u).map((g) => g.name);
+    const inNoGroup = groupsUsing(state, u).length === 0;
     // A visible row wins over its own style, as in the viewer.
     const viaRow = isShownViaRow(state, u.id);
     const on = viaRow || isDrawnOwnStyle(state, u.id);
@@ -236,7 +236,7 @@ function imageLooks(state: ChannelState, units: Unit[]) {
       // Off, a member of the selected group keeps its row's color (outlined).
       hex: on ? hex : row && !u.rgb ? displayHex(state, u.id, row) : "",
       tone,
-      unused: Boolean(target) && !row && groups.length === 0,
+      unused: Boolean(target) && !row && inNoGroup,
       pressed: on,
       label: `${on ? "Hide" : "Show"} ${u.name}`,
       blocked: !on && !canShowChannel(state, u.id),
@@ -253,7 +253,7 @@ function imageLooks(state: ChannelState, units: Unit[]) {
 function addLooks(state: ChannelState, units: Unit[], group: ChannelGroup) {
   return units.map((u) => {
     const row = rowInGroup(group, u.id);
-    const groups = groupsUsing(state, u).map((g) => g.name);
+    const inNoGroup = groupsUsing(state, u).length === 0;
     const hex = !row
       ? ""
       : u.rgb
@@ -264,7 +264,7 @@ function addLooks(state: ChannelState, units: Unit[], group: ChannelGroup) {
       ...u,
       hex,
       tone,
-      unused: groups.length === 0,
+      unused: inNoGroup,
       pressed: Boolean(row),
       label: row
         ? `${u.name} · in ${group.name}`

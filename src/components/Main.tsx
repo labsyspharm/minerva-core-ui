@@ -312,7 +312,6 @@ function visibleGmmIds(images: Image[]): Set<string> {
     channelGroups,
     stackVisibilities: visibility.channelVisibilities,
     groupRowVisibilities: visibility.channelGroupRowVisibilities,
-    hasVisibilityMap: true,
     requireColor: false,
   });
   // Rows loaded with the story draw with their saved limits: no fit needed.

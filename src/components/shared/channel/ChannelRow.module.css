@@ -1,14 +1,5 @@
 /* Channel row — story look. */
 
-.channelNameInput {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .channelRowMain {
   display: flex;
   align-items: center;
@@ -276,39 +267,11 @@
   min-height: 0;
 }
 
-.channelRow .channelNameInput {
-  box-sizing: border-box;
-  height: 22px;
-  padding: 2px 0;
-  font-size: inherit;
-  line-height: 1.2;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  color: var(--minerva-ink);
-  font-family: inherit;
-}
-
-.channelRow .channelNameInput:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: 1px;
-}
-
-/* look "inline" (Images tab): a narrow, quiet name (click to rename). */
+/* look "inline" (Images tab): a narrow name slot. */
 .lookInline .channelRowTitle,
 .lookInline .channelNameSlot {
   flex: 0 0 8ch;
   width: 8ch;
-}
-
-.lookInline .channelNameInput {
-  color: var(--minerva-quiet);
-  font-size: 12px;
-}
-
-.lookInline .channelNameInput:hover,
-.lookInline .channelNameInput:focus {
-  color: var(--minerva-ink);
 }
 
 .lookInline .channelRowTrailing {

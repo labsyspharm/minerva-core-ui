@@ -212,7 +212,6 @@ export function ChannelEditor(props: {
   const images = useDocumentStore((s) => s.images);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const featureTables = useDocumentStore((s) => s.featureTables);
-  const setImages = useDocumentStore((s) => s.setImages);
   const setImagesAndChannelGroups = useDocumentStore(
     (s) => s.setImagesAndChannelGroups,
   );
@@ -284,12 +283,6 @@ export function ChannelEditor(props: {
       ? { scope: "group", groupId: chip.groupId, rowId: gc.id }
       : { scope: "source", sourceId: sc.id };
 
-  const rename = (value: string) => {
-    const trimmed = value.trim();
-    if (!trimmed || trimmed === sc.name) return;
-    setImages(patchSourceChannelOnImages(images, sc.id, { name: trimmed }));
-  };
-
   const syncMask = (viz: MaskVisualization) => {
     const nextImages = patchSourceChannelOnImages(images, sc.id, {
       maskVisualization: viz,
@@ -352,11 +345,6 @@ export function ChannelEditor(props: {
         look={props.look}
         label={props.label}
         trailing={props.actions}
-        name={{
-          name: sc.name,
-          meta: `Index ${sc.index}`,
-          onBlur: rename,
-        }}
         contrast={contrast}
         {...(!rgbDisplay && isMaskChannel(sc)
           ? {

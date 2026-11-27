@@ -99,7 +99,6 @@ type CompositedLayersArgs = {
   channelGroups?: readonly ChannelGroup[];
   stackVisibilities: Record<string, boolean>;
   groupRowVisibilities: Record<string, boolean>;
-  hasVisibilityMap: boolean;
   requireColor?: boolean;
 };
 
@@ -196,7 +195,6 @@ export function buildCompositedIntensityLayers(
     channelGroups = [],
     stackVisibilities,
     groupRowVisibilities,
-    hasVisibilityMap,
     requireColor = true,
   } = args;
 
@@ -210,7 +208,7 @@ export function buildCompositedIntensityLayers(
       groupedIds.has(sc.id)
         ? isDisplayedViaGroupRow(sc.id, viewGroups, groupRowVisibilities) ||
           isOwnStyleShown(stackVisibilities, sc.id)
-        : !hasVisibilityMap || isStackVisible(stackVisibilities, sc.id),
+        : isStackVisible(stackVisibilities, sc.id),
     );
     if (!unitOn) return [];
     return intensity.map((sc) => {
@@ -231,9 +229,9 @@ export function buildCompositedIntensityLayers(
   }
 
   if (channelGroups.length === 0) {
-    const layers = hasVisibilityMap
-      ? onLoader.filter((sc) => isStackVisible(stackVisibilities, sc.id))
-      : onLoader.slice(0, DEFAULT_VISIBLE_INTENSITY_CHANNELS);
+    const layers = onLoader.filter((sc) =>
+      isStackVisible(stackVisibilities, sc.id),
+    );
     return layers
       .filter((sc) => !(requireColor && sc.samples !== 3 && !sc.color))
       .map((sc) => ({ sc, gc: null }));
@@ -258,9 +256,9 @@ export function buildCompositedIntensityLayers(
     if (usedSourceIds.has(sc.id)) continue;
     const on = groupedIds.has(sc.id)
       ? isOwnStyleShown(stackVisibilities, sc.id)
-      : hasVisibilityMap && isStackVisible(stackVisibilities, sc.id);
+      : isStackVisible(stackVisibilities, sc.id);
     if (!on) continue;
-    if (requireColor && !rgbSource && sc.samples !== 3 && !sc.color) continue;
+    if (requireColor && sc.samples !== 3 && !sc.color) continue;
     usedSourceIds.add(sc.id);
     ordered.push({ sc, gc: null });
   }
@@ -289,7 +287,6 @@ function compositedForImage(
     channelGroups: vis.channelGroups,
     stackVisibilities: vis.stackVisibilities,
     groupRowVisibilities: vis.groupRowVisibilities,
-    hasVisibilityMap: true,
     requireColor,
   });
 }

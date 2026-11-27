@@ -215,7 +215,7 @@ export async function optimizeGroupColors(
   setStackPalettePendingMany(pending, true);
   useAppStore.getState().clearChannelRendering();
   try {
-    const colors = await optimizeChannelGroupWithLocks(group, channels, keep);
+    const colors = await optimizeChannelGroupWithLocks(group, keep);
     const next = applyOptimizedColorsToChannelGroup(
       useDocumentStore.getState().channelGroups,
       groupId,

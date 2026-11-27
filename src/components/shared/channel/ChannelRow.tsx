@@ -1,11 +1,4 @@
-import {
-  type CSSProperties,
-  type MouseEventHandler,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 import {
   ChannelContrastEditor,
   type ChannelContrastEditorProps,
@@ -136,16 +129,9 @@ function MaskModeControls(props: {
   );
 }
 
-type ChannelRowNameProps = {
-  name: string;
-  meta: string;
-  onBlur: (value: string) => void;
-};
-
 type ChannelRowProps = {
   /** Fills the color swatch (the row has no eye: its chip is that). */
   visible: boolean;
-  name: ChannelRowNameProps;
   contrast?: ChannelContrastEditorProps;
   trailing?: ReactNode;
   isMask?: boolean;
@@ -169,59 +155,10 @@ type ChannelRowProps = {
   onColorClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
-function EditableChannelRowName(props: ChannelRowNameProps) {
-  const [draft, setDraft] = useState(props.name);
-  const cancelCommit = useRef(false);
-
-  useEffect(() => {
-    setDraft(props.name);
-  }, [props.name]);
-
-  const commit = () => {
-    if (cancelCommit.current) {
-      cancelCommit.current = false;
-      setDraft(props.name);
-      return;
-    }
-    const trimmed = draft.trim();
-    if (!trimmed || trimmed === props.name) {
-      setDraft(props.name);
-      return;
-    }
-    setDraft(trimmed);
-    props.onBlur(trimmed);
-  };
-
-  return (
-    <input
-      className={`${minervaTheme.field} ${styles.channelNameInput}`}
-      type="text"
-      value={draft}
-      title={props.name}
-      maxLength={200}
-      autoComplete="off"
-      spellCheck={false}
-      aria-label={`Channel name (${props.meta})`}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          e.currentTarget.blur();
-        } else if (e.key === "Escape") {
-          cancelCommit.current = true;
-          e.currentTarget.blur();
-        }
-      }}
-    />
-  );
-}
-
-/** One-row channel editor: visibility, name, histogram, swatch, optional action. */
+/** One-row channel editor: the chip, histogram, swatch, optional action. */
 export function ChannelRow(props: ChannelRowProps) {
   const {
     visible,
-    name,
     contrast,
     trailing,
     isMask,
@@ -263,9 +200,7 @@ export function ChannelRow(props: ChannelRowProps) {
             props.label ? ` ${styles.labelSlot}` : ""
           }`}
         >
-          <div className={styles.channelNameSlot}>
-            {props.label ?? <EditableChannelRowName {...name} />}
-          </div>
+          <div className={styles.channelNameSlot}>{props.label}</div>
         </div>
         <div className={styles.channelRowMid}>
           {contrast ? (
@@ -274,7 +209,7 @@ export function ChannelRow(props: ChannelRowProps) {
           {showMask && onMaskVisualizationChange ? (
             <MaskModeControls
               value={maskVisualization}
-              ariaLabel={maskAriaLabel ?? name.name}
+              ariaLabel={maskAriaLabel ?? "Mask display"}
               classColors={maskFooter != null}
               onChange={onMaskVisualizationChange}
             />
