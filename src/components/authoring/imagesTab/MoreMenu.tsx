@@ -1,17 +1,8 @@
-import {
-  type KeyboardEvent,
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
-import { createPortal } from "react-dom";
+import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
-import { useClickOutside } from "@/components/shared/useClickOutside";
-import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
+import { AnchoredPopover } from "./AnchoredPopover";
 import { cx } from "./cx";
 import styles from "./Split.module.css";
 
@@ -38,91 +29,38 @@ export function MoreMenu(props: {
   /** On the button, e.g. to hide it until its row is hovered. */
   className?: string;
 }) {
-  // The menu, the panel of the item with this label (read from the current
-  // items, so it re-renders with them; gone with its item), or closed.
   const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
+  const anchor = useRef<HTMLSpanElement>(null);
   const panel =
     view && view !== "menu"
       ? props.items.find((item) => item.label === view.panelOf)?.panel
       : undefined;
   const open = view === "menu" || panel !== undefined;
-  const [at, setAt] = useState<{ top: number; left: number } | null>(null);
-  const buttonRef = useRef<HTMLSpanElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
   const close = (refocus = false) => {
     setView(null);
-    setAt(null);
-    if (refocus) buttonRef.current?.querySelector("button")?.focus();
+    if (refocus) anchor.current?.querySelector("button")?.focus();
   };
-  useClickOutside(open, () => close(), [buttonRef, menuRef]);
-  // Measured before paint: under the button, right edges lined up, or above
-  // it near the window's bottom.
-  useLayoutEffect(() => {
-    if (!view || !buttonRef.current || !menuRef.current) return;
-    setAt(
-      anchoredMenuPosition(
-        buttonRef.current.getBoundingClientRect(),
-        menuRef.current.getBoundingClientRect(),
-        { align: "end" },
-      ),
-    );
-  }, [view]);
-  // Focus its first control once placed (it is hidden until then; opening
-  // a panel unplaces it, so this runs again).
-  const placed = at !== null;
-  useEffect(() => {
-    if (placed && open) {
-      menuRef.current
-        ?.querySelector<HTMLButtonElement>("button:not(:disabled)")
-        ?.focus();
-    }
-  }, [placed, open]);
-  useEffect(() => {
-    if (!open) return;
-    // Read when it fires: the menu and a panel are different nodes.
-    const onScroll = (e: Event) => {
-      if (e.target instanceof Node && menuRef.current?.contains(e.target)) {
-        return;
-      }
-      setView(null);
-      setAt(null);
-    };
-    addEventListener("scroll", onScroll, true);
-    addEventListener("resize", onScroll);
-    return () => {
-      removeEventListener("scroll", onScroll, true);
-      removeEventListener("resize", onScroll);
-    };
-  }, [open]);
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      close(true);
-    } else if (!panel && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-      e.preventDefault();
-      const items = [
-        ...(menuRef.current?.querySelectorAll<HTMLButtonElement>(
-          "button:not(:disabled)",
-        ) ?? []),
-      ];
-      const i = items.indexOf(document.activeElement as never);
-      const step = e.key === "ArrowDown" ? 1 : -1;
-      items[(i + step + items.length) % items.length]?.focus();
-    }
-  };
-  // The open menu or panel: placed (hidden until measured), keys handled.
   const surface = {
-    ref: menuRef,
+    anchor,
+    onClose: () => close(),
     className: minervaTheme.menuFixed,
-    style: at
-      ? { top: at.top, left: at.left }
-      : { top: 0, left: 0, visibility: "hidden" as const },
-    onKeyDown,
+  };
+  // Up and down step through the menu's items.
+  const onArrow = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const items = [
+      ...e.currentTarget.querySelectorAll<HTMLButtonElement>(
+        "button:not(:disabled)",
+      ),
+    ];
+    const i = items.indexOf(document.activeElement as HTMLButtonElement);
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    items[(i + step + items.length) % items.length]?.focus();
   };
   return (
     <>
-      <span ref={buttonRef} className={styles.moreWrap}>
+      <span ref={anchor} className={styles.moreWrap}>
         <PanelIconButton
           variant="row"
           className={props.className}
@@ -135,45 +73,46 @@ export function MoreMenu(props: {
           <MoreIcon aria-hidden />
         </PanelIconButton>
       </span>
-      {open
-        ? createPortal(
-            panel ? (
-              <div role="dialog" aria-label={panel.label} {...surface}>
-                {panel.render(() => close(true))}
-              </div>
-            ) : (
-              <div
-                role="menu"
-                aria-label={`${props.name} actions`}
-                {...surface}
-                className={cx(surface.className, styles.moreMenu)}
-              >
-                {props.items.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    role="menuitem"
-                    className={minervaTheme.menuItem}
-                    disabled={item.disabled}
-                    title={item.title}
-                    onClick={() => {
-                      if (item.panel) {
-                        setAt(null);
-                        setView({ panelOf: item.label });
-                        return;
-                      }
-                      close();
-                      item.onSelect?.();
-                    }}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            ),
-            document.body,
-          )
-        : null}
+      {panel ? (
+        <AnchoredPopover
+          key={panel.label}
+          role="dialog"
+          aria-label={panel.label}
+          {...surface}
+        >
+          {panel.render(() => close(true))}
+        </AnchoredPopover>
+      ) : view === "menu" ? (
+        <AnchoredPopover
+          key="menu"
+          role="menu"
+          aria-label={`${props.name} actions`}
+          {...surface}
+          className={cx(surface.className, styles.moreMenu)}
+          onKeyDown={onArrow}
+        >
+          {props.items.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              role="menuitem"
+              className={minervaTheme.menuItem}
+              disabled={item.disabled}
+              title={item.title}
+              onClick={() => {
+                if (item.panel) {
+                  setView({ panelOf: item.label });
+                  return;
+                }
+                close();
+                item.onSelect?.();
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </AnchoredPopover>
+      ) : null}
     </>
   );
 }

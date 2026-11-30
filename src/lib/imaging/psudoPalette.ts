@@ -608,9 +608,7 @@ function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
   return true;
 }
 
-export function optimizeUngroupedStackChannel(
-  sourceChannelId: string,
-): Promise<void> {
+function optimizeUngroupedStackChannel(sourceChannelId: string): Promise<void> {
   const pending = markStackPalettePendingIfNeeded(sourceChannelId);
   const run = stackPaletteChain.then(async () => {
     try {
@@ -712,6 +710,7 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
  * The color of every intensity channel on screen now, except `exceptId` and
  * H&E planes (one slot per channel), for psudo to keep while it picks.
  */
+/** Colors the viewer draws now (not H&E), except `exceptId`'s. */
 function slotsOnScreen(
   sourceChannels: Channel[],
   exceptId: string,
@@ -765,6 +764,11 @@ function stillShownOwnStyle(sourceId: string): boolean {
  * or an undo) or the channel was hidden again. With nothing else on screen a colored channel keeps its color.
  * Runs on the stack palette chain, so the ungrouped reconcile that follows
  * sees the pick and leaves it.
+ */
+/**
+ * Color for a channel just shown in its own style: a seed at once if it has
+ * none, then one psudo picks to stand apart from what's on screen (dropped if
+ * the color changed or the channel was hidden meanwhile).
  */
 export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
   const doc = useDocumentStore.getState();

@@ -727,8 +727,7 @@ const Content = (props: Props) => {
 
   const clearRemovedImageState = useCallback((removed: Image[]) => {
     if (removed.length === 0) return;
-    const app = useAppStore.getState();
-    app.clearChannelRendering();
+    useAppStore.getState().clearChannelRendering();
     const keys = removed.flatMap((im) =>
       im.source?.kind === "local" ? [im.source.handleKey] : [],
     );

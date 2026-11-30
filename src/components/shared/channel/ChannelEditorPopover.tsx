@@ -202,7 +202,7 @@ export function ChannelEditor(props: {
   look?: "inline" | "compact";
   /** Extra controls at the row's end (e.g. a "⋯" with Reset to auto limits). */
   actions?: React.ReactNode;
-  /** Shown in place of the editable name; see `ChannelRow`'s `label`. */
+  /** The row's name slot; see `ChannelRow`'s `label`. */
   label?: React.ReactNode;
   /** A color was picked for a group's row (e.g. to lock it). */
   onGroupColorPicked?: (groupId: string, rowId: string) => void;
@@ -273,7 +273,6 @@ export function ChannelEditor(props: {
   if (!sc) return null;
 
   const rgbDisplay = isRgbDisplayChannel(sc, sourceChannels);
-  const visible = chip.visible;
   const color = effectiveDisplayColor(sc, sourceChannels, gc);
   const hex = assignedDisplayHex(sc, sourceChannels, gc, channelRendering);
   const palettePending = palettePendingIds.includes(sc.id);
@@ -340,7 +339,7 @@ export function ChannelEditor(props: {
   return (
     <>
       <ChannelRow
-        visible={visible}
+        visible={chip.visible}
         fitting={gmmPendingIds.includes(sc.id)}
         look={props.look}
         label={props.label}
@@ -358,7 +357,7 @@ export function ChannelEditor(props: {
             ? {
                 busy: palettePending,
                 colorHex: hex,
-                colorTitle: `Change color of ${sc.name}`,
+                colorAriaLabel: `Change color of ${sc.name}`,
                 onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => {
                   e.stopPropagation();
                   openColor(e.currentTarget);

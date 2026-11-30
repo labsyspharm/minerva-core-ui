@@ -1,6 +1,6 @@
 /**
- * Images tab drag and drop: any chip or list row can be dragged onto any
- * group, at any time; a chip dragged out of a group and dropped outside
+ * Images tab drag and drop: any chip can be dragged onto any group, at any
+ * time; a chip dragged out of a group and dropped outside
  * every group leaves it. While it would leave, its chip in the group fades
  * and is struck through (`data-leaving`).
  */
@@ -20,7 +20,7 @@ let leaving: HTMLElement | null = null;
 const markLeaving = (on: boolean) =>
   leaving?.toggleAttribute("data-leaving", on);
 
-/** Spread on a chip/row wrapper to make it draggable. */
+/** Spread on a chip's wrapper to make it draggable. */
 export function dragSource(sourceId: string, fromGroupId?: string) {
   return {
     draggable: true,

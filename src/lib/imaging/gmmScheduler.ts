@@ -448,11 +448,7 @@ export function reconcileGmm(args: {
     if (!visibleChannelIds.has(sc.id)) continue;
     const loader = loadersByImageId.get(sc.imageId);
     if (!loader) continue;
-    upsertJob({
-      sc,
-      loader,
-      retryFailed: false,
-    });
+    upsertJob({ sc, loader, retryFailed: false });
   }
 
   notify();
@@ -472,11 +468,7 @@ export async function ensureGmm(
       result.set(channelId, current);
       continue;
     }
-    const job = upsertJob({
-      sc: target.sc,
-      loader: target.loader,
-      retryFailed: true,
-    });
+    const job = upsertJob({ ...target, retryFailed: true });
     if (!job) continue;
     waits.push(
       intern(job).then(() => {

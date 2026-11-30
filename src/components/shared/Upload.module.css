@@ -8,19 +8,16 @@
   box-sizing: border-box;
 }
 
-/*
- * splitPanel: `dockAfter` and the body each take the height their content
- * needs, up to 50% of the panel, and scroll inside themselves past that. A
- * folded one (`splitFixed`) keeps only its header and the other may then
- * take all the room.
- */
-
 /* The add strip in the Images section while there are no images. */
 .addDock {
   padding: 8px var(--minerva-inset);
 }
 
-/* The panel's room, which the two halves' 50% is of. */
+/*
+ * The panel's room: `dockAfter` (splitTop) and the body each take the height
+ * their content needs, up to half of it, and scroll past that. A folded one
+ * (`splitFixed`) keeps only its header and the other may take all the room.
+ */
 .splitArea {
   display: flex;
   flex: 1 1 0;
@@ -464,11 +461,12 @@
 }
 
 .imageCardTextCompact {
-  flex: 1;
-  min-width: 0;
+  grid-row: 1;
+  grid-column: 2;
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
   white-space: nowrap;
 }
 
@@ -504,13 +502,6 @@
 
 .imageCardRow > .imageCardHeader {
   display: contents;
-}
-
-.imageCardRow .imageCardTextCompact {
-  grid-row: 1;
-  grid-column: 2;
-  align-items: center;
-  height: 22px;
 }
 
 .imageCardRow .imageCardActions {

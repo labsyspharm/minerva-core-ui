@@ -1,14 +1,14 @@
-/** The Images tab's chips: a channel, or an H&E image's planes as one unit. */
+/** The Images tab's chips, for its image and group lists. */
 import type {
   Channel,
   ChannelGroup,
   ChannelGroupChannel,
 } from "@/lib/stores/documentStore";
+import { isImageChannel } from "./channelKind";
 import {
   type ChannelState,
   channelsOfImage,
   findChannel,
-  isImageChannel,
   isRgbImage,
 } from "./channelState";
 

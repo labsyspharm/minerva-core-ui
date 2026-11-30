@@ -47,17 +47,17 @@ type Board = Shared & {
 
 /**
  * The Channel groups section. Its header folds the whole list to that one
- * line; each group is a line of its channel chips ("+N" past the fit). The
- * selected group is the open one: a line per channel, its chip beside its
- * histogram and color. Expanding a group (its chevron or "+N") selects it,
- * as clicking its name does; collapsing it deselects it (so does clicking
- * the open group's name). Its name's pencil, or F2, renames it. The dashed "+"
- * chip after its last channel turns the image tiles into its add list
- * (`adding`, owned by the tab), ended by the bar's Done; the chip hides
- * meanwhile. A channel line's trash and "⋯" show on hover or focus; a
- * group's "⋯" holds Delete (and, open, Optimize colors). Each line's
- * eye shows or hides all of that group, leaving the others (and the
- * selection) alone.
+ * line; each group is a line of its channel chips, whose "+N" (past the fit)
+ * wraps it to show them all. The selected group is the open one: a line per
+ * channel, its chip beside its histogram and color. Expanding a group (its
+ * chevron) selects it, as clicking its name does; collapsing it deselects
+ * it (so does clicking the open group's name). Its name's pencil, or F2,
+ * renames it. The dashed "+" chip after its last channel turns the image
+ * tiles into its add list (`adding`, owned by the tab), ended by the bar's
+ * Done; the chip hides meanwhile. A channel line's trash and "⋯" show on
+ * hover or focus; a group's "⋯" holds Delete (and, open, Optimize colors).
+ * Each line's eye shows or hides all of that group, leaving the others (and
+ * the selection) alone.
  */
 export function Groups(
   props: Shared & { folded: boolean; onFold: (folded: boolean) => void },
@@ -100,8 +100,13 @@ function Group(props: Board & { group: ChannelGroup }) {
   const { group, state } = props;
   // Open is selected: expanding selects it, collapsing deselects it.
   const open = state.activeGroupId === group.id;
-  const expand = () => channelActions.showGroup(group.id);
-  const collapse = () => channelActions.clearGroup(group.id);
+  // Its line wrapped to show every chip ("+N"), without selecting it.
+  const [wrapped, setWrapped] = useState(false);
+  const expand = () => {
+    setWrapped(false);
+    channelActions.showGroup(group.id);
+  };
+  const collapse = () => channelActions.clearGroup();
   const { over, dropProps } = useGroupDrop(group.id);
   const ref = useRef<HTMLLIElement>(null);
   const optimizable = canOptimize(group, state.sourceChannels);
@@ -217,7 +222,11 @@ function Group(props: Board & { group: ChannelGroup }) {
             props.setRenaming(null);
           }}
           onKeyDown={(e) => {
-            if (e.key === "Escape") e.currentTarget.value = group.name;
+            if (e.key === "Escape") {
+              // Ours, not the tab's (which would end adding).
+              e.preventDefault();
+              e.currentTarget.value = group.name;
+            }
             if (e.key === "Enter" || e.key === "Escape") {
               e.currentTarget.blur();
             }
@@ -251,13 +260,14 @@ function Group(props: Board & { group: ChannelGroup }) {
         <ClampedChips
           rows={1}
           className={styles.line}
-          open={false}
-          onOpen={expand}
+          open={wrapped}
+          onOpen={() => setWrapped(true)}
+          onClose={() => setWrapped(false)}
           sig={members.map((m) => m.key).join()}
         >
           {byImage.flatMap(({ id, ms }, i) => [
-            // Several images: a rule parts them (a chip's tooltip names its
-            // image; opened, each image's channels sit under its name).
+            // Several images: a rule parts them (named on hover; opened, each
+            // image's channels sit under its name).
             i > 0 ? (
               <div
                 key={`sep:${id}`}

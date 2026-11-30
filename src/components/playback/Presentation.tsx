@@ -6,6 +6,7 @@ import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
 import { StorySpines } from "@/components/shared/StorySpines";
 import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
+import { UNTITLED_STORY } from "@/lib/persistence/storyPersistence";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Waypoint } from "@/lib/stores/documentStore";
 import {
@@ -53,7 +54,7 @@ export function PresentationRibbon(props: {
   exitPlaybackPreview?: () => void;
 }) {
   const documentTitle = useDocumentStore((s) => s.metadata.title ?? "");
-  const ribbonDocTitle = documentTitle.trim() || "Untitled story";
+  const ribbonDocTitle = documentTitle.trim() || UNTITLED_STORY;
   const flushTitle = !props.exitPlaybackPreview;
   return (
     <div className={`${minervaTheme.bar} ${styles.previewRibbon}`}>

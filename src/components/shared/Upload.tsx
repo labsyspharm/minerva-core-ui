@@ -128,10 +128,10 @@ export type UploadSlots = {
    */
   bodyBefore?: (addImage: (anchor: Element) => void) => ReactNode;
   /**
-   * `dockAfter` and the body each take the height their content needs, up
-   * to half, each scrolling on its own. A folded one
-   * (`false`) keeps only its header (the body then leaves the images out)
-   * and the other may take all the room.
+   * `dockAfter` and the body each take the height their content needs, up to
+   * half, each scrolling on its own. A folded one (`false`) keeps only its
+   * header (the body then leaves the images out) and the other may take all
+   * the room.
    */
   split?: { dock: boolean; body: boolean };
   /** Picking channels for a group: each image's rename and actions are off. */

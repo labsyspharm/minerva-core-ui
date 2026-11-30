@@ -141,16 +141,16 @@ type ChannelRowProps = {
   maskAction?: ReactNode;
   maskAriaLabel?: string;
   colorHex?: string;
-  colorTitle?: string;
+  colorAriaLabel?: string;
   busy?: boolean;
   fitting?: boolean;
   /**
-   * `inline` (Images tab, opened from a chip): a narrow editable name, a
-   * larger swatch, quiet limits, a taller plot and `trailing` at the end.
+   * `inline`: a narrow label slot, a larger swatch, quiet limits, a taller
+   * plot and `trailing` at the end.
    * `compact`: the same, no taller than a chip (a group's channel lines).
    */
   look?: "inline" | "compact";
-  /** Shown in place of the name (e.g. the channel's chip), in a wider slot. */
+  /** The row's name slot (e.g. the channel's chip). */
   label?: ReactNode;
   onColorClick?: MouseEventHandler<HTMLButtonElement>;
 };
@@ -168,7 +168,7 @@ export function ChannelRow(props: ChannelRowProps) {
     maskAction,
     maskAriaLabel,
     colorHex,
-    colorTitle,
+    colorAriaLabel,
     busy,
     fitting,
     onColorClick,
@@ -221,7 +221,7 @@ export function ChannelRow(props: ChannelRowProps) {
             busy={busy}
             filled={visible}
             title="Change color"
-            ariaLabel={colorTitle ?? "Change color"}
+            ariaLabel={colorAriaLabel ?? "Change color"}
             onClick={onColorClick}
           />
         ) : null}

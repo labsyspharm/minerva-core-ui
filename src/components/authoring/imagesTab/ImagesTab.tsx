@@ -27,7 +27,6 @@ import {
 } from "@/lib/imaging/channelState";
 import { groupsUsing, imageUnits, type Unit } from "@/lib/imaging/channelUnits";
 import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
-import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
 import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
 import { ChannelSearch } from "./ChannelSearch";
 import { ClampedChips } from "./ClampedChips";
@@ -44,12 +43,9 @@ import {
 } from "./parts";
 import styles from "./Split.module.css";
 
-/** Drawn: some channel of the image is on screen, at an opacity above 0. */
-function isImageDrawn(state: ChannelState, units: Unit[], image: Image) {
-  return (
-    clampImageOpacity(image.opacity) > 0 &&
-    units.some((u) => isChannelPainted(state, u.id))
-  );
+/** Drawn: some channel of the image is on screen. */
+function isImageDrawn(state: ChannelState, units: Unit[]) {
+  return units.some((u) => isChannelPainted(state, u.id));
 }
 
 /**
@@ -57,9 +53,8 @@ function isImageDrawn(state: ChannelState, units: Unit[], image: Image) {
  * images the bottom half, each scrolling on its own; either header folds its
  * half away and the other takes the room. A group line shows its channels by
  * name on one row, an image its channels as tiles on two ("+N" shows all).
- * Each image's eye is crossed when none of its channels are on screen and
- * opens its opacity. A group's "+" turns the image tiles into its add list
- * (`adding`): a click adds a channel, until Done or Escape.
+ * Each image's eye hides or shows it. A group's "+" turns the image tiles
+ * into its add list (`adding`): a click adds a channel, until Done or Escape.
  */
 export function ImagesTab(props: {
   renderUpload: (slots: UploadSlots) => ReactNode;
@@ -103,7 +98,7 @@ export function ImagesTab(props: {
     return () => removeEventListener("keydown", onKey);
   }, [adding]);
   const shared: Shared = { state, onWarm, adding, setAdding };
-  const hasGroups = state.images.length > 0 || state.groups.length > 0;
+  const showGroups = state.images.length > 0 || state.groups.length > 0;
   const label = (image: Image) => state.imageLabels.get(image.id) ?? "Image";
   const units = new Map(
     state.images.map((im) => [im.id, imageUnits(state, im.id)]),
@@ -113,7 +108,7 @@ export function ImagesTab(props: {
     split: { dock: !groupsFolded, body: !imagesFolded },
     picking: Boolean(addingGroup),
     bodyClassName: addingGroup ? styles.addingFrame : undefined,
-    dockAfter: hasGroups ? (
+    dockAfter: showGroups ? (
       <Groups {...shared} folded={groupsFolded} onFold={setGroupsFolded} />
     ) : null,
     bodyBefore: (addImage) =>
@@ -168,7 +163,7 @@ export function ImagesTab(props: {
             <ImageEye
               image={image}
               label={label(image)}
-              visible={isImageDrawn(state, unitsOf(image), image)}
+              drawn={isImageDrawn(state, unitsOf(image))}
             />
           )}
         </span>
@@ -192,7 +187,17 @@ export function ImagesTab(props: {
   });
 }
 
-type Look = ReturnType<typeof imageLooks>[number];
+/** How one tile draws (`imageLooks`, or `addLooks` while adding). */
+type Look = Unit & {
+  hex: string;
+  tone: ChannelChipTone;
+  /** Dashed: in no group. */
+  unused: boolean;
+  pressed: boolean;
+  label: string;
+  blocked: boolean;
+  mark?: ChannelChipMark;
+};
 
 /**
  * How an image's channels look. A channel shows its color only while it is
@@ -205,7 +210,7 @@ type Look = ReturnType<typeof imageLooks>[number];
  * A click never adds a channel to a group: drag it onto the group's line, or
  * use the dashed "+" chip at the end of an open group.
  */
-function imageLooks(state: ChannelState, units: Unit[]) {
+function imageLooks(state: ChannelState, units: Unit[]): Look[] {
   const target = state.activeGroup;
   return units.map((u) => {
     const row = rowInGroup(target, u.id);
@@ -240,7 +245,6 @@ function imageLooks(state: ChannelState, units: Unit[]) {
       pressed: on,
       label: `${on ? "Hide" : "Show"} ${u.name}`,
       blocked: !on && !canShowChannel(state, u.id),
-      mark: undefined as ChannelChipMark | undefined,
     };
   });
 }
@@ -250,7 +254,11 @@ function imageLooks(state: ChannelState, units: Unit[]) {
  * color there with a check, any other channel plain (dashed when in no
  * group); a click adds one. Removing is the trash on its group line.
  */
-function addLooks(state: ChannelState, units: Unit[], group: ChannelGroup) {
+function addLooks(
+  state: ChannelState,
+  units: Unit[],
+  group: ChannelGroup,
+): Look[] {
   return units.map((u) => {
     const row = rowInGroup(group, u.id);
     const inNoGroup = groupsUsing(state, u).length === 0;
@@ -294,10 +302,10 @@ function clickUnit(
  * An image's channels in document order: tiles under its name, two rows
  * until opened ("+N"), or one chip on the name line for a one-channel image.
  * Drag one onto any group line to add it. As a group's add list (`addTo`)
- * all of them show and a click adds one. Under the tiles, a line
- * per channel drawn in its own style (on, but not through a group): its chip
- * beside its histogram and color, as a group's lines are. One a click turns
- * on scrolls into view.
+ * all of them show and a click adds one. Under the tiles, a line per channel
+ * drawn in its own style (on, but not through a group): its chip beside its
+ * histogram and color, as a group's lines are. One a click turns on scrolls
+ * into view.
  */
 function ImageChips(
   props: Shared & {

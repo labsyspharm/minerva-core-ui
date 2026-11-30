@@ -46,14 +46,6 @@ function chipColorStyle(hex?: string): CSSProperties | undefined {
     : undefined;
 }
 
-const TONE_CLASS: Record<ChannelChipTone, string> = {
-  on: styles.on,
-  faded: styles.faded,
-  outlined: styles.outlined,
-  neutral: styles.neutral,
-  unassigned: styles.unassigned,
-};
-
 export type ChannelChipMark = "added" | "addable";
 
 /** One channel as a compact toggle (the author Images tab's chips and tiles). */
@@ -90,7 +82,7 @@ export function ChannelChip(props: {
     <div
       className={[
         styles.cell,
-        TONE_CLASS[tone],
+        styles[tone],
         trailing ? `${styles.scrolls} ${scroll.host}` : "",
         mark ? styles.marked : "",
       ].join(" ")}
@@ -148,7 +140,7 @@ export function ChipFace(props: {
 }) {
   return (
     <span
-      className={`${styles.cell} ${TONE_CLASS[props.tone]}`}
+      className={`${styles.cell} ${styles[props.tone]}`}
       style={chipColorStyle(props.hex)}
     >
       <span className={styles.button}>{props.name}</span>

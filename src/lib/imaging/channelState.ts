@@ -75,7 +75,7 @@ export type ChannelState = {
   paintedIds: ReadonlySet<string>;
   /** Short, de-duplicated image names (no extension). */
   imageLabels: ReadonlyMap<string, string>;
-  /** The in-flight color/contrast drag, for swatches (see `displayHex`). */
+  /** The in-flight color drag, for swatches (see `displayHex`). */
   channelRendering: ChannelRendering | null;
 };
 
@@ -179,12 +179,10 @@ function getChannelState(): ChannelState {
     activeGroupId: app.activeChannelGroupId,
     stack: app.channelVisibilities,
     rows: app.channelGroupRowVisibilities,
-    channelRendering: app.channelRendering,
+    channelRendering:
+      app.channelRendering?.kind === "color" ? app.channelRendering : null,
   });
 }
-
-// ---------------------------------------------------------------------------
-// Pure helpers
 
 export function findChannel(
   state: ChannelState,
@@ -207,8 +205,6 @@ export function isRgbImage(state: ChannelState, imageId: string): boolean {
     channelsOfImage(state, imageId).filter(isImageChannel),
   );
 }
-
-export { isImageChannel };
 
 /** Every group row of `sourceId`, in group order. */
 function membershipsOf(state: ChannelState, sourceId: string): Membership[] {
@@ -336,8 +332,6 @@ export function editorChip(
 ): ImageChannelChip | null {
   const sc = findChannel(state, sourceId);
   if (!sc) return null;
-  // Without a group: the row it is drawn through, else its own style (what a
-  // tile shows it in).
   const pick = groupId
     ? membershipsOf(state, sourceId).find((m) => m.group.id === groupId)
     : isShownViaRow(state, sourceId)
@@ -347,7 +341,7 @@ export function editorChip(
     ? isRowVisible(state, pick.row.id)
     : isShownOwnStyle(state, sourceId);
   return {
-    key: `kit:${pick?.group.id ?? "src"}:${sourceId}`,
+    key: `editor:${pick?.group.id ?? "src"}:${sourceId}`,
     sourceId,
     visible,
     groupId: pick?.group.id ?? null,
@@ -479,10 +473,6 @@ function unitSourceIds(state: ChannelState, sourceId: string): string[] {
   return [sc.id];
 }
 
-// ---------------------------------------------------------------------------
-// Actions. Each reads the stores when called, so it is safe in any handler.
-// Visibility actions return false when the 10-channel limit blocks them.
-
 /**
  * Would showing this channel pass the limit? Use it to grey out an "on"
  * control before the click (`channelActions.setChannelShown` refuses anyway).
@@ -496,24 +486,21 @@ export function canShowChannel(state: ChannelState, sourceId: string): boolean {
 function showChannelVis(state: ChannelState, sourceId: string): Vis | null {
   const sc = findChannel(state, sourceId);
   if (!sc) return null;
-  const vis: Vis = {
-    stack: state.stackVisibilities,
-    rows: state.groupRowVisibilities,
-  };
-  const ids = unitSourceIds(state, sourceId);
-  const grouped = membershipsOf(state, sourceId).length > 0;
-  if (grouped && isImageChannel(sc)) {
+  const { stackVisibilities: stack, groupRowVisibilities: rows } = state;
+  if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc)) {
     // Its own style, leaving its groups' rows (and colors) alone.
-    const stack = { ...vis.stack };
-    for (const id of ids) stack[ownStyleKey(id)] = true;
-    return { stack, rows: vis.rows };
+    const next = { ...stack };
+    for (const id of unitSourceIds(state, sourceId)) {
+      next[ownStyleKey(id)] = true;
+    }
+    return { stack: next, rows };
   }
   if (isImageChannel(sc) && isRgbImage(state, sc.imageId)) {
     const next = visibilitiesForRgbUnit({
       rgbChannels: channelsOfImage(state, sc.imageId),
       channelGroups: state.groups,
-      groupRowVisibilities: vis.rows,
-      stackVisibilities: vis.stack,
+      groupRowVisibilities: rows,
+      stackVisibilities: stack,
       visible: true,
     });
     return {
@@ -524,11 +511,11 @@ function showChannelVis(state: ChannelState, sourceId: string): Vis | null {
   const home = homeMembership(state, sourceId);
   if (home) {
     return {
-      stack: vis.stack,
-      rows: withGroupRowVisible(vis.rows, state.groups, home.row.id, true),
+      stack,
+      rows: withGroupRowVisible(rows, state.groups, home.row.id, true),
     };
   }
-  return { stack: { ...vis.stack, [sourceId]: true }, rows: vis.rows };
+  return { stack: { ...stack, [sourceId]: true }, rows };
 }
 
 /** Some row of the group is on (its eye is open). */
@@ -571,6 +558,11 @@ export function canShowGroup(
   );
 }
 
+/**
+ * Channel actions. Each reads the stores when called, so it is safe in any
+ * handler; visibility actions return false when the 10-channel limit blocks
+ * them.
+ */
 export const channelActions = {
   /**
    * Show or hide a channel outside the selected group (the image lists). On:
@@ -719,13 +711,10 @@ export const channelActions = {
 
   /**
    * Select no group; what is shown stays. Image channels then show and
-   * edit their own styles. With `onlyIf`, only while that group is selected
-   * (a delayed deselect must not undo a newer pick).
+   * edit their own styles.
    */
-  clearGroup(onlyIf?: string) {
-    const app = useAppStore.getState();
-    if (onlyIf && app.activeChannelGroupId !== onlyIf) return;
-    app.clearActiveChannelGroup();
+  clearGroup() {
+    useAppStore.getState().clearActiveChannelGroup();
   },
 
   /**
@@ -793,7 +782,7 @@ export const channelActions = {
     // Now drawn through its new row, not in its own style.
     const next = { stack: withoutOwnStyle(after.stackVisibilities, ids), rows };
     if (show && !fitsCap(after, ids, next)) {
-      for (const row of newRows) rows[row.id] = false;
+      for (const row of newRows) next.rows[row.id] = false;
     }
     commitVis(next);
     if (optimize) colorAwaitingRows(groupId);
@@ -850,8 +839,10 @@ export const channelActions = {
 
   renameGroup(groupId: string, name: string) {
     const trimmed = name.trim();
-    if (!trimmed) return;
     const state = getChannelState();
+    // Unchanged (a blur with no edit): no undo step.
+    const group = state.groups.find((g) => g.id === groupId);
+    if (!trimmed || !group || group.name === trimmed) return;
     commitGroups(
       state.groups.map((g) => (g.id === groupId ? { ...g, name: trimmed } : g)),
     );

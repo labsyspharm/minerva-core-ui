@@ -56,6 +56,7 @@ type VisibilityProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
 };
 
+/** A label that follows the pointer over `children` while `enabled`. */
 export function CursorHint(props: {
   enabled: boolean;
   label: string;

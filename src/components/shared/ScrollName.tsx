@@ -6,9 +6,9 @@ import styles from "./ScrollName.module.css";
 export const scrollNameStyles = styles;
 
 /**
- * Once `host` is hovered or focused (its pencil showing), how far `text`
- * slides to show its end within its parent's content box: --shift and its
- * duration --slide, set on `host` for the CSS.
+ * On hover or focus of `host`: sets --shift (how far `text` slides to show
+ * its end within its parent's content box) and its duration --slide on
+ * `host`, for the CSS.
  */
 export function revealName(host: HTMLElement, text: HTMLElement | null) {
   requestAnimationFrame(() => {

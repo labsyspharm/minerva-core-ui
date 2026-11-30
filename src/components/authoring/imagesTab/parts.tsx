@@ -25,6 +25,7 @@ import { dragSource } from "./dragDrop";
 import { MoreMenu } from "./MoreMenu";
 import styles from "./Split.module.css";
 
+/** What the tab hands each of its sections. */
 export type Shared = {
   state: ChannelState;
   onWarm: (sourceId: string) => void;
@@ -158,13 +159,10 @@ export function UnitChip(props: {
           }}
           onKeyDown={(e) => {
             e.stopPropagation();
-            if (e.key === "Escape") {
-              // Ours, not the tab's (which would end adding).
-              e.preventDefault();
-              e.currentTarget.value = props.name;
-            }
+            if (e.key === "Escape") e.currentTarget.value = props.name;
             if (e.key === "Enter" || e.key === "Escape") {
-              // Or the Enter would also press the chip it refocuses.
+              // Escape is ours, not the tab's (which would end adding); Enter
+              // would also press the chip it refocuses.
               e.preventDefault();
               refocus.current = true;
               e.currentTarget.blur();

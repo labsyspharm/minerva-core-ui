@@ -20,14 +20,13 @@ export function makeGroupChannelRow(
   const seed =
     planarRgbDisplayColor(sc, sourceChannels) ??
     seedRgbForGroupChannelIndex(slotIndex);
-  const isMask = isMaskChannel(sc);
   return {
     id: crypto.randomUUID(),
     lowerLimit: srcLo,
     upperLimit: srcHi,
     color: sc.color ?? seed,
     channelId: sc.id,
-    ...(isMask
+    ...(isMaskChannel(sc)
       ? {
           maskVisualization: sc.maskVisualization ?? DEFAULT_MASK_VISUALIZATION,
         }

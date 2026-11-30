@@ -26,21 +26,26 @@
   min-width: 0;
 }
 
-.more {
+.more,
+.less {
   position: absolute;
   height: 22px;
-  padding: 0 4px;
   border: 0;
   background: transparent;
   color: var(--minerva-quiet);
-  font: inherit;
-  font-size: 12px;
-  line-height: 22px;
   cursor: pointer;
 }
 
-.more:hover {
+.more:hover,
+.less:hover {
   color: var(--minerva-ink);
+}
+
+.more {
+  padding: 0 4px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
 }
 
 /* Closes an opened line (when `onClose` is given). */
@@ -49,16 +54,7 @@
   align-items: center;
   justify-content: center;
   width: 22px;
-  height: 22px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  cursor: pointer;
-}
-
-.less:hover {
-  color: var(--minerva-ink);
 }
 
 .less svg {

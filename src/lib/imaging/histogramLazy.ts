@@ -119,10 +119,12 @@ export async function ensureOmeHistogramDistributions(
       waits.push([c, one]);
     }
   }
-  for (const [c, one] of waits) {
-    const dist = await one;
+  // Together: awaiting one at a time would leave later rejections unhandled.
+  const dists = await Promise.all(waits.map(([, one]) => one));
+  waits.forEach(([c], i) => {
+    const dist = dists[i];
     if (dist) result.set(c, dist);
-  }
+  });
 
   return result;
 }

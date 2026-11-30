@@ -4,10 +4,8 @@ import styles from "./ChannelSearch.module.css";
 import { cx } from "./cx";
 
 /**
- * The channel search box beside each image's name: it filters that image's
- * tiles, which are also a group's add list while its "+" is on. Matching is
- * `channelNameMatchesQuery`. Escape clears it; with it already empty, Escape
- * calls `onEscapeEmpty`.
+ * The channel search box beside each image's name, filtering its tiles.
+ * Escape clears it; with it already empty, Escape calls `onEscapeEmpty`.
  */
 export function ChannelSearch(props: {
   value: string;
@@ -21,7 +19,7 @@ export function ChannelSearch(props: {
     <input
       ref={props.inputRef}
       type="search"
-      className={cx(minervaTheme.focusRing, styles.search)}
+      className={cx(minervaTheme.input, styles.search)}
       placeholder="Search channels"
       aria-label={props.label}
       value={props.value}

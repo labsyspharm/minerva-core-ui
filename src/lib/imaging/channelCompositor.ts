@@ -299,6 +299,17 @@ export function vivIntensityCapExceeded(
   return compositedForImage(imageId, vis).length > MAX_VIV_INTENSITY_CHANNELS;
 }
 
+/** Intensity layers the viewer paints for one image (same call as `toSettings`). */
+export function paintedIntensityLayers(
+  imageId: string,
+  vis: VivIntensityCapVis,
+): CompositedIntensityLayer[] {
+  return compositedForImage(imageId, vis, true).slice(
+    0,
+    MAX_VIV_INTENSITY_CHANNELS,
+  );
+}
+
 export function isMaskSourceRendered(args: {
   sc: Channel;
   channelGroups?: ChannelGroup[];
@@ -481,17 +492,6 @@ export function applyGroupRowVisibilities(
     }
   }
   return out;
-}
-
-/** Intensity layers the viewer paints for one image (same call as `toSettings`). */
-export function paintedIntensityLayers(
-  imageId: string,
-  vis: VivIntensityCapVis,
-): CompositedIntensityLayer[] {
-  return compositedForImage(imageId, vis, true).slice(
-    0,
-    MAX_VIV_INTENSITY_CHANNELS,
-  );
 }
 
 /** Empty session map → first-group / import defaults. A written map is kept. */

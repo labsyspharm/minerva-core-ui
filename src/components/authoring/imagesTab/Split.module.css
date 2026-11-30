@@ -25,8 +25,17 @@
   height: 24px;
 }
 
-.head h2 {
-  margin-right: auto;
+.sectionLabel {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fold {
@@ -98,12 +107,12 @@
 
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
 .addingBar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   position: sticky;
   top: 24px;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   /* Text starts where image and group names do (36px column + 6px gap). */
   padding: 4px var(--minerva-inset) 4px 42px;
   background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
@@ -283,10 +292,6 @@
   outline: none;
 }
 
-.chLines [draggable] {
-  cursor: grab;
-}
-
 /* An image's channels drawn in their own style, under its tiles. */
 .imageLines {
   padding: 0 0 4px;
@@ -306,9 +311,8 @@
   margin-top: 4px;
 }
 
-/* Chip lines (clamped by ClampedChips). */
-.line > div,
-.imageBody > div {
+/* Chips drag onto groups (dragDrop.ts). */
+:is(.chLines, .line, .imageBody) [draggable="true"] {
   cursor: grab;
 }
 
@@ -326,8 +330,7 @@
   background: var(--minerva-edge);
 }
 
-/* The dashed "+" chip ending an open group's lines. */
-/* On .bare: a chip-sized dashed box. */
+/* The dashed "+" chip ending an open group's lines (on .bare). */
 .addChip {
   grid-column: 1;
   box-sizing: border-box;
@@ -340,7 +343,7 @@
   border-color: var(--minerva-ink);
 }
 
-/* Images: the body's half; its header stays put while the cards scroll. */
+/* Images: the body's half; its header stays put while the images scroll. */
 .imagesHead {
   position: sticky;
   top: 0;
@@ -393,7 +396,6 @@
 .imageBody.imageBodyInline {
   grid-row: 1;
   grid-column: 3;
-  margin: 0;
 }
 
 /* Optimize colors: lock chips to keep, Optimize recolors the rest. */
@@ -419,8 +421,9 @@
   flex-direction: column;
   gap: 2px;
   max-height: 16rem;
-  margin: 0;
-  padding: 0;
+  /* Room for the rows' focus outlines, which the scroll would clip. */
+  margin: -4px;
+  padding: 4px;
   overflow-y: auto;
   list-style: none;
 }
@@ -450,20 +453,6 @@
   justify-content: flex-end;
   gap: 6px;
   margin-top: 8px;
-}
-
-/* Section label above a chip list ("Channels", a group, an image). */
-.sectionLabel {
-  margin: 0;
-  min-width: 0;
-  flex: 0 1 auto;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* A group's chip dragged out: a drop here would remove it from the group. */

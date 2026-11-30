@@ -36,54 +36,8 @@ type ToolState = {
   optimizing: ReadonlySet<string>;
 };
 
-/** Per group, the locks of a recolor asked for while one was running. */
-const rerun = new Map<string, ReadonlySet<string> | undefined>();
-
-/**
- * A row's color while it waits for an optimized one: black, which adds
- * nothing to the image, shown as no color. Stored, so it survives undo and
- * reload; the next recolor of its group fills it in.
- */
-export const AWAITING_COLOR = { r: 0, g: 0, b: 0 };
-
-export function isAwaitingColor(color: { r?: number; g?: number; b?: number }) {
-  return !color.r && !color.g && !color.b;
-}
-
-/**
- * Commit groups without an undo step of their own: colors filled in for
- * rows just added belong to that add's step.
- */
-function setGroupsInLastStep(groups: ChannelGroup[]) {
-  const history = useDocumentStore.temporal.getState();
-  history.pause();
-  try {
-    useDocumentStore.getState().setChannelGroups(groups);
-  } finally {
-    history.resume();
-  }
-}
-
-/** A group's rows still waiting for a color get seed colors, so they draw. */
-function seedAwaitingRows(groupId: string) {
-  const groups = useDocumentStore.getState().channelGroups;
-  const group = groups.find((g) => g.id === groupId);
-  if (!group?.channels.some((gc) => isAwaitingColor(gc.color))) return;
-  setGroupsInLastStep(
-    groups.map((g) =>
-      g !== group
-        ? g
-        : {
-            ...g,
-            channels: g.channels.map((gc, i) =>
-              isAwaitingColor(gc.color)
-                ? { ...gc, color: seedRgbForGroupChannelIndex(i) }
-                : gc,
-            ),
-          },
-    ),
-  );
-}
+/** Groups with rows added while they were being recolored. */
+const rerun = new Set<string>();
 
 let tools: ToolState = {
   locks: new Map(),
@@ -184,6 +138,52 @@ function pendingIds(
 }
 
 /**
+ * A row's color while it waits for an optimized one: black, which adds
+ * nothing to the image, shown as no color. Stored, so it survives undo and
+ * reload; the next recolor of its group fills it in.
+ */
+export const AWAITING_COLOR = { r: 0, g: 0, b: 0 };
+
+export function isAwaitingColor(color: { r?: number; g?: number; b?: number }) {
+  return !color.r && !color.g && !color.b;
+}
+
+/**
+ * Commit groups without an undo step of their own: colors filled in for
+ * rows just added belong to that add's step.
+ */
+function setGroupsInLastStep(groups: ChannelGroup[]) {
+  const history = useDocumentStore.temporal.getState();
+  history.pause();
+  try {
+    useDocumentStore.getState().setChannelGroups(groups);
+  } finally {
+    history.resume();
+  }
+}
+
+/** A group's rows still waiting for a color get seed colors, so they draw. */
+function seedAwaitingRows(groupId: string) {
+  const groups = useDocumentStore.getState().channelGroups;
+  const group = groups.find((g) => g.id === groupId);
+  if (!group?.channels.some((gc) => isAwaitingColor(gc.color))) return;
+  setGroupsInLastStep(
+    groups.map((g) =>
+      g !== group
+        ? g
+        : {
+            ...g,
+            channels: g.channels.map((gc, i) =>
+              isAwaitingColor(gc.color)
+                ? { ...gc, color: seedRgbForGroupChannelIndex(i) }
+                : gc,
+            ),
+          },
+    ),
+  );
+}
+
+/**
  * Recolor a group's channels so they stay distinct, keeping `locked` rows
  * (default: the group's locks) as they are.
  */
@@ -191,23 +191,17 @@ export async function optimizeGroupColors(
   groupId: string,
   locked?: ReadonlySet<string>,
 ) {
-  // Rows added meanwhile still get colors: run again once this one is done.
-  // A row stays locked only if every waiting call locked it.
+  // Rows added meanwhile get colors once this run is done. (Optimize colors
+  // itself can't start while one runs.)
   if (tools.optimizing.has(groupId)) {
-    const prev = rerun.has(groupId) ? rerun.get(groupId) : locked;
-    rerun.set(
-      groupId,
-      prev && locked
-        ? new Set([...prev].filter((id) => locked.has(id)))
-        : (prev ?? locked),
-    );
+    rerun.add(groupId);
     return;
   }
   const group = useDocumentStore
     .getState()
     .channelGroups.find((g) => g.id === groupId);
-  const channels = sourceChannels();
   if (!group) return;
+  const channels = sourceChannels();
   if (!canOptimize(group, channels)) return seedAwaitingRows(groupId);
   const keep = locked ?? lockedRows(group);
   const pending = pendingIds(group, channels, keep);
@@ -235,11 +229,7 @@ export async function optimizeGroupColors(
     setStackPalettePendingMany(pending, false);
     update({ optimizing: withId(tools.optimizing, groupId, false) });
   }
-  if (rerun.has(groupId)) {
-    const next = rerun.get(groupId);
-    rerun.delete(groupId);
-    await optimizeGroupColors(groupId, next);
-  }
+  if (rerun.delete(groupId)) colorAwaitingRows(groupId);
 }
 
 /**
@@ -250,7 +240,7 @@ export function colorAwaitingRows(groupId: string) {
   const group = useDocumentStore
     .getState()
     .channelGroups.find((g) => g.id === groupId);
-  if (!group) return;
+  if (!group?.channels.some((gc) => isAwaitingColor(gc.color))) return;
   const keep = new Set(lockedRows(group));
   for (const gc of group.channels) {
     if (!isAwaitingColor(gc.color)) keep.add(gc.id);
