@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CCfDFONo.js","./pako.esm-KbdoS3Oq.js","./lerc-CaoKGUVm.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DuL279xe.js","./pako.esm-KbdoS3Oq.js","./lerc-BYalVoea.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -1935,10 +1935,10 @@ let __tla = (async () => {
     const statusCode = createMutableStore(initialState.statusCode);
     const redirect2 = createMutableStore(initialState.redirect);
     const matchesId = createMutableStore([]);
-    const pendingIds = createMutableStore([]);
+    const pendingIds2 = createMutableStore([]);
     const cachedIds = createMutableStore([]);
     const matches2 = createReadonlyStore(() => readPoolMatches(matchStores, matchesId.get()));
-    const pendingMatches = createReadonlyStore(() => readPoolMatches(pendingMatchStores, pendingIds.get()));
+    const pendingMatches = createReadonlyStore(() => readPoolMatches(pendingMatchStores, pendingIds2.get()));
     const cachedMatches = createReadonlyStore(() => readPoolMatches(cachedMatchStores, cachedIds.get()));
     const firstId = createReadonlyStore(() => matchesId.get()[0]);
     const hasPending = createReadonlyStore(() => matchesId.get().some((matchId) => {
@@ -1989,7 +1989,7 @@ let __tla = (async () => {
       statusCode,
       redirect: redirect2,
       matchesId,
-      pendingIds,
+      pendingIds: pendingIds2,
       cachedIds,
       matches: matches2,
       pendingMatches,
@@ -2012,7 +2012,7 @@ let __tla = (async () => {
       reconcileMatchPool(nextMatches, matchStores, matchesId, createMutableStore, batch2);
     }
     function setPending(nextMatches) {
-      reconcileMatchPool(nextMatches, pendingMatchStores, pendingIds, createMutableStore, batch2);
+      reconcileMatchPool(nextMatches, pendingMatchStores, pendingIds2, createMutableStore, batch2);
     }
     function setCached(nextMatches) {
       reconcileMatchPool(nextMatches, cachedMatchStores, cachedIds, createMutableStore, batch2);
@@ -4358,7 +4358,7 @@ let __tla = (async () => {
     ReactiveFlags2[ReactiveFlags2["Pending"] = 32] = "Pending";
     return ReactiveFlags2;
   })(ReactiveFlags || {});
-  function createReactiveSystem({ update, notify: notify2, unwatched }) {
+  function createReactiveSystem({ update: update2, notify: notify2, unwatched }) {
     return {
       link: link2,
       unlink: unlink2,
@@ -4492,7 +4492,7 @@ let __tla = (async () => {
         if (sub2.flags & 16) {
           dirty = true;
         } else if ((flags & (1 | 16)) === (1 | 16)) {
-          if (update(dep)) {
+          if (update2(dep)) {
             const subs = dep.subs;
             if (subs.nextSub !== void 0) {
               shallowPropagate2(subs);
@@ -4528,7 +4528,7 @@ let __tla = (async () => {
             link22 = firstSub;
           }
           if (dirty) {
-            if (update(sub2)) {
+            if (update2(sub2)) {
               if (hasMultipleSubs) {
                 shallowPropagate2(firstSub);
               }
@@ -13222,26 +13222,29 @@ let __tla = (async () => {
     createRoot = m$2.createRoot;
     m$2.hydrateRoot;
   }
-  const SvgRedo = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 14 14",
+  const AuthorChannelNavContext = reactExports.createContext(null);
+  const AuthorChannelNavProvider = AuthorChannelNavContext.Provider;
+  function useAuthorChannelNav() {
+    return reactExports.useContext(AuthorChannelNavContext);
+  }
+  const SvgPlus = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
     xmlns: "http://www.w3.org/2000/svg",
     width: "1em",
     height: "1em",
     ...props
   }, reactExports.createElement("path", {
     fill: "currentColor",
-    d: "M4.94,11.98h4.81c.28,0,.52-.23.52-.52s-.23-.52-.52-.52h-4.81c-1.19,0-1.79,0-2.15-.21-.23-.14-.43-.33-.57-.57-.21-.36-.21-.96-.21-2.15s0-1.79.21-2.15c.14-.23.33-.43.57-.57.36-.21.96-.21,2.15-.21h6.31l-1.18,1.18c-.2.2-.2.53,0,.73.2.2.53.2.73,0l2.06-2.06s0,0,0,0h0s0,0,0,0c0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,.05-.05.08-.1.1-.16,0,0,0,0,0,0,0,0,0,0,0,0,.02-.05.04-.11.04-.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.01,0-.02s0-.01,0-.02c0,0,0,0,0,0,0,0,0,0,0,0,0-.06-.01-.12-.04-.17,0,0,0,0,0,0h0c-.03-.06-.06-.12-.11-.17l-2.06-2.06c-.2-.2-.53-.2-.73,0s-.2.53,0,.73l1.18,1.18h-6.31c-1.37,0-2.06,0-2.66.35-.39.23-.72.55-.94.94-.35.6-.35,1.29-.35,2.66s0,2.06.34,2.66c.23.39.55.72.94.94.6.34,1.29.34,2.66.34Z"
+    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
   }));
-  const SvgUndo = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 14 14",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M9.06,11.98h-4.81c-.28,0-.52-.23-.52-.52s.23-.52.52-.52h4.81c1.19,0,1.79,0,2.15-.21.23-.14.43-.33.57-.57.21-.36.21-.96.21-2.15s0-1.79-.21-2.15c-.14-.23-.33-.43-.57-.57-.36-.21-.96-.21-2.15-.21H2.75l1.18,1.18c.2.2.2.53,0,.73-.2.2-.53.2-.73,0l-2.06-2.06s0,0,0,0h0s0,0,0,0c0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.05-.05-.08-.1-.1-.16,0,0,0,0,0,0,0,0,0,0,0,0-.02-.05-.04-.11-.04-.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.01,0-.02s0-.01,0-.02c0,0,0,0,0,0,0,0,0,0,0,0,0-.06.01-.12.04-.17,0,0,0,0,0,0h0c.03-.06.06-.12.11-.17l2.06-2.06c.2-.2.53-.2.73,0s.2.53,0,.73l-1.18,1.18h6.31c1.37,0,2.06,0,2.66.35.39.23.72.55.94.94.35.6.35,1.29.35,2.66s0,2.06-.34,2.66c-.23.39-.55.72-.94.94-.6.34-1.29.34-2.66.34Z"
-  }));
+  function PlusIcon({ title: title7, size = 14 }) {
+    return jsxRuntimeExports.jsx(SvgPlus, {
+      "aria-hidden": title7 ? void 0 : true,
+      "aria-label": title7,
+      width: size,
+      height: size
+    });
+  }
   const bar = "_bar_68zcf_7";
   const wordmark$1 = "_wordmark_68zcf_20";
   const wordmarkDisplay = "_wordmarkDisplay_68zcf_32";
@@ -13292,79 +13295,33 @@ let __tla = (async () => {
     spinnerSm,
     busyOverlay
   };
-  function PanelIconButton({ children, variant = "header", active, className: className2, type = "button", ...rest2 }) {
+  function PanelIconButton({ children, variant = "header", active: active2, className: className2, type = "button", ...rest2 }) {
     const base2 = variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
     return jsxRuntimeExports.jsx("button", {
       type,
       "data-icon-button": "",
       className: [
         base2,
-        active ? minervaTheme.controlActive : null,
+        active2 ? minervaTheme.controlActive : null,
         className2
       ].filter(Boolean).join(" "),
       ...rest2,
       children
     });
   }
-  function PanelActionButton({ children, active, className: className2, type = "button", ...rest2 }) {
+  function PanelActionButton({ children, active: active2, className: className2, type = "button", ...rest2 }) {
     return jsxRuntimeExports.jsx("button", {
       type,
       className: [
         minervaTheme.control,
         minervaTheme.controlText,
-        active ? minervaTheme.controlActive : null,
+        active2 ? minervaTheme.controlActive : null,
         className2
       ].filter(Boolean).join(" "),
       ...rest2,
       children
     });
   }
-  const createStoreImpl = (createState2) => {
-    let state;
-    const listeners2 = /* @__PURE__ */ new Set();
-    const setState = (partial, replace2) => {
-      const nextState = typeof partial === "function" ? partial(state) : partial;
-      if (!Object.is(nextState, state)) {
-        const previousState = state;
-        state = (replace2 != null ? replace2 : typeof nextState !== "object" || nextState === null) ? nextState : Object.assign({}, state, nextState);
-        listeners2.forEach((listener) => listener(state, previousState));
-      }
-    };
-    const getState = () => state;
-    const getInitialState = () => initialState;
-    const subscribe2 = (listener) => {
-      listeners2.add(listener);
-      return () => listeners2.delete(listener);
-    };
-    const api = {
-      setState,
-      getState,
-      getInitialState,
-      subscribe: subscribe2
-    };
-    const initialState = state = createState2(setState, getState, api);
-    return api;
-  };
-  const createStore$1 = (createState2) => createState2 ? createStoreImpl(createState2) : createStoreImpl;
-  const identity$2 = (arg) => arg;
-  function useStore(api, selector = identity$2) {
-    const slice = React$2.useSyncExternalStore(api.subscribe, React$2.useCallback(() => selector(api.getState()), [
-      api,
-      selector
-    ]), React$2.useCallback(() => selector(api.getInitialState()), [
-      api,
-      selector
-    ]));
-    React$2.useDebugValue(slice);
-    return slice;
-  }
-  const createImpl = (createState2) => {
-    const api = createStore$1(createState2);
-    const useBoundStore = (selector) => useStore(api, selector);
-    Object.assign(useBoundStore, api);
-    return useBoundStore;
-  };
-  const create$9 = (createState2) => createImpl;
   var util;
   (function(util2) {
     util2.assertEqual = (_2) => {
@@ -15905,10 +15862,10 @@ let __tla = (async () => {
         catchall: index2
       });
     }
-    pick(mask2) {
+    pick(mask) {
       const shape = {};
-      for (const key2 of util.objectKeys(mask2)) {
-        if (mask2[key2] && this.shape[key2]) {
+      for (const key2 of util.objectKeys(mask)) {
+        if (mask[key2] && this.shape[key2]) {
           shape[key2] = this.shape[key2];
         }
       }
@@ -15917,10 +15874,10 @@ let __tla = (async () => {
         shape: () => shape
       });
     }
-    omit(mask2) {
+    omit(mask) {
       const shape = {};
       for (const key2 of util.objectKeys(this.shape)) {
-        if (!mask2[key2]) {
+        if (!mask[key2]) {
           shape[key2] = this.shape[key2];
         }
       }
@@ -15932,11 +15889,11 @@ let __tla = (async () => {
     deepPartial() {
       return deepPartialify(this);
     }
-    partial(mask2) {
+    partial(mask) {
       const newShape = {};
       for (const key2 of util.objectKeys(this.shape)) {
         const fieldSchema = this.shape[key2];
-        if (mask2 && !mask2[key2]) {
+        if (mask && !mask[key2]) {
           newShape[key2] = fieldSchema;
         } else {
           newShape[key2] = fieldSchema.optional();
@@ -15947,10 +15904,10 @@ let __tla = (async () => {
         shape: () => newShape
       });
     }
-    required(mask2) {
+    required(mask) {
       const newShape = {};
       for (const key2 of util.objectKeys(this.shape)) {
-        if (mask2 && !mask2[key2]) {
+        if (mask && !mask[key2]) {
           newShape[key2] = this.shape[key2];
         } else {
           const fieldSchema = this.shape[key2];
@@ -17458,6 +17415,7 @@ let __tla = (async () => {
     }).optional(),
     omeXmlHash: stringType(),
     basename: stringType(),
+    label: stringType().optional(),
     contentRole: enumType([
       "intensity",
       "segmentation"
@@ -17600,10 +17558,10 @@ let __tla = (async () => {
     }
     const r2 = raw2;
     if ("groups" in r2 && !("channelGroups" in r2)) {
-      const { groups, ...rest2 } = r2;
+      const { groups: groups2, ...rest2 } = r2;
       return {
         ...rest2,
-        channelGroups: groups
+        channelGroups: groups2
       };
     }
     return r2;
@@ -17766,9 +17724,6 @@ let __tla = (async () => {
       channel
     ]);
   }
-  function imageIntensityChannels(channels2, imageId) {
-    return channels2.filter((c2) => c2.imageId === imageId && isImageChannel(c2));
-  }
   function resolveImageContentRole(image2) {
     if (image2.contentRole === "segmentation") return "segmentation";
     if (image2.contentRole === "intensity") return "intensity";
@@ -17786,459 +17741,15 @@ let __tla = (async () => {
     if (sawMask) return "segmentation";
     return "intensity";
   }
-  function mapShapePoints(shape, f2) {
-    if ("polygon" in shape) return {
-      ...shape,
-      polygon: shape.polygon.map(f2)
-    };
-    return {
-      ...shape,
-      position: f2(shape.position)
-    };
-  }
-  const rectangleToPolygon = (start, end) => {
-    const [startX, startY] = start;
-    const [endX, endY] = end;
-    const minX = Math.min(startX, endX);
-    const maxX = Math.max(startX, endX);
-    const minY = Math.min(startY, endY);
-    const maxY = Math.max(startY, endY);
-    return [
-      [
-        minX,
-        minY
-      ],
-      [
-        maxX,
-        minY
-      ],
-      [
-        maxX,
-        maxY
-      ],
-      [
-        minX,
-        maxY
-      ],
-      [
-        minX,
-        minY
-      ]
-    ];
-  };
-  const ellipseToPolygon$1 = (start, end, segments = 64) => {
-    const [startX, startY] = start;
-    const [endX, endY] = end;
-    const centerX = (startX + endX) / 2;
-    const centerY = (startY + endY) / 2;
-    const radiusX = Math.abs(endX - startX) / 2;
-    const radiusY = Math.abs(endY - startY) / 2;
-    const points = [];
-    for (let i2 = 0; i2 <= segments; i2++) {
-      const angle2 = i2 / segments * 2 * Math.PI;
-      const x2 = centerX + radiusX * Math.cos(angle2);
-      const y2 = centerY + radiusY * Math.sin(angle2);
-      points.push([
-        x2,
-        y2
-      ]);
-    }
-    return points;
-  };
-  const lineToPolygon = (start, end, lineWidth = 3) => {
-    const [startX, startY] = start;
-    const [endX, endY] = end;
-    const dx = endX - startX;
-    const dy = endY - startY;
-    const length2 = Math.sqrt(dx * dx + dy * dy);
-    if (length2 === 0) {
-      const halfWidth2 = lineWidth / 2;
-      return [
-        [
-          startX - halfWidth2,
-          startY - halfWidth2
-        ],
-        [
-          startX + halfWidth2,
-          startY - halfWidth2
-        ],
-        [
-          startX + halfWidth2,
-          startY + halfWidth2
-        ],
-        [
-          startX - halfWidth2,
-          startY + halfWidth2
-        ],
-        [
-          startX - halfWidth2,
-          startY - halfWidth2
-        ]
-      ];
-    }
-    const nx = -dy / length2;
-    const ny = dx / length2;
-    const halfWidth = lineWidth / 2;
-    return [
-      [
-        startX + nx * halfWidth,
-        startY + ny * halfWidth
-      ],
-      [
-        endX + nx * halfWidth,
-        endY + ny * halfWidth
-      ],
-      [
-        endX - nx * halfWidth,
-        endY - ny * halfWidth
-      ],
-      [
-        startX - nx * halfWidth,
-        startY - ny * halfWidth
-      ],
-      [
-        startX + nx * halfWidth,
-        startY + ny * halfWidth
-      ]
-    ];
-  };
-  const textToPolygon = (position2, text2, fontSize = 14, _padding = 4) => {
-    const [x2, y2] = position2;
-    const charWidth = fontSize * 0.7;
-    const textWidth = text2.length * charWidth;
-    const textHeight = fontSize * 1.2;
-    const hitPadding = Math.max(fontSize * 2, 20);
-    const halfWidth = (textWidth + hitPadding * 2) / 2;
-    const halfHeight = (textHeight + hitPadding * 2) / 2;
-    return [
-      [
-        x2 - halfWidth,
-        y2 - halfHeight
-      ],
-      [
-        x2 + halfWidth,
-        y2 - halfHeight
-      ],
-      [
-        x2 + halfWidth,
-        y2 + halfHeight
-      ],
-      [
-        x2 - halfWidth,
-        y2 + halfHeight
-      ],
-      [
-        x2 - halfWidth,
-        y2 - halfHeight
-      ]
-    ];
-  };
-  const SELECTION_MASK_CHANNEL_KEY = "Selection";
-  const IMAGE_SELECTION_MASK_LAYER_ID = "image-selection-mask";
-  const CELL_OUTLINE_RGB = [
-    [
-      82,
-      249,
-      0
-    ],
-    [
-      0,
-      251,
-      255
-    ],
-    [
-      255,
-      0,
-      40
-    ],
-    [
-      255,
-      188,
-      0
-    ],
-    [
-      145,
-      169,
-      255
-    ],
-    [
-      255,
-      0,
-      255
-    ]
-  ];
-  function defaultClassColor(classId, colorSeed) {
-    const i2 = ((classId ^ colorSeed) >>> 0) % CELL_OUTLINE_RGB.length;
-    const [r2, g2, b2] = CELL_OUTLINE_RGB[i2];
-    return {
-      r: r2,
-      g: g2,
-      b: b2
-    };
-  }
-  function cellOutlineRgbFromSeed(seed) {
-    let h2 = 2166136261;
-    for (let i2 = 0; i2 < seed.length; i2++) {
-      h2 ^= seed.charCodeAt(i2);
-      h2 = Math.imul(h2, 16777619);
-    }
-    const [r2, g2, b2] = CELL_OUTLINE_RGB[(h2 >>> 0) % CELL_OUTLINE_RGB.length];
-    return [
-      r2,
-      g2,
-      b2
-    ];
-  }
-  const binaryImageCache = /* @__PURE__ */ new WeakMap();
-  const displayImageCache = /* @__PURE__ */ new WeakMap();
-  function isEdgeAt(data2, width, height, x2, y2) {
-    const neighbors = [
-      [
-        x2 - 1,
-        y2
-      ],
-      [
-        x2 + 1,
-        y2
-      ],
-      [
-        x2,
-        y2 - 1
-      ],
-      [
-        x2,
-        y2 + 1
-      ]
-    ];
-    for (const [nx, ny] of neighbors) {
-      if (nx < 0 || ny < 0 || nx >= width || ny >= height) return true;
-      if (!data2[ny * width + nx]) return true;
-    }
-    return false;
-  }
-  function dilateBinaryMask(src, width, height, radius) {
-    const horiz = new Uint8Array(width * height);
-    for (let y2 = 0; y2 < height; y2++) {
-      const row2 = y2 * width;
-      for (let x2 = 0; x2 < width; x2++) {
-        const lo = x2 - radius < 0 ? 0 : x2 - radius;
-        const hi2 = x2 + radius >= width ? width - 1 : x2 + radius;
-        let hit = 0;
-        for (let xx = lo; xx <= hi2; xx++) {
-          if (src[row2 + xx]) {
-            hit = 1;
-            break;
-          }
-        }
-        horiz[row2 + x2] = hit;
-      }
-    }
-    const out = new Uint8Array(width * height);
-    for (let x2 = 0; x2 < width; x2++) {
-      for (let y2 = 0; y2 < height; y2++) {
-        const lo = y2 - radius < 0 ? 0 : y2 - radius;
-        const hi2 = y2 + radius >= height ? height - 1 : y2 + radius;
-        let hit = 0;
-        for (let yy = lo; yy <= hi2; yy++) {
-          if (horiz[yy * width + x2]) {
-            hit = 1;
-            break;
-          }
-        }
-        out[y2 * width + x2] = hit;
-      }
-    }
-    return out;
-  }
-  function paintBinaryMask(rgba, mask2, rgb, alpha2) {
-    const [fr, fg2, fb2] = rgb;
-    for (let i2 = 0; i2 < mask2.length; i2++) {
-      if (!mask2[i2]) continue;
-      const o2 = i2 * 4;
-      rgba[o2] = fr;
-      rgba[o2 + 1] = fg2;
-      rgba[o2 + 2] = fb2;
-      rgba[o2 + 3] = alpha2;
-    }
-  }
-  function binaryMaskToRgba(data2, width, height, visualization, colorSeed) {
-    const rgba = new Uint8ClampedArray(width * height * 4);
-    const seedKey = visualization.colorSeed != null ? `${colorSeed}:${visualization.colorSeed}` : colorSeed;
-    const rgb = visualization.color === "random" ? cellOutlineRgbFromSeed(seedKey) : [
-      255,
-      255,
-      255
-    ];
-    const outline = visualization.style === "outline";
-    const opacity = Math.min(1, Math.max(0, visualization.opacity));
-    const alpha2 = Math.round((outline ? 230 : 170) * opacity);
-    if (!outline) {
-      paintBinaryMask(rgba, data2, rgb, alpha2);
-      return new ImageData(rgba, width, height);
-    }
-    const edgeMask = new Uint8Array(width * height);
-    for (let y2 = 0; y2 < height; y2++) {
-      for (let x2 = 0; x2 < width; x2++) {
-        const i2 = y2 * width + x2;
-        if (data2[i2] && isEdgeAt(data2, width, height, x2, y2)) edgeMask[i2] = 1;
-      }
-    }
-    paintBinaryMask(rgba, dilateBinaryMask(edgeMask, width, height, 1), rgb, alpha2);
-    return new ImageData(rgba, width, height);
-  }
-  const MAX_RASTER_SIDE = 4096;
-  function polygonRingFromShape(shape) {
-    switch (shape.type) {
-      case "polygon":
-        return shape.polygon.length >= 3 ? shape.polygon : null;
-      case "line":
-        return shape.polygon.length >= 3 ? shape.polygon : lineToPolygon(shape.polygon[0] ?? [
-          0,
-          0
-        ], shape.polygon[1] ?? shape.polygon[0] ?? [
-          0,
-          0
-        ], shape.style.lineWidth);
-      case "polyline": {
-        if (shape.polygon.length < 2) return null;
-        const first = shape.polygon[0];
-        return [
-          ...shape.polygon,
-          first
-        ];
-      }
-      case "point": {
-        const [x2, y2] = shape.position;
-        const r2 = Math.max(2, shape.style.radius);
-        return ellipseToPolygon$1([
-          x2 - r2,
-          y2 - r2
-        ], [
-          x2 + r2,
-          y2 + r2
-        ], 24);
-      }
-      case "text":
-        return textToPolygon(shape.position, shape.text, shape.style.fontSize);
-      default:
-        return null;
-    }
-  }
-  function rasterizePolygonToImageMask(polygon, imageWidth, imageHeight, meta) {
-    if (polygon.length < 3 || imageWidth <= 0 || imageHeight <= 0) {
-      return null;
-    }
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    for (const [x2, y2] of polygon) {
-      if (!Number.isFinite(x2) || !Number.isFinite(y2)) continue;
-      minX = Math.min(minX, x2);
-      minY = Math.min(minY, y2);
-      maxX = Math.max(maxX, x2);
-      maxY = Math.max(maxY, y2);
-    }
-    if (!Number.isFinite(minX) || maxX <= minX || maxY <= minY) {
-      return null;
-    }
-    minX = Math.max(0, minX);
-    minY = Math.max(0, minY);
-    maxX = Math.min(imageWidth, maxX);
-    maxY = Math.min(imageHeight, maxY);
-    const bw = maxX - minX;
-    const bh2 = maxY - minY;
-    if (bw <= 0 || bh2 <= 0) return null;
-    const scale2 = Math.min(1, MAX_RASTER_SIDE / Math.max(bw, bh2));
-    const width = Math.max(1, Math.ceil(bw * scale2));
-    const height = Math.max(1, Math.ceil(bh2 * scale2));
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
-    ctx.beginPath();
-    for (let i2 = 0; i2 < polygon.length; i2++) {
-      const px = (polygon[i2][0] - minX) * scale2;
-      const py = (polygon[i2][1] - minY) * scale2;
-      if (i2 === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.fillStyle = "#fff";
-    ctx.fill();
-    const rgba = ctx.getImageData(0, 0, width, height).data;
-    const data2 = new Uint8Array(width * height);
-    for (let i2 = 0, p2 = 0; i2 < data2.length; i2++, p2 += 4) {
-      data2[i2] = rgba[p2 + 3] > 0 || rgba[p2] > 0 ? 1 : 0;
-    }
-    let any = false;
-    for (let i2 = 0; i2 < data2.length; i2++) {
-      if (data2[i2]) {
-        any = true;
-        break;
-      }
-    }
-    if (!any) return null;
-    return {
-      width,
-      height,
-      data: data2,
-      bounds: [
-        minX,
-        minY,
-        maxX,
-        maxY
-      ],
-      ...meta
-    };
-  }
-  function selectionMaskBinaryImageData(mask2) {
-    const { width, height, data: data2 } = mask2;
-    const cached = binaryImageCache.get(data2);
-    if ((cached == null ? void 0 : cached.width) === width && cached.height === height) return cached.image;
-    const rgba = new Uint8ClampedArray(width * height * 4);
-    for (let i2 = 0; i2 < width * height; i2++) {
-      const v2 = data2[i2] ? 255 : 0;
-      const o2 = i2 * 4;
-      rgba[o2] = v2;
-      rgba[o2 + 1] = v2;
-      rgba[o2 + 2] = v2;
-      rgba[o2 + 3] = v2;
-    }
-    const image2 = new ImageData(rgba, width, height);
-    binaryImageCache.set(data2, {
-      width,
-      height,
-      image: image2
-    });
-    return image2;
-  }
-  function selectionMaskDisplayImageData(mask2) {
-    const viz = mask2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION;
-    const seed = mask2.sourceShapeId ?? mask2.sourceShapeLabel ?? "selection";
-    const key2 = [
-      mask2.width,
-      mask2.height,
-      viz.style,
-      viz.color,
-      viz.colorSeed ?? 0,
-      seed
-    ].join(":");
-    const cached = displayImageCache.get(mask2.data);
-    if ((cached == null ? void 0 : cached.key) === key2) return cached.image;
-    const image2 = binaryMaskToRgba(mask2.data, mask2.width, mask2.height, {
-      ...viz,
-      opacity: 1
-    }, seed);
-    displayImageCache.set(mask2.data, {
-      key: key2,
-      image: image2
-    });
-    return image2;
-  }
   function isStackVisible(stackVisibilities, sourceChannelId) {
     return stackVisibilities[sourceChannelId] !== false;
+  }
+  const OWN_PREFIX = "own:";
+  function ownStyleKey(sourceId) {
+    return `${OWN_PREFIX}${sourceId}`;
+  }
+  function isOwnStyleShown(stackVisibilities, sourceId) {
+    return stackVisibilities[ownStyleKey(sourceId)] === true;
   }
   function isGroupRowVisible(groupRowVisibilities, rowId) {
     return groupRowVisibilities[rowId] !== false;
@@ -18281,11 +17792,12 @@ let __tla = (async () => {
     };
     for (const sc2 of args.sourceChannels) {
       channelVisibilities[sc2.id] = memberIds.has(sc2.id);
+      delete channelVisibilities[ownStyleKey(sc2.id)];
     }
     const channelGroupRowVisibilities = {};
     for (const group2 of args.channelGroups) {
-      const on = group2.id === args.group.id;
-      for (const gc2 of group2.channels) channelGroupRowVisibilities[gc2.id] = on;
+      const on2 = group2.id === args.group.id;
+      for (const gc2 of group2.channels) channelGroupRowVisibilities[gc2.id] = on2;
     }
     return {
       channelVisibilities,
@@ -18324,13 +17836,13 @@ let __tla = (async () => {
     ];
   }
   function buildCompositedIntensityLayers(args) {
-    const { onLoader, activeGroup, channelGroups = [], stackVisibilities, groupRowVisibilities, hasVisibilityMap, requireColor = true } = args;
+    const { onLoader, activeGroup, channelGroups = [], stackVisibilities, groupRowVisibilities, requireColor = true } = args;
     const viewGroups = groupsOnView(activeGroup, channelGroups);
     const groupedIds = sourceIdsInAnyGroup(channelGroups);
     const rgbSource = isRgbDisplaySource(onLoader);
     if (rgbSource) {
       const intensity = onLoader.filter(isImageChannel);
-      const unitOn = intensity.every((sc2) => groupedIds.has(sc2.id) ? isDisplayedViaGroupRow(sc2.id, viewGroups, groupRowVisibilities) : !hasVisibilityMap || isStackVisible(stackVisibilities, sc2.id));
+      const unitOn = intensity.every((sc2) => groupedIds.has(sc2.id) ? isDisplayedViaGroupRow(sc2.id, viewGroups, groupRowVisibilities) || isOwnStyleShown(stackVisibilities, sc2.id) : isStackVisible(stackVisibilities, sc2.id));
       if (!unitOn) return [];
       return intensity.map((sc2) => {
         let gc2 = null;
@@ -18348,7 +17860,7 @@ let __tla = (async () => {
       });
     }
     if (channelGroups.length === 0) {
-      const layers = hasVisibilityMap ? onLoader.filter((sc2) => isStackVisible(stackVisibilities, sc2.id)) : onLoader.slice(0, DEFAULT_VISIBLE_INTENSITY_CHANNELS);
+      const layers = onLoader.filter((sc2) => isStackVisible(stackVisibilities, sc2.id));
       return layers.filter((sc2) => !(requireColor && sc2.samples !== 3 && !sc2.color)).map((sc2) => ({
         sc: sc2,
         gc: null
@@ -18369,11 +17881,10 @@ let __tla = (async () => {
       }
     }
     for (const sc2 of onLoader) {
-      if (groupedIds.has(sc2.id) || usedSourceIds.has(sc2.id)) continue;
-      if (!hasVisibilityMap || !isStackVisible(stackVisibilities, sc2.id)) {
-        continue;
-      }
-      if (requireColor && !rgbSource && sc2.samples !== 3 && !sc2.color) continue;
+      if (usedSourceIds.has(sc2.id)) continue;
+      const on2 = groupedIds.has(sc2.id) ? isOwnStyleShown(stackVisibilities, sc2.id) : isStackVisible(stackVisibilities, sc2.id);
+      if (!on2) continue;
+      if (requireColor && sc2.samples !== 3 && !sc2.color) continue;
       usedSourceIds.add(sc2.id);
       ordered.push({
         sc: sc2,
@@ -18382,36 +17893,21 @@ let __tla = (async () => {
     }
     return ordered;
   }
-  function compositedForImage(imageId, vis) {
+  function compositedForImage(imageId, vis, requireColor = false) {
     return buildCompositedIntensityLayers({
       onLoader: vis.channels.filter((sc2) => sc2.imageId === imageId && isImageChannel(sc2)),
       activeGroup: vis.activeGroup,
       channelGroups: vis.channelGroups,
       stackVisibilities: vis.stackVisibilities,
       groupRowVisibilities: vis.groupRowVisibilities,
-      hasVisibilityMap: true,
-      requireColor: false
+      requireColor
     });
   }
-  function vivShownIntensitySourceIds(vis) {
-    const ids = /* @__PURE__ */ new Set();
-    const imageIds = /* @__PURE__ */ new Set();
-    for (const sc2 of vis.channels) {
-      if (isImageChannel(sc2)) imageIds.add(sc2.imageId);
-    }
-    for (const imageId of imageIds) {
-      const layers = compositedForImage(imageId, vis);
-      for (let i2 = 0; i2 < layers.length && i2 < MAX_VIV_INTENSITY_CHANNELS; i2++) {
-        ids.add(layers[i2].sc.id);
-      }
-    }
-    return ids;
-  }
-  function vivIntensityLayerCount(imageId, vis) {
-    return compositedForImage(imageId, vis).length;
-  }
   function vivIntensityCapExceeded(imageId, vis) {
-    return vivIntensityLayerCount(imageId, vis) > MAX_VIV_INTENSITY_CHANNELS;
+    return compositedForImage(imageId, vis).length > MAX_VIV_INTENSITY_CHANNELS;
+  }
+  function paintedIntensityLayers(imageId, vis) {
+    return compositedForImage(imageId, vis, true).slice(0, MAX_VIV_INTENSITY_CHANNELS);
   }
   function isMaskSourceRendered(args) {
     const { sc: sc2, channelGroups = [], stackVisibilities, groupRowVisibilities } = args;
@@ -18425,26 +17921,25 @@ let __tla = (async () => {
     const beforeIds = new Set(before.flatMap((g2) => g2.channels.map((gc2) => gc2.id)));
     return after.flatMap((g2) => g2.channels.map((gc2) => gc2.id)).filter((id2) => !beforeIds.has(id2));
   }
-  function preservedStackVisibilities(sourceChannels, prev, preserveSelectionMask = false) {
-    const sourceIds = new Set(sourceChannels.map((sc2) => sc2.id));
+  function preservedStackVisibilities(sourceChannels2, prev) {
+    const sourceIds = new Set(sourceChannels2.map((sc2) => sc2.id));
     const out = {};
     for (const [key2, visible] of Object.entries(prev)) {
-      if (sourceIds.has(key2) || preserveSelectionMask && key2 === SELECTION_MASK_CHANNEL_KEY) {
-        out[key2] = visible;
-      }
+      const id2 = key2.startsWith(OWN_PREFIX) ? key2.slice(OWN_PREFIX.length) : key2;
+      if (sourceIds.has(id2)) out[key2] = visible;
     }
     return out;
   }
-  function freshStackDefaults(sourceChannels) {
+  function freshStackDefaults(sourceChannels2, hasGroups) {
     const out = {};
     let intensitySeen = 0;
-    for (const sc2 of sourceChannels) {
+    for (const sc2 of sourceChannels2) {
       if (isMaskChannel(sc2)) {
         out[sc2.id] = true;
         continue;
       }
       if (isImageChannel(sc2)) {
-        const show = intensitySeen < DEFAULT_VISIBLE_INTENSITY_CHANNELS;
+        const show = !hasGroups && intensitySeen < DEFAULT_VISIBLE_INTENSITY_CHANNELS;
         out[sc2.id] = show;
         if (show) intensitySeen++;
         continue;
@@ -18453,34 +17948,34 @@ let __tla = (async () => {
     }
     return out;
   }
-  function applyStackVisibilities(sourceChannels, prev, transition) {
+  function applyStackVisibilities(sourceChannels2, prev, transition, hasGroups) {
     switch (transition.kind) {
       case "fresh":
-        return freshStackDefaults(sourceChannels);
+        return freshStackDefaults(sourceChannels2, hasGroups);
       case "remove":
-        return preservedStackVisibilities(sourceChannels, prev);
+        return preservedStackVisibilities(sourceChannels2, prev);
       case "appendMask": {
-        const out = preservedStackVisibilities(sourceChannels, prev, true);
+        const out = preservedStackVisibilities(sourceChannels2, prev);
         const newIds = new Set(transition.newChannelIds);
-        for (const sc2 of sourceChannels) {
+        for (const sc2 of sourceChannels2) {
           if (newIds.has(sc2.id) && isMaskChannel(sc2)) out[sc2.id] = true;
         }
         return out;
       }
       case "appendIntensity": {
-        const out = preservedStackVisibilities(sourceChannels, prev, true);
+        const out = preservedStackVisibilities(sourceChannels2, prev);
         const newIds = new Set(transition.newChannelIds);
-        for (const sc2 of sourceChannels) {
+        for (const sc2 of sourceChannels2) {
           if (newIds.has(sc2.id)) out[sc2.id] = false;
         }
         return out;
       }
       case "sync": {
-        if (!sourceChannels.some((sc2) => prev[sc2.id] !== void 0)) {
-          return freshStackDefaults(sourceChannels);
+        if (!sourceChannels2.some((sc2) => prev[sc2.id] !== void 0)) {
+          return freshStackDefaults(sourceChannels2, hasGroups);
         }
-        const out = preservedStackVisibilities(sourceChannels, prev, true);
-        for (const sc2 of sourceChannels) {
+        const out = preservedStackVisibilities(sourceChannels2, prev);
+        for (const sc2 of sourceChannels2) {
           if (out[sc2.id] !== void 0) continue;
           out[sc2.id] = isMaskChannel(sc2);
         }
@@ -18513,21 +18008,312 @@ let __tla = (async () => {
       kind: "sync"
     };
   }
-  function applyVisibilityTransition(sourceChannels, channelGroups, stackVisibilities, groupRowVisibilities, transition, activeGroupId) {
+  function applyVisibilityTransition(sourceChannels2, channelGroups, stackVisibilities, groupRowVisibilities, transition, activeGroupId) {
     const useStored = transition.kind === "fresh" || transition.kind === "sync";
-    const channelVisibilities = applyStackVisibilities(sourceChannels, stackVisibilities, useStored ? visibilityKindForMap(stackVisibilities) : transition);
+    const channelVisibilities = applyStackVisibilities(sourceChannels2, stackVisibilities, useStored ? visibilityKindForMap(stackVisibilities) : transition, channelGroups.length > 0);
     return {
       channelVisibilities,
       channelGroupRowVisibilities: applyGroupRowVisibilities(channelGroups, groupRowVisibilities, transition, activeGroupId)
     };
   }
+  const scriptRel = "modulepreload";
+  const assetsURL = function(dep, importerUrl) {
+    return new URL(dep, importerUrl).href;
+  };
+  const seen = {};
+  const __vitePreload = function preload(baseModule, deps, importerUrl) {
+    let promise = Promise.resolve();
+    if (deps && deps.length > 0) {
+      const links = document.getElementsByTagName("link");
+      const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+      const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
+      promise = Promise.allSettled(deps.map((dep) => {
+        dep = assetsURL(dep, importerUrl);
+        if (dep in seen) return;
+        seen[dep] = true;
+        const isCss = dep.endsWith(".css");
+        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
+        const isBaseRelative = !!importerUrl;
+        if (isBaseRelative) {
+          for (let i2 = links.length - 1; i2 >= 0; i2--) {
+            const link22 = links[i2];
+            if (link22.href === dep && (!isCss || link22.rel === "stylesheet")) {
+              return;
+            }
+          }
+        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
+          return;
+        }
+        const link2 = document.createElement("link");
+        link2.rel = isCss ? "stylesheet" : scriptRel;
+        if (!isCss) {
+          link2.as = "script";
+        }
+        link2.crossOrigin = "";
+        link2.href = dep;
+        if (cspNonce) {
+          link2.setAttribute("nonce", cspNonce);
+        }
+        document.head.appendChild(link2);
+        if (isCss) {
+          return new Promise((res, rej) => {
+            link2.addEventListener("load", res);
+            link2.addEventListener("error", () => rej(new Error(`Unable to preload CSS for ${dep}`)));
+          });
+        }
+      }));
+    }
+    function handlePreloadError(err2) {
+      const e2 = new Event("vite:preloadError", {
+        cancelable: true
+      });
+      e2.payload = err2;
+      window.dispatchEvent(e2);
+      if (!e2.defaultPrevented) {
+        throw err2;
+      }
+    }
+    return promise.then((res) => {
+      for (const item2 of res || []) {
+        if (item2.status !== "rejected") continue;
+        handlePreloadError(item2.reason);
+      }
+      return baseModule().catch(handlePreloadError);
+    });
+  };
+  const IMPORT_DEFAULT_SEED_HEX = [
+    "0dabff",
+    "c3ff00",
+    "ff8b00",
+    "ff00c7",
+    "1e5cff"
+  ];
+  const IMPORT_DEFAULT_LOWER_LIMIT = 2 ** 5;
+  const IMPORT_DEFAULT_UPPER_LIMIT = 2 ** 14;
+  function defaultSourceContrastLimits(sourceDataTypeId) {
+    if (isUint8Dtype(sourceDataTypeId)) return [
+      0,
+      255
+    ];
+    return [
+      IMPORT_DEFAULT_LOWER_LIMIT,
+      IMPORT_DEFAULT_UPPER_LIMIT
+    ];
+  }
+  function looksLikeImportDefaultLimits(lower, upper) {
+    if (lower === IMPORT_DEFAULT_LOWER_LIMIT && upper === IMPORT_DEFAULT_UPPER_LIMIT) {
+      return true;
+    }
+    if (lower === 0 && upper === 65535) return true;
+    if (lower === 0 && upper === 255) return true;
+    return false;
+  }
+  function hexToRgb(hex) {
+    const n2 = Number.parseInt(hex.replace("#", ""), 16);
+    return {
+      r: n2 >> 16 & 255,
+      g: n2 >> 8 & 255,
+      b: n2 & 255
+    };
+  }
+  function rgbToHex$1(color2) {
+    return [
+      color2.r ?? 0,
+      color2.g ?? 0,
+      color2.b ?? 0
+    ].map((value) => value.toString(16).padStart(2, "0")).join("");
+  }
+  function looksLikeImportDefaultSeedColor(color2) {
+    return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex$1(color2));
+  }
+  const UNASSIGNED_STACK_COLOR = {
+    r: 160,
+    g: 160,
+    b: 160
+  };
+  function effectiveSourceColor(channel, allChannels) {
+    if (channel.color) return channel.color;
+    if (allChannels) {
+      const planar = planarRgbDisplayColor(channel, allChannels);
+      if (planar) return planar;
+    }
+    if (channel.samples === 3) {
+      return {
+        r: 204,
+        g: 0,
+        b: 255
+      };
+    }
+    return UNASSIGNED_STACK_COLOR;
+  }
+  function effectiveDisplayColor(channel, allChannels, groupRow) {
+    return planarRgbDisplayColor(channel, allChannels) ?? (groupRow == null ? void 0 : groupRow.color) ?? effectiveSourceColor(channel, allChannels);
+  }
+  function assignedDisplayHex(channel, allChannels, groupRow, rendering) {
+    if ((rendering == null ? void 0 : rendering.kind) === "color" && rendering.sourceChannelId === channel.id) {
+      return rgbToHex$1(rendering);
+    }
+    if (!channel.color && !(groupRow == null ? void 0 : groupRow.color) && !planarRgbDisplayColor(channel, allChannels)) {
+      return void 0;
+    }
+    return rgbToHex$1(effectiveDisplayColor(channel, allChannels, groupRow));
+  }
+  function hasOwnLimits(channel) {
+    const { lowerLimit: lo, upperLimit: hi2 } = channel;
+    return lo != null && hi2 != null && !looksLikeImportDefaultLimits(lo, hi2);
+  }
+  function effectiveSourceLimits(channel) {
+    const { lowerLimit: lo, upperLimit: hi2, gmmContrastLimits: fit } = channel;
+    if (hasOwnLimits(channel)) return [
+      lo,
+      hi2
+    ];
+    if (fit) return [
+      fit.lower,
+      fit.upper
+    ];
+    const [defLo, defHi] = defaultSourceContrastLimits(channel.sourceDataTypeId);
+    return [
+      lo ?? defLo,
+      hi2 ?? defHi
+    ];
+  }
+  function effectiveMaskVisualization(row2) {
+    return normalizeMaskVisualization(row2.maskVisualization);
+  }
+  function effectiveMaskVisualizationForSource(sc2, channelGroups, activeChannelGroupId) {
+    const groups2 = activeChannelGroupId ? [
+      channelGroups.find((g2) => g2.id === activeChannelGroupId),
+      ...channelGroups.filter((g2) => g2.id !== activeChannelGroupId)
+    ] : channelGroups;
+    for (const g2 of groups2) {
+      if (!g2) continue;
+      const row2 = g2.channels.find((gc2) => gc2.channelId === sc2.id);
+      if (row2) return effectiveMaskVisualization(row2);
+    }
+    return effectiveMaskVisualization(sc2);
+  }
+  function seedMaskSourceChannelStyles(channels2) {
+    return channels2.map((sc2) => ({
+      ...sc2,
+      color: sc2.color ?? {
+        r: 136,
+        g: 136,
+        b: 136
+      },
+      lowerLimit: sc2.lowerLimit ?? IMPORT_DEFAULT_LOWER_LIMIT,
+      upperLimit: sc2.upperLimit ?? IMPORT_DEFAULT_UPPER_LIMIT,
+      ...isMaskChannel(sc2) ? {
+        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
+      } : {}
+    }));
+  }
+  function seedDefaultSourceChannelStyles(sourceChannels2, palette) {
+    let paletteIndex = 0;
+    return sourceChannels2.map((sc2) => {
+      const [defLo, defHi] = defaultSourceContrastLimits(sc2.sourceDataTypeId);
+      if (sc2.samples === 3) {
+        return {
+          ...sc2,
+          color: sc2.color ?? {
+            r: 204,
+            g: 0,
+            b: 255
+          },
+          lowerLimit: sc2.lowerLimit ?? 0,
+          upperLimit: sc2.upperLimit ?? 255
+        };
+      }
+      if (isMaskChannel(sc2)) {
+        return {
+          ...sc2,
+          color: sc2.color ?? {
+            r: 136,
+            g: 136,
+            b: 136
+          },
+          lowerLimit: sc2.lowerLimit ?? IMPORT_DEFAULT_LOWER_LIMIT,
+          upperLimit: sc2.upperLimit ?? IMPORT_DEFAULT_UPPER_LIMIT,
+          maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
+        };
+      }
+      const tint = sc2.color ?? planarRgbDisplayColor(sc2, sourceChannels2);
+      if (tint) {
+        return {
+          ...sc2,
+          color: tint,
+          lowerLimit: sc2.lowerLimit ?? defLo,
+          upperLimit: sc2.upperLimit ?? defHi
+        };
+      }
+      const fromPalette2 = isImageChannel(sc2) && palette && paletteIndex < palette.length ? palette[paletteIndex++] : void 0;
+      return {
+        ...sc2,
+        ...fromPalette2 ? {
+          color: {
+            r: fromPalette2.r,
+            g: fromPalette2.g,
+            b: fromPalette2.b
+          }
+        } : {},
+        lowerLimit: sc2.lowerLimit ?? defLo,
+        upperLimit: sc2.upperLimit ?? defHi
+      };
+    });
+  }
+  const createStoreImpl = (createState2) => {
+    let state;
+    const listeners2 = /* @__PURE__ */ new Set();
+    const setState = (partial, replace2) => {
+      const nextState = typeof partial === "function" ? partial(state) : partial;
+      if (!Object.is(nextState, state)) {
+        const previousState = state;
+        state = (replace2 != null ? replace2 : typeof nextState !== "object" || nextState === null) ? nextState : Object.assign({}, state, nextState);
+        listeners2.forEach((listener) => listener(state, previousState));
+      }
+    };
+    const getState = () => state;
+    const getInitialState = () => initialState;
+    const subscribe2 = (listener) => {
+      listeners2.add(listener);
+      return () => listeners2.delete(listener);
+    };
+    const api = {
+      setState,
+      getState,
+      getInitialState,
+      subscribe: subscribe2
+    };
+    const initialState = state = createState2(setState, getState, api);
+    return api;
+  };
+  const createStore$1 = (createState2) => createState2 ? createStoreImpl(createState2) : createStoreImpl;
+  const identity$2 = (arg) => arg;
+  function useStore(api, selector = identity$2) {
+    const slice = React$2.useSyncExternalStore(api.subscribe, React$2.useCallback(() => selector(api.getState()), [
+      api,
+      selector
+    ]), React$2.useCallback(() => selector(api.getInitialState()), [
+      api,
+      selector
+    ]));
+    React$2.useDebugValue(slice);
+    return slice;
+  }
+  const createImpl = (createState2) => {
+    const api = createStore$1(createState2);
+    const useBoundStore = (selector) => useStore(api, selector);
+    Object.assign(useBoundStore, api);
+    return useBoundStore;
+  };
+  const create$9 = (createState2) => createImpl;
   const __vite_import_meta_env__ = {
     "BASE_URL": "./",
     "DEV": false,
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "1acb1747d31de895258466945541ea6c3688de46"
+    "VITE_APP_GIT_SHA": "e1a860dca8599521efb370ba14ee6da45476227d"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -18771,7 +18557,7 @@ let __tla = (async () => {
   function isArray$4(value) {
     return Array.isArray(value) || ArrayBuffer.isView(value) && !(value instanceof DataView);
   }
-  function clamp$2(value, min2, max2) {
+  function clamp$3(value, min2, max2) {
     return map$3(value, (value2) => Math.max(min2, Math.min(max2, value2)));
   }
   function lerp$6(a2, b2, t2) {
@@ -20681,7 +20467,7 @@ let __tla = (async () => {
     return out;
   }
   const ortho = orthoNO;
-  function lookAt(out, eye, center, up) {
+  function lookAt(out, eye2, center, up) {
     let len2;
     let x0;
     let x1;
@@ -20692,9 +20478,9 @@ let __tla = (async () => {
     let z0;
     let z1;
     let z2;
-    const eyex = eye[0];
-    const eyey = eye[1];
-    const eyez = eye[2];
+    const eyex = eye2[0];
+    const eyey = eye2[1];
+    const eyez = eye2[2];
     const upx = up[0];
     const upy = up[1];
     const upz = up[2];
@@ -21044,7 +20830,7 @@ let __tla = (async () => {
       return this.check();
     }
     lookAt(view) {
-      const { eye, center = [
+      const { eye: eye2, center = [
         0,
         0,
         0
@@ -21053,7 +20839,7 @@ let __tla = (async () => {
         1,
         0
       ] } = view;
-      lookAt(this, eye, center, up);
+      lookAt(this, eye2, center, up);
       return this.check();
     }
     ortho(view) {
@@ -25062,10 +24848,10 @@ let __tla = (async () => {
         throw new Error(type);
     }
   }
-  function injectShader(source2, stage, inject2, injectStandardStubs = false) {
+  function injectShader(source2, stage, inject, injectStandardStubs = false) {
     const isVertex = stage === "vertex";
-    for (const key2 in inject2) {
-      const fragmentData = inject2[key2];
+    for (const key2 in inject) {
+      const fragmentData = inject[key2];
       fragmentData.sort((a2, b2) => a2.order - b2.order);
       fragments.length = fragmentData.length;
       for (let i2 = 0, len2 = fragmentData.length; i2 < len2; ++i2) {
@@ -25122,9 +24908,9 @@ let __tla = (async () => {
       return;
     }
     initializeShaderModules(module.dependencies || []);
-    const { propTypes = {}, deprecations: deprecations2 = [], inject: inject2 = {} } = module;
+    const { propTypes = {}, deprecations: deprecations2 = [], inject = {} } = module;
     const instance = {
-      normalizedInjections: normalizeInjections(inject2),
+      normalizedInjections: normalizeInjections(inject),
       parsedDeprecations: parseDeprecationDefinitions(deprecations2)
     };
     if (propTypes) {
@@ -25291,11 +25077,11 @@ let __tla = (async () => {
     }
     const fieldNames = [];
     for (const sourceLine of sourceBody.split("\n")) {
-      const line = sourceLine.replace(/\/\/.*$/, "").trim();
-      if (!line || line.startsWith("#")) {
+      const line2 = sourceLine.replace(/\/\/.*$/, "").trim();
+      if (!line2 || line2.startsWith("#")) {
         continue;
       }
-      const fieldMatch = language === "wgsl" ? line.match(/^([A-Za-z0-9_]+)\s*:/) : line.match(GLSL_UNIFORM_BLOCK_FIELD_REGEXP);
+      const fieldMatch = language === "wgsl" ? line2.match(/^([A-Za-z0-9_]+)\s*:/) : line2.match(GLSL_UNIFORM_BLOCK_FIELD_REGEXP);
       if (fieldMatch) {
         fieldNames.push(fieldMatch[1]);
       }
@@ -25902,7 +25688,7 @@ ${DECLARATION_INJECT_MARKER}
   }
   function assembleShaderWGSL(platformInfo, options) {
     var _a2;
-    const { source: source2, stage, modules, hookFunctions = [], inject: inject2 = {}, log: log3 } = options;
+    const { source: source2, stage, modules, hookFunctions = [], inject = {}, log: log3 } = options;
     assert$4(typeof source2 === "string", "shader source must be a string");
     const coreSource = source2;
     let assembledSource = "";
@@ -25910,11 +25696,11 @@ ${DECLARATION_INJECT_MARKER}
     const hookInjections = {};
     const declInjections = {};
     const mainInjections = {};
-    for (const key2 in inject2) {
-      const injection = typeof inject2[key2] === "string" ? {
-        injection: inject2[key2],
+    for (const key2 in inject) {
+      const injection = typeof inject[key2] === "string" ? {
+        injection: inject[key2],
         order: 0
-      } : inject2[key2];
+      } : inject[key2];
       const match = /^(v|f)s:(#)?([\w-]+)$/.exec(key2);
       if (match) {
         const hash = match[2];
@@ -25985,7 +25771,7 @@ ${DECLARATION_INJECT_MARKER}
   }
   function assembleShaderGLSL(platformInfo, options) {
     var _a2;
-    const { source: source2, stage, language = "glsl", modules, defines: defines2 = {}, hookFunctions = [], inject: inject2 = {}, prologue = true, log: log3 } = options;
+    const { source: source2, stage, language = "glsl", modules, defines: defines2 = {}, hookFunctions = [], inject = {}, prologue = true, log: log3 } = options;
     assert$4(typeof source2 === "string", "shader source must be a string");
     const sourceVersion = language === "glsl" ? getShaderInfo(source2).version : -1;
     const targetVersion = platformInfo.shaderLanguageVersion;
@@ -26022,11 +25808,11 @@ ${getApplicationDefines(allDefines)}
     const hookInjections = {};
     const declInjections = {};
     const mainInjections = {};
-    for (const key2 in inject2) {
-      const injection = typeof inject2[key2] === "string" ? {
-        injection: inject2[key2],
+    for (const key2 in inject) {
+      const injection = typeof inject[key2] === "string" ? {
+        injection: inject[key2],
         order: 0
-      } : inject2[key2];
+      } : inject[key2];
       const match = /^(v|f)s:(#)?([\w-]+)$/.exec(key2);
       if (match) {
         const hash = match[2];
@@ -26392,22 +26178,22 @@ ${getApplicationDefines(allDefines)}
     const output = [];
     const conditionalStack = [];
     let conditional = true;
-    for (const line of lines) {
-      const matchIf = line.match(IFDEF_WITH_COMMENT_REGEXP) || line.match(IFDEF_REGEXP);
-      const matchIfNot = line.match(IFNDEF_REGEXP);
-      const matchElse = line.match(ELSE_REGEXP);
-      const matchEnd = line.match(ENDIF_WITH_COMMENT_REGEXP) || line.match(ENDIF_REGEXP);
+    for (const line2 of lines) {
+      const matchIf = line2.match(IFDEF_WITH_COMMENT_REGEXP) || line2.match(IFDEF_REGEXP);
+      const matchIfNot = line2.match(IFNDEF_REGEXP);
+      const matchElse = line2.match(ELSE_REGEXP);
+      const matchEnd = line2.match(ENDIF_WITH_COMMENT_REGEXP) || line2.match(ENDIF_REGEXP);
       if (matchIf || matchIfNot) {
         const defineName = (_a2 = matchIf || matchIfNot) == null ? void 0 : _a2[1];
         const defineValue = Boolean((_b2 = options == null ? void 0 : options.defines) == null ? void 0 : _b2[defineName]);
         const branchTaken = matchIf ? defineValue : !defineValue;
-        const active = conditional && branchTaken;
+        const active2 = conditional && branchTaken;
         conditionalStack.push({
           parentActive: conditional,
           branchTaken,
-          active
+          active: active2
         });
-        conditional = active;
+        conditional = active2;
       } else if (matchElse) {
         const currentConditional = conditionalStack[conditionalStack.length - 1];
         if (!currentConditional) {
@@ -26420,7 +26206,7 @@ ${getApplicationDefines(allDefines)}
         conditionalStack.pop();
         conditional = conditionalStack.length ? conditionalStack[conditionalStack.length - 1].active : true;
       } else if (conditional) {
-        output.push(line);
+        output.push(line2);
       }
     }
     if (conditionalStack.length > 0) {
@@ -27282,7 +27068,7 @@ fn floatColors_unpremultiply_alpha(inputColor: vec4<f32>) -> vec4<f32> {
     1,
     1
   ];
-  const vs$f = `layout(std140) uniform pickingUniforms {
+  const vs$e = `layout(std140) uniform pickingUniforms {
   float isActive;
   float isAttribute;
   float isHighlightActive;
@@ -27354,7 +27140,7 @@ void picking_setPickingAttribute(vec3 value) {
   }
 }
 `;
-  const fs$j = `layout(std140) uniform pickingUniforms {
+  const fs$i = `layout(std140) uniform pickingUniforms {
   float isActive;
   float isAttribute;
   float isHighlightActive;
@@ -27435,8 +27221,8 @@ vec4 picking_filterColor(vec4 color) {
       ],
       highlightColor: DEFAULT_HIGHLIGHT_COLOR
     },
-    vs: vs$f,
-    fs: fs$j,
+    vs: vs$e,
+    fs: fs$i,
     getUniforms: getUniforms$2
   };
   function getUniforms$2(opts = {}, prevUniforms) {
@@ -29014,8 +28800,8 @@ vec4 picking_filterColor(vec4 color) {
       }
       return supportedFormats;
     }
-    pushDebugGroup(groupLabel2) {
-      this.commandEncoder.pushDebugGroup(groupLabel2);
+    pushDebugGroup(groupLabel) {
+      this.commandEncoder.pushDebugGroup(groupLabel);
     }
     popDebugGroup() {
       var _a2;
@@ -30282,10 +30068,10 @@ or create a device with the 'debug: true' prop.`;
       case "all":
         let currentMessageIndex = 0;
         for (let lineNum = 1; lineNum <= lines.length; lineNum++) {
-          const line = lines[lineNum - 1];
+          const line2 = lines[lineNum - 1];
           const currentMessage = log3[currentMessageIndex];
-          if (line && currentMessage) {
-            formattedLog += getNumberedLine(line, lineNum, options);
+          if (line2 && currentMessage) {
+            formattedLog += getNumberedLine(line2, lineNum, options);
           }
           while (log3.length > currentMessageIndex && currentMessage.lineNum === lineNum) {
             const message2 = log3[currentMessageIndex++];
@@ -30340,8 +30126,8 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
     }
     return numberedLines;
   }
-  function getNumberedLine(line, lineNum, options) {
-    const escapedLine = (options == null ? void 0 : options.html) ? escapeHTML(line) : line;
+  function getNumberedLine(line2, lineNum, options) {
+    const escapedLine = (options == null ? void 0 : options.html) ? escapeHTML(line2) : line2;
     return `${padLeft(String(lineNum), 4)}: ${escapedLine}${(options == null ? void 0 : options.html) ? "<br/>" : "\n"}`;
   }
   function padLeft(string2, paddedLength) {
@@ -32907,15 +32693,15 @@ fn lighting_getSpecularLightColor(cameraPosition: vec3<f32>, position_worldspace
 @group(0) @binding(auto)
 var<uniform> layer: LayerUniforms;
 `;
-  const uniformBlock$a = `layout(std140) uniform layerUniforms {
+  const uniformBlock$9 = `layout(std140) uniform layerUniforms {
   uniform float opacity;
 } layer;
 `;
   const layerUniforms = {
     name: "layer",
     source: uniformBlockWGSL,
-    vs: uniformBlock$a,
-    fs: uniformBlock$a,
+    vs: uniformBlock$9,
+    fs: uniformBlock$9,
     getUniforms: (props) => {
       return {
         opacity: Math.pow(props.opacity, 1 / 2.2)
@@ -32971,7 +32757,7 @@ fn smoothedge(edge: f32, x: f32) -> f32 {
 }
 `;
   const defines = "#define SMOOTH_EDGE_RADIUS 0.5";
-  const vs$e = `${defines}
+  const vs$d = `${defines}
 
 struct VertexGeometry {
   vec4 position;
@@ -32989,7 +32775,7 @@ struct VertexGeometry {
   vec3(0.0)
 );
 `;
-  const fs$i = `${defines}
+  const fs$h = `${defines}
 
 struct FragmentGeometry {
   vec2 uv;
@@ -33002,8 +32788,8 @@ float smoothedge(float edge, float x) {
   const geometry = {
     name: "geometry",
     source: source$2,
-    vs: vs$e,
-    fs: fs$i
+    vs: vs$d,
+    fs: fs$h
   };
   const COMPUTE_INTERVAL = 25;
   var InputEvent;
@@ -35497,7 +35283,7 @@ fn project_position_to_clipspace(
   return project_position_to_clipspace_and_commonspace(position, position64Low, offset).clipPosition;
 }
 `;
-  const vs$d = `vec4 project_position_to_clipspace(
+  const vs$c = `vec4 project_position_to_clipspace(
   vec3 position, vec3 position64Low, vec3 offset, out vec4 commonPosition
 ) {
   vec3 projectedPosition = project_position(position, position64Low);
@@ -35524,7 +35310,7 @@ vec4 project_position_to_clipspace(
       project
     ],
     source: source$1,
-    vs: vs$d
+    vs: vs$c
   };
   function createMat4$1() {
     return [
@@ -35551,7 +35337,7 @@ vec4 project_position_to_clipspace(
     scale$2(result, result, 1 / result[3]);
     return result;
   }
-  function clamp$1(x2, min2, max2) {
+  function clamp$2(x2, min2, max2) {
     return x2 < min2 ? min2 : x2 > max2 ? max2 : x2;
   }
   function ieLog2(x2) {
@@ -35708,7 +35494,7 @@ vec4 project_position_to_clipspace(
       cameraToSeaLevelDistance += center[2] * scale2 / Math.cos(pitchRadians) / height;
     }
     const fovAboveCenter = fovRadians * (0.5 + (offset ? offset[1] : 0) / height);
-    const topHalfSurfaceDistance = Math.sin(fovAboveCenter) * cameraToSeaLevelDistance / Math.sin(clamp$1(Math.PI / 2 - pitchRadians - fovAboveCenter, 0.01, Math.PI - 0.01));
+    const topHalfSurfaceDistance = Math.sin(fovAboveCenter) * cameraToSeaLevelDistance / Math.sin(clamp$2(Math.PI / 2 - pitchRadians - fovAboveCenter, 0.01, Math.PI - 0.01));
     const furthestDistance = Math.sin(pitchRadians) * topHalfSurfaceDistance + cameraToSeaLevelDistance;
     const horizonDistance = cameraToSeaLevelDistance * 10;
     const farZ = Math.min(furthestDistance * farZMultiplier, horizonDistance);
@@ -35774,11 +35560,11 @@ vec4 project_position_to_clipspace(
     const padding = getPaddingObject(options.padding);
     const nw = lngLatToWorld$1([
       west,
-      clamp$1(north, -85.051129, MAX_LATITUDE)
+      clamp$2(north, -85.051129, MAX_LATITUDE)
     ]);
     const se2 = lngLatToWorld$1([
       east,
-      clamp$1(south, -85.051129, MAX_LATITUDE)
+      clamp$2(south, -85.051129, MAX_LATITUDE)
     ]);
     const size = [
       Math.max(Math.abs(se2[0] - nw[0]), minExtent),
@@ -35877,7 +35663,7 @@ vec4 project_position_to_clipspace(
     result.push(targetZ);
     return result;
   }
-  const uniformBlock$9 = `
+  const uniformBlock$8 = `
 layout(std140) uniform shadowUniforms {
   bool drawShadowMap;
   bool useShadowMap;
@@ -35890,7 +35676,7 @@ layout(std140) uniform shadowUniforms {
   vec4 projectCenter1;
 } shadow;
 `;
-  const vertex$1 = `
+  const vertex = `
 const int max_lights = 2;
 
 out vec3 shadow_vPosition[max_lights];
@@ -35917,11 +35703,11 @@ vec4 shadow_setVertexPosition(vec4 position_commonspace) {
   return gl_Position;
 }
 `;
-  const vs$c = `
-${uniformBlock$9}
-${vertex$1}
+  const vs$b = `
+${uniformBlock$8}
+${vertex}
 `;
-  const fragment$2 = `
+  const fragment$1 = `
 const int max_lights = 2;
 uniform sampler2D shadow_uShadowMap0;
 uniform sampler2D shadow_uShadowMap1;
@@ -35962,9 +35748,9 @@ vec4 shadow_filterShadowColor(vec4 color) {
   return color;
 }
 `;
-  const fs$h = `
-${uniformBlock$9}
-${fragment$2}
+  const fs$g = `
+${uniformBlock$8}
+${fragment$1}
 `;
   const getMemoizedViewportCenterPosition = memoize$1(getViewportCenterPosition);
   const getMemoizedViewProjectionMatrices = memoize$1(getViewProjectionMatrices);
@@ -36126,8 +35912,8 @@ ${fragment$2}
     dependencies: [
       project
     ],
-    vs: vs$c,
-    fs: fs$h,
+    vs: vs$b,
+    fs: fs$g,
     inject: {
       "vs:DECKGL_FILTER_GL_POSITION": `
     position = shadow_setVertexPosition(geometry.position);
@@ -37100,8 +36886,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     });
     if (padding) {
       const { left = 0, right = 0, top: top2 = 0, bottom = 0 } = padding;
-      const offsetX = clamp$2((left + width - right) / 2, 0, width) - width / 2;
-      const offsetY = clamp$2((top2 + height - bottom) / 2, 0, height) - height / 2;
+      const offsetX = clamp$3((left + width - right) / 2, 0, width) - width / 2;
+      const offsetY = clamp$3((top2 + height - bottom) / 2, 0, height) - height / 2;
       matrix[8] -= offsetX * 2 / width;
       matrix[9] += offsetY * 2 / height;
     }
@@ -37215,7 +37001,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     projectFlat(xyz) {
       if (this.isGeospatial) {
         const result = lngLatToWorld$1(xyz);
-        result[1] = clamp$2(result[1], -318, 830);
+        result[1] = clamp$3(result[1], -318, 830);
         return result;
       }
       return xyz;
@@ -37373,7 +37159,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           const { top: top2 = 0, bottom = 0 } = padding;
           offset = [
             0,
-            clamp$2((top2 + height - bottom) / 2, 0, height) - height / 2
+            clamp$3((top2 + height - bottom) / 2, 0, height) - height / 2
           ];
         }
         projectionParameters = getProjectionParameters({
@@ -41825,14 +41611,14 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     }
     initializeProps(startProps, endProps) {
       const result = super.initializeProps(startProps, endProps);
-      const { makeViewport: makeViewport2, around } = this.opts;
-      if (makeViewport2 && around) {
-        const TestViewport = makeViewport2(startProps);
+      const { makeViewport, around } = this.opts;
+      if (makeViewport && around) {
+        const TestViewport = makeViewport(startProps);
         if (TestViewport instanceof GlobeViewport) {
           defaultLogger.warn("around not supported in GlobeView")();
         } else {
-          const startViewport = makeViewport2(startProps);
-          const endViewport = makeViewport2(endProps);
+          const startViewport = makeViewport(startProps);
+          const endViewport = makeViewport(endProps);
           const aroundPosition = startViewport.unproject(around);
           result.start.around = around;
           Object.assign(result.end, {
@@ -42508,8 +42294,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     }
   }
   class ViewState {
-    constructor(props, state, makeViewport2) {
-      this.makeViewport = makeViewport2;
+    constructor(props, state, makeViewport) {
+      this.makeViewport = makeViewport;
       this._viewportProps = this.applyConstraints(props);
       this._state = state;
     }
@@ -42544,7 +42330,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       ]);
       return [
         x2,
-        clamp$2(y3, 0, WEB_MERCATOR_TILE_SIZE)
+        clamp$3(y3, 0, WEB_MERCATOR_TILE_SIZE)
       ];
     }
     const [, y2] = lngLatToWorld$1([
@@ -42553,7 +42339,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     ]);
     return [
       lng,
-      clamp$2(y2, 0, WEB_MERCATOR_TILE_SIZE)
+      clamp$3(y2, 0, WEB_MERCATOR_TILE_SIZE)
     ];
   }
   class MapState extends ViewState {
@@ -42763,7 +42549,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           props.bearing = mod(bearing + 180, 360) - 180;
         }
       }
-      props.pitch = clamp$2(pitch, minPitch, maxPitch);
+      props.pitch = clamp$3(pitch, minPitch, maxPitch);
       props.zoom = this._constrainZoom(props.zoom, props);
       if (maxBounds) {
         const bl2 = lngLatToWorld(maxBounds[0]);
@@ -42779,8 +42565,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           tr2[0] - halfWidth,
           tr2[1] - halfHeight
         ]);
-        props.longitude = clamp$2(props.longitude, minLng, maxLng);
-        props.latitude = clamp$2(props.latitude, minLat, maxLat);
+        props.longitude = clamp$3(props.longitude, minLng, maxLng);
+        props.latitude = clamp$3(props.latitude, minLat, maxLat);
       }
       return props;
     }
@@ -42802,7 +42588,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         }
         if (minZoom > maxZoom) minZoom = maxZoom;
       }
-      return clamp$2(zoom, minZoom, maxZoom);
+      return clamp$3(zoom, minZoom, maxZoom);
     }
     _zoomFromCenter(scale2) {
       const { width, height } = this.getViewportProps();
@@ -42862,7 +42648,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           deltaScaleY = 1 - centerY / startY;
         }
       }
-      deltaScaleY = clamp$2(deltaScaleY, -1, 1);
+      deltaScaleY = clamp$3(deltaScaleY, -1, 1);
       const { minPitch, maxPitch } = this.getViewportProps();
       const bearing = startBearing + 180 * deltaScaleX;
       let pitch = startPitch;
@@ -45103,71 +44889,6 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     GLEnum2[GLEnum2["MAX_DUAL_SOURCE_DRAW_BUFFERS_WEBGL"] = 35068] = "MAX_DUAL_SOURCE_DRAW_BUFFERS_WEBGL";
     GLEnum2[GLEnum2["MIRROR_CLAMP_TO_EDGE_EXT"] = 34627] = "MIRROR_CLAMP_TO_EDGE_EXT";
   })(GLEnum$1 || (GLEnum$1 = {}));
-  const scriptRel = "modulepreload";
-  const assetsURL = function(dep, importerUrl) {
-    return new URL(dep, importerUrl).href;
-  };
-  const seen = {};
-  const __vitePreload = function preload(baseModule, deps, importerUrl) {
-    let promise = Promise.resolve();
-    if (deps && deps.length > 0) {
-      const links = document.getElementsByTagName("link");
-      const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-      const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
-      promise = Promise.allSettled(deps.map((dep) => {
-        dep = assetsURL(dep, importerUrl);
-        if (dep in seen) return;
-        seen[dep] = true;
-        const isCss = dep.endsWith(".css");
-        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
-        const isBaseRelative = !!importerUrl;
-        if (isBaseRelative) {
-          for (let i2 = links.length - 1; i2 >= 0; i2--) {
-            const link22 = links[i2];
-            if (link22.href === dep && (!isCss || link22.rel === "stylesheet")) {
-              return;
-            }
-          }
-        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
-          return;
-        }
-        const link2 = document.createElement("link");
-        link2.rel = isCss ? "stylesheet" : scriptRel;
-        if (!isCss) {
-          link2.as = "script";
-        }
-        link2.crossOrigin = "";
-        link2.href = dep;
-        if (cspNonce) {
-          link2.setAttribute("nonce", cspNonce);
-        }
-        document.head.appendChild(link2);
-        if (isCss) {
-          return new Promise((res, rej) => {
-            link2.addEventListener("load", res);
-            link2.addEventListener("error", () => rej(new Error(`Unable to preload CSS for ${dep}`)));
-          });
-        }
-      }));
-    }
-    function handlePreloadError(err2) {
-      const e2 = new Event("vite:preloadError", {
-        cancelable: true
-      });
-      e2.payload = err2;
-      window.dispatchEvent(e2);
-      if (!e2.defaultPrevented) {
-        throw err2;
-      }
-    }
-    return promise.then((res) => {
-      for (const item2 of res || []) {
-        if (item2.status !== "rejected") continue;
-        handlePreloadError(item2.reason);
-      }
-      return baseModule().catch(handlePreloadError);
-    });
-  };
   const WEBGL1_STATIC_EXTENSIONS = {
     WEBGL_depth_texture: {
       UNSIGNED_INT_24_8_WEBGL: 34042
@@ -45784,8 +45505,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         value,
         value
       ];
-      const [mask2, backMask] = value;
-      gl2.stencilMaskSeparate(1028, mask2);
+      const [mask, backMask] = value;
+      gl2.stencilMaskSeparate(1028, mask);
       gl2.stencilMaskSeparate(1029, backMask);
     },
     stencilFunc: (gl2, args) => {
@@ -45793,8 +45514,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         ...args,
         ...args
       ] : args;
-      const [func, ref, mask2, backFunc, backRef, backMask] = args;
-      gl2.stencilFuncSeparate(1028, func, ref, mask2);
+      const [func, ref, mask, backFunc, backRef, backMask] = args;
+      gl2.stencilFuncSeparate(1028, func, ref, mask);
       gl2.stencilFuncSeparate(1029, backFunc, backRef, backMask);
     },
     stencilOp: (gl2, args) => {
@@ -45822,50 +45543,50 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     stencilOpBack: (gl2, values, cache2) => gl2.stencilOpSeparate(1029, getValue(34817, values, cache2), getValue(34818, values, cache2), getValue(34819, values, cache2))
   };
   const GL_HOOKED_SETTERS = {
-    enable: (update, capability) => update({
+    enable: (update2, capability) => update2({
       [capability]: true
     }),
-    disable: (update, capability) => update({
+    disable: (update2, capability) => update2({
       [capability]: false
     }),
-    pixelStorei: (update, pname, value) => update({
+    pixelStorei: (update2, pname, value) => update2({
       [pname]: value
     }),
-    hint: (update, pname, value) => update({
+    hint: (update2, pname, value) => update2({
       [pname]: value
     }),
-    useProgram: (update, value) => update({
+    useProgram: (update2, value) => update2({
       [35725]: value
     }),
-    bindRenderbuffer: (update, target, value) => update({
+    bindRenderbuffer: (update2, target, value) => update2({
       [36007]: value
     }),
-    bindTransformFeedback: (update, target, value) => update({
+    bindTransformFeedback: (update2, target, value) => update2({
       [36389]: value
     }),
-    bindVertexArray: (update, value) => update({
+    bindVertexArray: (update2, value) => update2({
       [34229]: value
     }),
-    bindFramebuffer: (update, target, framebuffer) => {
+    bindFramebuffer: (update2, target, framebuffer) => {
       switch (target) {
         case 36160:
-          return update({
+          return update2({
             [36006]: framebuffer,
             [36010]: framebuffer
           });
         case 36009:
-          return update({
+          return update2({
             [36006]: framebuffer
           });
         case 36008:
-          return update({
+          return update2({
             [36010]: framebuffer
           });
         default:
           return null;
       }
     },
-    bindBuffer: (update, target, buffer2) => {
+    bindBuffer: (update2, target, buffer2) => {
       const pname = {
         [34962]: [
           34964
@@ -45884,7 +45605,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         ]
       }[target];
       if (pname) {
-        return update({
+        return update2({
           [pname]: buffer2
         });
       }
@@ -45892,7 +45613,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         valueChanged: true
       };
     },
-    blendColor: (update, r2, g2, b2, a2) => update({
+    blendColor: (update2, r2, g2, b2, a2) => update2({
       [32773]: new Float32Array([
         r2,
         g2,
@@ -45900,27 +45621,27 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         a2
       ])
     }),
-    blendEquation: (update, mode) => update({
+    blendEquation: (update2, mode) => update2({
       [32777]: mode,
       [34877]: mode
     }),
-    blendEquationSeparate: (update, modeRGB, modeAlpha) => update({
+    blendEquationSeparate: (update2, modeRGB, modeAlpha) => update2({
       [32777]: modeRGB,
       [34877]: modeAlpha
     }),
-    blendFunc: (update, src, dst) => update({
+    blendFunc: (update2, src, dst) => update2({
       [32969]: src,
       [32968]: dst,
       [32971]: src,
       [32970]: dst
     }),
-    blendFuncSeparate: (update, srcRGB, dstRGB, srcAlpha, dstAlpha) => update({
+    blendFuncSeparate: (update2, srcRGB, dstRGB, srcAlpha, dstAlpha) => update2({
       [32969]: srcRGB,
       [32968]: dstRGB,
       [32971]: srcAlpha,
       [32970]: dstAlpha
     }),
-    clearColor: (update, r2, g2, b2, a2) => update({
+    clearColor: (update2, r2, g2, b2, a2) => update2({
       [3106]: new Float32Array([
         r2,
         g2,
@@ -45928,13 +45649,13 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         a2
       ])
     }),
-    clearDepth: (update, depth) => update({
+    clearDepth: (update2, depth) => update2({
       [2931]: depth
     }),
-    clearStencil: (update, s2) => update({
+    clearStencil: (update2, s2) => update2({
       [2961]: s2
     }),
-    colorMask: (update, r2, g2, b2, a2) => update({
+    colorMask: (update2, r2, g2, b2, a2) => update2({
       [3107]: [
         r2,
         g2,
@@ -45942,36 +45663,36 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         a2
       ]
     }),
-    cullFace: (update, mode) => update({
+    cullFace: (update2, mode) => update2({
       [2885]: mode
     }),
-    depthFunc: (update, func) => update({
+    depthFunc: (update2, func) => update2({
       [2932]: func
     }),
-    depthRange: (update, zNear, zFar) => update({
+    depthRange: (update2, zNear, zFar) => update2({
       [2928]: new Float32Array([
         zNear,
         zFar
       ])
     }),
-    depthMask: (update, mask2) => update({
-      [2930]: mask2
+    depthMask: (update2, mask) => update2({
+      [2930]: mask
     }),
-    frontFace: (update, face) => update({
+    frontFace: (update2, face) => update2({
       [2886]: face
     }),
-    lineWidth: (update, width) => update({
+    lineWidth: (update2, width) => update2({
       [2849]: width
     }),
-    polygonOffset: (update, factor2, units) => update({
+    polygonOffset: (update2, factor2, units) => update2({
       [32824]: factor2,
       [10752]: units
     }),
-    sampleCoverage: (update, value, invert2) => update({
+    sampleCoverage: (update2, value, invert2) => update2({
       [32938]: value,
       [32939]: invert2
     }),
-    scissor: (update, x2, y2, width, height) => update({
+    scissor: (update2, x2, y2, width, height) => update2({
       [3088]: new Int32Array([
         x2,
         y2,
@@ -45979,27 +45700,27 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         height
       ])
     }),
-    stencilMask: (update, mask2) => update({
-      [2968]: mask2,
-      [36005]: mask2
+    stencilMask: (update2, mask) => update2({
+      [2968]: mask,
+      [36005]: mask
     }),
-    stencilMaskSeparate: (update, face, mask2) => update({
-      [face === 1028 ? 2968 : 36005]: mask2
+    stencilMaskSeparate: (update2, face, mask) => update2({
+      [face === 1028 ? 2968 : 36005]: mask
     }),
-    stencilFunc: (update, func, ref, mask2) => update({
+    stencilFunc: (update2, func, ref, mask) => update2({
       [2962]: func,
       [2967]: ref,
-      [2963]: mask2,
+      [2963]: mask,
       [34816]: func,
       [36003]: ref,
-      [36004]: mask2
+      [36004]: mask
     }),
-    stencilFuncSeparate: (update, face, func, ref, mask2) => update({
+    stencilFuncSeparate: (update2, face, func, ref, mask) => update2({
       [face === 1028 ? 2962 : 34816]: func,
       [face === 1028 ? 2967 : 36003]: ref,
-      [face === 1028 ? 2963 : 36004]: mask2
+      [face === 1028 ? 2963 : 36004]: mask
     }),
-    stencilOp: (update, fail, zfail, zpass) => update({
+    stencilOp: (update2, fail, zfail, zpass) => update2({
       [2964]: fail,
       [2965]: zfail,
       [2966]: zpass,
@@ -46007,12 +45728,12 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       [34818]: zfail,
       [34819]: zpass
     }),
-    stencilOpSeparate: (update, face, fail, zfail, zpass) => update({
+    stencilOpSeparate: (update2, face, fail, zfail, zpass) => update2({
       [face === 1028 ? 2964 : 34817]: fail,
       [face === 1028 ? 2965 : 34818]: zfail,
       [face === 1028 ? 2966 : 34819]: zpass
     }),
-    viewport: (update, x2, y2, width, height) => update({
+    viewport: (update2, x2, y2, width, height) => update2({
       [2978]: [
         x2,
         y2,
@@ -47586,12 +47307,12 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     var _a2;
     const lines = errLog.split(/\r?\n/);
     const messages2 = [];
-    for (const line of lines) {
-      if (line.length <= 1) {
+    for (const line2 of lines) {
+      if (line2.length <= 1) {
         continue;
       }
-      const lineWithTrimmedWhitespace = line.trim();
-      const segments = line.split(":");
+      const lineWithTrimmedWhitespace = line2.trim();
+      const segments = line2.split(":");
       const trimmedMessageType = (_a2 = segments[0]) == null ? void 0 : _a2.trim();
       if (segments.length === 2) {
         const [messageType2, message2] = segments;
@@ -47858,19 +47579,19 @@ ${source2}`;
       gl2.clearDepth(parameters.clearDepth);
     }
     if (parameters.stencilWriteMask) {
-      const mask2 = parameters.stencilWriteMask;
-      gl2.stencilMaskSeparate(1028, mask2);
-      gl2.stencilMaskSeparate(1029, mask2);
+      const mask = parameters.stencilWriteMask;
+      gl2.stencilMaskSeparate(1028, mask);
+      gl2.stencilMaskSeparate(1029, mask);
     }
     if (parameters.stencilReadMask) {
       log$3.warn("stencilReadMask not supported under WebGL");
     }
     if (parameters.stencilCompare) {
-      const mask2 = parameters.stencilReadMask || 4294967295;
+      const mask = parameters.stencilReadMask || 4294967295;
       const glValue = convertCompareFunction("depthCompare", parameters.stencilCompare);
       parameters.stencilCompare !== "always" ? gl2.enable(2960) : gl2.disable(2960);
-      gl2.stencilFuncSeparate(1028, glValue, 0, mask2);
-      gl2.stencilFuncSeparate(1029, glValue, 0, mask2);
+      gl2.stencilFuncSeparate(1028, glValue, 0, mask);
+      gl2.stencilFuncSeparate(1029, glValue, 0, mask);
     }
     if (parameters.stencilPassOperation && parameters.stencilFailOperation && parameters.stencilDepthFailOperation) {
       const dppass = convertStencilOperation("stencilPassOperation", parameters.stencilPassOperation);
@@ -49591,7 +49312,7 @@ ${source2}`;
       this.device.popState();
       this.destroy();
     }
-    pushDebugGroup(groupLabel2) {
+    pushDebugGroup(groupLabel) {
     }
     popDebugGroup() {
     }
@@ -49755,7 +49476,7 @@ ${source2}`;
         options
       });
     }
-    pushDebugGroup(groupLabel2) {
+    pushDebugGroup(groupLabel) {
     }
     popDebugGroup() {
     }
@@ -50903,7 +50624,7 @@ ${source2}`;
   function noop$1() {
   }
   const getCursor = ({ isDragging }) => isDragging ? "grabbing" : "grab";
-  const defaultProps$o = {
+  const defaultProps$n = {
     id: "",
     width: "100%",
     height: "100%",
@@ -51103,7 +50824,7 @@ ${source2}`;
         this._lastPointerDownInfoPromise = pickPromise;
       };
       this.props = {
-        ...defaultProps$o,
+        ...defaultProps$n,
         ...props
       };
       props = this.props;
@@ -51821,7 +51542,7 @@ ${source2}`;
       metrics.gpuMemory = memoryStats.get("GPU Memory").count;
     }
   }
-  Deck.defaultProps = defaultProps$o;
+  Deck.defaultProps = defaultProps$n;
   Deck.VERSION = VERSION;
   function typedArrayFromDataType(type) {
     switch (type) {
@@ -52474,11 +52195,11 @@ ${source2}`;
       if (!this.needsUpdate()) {
         return false;
       }
-      const { state: { updateRanges }, settings: { update, noAlloc } } = this;
+      const { state: { updateRanges }, settings: { update: update2, noAlloc } } = this;
       let updated = true;
-      if (update) {
+      if (update2) {
         for (const [startRow, endRow] of updateRanges) {
-          update.call(context, this, {
+          update2.call(context, this, {
             data: data2,
             startRow,
             endRow,
@@ -53019,18 +52740,18 @@ ${source2}`;
       this.transform.destroy();
     }
   }
-  const uniformBlock$8 = `layout(std140) uniform interpolationUniforms {
+  const uniformBlock$7 = `layout(std140) uniform interpolationUniforms {
   float time;
 } interpolation;
 `;
   const interpolationUniforms = {
     name: "interpolation",
-    vs: uniformBlock$8,
+    vs: uniformBlock$7,
     uniformTypes: {
       time: "f32"
     }
   };
-  const vs$b = `#version 300 es
+  const vs$a = `#version 300 es
 #define SHADER_NAME interpolation-transition-vertex-shader
 
 in ATTRIBUTE_TYPE aFrom;
@@ -53129,7 +52850,7 @@ void main(void) {
       });
     }
     return new BufferTransform(device, {
-      vs: vs$b,
+      vs: vs$a,
       bufferLayout: [
         {
           name: "aFrom",
@@ -53247,20 +52968,20 @@ void main(void) {
       this.framebuffer.destroy();
     }
   }
-  const uniformBlock$7 = `layout(std140) uniform springUniforms {
+  const uniformBlock$6 = `layout(std140) uniform springUniforms {
   float damping;
   float stiffness;
 } spring;
 `;
   const springUniforms = {
     name: "spring",
-    vs: uniformBlock$7,
+    vs: uniformBlock$6,
     uniformTypes: {
       damping: "f32",
       stiffness: "f32"
     }
   };
-  const vs$a = `#version 300 es
+  const vs$9 = `#version 300 es
 #define SHADER_NAME spring-transition-vertex-shader
 
 #define EPSILON 0.00001
@@ -53288,7 +53009,7 @@ void main(void) {
   gl_PointSize = 100.0;
 }
 `;
-  const fs$g = `#version 300 es
+  const fs$f = `#version 300 es
 #define SHADER_NAME spring-transition-is-transitioning-fragment-shader
 
 in float vIsTransitioningFlag;
@@ -53305,8 +53026,8 @@ void main(void) {
     const attributeType = getAttributeTypeFromSize(attribute2.size);
     const format = getFloat32VertexFormat(attribute2.size);
     return new BufferTransform(device, {
-      vs: vs$a,
-      fs: fs$g,
+      vs: vs$9,
+      fs: fs$f,
       bufferLayout: [
         {
           name: "aPrev",
@@ -53953,7 +53674,7 @@ void main(void) {
   }
   const ERR_NOT_OBJECT = "count(): argument not an object";
   const ERR_NOT_CONTAINER = "count(): argument not a container";
-  function count$2(container2) {
+  function count$3(container2) {
     if (!isObject$1(container2)) {
       throw new Error(ERR_NOT_OBJECT);
     }
@@ -54686,7 +54407,7 @@ void main(void) {
     return oldViewport.equals(viewport2);
   });
   let pickingColorCache = new Uint8ClampedArray(0);
-  const defaultProps$n = {
+  const defaultProps$m = {
     data: {
       type: "data",
       value: EMPTY_ARRAY,
@@ -55003,7 +54724,7 @@ void main(void) {
       if (this.state && this.state.numInstances !== void 0) {
         return this.state.numInstances;
       }
-      return count$2(this.props.data);
+      return count$3(this.props.data);
     }
     getStartIndices() {
       if (this.props.startIndices) {
@@ -55623,7 +55344,7 @@ void main(void) {
       this.setNeedsUpdate();
     }
   }
-  Layer.defaultProps = defaultProps$n;
+  Layer.defaultProps = defaultProps$m;
   Layer.layerName = "Layer";
   function splitWebGPUDrawParameters(parameters) {
     const { blendConstant, ...pipelineParameters } = parameters;
@@ -55836,8 +55557,8 @@ void main(void) {
     let top2 = height / 2;
     if (padding) {
       const { left: l2 = 0, right: r2 = 0, top: t2 = 0, bottom: b2 = 0 } = padding;
-      const offsetX = clamp$2((l2 + width - r2) / 2, 0, width) - width / 2;
-      const offsetY = clamp$2((t2 + height - b2) / 2, 0, height) - height / 2;
+      const offsetX = clamp$3((l2 + width - r2) / 2, 0, width) - width / 2;
+      const offsetY = clamp$3((t2 + height - b2) / 2, 0, height) - height / 2;
       left -= offsetX;
       right -= offsetX;
       bottom += offsetY;
@@ -56156,8 +55877,8 @@ void main(void) {
         const maxX = maxBounds[1][0] - halfWidth;
         const minY = maxBounds[0][1] + halfHeight;
         const maxY = maxBounds[1][1] - halfHeight;
-        const x2 = clamp$2(target[0], minX, maxX);
-        const y2 = clamp$2(target[1], minY, maxY);
+        const x2 = clamp$3(target[0], minX, maxX);
+        const y2 = clamp$3(target[1], minY, maxY);
         if (x2 !== target[0] || y2 !== target[1]) {
           props.target = target.slice();
           props.target[0] = x2;
@@ -56187,10 +55908,10 @@ void main(void) {
       }
       switch (zoomAxis) {
         case "X":
-          zoomX = clamp$2(zoomX, minZoomX, maxZoomX);
+          zoomX = clamp$3(zoomX, minZoomX, maxZoomX);
           break;
         case "Y":
-          zoomY = clamp$2(zoomY, minZoomY, maxZoomY);
+          zoomY = clamp$3(zoomY, minZoomY, maxZoomY);
           break;
         default:
           let delta = Math.min(maxZoomX - zoomX, maxZoomY - zoomY, 0);
@@ -56511,7 +56232,7 @@ void main(void) {
   function interpolateQuad(quad, ut, vt) {
     return lerp$6(lerp$6(quad[0], quad[1], vt), lerp$6(quad[3], quad[2], vt), ut);
   }
-  const uniformBlock$6 = `layout(std140) uniform bitmapUniforms {
+  const uniformBlock$5 = `layout(std140) uniform bitmapUniforms {
   vec4 bounds;
   float coordinateConversion;
   float desaturate;
@@ -56521,8 +56242,8 @@ void main(void) {
 `;
   const bitmapUniforms = {
     name: "bitmap",
-    vs: uniformBlock$6,
-    fs: uniformBlock$6,
+    vs: uniformBlock$5,
+    fs: uniformBlock$5,
     uniformTypes: {
       bounds: "vec4<f32>",
       coordinateConversion: "f32",
@@ -56531,7 +56252,7 @@ void main(void) {
       transparentColor: "vec4<f32>"
     }
   };
-  const vs$9 = `#version 300 es
+  const vs$8 = `#version 300 es
 #define SHADER_NAME bitmap-layer-vertex-shader
 
 in vec2 texCoords;
@@ -56579,7 +56300,7 @@ vec3 packUVsIntoRGB(vec2 uv) {
   return vec3(uv8bit, fractions) / 255.;
 }
 `;
-  const fs$f = `#version 300 es
+  const fs$e = `#version 300 es
 #define SHADER_NAME bitmap-layer-fragment-shader
 
 #ifdef GL_ES
@@ -56671,7 +56392,7 @@ void main(void) {
   }
 }
 `;
-  const defaultProps$m = {
+  const defaultProps$l = {
     image: {
       type: "image",
       value: null,
@@ -56720,8 +56441,8 @@ void main(void) {
   let BitmapLayer$1 = class BitmapLayer extends Layer {
     getShaders() {
       return super.getShaders({
-        vs: vs$9,
-        fs: fs$f,
+        vs: vs$8,
+        fs: fs$e,
         modules: [
           project32,
           picking,
@@ -56923,7 +56644,7 @@ void main(void) {
     }
   };
   BitmapLayer$1.layerName = "BitmapLayer";
-  BitmapLayer$1.defaultProps = defaultProps$m;
+  BitmapLayer$1.defaultProps = defaultProps$l;
   function unpackUVsFromRGB(color2) {
     const [u2, v2, fracUV] = color2;
     const vFrac = (fracUV & 240) / 256;
@@ -56936,7 +56657,7 @@ void main(void) {
   function isRectangularBounds(bounds) {
     return Number.isFinite(bounds[0]);
   }
-  const uniformBlock$5 = `layout(std140) uniform iconUniforms {
+  const uniformBlock$4 = `layout(std140) uniform iconUniforms {
   float sizeScale;
   vec2 iconsTextureDim;
   float sizeBasis;
@@ -56949,8 +56670,8 @@ void main(void) {
 `;
   const iconUniforms = {
     name: "icon",
-    vs: uniformBlock$5,
-    fs: uniformBlock$5,
+    vs: uniformBlock$4,
+    fs: uniformBlock$4,
     uniformTypes: {
       sizeScale: "f32",
       iconsTextureDim: "vec2<f32>",
@@ -56962,7 +56683,7 @@ void main(void) {
       alphaCutoff: "f32"
     }
   };
-  const vs$8 = `#version 300 es
+  const vs$7 = `#version 300 es
 #define SHADER_NAME icon-layer-vertex-shader
 in vec2 positions;
 in vec3 instancePositions;
@@ -57024,7 +56745,7 @@ DECKGL_FILTER_COLOR(vColor, geometry);
 vColorMode = instanceColorModes;
 }
 `;
-  const fs$e = `#version 300 es
+  const fs$d = `#version 300 es
 #define SHADER_NAME icon-layer-fragment-shader
 precision highp float;
 uniform sampler2D iconsTexture;
@@ -57482,7 +57203,7 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
     0,
     255
   ];
-  const defaultProps$l = {
+  const defaultProps$k = {
     iconAtlas: {
       type: "image",
       value: null,
@@ -57558,8 +57279,8 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
   class IconLayer extends Layer {
     getShaders() {
       return super.getShaders({
-        vs: vs$8,
-        fs: fs$e,
+        vs: vs$7,
+        fs: fs$d,
         source: shaderWGSL$1,
         modules: [
           project32,
@@ -57739,7 +57460,7 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
       }
     }
     getInstanceIconDef(icon2) {
-      const { x: x2, y: y2, width, height, mask: mask2, anchorX = width / 2, anchorY = height / 2 } = this.state.iconManager.getIconMapping(icon2);
+      const { x: x2, y: y2, width, height, mask, anchorX = width / 2, anchorY = height / 2 } = this.state.iconManager.getIconMapping(icon2);
       return [
         width / 2 - anchorX,
         height / 2 - anchorY,
@@ -57747,11 +57468,11 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
         y2,
         width,
         height,
-        mask2 ? 1 : 0
+        mask ? 1 : 0
       ];
     }
   }
-  IconLayer.defaultProps = defaultProps$l;
+  IconLayer.defaultProps = defaultProps$k;
   IconLayer.layerName = "IconLayer";
   const uniformBlockGLSL = `layout(std140) uniform lineUniforms {
   float widthScale;
@@ -57962,7 +57683,7 @@ fn fragmentMain(
   return fragColor;
 }
 `;
-  const vs$7 = `#version 300 es
+  const vs$6 = `#version 300 es
 #define SHADER_NAME line-layer-vertex-shader
 in vec3 positions;
 in vec3 instanceSourcePositions;
@@ -58031,7 +57752,7 @@ vColor = vec4(instanceColors.rgb, instanceColors.a * layer.opacity);
 DECKGL_FILTER_COLOR(vColor, geometry);
 }
 `;
-  const fs$d = `#version 300 es
+  const fs$c = `#version 300 es
 #define SHADER_NAME line-layer-fragment-shader
 precision highp float;
 in vec4 vColor;
@@ -58049,7 +57770,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     0,
     255
   ];
-  const defaultProps$k = {
+  const defaultProps$j = {
     getSourcePosition: {
       type: "accessor",
       value: (x2) => x2.sourcePosition
@@ -58093,8 +57814,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
     getShaders() {
       return super.getShaders({
-        vs: vs$7,
-        fs: fs$d,
+        vs: vs$6,
+        fs: fs$c,
         source: shaderWGSL,
         modules: [
           project32,
@@ -58210,7 +57931,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
   }
   LineLayer.layerName = "LineLayer";
-  LineLayer.defaultProps = defaultProps$k;
+  LineLayer.defaultProps = defaultProps$j;
   const glslUniformBlock$1 = `layout(std140) uniform scatterplotUniforms {
   float radiusScale;
   float radiusMinPixels;
@@ -58246,7 +57967,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       lineWidthUnits: "i32"
     }
   };
-  const vs$6 = `#version 300 es
+  const vs$5 = `#version 300 es
 #define SHADER_NAME scatterplot-layer-vertex-shader
 in vec3 positions;
 in vec3 instancePositions;
@@ -58298,7 +58019,7 @@ vLineColor = vec4(instanceLineColors.rgb, instanceLineColors.a * layer.opacity);
 DECKGL_FILTER_COLOR(vLineColor, geometry);
 }
 `;
-  const fs$c = `#version 300 es
+  const fs$b = `#version 300 es
 #define SHADER_NAME scatterplot-layer-fragment-shader
 precision highp float;
 in vec4 vFillColor;
@@ -58567,7 +58288,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
     0,
     255
   ];
-  const defaultProps$j = {
+  const defaultProps$i = {
     radiusUnits: "meters",
     radiusScale: {
       type: "number",
@@ -58647,8 +58368,8 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
   class ScatterplotLayer extends Layer {
     getShaders() {
       return super.getShaders({
-        vs: vs$6,
-        fs: fs$c,
+        vs: vs$5,
+        fs: fs$b,
         source,
         modules: [
           project32,
@@ -58773,7 +58494,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
       });
     }
   }
-  ScatterplotLayer.defaultProps = defaultProps$j;
+  ScatterplotLayer.defaultProps = defaultProps$i;
   ScatterplotLayer.layerName = "ScatterplotLayer";
   const WINDING = {
     CLOCKWISE: 1,
@@ -58898,28 +58619,28 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
     const a2 = getPointAtIndex(positions2, 0, size, startIndex);
     let b2;
     let codeB;
-    const cell = getGridCell(a2, gridResolution, gridOffset, []);
+    const cell2 = getGridCell(a2, gridResolution, gridOffset, []);
     const scratchPoint = [];
     push$1(part, a2);
     for (let i2 = 1; i2 < numPoints; i2++) {
       b2 = getPointAtIndex(positions2, i2, size, startIndex, b2);
-      codeB = bitCode(b2, cell);
+      codeB = bitCode(b2, cell2);
       while (codeB) {
-        intersect(a2, b2, codeB, cell, scratchPoint);
-        const codeAlt = bitCode(scratchPoint, cell);
+        intersect(a2, b2, codeB, cell2, scratchPoint);
+        const codeAlt = bitCode(scratchPoint, cell2);
         if (codeAlt) {
-          intersect(a2, scratchPoint, codeAlt, cell, scratchPoint);
+          intersect(a2, scratchPoint, codeAlt, cell2, scratchPoint);
           codeB = codeAlt;
         }
         push$1(part, scratchPoint);
         copy$1(a2, scratchPoint);
-        moveToNeighborCell(cell, gridResolution, codeB);
+        moveToNeighborCell(cell2, gridResolution, codeB);
         if (broken && part.length > size) {
           part = [];
           result.push(part);
           push$1(part, a2);
         }
-        codeB = bitCode(b2, cell);
+        codeB = bitCode(b2, cell2);
       }
       push$1(part, b2);
       copy$1(a2, b2);
@@ -58948,14 +58669,14 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
       [],
       []
     ];
-    let cell = [];
+    let cell2 = [];
     while (queue2.length) {
       const { pos, types: types2, holes } = queue2.shift();
       getBoundingBox$1(pos, size, holes[0] || pos.length, bbox);
-      cell = getGridCell(bbox[0], gridResolution, gridOffset, cell);
-      const code2 = bitCode(bbox[1], cell);
+      cell2 = getGridCell(bbox[0], gridResolution, gridOffset, cell2);
+      const code2 = bitCode(bbox[1], cell2);
       if (code2) {
-        let parts = bisectPolygon(pos, types2, size, 0, holes[0] || pos.length, cell, code2);
+        let parts = bisectPolygon(pos, types2, size, 0, holes[0] || pos.length, cell2, code2);
         const polygonLow = {
           pos: parts[0].pos,
           types: parts[0].types,
@@ -58968,7 +58689,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
         };
         queue2.push(polygonLow, polygonHigh);
         for (let i2 = 0; i2 < holes.length; i2++) {
-          parts = bisectPolygon(pos, types2, size, holes[i2], holes[i2 + 1] || pos.length, cell, code2);
+          parts = bisectPolygon(pos, types2, size, holes[i2], holes[i2 + 1] || pos.length, cell2, code2);
           if (parts[0]) {
             polygonLow.holes.push(polygonLow.pos.length);
             polygonLow.pos = concatInPlace(polygonLow.pos, parts[0].pos);
@@ -59059,19 +58780,19 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
     out[3] = bottom + gridResolution;
     return out;
   }
-  function moveToNeighborCell(cell, gridResolution, edge) {
+  function moveToNeighborCell(cell2, gridResolution, edge) {
     if (edge & 8) {
-      cell[1] += gridResolution;
-      cell[3] += gridResolution;
+      cell2[1] += gridResolution;
+      cell2[3] += gridResolution;
     } else if (edge & 4) {
-      cell[1] -= gridResolution;
-      cell[3] -= gridResolution;
+      cell2[1] -= gridResolution;
+      cell2[3] -= gridResolution;
     } else if (edge & 2) {
-      cell[0] += gridResolution;
-      cell[2] += gridResolution;
+      cell2[0] += gridResolution;
+      cell2[2] += gridResolution;
     } else if (edge & 1) {
-      cell[0] -= gridResolution;
-      cell[2] -= gridResolution;
+      cell2[0] -= gridResolution;
+      cell2[2] -= gridResolution;
     }
   }
   function getBoundingBox$1(positions2, size, endIndex, out) {
@@ -59362,7 +59083,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
   function isCut$1(path2) {
     return Array.isArray(path2[0]);
   }
-  const uniformBlock$4 = `layout(std140) uniform pathUniforms {
+  const uniformBlock$3 = `layout(std140) uniform pathUniforms {
   float widthScale;
   float widthMinPixels;
   float widthMaxPixels;
@@ -59375,8 +59096,8 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
 `;
   const pathUniforms = {
     name: "path",
-    vs: uniformBlock$4,
-    fs: uniformBlock$4,
+    vs: uniformBlock$3,
+    fs: uniformBlock$3,
     uniformTypes: {
       widthScale: "f32",
       widthMinPixels: "f32",
@@ -59388,7 +59109,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
       widthUnits: "i32"
     }
   };
-  const vs$5 = `#version 300 es
+  const vs$4 = `#version 300 es
 #define SHADER_NAME path-layer-vertex-shader
 in vec2 positions;
 in float instanceTypes;
@@ -59534,7 +59255,7 @@ DECKGL_FILTER_GL_POSITION(gl_Position, geometry);
 DECKGL_FILTER_COLOR(vColor, geometry);
 }
 `;
-  const fs$b = `#version 300 es
+  const fs$a = `#version 300 es
 #define SHADER_NAME path-layer-fragment-shader
 precision highp float;
 in vec4 vColor;
@@ -59564,7 +59285,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     0,
     255
   ];
-  const defaultProps$i = {
+  const defaultProps$h = {
     widthUnits: "meters",
     widthScale: {
       type: "number",
@@ -59617,8 +59338,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   class PathLayer extends Layer {
     getShaders() {
       return super.getShaders({
-        vs: vs$5,
-        fs: fs$b,
+        vs: vs$4,
+        fs: fs$a,
         modules: [
           project32,
           picking,
@@ -59825,7 +59546,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       attribute2.value = pathTesselator.get("segmentTypes");
     }
   }
-  PathLayer.defaultProps = defaultProps$i;
+  PathLayer.defaultProps = defaultProps$h;
   PathLayer.layerName = "PathLayer";
   var earcut$2 = {
     exports: {}
@@ -59918,11 +59639,11 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   function isEar(ear) {
     var a2 = ear.prev, b2 = ear, c2 = ear.next;
     if (area(a2, b2, c2) >= 0) return false;
-    var ax = a2.x, bx = b2.x, cx = c2.x, ay = a2.y, by = b2.y, cy = c2.y;
-    var x0 = ax < bx ? ax < cx ? ax : cx : bx < cx ? bx : cx, y0 = ay < by ? ay < cy ? ay : cy : by < cy ? by : cy, x1 = ax > bx ? ax > cx ? ax : cx : bx > cx ? bx : cx, y1 = ay > by ? ay > cy ? ay : cy : by > cy ? by : cy;
+    var ax = a2.x, bx = b2.x, cx2 = c2.x, ay = a2.y, by = b2.y, cy = c2.y;
+    var x0 = ax < bx ? ax < cx2 ? ax : cx2 : bx < cx2 ? bx : cx2, y0 = ay < by ? ay < cy ? ay : cy : by < cy ? by : cy, x1 = ax > bx ? ax > cx2 ? ax : cx2 : bx > cx2 ? bx : cx2, y1 = ay > by ? ay > cy ? ay : cy : by > cy ? by : cy;
     var p2 = c2.next;
     while (p2 !== a2) {
-      if (p2.x >= x0 && p2.x <= x1 && p2.y >= y0 && p2.y <= y1 && pointInTriangle(ax, ay, bx, by, cx, cy, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+      if (p2.x >= x0 && p2.x <= x1 && p2.y >= y0 && p2.y <= y1 && pointInTriangle(ax, ay, bx, by, cx2, cy, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
       p2 = p2.next;
     }
     return true;
@@ -59930,22 +59651,22 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   function isEarHashed(ear, minX, minY, invSize) {
     var a2 = ear.prev, b2 = ear, c2 = ear.next;
     if (area(a2, b2, c2) >= 0) return false;
-    var ax = a2.x, bx = b2.x, cx = c2.x, ay = a2.y, by = b2.y, cy = c2.y;
-    var x0 = ax < bx ? ax < cx ? ax : cx : bx < cx ? bx : cx, y0 = ay < by ? ay < cy ? ay : cy : by < cy ? by : cy, x1 = ax > bx ? ax > cx ? ax : cx : bx > cx ? bx : cx, y1 = ay > by ? ay > cy ? ay : cy : by > cy ? by : cy;
+    var ax = a2.x, bx = b2.x, cx2 = c2.x, ay = a2.y, by = b2.y, cy = c2.y;
+    var x0 = ax < bx ? ax < cx2 ? ax : cx2 : bx < cx2 ? bx : cx2, y0 = ay < by ? ay < cy ? ay : cy : by < cy ? by : cy, x1 = ax > bx ? ax > cx2 ? ax : cx2 : bx > cx2 ? bx : cx2, y1 = ay > by ? ay > cy ? ay : cy : by > cy ? by : cy;
     var minZ = zOrder(x0, y0, minX, minY, invSize), maxZ = zOrder(x1, y1, minX, minY, invSize);
     var p2 = ear.prevZ, n2 = ear.nextZ;
     while (p2 && p2.z >= minZ && n2 && n2.z <= maxZ) {
-      if (p2.x >= x0 && p2.x <= x1 && p2.y >= y0 && p2.y <= y1 && p2 !== a2 && p2 !== c2 && pointInTriangle(ax, ay, bx, by, cx, cy, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+      if (p2.x >= x0 && p2.x <= x1 && p2.y >= y0 && p2.y <= y1 && p2 !== a2 && p2 !== c2 && pointInTriangle(ax, ay, bx, by, cx2, cy, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
       p2 = p2.prevZ;
-      if (n2.x >= x0 && n2.x <= x1 && n2.y >= y0 && n2.y <= y1 && n2 !== a2 && n2 !== c2 && pointInTriangle(ax, ay, bx, by, cx, cy, n2.x, n2.y) && area(n2.prev, n2, n2.next) >= 0) return false;
+      if (n2.x >= x0 && n2.x <= x1 && n2.y >= y0 && n2.y <= y1 && n2 !== a2 && n2 !== c2 && pointInTriangle(ax, ay, bx, by, cx2, cy, n2.x, n2.y) && area(n2.prev, n2, n2.next) >= 0) return false;
       n2 = n2.nextZ;
     }
     while (p2 && p2.z >= minZ) {
-      if (p2.x >= x0 && p2.x <= x1 && p2.y >= y0 && p2.y <= y1 && p2 !== a2 && p2 !== c2 && pointInTriangle(ax, ay, bx, by, cx, cy, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+      if (p2.x >= x0 && p2.x <= x1 && p2.y >= y0 && p2.y <= y1 && p2 !== a2 && p2 !== c2 && pointInTriangle(ax, ay, bx, by, cx2, cy, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
       p2 = p2.prevZ;
     }
     while (n2 && n2.z <= maxZ) {
-      if (n2.x >= x0 && n2.x <= x1 && n2.y >= y0 && n2.y <= y1 && n2 !== a2 && n2 !== c2 && pointInTriangle(ax, ay, bx, by, cx, cy, n2.x, n2.y) && area(n2.prev, n2, n2.next) >= 0) return false;
+      if (n2.x >= x0 && n2.x <= x1 && n2.y >= y0 && n2.y <= y1 && n2 !== a2 && n2 !== c2 && pointInTriangle(ax, ay, bx, by, cx2, cy, n2.x, n2.y) && area(n2.prev, n2, n2.next) >= 0) return false;
       n2 = n2.nextZ;
     }
     return true;
@@ -60114,8 +59835,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     } while (p2 !== start);
     return leftmost;
   }
-  function pointInTriangle(ax, ay, bx, by, cx, cy, px, py) {
-    return (cx - px) * (ay - py) >= (ax - px) * (cy - py) && (ax - px) * (by - py) >= (bx - px) * (ay - py) && (bx - px) * (cy - py) >= (cx - px) * (by - py);
+  function pointInTriangle(ax, ay, bx, by, cx2, cy, px, py) {
+    return (cx2 - px) * (ay - py) >= (ax - px) * (cy - py) && (ax - px) * (by - py) >= (bx - px) * (ay - py) && (bx - px) * (cy - py) >= (cx2 - px) * (by - py);
   }
   function isValidDiagonal(a2, b2) {
     return a2.next.i !== b2.i && a2.prev.i !== b2.i && !intersectsPolygon(a2, b2) && (locallyInside(a2, b2) && locallyInside(b2, a2) && middleInside(a2, b2) && (area(a2.prev, a2, b2.prev) || area(a2, b2.prev, b2)) || equals$1(a2, b2) && area(a2.prev, a2, a2.next) > 0 && area(b2.prev, b2, b2.next) > 0);
@@ -60576,7 +60297,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   function isCut(polygon) {
     return Array.isArray(polygon) && polygon.length > 0 && !Number.isFinite(polygon[0]);
   }
-  const uniformBlock$3 = `layout(std140) uniform solidPolygonUniforms {
+  const uniformBlock$2 = `layout(std140) uniform solidPolygonUniforms {
   bool extruded;
   bool isWireframe;
   float elevationScale;
@@ -60584,8 +60305,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
 `;
   const solidPolygonUniforms = {
     name: "solidPolygon",
-    vs: uniformBlock$3,
-    fs: uniformBlock$3,
+    vs: uniformBlock$2,
+    fs: uniformBlock$2,
     uniformTypes: {
       extruded: "f32",
       isWireframe: "f32",
@@ -60693,7 +60414,7 @@ props.elevations = elevations * positions.y;
 calculatePosition(props);
 }
 `;
-  const fs$a = `#version 300 es
+  const fs$9 = `#version 300 es
 #define SHADER_NAME solid-polygon-layer-fragment-shader
 precision highp float;
 in vec4 vColor;
@@ -60710,7 +60431,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     0,
     255
   ];
-  const defaultProps$h = {
+  const defaultProps$g = {
     filled: true,
     extruded: false,
     wireframe: false,
@@ -60749,7 +60470,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     getShaders(type) {
       return super.getShaders({
         vs: type === "top" ? vsTop : vsSide,
-        fs: fs$a,
+        fs: fs$9,
         defines: {
           RING_WINDING_ORDER_CW: !this.props._normalize && this.props._windingOrder === "CCW" ? 0 : 1
         },
@@ -61063,7 +60784,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       attribute2.value = this.state.polygonTesselator.get("vertexValid");
     }
   }
-  SolidPolygonLayer.defaultProps = defaultProps$h;
+  SolidPolygonLayer.defaultProps = defaultProps$g;
   SolidPolygonLayer.layerName = "SolidPolygonLayer";
   function replaceInRange({ data: data2, getIndex, dataRange, replace: replace2 }) {
     const { startRow = 0, endRow = Infinity } = dataRange;
@@ -61109,7 +60830,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     0,
     255
   ];
-  const defaultProps$g = {
+  const defaultProps$f = {
     stroked: true,
     filled: true,
     extruded: false,
@@ -61277,7 +60998,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
   }
   PolygonLayer.layerName = "PolygonLayer";
-  PolygonLayer.defaultProps = defaultProps$g;
+  PolygonLayer.defaultProps = defaultProps$f;
   function binaryToFeatureForAccesor(data2, index2) {
     if (!data2) {
       return null;
@@ -61320,7 +61041,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
     return pickingColors;
   }
-  const uniformBlock$2 = `layout(std140) uniform sdfUniforms {
+  const uniformBlock$1 = `layout(std140) uniform sdfUniforms {
   float gamma;
   bool enabled;
   float buffer;
@@ -61330,8 +61051,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
 `;
   const sdfUniforms = {
     name: "sdf",
-    vs: uniformBlock$2,
-    fs: uniformBlock$2,
+    vs: uniformBlock$1,
+    fs: uniformBlock$1,
     uniformTypes: {
       gamma: "f32",
       enabled: "f32",
@@ -61379,7 +61100,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       flipY: "f32"
     }
   };
-  const vs$4 = `#version 300 es
+  const vs$3 = `#version 300 es
 #define SHADER_NAME multi-icon-layer-vertex-shader
 in vec2 positions;
 in vec3 instancePositions;
@@ -61504,7 +61225,7 @@ DECKGL_FILTER_COLOR(vColor, geometry);
 vColorMode = instanceColorModes;
 }
 `;
-  const fs$9 = `#version 300 es
+  const fs$8 = `#version 300 es
 #define SHADER_NAME multi-icon-layer-fragment-shader
 precision highp float;
 uniform sampler2D iconsTexture;
@@ -61537,7 +61258,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
 }
 `;
   const DEFAULT_BUFFER = 192 / 256;
-  const defaultProps$f = {
+  const defaultProps$e = {
     getIconOffsets: {
       type: "accessor",
       value: (x2) => x2.offsets
@@ -61584,8 +61305,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
           textUniforms,
           sdfUniforms
         ],
-        vs: vs$4,
-        fs: fs$9
+        vs: vs$3,
+        fs: fs$8
       };
     }
     initializeState() {
@@ -61695,7 +61416,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       }
     }
   }
-  MultiIconLayer.defaultProps = defaultProps$f;
+  MultiIconLayer.defaultProps = defaultProps$e;
   MultiIconLayer.layerName = "MultiIconLayer";
   const INF = 1e20;
   class TinySDF {
@@ -61907,18 +61628,18 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
     return result;
   }
-  function transformRow(line, startIndex, endIndex, iconMapping, leftOffsets, rowSize) {
+  function transformRow(line2, startIndex, endIndex, iconMapping, leftOffsets, rowSize) {
     let x2 = 0;
     let rowHeight = 0;
     for (let i2 = startIndex; i2 < endIndex; i2++) {
-      const character = line[i2];
+      const character = line2[i2];
       const frame2 = iconMapping[character];
       if (frame2) {
         rowHeight = Math.max(rowHeight, frame2.height);
       }
     }
     for (let i2 = startIndex; i2 < endIndex; i2++) {
-      const character = line[i2];
+      const character = line2[i2];
       const frame2 = iconMapping[character];
       if (frame2) {
         leftOffsets[i2] = x2 + frame2.anchorX;
@@ -62286,7 +62007,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       };
     };
   }
-  const uniformBlock$1 = `layout(std140) uniform textBackgroundUniforms {
+  const uniformBlock = `layout(std140) uniform textBackgroundUniforms {
   bool billboard;
   float sizeScale;
   float sizeMinPixels;
@@ -62299,8 +62020,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
 `;
   const textBackgroundUniforms = {
     name: "textBackground",
-    vs: uniformBlock$1,
-    fs: uniformBlock$1,
+    vs: uniformBlock,
+    fs: uniformBlock,
     uniformTypes: {
       billboard: "f32",
       sizeScale: "f32",
@@ -62312,7 +62033,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       stroked: "f32"
     }
   };
-  const vs$3 = `#version 300 es
+  const vs$2 = `#version 300 es
 #define SHADER_NAME text-background-layer-vertex-shader
 in vec2 positions;
 in vec3 instancePositions;
@@ -62388,7 +62109,7 @@ vLineColor = vec4(instanceLineColors.rgb, instanceLineColors.a * layer.opacity);
 DECKGL_FILTER_COLOR(vLineColor, geometry);
 }
 `;
-  const fs$8 = `#version 300 es
+  const fs$7 = `#version 300 es
 #define SHADER_NAME text-background-layer-fragment-shader
 precision highp float;
 in vec4 vFillColor;
@@ -62442,7 +62163,7 @@ fragColor = vFillColor;
 DECKGL_FILTER_COLOR(fragColor, geometry);
 }
 `;
-  const defaultProps$e = {
+  const defaultProps$d = {
     billboard: true,
     sizeScale: 1,
     sizeUnits: "pixels",
@@ -62525,8 +62246,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   class TextBackgroundLayer extends Layer {
     getShaders() {
       return super.getShaders({
-        vs: vs$3,
-        fs: fs$8,
+        vs: vs$2,
+        fs: fs$7,
         modules: [
           project32,
           picking,
@@ -62685,7 +62406,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       });
     }
   }
-  TextBackgroundLayer.defaultProps = defaultProps$e;
+  TextBackgroundLayer.defaultProps = defaultProps$d;
   TextBackgroundLayer.layerName = "TextBackgroundLayer";
   const TEXT_ANCHOR = {
     start: 1,
@@ -62704,7 +62425,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     255
   ];
   const DEFAULT_LINE_HEIGHT = 1;
-  const defaultProps$d = {
+  const defaultProps$c = {
     billboard: true,
     sizeScale: 1,
     sizeUnits: "pixels",
@@ -63077,7 +62798,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       setFontAtlasCacheLimit(limit);
     }
   }
-  TextLayer.defaultProps = defaultProps$d;
+  TextLayer.defaultProps = defaultProps$c;
   TextLayer.layerName = "TextLayer";
   const POINT_LAYER = {
     circle: {
@@ -63457,7 +63178,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     "linestrings",
     "polygons"
   ];
-  const defaultProps$c = {
+  const defaultProps$b = {
     ...getDefaultProps(POINT_LAYER.circle),
     ...getDefaultProps(POINT_LAYER.icon),
     ...getDefaultProps(POINT_LAYER.text),
@@ -63678,7 +63399,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
   }
   GeoJsonLayer.layerName = "GeoJsonLayer";
-  GeoJsonLayer.defaultProps = defaultProps$c;
+  GeoJsonLayer.defaultProps = defaultProps$b;
   class Tile2DHeader {
     constructor(index2) {
       this.index = index2;
@@ -64307,7 +64028,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       if (parentPlaneMask === CullingVolume.MASK_OUTSIDE || parentPlaneMask === CullingVolume.MASK_INSIDE) {
         return parentPlaneMask;
       }
-      let mask2 = CullingVolume.MASK_INSIDE;
+      let mask = CullingVolume.MASK_INSIDE;
       const planes = this.planes;
       for (let k2 = 0; k2 < this.planes.length; ++k2) {
         const flag = k2 < 31 ? 1 << k2 : 0;
@@ -64319,10 +64040,10 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         if (result === INTERSECTION.OUTSIDE) {
           return CullingVolume.MASK_OUTSIDE;
         } else if (result === INTERSECTION.INTERSECTING) {
-          mask2 |= flag;
+          mask |= flag;
         }
       }
-      return mask2;
+      return mask;
     }
   }
   CullingVolume.MASK_OUTSIDE = 4294967295;
@@ -65401,7 +65122,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       }
     }
   }
-  const defaultProps$b = {
+  const defaultProps$a = {
     TilesetClass: Tileset2D,
     data: {
       type: "data",
@@ -65631,549 +65352,9 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       return this.state.tileset.isTileVisible(tile, cullRect, modelMatrix ? new Matrix4(modelMatrix) : null);
     }
   }
-  TileLayer.defaultProps = defaultProps$b;
+  TileLayer.defaultProps = defaultProps$a;
   TileLayer.layerName = "TileLayer";
-  const fs$7 = {};
-  const uniformBlock = `layout(std140) uniform maskUniforms {
-  vec4 bounds;
-  highp int channel;
-  bool enabled;
-  bool inverted;
-  bool maskByInstance;
-} mask;
-`;
-  const vertex = `
-vec2 mask_getCoords(vec4 position) {
-  return (position.xy - mask.bounds.xy) / (mask.bounds.zw - mask.bounds.xy);
-}
-`;
-  const vs$2 = `
-${uniformBlock}
-${vertex}
-`;
-  const fragment$1 = `
-uniform sampler2D mask_texture;
-
-bool mask_isInBounds(vec2 texCoords) {
-  if (!mask.enabled) {
-    return true;
-  }
-  vec4 maskColor = texture(mask_texture, texCoords);
-  float maskValue = 1.0;
-  if (mask.channel == 0) {
-    maskValue = maskColor.r;
-  } else if (mask.channel == 1) {
-    maskValue = maskColor.g;
-  } else if (mask.channel == 2) {
-    maskValue = maskColor.b;
-  } else if (mask.channel == 3) {
-    maskValue = maskColor.a;
-  }
-
-  if (mask.inverted) {
-    return maskValue >= 0.5;
-  } else {
-    return maskValue < 0.5;
-  }
-}
-`;
-  const fs$6 = `
-${uniformBlock}
-${fragment$1}
-`;
-  const inject = {
-    "vs:#decl": `
-out vec2 mask_texCoords;
-`,
-    "vs:#main-end": `
-   vec4 mask_common_position;
-   if (mask.maskByInstance) {
-     mask_common_position = project_position(vec4(geometry.worldPosition, 1.0));
-   } else {
-     mask_common_position = geometry.position;
-   }
-   mask_texCoords = mask_getCoords(mask_common_position);
-`,
-    "fs:#decl": `
-in vec2 mask_texCoords;
-`,
-    "fs:#main-start": `
-  if (mask.enabled) {
-    bool mask = mask_isInBounds(mask_texCoords);
-
-    // Debug: show extent of render target
-    // fragColor = vec4(mask_texCoords, 0.0, 1.0);
-    // fragColor = texture(mask_texture, mask_texCoords);
-
-    if (!mask) discard;
-  }
-`
-  };
-  const getMaskUniforms = (opts) => {
-    if (opts && "maskMap" in opts) {
-      return {
-        mask_texture: opts.maskMap
-      };
-    }
-    return opts || {};
-  };
-  const mask = {
-    name: "mask",
-    dependencies: [
-      project
-    ],
-    vs: vs$2,
-    fs: fs$6,
-    inject,
-    getUniforms: getMaskUniforms,
-    uniformTypes: {
-      bounds: "vec4<f32>",
-      channel: "i32",
-      enabled: "i32",
-      inverted: "i32",
-      maskByInstance: "i32"
-    }
-  };
-  const MASK_BLENDING = {
-    blendColorOperation: "subtract",
-    blendColorSrcFactor: "zero",
-    blendColorDstFactor: "one",
-    blendAlphaOperation: "subtract",
-    blendAlphaSrcFactor: "zero",
-    blendAlphaDstFactor: "one"
-  };
-  class MaskPass extends LayersPass {
-    constructor(device, props) {
-      super(device, props);
-      const { mapSize = 2048 } = props;
-      this.maskMap = device.createTexture({
-        format: "rgba8unorm",
-        width: mapSize,
-        height: mapSize,
-        sampler: {
-          minFilter: "linear",
-          magFilter: "linear",
-          addressModeU: "clamp-to-edge",
-          addressModeV: "clamp-to-edge"
-        }
-      });
-      this.fbo = device.createFramebuffer({
-        id: "maskmap",
-        width: mapSize,
-        height: mapSize,
-        colorAttachments: [
-          this.maskMap
-        ]
-      });
-    }
-    render(options) {
-      const colorMask = 2 ** options.channel;
-      const clearColor = [
-        255,
-        255,
-        255,
-        255
-      ];
-      super.render({
-        ...options,
-        clearColor,
-        colorMask,
-        target: this.fbo,
-        pass: "mask"
-      });
-    }
-    getLayerParameters(layer2, layerIndex, viewport2) {
-      return {
-        ...layer2.props.parameters,
-        blend: true,
-        depthCompare: "always",
-        ...MASK_BLENDING
-      };
-    }
-    shouldDrawLayer(layer2) {
-      return layer2.props.operation.includes("mask");
-    }
-    delete() {
-      this.fbo.delete();
-      this.maskMap.delete();
-    }
-  }
-  function joinLayerBounds(layers, viewport2) {
-    const bounds = [
-      Infinity,
-      Infinity,
-      -Infinity,
-      -Infinity
-    ];
-    for (const layer2 of layers) {
-      const layerBounds = layer2.getBounds();
-      if (layerBounds) {
-        const bottomLeftCommon = layer2.projectPosition(layerBounds[0], {
-          viewport: viewport2,
-          autoOffset: false
-        });
-        const topRightCommon = layer2.projectPosition(layerBounds[1], {
-          viewport: viewport2,
-          autoOffset: false
-        });
-        bounds[0] = Math.min(bounds[0], bottomLeftCommon[0]);
-        bounds[1] = Math.min(bounds[1], bottomLeftCommon[1]);
-        bounds[2] = Math.max(bounds[2], topRightCommon[0]);
-        bounds[3] = Math.max(bounds[3], topRightCommon[1]);
-      }
-    }
-    if (Number.isFinite(bounds[0])) {
-      return bounds;
-    }
-    return null;
-  }
-  const MAX_VIEWPORT_SIZE = 2048;
-  function makeViewport(opts) {
-    const { bounds, viewport: viewport2, border = 0 } = opts;
-    const { isGeospatial } = viewport2;
-    if (bounds[2] <= bounds[0] || bounds[3] <= bounds[1]) {
-      return null;
-    }
-    const centerWorld = viewport2.unprojectPosition([
-      (bounds[0] + bounds[2]) / 2,
-      (bounds[1] + bounds[3]) / 2,
-      0
-    ]);
-    let { width, height, zoom } = opts;
-    if (zoom === void 0) {
-      width = width - border * 2;
-      height = height - border * 2;
-      const scale2 = Math.min(width / (bounds[2] - bounds[0]), height / (bounds[3] - bounds[1]));
-      zoom = Math.min(Math.log2(scale2), 20);
-    } else if (!width || !height) {
-      const scale2 = 2 ** zoom;
-      width = Math.round(Math.abs(bounds[2] - bounds[0]) * scale2);
-      height = Math.round(Math.abs(bounds[3] - bounds[1]) * scale2);
-      const maxSize = MAX_VIEWPORT_SIZE - border * 2;
-      if (width > maxSize || height > maxSize) {
-        const r2 = maxSize / Math.max(width, height);
-        width = Math.round(width * r2);
-        height = Math.round(height * r2);
-        zoom += Math.log2(r2);
-      }
-    }
-    return isGeospatial ? new WebMercatorViewport({
-      id: viewport2.id,
-      x: border,
-      y: border,
-      width,
-      height,
-      longitude: centerWorld[0],
-      latitude: centerWorld[1],
-      zoom,
-      orthographic: true
-    }) : new OrthographicViewport({
-      id: viewport2.id,
-      x: border,
-      y: border,
-      width,
-      height,
-      target: centerWorld,
-      zoom,
-      flipY: false
-    });
-  }
-  function getViewportBounds(viewport2, zRange) {
-    let viewportBoundsWorld;
-    {
-      viewportBoundsWorld = viewport2.getBounds();
-    }
-    const viewportBottomLeftCommon = viewport2.projectPosition(viewportBoundsWorld.slice(0, 2));
-    const viewportTopRightCommon = viewport2.projectPosition(viewportBoundsWorld.slice(2, 4));
-    return [
-      viewportBottomLeftCommon[0],
-      viewportBottomLeftCommon[1],
-      viewportTopRightCommon[0],
-      viewportTopRightCommon[1]
-    ];
-  }
-  function getRenderBounds(layerBounds, viewport2, zRange) {
-    if (!layerBounds) {
-      return [
-        0,
-        0,
-        1,
-        1
-      ];
-    }
-    const viewportBounds = getViewportBounds(viewport2);
-    const paddedBounds = doubleBounds(viewportBounds);
-    if (layerBounds[2] - layerBounds[0] <= paddedBounds[2] - paddedBounds[0] && layerBounds[3] - layerBounds[1] <= paddedBounds[3] - paddedBounds[1]) {
-      return layerBounds;
-    }
-    return [
-      Math.max(layerBounds[0], paddedBounds[0]),
-      Math.max(layerBounds[1], paddedBounds[1]),
-      Math.min(layerBounds[2], paddedBounds[2]),
-      Math.min(layerBounds[3], paddedBounds[3])
-    ];
-  }
-  function doubleBounds(bounds) {
-    const dx = bounds[2] - bounds[0];
-    const dy = bounds[3] - bounds[1];
-    const centerX = (bounds[0] + bounds[2]) / 2;
-    const centerY = (bounds[1] + bounds[3]) / 2;
-    return [
-      centerX - dx,
-      centerY - dy,
-      centerX + dx,
-      centerY + dy
-    ];
-  }
-  class MaskEffect {
-    constructor() {
-      this.id = "mask-effect";
-      this.props = null;
-      this.useInPicking = true;
-      this.order = 0;
-      this.channels = [];
-      this.masks = null;
-    }
-    setup({ device }) {
-      this.dummyMaskMap = device.createTexture({
-        width: 1,
-        height: 1
-      });
-      this.maskPass = new MaskPass(device, {
-        id: "default-mask"
-      });
-      this.maskMap = this.maskPass.maskMap;
-    }
-    preRender({ layers, layerFilter, viewports, onViewportActive, views, effects, isPicking }) {
-      let didRender = false;
-      if (isPicking) {
-        return {
-          didRender
-        };
-      }
-      const maskLayers = layers.filter((l2) => l2.props.visible && l2.props.operation.includes("mask"));
-      if (maskLayers.length === 0) {
-        this.masks = null;
-        this.channels.length = 0;
-        return {
-          didRender
-        };
-      }
-      this.masks = {};
-      const channelMap = this._sortMaskChannels(maskLayers);
-      const viewport2 = viewports[0];
-      const viewportChanged = !this.lastViewport || !this.lastViewport.equals(viewport2);
-      if (viewport2.resolution !== void 0) {
-        defaultLogger.warn("MaskExtension is not supported in GlobeView")();
-        return {
-          didRender
-        };
-      }
-      for (const maskId in channelMap) {
-        const result = this._renderChannel(channelMap[maskId], {
-          layerFilter,
-          onViewportActive,
-          views,
-          effects,
-          viewport: viewport2,
-          viewportChanged
-        });
-        didRender || (didRender = result);
-      }
-      return {
-        didRender
-      };
-    }
-    _renderChannel(channelInfo, { layerFilter, onViewportActive, views, effects, viewport: viewport2, viewportChanged }) {
-      let didRender = false;
-      const oldChannelInfo = this.channels[channelInfo.index];
-      if (!oldChannelInfo) {
-        return didRender;
-      }
-      const maskChanged = channelInfo === oldChannelInfo || channelInfo.layers.length !== oldChannelInfo.layers.length || channelInfo.layers.some((layer2, i2) => layer2 !== oldChannelInfo.layers[i2] || layer2.props.transitions) || channelInfo.layerBounds.some((b2, i2) => b2 !== oldChannelInfo.layerBounds[i2]);
-      channelInfo.bounds = oldChannelInfo.bounds;
-      channelInfo.maskBounds = oldChannelInfo.maskBounds;
-      this.channels[channelInfo.index] = channelInfo;
-      if (maskChanged || viewportChanged) {
-        this.lastViewport = viewport2;
-        const layerBounds = joinLayerBounds(channelInfo.layers, viewport2);
-        channelInfo.bounds = layerBounds && getRenderBounds(layerBounds, viewport2);
-        if (maskChanged || !equals$2(channelInfo.bounds, oldChannelInfo.bounds)) {
-          const { maskPass, maskMap } = this;
-          const maskViewport = layerBounds && makeViewport({
-            bounds: channelInfo.bounds,
-            viewport: viewport2,
-            width: maskMap.width,
-            height: maskMap.height,
-            border: 1
-          });
-          channelInfo.maskBounds = maskViewport ? maskViewport.getBounds() : [
-            0,
-            0,
-            1,
-            1
-          ];
-          maskPass.render({
-            pass: "mask",
-            channel: channelInfo.index,
-            layers: channelInfo.layers,
-            layerFilter,
-            viewports: maskViewport ? [
-              maskViewport
-            ] : [],
-            onViewportActive,
-            views,
-            effects,
-            shaderModuleProps: {
-              project: {
-                devicePixelRatio: 1
-              }
-            }
-          });
-          didRender = true;
-        }
-      }
-      this.masks[channelInfo.id] = {
-        index: channelInfo.index,
-        bounds: channelInfo.maskBounds,
-        coordinateOrigin: channelInfo.coordinateOrigin,
-        coordinateSystem: channelInfo.coordinateSystem
-      };
-      return didRender;
-    }
-    _sortMaskChannels(maskLayers) {
-      const channelMap = {};
-      let channelCount = 0;
-      for (const layer2 of maskLayers) {
-        const { id: id2 } = layer2.root;
-        let channelInfo = channelMap[id2];
-        if (!channelInfo) {
-          if (++channelCount > 4) {
-            defaultLogger.warn("Too many mask layers. The max supported is 4")();
-            continue;
-          }
-          channelInfo = {
-            id: id2,
-            index: this.channels.findIndex((c2) => (c2 == null ? void 0 : c2.id) === id2),
-            layers: [],
-            layerBounds: [],
-            coordinateOrigin: layer2.root.props.coordinateOrigin,
-            coordinateSystem: layer2.root.props.coordinateSystem
-          };
-          channelMap[id2] = channelInfo;
-        }
-        channelInfo.layers.push(layer2);
-        channelInfo.layerBounds.push(layer2.getBounds());
-      }
-      for (let i2 = 0; i2 < 4; i2++) {
-        const channelInfo = this.channels[i2];
-        if (!channelInfo || !(channelInfo.id in channelMap)) {
-          this.channels[i2] = null;
-        }
-      }
-      for (const maskId in channelMap) {
-        const channelInfo = channelMap[maskId];
-        if (channelInfo.index < 0) {
-          channelInfo.index = this.channels.findIndex((c2) => !c2);
-          this.channels[channelInfo.index] = channelInfo;
-        }
-      }
-      return channelMap;
-    }
-    getShaderModuleProps() {
-      return {
-        mask: {
-          maskMap: this.masks ? this.maskMap : this.dummyMaskMap,
-          maskChannels: this.masks
-        }
-      };
-    }
-    cleanup() {
-      if (this.dummyMaskMap) {
-        this.dummyMaskMap.delete();
-        this.dummyMaskMap = void 0;
-      }
-      if (this.maskPass) {
-        this.maskPass.delete();
-        this.maskPass = void 0;
-        this.maskMap = void 0;
-      }
-      this.lastViewport = void 0;
-      this.masks = null;
-      this.channels.length = 0;
-    }
-  }
-  const defaultProps$a = {
-    maskId: "",
-    maskByInstance: void 0,
-    maskInverted: false
-  };
-  class MaskExtension extends LayerExtension {
-    initializeState() {
-      var _a2;
-      (_a2 = this.context.deck) == null ? void 0 : _a2._addDefaultEffect(new MaskEffect());
-    }
-    getShaders() {
-      let maskByInstance = "instancePositions" in this.getAttributeManager().attributes;
-      if (this.props.maskByInstance !== void 0) {
-        maskByInstance = Boolean(this.props.maskByInstance);
-      }
-      this.state.maskByInstance = maskByInstance;
-      return {
-        modules: [
-          mask
-        ]
-      };
-    }
-    draw({ context, shaderModuleProps }) {
-      const maskProps = {};
-      maskProps.maskByInstance = Boolean(this.state.maskByInstance);
-      const { maskId, maskInverted } = this.props;
-      const { maskChannels } = shaderModuleProps.mask || {};
-      const { viewport: viewport2 } = context;
-      if (maskChannels && maskChannels[maskId]) {
-        const { index: index2, bounds, coordinateOrigin: fromCoordinateOrigin } = maskChannels[maskId];
-        let { coordinateSystem: fromCoordinateSystem } = maskChannels[maskId];
-        maskProps.enabled = true;
-        maskProps.channel = index2;
-        maskProps.inverted = maskInverted;
-        if (fromCoordinateSystem === COORDINATE_SYSTEM.DEFAULT) {
-          fromCoordinateSystem = viewport2.isGeospatial ? COORDINATE_SYSTEM.LNGLAT : COORDINATE_SYSTEM.CARTESIAN;
-        }
-        const opts = {
-          modelMatrix: null,
-          fromCoordinateOrigin,
-          fromCoordinateSystem
-        };
-        const bl2 = this.projectPosition([
-          bounds[0],
-          bounds[1],
-          0
-        ], opts);
-        const tr2 = this.projectPosition([
-          bounds[2],
-          bounds[3],
-          0
-        ], opts);
-        maskProps.bounds = [
-          bl2[0],
-          bl2[1],
-          tr2[0],
-          tr2[1]
-        ];
-      } else {
-        if (maskId) {
-          defaultLogger.warn(`Could not find a mask layer with id: ${maskId}`)();
-        }
-        maskProps.enabled = false;
-      }
-      this.setShaderModuleProps({
-        mask: maskProps
-      });
-    }
-  }
-  MaskExtension.defaultProps = defaultProps$a;
-  MaskExtension.extensionName = "MaskExtension";
+  const fs$6 = {};
   var uaParser = {
     exports: {}
   };
@@ -68941,179 +68122,6 @@ in vec2 mask_texCoords;
     if (device.type === "mobile" || device.type === "tablet") return true;
     return os.name === "Mac OS" && navigator.maxTouchPoints > 1;
   }
-  const IMPORT_DEFAULT_SEED_HEX = [
-    "0dabff",
-    "c3ff00",
-    "ff8b00",
-    "ff00c7",
-    "1e5cff"
-  ];
-  const IMPORT_DEFAULT_LOWER_LIMIT = 2 ** 5;
-  const IMPORT_DEFAULT_UPPER_LIMIT = 2 ** 14;
-  function defaultSourceContrastLimits(sourceDataTypeId) {
-    if (isUint8Dtype(sourceDataTypeId)) return [
-      0,
-      255
-    ];
-    return [
-      IMPORT_DEFAULT_LOWER_LIMIT,
-      IMPORT_DEFAULT_UPPER_LIMIT
-    ];
-  }
-  function looksLikeImportDefaultLimits(lower, upper) {
-    if (lower === IMPORT_DEFAULT_LOWER_LIMIT && upper === IMPORT_DEFAULT_UPPER_LIMIT) {
-      return true;
-    }
-    if (lower === 0 && upper === 65535) return true;
-    if (lower === 0 && upper === 255) return true;
-    return false;
-  }
-  function hexToRgb(hex) {
-    const n2 = Number.parseInt(hex.replace("#", ""), 16);
-    return {
-      r: n2 >> 16 & 255,
-      g: n2 >> 8 & 255,
-      b: n2 & 255
-    };
-  }
-  function rgbToHex$1(color2) {
-    return [
-      color2.r ?? 0,
-      color2.g ?? 0,
-      color2.b ?? 0
-    ].map((value) => value.toString(16).padStart(2, "0")).join("");
-  }
-  function looksLikeImportDefaultSeedColor(color2) {
-    return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex$1(color2));
-  }
-  const UNASSIGNED_STACK_COLOR = {
-    r: 160,
-    g: 160,
-    b: 160
-  };
-  function effectiveSourceColor(channel, allChannels) {
-    if (channel.color) return channel.color;
-    if (allChannels) {
-      const planar = planarRgbDisplayColor(channel, allChannels);
-      if (planar) return planar;
-    }
-    if (channel.samples === 3) {
-      return {
-        r: 204,
-        g: 0,
-        b: 255
-      };
-    }
-    return UNASSIGNED_STACK_COLOR;
-  }
-  function effectiveDisplayColor(channel, allChannels, groupRow) {
-    return planarRgbDisplayColor(channel, allChannels) ?? (groupRow == null ? void 0 : groupRow.color) ?? effectiveSourceColor(channel, allChannels);
-  }
-  function assignedDisplayHex(channel, allChannels, groupRow, rendering) {
-    if ((rendering == null ? void 0 : rendering.kind) === "color" && rendering.sourceChannelId === channel.id) {
-      return rgbToHex$1(rendering);
-    }
-    if (!channel.color && !(groupRow == null ? void 0 : groupRow.color) && !planarRgbDisplayColor(channel, allChannels)) {
-      return void 0;
-    }
-    return rgbToHex$1(effectiveDisplayColor(channel, allChannels, groupRow));
-  }
-  function effectiveSourceLimits(channel) {
-    if (channel.gmmContrastLimits) {
-      return [
-        channel.gmmContrastLimits.lower,
-        channel.gmmContrastLimits.upper
-      ];
-    }
-    const [defLo, defHi] = defaultSourceContrastLimits(channel.sourceDataTypeId);
-    return [
-      channel.lowerLimit ?? defLo,
-      channel.upperLimit ?? defHi
-    ];
-  }
-  function effectiveMaskVisualization(row2) {
-    return normalizeMaskVisualization(row2.maskVisualization);
-  }
-  function effectiveMaskVisualizationForSource(sc2, channelGroups, activeChannelGroupId) {
-    const groups = activeChannelGroupId ? [
-      channelGroups.find((g2) => g2.id === activeChannelGroupId),
-      ...channelGroups.filter((g2) => g2.id !== activeChannelGroupId)
-    ] : channelGroups;
-    for (const g2 of groups) {
-      if (!g2) continue;
-      const row2 = g2.channels.find((gc2) => gc2.channelId === sc2.id);
-      if (row2) return effectiveMaskVisualization(row2);
-    }
-    return effectiveMaskVisualization(sc2);
-  }
-  function seedMaskSourceChannelStyles(channels2) {
-    return channels2.map((sc2) => ({
-      ...sc2,
-      color: sc2.color ?? {
-        r: 136,
-        g: 136,
-        b: 136
-      },
-      lowerLimit: sc2.lowerLimit ?? IMPORT_DEFAULT_LOWER_LIMIT,
-      upperLimit: sc2.upperLimit ?? IMPORT_DEFAULT_UPPER_LIMIT,
-      ...isMaskChannel(sc2) ? {
-        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
-      } : {}
-    }));
-  }
-  function seedDefaultSourceChannelStyles(sourceChannels, palette) {
-    let paletteIndex = 0;
-    return sourceChannels.map((sc2) => {
-      const [defLo, defHi] = defaultSourceContrastLimits(sc2.sourceDataTypeId);
-      if (sc2.samples === 3) {
-        return {
-          ...sc2,
-          color: sc2.color ?? {
-            r: 204,
-            g: 0,
-            b: 255
-          },
-          lowerLimit: sc2.lowerLimit ?? 0,
-          upperLimit: sc2.upperLimit ?? 255
-        };
-      }
-      if (isMaskChannel(sc2)) {
-        return {
-          ...sc2,
-          color: sc2.color ?? {
-            r: 136,
-            g: 136,
-            b: 136
-          },
-          lowerLimit: sc2.lowerLimit ?? IMPORT_DEFAULT_LOWER_LIMIT,
-          upperLimit: sc2.upperLimit ?? IMPORT_DEFAULT_UPPER_LIMIT,
-          maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
-        };
-      }
-      const tint = sc2.color ?? planarRgbDisplayColor(sc2, sourceChannels);
-      if (tint) {
-        return {
-          ...sc2,
-          color: tint,
-          lowerLimit: sc2.lowerLimit ?? defLo,
-          upperLimit: sc2.upperLimit ?? defHi
-        };
-      }
-      const fromPalette2 = isImageChannel(sc2) && palette && paletteIndex < palette.length ? palette[paletteIndex++] : void 0;
-      return {
-        ...sc2,
-        ...fromPalette2 ? {
-          color: {
-            r: fromPalette2.r,
-            g: fromPalette2.g,
-            b: fromPalette2.b
-          }
-        } : {},
-        lowerLimit: sc2.lowerLimit ?? defLo,
-        upperLimit: sc2.upperLimit ?? defHi
-      };
-    });
-  }
   const VIV_TILE_MAX_CACHE_BYTE_SIZE = isMobileDevice() ? 0 : 512 * 1024 * 1024;
   function rasterTileByteLength(data2) {
     if (data2 == null) return 0;
@@ -69179,23 +68187,23 @@ in vec2 mask_texCoords;
   }
   const deckUpdateTileStates = ImageTileset2D.prototype.updateTileStates;
   PlaceholderTileset2D.prototype.updateTileStates = function() {
-    const tiles = Array.from(this._cache.values());
-    const before = tiles.map((tile) => tile.isVisible);
+    const tiles2 = Array.from(this._cache.values());
+    const before = tiles2.map((tile) => tile.isVisible);
     deckUpdateTileStates.call(this);
     let fineZ = Number.NEGATIVE_INFINITY;
-    for (const tile of tiles) {
+    for (const tile of tiles2) {
       if (tile.isSelected) fineZ = Math.max(fineZ, tile.index.z);
     }
     const isPlaceholder = (tile) => tile.isSelected && tile.index.z < fineZ;
     const needed = /* @__PURE__ */ new Set();
-    for (const tile of tiles) {
+    for (const tile of tiles2) {
       if (!tile.isSelected || tile.isLoaded || isPlaceholder(tile)) continue;
       for (let up = tile.parent; up; up = up.parent) needed.add(up);
     }
-    for (const tile of tiles) {
+    for (const tile of tiles2) {
       if (isPlaceholder(tile) && !needed.has(tile)) tile.isVisible = false;
     }
-    return tiles.some((tile, i2) => tile.isVisible !== before[i2]);
+    return tiles2.some((tile, i2) => tile.isVisible !== before[i2]);
   };
   const TILE_CACHE_PROPS = {
     maxCacheByteSize: VIV_TILE_MAX_CACHE_BYTE_SIZE,
@@ -69289,8 +68297,7 @@ in vec2 mask_texCoords;
         activeGroup,
         channelGroups,
         stackVisibilities: filled.channelVisibilities,
-        groupRowVisibilities: filled.channelGroupRowVisibilities,
-        hasVisibilityMap: true
+        groupRowVisibilities: filled.channelGroupRowVisibilities
       });
       if (composited.length > MAX_VIV_INTENSITY_CHANNELS && false) ;
       const layers = composited.slice(0, MAX_VIV_INTENSITY_CHANNELS);
@@ -69483,9 +68490,9 @@ in vec2 mask_texCoords;
     const { pixelWidth, pixelHeight } = frame2;
     const umPerPixelX = o2.umPerPixel ?? frame2.umPerPixelX;
     const umPerPixelY = o2.umPerPixel ?? frame2.umPerPixelY;
-    const cx = pixelWidth / 2;
+    const cx2 = pixelWidth / 2;
     const cy = pixelHeight / 2;
-    const ux = cx * umPerPixelX;
+    const ux = cx2 * umPerPixelX;
     const uy = cy * umPerPixelY;
     return new Matrix4().translate([
       o2.translateX,
@@ -69508,7 +68515,7 @@ in vec2 mask_texCoords;
       umPerPixelY,
       1
     ]).translate([
-      cx,
+      cx2,
       cy,
       0
     ]).rotateZ(o2.rotationDegrees * Math.PI / 180).scale([
@@ -69516,7 +68523,7 @@ in vec2 mask_texCoords;
       o2.flipVertical ? -1 : 1,
       1
     ]).translate([
-      -cx,
+      -cx2,
       -cy,
       0
     ]);
@@ -69569,12 +68576,12 @@ in vec2 mask_texCoords;
     };
   }
   const SEGMENTS_PER_CIRCLE = 32;
-  function makeCircle(cx, cy, radiusWorld, segments = SEGMENTS_PER_CIRCLE) {
+  function makeCircle(cx2, cy, radiusWorld, segments = SEGMENTS_PER_CIRCLE) {
     const points = [];
     for (let i2 = 0; i2 <= segments; i2++) {
       const angle2 = i2 / segments * 2 * Math.PI;
       points.push([
-        cx + radiusWorld * Math.cos(angle2),
+        cx2 + radiusWorld * Math.cos(angle2),
         cy + radiusWorld * Math.sin(angle2)
       ]);
     }
@@ -69967,11 +68974,11 @@ in vec2 mask_texCoords;
   const C2 = vec(12);
   const D$1 = vec(16);
   const u$4 = vec(4);
-  function orient2dadapt(ax, ay, bx, by, cx, cy, detsum) {
+  function orient2dadapt(ax, ay, bx, by, cx2, cy, detsum) {
     let acxtail, acytail, bcxtail, bcytail;
     let bvirt, c2, ahi, alo, bhi, blo, _i2, _j, _0, s1, s0, t1, t0, u3;
-    const acx = ax - cx;
-    const bcx = bx - cx;
+    const acx = ax - cx2;
+    const bcx = bx - cx2;
     const acy = ay - cy;
     const bcy = by - cy;
     s1 = acx * bcy;
@@ -70009,9 +69016,9 @@ in vec2 mask_texCoords;
       return det;
     }
     bvirt = ax - acx;
-    acxtail = ax - (acx + bvirt) + (bvirt - cx);
+    acxtail = ax - (acx + bvirt) + (bvirt - cx2);
     bvirt = bx - bcx;
-    bcxtail = bx - (bcx + bvirt) + (bvirt - cx);
+    bcxtail = bx - (bcx + bvirt) + (bvirt - cx2);
     bvirt = ay - acy;
     acytail = ay - (acy + bvirt) + (bvirt - cy);
     bvirt = by - bcy;
@@ -70114,13 +69121,13 @@ in vec2 mask_texCoords;
     const Dlen = sum$1(C2len, C2, 4, u$4, D$1);
     return D$1[Dlen - 1];
   }
-  function orient2d(ax, ay, bx, by, cx, cy) {
-    const detleft = (ay - cy) * (bx - cx);
-    const detright = (ax - cx) * (by - cy);
+  function orient2d(ax, ay, bx, by, cx2, cy) {
+    const detleft = (ay - cy) * (bx - cx2);
+    const detright = (ax - cx2) * (by - cy);
     const det = detleft - detright;
     const detsum = Math.abs(detleft + detright);
     if (Math.abs(det) >= ccwerrboundA * detsum) return det;
-    return -orient2dadapt(ax, ay, bx, by, cx, cy, detsum);
+    return -orient2dadapt(ax, ay, bx, by, cx2, cy, detsum);
   }
   var define_process_env_default = {};
   const isInBbox = (bbox, point2) => {
@@ -71329,6 +70336,122 @@ in vec2 mask_texCoords;
       ]
     ];
   }
+  function mapShapePoints(shape, f2) {
+    if ("polygon" in shape) return {
+      ...shape,
+      polygon: shape.polygon.map(f2)
+    };
+    return {
+      ...shape,
+      position: f2(shape.position)
+    };
+  }
+  const rectangleToPolygon = (start, end) => {
+    const [startX, startY] = start;
+    const [endX, endY] = end;
+    const minX = Math.min(startX, endX);
+    const maxX = Math.max(startX, endX);
+    const minY = Math.min(startY, endY);
+    const maxY = Math.max(startY, endY);
+    return [
+      [
+        minX,
+        minY
+      ],
+      [
+        maxX,
+        minY
+      ],
+      [
+        maxX,
+        maxY
+      ],
+      [
+        minX,
+        maxY
+      ],
+      [
+        minX,
+        minY
+      ]
+    ];
+  };
+  const ellipseToPolygon$1 = (start, end, segments = 64) => {
+    const [startX, startY] = start;
+    const [endX, endY] = end;
+    const centerX = (startX + endX) / 2;
+    const centerY = (startY + endY) / 2;
+    const radiusX = Math.abs(endX - startX) / 2;
+    const radiusY = Math.abs(endY - startY) / 2;
+    const points = [];
+    for (let i2 = 0; i2 <= segments; i2++) {
+      const angle2 = i2 / segments * 2 * Math.PI;
+      const x2 = centerX + radiusX * Math.cos(angle2);
+      const y2 = centerY + radiusY * Math.sin(angle2);
+      points.push([
+        x2,
+        y2
+      ]);
+    }
+    return points;
+  };
+  const lineToPolygon = (start, end, lineWidth = 3) => {
+    const [startX, startY] = start;
+    const [endX, endY] = end;
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const length2 = Math.sqrt(dx * dx + dy * dy);
+    if (length2 === 0) {
+      const halfWidth2 = lineWidth / 2;
+      return [
+        [
+          startX - halfWidth2,
+          startY - halfWidth2
+        ],
+        [
+          startX + halfWidth2,
+          startY - halfWidth2
+        ],
+        [
+          startX + halfWidth2,
+          startY + halfWidth2
+        ],
+        [
+          startX - halfWidth2,
+          startY + halfWidth2
+        ],
+        [
+          startX - halfWidth2,
+          startY - halfWidth2
+        ]
+      ];
+    }
+    const nx = -dy / length2;
+    const ny = dx / length2;
+    const halfWidth = lineWidth / 2;
+    return [
+      [
+        startX + nx * halfWidth,
+        startY + ny * halfWidth
+      ],
+      [
+        endX + nx * halfWidth,
+        endY + ny * halfWidth
+      ],
+      [
+        endX - nx * halfWidth,
+        endY - ny * halfWidth
+      ],
+      [
+        startX - nx * halfWidth,
+        startY - ny * halfWidth
+      ],
+      [
+        startX + nx * halfWidth,
+        startY + ny * halfWidth
+      ]
+    ];
+  };
   function mergeShapesAfterWaypointImport(state, newShapes, clearExisting) {
     const existingShapes = clearExisting ? state.shapes.filter((s2) => {
       var _a2;
@@ -73730,7 +72853,7 @@ in vec2 mask_texCoords;
           }) && (e4.core = n3.core.table(t4), n3[t4] instanceof n3.Table) && (n3[t4].core = e4.core);
         });
       }
-      function on(o3, e3, t3, i3) {
+      function on2(o3, e3, t3, i3) {
         t3.forEach(function(n3) {
           var r3 = i3[n3];
           e3.forEach(function(e4) {
@@ -73789,7 +72912,7 @@ in vec2 mask_texCoords;
                   t5[e7] = o4[e7];
                 }), an(s4, [
                   s4.Transaction.prototype
-                ]), on(s4, [
+                ]), on2(s4, [
                   s4.Transaction.prototype
                 ], O2(t5), t5), l3.schema = t5, (n4 = ue2(a4)) && nt(), e6 = K2.follow(function() {
                   var e7;
@@ -73803,7 +72926,7 @@ in vec2 mask_texCoords;
                   return null == t5[e7] && n4.db.deleteObjectStore(e7);
                 }), an(s4, [
                   s4.Transaction.prototype
-                ]), on(s4, [
+                ]), on2(s4, [
                   s4.Transaction.prototype
                 ], s4._storeNames, s4._dbSchema), l3.schema = s4._dbSchema;
               }), t4.push(function(e6) {
@@ -73949,7 +73072,7 @@ in vec2 mask_texCoords;
           t3._allTables,
           t3,
           t3.Transaction.prototype
-        ]), on(t3, [
+        ]), on2(t3, [
           t3._allTables,
           t3,
           t3.Transaction.prototype,
@@ -74216,7 +73339,7 @@ in vec2 mask_texCoords;
               var e4, t4, n5, r4, o4, i3, a3 = h3.idbdb = f3.result, u3 = W2(a3.objectStoreNames);
               if (0 < u3.length) try {
                 var s3 = a3.transaction(1 === (o4 = u3).length ? o4[0] : o4, "readonly");
-                if (d3.autoSchema) i3 = a3, r4 = s3, (n5 = h3).verno = i3.version / 10, r4 = n5._dbSchema = pn(0, i3, r4), n5._storeNames = W2(i3.objectStoreNames, 0), on(n5, [
+                if (d3.autoSchema) i3 = a3, r4 = s3, (n5 = h3).verno = i3.version / 10, r4 = n5._dbSchema = pn(0, i3, r4), n5._storeNames = W2(i3.objectStoreNames, 0), on2(n5, [
                   n5._allTables
                 ], O2(r4), r4);
                 else if (yn(h3, h3._dbSchema, s3), t4 = s3, ((t4 = ln(pn(0, (e4 = h3).idbdb, t4), e4._dbSchema)).add.length || t4.change.some(function(e5) {
@@ -76451,11 +75574,11 @@ in vec2 mask_texCoords;
     __defNormalProp$1(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
     return value;
   };
-  function expandLine(line, numChannels, numPlanes = 1) {
-    if (line.includes(VIV_CHANNEL_INDEX_PLACEHOLDER)) {
+  function expandLine(line2, numChannels, numPlanes = 1) {
+    if (line2.includes(VIV_CHANNEL_INDEX_PLACEHOLDER)) {
       let str2 = "";
       for (let i2 = 0; i2 < numChannels; i2++) {
-        str2 += `${line.replaceAll(VIV_CHANNEL_INDEX_PLACEHOLDER, i2.toString())}
+        str2 += `${line2.replaceAll(VIV_CHANNEL_INDEX_PLACEHOLDER, i2.toString())}
 `;
       }
       if (str2.endsWith(",\n")) {
@@ -76464,10 +75587,10 @@ in vec2 mask_texCoords;
       }
       return str2;
     }
-    if (line.includes(VIV_PLANE_INDEX_PLACEHOLDER)) {
+    if (line2.includes(VIV_PLANE_INDEX_PLACEHOLDER)) {
       let str2 = "";
       for (let i2 = 0; i2 < numPlanes; i2++) {
-        str2 += `${line.replaceAll(VIV_PLANE_INDEX_PLACEHOLDER, i2.toString())}
+        str2 += `${line2.replaceAll(VIV_PLANE_INDEX_PLACEHOLDER, i2.toString())}
 `;
       }
       if (str2.endsWith(",\n")) {
@@ -76476,10 +75599,10 @@ in vec2 mask_texCoords;
       }
       return str2;
     }
-    return line;
+    return line2;
   }
   function processGLSLShader(shader, numChannels, numPlanes = 1) {
-    return shader.split("\n").map((line) => expandLine(line, numChannels, numPlanes)).join("\n");
+    return shader.split("\n").map((line2) => expandLine(line2, numChannels, numPlanes)).join("\n");
   }
   function expandShaderModule(module, numChannels, numPlanes = 1) {
     if (numChannels < 1) {
@@ -78887,9 +78010,9 @@ vec4 colormap(float intensity, float opacity) {
         let openings = 1;
         let closings = 0;
         while ((relativeEnd = indexOfMatchEnd(afterStart, "[ /]" + tagName + ">", startIndex2)) !== -1) {
-          const clip = afterStart.substring(startIndex2, relativeEnd + 1);
-          openings += countSubstring(clip, "<" + tagName + "[ \n	>]");
-          closings += countSubstring(clip, "</" + tagName + ">");
+          const clip2 = afterStart.substring(startIndex2, relativeEnd + 1);
+          openings += countSubstring(clip2, "<" + tagName + "[ \n	>]");
+          closings += countSubstring(clip2, "</" + tagName + ">");
           if (closings >= openings) break;
           startIndex2 = relativeEnd;
         }
@@ -79263,26 +78386,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CvZF-AI-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DJ04UZ--.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DV7NNV4K.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-BkBpCLgp.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CDg04k13.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DADzOHrH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CCfDFONo.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DPHfiPTc.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CaoKGUVm.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DuL279xe.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-Bn7v4080.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BYalVoea.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-D3Sb-3ox.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd--yOJkiiQ.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-WoRxRoOm.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-JFcf0RlE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -79294,8 +78417,8 @@ vec4 colormap(float intensity, float opacity) {
       for (let y2 = 0; y2 < outHeight; ++y2) {
         const cy = Math.min(Math.round(relY * y2), inHeight - 1);
         for (let x2 = 0; x2 < outWidth; ++x2) {
-          const cx = Math.min(Math.round(relX * x2), inWidth - 1);
-          const value = array[cy * inWidth + cx];
+          const cx2 = Math.min(Math.round(relX * x2), inWidth - 1);
+          const value = array[cy * inWidth + cx2];
           newArray[y2 * outWidth + x2] = value;
         }
       }
@@ -79348,9 +78471,9 @@ vec4 colormap(float intensity, float opacity) {
     for (let y2 = 0; y2 < outHeight; ++y2) {
       const cy = Math.min(Math.round(relY * y2), inHeight - 1);
       for (let x2 = 0; x2 < outWidth; ++x2) {
-        const cx = Math.min(Math.round(relX * x2), inWidth - 1);
+        const cx2 = Math.min(Math.round(relX * x2), inWidth - 1);
         for (let i2 = 0; i2 < samples; ++i2) {
-          const value = valueArray[cy * inWidth * samples + cx * samples + i2];
+          const value = valueArray[cy * inWidth * samples + cx2 * samples + i2];
           newArray[y2 * outWidth * samples + x2 * samples + i2] = value;
         }
       }
@@ -79599,7 +78722,7 @@ vec4 colormap(float intensity, float opacity) {
       const numTilesPerRow = Math.ceil(this.getWidth() / this.getTileWidth());
       const numTilesPerCol = Math.ceil(this.getHeight() / this.getTileHeight());
       let index2;
-      const { tiles } = this;
+      const { tiles: tiles2 } = this;
       if (this.planarConfiguration === 1) {
         index2 = y2 * numTilesPerRow + x2;
       } else if (this.planarConfiguration === 2) {
@@ -79634,7 +78757,7 @@ vec4 colormap(float intensity, float opacity) {
         }
       ], signal))[0];
       let request2;
-      if (tiles === null || !tiles[index2]) {
+      if (tiles2 === null || !tiles2[index2]) {
         request2 = (async () => {
           let data2 = await poolOrDecoder.decode(this.fileDirectory, slice);
           const sampleFormat = this.getSampleFormat();
@@ -79644,11 +78767,11 @@ vec4 colormap(float intensity, float opacity) {
           }
           return data2;
         })();
-        if (tiles !== null) {
-          tiles[index2] = request2;
+        if (tiles2 !== null) {
+          tiles2[index2] = request2;
         }
       } else {
-        request2 = tiles[index2];
+        request2 = tiles2[index2];
       }
       return {
         x: x2,
@@ -80237,8 +79360,8 @@ vec4 colormap(float intensity, float opacity) {
     return obj;
   }
   function parseHeaders(text2) {
-    const items = text2.split("\r\n").map((line) => {
-      const kv = line.split(":").map((str2) => str2.trim());
+    const items = text2.split("\r\n").map((line2) => {
+      const kv = line2.split(":").map((str2) => str2.trim());
       kv[0] = kv[0].toLowerCase();
       return kv;
     });
@@ -80707,10 +79830,10 @@ vec4 colormap(float intensity, float opacity) {
     }
     fetchBlocks(signal) {
       if (this.blockIdsToFetch.size > 0) {
-        const groups = this.groupBlocks(this.blockIdsToFetch);
-        const groupRequests = this.source.fetch(groups, signal);
-        for (let groupIndex = 0; groupIndex < groups.length; ++groupIndex) {
-          const group2 = groups[groupIndex];
+        const groups2 = this.groupBlocks(this.blockIdsToFetch);
+        const groupRequests = this.source.fetch(groups2, signal);
+        for (let groupIndex = 0; groupIndex < groups2.length; ++groupIndex) {
+          const group2 = groups2[groupIndex];
           for (const blockId of group2.blockIds) {
             this.blockRequests.set(blockId, (async () => {
               try {
@@ -80746,21 +79869,21 @@ vec4 colormap(float intensity, float opacity) {
       }
       let current = [];
       let lastBlockId = null;
-      const groups = [];
+      const groups2 = [];
       for (const blockId of sortedBlockIds) {
         if (lastBlockId === null || lastBlockId + 1 === blockId) {
           current.push(blockId);
           lastBlockId = blockId;
         } else {
-          groups.push(new BlockGroup(current[0] * this.blockSize, current.length * this.blockSize, current));
+          groups2.push(new BlockGroup(current[0] * this.blockSize, current.length * this.blockSize, current));
           current = [
             blockId
           ];
           lastBlockId = blockId;
         }
       }
-      groups.push(new BlockGroup(current[0] * this.blockSize, current.length * this.blockSize, current));
-      return groups;
+      groups2.push(new BlockGroup(current[0] * this.blockSize, current.length * this.blockSize, current));
+      return groups2;
     }
     readSliceData(slices, blocks) {
       return slices.map((slice) => {
@@ -80913,8 +80036,8 @@ vec4 colormap(float intensity, float opacity) {
   class HttpClient extends BaseClient {
     constructor(url) {
       super(url);
-      this.parsedUrl = fs$7.parse(this.url);
-      this.httpApi = this.parsedUrl.protocol === "http:" ? fs$7 : fs$7;
+      this.parsedUrl = fs$6.parse(this.url);
+      this.httpApi = this.parsedUrl.protocol === "http:" ? fs$6 : fs$6;
     }
     constructRequest(headers, signal) {
       return new Promise((resolve, reject) => {
@@ -81105,7 +80228,7 @@ vec4 colormap(float intensity, float opacity) {
   }
   function closeAsync(fd2) {
     return new Promise((resolve, reject) => {
-      fs$7.close(fd2, (err2) => {
+      fs$6.close(fd2, (err2) => {
         if (err2) {
           reject(err2);
         } else {
@@ -81116,7 +80239,7 @@ vec4 colormap(float intensity, float opacity) {
   }
   function openAsync(path2, flags, mode = void 0) {
     return new Promise((resolve, reject) => {
-      fs$7.open(path2, flags, mode, (err2, fd2) => {
+      fs$6.open(path2, flags, mode, (err2, fd2) => {
         if (err2) {
           reject(err2);
         } else {
@@ -81127,7 +80250,7 @@ vec4 colormap(float intensity, float opacity) {
   }
   function readAsync(...args) {
     return new Promise((resolve, reject) => {
-      fs$7.read(...args, (err2, bytesRead, buffer2) => {
+      fs$6.read(...args, (err2, bytesRead, buffer2) => {
         if (err2) {
           reject(err2);
         } else {
@@ -81596,7 +80719,7 @@ vec4 colormap(float intensity, float opacity) {
         }
         const fullString = getValues(slice, fieldTypes.ASCII, metadataSize, offset);
         this.ghostValues = {};
-        fullString.split("\n").filter((line) => line.length > 0).map((line) => line.split("=")).forEach(([key2, value]) => {
+        fullString.split("\n").filter((line2) => line2.length > 0).map((line2) => line2.split("=")).forEach(([key2, value]) => {
           this.ghostValues[key2] = value;
         });
       }
@@ -83936,8 +83059,8 @@ void main(void) {
       const { extensions } = this.props;
       return extensions == null ? void 0 : extensions.some((e2) => {
         const shaders = e2.getShaders.call(this, e2);
-        const { inject: inject2 = {}, modules = [] } = shaders;
-        const definesInjection = inject2[hookName];
+        const { inject = {}, modules = [] } = shaders;
+        const definesInjection = inject[hookName];
         const moduleDefinesInjection = modules.some((m2) => m2 == null ? void 0 : m2.inject[hookName]);
         return definesInjection || moduleDefinesInjection;
       });
@@ -84557,11 +83680,11 @@ void main(void) {
           return loader[resolution].getTile(config2);
         };
         try {
-          const tiles = await Promise.all(selections.map(getTile));
+          const tiles2 = await Promise.all(selections.map(getTile));
           const tile = {
-            data: tiles.map((d2) => d2.data),
-            width: tiles[0].width,
-            height: tiles[0].height
+            data: tiles2.map((d2) => d2.data),
+            width: tiles2[0].width,
+            height: tiles2[0].height
           };
           if (isInterleaved(loader[resolution].shape)) {
             tile.data = tile.data[0];
@@ -85353,8 +84476,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return extensions == null ? void 0 : extensions.some((e2) => {
         const shaders = e2.getShaders.call(this, e2);
         if (shaders) {
-          const { inject: inject2 = {}, modules = [] } = shaders;
-          const definesInjection = inject2[hookName];
+          const { inject = {}, modules = [] } = shaders;
+          const definesInjection = inject[hookName];
           const moduleDefinesInjection = modules.some((m2) => {
             var _a2;
             return (_a2 = m2 == null ? void 0 : m2.inject) == null ? void 0 : _a2[hookName];
@@ -87740,7 +86863,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!isTiffPyramided(baseImage) && !isTiffTiled(baseImage)) {
       const maxTextureSize = queryMaxTextureSize();
       if (width > maxTextureSize || height > maxTextureSize) {
-        throw new Error(`This mask is not tiled or pyramided and is too large for the GPU (${width}\xD7${height}; max texture ${maxTextureSize}). Export it as a tiled OME-TIFF pyramid and import again.`);
+        throw new Error(`Couldn't open this mask. It isn't tiled and is too large for the GPU (${width}\xD7${height}; max texture ${maxTextureSize}). Save it as a tiled OME-TIFF pyramid and import it again.`);
       }
     }
     const dtype = dtypeFromTiffDirectory(fd2);
@@ -88601,7 +87724,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       channels: channels2,
       contentRole: previous2.contentRole ?? incoming.contentRole,
       rgbDisplay: previous2.rgbDisplay ?? incoming.rgbDisplay,
-      opacity: clampImageOpacity(previous2.opacity)
+      opacity: clampImageOpacity(previous2.opacity),
+      label: previous2.label
     };
   }
   function replaceImageRowInDocument(images, oldImageId, replacement) {
@@ -88665,6 +87789,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function uniqueImageDisplayLabels(images) {
     const rows2 = images.map((im) => {
+      var _a2;
+      const given = (_a2 = im.label) == null ? void 0 : _a2.trim();
+      if (given) return {
+        id: im.id,
+        base: given
+      };
       const trimmed = (im.basename ?? "").trim();
       const base2 = trimmed ? trimmed.replace(/\.ome\.tiff?$/i, "").replace(/\.tiff?$/i, "") || "Image" : "Image";
       return {
@@ -88704,20 +87834,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         name: candidate
       };
     });
-  }
-  function applySourceChannelRange(images, sourceChannelId, lower, upper) {
-    return images.map((im) => ({
-      ...im,
-      channels: im.channels.map((ch2) => ch2.id === sourceChannelId ? {
-        ...ch2,
-        lowerLimit: lower,
-        upperLimit: upper,
-        gmmContrastLimits: {
-          lower,
-          upper
-        }
-      } : ch2)
-    }));
   }
   function patchSourceChannelOnImages(images, sourceChannelId, patch2) {
     return images.map((im) => ({
@@ -89471,7 +88587,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const imageHeight = typeof raw2.imageHeight === "number" ? raw2.imageHeight : 0;
     const hasNewNested = Array.isArray(raw2.images) && raw2.images.some((im) => im && Array.isArray(im.channels) && im.channels.length > 0);
     if (Array.isArray(raw2.waypoints) && Array.isArray(raw2.shapes) && (Array.isArray(raw2.groups) || Array.isArray(raw2.channelGroups)) && Array.isArray(raw2.sourceChannels) && !hasNewNested) {
-      const sourceChannels = raw2.sourceChannels;
+      const sourceChannels2 = raw2.sourceChannels;
       let images = Array.isArray(raw2.images) ? raw2.images.map((im) => ({
         id: im.id ?? im.uuid ?? crypto.randomUUID(),
         sizeX: im.sizeX,
@@ -89486,7 +88602,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       for (const im of images) {
         imageByLegacyId.set(im.id, im);
       }
-      for (const sc2 of sourceChannels) {
+      for (const sc2 of sourceChannels2) {
         const imgId = sc2.sourceImageId;
         let im = imageByLegacyId.get(imgId);
         if (!im) {
@@ -89797,18 +88913,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return validateDocumentRelations(parsed);
   }
   const SETTINGS_ACTIVE_STORY_KEY = "activeStoryId";
-  const UNTITLED = "Untitled Story";
+  const UNTITLED_STORY = "Untitled story";
   function nowIso() {
     return (/* @__PURE__ */ new Date()).toISOString();
   }
   function isBlankOrUntitledStoryTitle(title7) {
     const t2 = (title7 == null ? void 0 : title7.trim()) ?? "";
-    return t2.length === 0 || t2.toLowerCase() === UNTITLED.toLowerCase();
+    return t2.length === 0 || t2.toLowerCase() === UNTITLED_STORY.toLowerCase();
   }
   function deriveTitle(data2) {
     var _a2, _b2;
     const t2 = (_b2 = (_a2 = data2.metadata) == null ? void 0 : _a2.title) == null ? void 0 : _b2.trim();
-    return t2 && t2.length > 0 ? t2 : UNTITLED;
+    return t2 && t2.length > 0 ? t2 : UNTITLED_STORY;
   }
   function deriveThumbnail(data2) {
     for (const w2 of data2.waypoints) {
@@ -90130,7 +89246,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (current !== id2) return;
       const summaries = await listStorySummaries();
       if (summaries.length === 0) {
-        const rec2 = await createStoryRecord("Untitled Story");
+        const rec2 = await createStoryRecord(UNTITLED_STORY);
         await setActiveStoryId(rec2.id);
         set2({
           activeStoryId: rec2.id,
@@ -90270,8 +89386,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       data: new Uint8Array(w2 * h2)
     };
   }
-  function paintCircleOnMaskScreen(mask2, sx, sy, radiusPx) {
-    const { width, height, data: data2 } = mask2;
+  function paintCircleOnMaskScreen(mask, sx, sy, radiusPx) {
+    const { width, height, data: data2 } = mask;
     if (width <= 0 || height <= 0) return;
     const mx = Math.round(Math.max(0, Math.min(width - 1, sx)));
     const my = Math.round(Math.max(0, Math.min(height - 1, sy)));
@@ -90297,9 +89413,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const apy = py - ay;
     const denom = abx * abx + aby * aby;
     const t2 = denom === 0 ? 0 : Math.max(0, Math.min(1, (apx * abx + apy * aby) / denom));
-    const cx = ax + t2 * abx;
+    const cx2 = ax + t2 * abx;
     const cy = ay + t2 * aby;
-    return Math.hypot(px - cx, py - cy);
+    return Math.hypot(px - cx2, py - cy);
   }
   function simplifyRdpOpen(points, epsilon2) {
     if (points.length <= 2) return points;
@@ -90452,8 +89568,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       a2
     ]);
   }
-  function maskToLoops(mask2) {
-    const { width: w2, height: h2, data: data2 } = mask2;
+  function maskToLoops(mask) {
+    const { width: w2, height: h2, data: data2 } = mask;
     if (w2 < 2 || h2 < 2) return [];
     const adj = /* @__PURE__ */ new Map();
     const pt = (x2, y2) => ikey(x2, y2);
@@ -90666,8 +89782,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       top2 + y2 / maskHeight * dy
     ]);
   }
-  function maskToViewportPolygon(mask2, bounds) {
-    const { width, height, data: data2 } = mask2;
+  function maskToViewportPolygon(mask, bounds) {
+    const { width, height, data: data2 } = mask;
     if (!width || !height) return null;
     const [left, bottom, right, top2] = bounds;
     const dx = right - left;
@@ -90732,12 +89848,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const simplified = simplifyClosedPolygon(hull, epsilonWorld);
     return simplified && simplified.length >= 3 ? simplified : hull;
   }
-  function computeBrushPolygon(strokePoints, precomputedHull, mask2, brushRadiusPx, viewportZoom, brushViewBounds) {
+  function computeBrushPolygon(strokePoints, precomputedHull, mask, brushRadiusPx, viewportZoom, brushViewBounds) {
     if (precomputedHull && precomputedHull.length >= 3) {
       return precomputedHull;
     }
-    if (mask2 && brushViewBounds) {
-      const fromMask = maskToViewportPolygon(mask2, brushViewBounds);
+    if (mask && brushViewBounds) {
+      const fromMask = maskToViewportPolygon(mask, brushViewBounds);
       if (fromMask && fromMask.length >= 3) {
         return fromMask;
       }
@@ -90759,8 +89875,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     const state = get2();
     const authoring = state.authoringWaypointShapesIndex;
-    const active = state.activeStoryIndex;
-    const resolved = authoring !== null ? authoring : active !== null ? active : null;
+    const active2 = state.activeStoryIndex;
+    const resolved = authoring !== null ? authoring : active2 !== null ? active2 : null;
     if (resolved === null) {
       return;
     }
@@ -90811,12 +89927,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     selectedShapeId: null,
     brushEditTargetId: null,
     brushEditMode: null,
-    imageSelectionMask: null,
     activeStoryIndex: null,
     waypointAuthoring: /* @__PURE__ */ new Map(),
     authoringWaypointShapesIndex: null,
     openWaypointId: null,
     activeChannelGroupId: null,
+    channelGroupCleared: false,
     channelRendering: null,
     imageOrientationPreview: null,
     imageOpacityPreview: null,
@@ -91094,11 +90210,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
     },
     resetStoryViewerSession: () => {
-      const vis = {
-        ...get2().channelVisibilities
-      };
-      delete vis[SELECTION_MASK_CHANNEL_KEY];
       set2({
+        channelGroupCleared: false,
         shapes: [],
         shapeGroups: [],
         hiddenShapeIds: /* @__PURE__ */ new Set(),
@@ -91108,8 +90221,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         brushMask: null,
         brushMaskVersion: 0,
         brushLastScreenCoord: null,
-        imageSelectionMask: null,
-        channelVisibilities: vis,
         hiddenLegendClasses: {},
         activeStoryIndex: null,
         waypointAuthoring: /* @__PURE__ */ new Map(),
@@ -91404,97 +90515,30 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         brushMaskVersion: 0
       });
     },
-    setImageSelectionMaskFromShape: (shape) => {
-      var _a2;
-      const frame2 = referenceWorldFrameForActions(get2);
-      if (frame2.worldWidth <= 0 || frame2.worldHeight <= 0) return false;
-      const ring = polygonRingFromShape(shape);
-      if (!ring) return false;
-      const mask2 = rasterizePolygonToImageMask(ring, frame2.worldWidth, frame2.worldHeight, {
-        sourceShapeId: shape.id,
-        sourceShapeLabel: (_a2 = shape.metadata) == null ? void 0 : _a2.label
-      });
-      if (!mask2) return false;
-      const vis = {
-        ...get2().channelVisibilities
-      };
-      vis[SELECTION_MASK_CHANNEL_KEY] = true;
-      set2({
-        imageSelectionMask: {
-          ...mask2,
-          maskVisualization: DEFAULT_MASK_VISUALIZATION
-        },
-        channelVisibilities: vis
-      });
-      return true;
-    },
-    setImageSelectionMaskVisualization: (viz) => {
-      const mask2 = get2().imageSelectionMask;
-      if (!mask2) return;
-      set2({
-        imageSelectionMask: {
-          ...mask2,
-          maskVisualization: viz
-        }
-      });
-    },
-    clearImageSelectionMask: () => {
-      const vis = {
-        ...get2().channelVisibilities
-      };
-      delete vis[SELECTION_MASK_CHANNEL_KEY];
-      set2({
-        imageSelectionMask: null,
-        channelVisibilities: vis
-      });
-    },
-    setImageSelectionMaskFromWaypoint: (shapeIds, preferredShapeIds) => {
-      if (shapeIds.length === 0) return false;
-      const docShapes = documentShapes(useDocumentStore.getState());
-      const viewerShapes = get2().shapes;
-      const tryIds = [
-        ...preferredShapeIds ?? [],
-        ...shapeIds.filter((id2) => !(preferredShapeIds == null ? void 0 : preferredShapeIds.includes(id2)))
-      ];
-      const frame2 = referenceWorldFrameForActions(get2);
-      const apply = get2().setImageSelectionMaskFromShape;
-      for (const id2 of tryIds) {
-        const live2 = viewerShapes.find((s2) => s2.id === id2);
-        if (live2 && apply(live2)) return true;
-        const persisted = docShapes.find((s2) => s2.id === id2);
-        if (persisted && apply(storyShapeToViewer(persisted, {
-          imageWidth: frame2.worldWidth,
-          imageHeight: frame2.worldHeight
-        }))) {
-          return true;
-        }
-      }
-      return false;
-    },
     brushPaintStart: (screenCoord) => {
       const state = get2();
       const { brushViewportWidth, brushViewportHeight, brushRadiusPx } = state;
       if (brushViewportWidth <= 0 || brushViewportHeight <= 0 || brushRadiusPx <= 0) return;
-      const mask2 = ensureBrushMaskViewport(brushViewportWidth, brushViewportHeight);
-      paintCircleOnMaskScreen(mask2, screenCoord[0], screenCoord[1], brushRadiusPx);
+      const mask = ensureBrushMaskViewport(brushViewportWidth, brushViewportHeight);
+      paintCircleOnMaskScreen(mask, screenCoord[0], screenCoord[1], brushRadiusPx);
       set2({
-        brushMask: mask2,
+        brushMask: mask,
         brushMaskVersion: 1,
         brushLastScreenCoord: screenCoord
       });
     },
     brushPaint: (screenCoord) => {
       const state = get2();
-      const mask2 = state.brushMask;
-      if (!mask2) return;
+      const mask = state.brushMask;
+      if (!mask) return;
       const { brushRadiusPx } = state;
       const [x2, y2] = screenCoord;
       const last2 = state.brushLastScreenCoord;
       if (!last2) {
-        paintCircleOnMaskScreen(mask2, x2, y2, brushRadiusPx);
+        paintCircleOnMaskScreen(mask, x2, y2, brushRadiusPx);
         set2({
           brushMask: {
-            ...mask2
+            ...mask
           },
           brushMaskVersion: state.brushMaskVersion + 1,
           brushLastScreenCoord: screenCoord
@@ -91506,7 +90550,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const dy = y2 - y1;
       const dist2 = Math.hypot(dx, dy);
       if (dist2 === 0) {
-        paintCircleOnMaskScreen(mask2, x2, y2, brushRadiusPx);
+        paintCircleOnMaskScreen(mask, x2, y2, brushRadiusPx);
       } else {
         const step = Math.max(1, brushRadiusPx * 0.5);
         const steps = Math.max(1, Math.ceil(dist2 / step));
@@ -91514,12 +90558,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           const t2 = i2 / steps;
           const sx = x1 + dx * t2;
           const sy = y1 + dy * t2;
-          paintCircleOnMaskScreen(mask2, sx, sy, brushRadiusPx);
+          paintCircleOnMaskScreen(mask, sx, sy, brushRadiusPx);
         }
       }
       set2({
         brushMask: {
-          ...mask2
+          ...mask
         },
         brushMaskVersion: state.brushMaskVersion + 1,
         brushLastScreenCoord: screenCoord
@@ -91527,13 +90571,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     },
     brushPaintEnd: () => {
       const state = get2();
-      const mask2 = state.brushMask;
+      const mask = state.brushMask;
       const bounds = state.brushViewBounds;
       let hull;
-      if (mask2 && bounds) {
-        const loops = maskToLoops(mask2);
-        const w2 = mask2.width;
-        const h2 = mask2.height;
+      if (mask && bounds) {
+        const loops = maskToLoops(mask);
+        const w2 = mask.width;
+        const h2 = mask.height;
         const pxToWorld = Math.max(Math.abs(bounds[2] - bounds[0]) / Math.max(1, w2), Math.abs(bounds[1] - bounds[3]) / Math.max(1, h2));
         const epsilonWorld = pxToWorld * 1;
         const outerLoops = [];
@@ -91734,8 +90778,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       });
     },
-    setAuthoringWaypointEditorOpen: (open) => {
-      if (open) {
+    setAuthoringWaypointEditorOpen: (open2) => {
+      if (open2) {
         set2({
           authoringWaypointEditorOpen: true
         });
@@ -92052,11 +91096,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
     },
     setChannelVisibilities: (vis) => {
-      const { images } = useDocumentStore.getState();
+      const { images, channelGroups } = useDocumentStore.getState();
       set2({
         channelVisibilities: applyStackVisibilities(flattenImageChannelsInDocumentOrder(images), vis, {
           kind: Object.keys(vis).length === 0 ? "fresh" : "sync"
-        })
+        }, channelGroups.length > 0)
       });
     },
     setChannelGroupRowVisibilities: (vis) => {
@@ -92191,22 +91235,30 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     },
     setActiveChannelGroup: (channelGroupId) => {
       set2({
-        activeChannelGroupId: channelGroupId
+        activeChannelGroupId: channelGroupId,
+        channelGroupCleared: false
+      });
+    },
+    clearActiveChannelGroup: () => {
+      set2({
+        activeChannelGroupId: null,
+        channelGroupCleared: true
       });
     },
     showOnlyChannelGroup: (channelGroupId) => {
       const doc = useDocumentStore.getState();
       const group2 = doc.channelGroups.find((g2) => g2.id === channelGroupId);
       if (!group2) return;
-      const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
+      const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
       const next2 = visibilitiesShowingOnlyGroup({
         group: group2,
         channelGroups: doc.channelGroups,
-        sourceChannels,
+        sourceChannels: sourceChannels2,
         stackVisibilities: get2().channelVisibilities
       });
       set2({
         activeChannelGroupId: group2.id,
+        channelGroupCleared: false,
         channelVisibilities: next2.channelVisibilities,
         channelGroupRowVisibilities: next2.channelGroupRowVisibilities
       });
@@ -92227,450 +91279,685 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }), {
     name: "appStore"
   }));
-  function syncAppStoreChannelMirrorsFromDocument() {
-    var _a2;
-    const doc = useDocumentStore.getState();
-    const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-    const groups = doc.channelGroups;
-    const groupNames = Object.fromEntries(groups.map(({ name: name2, id: id2 }) => [
-      id2,
-      name2
-    ]));
-    const app = useAppStore.getState();
-    const visibility = applyVisibilityTransition(sourceChannels, groups, app.channelVisibilities, app.channelGroupRowVisibilities, {
-      kind: "sync"
-    }, app.activeChannelGroupId);
-    const { channelVisibilities } = visibility;
-    delete channelVisibilities[SELECTION_MASK_CHANNEL_KEY];
-    const activeId = app.activeChannelGroupId;
-    const nextActiveId = activeId && groups.some((g2) => g2.id === activeId) ? activeId : ((_a2 = groups[0]) == null ? void 0 : _a2.id) ?? null;
-    useAppStore.setState({
-      groupNames,
-      channelVisibilities,
-      channelGroupRowVisibilities: visibility.channelGroupRowVisibilities,
-      activeChannelGroupId: nextActiveId
-    });
+  const DEFAULT_LUMINANCE = new Uint16Array([
+    60,
+    92
+  ]);
+  const PSUDO_INCLUDE_SPATIAL_CHANNEL_OVERLAP = false;
+  const PSUDO_MAX_ITERS = 2700;
+  const PSUDO_CONFUSION_BASELINE_SAMPLES = 32;
+  const PSUDO_NUM_RESTARTS = 18;
+  const CLASS_PALETTE_MAX_ITERS = 400;
+  const CLASS_PALETTE_CONFUSION_SAMPLES = 16;
+  const CLASS_PALETTE_RESTARTS = 3;
+  const PSUDO_CONTRAST_MIN = 0;
+  const PSUDO_CONTRAST_MAX = 65535;
+  function clampUint16(n2) {
+    return Math.max(0, Math.min(65535, Math.round(n2)));
   }
-  function syncAppStoreWaypointsFromDocument() {
-    const doc = useDocumentStore.getState();
-    const app = useAppStore.getState();
-    const waypoints = doc.waypoints;
-    const ids = new Set(waypoints.map((w2) => w2.id));
-    const waypointAuthoring = new Map(app.waypointAuthoring);
-    for (const id2 of waypointAuthoring.keys()) {
-      if (!ids.has(id2)) waypointAuthoring.delete(id2);
-    }
-    let activeStoryIndex = app.activeStoryIndex;
-    if (activeStoryIndex !== null && activeStoryIndex >= waypoints.length) {
-      activeStoryIndex = waypoints.length > 0 ? waypoints.length - 1 : null;
-    }
-    let authoringWaypointShapesIndex = app.authoringWaypointShapesIndex;
-    if (authoringWaypointShapesIndex !== null && authoringWaypointShapesIndex >= waypoints.length) {
-      authoringWaypointShapesIndex = waypoints.length > 0 ? waypoints.length - 1 : null;
-    }
-    useAppStore.setState({
-      waypointAuthoring,
-      activeStoryIndex,
-      authoringWaypointShapesIndex
-    });
-  }
-  function syncAppStoreShapesFromDocument() {
-    const doc = useDocumentStore.getState();
-    const app = useAppStore.getState();
-    const waypoints = doc.waypoints;
-    useAppStore.setState({
-      shapes: []
-    });
-    const idx = app.authoringWaypointShapesIndex ?? app.activeStoryIndex;
-    if (idx === null || idx < 0 || idx >= waypoints.length) return;
-    useAppStore.getState().importWaypointShapes(waypoints[idx], true);
-  }
-  function syncAppStoreFromDocument() {
-    useAppStore.getState().clearChannelRendering();
-    useAppStore.setState({
-      imageOrientationPreview: null,
-      imageOpacityPreview: null
-    });
-    syncAppStoreChannelMirrorsFromDocument();
-    syncAppStoreWaypointsFromDocument();
-    syncAppStoreShapesFromDocument();
-  }
-  function documentUndo() {
-    const { pastStates, undo } = useDocumentStore.temporal.getState();
-    if (pastStates.length === 0) return;
-    undo();
-    syncAppStoreFromDocument();
-  }
-  function documentRedo() {
-    const { futureStates, redo } = useDocumentStore.temporal.getState();
-    if (futureStates.length === 0) return;
-    redo();
-    syncAppStoreFromDocument();
-  }
-  function useCanDocumentUndo() {
-    return useStore(useDocumentStore.temporal, (s2) => s2.pastStates.length > 0);
-  }
-  function useCanDocumentRedo() {
-    return useStore(useDocumentStore.temporal, (s2) => s2.futureStates.length > 0);
-  }
-  const clusterFieldset = "_clusterFieldset_18uri_1";
-  const styles$y = {
-    clusterFieldset
-  };
-  function DocumentUndoControls() {
-    const canUndo = useCanDocumentUndo();
-    const canRedo = useCanDocumentRedo();
-    return jsxRuntimeExports.jsxs("fieldset", {
-      className: styles$y.clusterFieldset,
-      "aria-label": "Document undo and redo",
-      children: [
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          onClick: () => documentUndo(),
-          disabled: !canUndo,
-          title: "Undo",
-          "aria-label": "Undo",
-          children: jsxRuntimeExports.jsx(SvgUndo, {
-            "aria-hidden": true
-          })
-        }),
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          onClick: () => documentRedo(),
-          disabled: !canRedo,
-          title: "Redo",
-          "aria-label": "Redo",
-          children: jsxRuntimeExports.jsx(SvgRedo, {
-            "aria-hidden": true
-          })
-        })
-      ]
-    });
-  }
-  const SvgMenu = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 14 14",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M2,2.5h10v1H2v-1ZM2,6.5h10v1H2v-1ZM2,10.5h10v1H2v-1Z"
-  }));
-  function useClickOutside(armed, onDismiss, refs) {
-    const onDismissRef = reactExports.useRef(onDismiss);
-    onDismissRef.current = onDismiss;
-    const refsRef = reactExports.useRef(refs);
-    refsRef.current = refs;
-    reactExports.useEffect(() => {
-      if (!armed) return;
-      const onDoc = (e2) => {
-        const target = e2.target;
-        if (!(target instanceof Node)) return;
-        for (const ref of refsRef.current) {
-          const node2 = ref.current;
-          if (!node2 || node2.contains(target)) return;
-        }
-        onDismissRef.current();
-      };
-      document.addEventListener("mousedown", onDoc);
-      return () => document.removeEventListener("mousedown", onDoc);
-    }, [
-      armed
-    ]);
-  }
-  const menuWrap = "_menuWrap_doy1a_1";
-  const exportChoice = "_exportChoice_doy1a_9";
-  const styles$x = {
-    menuWrap,
-    exportChoice
-  };
-  function downloadStoryJsonExport(data2, filename2 = "document.json") {
-    const clone2 = JSON.parse(JSON.stringify(data2));
-    const doc = validateDocumentData(clone2);
-    const blob = new Blob([
-      JSON.stringify(doc, null, 2)
-    ], {
-      type: "application/json"
-    });
-    const url = URL.createObjectURL(blob);
-    const a2 = document.createElement("a");
-    a2.href = url;
-    a2.download = filename2;
-    a2.click();
-    URL.revokeObjectURL(url);
-  }
-  function StoryAuthorOverflowMenu(props) {
-    const { onReturnToLibrary, onExport } = props;
-    const [open, setOpen] = reactExports.useState(false);
-    const [exportChoice2, setExportChoice] = reactExports.useState(false);
-    const wrapRef = reactExports.useRef(null);
-    const waypointsOk = useDocumentStore((s2) => s2.waypoints.length > 0);
-    const close = () => {
-      setOpen(false);
-      setExportChoice(false);
+  function asRgbColor(color2) {
+    return {
+      r: color2.r ?? 0,
+      g: color2.g ?? 0,
+      b: color2.b ?? 0
     };
-    useClickOutside(open, close, [
-      wrapRef
-    ]);
-    return jsxRuntimeExports.jsxs("div", {
-      className: styles$x.menuWrap,
-      ref: wrapRef,
-      children: [
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          title: "Menu",
-          "aria-label": "Menu",
-          "aria-expanded": open,
-          "aria-haspopup": "menu",
-          onClick: (e2) => {
-            e2.stopPropagation();
-            setExportChoice(false);
-            setOpen((v2) => !v2);
-          },
-          children: jsxRuntimeExports.jsx(SvgMenu, {
-            "aria-hidden": true
-          })
-        }),
-        open ? jsxRuntimeExports.jsxs("div", {
-          className: minervaTheme.menu,
-          role: "menu",
-          children: [
-            jsxRuntimeExports.jsx("button", {
-              type: "button",
-              role: "menuitem",
-              className: minervaTheme.menuItem,
-              onClick: (e2) => {
-                e2.stopPropagation();
-                close();
-                onReturnToLibrary();
-              },
-              children: "Return to Library"
-            }),
-            jsxRuntimeExports.jsx("button", {
-              type: "button",
-              role: "menuitem",
-              className: minervaTheme.menuItem,
-              disabled: !waypointsOk,
-              "aria-expanded": exportChoice2,
-              onClick: (e2) => {
-                e2.stopPropagation();
-                if (!waypointsOk) return;
-                setExportChoice((v2) => !v2);
-              },
-              children: "Export Story"
-            }),
-            exportChoice2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-              children: [
-                jsxRuntimeExports.jsx("button", {
-                  type: "button",
-                  role: "menuitem",
-                  className: `${minervaTheme.menuItem} ${styles$x.exportChoice}`,
-                  onClick: (e2) => {
-                    e2.stopPropagation();
-                    close();
-                    onExport();
-                  },
-                  children: "Full Export"
-                }),
-                jsxRuntimeExports.jsx("button", {
-                  type: "button",
-                  role: "menuitem",
-                  className: `${minervaTheme.menuItem} ${styles$x.exportChoice}`,
-                  onClick: (e2) => {
-                    e2.stopPropagation();
-                    close();
-                    downloadStoryJsonExport(useDocumentStore.getState().toDocumentData());
-                  },
-                  children: "Save Config JSON"
-                })
-              ]
-            }) : null
-          ]
-        }) : null
-      ]
+  }
+  const STACK_SEED_COLORS = [
+    ...IMPORT_DEFAULT_SEED_HEX.map((hex) => hexToRgb(hex)),
+    {
+      r: 255,
+      g: 255,
+      b: 255
+    },
+    {
+      r: 255,
+      g: 0,
+      b: 0
+    },
+    {
+      r: 0,
+      g: 255,
+      b: 0
+    },
+    {
+      r: 0,
+      g: 0,
+      b: 255
+    },
+    {
+      r: 255,
+      g: 255,
+      b: 0
+    }
+  ];
+  const STACK_SEED_HEX = new Set(STACK_SEED_COLORS.map((c2) => rgbToHex$1(c2)));
+  function isStackSeedColor(color2) {
+    return STACK_SEED_HEX.has(rgbToHex$1(color2));
+  }
+  function defaultContrastLimits(nChannels) {
+    const out = new Uint16Array(nChannels * 2);
+    for (let i2 = 0; i2 < nChannels; i2++) {
+      out[i2 * 2] = PSUDO_CONTRAST_MIN;
+      out[i2 * 2 + 1] = PSUDO_CONTRAST_MAX;
+    }
+    return out;
+  }
+  function buildOptimizeInputsFromSlots(slots, lockedIds) {
+    const n2 = slots.length;
+    const colors = new Uint16Array(n2 * 3);
+    const locked = new Uint16Array(n2);
+    for (let i2 = 0; i2 < n2; i2++) {
+      const slot = slots[i2];
+      const { r: r2, g: g2, b: b2 } = slot.color;
+      colors[i2 * 3] = clampUint16(r2);
+      colors[i2 * 3 + 1] = clampUint16(g2);
+      colors[i2 * 3 + 2] = clampUint16(b2);
+      locked[i2] = (lockedIds == null ? void 0 : lockedIds.has(slot.id)) ? 1 : 0;
+    }
+    return {
+      colors,
+      locked,
+      intensities: new Uint16Array(0),
+      contrastLimits: defaultContrastLimits(n2),
+      luminance: DEFAULT_LUMINANCE,
+      excluded: [],
+      colorNames: Array.from({
+        length: n2
+      }, () => ""),
+      maxIters: PSUDO_MAX_ITERS,
+      confusionSamples: PSUDO_CONFUSION_BASELINE_SAMPLES,
+      spatial: PSUDO_INCLUDE_SPATIAL_CHANNEL_OVERLAP,
+      numRestarts: PSUDO_NUM_RESTARTS
+    };
+  }
+  function linearToDisplayRgb(linear, channelIndex) {
+    const i2 = channelIndex * 3;
+    return {
+      r: Math.max(0, Math.min(255, Math.round(linear[i2] * 255))),
+      g: Math.max(0, Math.min(255, Math.round(linear[i2 + 1] * 255))),
+      b: Math.max(0, Math.min(255, Math.round(linear[i2 + 2] * 255)))
+    };
+  }
+  let psudoWarmupPromise = null;
+  function warmupPsudoPalette() {
+    if (!psudoWarmupPromise) {
+      psudoWarmupPromise = __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
+    }
+    return psudoWarmupPromise;
+  }
+  async function invokePsudoOptimize(inputs) {
+    const psudo = await __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url);
+    await warmupPsudoPalette();
+    const optimized = await psudo.optimize(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
+    return optimized instanceof Float32Array ? optimized : new Float32Array(optimized);
+  }
+  async function optimizePaletteSlots(slots, lockedIds = /* @__PURE__ */ new Set(), budget) {
+    if (slots.length < 2) {
+      throw new Error("At least two channels are required to optimize a palette.");
+    }
+    if (slots.every((slot) => lockedIds.has(slot.id))) {
+      return slots.map((slot) => ({
+        ...slot.color
+      }));
+    }
+    const inputs = buildOptimizeInputsFromSlots(slots, lockedIds);
+    if (budget) {
+      inputs.maxIters = budget.maxIters;
+      inputs.confusionSamples = budget.confusionSamples;
+      inputs.numRestarts = budget.numRestarts;
+    }
+    const nChannels = inputs.colorNames.length;
+    const linear = await invokePsudoOptimize(inputs);
+    const out = [];
+    for (let ch2 = 0; ch2 < nChannels; ch2++) {
+      if (inputs.locked[ch2] === 1) {
+        const i2 = ch2 * 3;
+        out.push({
+          r: inputs.colors[i2],
+          g: inputs.colors[i2 + 1],
+          b: inputs.colors[i2 + 2]
+        });
+      } else {
+        out.push(linearToDisplayRgb(linear, ch2));
+      }
+    }
+    return out;
+  }
+  async function optimizeDistinctPalette(count2) {
+    if (count2 <= 0) return [];
+    if (count2 === 1) return [
+      seedRgbForGroupChannelIndex(0)
+    ];
+    const slots = Array.from({
+      length: count2
+    }, (_2, i2) => ({
+      id: String(i2),
+      color: seedRgbForGroupChannelIndex(i2)
+    }));
+    return optimizePaletteSlots(slots, /* @__PURE__ */ new Set(), {
+      maxIters: CLASS_PALETTE_MAX_ITERS,
+      confusionSamples: CLASS_PALETTE_CONFUSION_SAMPLES,
+      numRestarts: CLASS_PALETTE_RESTARTS
     });
   }
-  const SvgPlay = (props) => reactExports.createElement("svg", {
-    width: "1em",
-    height: "1em",
-    viewBox: "0 0 16 16",
-    fill: "currentColor",
-    xmlns: "http://www.w3.org/2000/svg",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M4 2.5v11L13 8 4 2.5z"
-  }));
-  const volume = "_volume_drqkm_1";
-  const spine = "_spine_drqkm_9";
-  const styles$w = {
-    volume,
-    spine
-  };
-  const SPINE_CLOTH = [
-    1,
-    4,
-    5
-  ];
-  const SPINE_HEIGHTS = [
-    0.72,
-    1,
-    0.86
-  ];
-  function StorySpines() {
-    return jsxRuntimeExports.jsx("span", {
-      className: styles$w.volume,
-      "aria-hidden": true,
-      children: SPINE_HEIGHTS.map((frac, i2) => jsxRuntimeExports.jsx("span", {
-        className: styles$w.spine,
-        style: {
-          height: `${frac * 100}%`,
-          background: `var(--cloth-${SPINE_CLOTH[i2]})`
+  function seedRgbForGroupChannelIndex(index2) {
+    return hexToRgb(IMPORT_DEFAULT_SEED_HEX[index2 % IMPORT_DEFAULT_SEED_HEX.length]);
+  }
+  function currentGroupColors(group2) {
+    return (group2.channels ?? []).map((gc2) => ({
+      r: gc2.color.r,
+      g: gc2.color.g,
+      b: gc2.color.b
+    }));
+  }
+  async function optimizeChannelGroupWithLocks(group2, lockedChannelRowIds = /* @__PURE__ */ new Set()) {
+    const slots = (group2.channels ?? []).map((gc2) => ({
+      id: gc2.id,
+      color: asRgbColor(gc2.color)
+    }));
+    if (!slots.some((slot) => !lockedChannelRowIds.has(slot.id))) {
+      return currentGroupColors(group2);
+    }
+    return optimizePaletteSlots(slots, lockedChannelRowIds);
+  }
+  function applyOptimizedColorsToChannelGroup(channelGroups, groupId, colors, options) {
+    const locked = options == null ? void 0 : options.lockedChannelRowIds;
+    return channelGroups.map((g2) => {
+      if (g2.id !== groupId) return g2;
+      const channels2 = g2.channels.map((gc2, i2) => {
+        if (locked == null ? void 0 : locked.has(gc2.id)) return gc2;
+        const c2 = colors[i2];
+        if (!c2) return gc2;
+        return {
+          ...gc2,
+          color: {
+            r: c2.r,
+            g: c2.g,
+            b: c2.b
+          }
+        };
+      });
+      return {
+        ...g2,
+        channels: channels2
+      };
+    });
+  }
+  function usesDefaultImportGrouping(channelGroups) {
+    if (channelGroups.length === 0) return false;
+    return channelGroups.every((g2) => /^Group \d+$/.test(g2.name) && g2.channels.length >= 1 && g2.channels.length <= DEFAULT_VISIBLE_INTENSITY_CHANNELS);
+  }
+  function isImportPaletteSource(sc2, all2) {
+    return sc2.samples !== 3 && isImageChannel(sc2) && !isRgbDisplayChannel(sc2, all2);
+  }
+  function importPaletteSourceChannels(sourceChannels2) {
+    if (sourceChannels2.length === 0) return [];
+    const firstImageId = sourceChannels2[0].imageId;
+    const fromFirst = sourceChannels2.filter((sc2) => sc2.imageId === firstImageId && isImportPaletteSource(sc2, sourceChannels2));
+    const pool = fromFirst.length > 0 ? fromFirst : sourceChannels2.filter((sc2) => isImportPaletteSource(sc2, sourceChannels2));
+    return pool.slice(0, DEFAULT_VISIBLE_INTENSITY_CHANNELS);
+  }
+  function seedPaletteForPicked(count2) {
+    return Array.from({
+      length: count2
+    }, (_2, i2) => seedRgbForGroupChannelIndex(i2));
+  }
+  function startingColorAwayFromLocked(lockedColors) {
+    return STACK_SEED_COLORS.find((c2) => !lockedColors.some((locked) => locked.r === c2.r && locked.g === c2.g && locked.b === c2.b)) ?? {
+      r: 255,
+      g: 255,
+      b: 255
+    };
+  }
+  async function optimizeImportPalette(sourceChannels2) {
+    const seeds = seedPaletteForPicked(DEFAULT_VISIBLE_INTENSITY_CHANNELS);
+    const picked = importPaletteSourceChannels(sourceChannels2);
+    if (picked.length < 2) return seeds;
+    const slots = picked.map((sc2, i2) => ({
+      id: sc2.id,
+      color: seeds[i2] ?? seeds[0]
+    }));
+    const optimized = await optimizePaletteSlots(slots, /* @__PURE__ */ new Set());
+    return seeds.map((fallback, i2) => optimized[i2] ?? fallback);
+  }
+  async function applySharedImportPaletteToChannelGroups(channelGroups, sourceChannels2) {
+    if (!usesDefaultImportGrouping(channelGroups)) {
+      return channelGroups;
+    }
+    try {
+      const palette = await optimizeImportPalette(sourceChannels2);
+      return channelGroups.map((g2) => ({
+        ...g2,
+        channels: g2.channels.map((gc2, index2) => {
+          const sc2 = findSourceChannel(sourceChannels2, gc2.channelId);
+          if ((sc2 == null ? void 0 : sc2.samples) === 3) return gc2;
+          const c2 = palette[index2 % palette.length];
+          return {
+            ...gc2,
+            color: {
+              r: c2.r,
+              g: c2.g,
+              b: c2.b
+            }
+          };
+        })
+      }));
+    } catch (e2) {
+      return channelGroups;
+    }
+  }
+  async function applySharedImportPaletteToSourceChannels(sourceChannels2) {
+    const picked = importPaletteSourceChannels(sourceChannels2);
+    try {
+      const palette = (await optimizeImportPalette(sourceChannels2)).slice(0, picked.length);
+      return seedDefaultSourceChannelStyles(sourceChannels2, palette);
+    } catch (e2) {
+      return seedDefaultSourceChannelStyles(sourceChannels2, seedPaletteForPicked(picked.length));
+    }
+  }
+  async function paintUngroupedExportColors(images, channelGroups) {
+    if (channelGroups.some((g2) => g2.channels.length > 0)) return images;
+    const flat = flattenImageChannelsInDocumentOrder(images);
+    if (flat.every((ch2) => ch2.color)) return images;
+    const painted = await applySharedImportPaletteToSourceChannels(flat);
+    const colorById = new Map(painted.flatMap((ch2) => ch2.color ? [
+      [
+        ch2.id,
+        ch2.color
+      ]
+    ] : []));
+    return images.map((image2) => ({
+      ...image2,
+      channels: image2.channels.map((ch2) => {
+        const color2 = colorById.get(ch2.id);
+        return color2 && !ch2.color ? {
+          ...ch2,
+          color: color2
+        } : ch2;
+      })
+    }));
+  }
+  function needsInitPalette(picked, groups2) {
+    if (picked.length < 2) return false;
+    for (const sc2 of picked) {
+      if (sc2.color && !looksLikeImportDefaultSeedColor(sc2.color)) return false;
+    }
+    const pickedIds = new Set(picked.map((sc2) => sc2.id));
+    for (const g2 of groups2) {
+      for (const gc2 of g2.channels) {
+        if (!pickedIds.has(gc2.channelId)) continue;
+        if (!looksLikeImportDefaultSeedColor(gc2.color)) return false;
+      }
+    }
+    return true;
+  }
+  let initPaletteKey = null;
+  let initPaletteInFlight = null;
+  let initPaletteGeneration = 0;
+  let prevUngroupedStackVis = null;
+  function resetInitPalette() {
+    initPaletteGeneration += 1;
+    initPaletteKey = null;
+    initPaletteInFlight = null;
+    prevUngroupedStackVis = null;
+  }
+  function ensureInitPalette(storyId) {
+    const doc = useDocumentStore.getState();
+    const sources = flattenImageChannelsInDocumentOrder(doc.images);
+    const picked = importPaletteSourceChannels(sources);
+    const key2 = `${storyId}:${picked.map((sc2) => sc2.id).join(",")}`;
+    if (initPaletteKey === key2 || initPaletteInFlight === key2) {
+      return Promise.resolve();
+    }
+    if (!needsInitPalette(picked, doc.channelGroups)) {
+      initPaletteKey = key2;
+      return Promise.resolve();
+    }
+    initPaletteInFlight = key2;
+    const generation2 = initPaletteGeneration;
+    const pendingIds2 = picked.map((sc2) => sc2.id);
+    setStackPalettePendingMany(pendingIds2, true);
+    const run = (async () => {
+      try {
+        const palette = await optimizeImportPalette(sources);
+        if (generation2 !== initPaletteGeneration) return;
+        const docNow = useDocumentStore.getState();
+        if (docNow.activeStoryId !== storyId) return;
+        const sourcesNow = flattenImageChannelsInDocumentOrder(docNow.images);
+        const pickedNow = importPaletteSourceChannels(sourcesNow);
+        if (pickedNow.map((sc2) => sc2.id).join(",") !== picked.map((sc2) => sc2.id).join(",")) {
+          return;
         }
-      }, frac))
-    });
+        if (!needsInitPalette(pickedNow, docNow.channelGroups)) {
+          initPaletteKey = key2;
+          return;
+        }
+        const colorBySourceId = new Map(pickedNow.map((sc2, i2) => [
+          sc2.id,
+          palette[i2]
+        ]));
+        let sourcesChanged = false;
+        const nextSources = sourcesNow.map((sc2) => {
+          const c2 = colorBySourceId.get(sc2.id);
+          if (!c2 || sc2.color && !looksLikeImportDefaultSeedColor(sc2.color)) {
+            return sc2;
+          }
+          sourcesChanged = true;
+          return {
+            ...sc2,
+            color: {
+              r: c2.r,
+              g: c2.g,
+              b: c2.b
+            }
+          };
+        });
+        let groupsChanged = false;
+        const nextGroups = docNow.channelGroups.map((g2) => {
+          let rowChanged = false;
+          const channels2 = g2.channels.map((gc2) => {
+            const c2 = colorBySourceId.get(gc2.channelId);
+            if (!c2 || !looksLikeImportDefaultSeedColor(gc2.color)) return gc2;
+            rowChanged = true;
+            return {
+              ...gc2,
+              color: {
+                r: c2.r,
+                g: c2.g,
+                b: c2.b
+              }
+            };
+          });
+          if (!rowChanged) return g2;
+          groupsChanged = true;
+          return {
+            ...g2,
+            channels: channels2
+          };
+        });
+        if (!sourcesChanged && !groupsChanged) {
+          initPaletteKey = key2;
+          return;
+        }
+        if (groupsChanged) {
+          docNow.setImagesAndChannelGroups(applySourceChannelsToImages(docNow.images, nextSources), nextGroups);
+        } else {
+          docNow.setImages(applySourceChannelsToImages(docNow.images, nextSources));
+        }
+        if (false) ;
+        initPaletteKey = key2;
+      } catch (e2) {
+      } finally {
+        setStackPalettePendingMany(pendingIds2, false);
+        if (initPaletteInFlight === key2) initPaletteInFlight = null;
+      }
+    })();
+    return run;
   }
-  const banner = "_banner_1juq2_1";
-  const leading = "_leading_1juq2_8";
-  const play = "_play_1juq2_25";
-  const wordmark = "_wordmark_1juq2_30";
-  const titleFieldWrap = "_titleFieldWrap_1juq2_41";
-  const titleDisplay = "_titleDisplay_1juq2_52";
-  const titleInput = "_titleInput_1juq2_53";
-  const titlePlaceholder = "_titlePlaceholder_1juq2_67";
-  const styles$v = {
-    banner,
-    leading,
-    play,
-    wordmark,
-    titleFieldWrap,
-    titleDisplay,
-    titleInput,
-    titlePlaceholder
-  };
-  function StoryTitleBar(props) {
-    const { onReturnToLibrary, onExport, onEnterPlaybackPreview, playbackPreviewDisabled } = props;
-    const titleText = useDocumentStore((s2) => s2.metadata.title ?? "");
-    const setMetadata = useDocumentStore((s2) => s2.setMetadata);
-    const fieldId = reactExports.useId();
-    const inputRef = reactExports.useRef(null);
-    const [editing, setEditing] = reactExports.useState(false);
-    const [draftTitle, setDraftTitle] = reactExports.useState("");
-    reactExports.useEffect(() => {
-      if (!editing) return;
-      const el2 = inputRef.current;
-      if (!el2) return;
-      el2.focus();
-      const n2 = el2.value.length;
-      el2.setSelectionRange(n2, n2);
-    }, [
-      editing
+  let stackPaletteChain = Promise.resolve();
+  const stackPalettePending = /* @__PURE__ */ new Set();
+  let stackPalettePendingSnapshot = [];
+  const stackPalettePendingListeners = /* @__PURE__ */ new Set();
+  function setStackPalettePendingMany(sourceChannelIds, pending2) {
+    if (sourceChannelIds.length === 0) return;
+    let changed = false;
+    for (const id2 of sourceChannelIds) {
+      if (pending2) {
+        if (stackPalettePending.has(id2)) continue;
+        stackPalettePending.add(id2);
+        changed = true;
+      } else if (stackPalettePending.delete(id2)) {
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    stackPalettePendingSnapshot = [
+      ...stackPalettePending
+    ];
+    for (const listener of stackPalettePendingListeners) listener();
+  }
+  function subscribeStackPalettePending(onStoreChange) {
+    stackPalettePendingListeners.add(onStoreChange);
+    return () => {
+      stackPalettePendingListeners.delete(onStoreChange);
+    };
+  }
+  function getStackPalettePendingIds() {
+    return stackPalettePendingSnapshot;
+  }
+  function markStackPalettePendingIfNeeded(sourceChannelId) {
+    const doc = useDocumentStore.getState();
+    if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
+    const shown = sourceChannels2.find((sc2) => sc2.id === sourceChannelId);
+    if (!shown || !isImageChannel(shown) || shown.samples === 3 || isRgbDisplayChannel(shown, sourceChannels2)) {
+      return false;
+    }
+    if (shown.color && !isStackSeedColor(shown.color)) return false;
+    setStackPalettePendingMany([
+      shown.id
+    ], true);
+    return true;
+  }
+  function optimizeUngroupedStackChannel(sourceChannelId) {
+    const pending2 = markStackPalettePendingIfNeeded(sourceChannelId);
+    const run = stackPaletteChain.then(async () => {
+      try {
+        await runEnsureStackPalette(sourceChannelId);
+      } finally {
+        if (pending2) setStackPalettePendingMany([
+          sourceChannelId
+        ], false);
+      }
+    });
+    stackPaletteChain = run.then(() => void 0, () => void 0);
+    return run;
+  }
+  function reconcileUngroupedStackPalette(stackVisibilities) {
+    const vis = stackVisibilities;
+    const prev = prevUngroupedStackVis;
+    prevUngroupedStackVis = vis;
+    if (prev === null) return;
+    const doc = useDocumentStore.getState();
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
+    for (const sc2 of sourceChannels2) {
+      if (sourceChannelInAnyGroup(doc.channelGroups, sc2.id)) continue;
+      if (isStackVisible(prev, sc2.id) || !isStackVisible(vis, sc2.id)) continue;
+      void optimizeUngroupedStackChannel(sc2.id);
+    }
+  }
+  async function runEnsureStackPalette(sourceChannelId) {
+    const doc = useDocumentStore.getState();
+    if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return;
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
+    const shown = sourceChannels2.find((sc2) => sc2.id === sourceChannelId);
+    if (!shown || !isImageChannel(shown) || shown.samples === 3 || isRgbDisplayChannel(shown, sourceChannels2)) {
+      return;
+    }
+    if (shown.color && !isStackSeedColor(shown.color)) return;
+    const lockedSlots = slotsOnScreen(sourceChannels2, shown.id);
+    const lockedIds = new Set(lockedSlots.map((slot) => slot.id));
+    const unlockedStart = shown.color ? asRgbColor(shown.color) : startingColorAwayFromLocked(lockedSlots.map((slot) => slot.color));
+    const slots = [
+      ...lockedSlots,
+      {
+        id: shown.id,
+        color: unlockedStart
+      }
+    ];
+    if (slots.length < 2) {
+      if (shown.color) return;
+      doc.setImages(applySourceChannelsToImages(doc.images, sourceChannels2.map((sc2) => sc2.id === shown.id ? {
+        ...sc2,
+        color: unlockedStart
+      } : sc2)));
+      return;
+    }
+    let colors;
+    try {
+      colors = await optimizePaletteSlots(slots, lockedIds);
+    } catch (e2) {
+      return;
+    }
+    const docNow = useDocumentStore.getState();
+    const sourcesNow = flattenImageChannelsInDocumentOrder(docNow.images);
+    const unlockedIdx = slots.length - 1;
+    let changed = false;
+    const next2 = sourcesNow.map((sc2) => {
+      if (sc2.id !== shown.id) return sc2;
+      if (sc2.color && !isStackSeedColor(sc2.color)) return sc2;
+      const c2 = colors[unlockedIdx];
+      if (!c2) return sc2;
+      changed = true;
+      return {
+        ...sc2,
+        color: {
+          r: c2.r,
+          g: c2.g,
+          b: c2.b
+        }
+      };
+    });
+    if (!changed) return;
+    docNow.setImages(applySourceChannelsToImages(docNow.images, next2));
+  }
+  function slotsOnScreen(sourceChannels2, exceptId) {
+    const doc = useDocumentStore.getState();
+    const groups2 = doc.channelGroups;
+    const app = useAppStore.getState();
+    const visibility = applyVisibilityTransition(sourceChannels2, groups2, app.channelVisibilities, app.channelGroupRowVisibilities, {
+      kind: "sync"
+    });
+    const lockedSlots = [];
+    const seen2 = /* @__PURE__ */ new Set([
+      exceptId
     ]);
-    return jsxRuntimeExports.jsxs("section", {
-      className: `${minervaTheme.bar} ${styles$v.banner}`,
-      "aria-label": "Story title",
-      children: [
-        jsxRuntimeExports.jsxs("div", {
-          className: styles$v.leading,
-          children: [
-            onExport ? jsxRuntimeExports.jsx(StoryAuthorOverflowMenu, {
-              onReturnToLibrary,
-              onExport
-            }) : null,
-            jsxRuntimeExports.jsx("span", {
-              className: `${minervaTheme.wordmark} ${styles$v.wordmark}`,
-              children: "Minerva"
-            }),
-            jsxRuntimeExports.jsx(DocumentUndoControls, {})
-          ]
-        }),
-        jsxRuntimeExports.jsxs("label", {
-          className: styles$v.titleFieldWrap,
-          htmlFor: editing ? fieldId : void 0,
-          children: [
-            jsxRuntimeExports.jsx(StorySpines, {}),
-            editing ? jsxRuntimeExports.jsx("input", {
-              ref: inputRef,
-              id: fieldId,
-              className: `${minervaTheme.field} ${styles$v.titleInput}`,
-              type: "text",
-              value: draftTitle,
-              placeholder: "Untitled story",
-              "aria-label": "Story title",
-              onChange: (e2) => setDraftTitle(e2.target.value),
-              onBlur: (e2) => {
-                setEditing(false);
-                const trimmed = e2.target.value.trim();
-                if (trimmed !== titleText) {
-                  setMetadata({
-                    title: trimmed
-                  });
-                }
-                void (async () => {
-                  const s2 = useDocumentStore.getState();
-                  const id2 = s2.activeStoryId;
-                  if (!id2) return;
-                  await saveStoryDocument(id2, s2.toDocumentData());
-                })();
-              },
-              autoComplete: "off",
-              spellCheck: false
-            }) : jsxRuntimeExports.jsx("button", {
-              type: "button",
-              className: `${minervaTheme.field} ${styles$v.titleDisplay}`,
-              "aria-label": "Story title",
-              onClick: () => {
-                setDraftTitle(titleText);
-                setEditing(true);
-              },
-              children: titleText.trim() ? titleText : jsxRuntimeExports.jsx("span", {
-                className: styles$v.titlePlaceholder,
-                children: "Untitled story"
-              })
-            })
-          ]
-        }),
-        onEnterPlaybackPreview ? jsxRuntimeExports.jsx(PanelIconButton, {
-          className: styles$v.play,
-          onClick: onEnterPlaybackPreview,
-          disabled: playbackPreviewDisabled,
-          title: playbackPreviewDisabled ? "Add a waypoint to preview" : "Preview playback",
-          "aria-label": playbackPreviewDisabled ? "Add a waypoint to preview" : "Preview playback",
-          children: jsxRuntimeExports.jsx(SvgPlay, {
-            "aria-hidden": true
-          })
-        }) : null
-      ]
-    });
+    for (const { sc: sc2, gc: gc2 } of buildCompositedIntensityLayers({
+      onLoader: sourceChannels2.filter(isImageChannel),
+      activeGroup: groups2.find((g2) => g2.id === app.activeChannelGroupId),
+      channelGroups: groups2,
+      stackVisibilities: visibility.channelVisibilities,
+      groupRowVisibilities: visibility.channelGroupRowVisibilities
+    })) {
+      if (seen2.has(sc2.id)) continue;
+      if (sc2.samples === 3 || isRgbDisplayChannel(sc2, sourceChannels2)) continue;
+      seen2.add(sc2.id);
+      const color2 = (gc2 == null ? void 0 : gc2.color) ?? sc2.color;
+      if (color2) {
+        lockedSlots.push({
+          id: sc2.id,
+          color: asRgbColor(color2)
+        });
+      }
+    }
+    return lockedSlots;
   }
-  const SvgPlus = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
-  }));
-  function PlusIcon({ title: title7, size = 14 }) {
-    return jsxRuntimeExports.jsx(SvgPlus, {
-      "aria-hidden": title7 ? void 0 : true,
-      "aria-label": title7,
-      width: size,
-      height: size
-    });
+  function stillShownOwnStyle(sourceId) {
+    const stack2 = useAppStore.getState().channelVisibilities;
+    return sourceChannelInAnyGroup(useDocumentStore.getState().channelGroups, sourceId) ? isOwnStyleShown(stack2, sourceId) : isStackVisible(stack2, sourceId);
   }
-  const SvgAxisBreak = (props) => reactExports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 180 50",
-    fill: "none",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M0 25H54M78 25H180M48 45L60 5M72 45L84 5",
-    stroke: "currentColor",
-    strokeWidth: 6,
-    strokeLinejoin: "miter"
-  }));
+  function assignOwnStyleColor(sourceChannelId) {
+    const doc = useDocumentStore.getState();
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
+    const shown = sourceChannels2.find((sc2) => sc2.id === sourceChannelId);
+    if (!shown || !isImportPaletteSource(shown, sourceChannels2)) {
+      return Promise.resolve();
+    }
+    const locked = slotsOnScreen(sourceChannels2, shown.id);
+    const start = startingColorAwayFromLocked(locked.map((slot) => slot.color));
+    const write = (color2) => {
+      const now = useDocumentStore.getState();
+      now.setImages(patchSourceChannelOnImages(now.images, shown.id, {
+        color: {
+          r: color2.r,
+          g: color2.g,
+          b: color2.b
+        }
+      }));
+    };
+    if (!shown.color) write(start);
+    if (locked.length === 0) return Promise.resolve();
+    const before = shown.color ?? start;
+    const colorNow = () => {
+      var _a2;
+      return (_a2 = findSourceChannel(flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images), shown.id)) == null ? void 0 : _a2.color;
+    };
+    setStackPalettePendingMany([
+      shown.id
+    ], true);
+    const run = stackPaletteChain.then(async () => {
+      try {
+        const colors = await optimizePaletteSlots([
+          ...locked,
+          {
+            id: shown.id,
+            color: start
+          }
+        ], new Set(locked.map((slot) => slot.id)));
+        const picked = colors[locked.length];
+        const now = colorNow();
+        const unchanged = (now == null ? void 0 : now.r) === before.r && (now == null ? void 0 : now.g) === before.g && (now == null ? void 0 : now.b) === before.b;
+        if (picked && unchanged && stillShownOwnStyle(shown.id)) write(picked);
+      } catch (e2) {
+      } finally {
+        setStackPalettePendingMany([
+          shown.id
+        ], false);
+      }
+    });
+    stackPaletteChain = run.then(() => void 0, () => void 0);
+    return run;
+  }
+  function sanitizeGmmLimits(vmin, vmax) {
+    if (!Number.isFinite(vmin) || !Number.isFinite(vmax)) return null;
+    const lower = Math.max(0, Math.min(65535, Math.round(vmin)));
+    const upperRaw = Math.max(0, Math.min(65535, Math.round(vmax)));
+    const upper = upperRaw <= lower ? Math.min(65535, lower + 1) : upperRaw;
+    if (upper <= lower) return null;
+    return {
+      lower,
+      upper
+    };
+  }
+  function approximateAutoContrastFromUint16Histogram(u16) {
+    const n2 = u16.length;
+    if (n2 === 0) return null;
+    const hist = new Uint32Array(65536);
+    let positive = 0;
+    for (let i2 = 0; i2 < n2; i2++) {
+      const v2 = u16[i2];
+      hist[v2]++;
+      if (v2 > 0) positive++;
+    }
+    const zeroHeavy = hist[0] / n2 >= 1e-3 && positive >= 64;
+    const mass = zeroHeavy ? positive : n2;
+    const startV = zeroHeavy ? 1 : 0;
+    const idxLo = Math.max(0, Math.min(mass - 1, Math.floor(1e-3 * (mass - 1))));
+    const idxHi = Math.min(mass - 1, Math.ceil(0.999 * (mass - 1)));
+    const valuePastSortedIndex = (idx) => {
+      let cum = 0;
+      for (let v2 = startV; v2 < 65536; v2++) {
+        cum += hist[v2];
+        if (cum > idx) return v2;
+      }
+      return 65535;
+    };
+    return sanitizeGmmLimits(valuePastSortedIndex(idxLo), valuePastSortedIndex(idxHi));
+  }
+  async function fitChannelGmmContrastFromUint16(u16) {
+    if (u16.length === 0) return null;
+    try {
+      const psudo = await __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url);
+      await warmupPsudoPalette();
+      const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
+      if (result && result.length >= 2) {
+        const limits = sanitizeGmmLimits(result[0], result[1]);
+        if (limits) return limits;
+      }
+    } catch {
+    }
+    return approximateAutoContrastFromUint16Histogram(u16);
+  }
   function isFloatDtype(dtype) {
     return dtype != null && /float/i.test(dtype);
   }
@@ -92726,679 +92013,1555 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return null;
   }
-  const HISTOGRAM_TRIM_FRACTION = 5e-3;
-  function firstTrimBin(yValues) {
-    let total = 0;
-    for (const y2 of yValues) total += y2;
-    if (total === 0) return 0;
-    const threshold = HISTOGRAM_TRIM_FRACTION * total;
-    let sum2 = 0;
-    for (let i2 = 0; i2 < yValues.length; i2++) {
-      sum2 += yValues[i2];
-      if (sum2 >= threshold) return i2;
-    }
-    return 0;
+  const FETCH_CONCURRENCY = 1;
+  const FIT_CONCURRENCY = 2;
+  const GMM_MAX_SAMPLES = 4e4;
+  const GMM_MAX_DECODE_PIXELS = 4e6;
+  const GMM_MAX_TILES = 8;
+  const emptySnapshot = {
+    pendingIds: []
+  };
+  let generation = 0;
+  const loadersByImageId = /* @__PURE__ */ new Map();
+  const jobsByKey = /* @__PURE__ */ new Map();
+  const queue = [];
+  const inFlight$1 = /* @__PURE__ */ new Map();
+  const failedKeys = /* @__PURE__ */ new Set();
+  const listeners$1 = /* @__PURE__ */ new Set();
+  let snapshot = emptySnapshot;
+  let pendingKey = "";
+  const fetchWaiters = [];
+  const fitWaiters = [];
+  const fetchUsedBox = {
+    n: 0
+  };
+  const fitUsedBox = {
+    n: 0
+  };
+  const rowsAwaitingFit = /* @__PURE__ */ new Set();
+  function rasterKey(sourceImageId, index2) {
+    return `${sourceImageId}\0${index2}`;
   }
-  function resolveHistogramChartView(dist2, opts) {
-    const y2 = dist2.YValues ?? [];
-    const full2 = opts.floatRange ?? (opts.dtypeMax === 255 ? {
-      min: 0,
-      max: 255
-    } : null);
-    const fullScale = full2 || dist2.XScale === "linear" ? "linear" : "log";
-    const fullMin = (full2 == null ? void 0 : full2.min) ?? dist2.LowerRange ?? 0;
-    const fullMax = (full2 == null ? void 0 : full2.max) ?? dist2.UpperRange ?? 0;
-    const span = fullMax - fullMin;
-    const trimAt = firstTrimBin(y2);
-    const valueBin = y2.length === 0 || span === 0 ? 0 : Math.min(y2.length, Math.max(0, Math.floor((opts.lowerLimit - fullMin) / span * y2.length)));
-    const start = opts.expanded ? 0 : Math.min(trimAt, valueBin);
-    const distMin = y2.length === 0 ? fullMin : fullMin + span * (start / y2.length);
+  function asWindow(limits) {
+    if ((limits == null ? void 0 : limits.lower) == null || limits.upper == null) return void 0;
     return {
-      yValues: start > 0 ? y2.slice(start) : y2,
-      startBin: start,
-      scaleInput: {
-        distScale: fullScale,
-        distMin,
-        distMax: fullMax,
-        dtypeMin: (full2 == null ? void 0 : full2.min) ?? 0,
-        dtypeMax: (full2 == null ? void 0 : full2.max) ?? opts.dtypeMax
-      }
+      lower: limits.lower,
+      upper: limits.upper
     };
   }
-  const wrap$2 = "_wrap_1sovl_1";
-  const histogramHost = "_histogramHost_1sovl_13";
-  const histogramPlot = "_histogramPlot_1sovl_22";
-  const histogramPlotTrimmed = "_histogramPlotTrimmed_1sovl_30";
-  const histogramLoading = "_histogramLoading_1sovl_35";
-  const histogramLoadingVisible = "_histogramLoadingVisible_1sovl_47";
-  const histogramSvg = "_histogramSvg_1sovl_51";
-  const axisBreak = "_axisBreak_1sovl_59";
-  const histogramFill = "_histogramFill_1sovl_84";
-  const histogramLine = "_histogramLine_1sovl_89";
-  const histogramOutOfRange = "_histogramOutOfRange_1sovl_96";
-  const sliderRow = "_sliderRow_1sovl_100";
-  const rangeInput = "_rangeInput_1sovl_113";
-  const rangeInputMin = "_rangeInputMin_1sovl_138";
-  const rangeInputMax = "_rangeInputMax_1sovl_145";
-  const limitInput = "_limitInput_1sovl_183";
-  const styles$u = {
-    wrap: wrap$2,
-    histogramHost,
-    histogramPlot,
-    histogramPlotTrimmed,
-    histogramLoading,
-    histogramLoadingVisible,
-    histogramSvg,
-    axisBreak,
-    histogramFill,
-    histogramLine,
-    histogramOutOfRange,
-    sliderRow,
-    rangeInput,
-    rangeInputMin,
-    rangeInputMax,
-    limitInput
-  };
-  const SLIDER_DOMAIN_STEPS = 8192;
-  function snapContrastLimit(value, fractional) {
-    if (!fractional) return Math.round(value);
-    return Number(value.toPrecision(6));
+  function documentChannels() {
+    return flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images);
   }
-  function formatContrastLimit(value, range2) {
-    if (!Number.isFinite(value)) return "";
-    if (!range2) return String(Math.round(value));
-    const span = range2.max - range2.min;
-    const exp = Math.floor(Math.log10(span));
-    const wanted = Number.isFinite(exp) ? Math.max(0, 3 - exp) : 3;
-    for (let decimals = Math.min(wanted, 6); decimals >= 0; decimals--) {
-      const text2 = value.toFixed(decimals);
-      if (text2.length <= 6 && (Number(text2) !== 0 || value === 0)) return text2;
+  function acquire(used, waiters, max2) {
+    return new Promise((resolve) => {
+      if (used.n < max2) {
+        used.n++;
+        resolve();
+        return;
+      }
+      waiters.push(() => {
+        used.n++;
+        resolve();
+      });
+    });
+  }
+  function release(used, waiters) {
+    var _a2;
+    used.n = Math.max(0, used.n - 1);
+    (_a2 = waiters.shift()) == null ? void 0 : _a2();
+  }
+  function notify() {
+    const pendingIds2 = [];
+    for (const job of jobsByKey.values()) {
+      for (const id2 of job.channelIds) pendingIds2.push(id2);
     }
-    return value.toExponential(2);
+    pendingIds2.sort();
+    const key2 = pendingIds2.join("\0");
+    if (key2 === pendingKey) return;
+    pendingKey = key2;
+    snapshot = {
+      pendingIds: pendingIds2
+    };
+    for (const listener of listeners$1) listener();
   }
-  const EMPTY_DIST = {
-    id: "",
-    YValues: [],
-    XScale: "log",
-    YScale: "linear",
-    LowerRange: 0,
-    UpperRange: 16
-  };
-  function buildContrastScale(input2) {
-    const { dtypeMin, dtypeMax } = input2;
-    const chart_x_steps = SLIDER_DOMAIN_STEPS;
-    const chart_x_max = input2.distMax;
-    const chart_x_origin = input2.distMin;
-    const chart_x_range = chart_x_max - chart_x_origin;
-    const chart_x_scale = chart_x_steps / chart_x_range;
-    const fromSlider = (value) => {
-      const v_linear = chart_x_origin + value / chart_x_scale;
-      let v2 = v_linear;
-      if (input2.distScale === "log") {
-        if (v_linear <= chart_x_origin) {
-          v2 = chart_x_origin === 0 ? 0 : 2 ** chart_x_origin;
-        } else {
-          v2 = 2 ** v_linear;
+  function readChannel(channelId) {
+    return documentChannels().find((sc2) => sc2.id === channelId);
+  }
+  function removeFromQueues(key2) {
+    const idx = queue.indexOf(key2);
+    if (idx >= 0) queue.splice(idx, 1);
+  }
+  function enqueue(job) {
+    removeFromQueues(job.rasterKey);
+    queue.push(job.rasterKey);
+  }
+  function finishJob(job, gen) {
+    if (gen !== generation) return;
+    jobsByKey.delete(job.rasterKey);
+    removeFromQueues(job.rasterKey);
+    inFlight$1.delete(job.rasterKey);
+    notify();
+  }
+  function commitFitted(job, window2, range2) {
+    const doc = useDocumentStore.getState();
+    const channels2 = flattenImageChannelsInDocumentOrder(doc.images);
+    let changed = false;
+    const next2 = channels2.map((sc2) => {
+      if (!job.channelIds.has(sc2.id) || sc2.gmmContrastLimits) return sc2;
+      changed = true;
+      const dist2 = sc2.sourceDistribution;
+      const distMatches = range2 != null && (dist2 == null ? void 0 : dist2.XScale) === "linear" && dist2.LowerRange === range2.min && dist2.UpperRange === range2.max;
+      return {
+        ...sc2,
+        gmmContrastLimits: {
+          lower: window2.lower,
+          upper: window2.upper
+        },
+        ...hasOwnLimits(sc2) ? {} : {
+          lowerLimit: window2.lower,
+          upperLimit: window2.upper
+        },
+        ...range2 ? {
+          floatRange: range2
+        } : {},
+        ...range2 && !distMatches ? {
+          sourceDistribution: void 0
+        } : {}
+      };
+    });
+    if (changed) {
+      doc.setImages(applySourceChannelsToImages(doc.images, next2));
+    }
+    const filledRowIds = [];
+    const nextGroups = doc.channelGroups.map((g2) => ({
+      ...g2,
+      channels: g2.channels.map((gc2) => {
+        if (!job.channelIds.has(gc2.channelId)) return gc2;
+        if (!rowsAwaitingFit.has(gc2.id)) return gc2;
+        if (!looksLikeImportDefaultLimits(gc2.lowerLimit, gc2.upperLimit)) {
+          return gc2;
+        }
+        filledRowIds.push(gc2.id);
+        return {
+          ...gc2,
+          lowerLimit: window2.lower,
+          upperLimit: window2.upper
+        };
+      })
+    }));
+    if (filledRowIds.length > 0) {
+      for (const id2 of filledRowIds) rowsAwaitingFit.delete(id2);
+      doc.setChannelGroups(nextGroups);
+    }
+  }
+  function planeSize$1(plane) {
+    const xi2 = plane.labels.indexOf("x");
+    const yi2 = plane.labels.indexOf("y");
+    return {
+      width: xi2 >= 0 ? plane.shape[xi2] : 0,
+      height: yi2 >= 0 ? plane.shape[yi2] : 0
+    };
+  }
+  function pickTileCoords(nx, ny) {
+    if (nx <= 0 || ny <= 0) return [];
+    const cx2 = Math.floor(nx / 2);
+    const cy = Math.floor(ny / 2);
+    const out = [];
+    const seen2 = /* @__PURE__ */ new Set();
+    const add2 = (x2, y2) => {
+      if (x2 < 0 || y2 < 0 || x2 >= nx || y2 >= ny || out.length >= GMM_MAX_TILES) {
+        return;
+      }
+      const k2 = `${x2},${y2}`;
+      if (seen2.has(k2)) return;
+      seen2.add(k2);
+      out.push([
+        x2,
+        y2
+      ]);
+    };
+    add2(cx2, cy);
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) add2(cx2 + dx, cy + dy);
+    }
+    const sx = Math.max(1, Math.floor(nx / 3));
+    const sy = Math.max(1, Math.floor(ny / 3));
+    for (let y2 = 0; y2 < ny; y2 += sy) {
+      for (let x2 = 0; x2 < nx; x2 += sx) add2(x2, y2);
+    }
+    return out;
+  }
+  function sampleToUint16(v2, u8) {
+    if (u8) return v2 << 8;
+    if (!Number.isFinite(v2)) return 0;
+    return Math.max(0, Math.min(65535, Math.round(v2)));
+  }
+  async function fetchCoarsestUint16(loader, sourceIndex) {
+    var _a2;
+    const planes = loader.data;
+    if (!(planes == null ? void 0 : planes.length)) return null;
+    const cIdx = planes[0].labels.indexOf("c");
+    const nC = cIdx >= 0 ? planes[0].shape[cIdx] : 1;
+    if (sourceIndex < 0 || sourceIndex >= nC) return null;
+    const selection = {
+      t: 0,
+      z: 0,
+      c: sourceIndex
+    };
+    const raw2 = new Float64Array(GMM_MAX_SAMPLES);
+    for (let i2 = planes.length - 1; i2 >= 0; i2--) {
+      const plane = planes[i2];
+      const { width, height } = planeSize$1(plane);
+      if (width <= 0 || height <= 0) continue;
+      const ts = Math.max(1, plane.tileSize || Math.max(width, height));
+      const nx = Math.ceil(width / ts);
+      const ny = Math.ceil(height / ts);
+      const maxTile = Math.min(ts, width) * Math.min(ts, height);
+      if (maxTile > GMM_MAX_DECODE_PIXELS) continue;
+      let o2 = 0;
+      let sawU8 = false;
+      for (const [x2, y2] of pickTileCoords(nx, ny)) {
+        if (o2 >= GMM_MAX_SAMPLES) break;
+        let data2;
+        try {
+          const tile = await plane.getTile({
+            x: x2,
+            y: y2,
+            selection
+          });
+          if ((_a2 = tile == null ? void 0 : tile.data) == null ? void 0 : _a2.length) data2 = tile.data;
+        } catch {
+          continue;
+        }
+        if (!(data2 == null ? void 0 : data2.length) || data2.length > GMM_MAX_DECODE_PIXELS) continue;
+        if (data2 instanceof Uint8Array || data2 instanceof Uint8ClampedArray) {
+          sawU8 = true;
+        }
+        const stride = Math.max(1, Math.ceil(data2.length / (GMM_MAX_SAMPLES - o2)));
+        for (let p2 = 0; p2 < data2.length && o2 < GMM_MAX_SAMPLES; p2 += stride) {
+          raw2[o2++] = Number(data2[p2]);
         }
       }
-      return Math.max(dtypeMin, Math.min(dtypeMax, v2));
-    };
-    const toSlider = (value) => {
-      let v2 = value;
-      if (input2.distScale === "log") {
-        if (chart_x_origin === 0 && v2 <= 0) {
-          v2 = 0;
-        } else {
-          const minPositive = chart_x_origin === 0 ? 1 : 2 ** chart_x_origin;
-          v2 = Math.log2(Math.max(minPositive, v2));
-        }
+      if (o2 === 0) continue;
+      const samples = raw2.subarray(0, o2);
+      const range2 = isFloatDtype(plane.dtype) ? finiteSampleRange(samples) : null;
+      const u16 = new Uint16Array(o2);
+      for (let s2 = 0; s2 < o2; s2++) {
+        u16[s2] = range2 ? quantizeFloatToUint16(samples[s2], range2) : sampleToUint16(samples[s2], sawU8);
       }
-      return Math.round(chart_x_scale * Math.max(0, Math.min(chart_x_range, v2 - chart_x_origin)));
-    };
-    return {
-      fromSlider,
-      toSlider,
-      sliderSteps: chart_x_steps,
-      dtypeMin,
-      dtypeMax
-    };
-  }
-  function histogramSparklinePaths(values, width = 100, height = 11) {
-    const line = [
-      0,
-      ...values,
-      0
-    ];
-    const flat = line.slice(1, -1).every((v2) => v2 === line[1]);
-    const max2 = Math.max(1, ...flat ? [
-      2 * line[1]
-    ] : line);
-    const len2 = Math.max(2, line.length);
-    const linePath = line.reduce((d2, v2, index2) => {
-      const i2 = Math.min(Math.max(index2, 1), len2 - 2) - 1;
-      const x2 = Math.min(Math.max(i2 / (len2 - 3), 0), 1);
-      const y2 = Math.min(Math.max(1 - v2 / max2, 0), 1);
-      const action = d2.length ? "L" : "M";
-      return `${d2} ${action} ${width * x2} ${height * y2}`;
-    }, "");
-    const fillPath = `${linePath} L ${width} ${height} L 0 ${height} Z`;
-    return {
-      linePath,
-      fillPath
-    };
-  }
-  function renderingForSource(live2, sourceChannelId, kind) {
-    if ((live2 == null ? void 0 : live2.kind) === kind && live2.sourceChannelId === sourceChannelId) {
-      return live2;
+      return {
+        u16,
+        range: range2
+      };
     }
     return null;
   }
-  function contrastEditorPropsForSource(channelRendering, sc2, color2, limits) {
-    const liveColor = renderingForSource(channelRendering, sc2.id, "color");
-    const c2 = liveColor ?? (sc2.color ? color2 : void 0);
-    const liveContrast = renderingForSource(channelRendering, sc2.id, "contrast");
-    return {
-      groupId: "",
-      channelId: sc2.id,
-      sourceChannelId: sc2.id,
-      channelLabel: sc2.name,
-      r: c2 == null ? void 0 : c2.r,
-      g: c2 == null ? void 0 : c2.g,
-      b: c2 == null ? void 0 : c2.b,
-      lowerLimit: liveContrast ? liveContrast.lower : limits[0],
-      upperLimit: liveContrast ? liveContrast.upper : limits[1],
-      distribution: sc2.sourceDistribution ?? null,
-      sourceDataTypeId: sc2.sourceDataTypeId,
-      floatRange: channelFloatRange(sc2)
-    };
-  }
-  function contrastEditorPropsForGroupRow(channelRendering, groupId, gc2, sc2) {
-    const sourceId = (sc2 == null ? void 0 : sc2.id) ?? gc2.channelId;
-    const liveColor = renderingForSource(channelRendering, sourceId, "color");
-    const c2 = liveColor ?? gc2.color;
-    const liveContrast = renderingForSource(channelRendering, sourceId, "contrast");
-    return {
-      groupId,
-      channelId: gc2.id,
-      sourceChannelId: sourceId,
-      channelLabel: (sc2 == null ? void 0 : sc2.name) ?? "Channel",
-      r: c2.r ?? 0,
-      g: c2.g ?? 0,
-      b: c2.b ?? 0,
-      lowerLimit: liveContrast ? liveContrast.lower : gc2.lowerLimit,
-      upperLimit: liveContrast ? liveContrast.upper : gc2.upperLimit,
-      distribution: (sc2 == null ? void 0 : sc2.sourceDistribution) ?? null,
-      sourceDataTypeId: sc2 == null ? void 0 : sc2.sourceDataTypeId,
-      floatRange: sc2 ? channelFloatRange(sc2) : null
-    };
-  }
-  function ChannelContrastEditor(props) {
-    var _a2, _b2;
-    const setChannelGroups = useDocumentStore((s2) => s2.setChannelGroups);
-    const setImages = useDocumentStore((s2) => s2.setImages);
-    const dist2 = props.distribution ?? EMPTY_DIST;
-    const [expanded, setExpanded] = reactExports.useState(false);
-    const rangeMin = (_a2 = props.floatRange) == null ? void 0 : _a2.min;
-    const rangeMax = (_b2 = props.floatRange) == null ? void 0 : _b2.max;
-    const range2 = reactExports.useMemo(() => rangeMin != null && rangeMax != null ? {
-      min: rangeMin,
-      max: rangeMax
-    } : null, [
-      rangeMin,
-      rangeMax
-    ]);
-    const fractional = range2 != null;
-    const dtypeMax = sourceDtypeMax(props.sourceDataTypeId);
-    const chart = reactExports.useMemo(() => resolveHistogramChartView(dist2, {
-      floatRange: range2,
-      dtypeMax,
-      expanded,
-      lowerLimit: props.lowerLimit
-    }), [
-      dist2,
-      expanded,
-      range2,
-      dtypeMax,
-      props.lowerLimit
-    ]);
-    const scale2 = reactExports.useMemo(() => buildContrastScale(chart.scaleInput), [
-      chart.scaleInput
-    ]);
-    const [sliderMin, setSliderMin] = reactExports.useState(() => scale2.toSlider(props.lowerLimit));
-    const [sliderMax, setSliderMax] = reactExports.useState(() => scale2.toSlider(props.upperLimit));
-    const sliderMinRef = reactExports.useRef(sliderMin);
-    const sliderMaxRef = reactExports.useRef(sliderMax);
-    const editingLimitRef = reactExports.useRef(false);
-    const scaleRef = reactExports.useRef(scale2);
-    if (scaleRef.current !== scale2) {
-      scaleRef.current = scale2;
-      if (!editingLimitRef.current) {
-        const lo = scale2.toSlider(props.lowerLimit);
-        const hi2 = scale2.toSlider(props.upperLimit);
-        sliderMinRef.current = lo;
-        sliderMaxRef.current = hi2;
-        if (lo !== sliderMin) setSliderMin(lo);
-        if (hi2 !== sliderMax) setSliderMax(hi2);
+  async function runJob(job, gen) {
+    await acquire(fetchUsedBox, fetchWaiters, FETCH_CONCURRENCY);
+    let sampled = null;
+    try {
+      if (gen !== generation) return;
+      sampled = await fetchCoarsestUint16(job.loader, job.index);
+    } finally {
+      release(fetchUsedBox, fetchWaiters);
+      pump();
+    }
+    if (gen !== generation) return;
+    if (!sampled) {
+      failedKeys.add(job.rasterKey);
+      finishJob(job, gen);
+      pump();
+      return;
+    }
+    await acquire(fitUsedBox, fitWaiters, FIT_CONCURRENCY);
+    let window2 = null;
+    try {
+      if (gen === generation) {
+        window2 = await fitChannelGmmContrastFromUint16(sampled.u16);
+      }
+    } finally {
+      release(fitUsedBox, fitWaiters);
+    }
+    if (gen !== generation) return;
+    if (sampled.range) {
+      const range2 = sampled.range;
+      if (window2) {
+        window2 = {
+          lower: dequantizeFromUint16(window2.lower, range2),
+          upper: dequantizeFromUint16(window2.upper, range2)
+        };
+      }
+      if (!window2 || !(window2.upper > window2.lower)) {
+        window2 = {
+          lower: range2.min,
+          upper: range2.max
+        };
       }
     }
-    const [minInput, setMinInput] = reactExports.useState(() => formatContrastLimit(props.lowerLimit, range2));
-    const [maxInput, setMaxInput] = reactExports.useState(() => formatContrastLimit(props.upperLimit, range2));
-    const lastCommittedRangeRef = reactExports.useRef([
-      snapContrastLimit(props.lowerLimit, fractional),
-      snapContrastLimit(props.upperLimit, fractional)
-    ]);
-    reactExports.useEffect(() => {
-      if (editingLimitRef.current) return;
-      const lo = snapContrastLimit(props.lowerLimit, fractional);
-      const hi2 = snapContrastLimit(props.upperLimit, fractional);
-      const loStep = scale2.toSlider(props.lowerLimit);
-      const hiStep = scale2.toSlider(props.upperLimit);
-      setSliderMin(loStep);
-      setSliderMax(hiStep);
-      setMinInput(formatContrastLimit(lo, range2));
-      setMaxInput(formatContrastLimit(hi2, range2));
-      lastCommittedRangeRef.current = [
-        lo,
-        hi2
-      ];
-      sliderMinRef.current = loStep;
-      sliderMaxRef.current = hiStep;
-    }, [
-      props.lowerLimit,
-      props.upperLimit,
-      scale2,
-      fractional,
-      range2
-    ]);
-    const previewRange = (lower, upper) => {
-      useAppStore.getState().setChannelRendering({
-        kind: "contrast",
-        sourceChannelId: props.sourceChannelId,
-        lower,
-        upper
+    if (!window2) {
+      failedKeys.add(job.rasterKey);
+      finishJob(job, gen);
+      pump();
+      return;
+    }
+    commitFitted(job, window2, sampled.range);
+    finishJob(job, gen);
+    pump();
+  }
+  function intern(job) {
+    const existing = inFlight$1.get(job.rasterKey);
+    if (existing) return existing;
+    removeFromQueues(job.rasterKey);
+    const gen = generation;
+    const promise = runJob(job, gen).catch((error2) => {
+      if (gen === generation) {
+        failedKeys.add(job.rasterKey);
+        finishJob(job, gen);
+        pump();
+      }
+    });
+    inFlight$1.set(job.rasterKey, promise);
+    notify();
+    return promise;
+  }
+  function pump() {
+    for (const key2 of [
+      ...queue
+    ]) {
+      const job = jobsByKey.get(key2);
+      if (!job || inFlight$1.has(key2)) continue;
+      intern(job);
+    }
+  }
+  function upsertJob(args) {
+    const { sc: sc2, loader, retryFailed } = args;
+    const key2 = rasterKey(sc2.imageId, sc2.index);
+    if (failedKeys.has(key2)) {
+      if (!retryFailed) return null;
+      failedKeys.delete(key2);
+    }
+    const existing = jobsByKey.get(key2);
+    if (existing) {
+      existing.channelIds.add(sc2.id);
+      if (!inFlight$1.has(key2)) enqueue(existing);
+      return existing;
+    }
+    const job = {
+      rasterKey: key2,
+      loader,
+      sourceImageId: sc2.imageId,
+      index: sc2.index,
+      channelIds: /* @__PURE__ */ new Set([
+        sc2.id
+      ])
+    };
+    jobsByKey.set(key2, job);
+    enqueue(job);
+    return job;
+  }
+  function targetFor(channelId) {
+    const all2 = documentChannels();
+    const sc2 = all2.find((c2) => c2.id === channelId);
+    if (!sc2 || !isGmmEligible(sc2, all2)) return null;
+    const loader = loadersByImageId.get(sc2.imageId);
+    if (!loader) return null;
+    return {
+      sc: sc2,
+      loader
+    };
+  }
+  function reconcileGmm(args) {
+    const { loaderEntries, channels: channels2, visibleChannelIds } = args;
+    loadersByImageId.clear();
+    for (const entry of loaderEntries) {
+      loadersByImageId.set(entry.sourceImageId, entry.loader);
+    }
+    const liveIds = new Set(loaderEntries.map((e2) => e2.sourceImageId));
+    for (const [key2, job] of [
+      ...jobsByKey
+    ]) {
+      if (liveIds.has(job.sourceImageId)) continue;
+      if (!inFlight$1.has(key2)) {
+        jobsByKey.delete(key2);
+        removeFromQueues(key2);
+      }
+    }
+    for (const sc2 of channels2) {
+      if (!isGmmEligible(sc2, channels2)) continue;
+      if (sc2.gmmContrastLimits) continue;
+      if (!visibleChannelIds.has(sc2.id)) continue;
+      const loader = loadersByImageId.get(sc2.imageId);
+      if (!loader) continue;
+      upsertJob({
+        sc: sc2,
+        loader,
+        retryFailed: false
       });
-    };
-    const commitRange = (lower, upper) => {
-      const lo = snapContrastLimit(lower, fractional);
-      const hi2 = snapContrastLimit(upper, fractional);
-      const [lastLo, lastHi] = lastCommittedRangeRef.current;
-      if (lo === lastLo && hi2 === lastHi) {
-        useAppStore.getState().clearChannelRendering();
-        return;
+    }
+    notify();
+    pump();
+  }
+  async function ensureGmm(channelIds) {
+    const result = /* @__PURE__ */ new Map();
+    const waits = [];
+    for (const channelId of channelIds) {
+      const target = targetFor(channelId);
+      if (!target) continue;
+      const current = asWindow(target.sc.gmmContrastLimits);
+      if (current) {
+        result.set(channelId, current);
+        continue;
       }
-      lastCommittedRangeRef.current = [
-        lo,
-        hi2
-      ];
-      const doc = useDocumentStore.getState();
-      if (props.groupId) {
-        setChannelGroups(applyGroupChannelRange(doc.channelGroups, {
-          LowerRange: lo,
-          UpperRange: hi2,
-          group_uuid: props.groupId,
-          channel_uuid: props.channelId
-        }));
-      } else {
-        setImages(applySourceChannelRange(doc.images, props.sourceChannelId, lo, hi2));
+      const job = upsertJob({
+        ...target,
+        retryFailed: true
+      });
+      if (!job) continue;
+      waits.push(intern(job).then(() => {
+        var _a2;
+        const limits = asWindow((_a2 = readChannel(channelId)) == null ? void 0 : _a2.gmmContrastLimits);
+        if (limits) result.set(channelId, limits);
+      }));
+    }
+    notify();
+    pump();
+    await Promise.all(waits);
+    return result;
+  }
+  function awaitGroupRowFits(rows2) {
+    const all2 = documentChannels();
+    for (const row2 of rows2) {
+      const sc2 = all2.find((c2) => c2.id === row2.channelId);
+      if (sc2 && !sc2.gmmContrastLimits && isGmmEligible(sc2, all2)) {
+        rowsAwaitingFit.add(row2.id);
       }
-      useAppStore.getState().clearChannelRendering();
+    }
+  }
+  function isGroupRowAwaitingFit(rowId) {
+    return rowsAwaitingFit.has(rowId);
+  }
+  function subscribeGmmFit(onStoreChange) {
+    listeners$1.add(onStoreChange);
+    return () => {
+      listeners$1.delete(onStoreChange);
     };
-    reactExports.useEffect(() => {
+  }
+  function getGmmPendingIds() {
+    return snapshot.pendingIds;
+  }
+  function clearGmmScheduler() {
+    generation += 1;
+    loadersByImageId.clear();
+    jobsByKey.clear();
+    queue.length = 0;
+    inFlight$1.clear();
+    failedKeys.clear();
+    pendingKey = "";
+    snapshot = emptySnapshot;
+    for (const listener of listeners$1) listener();
+  }
+  function makeGroupChannelRow(sc2, slotIndex, sourceChannels2) {
+    const [srcLo, srcHi] = effectiveSourceLimits(sc2);
+    const seed = planarRgbDisplayColor(sc2, sourceChannels2) ?? seedRgbForGroupChannelIndex(slotIndex);
+    return {
+      id: crypto.randomUUID(),
+      lowerLimit: srcLo,
+      upperLimit: srcHi,
+      color: sc2.color ?? seed,
+      channelId: sc2.id,
+      ...isMaskChannel(sc2) ? {
+        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
+      } : {}
+    };
+  }
+  const rerun = /* @__PURE__ */ new Set();
+  let tools = {
+    locks: /* @__PURE__ */ new Map(),
+    optimizing: /* @__PURE__ */ new Set()
+  };
+  const listeners = /* @__PURE__ */ new Set();
+  function update(patch2) {
+    tools = {
+      ...tools,
+      ...patch2
+    };
+    for (const l2 of listeners) l2();
+  }
+  function withId(set2, id2, on2) {
+    const next2 = new Set(set2);
+    if (on2) next2.add(id2);
+    else next2.delete(id2);
+    return next2;
+  }
+  function useColorTools() {
+    return reactExports.useSyncExternalStore((l2) => {
+      listeners.add(l2);
       return () => {
-        const { channelRendering, clearChannelRendering } = useAppStore.getState();
-        if ((channelRendering == null ? void 0 : channelRendering.kind) === "contrast" && channelRendering.sourceChannelId === props.sourceChannelId) {
-          clearChannelRendering();
-        }
+        listeners.delete(l2);
       };
-    }, [
-      props.sourceChannelId
-    ]);
-    const syncFromSliders = (loStep, hiStep, commit) => {
-      const active = scaleRef.current;
-      const lo = snapContrastLimit(active.fromSlider(loStep), fractional);
-      const hi2 = snapContrastLimit(active.fromSlider(hiStep), fractional);
-      setMinInput(formatContrastLimit(lo, range2));
-      setMaxInput(formatContrastLimit(hi2, range2));
-      if (commit) {
-        commitRange(lo, hi2);
+    }, () => tools, () => tools);
+  }
+  const NO_LOCKS = /* @__PURE__ */ new Set();
+  function lockedRows(group2) {
+    const set2 = tools.locks.get(group2.id);
+    if (!set2) return NO_LOCKS;
+    return new Set(group2.channels.map((gc2) => gc2.id).filter((id2) => set2.has(id2)));
+  }
+  function toggleLock(groupId, rowId) {
+    var _a2;
+    setLock(groupId, rowId, !((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId)));
+  }
+  function lockRow(groupId, rowId) {
+    setLock(groupId, rowId, true);
+  }
+  function setLock(groupId, rowId, on2) {
+    var _a2;
+    if (Boolean((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId)) === on2) return;
+    const locks = new Map(tools.locks);
+    const set2 = withId(locks.get(groupId) ?? NO_LOCKS, rowId, on2);
+    if (set2.size) locks.set(groupId, set2);
+    else locks.delete(groupId);
+    update({
+      locks
+    });
+  }
+  function sourceChannels() {
+    return flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images);
+  }
+  function recolorableRows(group2, channels2) {
+    return group2.channels.filter((gc2) => {
+      const sc2 = findSourceChannel(channels2, gc2.channelId);
+      return Boolean(sc2 && isImageChannel(sc2) && sc2.samples !== 3 && !isRgbDisplayChannel(sc2, channels2));
+    });
+  }
+  const OPTIMIZE_NEEDS = "Needs at least two image channels";
+  function canOptimize(group2, channels2) {
+    return recolorableRows(group2, channels2).length >= 2;
+  }
+  function pendingIds(group2, channels2, locked) {
+    return recolorableRows(group2, channels2).filter((gc2) => !locked.has(gc2.id)).map((gc2) => gc2.channelId);
+  }
+  const AWAITING_COLOR = {
+    r: 0,
+    g: 0,
+    b: 0
+  };
+  function isAwaitingColor(color2) {
+    return !color2.r && !color2.g && !color2.b;
+  }
+  function setGroupsInLastStep(groups2) {
+    const history = useDocumentStore.temporal.getState();
+    history.pause();
+    try {
+      useDocumentStore.getState().setChannelGroups(groups2);
+    } finally {
+      history.resume();
+    }
+  }
+  function seedAwaitingRows(groupId) {
+    const groups2 = useDocumentStore.getState().channelGroups;
+    const group2 = groups2.find((g2) => g2.id === groupId);
+    if (!(group2 == null ? void 0 : group2.channels.some((gc2) => isAwaitingColor(gc2.color)))) return;
+    setGroupsInLastStep(groups2.map((g2) => g2 !== group2 ? g2 : {
+      ...g2,
+      channels: g2.channels.map((gc2, i2) => isAwaitingColor(gc2.color) ? {
+        ...gc2,
+        color: seedRgbForGroupChannelIndex(i2)
+      } : gc2)
+    }));
+  }
+  async function optimizeGroupColors(groupId, locked) {
+    if (tools.optimizing.has(groupId)) {
+      rerun.add(groupId);
+      return;
+    }
+    const group2 = useDocumentStore.getState().channelGroups.find((g2) => g2.id === groupId);
+    if (!group2) return;
+    const channels2 = sourceChannels();
+    if (!canOptimize(group2, channels2)) return seedAwaitingRows(groupId);
+    const keep = locked ?? lockedRows(group2);
+    const pending2 = pendingIds(group2, channels2, keep);
+    update({
+      optimizing: withId(tools.optimizing, groupId, true)
+    });
+    setStackPalettePendingMany(pending2, true);
+    useAppStore.getState().clearChannelRendering();
+    try {
+      const colors = await optimizeChannelGroupWithLocks(group2, keep);
+      const next2 = applyOptimizedColorsToChannelGroup(useDocumentStore.getState().channelGroups, groupId, colors, {
+        lockedChannelRowIds: keep
+      });
+      if (group2.channels.some((gc2) => isAwaitingColor(gc2.color))) {
+        setGroupsInLastStep(next2);
       } else {
-        previewRange(lo, hi2);
+        useDocumentStore.getState().setChannelGroups(next2);
       }
+    } catch {
+      seedAwaitingRows(groupId);
+    } finally {
+      setStackPalettePendingMany(pending2, false);
+      update({
+        optimizing: withId(tools.optimizing, groupId, false)
+      });
+    }
+    if (rerun.delete(groupId)) colorAwaitingRows(groupId);
+  }
+  function colorAwaitingRows(groupId) {
+    const group2 = useDocumentStore.getState().channelGroups.find((g2) => g2.id === groupId);
+    if (!(group2 == null ? void 0 : group2.channels.some((gc2) => isAwaitingColor(gc2.color)))) return;
+    const keep = new Set(lockedRows(group2));
+    for (const gc2 of group2.channels) {
+      if (!isAwaitingColor(gc2.color)) keep.add(gc2.id);
+    }
+    void optimizeGroupColors(groupId, keep);
+  }
+  async function resetContrastToAuto(sourceId, row2) {
+    var _a2;
+    const fit = ((_a2 = findSourceChannel(sourceChannels(), sourceId)) == null ? void 0 : _a2.gmmContrastLimits) ?? (await ensureGmm([
+      sourceId
+    ])).get(sourceId);
+    if (!fit || !(fit.upper > fit.lower)) return;
+    writeContrastRange(row2 ?? {
+      sourceId
+    }, fit.lower, fit.upper);
+  }
+  function writeContrastRange(target, lower, upper) {
+    const doc = useDocumentStore.getState();
+    if ("rowId" in target) {
+      doc.setChannelGroups(applyGroupChannelRange(doc.channelGroups, {
+        LowerRange: lower,
+        UpperRange: upper,
+        group_uuid: target.groupId,
+        channel_uuid: target.rowId
+      }));
+    } else {
+      doc.setImages(patchSourceChannelOnImages(doc.images, target.sourceId, {
+        lowerLimit: lower,
+        upperLimit: upper
+      }));
+    }
+    useAppStore.getState().clearChannelRendering();
+  }
+  const RGB_UNIT_CHIP_HEX = "cc00ff";
+  function buildState(args) {
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(args.images);
+    const filled = applyVisibilityTransition(sourceChannels2, args.groups, args.stack, args.rows, {
+      kind: "sync"
+    });
+    const activeGroup = args.activeGroupId ? args.groups.find((g2) => g2.id === args.activeGroupId) : void 0;
+    const capVis = {
+      channels: sourceChannels2,
+      activeGroup,
+      channelGroups: args.groups,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities
     };
-    const trimmedRef = reactExports.useRef(false);
-    const distRef = reactExports.useRef(dist2);
-    trimmedRef.current = chart.startBin > 0;
-    distRef.current = dist2;
-    const onMinSlider = (e2) => {
-      editingLimitRef.current = true;
-      const v2 = Math.min(Number(e2.target.value), sliderMaxRef.current);
-      sliderMinRef.current = v2;
-      setSliderMin(v2);
-      syncFromSliders(v2, sliderMaxRef.current, false);
+    const painted = /* @__PURE__ */ new Set();
+    for (const im of args.images) {
+      for (const layer2 of paintedIntensityLayers(im.id, capVis)) {
+        painted.add(layer2.sc.id);
+      }
+    }
+    for (const sc2 of sourceChannels2) {
+      if (isMaskChannel(sc2) && isMaskSourceRendered({
+        sc: sc2,
+        channelGroups: args.groups,
+        stackVisibilities: filled.channelVisibilities,
+        groupRowVisibilities: filled.channelGroupRowVisibilities
+      })) {
+        painted.add(sc2.id);
+      }
+    }
+    return {
+      images: args.images,
+      groups: args.groups,
+      sourceChannels: sourceChannels2,
+      activeGroupId: args.activeGroupId,
+      activeGroup,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities,
+      paintedIds: painted,
+      imageLabels: uniqueImageDisplayLabels(args.images),
+      channelRendering: args.channelRendering
     };
-    const onMinPointerDown = (e2) => {
-      if (e2.button !== 0) return;
-      const pointerId = e2.pointerId;
-      let markX = sliderMinRef.current <= 0 ? e2.clientX : null;
-      const stop = () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
-        window.removeEventListener("pointercancel", up);
+  }
+  function useChannelState() {
+    const images = useDocumentStore((s2) => s2.images);
+    const groups2 = useDocumentStore((s2) => s2.channelGroups);
+    const activeGroupId = useAppStore((s2) => s2.activeChannelGroupId);
+    const stack2 = useAppStore((s2) => s2.channelVisibilities);
+    const rows2 = useAppStore((s2) => s2.channelGroupRowVisibilities);
+    const channelRendering = useAppStore((s2) => {
+      var _a2;
+      return ((_a2 = s2.channelRendering) == null ? void 0 : _a2.kind) === "color" ? s2.channelRendering : null;
+    });
+    return reactExports.useMemo(() => buildState({
+      images,
+      groups: groups2,
+      activeGroupId,
+      stack: stack2,
+      rows: rows2,
+      channelRendering
+    }), [
+      images,
+      groups2,
+      activeGroupId,
+      stack2,
+      rows2,
+      channelRendering
+    ]);
+  }
+  function getChannelState() {
+    var _a2;
+    const doc = useDocumentStore.getState();
+    const app = useAppStore.getState();
+    return buildState({
+      images: doc.images,
+      groups: doc.channelGroups,
+      activeGroupId: app.activeChannelGroupId,
+      stack: app.channelVisibilities,
+      rows: app.channelGroupRowVisibilities,
+      channelRendering: ((_a2 = app.channelRendering) == null ? void 0 : _a2.kind) === "color" ? app.channelRendering : null
+    });
+  }
+  function findChannel(state, sourceId) {
+    return findSourceChannel(state.sourceChannels, sourceId);
+  }
+  function channelsOfImage(state, imageId) {
+    return state.sourceChannels.filter((sc2) => sc2.imageId === imageId);
+  }
+  function isRgbImage(state, imageId) {
+    return isRgbDisplaySource(channelsOfImage(state, imageId).filter(isImageChannel));
+  }
+  function membershipsOf(state, sourceId) {
+    const out = [];
+    for (const group2 of state.groups) {
+      const row2 = group2.channels.find((gc2) => gc2.channelId === sourceId);
+      if (row2) out.push({
+        group: group2,
+        row: row2
+      });
+    }
+    return out;
+  }
+  function rowInGroup(group2, sourceId) {
+    return group2 == null ? void 0 : group2.channels.find((gc2) => gc2.channelId === sourceId);
+  }
+  function isRowVisible(state, rowId) {
+    return isGroupRowVisible(state.groupRowVisibilities, rowId);
+  }
+  function homeMembership(state, sourceId) {
+    const all2 = membershipsOf(state, sourceId);
+    return all2.find((m2) => isRowVisible(state, m2.row.id)) ?? all2.find((m2) => m2.group.id === state.activeGroupId) ?? all2[0] ?? null;
+  }
+  function isChannelShown(state, sourceId) {
+    return isShownViaRow(state, sourceId) || isShownOwnStyle(state, sourceId);
+  }
+  function isShownViaRow(state, sourceId) {
+    return membershipsOf(state, sourceId).some((m2) => isRowVisible(state, m2.row.id));
+  }
+  function isShownOwnStyle(state, sourceId) {
+    return membershipsOf(state, sourceId).length > 0 ? isOwnStyleShown(state.stackVisibilities, sourceId) : isStackVisible(state.stackVisibilities, sourceId);
+  }
+  function isDrawnOwnStyle(state, sourceId) {
+    return !isShownViaRow(state, sourceId) && isShownOwnStyle(state, sourceId);
+  }
+  function withoutOwnStyle(stack2, ids) {
+    const out = {
+      ...stack2
+    };
+    for (const id2 of ids) delete out[ownStyleKey(id2)];
+    return out;
+  }
+  function isChannelPainted(state, sourceId) {
+    return state.paintedIds.has(sourceId);
+  }
+  function displayHex(state, sourceId, row2) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2 || row2 && isAwaitingColor(row2.color)) return "";
+    return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
+  }
+  function shownHex(state, sourceId) {
+    var _a2;
+    return displayHex(state, sourceId, (_a2 = homeMembership(state, sourceId)) == null ? void 0 : _a2.row);
+  }
+  function editorChip(state, sourceId, groupId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return null;
+    const pick = groupId ? membershipsOf(state, sourceId).find((m2) => m2.group.id === groupId) : isShownViaRow(state, sourceId) ? homeMembership(state, sourceId) : null;
+    const visible = pick ? isRowVisible(state, pick.row.id) : isShownOwnStyle(state, sourceId);
+    return {
+      key: `editor:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
+      sourceId,
+      visible,
+      groupId: (pick == null ? void 0 : pick.group.id) ?? null,
+      groupRowId: pick == null ? void 0 : pick.row.id
+    };
+  }
+  function exceedsCap(state, imageId, next2) {
+    return vivIntensityCapExceeded(imageId, {
+      channels: state.sourceChannels,
+      activeGroup: state.activeGroup,
+      channelGroups: state.groups,
+      stackVisibilities: next2.stack,
+      groupRowVisibilities: next2.rows
+    });
+  }
+  function fitsCap(state, sourceIds, next2) {
+    const images = /* @__PURE__ */ new Set();
+    for (const id2 of sourceIds) {
+      const sc2 = findChannel(state, id2);
+      if (sc2 && isImageChannel(sc2)) images.add(sc2.imageId);
+    }
+    for (const imageId of images) {
+      if (exceedsCap(state, imageId, next2)) return false;
+    }
+    return true;
+  }
+  function commitVis(next2) {
+    const app = useAppStore.getState();
+    app.setChannelGroupRowVisibilities(next2.rows);
+    app.setChannelVisibilities(next2.stack);
+  }
+  function commitGroups(nextGroups) {
+    useDocumentStore.getState().setChannelGroups(nextGroups);
+    syncRowVisibilities(nextGroups);
+  }
+  function syncRowVisibilities(nextGroups) {
+    const app = useAppStore.getState();
+    app.setChannelGroupRowVisibilities(applyGroupRowVisibilities(nextGroups, app.channelGroupRowVisibilities, {
+      kind: "sync"
+    }, app.activeChannelGroupId));
+  }
+  function commitGroupsDroppingRows(before, nextGroups) {
+    const stillGrouped = new Set(nextGroups.flatMap((g2) => g2.channels.map((gc2) => gc2.channelId)));
+    const orphans = before.sourceChannels.filter((sc2) => !stillGrouped.has(sc2.id) && membershipsOf(before, sc2.id).length > 0);
+    const doc = useDocumentStore.getState();
+    let images = doc.images;
+    for (const sc2 of orphans) {
+      const home = homeMembership(before, sc2.id);
+      if (!sc2.color && home && isImageChannel(sc2)) {
+        images = patchSourceChannelOnImages(images, sc2.id, {
+          color: {
+            ...home.row.color
+          }
+        });
+      }
+    }
+    if (images !== doc.images) doc.setImagesAndChannelGroups(images, nextGroups);
+    else doc.setChannelGroups(nextGroups);
+    syncRowVisibilities(nextGroups);
+    if (orphans.length === 0) return;
+    const stack2 = {
+      ...useAppStore.getState().channelVisibilities
+    };
+    for (const sc2 of orphans) {
+      stack2[sc2.id] = isOwnStyleShown(before.stackVisibilities, sc2.id);
+      delete stack2[ownStyleKey(sc2.id)];
+    }
+    useAppStore.getState().setChannelVisibilities(stack2);
+  }
+  function adoptHomeStyle(state, rows2, recolor = /* @__PURE__ */ new Set()) {
+    for (const row2 of rows2) {
+      const home = homeMembership(state, row2.channelId);
+      if (!home || isDrawnOwnStyle(state, row2.channelId)) continue;
+      if (!recolor.has(row2.id)) row2.color = {
+        ...home.row.color
       };
-      const openPastCut = () => {
-        editingLimitRef.current = true;
-        const active = scaleRef.current;
-        const lo = active.fromSlider(sliderMinRef.current);
-        const hi2 = active.fromSlider(sliderMaxRef.current);
-        const full2 = buildContrastScale(resolveHistogramChartView(distRef.current, {
-          floatRange: range2,
-          dtypeMax,
-          expanded: true,
-          lowerLimit: lo
-        }).scaleInput);
-        const loStep = full2.toSlider(lo);
-        const hiStep = full2.toSlider(hi2);
-        scaleRef.current = full2;
-        sliderMinRef.current = loStep;
-        sliderMaxRef.current = hiStep;
-        setSliderMin(loStep);
-        setSliderMax(hiStep);
-        setMinInput(formatContrastLimit(snapContrastLimit(lo, fractional), range2));
-        setMaxInput(formatContrastLimit(snapContrastLimit(hi2, fractional), range2));
-        setExpanded(true);
+      row2.lowerLimit = home.row.lowerLimit;
+      row2.upperLimit = home.row.upperLimit;
+      if (home.row.maskVisualization) {
+        row2.maskVisualization = home.row.maskVisualization;
+      }
+    }
+  }
+  function unitSourceIds(state, sourceId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return [];
+    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+      return channelsOfImage(state, sc2.imageId).filter(isImageChannel).map((c2) => c2.id);
+    }
+    return [
+      sc2.id
+    ];
+  }
+  function canShowChannel(state, sourceId) {
+    if (isChannelShown(state, sourceId)) return true;
+    const next2 = showChannelVis(state, sourceId);
+    return !next2 || fitsCap(state, unitSourceIds(state, sourceId), next2);
+  }
+  function showChannelVis(state, sourceId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return null;
+    const { stackVisibilities: stack2, groupRowVisibilities: rows2 } = state;
+    if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc2)) {
+      const next2 = {
+        ...stack2
       };
-      const move = (ev) => {
-        if (ev.pointerId !== pointerId || !trimmedRef.current) return;
-        if (sliderMinRef.current > 0) {
-          markX = null;
-          return;
+      for (const id2 of unitSourceIds(state, sourceId)) {
+        next2[ownStyleKey(id2)] = true;
+      }
+      return {
+        stack: next2,
+        rows: rows2
+      };
+    }
+    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+      const next2 = visibilitiesForRgbUnit({
+        rgbChannels: channelsOfImage(state, sc2.imageId),
+        channelGroups: state.groups,
+        groupRowVisibilities: rows2,
+        stackVisibilities: stack2,
+        visible: true
+      });
+      return {
+        stack: next2.channelVisibilities,
+        rows: next2.channelGroupRowVisibilities
+      };
+    }
+    const home = homeMembership(state, sourceId);
+    if (home) {
+      return {
+        stack: stack2,
+        rows: withGroupRowVisible(rows2, state.groups, home.row.id, true)
+      };
+    }
+    return {
+      stack: {
+        ...stack2,
+        [sourceId]: true
+      },
+      rows: rows2
+    };
+  }
+  function isGroupShown(state, group2) {
+    return group2.channels.some((gc2) => isRowVisible(state, gc2.id));
+  }
+  function groupShownVis(state, group2) {
+    const rows2 = {
+      ...state.groupRowVisibilities
+    };
+    for (const gc2 of group2.channels) rows2[gc2.id] = true;
+    return {
+      stack: withoutOwnStyle(state.stackVisibilities, group2.channels.map((gc2) => gc2.channelId)),
+      rows: rows2
+    };
+  }
+  function canShowGroup(state, group2) {
+    return isGroupShown(state, group2) || fitsCap(state, group2.channels.map((gc2) => gc2.channelId), groupShownVis(state, group2));
+  }
+  const channelActions = {
+    setChannelShown(sourceId, shown) {
+      const state = getChannelState();
+      const sc2 = findChannel(state, sourceId);
+      if (!sc2) return false;
+      if (shown) {
+        const next2 = showChannelVis(state, sourceId);
+        if (!next2 || !fitsCap(state, unitSourceIds(state, sourceId), next2)) {
+          return false;
         }
-        if (markX == null) markX = ev.clientX;
-        if (markX - ev.clientX < 4) return;
-        stop();
-        openPastCut();
-      };
-      const up = (ev) => {
-        if (ev.pointerId !== pointerId) return;
-        stop();
-      };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
-      window.addEventListener("pointercancel", up);
-    };
-    const onMaxSlider = (e2) => {
-      editingLimitRef.current = true;
-      const v2 = Math.max(Number(e2.target.value), sliderMinRef.current);
-      sliderMaxRef.current = v2;
-      setSliderMax(v2);
-      syncFromSliders(sliderMinRef.current, v2, false);
-    };
-    const onSliderCommit = () => {
-      editingLimitRef.current = false;
-      syncFromSliders(sliderMinRef.current, sliderMaxRef.current, true);
-    };
-    const commitFromInputs = () => {
-      const preciseLo = snapContrastLimit(scale2.fromSlider(sliderMinRef.current), fractional);
-      const preciseHi = snapContrastLimit(scale2.fromSlider(sliderMaxRef.current), fractional);
-      let lo = minInput === formatContrastLimit(preciseLo, range2) ? preciseLo : Number.parseFloat(minInput);
-      let hi2 = maxInput === formatContrastLimit(preciseHi, range2) ? preciseHi : Number.parseFloat(maxInput);
-      if (!Number.isFinite(lo)) lo = scale2.dtypeMin;
-      if (!Number.isFinite(hi2)) hi2 = scale2.dtypeMax;
-      lo = snapContrastLimit(Math.max(scale2.dtypeMin, Math.min(scale2.dtypeMax, lo)), fractional);
-      hi2 = snapContrastLimit(Math.max(scale2.dtypeMin, Math.min(scale2.dtypeMax, hi2)), fractional);
-      if (lo > hi2) {
-        const t2 = lo;
-        lo = hi2;
-        hi2 = t2;
+        commitVis(next2);
+        if (isImageChannel(sc2) && !isRgbImage(state, sc2.imageId)) {
+          void assignOwnStyleColor(sourceId);
+        }
+        return true;
       }
-      setSliderMin(scale2.toSlider(lo));
-      setSliderMax(scale2.toSlider(hi2));
-      setMinInput(formatContrastLimit(lo, range2));
-      setMaxInput(formatContrastLimit(hi2, range2));
-      commitRange(lo, hi2);
+      const ids = unitSourceIds(state, sourceId);
+      if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+        const next2 = visibilitiesForRgbUnit({
+          rgbChannels: channelsOfImage(state, sc2.imageId),
+          channelGroups: state.groups,
+          groupRowVisibilities: state.groupRowVisibilities,
+          stackVisibilities: state.stackVisibilities,
+          visible: false
+        });
+        commitVis({
+          stack: withoutOwnStyle(next2.channelVisibilities, ids),
+          rows: next2.channelGroupRowVisibilities
+        });
+        return true;
+      }
+      const rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const m2 of membershipsOf(state, sourceId)) rows2[m2.row.id] = false;
+      commitVis({
+        stack: {
+          ...withoutOwnStyle(state.stackVisibilities, ids),
+          [sourceId]: false
+        },
+        rows: rows2
+      });
+      return true;
+    },
+    setRowShown(groupId, sourceId, shown) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return false;
+      const ids = unitSourceIds(state, sourceId);
+      let rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const id2 of ids) {
+        const row2 = rowInGroup(group2, id2);
+        if (!row2) continue;
+        rows2 = shown ? withGroupRowVisible(rows2, state.groups, row2.id, true) : {
+          ...rows2,
+          [row2.id]: false
+        };
+      }
+      const next2 = {
+        stack: shown ? withoutOwnStyle(state.stackVisibilities, ids) : state.stackVisibilities,
+        rows: rows2
+      };
+      if (shown && !fitsCap(state, ids, next2)) return false;
+      commitVis(next2);
+      return true;
+    },
+    setGroupShown(groupId, shown) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return false;
+      if (shown) {
+        const next2 = groupShownVis(state, group2);
+        const ids = group2.channels.map((gc2) => gc2.channelId);
+        if (!fitsCap(state, ids, next2)) return false;
+        commitVis(next2);
+        return true;
+      }
+      const rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const gc2 of group2.channels) rows2[gc2.id] = false;
+      commitVis({
+        stack: state.stackVisibilities,
+        rows: rows2
+      });
+      return true;
+    },
+    toggleRowShown(groupId, sourceId) {
+      const state = getChannelState();
+      const row2 = rowInGroup(state.groups.find((g2) => g2.id === groupId), sourceId);
+      if (!row2) return false;
+      const show = !isRowVisible(state, row2.id);
+      return channelActions.setRowShown(groupId, sourceId, show) && show;
+    },
+    toggleFromImage(sourceId) {
+      const state = getChannelState();
+      if (isChannelShown(state, sourceId)) {
+        channelActions.setChannelShown(sourceId, false);
+        return false;
+      }
+      const group2 = state.activeGroup;
+      return group2 && rowInGroup(group2, sourceId) ? channelActions.setRowShown(group2.id, sourceId, true) : channelActions.setChannelShown(sourceId, true);
+    },
+    renameChannel(sourceId, name2) {
+      const trimmed = name2.trim();
+      if (!trimmed) return;
+      const doc = useDocumentStore.getState();
+      doc.setImages(patchSourceChannelOnImages(doc.images, sourceId, {
+        name: trimmed
+      }));
+    },
+    showGroup(groupId) {
+      useAppStore.getState().showOnlyChannelGroup(groupId);
+    },
+    clearGroup() {
+      useAppStore.getState().clearActiveChannelGroup();
+    },
+    addToGroup(groupId, sourceId) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return;
+      const ids = unitSourceIds(state, sourceId).filter((id2) => !rowInGroup(group2, id2));
+      if (ids.length === 0) return;
+      const wasShown = isChannelShown(state, sourceId);
+      const newRows = ids.flatMap((id2, i2) => {
+        const sc2 = findChannel(state, id2);
+        return sc2 ? [
+          makeGroupChannelRow(sc2, group2.channels.length + i2, state.sourceChannels)
+        ] : [];
+      });
+      const nextGroup = {
+        ...group2,
+        channels: [
+          ...group2.channels,
+          ...newRows
+        ]
+      };
+      const recolorable = new Set(recolorableRows(nextGroup, state.sourceChannels).map((gc2) => gc2.id));
+      const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
+      const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
+      adoptHomeStyle(state, newRows, recolor);
+      if (optimize) {
+        for (const row2 of newRows) {
+          if (recolor.has(row2.id)) row2.color = {
+            ...AWAITING_COLOR
+          };
+        }
+      }
+      awaitGroupRowFits(newRows);
+      const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
+      commitGroups(nextGroups);
+      const show = wasShown || state.activeGroupId === groupId;
+      const after = getChannelState();
+      let rows2 = {
+        ...after.groupRowVisibilities
+      };
+      for (const row2 of newRows) {
+        rows2 = show ? withGroupRowVisible(rows2, nextGroups, row2.id, true) : {
+          ...rows2,
+          [row2.id]: false
+        };
+      }
+      const next2 = {
+        stack: withoutOwnStyle(after.stackVisibilities, ids),
+        rows: rows2
+      };
+      if (show && !fitsCap(after, ids, next2)) {
+        for (const row2 of newRows) next2.rows[row2.id] = false;
+      }
+      commitVis(next2);
+      if (optimize) colorAwaitingRows(groupId);
+    },
+    removeFromGroup(groupId, sourceId) {
+      const state = getChannelState();
+      const ids = new Set(unitSourceIds(state, sourceId));
+      commitGroupsDroppingRows(state, state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        channels: g2.channels.filter((gc2) => !ids.has(gc2.channelId))
+      } : g2));
+    },
+    createGroupFromView() {
+      const state = getChannelState();
+      const ids = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id) && !isShownViaRow(state, sc2.id)).map((sc2) => sc2.id);
+      const unique = [
+        ...new Set(ids.flatMap((id2) => unitSourceIds(state, id2)))
+      ];
+      const rows2 = unique.flatMap((id2, i2) => {
+        const sc2 = findChannel(state, id2);
+        return sc2 ? [
+          makeGroupChannelRow(sc2, i2, state.sourceChannels)
+        ] : [];
+      });
+      adoptHomeStyle(state, rows2);
+      awaitGroupRowFits(rows2);
+      const group2 = {
+        id: crypto.randomUUID(),
+        name: `Group ${state.groups.length + 1}`,
+        channels: rows2
+      };
+      commitGroups([
+        ...state.groups,
+        group2
+      ]);
+      channelActions.showGroup(group2.id);
+      return group2.id;
+    },
+    renameGroup(groupId, name2) {
+      const trimmed = name2.trim();
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!trimmed || !group2 || group2.name === trimmed) return;
+      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        name: trimmed
+      } : g2));
+    },
+    deleteGroup(groupId) {
+      const state = getChannelState();
+      const next2 = state.groups.filter((g2) => g2.id !== groupId);
+      commitGroupsDroppingRows(state, next2);
+      if (state.activeGroupId === groupId) {
+        if (next2[0]) useAppStore.getState().showOnlyChannelGroup(next2[0].id);
+        else useAppStore.setState({
+          activeChannelGroupId: null
+        });
+      }
+    }
+  };
+  function toUnit(state, sc2) {
+    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
+      key: `rgb:${sc2.imageId}`,
+      id: sc2.id,
+      name: "H&E",
+      rgb: true,
+      imageId: sc2.imageId
+    } : {
+      key: sc2.id,
+      id: sc2.id,
+      name: sc2.name,
+      rgb: false,
+      imageId: sc2.imageId
     };
-    const minFrac = sliderMin / scale2.sliderSteps;
-    const maxFrac = sliderMax / scale2.sliderSteps;
-    const { linePath: histLinePath, fillPath: histFillPath } = histogramSparklinePaths(chart.yValues);
-    const histogramClipId = reactExports.useId();
-    const histogramViewX = 1.15;
-    const histogramViewWidth = 96.7;
-    const histogramClipX = histogramViewX + minFrac * histogramViewWidth;
-    const histogramClipWidth = (maxFrac - minFrac) * histogramViewWidth;
-    const trimmed = chart.startBin > 0;
+  }
+  const dedupe = (list2) => list2.filter((u2, i2) => list2.findIndex((v2) => v2.key === u2.key) === i2);
+  function imageUnits(state, imageId) {
+    return dedupe(channelsOfImage(state, imageId).map((sc2) => toUnit(state, sc2)));
+  }
+  function groupMembers(state, group2) {
+    return dedupe(group2.channels.flatMap((row2) => {
+      const sc2 = findChannel(state, row2.channelId);
+      return sc2 ? [
+        {
+          ...toUnit(state, sc2),
+          row: row2
+        }
+      ] : [];
+    }));
+  }
+  function groupsUsing(state, unit) {
+    return state.groups.filter((g2) => g2.channels.some((gc2) => gc2.channelId === unit.id));
+  }
+  function channelNameMatchesQuery(name2, query) {
+    const qRaw = query.trim().toLowerCase();
+    if (qRaw.length === 0) return true;
+    const nRaw = name2.toLowerCase();
+    if (nRaw.includes(qRaw)) return true;
+    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
+    if (q2.length === 0) return true;
+    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
+    if (n2.includes(q2)) return true;
+    let i2 = 0;
+    for (let k2 = 0; k2 < n2.length; k2++) {
+      if (n2[k2] === q2[i2]) {
+        i2 += 1;
+        if (i2 === q2.length) return true;
+      }
+    }
+    return false;
+  }
+  const search$3 = "_search_jypkg_2";
+  const styles$C = {
+    search: search$3
+  };
+  function cx(...names) {
+    return names.filter(Boolean).join(" ");
+  }
+  function ChannelSearch(props) {
+    return jsxRuntimeExports.jsx("input", {
+      ref: props.inputRef,
+      type: "search",
+      className: cx(minervaTheme.input, styles$C.search),
+      placeholder: "Search channels",
+      "aria-label": props.label,
+      value: props.value,
+      onChange: (e2) => props.onChange(e2.target.value),
+      onKeyDown: (e2) => {
+        var _a2;
+        if (e2.key === "Escape") {
+          e2.preventDefault();
+          if (props.value) props.onChange("");
+          else (_a2 = props.onEscapeEmpty) == null ? void 0 : _a2.call(props);
+        }
+      }
+    });
+  }
+  const SvgChevronDown = (props) => reactExports.createElement("svg", {
+    width: "1em",
+    height: "1em",
+    viewBox: "0 0 12 12",
+    fill: "currentColor",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M2 4L6 8L10 4",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    fill: "none"
+  }));
+  const chevronRight = "_chevronRight_m5cf6_1";
+  const chevronLeft = "_chevronLeft_m5cf6_2";
+  const chevronDown = "_chevronDown_m5cf6_3";
+  const chevronUp = "_chevronUp_m5cf6_4";
+  const styles$B = {
+    chevronRight,
+    chevronLeft,
+    chevronDown,
+    chevronUp
+  };
+  const DIRECTION_CLASS = {
+    right: styles$B.chevronRight,
+    left: styles$B.chevronLeft,
+    down: styles$B.chevronDown,
+    up: styles$B.chevronUp
+  };
+  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
+    return jsxRuntimeExports.jsx(SvgChevronDown, {
+      className: [
+        DIRECTION_CLASS[direction2],
+        className2
+      ].filter(Boolean).join(" "),
+      "aria-hidden": true
+    });
+  }
+  const clamp$1 = "_clamp_12u14_5";
+  const open = "_open_12u14_14";
+  const more = "_more_12u14_29";
+  const less$2 = "_less_12u14_30";
+  const styles$A = {
+    clamp: clamp$1,
+    open,
+    more,
+    less: less$2
+  };
+  const MORE_W = 30;
+  function ClampedChips(props) {
+    const { rows: rows2, open: open2, sig } = props;
+    const ref = reactExports.useRef(null);
+    const [fit, setFit] = reactExports.useState(null);
+    const focusNext = reactExports.useRef(null);
+    const firstHidden = reactExports.useRef(0);
+    const keepSpot = !open2 || Boolean(props.onClose);
+    reactExports.useLayoutEffect(() => {
+      const el2 = ref.current;
+      if (!el2) return;
+      const measure = () => {
+        const list2 = [
+          ...el2.querySelectorAll(":scope > div:not([data-aux])")
+        ];
+        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
+        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
+        const clamped = !open2;
+        for (const c2 of list2) {
+          c2.style.marginRight = "";
+          c2.style.gridColumnStart = "";
+        }
+        let n2 = list2.length;
+        const tops = [
+          ...new Set(list2.map((c2) => c2.offsetTop))
+        ].sort((a2, b2) => a2 - b2);
+        if (tops.length > rows2) {
+          const lastTop = tops[rows2 - 1];
+          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
+          const room = el2.clientWidth - MORE_W;
+          while (n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > room)) {
+            n2--;
+          }
+        }
+        for (const [i2, c2] of list2.entries()) {
+          c2.style.visibility = clamped && i2 >= n2 ? "hidden" : "";
+        }
+        const hidden = list2.slice(n2).filter((c2) => !isSep(c2)).length;
+        firstHidden.current = n2;
+        const last2 = list2[n2 - 1];
+        if (last2 && hidden && keepSpot) {
+          if (getComputedStyle(el2).display === "grid") {
+            list2[n2].style.gridColumnStart = "1";
+          } else {
+            last2.style.marginRight = `${MORE_W}px`;
+          }
+        }
+        const left = last2 ? end(last2) + 4 : 0;
+        const top2 = last2 ? last2.offsetTop : 0;
+        setFit((f2) => !hidden || !keepSpot ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
+          hidden,
+          left,
+          top: top2
+        });
+      };
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(el2);
+      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
+      return () => ro.disconnect();
+    }, [
+      open2,
+      sig,
+      rows2,
+      keepSpot
+    ]);
+    reactExports.useEffect(() => {
+      var _a2;
+      const el2 = ref.current;
+      const target = focusNext.current;
+      if (!el2 || target === null) return;
+      const to = target === "more" ? el2.querySelector(`.${styles$A.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
+      if (!to) return;
+      focusNext.current = null;
+      to.focus();
+    });
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$u.wrap,
+      ref,
+      className: cx(styles$A.clamp, open2 && styles$A.open, props.className),
+      style: {
+        "--rows": rows2
+      },
       children: [
-        jsxRuntimeExports.jsx("input", {
-          type: "number",
-          className: `${minervaTheme.input} ${styles$u.limitInput}`,
-          value: minInput,
-          "aria-label": `${props.channelLabel} contrast minimum value`,
-          min: scale2.dtypeMin,
-          max: scale2.dtypeMax,
-          step: fractional ? "any" : 1,
-          onFocus: () => {
-            editingLimitRef.current = true;
+        props.children,
+        fit && open2 ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$A.less),
+          style: {
+            left: fit.left,
+            top: fit.top
           },
-          onChange: (e2) => setMinInput(e2.target.value),
-          onBlur: () => {
-            editingLimitRef.current = false;
-            commitFromInputs();
+          title: "Show fewer",
+          "aria-label": "Show fewer",
+          onClick: () => {
+            var _a2;
+            focusNext.current = "more";
+            (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
           },
-          onKeyDown: (e2) => {
-            if (e2.key === "Enter") e2.currentTarget.blur();
-          }
-        }),
-        jsxRuntimeExports.jsx("div", {
-          className: styles$u.histogramHost,
-          style: props.r != null && props.g != null && props.b != null ? {
-            "--histogram-color": `rgb(${props.r},${props.g},${props.b})`
-          } : void 0,
-          children: jsxRuntimeExports.jsxs("div", {
-            className: trimmed ? `${styles$u.histogramPlot} ${styles$u.histogramPlotTrimmed}` : styles$u.histogramPlot,
-            children: [
-              trimmed ? jsxRuntimeExports.jsx("button", {
-                type: "button",
-                className: `${minervaTheme.focusRing} ${styles$u.axisBreak}`,
-                title: "Full range",
-                "aria-label": `${props.channelLabel} full histogram range`,
-                onClick: () => setExpanded(true),
-                children: jsxRuntimeExports.jsx(SvgAxisBreak, {})
-              }) : null,
-              jsxRuntimeExports.jsxs("svg", {
-                className: styles$u.histogramSvg,
-                viewBox: "1.15 0 96.7 11",
-                preserveAspectRatio: "none",
-                role: "img",
-                "aria-label": `${props.channelLabel} intensity histogram`,
-                children: [
-                  jsxRuntimeExports.jsxs("defs", {
-                    children: [
-                      jsxRuntimeExports.jsx("clipPath", {
-                        id: `${histogramClipId}-frame`,
-                        children: jsxRuntimeExports.jsx("rect", {
-                          x: histogramViewX,
-                          y: -1,
-                          width: histogramViewWidth,
-                          height: 13
-                        })
-                      }),
-                      jsxRuntimeExports.jsx("clipPath", {
-                        id: histogramClipId,
-                        children: jsxRuntimeExports.jsx("rect", {
-                          x: histogramClipX,
-                          y: 0,
-                          width: histogramClipWidth,
-                          height: 11
-                        })
-                      })
-                    ]
-                  }),
-                  jsxRuntimeExports.jsxs("g", {
-                    clipPath: `url(#${histogramClipId}-frame)`,
-                    children: [
-                      jsxRuntimeExports.jsx("path", {
-                        className: `${styles$u.histogramFill} ${styles$u.histogramOutOfRange}`,
-                        d: histFillPath
-                      }),
-                      jsxRuntimeExports.jsx("path", {
-                        className: `${styles$u.histogramLine} ${styles$u.histogramOutOfRange}`,
-                        d: histLinePath
-                      }),
-                      jsxRuntimeExports.jsxs("g", {
-                        clipPath: `url(#${histogramClipId})`,
-                        children: [
-                          jsxRuntimeExports.jsx("path", {
-                            className: styles$u.histogramFill,
-                            d: histFillPath
-                          }),
-                          jsxRuntimeExports.jsx("path", {
-                            className: styles$u.histogramLine,
-                            d: histLinePath
-                          })
-                        ]
-                      })
-                    ]
-                  })
-                ]
-              }),
-              jsxRuntimeExports.jsx("div", {
-                className: `${styles$u.histogramLoading}${props.histogramLoading ? ` ${styles$u.histogramLoadingVisible}` : ""}`,
-                title: "Loading histogram",
-                children: jsxRuntimeExports.jsx("div", {
-                  className: minervaTheme.spinnerSm
-                })
-              }),
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$u.sliderRow,
-                children: [
-                  jsxRuntimeExports.jsx("input", {
-                    type: "range",
-                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMin}`,
-                    min: 0,
-                    max: scale2.sliderSteps,
-                    value: sliderMin,
-                    onChange: onMinSlider,
-                    onPointerDown: onMinPointerDown,
-                    onMouseUp: onSliderCommit,
-                    onTouchEnd: onSliderCommit,
-                    onKeyUp: onSliderCommit,
-                    onBlur: onSliderCommit,
-                    "aria-label": `${props.channelLabel} contrast minimum`,
-                    "aria-valuetext": `${formatContrastLimit(scale2.fromSlider(sliderMin), range2)} intensity`
-                  }),
-                  jsxRuntimeExports.jsx("input", {
-                    type: "range",
-                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMax}`,
-                    min: 0,
-                    max: scale2.sliderSteps,
-                    value: sliderMax,
-                    onChange: onMaxSlider,
-                    onMouseUp: onSliderCommit,
-                    onTouchEnd: onSliderCommit,
-                    onKeyUp: onSliderCommit,
-                    onBlur: onSliderCommit,
-                    "aria-label": `${props.channelLabel} contrast maximum`,
-                    "aria-valuetext": `${formatContrastLimit(scale2.fromSlider(sliderMax), range2)} intensity`
-                  })
-                ]
-              })
-            ]
+          children: jsxRuntimeExports.jsx(ChevronIcon, {
+            direction: "up"
           })
-        }),
-        jsxRuntimeExports.jsx("input", {
-          type: "number",
-          className: `${minervaTheme.input} ${styles$u.limitInput}`,
-          value: maxInput,
-          "aria-label": `${props.channelLabel} contrast maximum value`,
-          min: scale2.dtypeMin,
-          max: scale2.dtypeMax,
-          step: fractional ? "any" : 1,
-          onFocus: () => {
-            editingLimitRef.current = true;
+        }) : fit ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$A.more),
+          style: {
+            left: fit.left,
+            top: fit.top
           },
-          onChange: (e2) => setMaxInput(e2.target.value),
-          onBlur: () => {
-            editingLimitRef.current = false;
-            commitFromInputs();
+          title: "Show all",
+          onClick: () => {
+            focusNext.current = firstHidden.current;
+            props.onOpen();
           },
-          onKeyDown: (e2) => {
-            if (e2.key === "Enter") e2.currentTarget.blur();
-          }
-        })
+          children: `+${fit.hidden}`
+        }) : null
       ]
     });
   }
-  const channelNameInput = "_channelNameInput_188zn_3";
-  const channelRowMain = "_channelRowMain_188zn_12";
-  const channelRowTitle = "_channelRowTitle_188zn_19";
-  const channelRowMid = "_channelRowMid_188zn_29";
-  const channelRowMainMask = "_channelRowMainMask_188zn_37";
-  const channelNameSlot = "_channelNameSlot_188zn_46";
-  const channelRowTrailing = "_channelRowTrailing_188zn_61";
-  const channelImageSubtitle = "_channelImageSubtitle_188zn_77";
-  const maskModeControls = "_maskModeControls_188zn_90";
-  const maskModeGroup = "_maskModeGroup_188zn_99";
-  const maskModeGroupLabel = "_maskModeGroupLabel_188zn_108";
-  const maskOpacityLabel = "_maskOpacityLabel_188zn_109";
-  const maskControlsPanel = "_maskControlsPanel_188zn_117";
-  const maskVizToggle = "_maskVizToggle_188zn_122";
-  const maskOpacityControl = "_maskOpacityControl_188zn_134";
-  const maskOpacityInputRow = "_maskOpacityInputRow_188zn_143";
-  const maskOpacitySlider = "_maskOpacitySlider_188zn_155";
-  const maskOpacityValue = "_maskOpacityValue_188zn_223";
-  const cursorHintHost = "_cursorHintHost_188zn_233";
-  const cursorHint = "_cursorHint_188zn_233";
-  const channelVisibilityButton = "_channelVisibilityButton_188zn_260";
-  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_188zn_284";
-  const channelColorSwatch = "_channelColorSwatch_188zn_288";
-  const channelColorSwatchStatic = "_channelColorSwatchStatic_188zn_289";
-  const channelColorSwatchUnfilled = "_channelColorSwatchUnfilled_188zn_302";
-  const detailChannelRowLocked = "_detailChannelRowLocked_188zn_320";
-  const maskVizOption = "_maskVizOption_188zn_324";
-  const maskVizOptionActive = "_maskVizOptionActive_188zn_349";
-  const maskVizIconOutline = "_maskVizIconOutline_188zn_354";
-  const maskVizIconFull = "_maskVizIconFull_188zn_355";
-  const maskVizSwatchWhite = "_maskVizSwatchWhite_188zn_356";
-  const maskVizSwatchRandom = "_maskVizSwatchRandom_188zn_357";
-  const channelRow = "_channelRow_188zn_12";
-  const styles$t = {
-    channelNameInput,
+  const DRAG_MIME = "application/x-minerva-channel";
+  const FROM_MIME = "application/x-minerva-from-group";
+  let leaving = null;
+  const markLeaving = (on2) => leaving == null ? void 0 : leaving.toggleAttribute("data-leaving", on2);
+  function dragSource(sourceId, fromGroupId) {
+    return {
+      draggable: true,
+      onDragStart: (e2) => {
+        e2.dataTransfer.setData(DRAG_MIME, sourceId);
+        if (fromGroupId) {
+          e2.dataTransfer.setData(FROM_MIME, `${fromGroupId} ${sourceId}`);
+        }
+        e2.dataTransfer.effectAllowed = fromGroupId ? "copyMove" : "copy";
+        leaving = fromGroupId ? e2.currentTarget : null;
+      },
+      onDragEnd: () => {
+        markLeaving(false);
+        leaving = null;
+      }
+    };
+  }
+  function useGroupDrop(groupId) {
+    const [over2, setOver] = reactExports.useState(false);
+    const accepts = (e2) => e2.dataTransfer.types.includes(DRAG_MIME);
+    return {
+      over: over2,
+      dropProps: {
+        onDragOver: (e2) => {
+          if (!accepts(e2)) return;
+          e2.preventDefault();
+          e2.dataTransfer.dropEffect = "copy";
+          setOver(true);
+        },
+        onDragLeave: (e2) => {
+          if (e2.currentTarget.contains(e2.relatedTarget)) return;
+          setOver(false);
+        },
+        onDrop: (e2) => {
+          if (!accepts(e2)) return;
+          e2.preventDefault();
+          setOver(false);
+          const id2 = e2.dataTransfer.getData(DRAG_MIME);
+          const from = e2.dataTransfer.getData(FROM_MIME);
+          if (from && from.split(" ")[0] === groupId) return;
+          channelActions.addToGroup(groupId, id2);
+        }
+      }
+    };
+  }
+  function useRemoveOnDropOutside() {
+    reactExports.useEffect(() => {
+      const over2 = (e2) => {
+        var _a2;
+        const out = !e2.defaultPrevented && !!((_a2 = e2.dataTransfer) == null ? void 0 : _a2.types.includes(FROM_MIME));
+        markLeaving(out);
+        if (!out || !e2.dataTransfer) return;
+        e2.preventDefault();
+        e2.dataTransfer.dropEffect = "move";
+      };
+      const leave = (e2) => {
+        if (!e2.relatedTarget) markLeaving(false);
+      };
+      const drop = (e2) => {
+        var _a2;
+        const raw2 = (_a2 = e2.dataTransfer) == null ? void 0 : _a2.getData(FROM_MIME);
+        if (e2.defaultPrevented || !raw2) return;
+        e2.preventDefault();
+        const [groupId, sourceId] = raw2.split(" ");
+        channelActions.removeFromGroup(groupId, sourceId);
+      };
+      window.addEventListener("dragover", over2);
+      window.addEventListener("dragleave", leave);
+      window.addEventListener("drop", drop);
+      return () => {
+        window.removeEventListener("dragover", over2);
+        window.removeEventListener("dragleave", leave);
+        window.removeEventListener("drop", drop);
+      };
+    }, []);
+  }
+  const channelRowMain = "_channelRowMain_5lz5e_3";
+  const channelRowTitle = "_channelRowTitle_5lz5e_10";
+  const channelRowMid = "_channelRowMid_5lz5e_20";
+  const channelRowMainMask = "_channelRowMainMask_5lz5e_28";
+  const channelNameSlot = "_channelNameSlot_5lz5e_37";
+  const channelRowTrailing = "_channelRowTrailing_5lz5e_52";
+  const maskModeControls = "_maskModeControls_5lz5e_68";
+  const maskModeGroup = "_maskModeGroup_5lz5e_77";
+  const maskModeGroupLabel = "_maskModeGroupLabel_5lz5e_86";
+  const maskControlsPanel = "_maskControlsPanel_5lz5e_94";
+  const maskVizToggle = "_maskVizToggle_5lz5e_99";
+  const cursorHintHost = "_cursorHintHost_5lz5e_111";
+  const cursorHint = "_cursorHint_5lz5e_111";
+  const channelVisibilityButton = "_channelVisibilityButton_5lz5e_138";
+  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_5lz5e_162";
+  const channelColorSwatch = "_channelColorSwatch_5lz5e_167";
+  const channelColorSwatchUnfilled = "_channelColorSwatchUnfilled_5lz5e_177";
+  const maskVizOption = "_maskVizOption_5lz5e_195";
+  const maskVizOptionActive = "_maskVizOptionActive_5lz5e_220";
+  const maskVizIconOutline = "_maskVizIconOutline_5lz5e_225";
+  const maskVizIconFull = "_maskVizIconFull_5lz5e_226";
+  const maskVizSwatchWhite = "_maskVizSwatchWhite_5lz5e_227";
+  const maskVizSwatchRandom = "_maskVizSwatchRandom_5lz5e_228";
+  const channelRow = "_channelRow_5lz5e_3";
+  const lookInline = "_lookInline_5lz5e_271";
+  const lookCompact = "_lookCompact_5lz5e_301";
+  const labelSlot = "_labelSlot_5lz5e_333";
+  const styles$z = {
     channelRowMain,
     channelRowTitle,
     channelRowMid,
     channelRowMainMask,
     channelNameSlot,
     channelRowTrailing,
-    channelImageSubtitle,
     maskModeControls,
     maskModeGroup,
     maskModeGroupLabel,
-    maskOpacityLabel,
     maskControlsPanel,
     maskVizToggle,
-    maskOpacityControl,
-    maskOpacityInputRow,
-    maskOpacitySlider,
-    maskOpacityValue,
     cursorHintHost,
     cursorHint,
     channelVisibilityButton,
     channelVisibilityButtonHidden,
     channelColorSwatch,
-    channelColorSwatchStatic,
     channelColorSwatchUnfilled,
-    detailChannelRowLocked,
     maskVizOption,
     maskVizOptionActive,
     maskVizIconOutline,
     maskVizIconFull,
     maskVizSwatchWhite,
     maskVizSwatchRandom,
-    channelRow
+    channelRow,
+    lookInline,
+    lookCompact,
+    labelSlot
   };
   const EyeIcon = () => jsxRuntimeExports.jsxs("svg", {
-    "aria-hidden": true,
+    "aria-hidden": "true",
     width: "14",
     height: "14",
     viewBox: "0 0 24 24",
@@ -93408,9 +93571,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     strokeLinecap: "round",
     strokeLinejoin: "round",
     children: [
-      jsxRuntimeExports.jsx("title", {
-        children: "Visible"
-      }),
       jsxRuntimeExports.jsx("path", {
         d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
       }),
@@ -93422,7 +93582,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]
   });
   const EyeOffIcon = () => jsxRuntimeExports.jsxs("svg", {
-    "aria-hidden": true,
+    "aria-hidden": "true",
     width: "14",
     height: "14",
     viewBox: "0 0 24 24",
@@ -93432,9 +93592,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     strokeLinecap: "round",
     strokeLinejoin: "round",
     children: [
-      jsxRuntimeExports.jsx("title", {
-        children: "Hidden"
-      }),
       jsxRuntimeExports.jsx("path", {
         d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
       }),
@@ -93455,14 +93612,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function CursorHint(props) {
     const [pos, setPos] = reactExports.useState(null);
     const track = (e2) => {
-      setPos({
+      if (props.enabled) setPos({
         x: e2.clientX,
         y: e2.clientY
       });
     };
     return jsxRuntimeExports.jsxs("span", {
       className: [
-        styles$t.cursorHintHost,
+        styles$z.cursorHintHost,
         props.className
       ].filter(Boolean).join(" "),
       onPointerEnter: track,
@@ -93471,7 +93628,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         props.children,
         props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$t.cursorHint,
+          className: styles$z.cursorHint,
           style: {
             "--hint-x": `${pos.x}px`,
             "--hint-y": `${pos.y}px`
@@ -93490,8 +93647,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         type: "button",
         className: [
           minervaTheme.focusRing,
-          styles$t.channelVisibilityButton,
-          visible ? "" : styles$t.channelVisibilityButtonHidden
+          styles$z.channelVisibilityButton,
+          visible ? "" : styles$z.channelVisibilityButtonHidden
         ].filter(Boolean).join(" "),
         title: blocked ? void 0 : title7,
         "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : ariaLabel,
@@ -93506,335 +93663,615 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       })
     });
   }
-  function ChannelColorSwatchButton(props) {
-    const { hex, title: title7, ariaLabel, busy, filled = true, onClick } = props;
-    const fill = Boolean(hex) && filled;
-    return jsxRuntimeExports.jsx("button", {
-      type: "button",
-      className: [
-        minervaTheme.focusRing,
-        styles$t.channelColorSwatch,
-        fill ? null : styles$t.channelColorSwatchUnfilled,
-        busy ? minervaTheme.busyOverlay : null
-      ].filter(Boolean).join(" "),
-      style: fill ? {
-        backgroundColor: `#${hex}`
-      } : hex ? {
-        "--swatch-color": `#${hex}`
-      } : void 0,
-      title: busy ? "Optimizing color" : title7,
-      "aria-label": busy ? "Optimizing color" : ariaLabel,
-      "aria-busy": busy || void 0,
-      onClick
+  function TrashIcon({ size = 14 }) {
+    return jsxRuntimeExports.jsx("svg", {
+      "aria-hidden": "true",
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "currentColor",
+      children: jsxRuntimeExports.jsx("path", {
+        d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+      })
     });
   }
-  function MaskVizButton(props) {
+  const authorPanel = "_authorPanel_1yzv8_3";
+  const authorPanelBody = "_authorPanelBody_1yzv8_14";
+  const emptyMessage = "_emptyMessage_1yzv8_21";
+  const thinScrollbar = "_thinScrollbar_1yzv8_29";
+  const panel$2 = {
+    authorPanel,
+    authorPanelBody,
+    emptyMessage,
+    thinScrollbar
+  };
+  const SvgPencil = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+  }));
+  const host = "_host_15iwo_4";
+  const box = "_box_15iwo_5";
+  const clip = "_clip_15iwo_16";
+  const text$a = "_text_15iwo_23";
+  const trailing$1 = "_trailing_15iwo_3";
+  const pencil = "_pencil_15iwo_51";
+  const styles$y = {
+    host,
+    box,
+    clip,
+    text: text$a,
+    trailing: trailing$1,
+    pencil
+  };
+  const scrollNameStyles = styles$y;
+  function revealName(host2, text2) {
+    requestAnimationFrame(() => {
+      const box2 = text2 == null ? void 0 : text2.parentElement;
+      if (!text2 || !box2) return;
+      const cs = getComputedStyle(box2);
+      const room = box2.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight);
+      const shift = Math.max(0, Math.ceil(text2.scrollWidth - room));
+      host2.style.setProperty("--shift", `${shift}px`);
+      host2.style.setProperty("--slide", `${Math.max(300, shift * 30)}ms`);
+    });
+  }
+  function RenamePencil(props) {
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$t.maskVizOption}${props.active ? ` ${styles$t.maskVizOptionActive}` : ""}`,
-      "aria-pressed": props.active,
-      title: props.title ?? props.label,
-      "aria-label": props.label,
+      className: `${minervaTheme.focusRing} ${styles$y.pencil}`,
+      title: props.title ?? "Rename",
+      "aria-label": `Rename ${props.name}`,
       onClick: props.onClick,
-      children: jsxRuntimeExports.jsx("span", {
-        className: props.iconClass,
+      children: jsxRuntimeExports.jsx(SvgPencil, {
         "aria-hidden": true
       })
     });
   }
-  function OpacitySlider(props) {
-    const { value, onCommit, onPreview, ariaLabel, className: className2 } = props;
-    const committedPct = Math.round(value * 100);
-    const [pct, setPct] = reactExports.useState(committedPct);
-    const pctRef = reactExports.useRef(committedPct);
-    const lastCommittedPct = reactExports.useRef(committedPct);
-    const onPreviewRef = reactExports.useRef(onPreview);
-    onPreviewRef.current = onPreview;
-    reactExports.useEffect(() => {
-      pctRef.current = committedPct;
-      setPct(committedPct);
-      lastCommittedPct.current = committedPct;
-    }, [
-      committedPct
-    ]);
-    reactExports.useEffect(() => () => {
-      var _a2;
-      return (_a2 = onPreviewRef.current) == null ? void 0 : _a2.call(onPreviewRef, null);
-    }, []);
-    const show = (nextPct) => {
-      pctRef.current = nextPct;
-      setPct(nextPct);
-    };
-    const commit = () => {
-      const nextPct = pctRef.current;
-      if (nextPct !== lastCommittedPct.current) {
-        lastCommittedPct.current = nextPct;
-        onCommit(nextPct / 100);
-      }
-      onPreview == null ? void 0 : onPreview(null);
-    };
-    return jsxRuntimeExports.jsxs("label", {
-      className: [
-        styles$t.maskOpacityControl,
-        className2
-      ].filter(Boolean).join(" "),
-      title: `Opacity ${pct}%`,
-      style: {
-        ["--mask-opacity-pct"]: `${pct}%`
-      },
-      children: [
-        jsxRuntimeExports.jsxs("span", {
-          className: styles$t.maskOpacityInputRow,
-          children: [
-            jsxRuntimeExports.jsx("input", {
-              type: "range",
-              className: styles$t.maskOpacitySlider,
-              min: 0,
-              max: 100,
-              step: 1,
-              value: pct,
-              "aria-label": `${ariaLabel} opacity`,
-              onChange: (e2) => {
-                const nextPct = Number(e2.target.value);
-                show(nextPct);
-                onPreview == null ? void 0 : onPreview(nextPct / 100);
-              },
-              onPointerUp: commit,
-              onPointerCancel: () => {
-                show(committedPct);
-                onPreview == null ? void 0 : onPreview(null);
-              },
-              onKeyUp: commit,
-              onBlur: commit
-            }),
-            jsxRuntimeExports.jsxs("span", {
-              className: styles$t.maskOpacityValue,
-              children: [
-                pct,
-                "%"
-              ]
-            })
-          ]
-        }),
-        jsxRuntimeExports.jsx("span", {
-          className: styles$t.maskOpacityLabel,
-          children: "Opacity"
-        })
-      ]
+  function ScrollName(props) {
+    const textRef = reactExports.useRef(null);
+    const text2 = jsxRuntimeExports.jsx("span", {
+      ref: textRef,
+      className: styles$y.text,
+      children: props.name
     });
-  }
-  function MaskModeControls(props) {
-    const { value, onChange, ariaLabel, classColors } = props;
-    const colored = value.color === "random";
-    let colorLabel = "Random colors";
-    let colorTitle = "Random colors";
-    if (classColors) {
-      colorLabel = "Colored";
-      colorTitle = "Class colors";
-    } else if (colored) {
-      colorLabel = "Random colors, re-seed";
-      colorTitle = "Random colors (click to re-seed)";
-    }
-    return jsxRuntimeExports.jsxs("div", {
-      className: styles$t.maskModeControls,
+    return jsxRuntimeExports.jsxs("span", {
+      className: `${styles$y.host} ${styles$y.box} ${props.className ?? ""}`,
+      onPointerEnter: (e2) => revealName(e2.currentTarget, textRef.current),
+      onFocus: (e2) => revealName(e2.currentTarget, textRef.current),
       children: [
-        jsxRuntimeExports.jsxs("div", {
-          className: styles$t.maskModeGroup,
-          children: [
-            jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$t.maskVizToggle,
-              "aria-label": `${ariaLabel} fill`,
-              children: [
-                jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: value.style === "outline",
-                  label: "Outline",
-                  iconClass: styles$t.maskVizIconOutline,
-                  onClick: () => onChange({
-                    ...value,
-                    style: "outline"
-                  })
-                }),
-                jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: value.style === "full",
-                  label: "Full",
-                  iconClass: styles$t.maskVizIconFull,
-                  onClick: () => onChange({
-                    ...value,
-                    style: "full"
-                  })
-                })
-              ]
-            }),
-            jsxRuntimeExports.jsx("span", {
-              className: styles$t.maskModeGroupLabel,
-              children: "Fill"
-            })
-          ]
+        props.children ? props.children(text2) : jsxRuntimeExports.jsx("span", {
+          className: styles$y.clip,
+          children: text2
         }),
-        jsxRuntimeExports.jsxs("div", {
-          className: styles$t.maskModeGroup,
-          children: [
-            jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$t.maskVizToggle,
-              "aria-label": `${ariaLabel} color`,
-              children: [
-                jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: value.color === "white",
-                  label: "White",
-                  iconClass: styles$t.maskVizSwatchWhite,
-                  onClick: () => onChange({
-                    ...value,
-                    color: "white"
-                  })
-                }),
-                jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: colored,
-                  label: colorLabel,
-                  title: colorTitle,
-                  iconClass: styles$t.maskVizSwatchRandom,
-                  onClick: () => onChange(classColors ? {
-                    ...value,
-                    color: "random"
-                  } : withReseededRandomColors(value))
-                })
-              ]
-            }),
-            jsxRuntimeExports.jsx("span", {
-              className: styles$t.maskModeGroupLabel,
-              children: "Color"
-            })
-          ]
-        })
-      ]
-    });
-  }
-  function EditableChannelRowName(props) {
-    const [draft, setDraft] = reactExports.useState(props.name);
-    const cancelCommit = reactExports.useRef(false);
-    reactExports.useEffect(() => {
-      setDraft(props.name);
-    }, [
-      props.name
-    ]);
-    const commit = () => {
-      if (cancelCommit.current) {
-        cancelCommit.current = false;
-        setDraft(props.name);
-        return;
-      }
-      const trimmed = draft.trim();
-      if (!trimmed || trimmed === props.name) {
-        setDraft(props.name);
-        return;
-      }
-      setDraft(trimmed);
-      props.onBlur(trimmed);
-    };
-    return jsxRuntimeExports.jsx("input", {
-      className: `${minervaTheme.field} ${styles$t.channelNameInput}`,
-      type: "text",
-      value: draft,
-      title: props.name,
-      maxLength: 200,
-      autoComplete: "off",
-      spellCheck: false,
-      "aria-label": `Channel name (${props.meta})`,
-      onChange: (e2) => setDraft(e2.target.value),
-      onBlur: commit,
-      onKeyDown: (e2) => {
-        if (e2.key === "Enter") {
-          e2.preventDefault();
-          e2.currentTarget.blur();
-        } else if (e2.key === "Escape") {
-          cancelCommit.current = true;
-          e2.currentTarget.blur();
-        }
-      }
-    });
-  }
-  function ChannelRow(props) {
-    const { visible, visibilityTitle, visibilityAriaLabel, onToggleVisibility, name: name2, imageSubtitle, contrast, trailing, locked, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, fixedColorHex, colorHex, colorTitle, busy, fitting, visibilityBlocked, onColorClick } = props;
-    const showMask = isMask && maskVisualization;
-    const showColor = !isMask && onColorClick;
-    return jsxRuntimeExports.jsxs("div", {
-      className: [
-        styles$t.channelRow,
-        locked ? styles$t.detailChannelRowLocked : null,
-        fitting ? minervaTheme.busyOverlay : null
-      ].filter(Boolean).join(" "),
-      "aria-busy": fitting || void 0,
-      title: fitting ? "Fitting contrast\u2026" : void 0,
-      children: [
-        jsxRuntimeExports.jsxs("div", {
-          className: `${styles$t.channelRowMain}${showMask ? ` ${styles$t.channelRowMainMask}` : ""}`,
-          children: [
-            jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
-              visible,
-              title: visibilityTitle,
-              ariaLabel: visibilityAriaLabel,
-              blocked: visibilityBlocked,
-              onClick: onToggleVisibility
-            }),
-            jsxRuntimeExports.jsxs("div", {
-              className: styles$t.channelRowTitle,
-              children: [
-                jsxRuntimeExports.jsx("div", {
-                  className: styles$t.channelNameSlot,
-                  children: name2.mode === "label" ? jsxRuntimeExports.jsx("span", {
-                    className: name2.className,
-                    title: name2.title ?? name2.name,
-                    children: name2.name
-                  }) : jsxRuntimeExports.jsx(EditableChannelRowName, {
-                    ...name2
-                  })
-                }),
-                imageSubtitle ? jsxRuntimeExports.jsx("span", {
-                  className: styles$t.channelImageSubtitle,
-                  title: `From ${imageSubtitle}`,
-                  children: imageSubtitle
-                }) : null
-              ]
-            }),
-            jsxRuntimeExports.jsxs("div", {
-              className: styles$t.channelRowMid,
-              children: [
-                contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
-                  ...contrast
-                }) : null,
-                showMask && onMaskVisualizationChange ? jsxRuntimeExports.jsx(MaskModeControls, {
-                  value: maskVisualization,
-                  ariaLabel: maskAriaLabel ?? name2.name,
-                  classColors: maskFooter != null,
-                  onChange: onMaskVisualizationChange
-                }) : null
-              ]
-            }),
-            showMask && fixedColorHex ? jsxRuntimeExports.jsx("span", {
-              className: styles$t.channelColorSwatchStatic,
-              style: {
-                backgroundColor: `#${fixedColorHex}`
-              },
-              "aria-hidden": true
-            }) : null,
-            showColor ? jsxRuntimeExports.jsx(ChannelColorSwatchButton, {
-              hex: colorHex,
-              busy,
-              filled: visible,
-              title: colorTitle ?? `Pick color`,
-              ariaLabel: colorTitle ?? `Pick color`,
-              onClick: onColorClick
-            }) : null,
-            jsxRuntimeExports.jsx("div", {
-              className: styles$t.channelRowTrailing,
-              children: trailing
-            }),
-            showMask ? maskAction : null
-          ]
-        }),
-        showMask && maskFooter ? jsxRuntimeExports.jsx("div", {
-          className: styles$t.maskControlsPanel,
-          children: maskFooter
+        props.onRename ? jsxRuntimeExports.jsx("span", {
+          className: styles$y.trailing,
+          children: jsxRuntimeExports.jsx(RenamePencil, {
+            name: props.name,
+            title: props.renameTitle,
+            onClick: props.onRename
+          })
         }) : null
+      ]
+    });
+  }
+  const SvgMore = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 14 14",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 3,
+    cy: 7,
+    r: 1.1
+  }), reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 7,
+    cy: 7,
+    r: 1.1
+  }), reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 11,
+    cy: 7,
+    r: 1.1
+  }));
+  function useClickOutside(armed, onDismiss, refs) {
+    const onDismissRef = reactExports.useRef(onDismiss);
+    onDismissRef.current = onDismiss;
+    const refsRef = reactExports.useRef(refs);
+    refsRef.current = refs;
+    reactExports.useEffect(() => {
+      if (!armed) return;
+      const onDoc = (e2) => {
+        const target = e2.target;
+        if (!(target instanceof Node)) return;
+        for (const ref of refsRef.current) {
+          const node2 = ref.current;
+          if (!node2 || node2.contains(target)) return;
+        }
+        onDismissRef.current();
+      };
+      document.addEventListener("mousedown", onDoc);
+      return () => document.removeEventListener("mousedown", onDoc);
+    }, [
+      armed
+    ]);
+  }
+  const VIEWPORT_MARGIN = 8;
+  function anchoredMenuPosition(anchor, menu2, opts = {}) {
+    const { gap: gap2 = 4, align = "start" } = opts;
+    const maxTop = window.innerHeight - VIEWPORT_MARGIN - menu2.height;
+    const below = anchor.bottom + gap2;
+    const above = anchor.top - gap2 - menu2.height;
+    let top2 = below;
+    if (below > maxTop) {
+      top2 = above >= VIEWPORT_MARGIN ? above : maxTop;
+    }
+    const left = align === "end" ? anchor.right - menu2.width : anchor.left;
+    const maxLeft = window.innerWidth - VIEWPORT_MARGIN - menu2.width;
+    return {
+      top: Math.max(VIEWPORT_MARGIN, top2),
+      left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
+    };
+  }
+  function AnchoredPopover({ anchor, onClose, role, style: style2, onKeyDown, ...rest2 }) {
+    const ref = reactExports.useRef(null);
+    const [at, setAt] = reactExports.useState(null);
+    const placed = at !== null;
+    reactExports.useLayoutEffect(() => {
+      const a2 = anchor.current;
+      const pop = ref.current;
+      if (!a2 || !pop) return;
+      setAt(anchoredMenuPosition(a2.getBoundingClientRect(), pop.getBoundingClientRect(), {
+        align: "end"
+      }));
+    }, [
+      anchor
+    ]);
+    reactExports.useEffect(() => {
+      var _a2, _b2;
+      if (!placed) return;
+      (_b2 = (_a2 = ref.current) == null ? void 0 : _a2.querySelector("button:not(:disabled), input:not(:disabled)")) == null ? void 0 : _b2.focus();
+    }, [
+      placed
+    ]);
+    useClickOutside(true, onClose, [
+      anchor,
+      ref
+    ]);
+    const closeRef = reactExports.useRef(onClose);
+    closeRef.current = onClose;
+    reactExports.useEffect(() => {
+      const onScroll = (e2) => {
+        var _a2;
+        if (e2.target instanceof Node && ((_a2 = ref.current) == null ? void 0 : _a2.contains(e2.target))) return;
+        closeRef.current();
+      };
+      const onResize = () => closeRef.current();
+      addEventListener("scroll", onScroll, true);
+      addEventListener("resize", onResize);
+      return () => {
+        removeEventListener("scroll", onScroll, true);
+        removeEventListener("resize", onResize);
+      };
+    }, []);
+    return reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
+      ref,
+      role,
+      ...rest2,
+      style: {
+        ...style2,
+        ...at ?? {
+          top: 0,
+          left: 0,
+          visibility: "hidden"
+        }
+      },
+      onKeyDown: (e2) => {
+        var _a2, _b2;
+        onKeyDown == null ? void 0 : onKeyDown(e2);
+        if (e2.key !== "Escape" || e2.defaultPrevented) return;
+        e2.preventDefault();
+        e2.stopPropagation();
+        onClose();
+        (_b2 = (_a2 = anchor.current) == null ? void 0 : _a2.querySelector("button")) == null ? void 0 : _b2.focus();
+      }
+    }), document.body);
+  }
+  const bare = "_bare_1n90z_1";
+  const head$1 = "_head_1n90z_20";
+  const sectionLabel$1 = "_sectionLabel_1n90z_28";
+  const fold = "_fold_1n90z_41";
+  const count$2 = "_count_1n90z_52";
+  const groups = "_groups_1n90z_59";
+  const list$4 = "_list_1n90z_71";
+  const group$2 = "_group_1n90z_59";
+  const active = "_active_1n90z_94";
+  const over = "_over_1n90z_103";
+  const addingBar = "_addingBar_1n90z_109";
+  const addingText = "_addingText_1n90z_129";
+  const addingFrame = "_addingFrame_1n90z_139";
+  const addingDim = "_addingDim_1n90z_145";
+  const disclose = "_disclose_1n90z_153";
+  const nameBox = "_nameBox_1n90z_164";
+  const name$4 = "_name_1n90z_164";
+  const rename = "_rename_1n90z_183";
+  const acts = "_acts_1n90z_197";
+  const groupTrash = "_groupTrash_1n90z_208";
+  const chLines = "_chLines_1n90z_209";
+  const groupMore = "_groupMore_1n90z_217";
+  const moreWrap = "_moreWrap_1n90z_221";
+  const moreMenu = "_moreMenu_1n90z_225";
+  const chLine = "_chLine_1n90z_209";
+  const chLabel = "_chLabel_1n90z_253";
+  const lineActs = "_lineActs_1n90z_258";
+  const moreSlot = "_moreSlot_1n90z_274";
+  const renameHost = "_renameHost_1n90z_282";
+  const chipRename = "_chipRename_1n90z_287";
+  const imageLines = "_imageLines_1n90z_306";
+  const chImage = "_chImage_1n90z_310";
+  const line = "_line_1n90z_258";
+  const imageBody = "_imageBody_1n90z_325";
+  const unused = "_unused_1n90z_330";
+  const sepRule = "_sepRule_1n90z_335";
+  const addChip = "_addChip_1n90z_344";
+  const imagesHead = "_imagesHead_1n90z_357";
+  const imageEyeCell = "_imageEyeCell_1n90z_368";
+  const tiles = "_tiles_1n90z_382";
+  const noMatch = "_noMatch_1n90z_390";
+  const imageSearchCell = "_imageSearchCell_1n90z_398";
+  const imageBodyInline = "_imageBodyInline_1n90z_406";
+  const optPanel = "_optPanel_1n90z_412";
+  const optHead = "_optHead_1n90z_417";
+  const optHint = "_optHint_1n90z_422";
+  const optRows = "_optRows_1n90z_429";
+  const optRow = "_optRow_1n90z_429";
+  const optLock = "_optLock_1n90z_455";
+  const optFoot = "_optFoot_1n90z_461";
+  const styles$x = {
+    bare,
+    head: head$1,
+    sectionLabel: sectionLabel$1,
+    fold,
+    count: count$2,
+    groups,
+    list: list$4,
+    group: group$2,
+    active,
+    over,
+    addingBar,
+    addingText,
+    addingFrame,
+    addingDim,
+    disclose,
+    nameBox,
+    name: name$4,
+    rename,
+    acts,
+    groupTrash,
+    chLines,
+    groupMore,
+    moreWrap,
+    moreMenu,
+    chLine,
+    chLabel,
+    lineActs,
+    moreSlot,
+    renameHost,
+    chipRename,
+    imageLines,
+    chImage,
+    line,
+    imageBody,
+    unused,
+    sepRule,
+    addChip,
+    imagesHead,
+    imageEyeCell,
+    tiles,
+    noMatch,
+    imageSearchCell,
+    imageBodyInline,
+    optPanel,
+    optHead,
+    optHint,
+    optRows,
+    optRow,
+    optLock,
+    optFoot
+  };
+  function MoreMenu(props) {
+    var _a2;
+    const [view, setView] = reactExports.useState(null);
+    const anchor = reactExports.useRef(null);
+    const panel2 = view && view !== "menu" ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
+    const open2 = view === "menu" || panel2 !== void 0;
+    const close = (refocus = false) => {
+      var _a3, _b2;
+      setView(null);
+      if (refocus) (_b2 = (_a3 = anchor.current) == null ? void 0 : _a3.querySelector("button")) == null ? void 0 : _b2.focus();
+    };
+    const surface2 = {
+      anchor,
+      onClose: () => close(),
+      className: minervaTheme.menuFixed
+    };
+    const onArrow = (e2) => {
+      var _a3;
+      if (e2.key !== "ArrowDown" && e2.key !== "ArrowUp") return;
+      e2.preventDefault();
+      const items = [
+        ...e2.currentTarget.querySelectorAll("button:not(:disabled)")
+      ];
+      const i2 = items.indexOf(document.activeElement);
+      const step = e2.key === "ArrowDown" ? 1 : -1;
+      (_a3 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _a3.focus();
+    };
+    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsx("span", {
+          ref: anchor,
+          className: styles$x.moreWrap,
+          children: jsxRuntimeExports.jsx(PanelIconButton, {
+            variant: "row",
+            title: "More",
+            "aria-label": `More for ${props.name}`,
+            "aria-haspopup": panel2 ? "dialog" : "menu",
+            "aria-expanded": open2,
+            onClick: () => open2 ? close() : setView("menu"),
+            children: jsxRuntimeExports.jsx(SvgMore, {
+              "aria-hidden": true
+            })
+          })
+        }),
+        panel2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "dialog",
+          "aria-label": panel2.label,
+          ...surface2,
+          children: panel2.render(() => close(true))
+        }, panel2.label) : view === "menu" ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "menu",
+          "aria-label": `${props.name} actions`,
+          ...surface2,
+          className: cx(surface2.className, styles$x.moreMenu),
+          onKeyDown: onArrow,
+          children: props.items.map((item2) => jsxRuntimeExports.jsx("button", {
+            type: "button",
+            role: "menuitem",
+            className: minervaTheme.menuItem,
+            disabled: item2.disabled,
+            title: item2.title,
+            onClick: () => {
+              var _a3;
+              if (item2.panel) {
+                setView({
+                  panelOf: item2.label
+                });
+                return;
+              }
+              close();
+              (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
+            },
+            children: item2.label
+          }, item2.label))
+        }, "menu") : null
+      ]
+    });
+  }
+  const SvgCheck = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+  }));
+  const cell = "_cell_1rysa_4";
+  const on = "_on_1rysa_17";
+  const faded = "_faded_1rysa_23";
+  const outlined = "_outlined_1rysa_29";
+  const unassigned = "_unassigned_1rysa_34";
+  const neutral = "_neutral_1rysa_39";
+  const hint = "_hint_1rysa_44";
+  const button$1 = "_button_1rysa_50";
+  const scrolls = "_scrolls_1rysa_74";
+  const trailing = "_trailing_1rysa_78";
+  const marked = "_marked_1rysa_90";
+  const markText = "_markText_1rysa_102";
+  const mark$2 = "_mark_1rysa_90";
+  const styles$w = {
+    cell,
+    on,
+    faded,
+    outlined,
+    unassigned,
+    neutral,
+    hint,
+    button: button$1,
+    scrolls,
+    trailing,
+    marked,
+    markText,
+    mark: mark$2
+  };
+  function inkOnHex(hex) {
+    const n2 = Number.parseInt(hex.slice(0, 6), 16);
+    if (Number.isNaN(n2)) return "#000";
+    const r2 = n2 >> 16 & 255;
+    const g2 = n2 >> 8 & 255;
+    const b2 = n2 & 255;
+    return 0.2126 * r2 + 0.7152 * g2 + 0.0722 * b2 > 110 ? "#000" : "#fff";
+  }
+  function chipColorStyle(hex) {
+    return hex ? {
+      "--ch": `#${hex}`,
+      "--ch-ink": inkOnHex(hex)
+    } : void 0;
+  }
+  function ChannelChip(props) {
+    const { hex, tone, blocked, mark: mark2, trailing: trailing2 } = props;
+    const added = mark2 === "added";
+    const textRef = reactExports.useRef(null);
+    const reveal = (e2) => revealName(e2.currentTarget, textRef.current);
+    return jsxRuntimeExports.jsxs("div", {
+      className: [
+        styles$w.cell,
+        styles$w[tone],
+        trailing2 ? `${styles$w.scrolls} ${scrollNameStyles.host}` : "",
+        mark2 ? styles$w.marked : ""
+      ].join(" "),
+      style: chipColorStyle(hex),
+      onPointerEnter: trailing2 ? reveal : void 0,
+      onFocus: trailing2 ? reveal : void 0,
+      children: [
+        jsxRuntimeExports.jsx(CursorHint, {
+          enabled: Boolean(blocked),
+          label: VIEWER_INTENSITY_LIMIT_HINT,
+          className: styles$w.hint,
+          children: jsxRuntimeExports.jsx("button", {
+            type: "button",
+            className: `${minervaTheme.focusRing} ${styles$w.button}`,
+            "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
+            "aria-pressed": props.pressed,
+            "aria-disabled": blocked || added || void 0,
+            onKeyDown: props.onKeyDown,
+            onClick: () => {
+              var _a2;
+              if (blocked || added) return;
+              (_a2 = props.onClick) == null ? void 0 : _a2.call(props);
+            },
+            children: trailing2 ? jsxRuntimeExports.jsx("span", {
+              ref: textRef,
+              className: scrollNameStyles.text,
+              children: props.name
+            }) : mark2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+              children: [
+                jsxRuntimeExports.jsx("span", {
+                  className: styles$w.markText,
+                  children: props.name
+                }),
+                jsxRuntimeExports.jsx("span", {
+                  className: styles$w.mark,
+                  "aria-hidden": "true",
+                  children: added ? jsxRuntimeExports.jsx(SvgCheck, {}) : jsxRuntimeExports.jsx(PlusIcon, {})
+                })
+              ]
+            }) : props.name
+          })
+        }),
+        trailing2 ? jsxRuntimeExports.jsx("span", {
+          className: `${scrollNameStyles.trailing} ${styles$w.trailing}`,
+          children: trailing2
+        }) : null
+      ]
+    });
+  }
+  function ChipFace(props) {
+    return jsxRuntimeExports.jsx("span", {
+      className: `${styles$w.cell} ${styles$w[props.tone]}`,
+      style: chipColorStyle(props.hex),
+      children: jsxRuntimeExports.jsx("span", {
+        className: styles$w.button,
+        children: props.name
+      })
+    });
+  }
+  const SvgLock = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+  }));
+  const SvgLockOpen = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
+  }));
+  function OptimizePanel(props) {
+    const { group: group2, state } = props;
+    const optimizing = useColorTools().optimizing.has(group2.id);
+    const locked = lockedRows(group2);
+    const rows2 = recolorableRows(group2, state.sourceChannels);
+    const optimizable = canOptimize(group2, state.sourceChannels);
+    const free = rows2.filter((gc2) => !locked.has(gc2.id)).length;
+    return jsxRuntimeExports.jsxs("div", {
+      className: styles$x.optPanel,
+      children: [
+        jsxRuntimeExports.jsx("div", {
+          className: styles$x.optHead,
+          children: "Optimize colors"
+        }),
+        jsxRuntimeExports.jsx("p", {
+          className: styles$x.optHint,
+          children: "Locked colors stay."
+        }),
+        jsxRuntimeExports.jsx("ul", {
+          className: styles$x.optRows,
+          children: rows2.map((gc2) => {
+            var _a2;
+            const isLocked = locked.has(gc2.id);
+            const hex = displayHex(state, gc2.channelId, gc2);
+            return jsxRuntimeExports.jsx("li", {
+              children: jsxRuntimeExports.jsxs("button", {
+                type: "button",
+                className: cx(minervaTheme.menuItem, styles$x.optRow),
+                "aria-pressed": isLocked,
+                title: isLocked ? "Unlock color" : "Lock color",
+                onClick: () => toggleLock(group2.id, gc2.id),
+                children: [
+                  jsxRuntimeExports.jsx(ChipFace, {
+                    name: ((_a2 = findChannel(state, gc2.channelId)) == null ? void 0 : _a2.name) ?? "",
+                    hex,
+                    tone: hex ? "on" : "unassigned"
+                  }),
+                  isLocked ? jsxRuntimeExports.jsx(SvgLock, {
+                    "aria-hidden": true,
+                    className: styles$x.optLock
+                  }) : jsxRuntimeExports.jsx(SvgLockOpen, {
+                    "aria-hidden": true,
+                    className: styles$x.optLock
+                  }),
+                  isLocked ? "Locked" : null
+                ]
+              })
+            }, gc2.id);
+          })
+        }),
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$x.optFoot,
+          children: [
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              onClick: props.onDone,
+              children: "Done"
+            }),
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              active: true,
+              disabled: !optimizable || free === 0 || optimizing,
+              "aria-busy": optimizing || void 0,
+              title: !optimizable ? OPTIMIZE_NEEDS : free === 0 ? "Every color is locked" : void 0,
+              onClick: () => void optimizeGroupColors(group2.id),
+              children: optimizing ? "Optimizing\u2026" : "Optimize"
+            })
+          ]
+        })
       ]
     });
   }
@@ -94578,45 +95015,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }));
   });
   Saturation.displayName = "Saturation";
-  const SvgChevronDown = (props) => reactExports.createElement("svg", {
-    width: "1em",
-    height: "1em",
-    viewBox: "0 0 12 12",
-    fill: "currentColor",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M2 4L6 8L10 4",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    fill: "none"
-  }));
-  const chevronRight = "_chevronRight_m5cf6_1";
-  const chevronLeft = "_chevronLeft_m5cf6_2";
-  const chevronDown = "_chevronDown_m5cf6_3";
-  const chevronUp = "_chevronUp_m5cf6_4";
-  const styles$s = {
-    chevronRight,
-    chevronLeft,
-    chevronDown,
-    chevronUp
-  };
-  const DIRECTION_CLASS = {
-    right: styles$s.chevronRight,
-    left: styles$s.chevronLeft,
-    down: styles$s.chevronDown,
-    up: styles$s.chevronUp
-  };
-  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
-    return jsxRuntimeExports.jsx(SvgChevronDown, {
-      className: [
-        DIRECTION_CLASS[direction2],
-        className2
-      ].filter(Boolean).join(" "),
-      "aria-hidden": true
-    });
-  }
   const SvgClose = (props) => reactExports.createElement("svg", {
     style: {
       width: 24,
@@ -94631,7 +95029,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
   }));
   const backdrop = "_backdrop_1v3n3_1";
-  const panel$2 = "_panel_1v3n3_12";
+  const panel$1 = "_panel_1v3n3_12";
   const colorGrid = "_colorGrid_1v3n3_21";
   const colorGridExpanded = "_colorGridExpanded_1v3n3_25";
   const hueRow = "_hueRow_1v3n3_29";
@@ -94640,9 +95038,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const closeIcon = "_closeIcon_1v3n3_54";
   const saturation = "_saturation_1v3n3_77";
   const saturationHidden = "_saturationHidden_1v3n3_83";
-  const styles$r = {
+  const styles$v = {
     backdrop,
-    panel: panel$2,
+    panel: panel$1,
     colorGrid,
     colorGridExpanded,
     hueRow,
@@ -94687,7 +95085,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const saturationProps = {
       hsva: currentColor.hsva,
-      className: expanded ? styles$r.saturation : `${styles$r.saturation} ${styles$r.saturationHidden}`,
+      className: expanded ? styles$v.saturation : `${styles$v.saturation} ${styles$v.saturationHidden}`,
       style: expanded ? void 0 : {
         height: 0
       },
@@ -94705,26 +95103,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: styles$r.backdrop,
+          className: styles$v.backdrop,
           "aria-label": "Close color picker",
           onClick: onClose
         }),
         jsxRuntimeExports.jsx("div", {
           "data-minerva-color-picker": "",
-          className: styles$r.panel,
+          className: styles$v.panel,
           style: {
             top: position2.top,
             left: position2.left
           },
           children: jsxRuntimeExports.jsxs("div", {
-            className: expanded ? `${styles$r.colorGrid} ${styles$r.colorGridExpanded}` : styles$r.colorGrid,
+            className: expanded ? `${styles$v.colorGrid} ${styles$v.colorGridExpanded}` : styles$v.colorGrid,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$r.hueRow,
+                className: styles$v.hueRow,
                 children: [
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: styles$r.iconButton,
+                    className: styles$v.iconButton,
                     "aria-expanded": expanded,
                     title: expanded ? "Fewer colors" : "More colors",
                     onClick: () => setExpanded(!expanded),
@@ -94741,7 +95139,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: styles$r.whiteSwatch,
+                    className: styles$v.whiteSwatch,
                     "aria-pressed": isWhite,
                     "aria-label": "White",
                     title: "White",
@@ -94751,14 +95149,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     type: "button",
                     title: "Close",
                     "aria-label": "Close color picker",
-                    className: styles$r.iconButton,
+                    className: styles$v.iconButton,
                     onClick: (e2) => {
                       e2.stopPropagation();
                       onClose();
                     },
                     children: jsxRuntimeExports.jsx(SvgClose, {
                       "aria-hidden": true,
-                      className: styles$r.closeIcon
+                      className: styles$v.closeIcon
                     })
                   })
                 ]
@@ -94772,65 +95170,850 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     }), document.body);
   }
-  function TrashIcon({ title: title7, size = 14 }) {
-    const label2 = title7 ?? "Delete";
-    return jsxRuntimeExports.jsxs("svg", {
-      "aria-hidden": title7 ? void 0 : true,
-      width: size,
-      height: size,
-      viewBox: "0 0 24 24",
-      fill: "currentColor",
+  const SvgAxisBreak = (props) => reactExports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 180 50",
+    fill: "none",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M0 25H54M78 25H180M48 45L60 5M72 45L84 5",
+    stroke: "currentColor",
+    strokeWidth: 6,
+    strokeLinejoin: "miter"
+  }));
+  const HISTOGRAM_TRIM_FRACTION = 5e-3;
+  function firstTrimBin(yValues) {
+    let total = 0;
+    for (const y2 of yValues) total += y2;
+    if (total === 0) return 0;
+    const threshold = HISTOGRAM_TRIM_FRACTION * total;
+    let sum2 = 0;
+    for (let i2 = 0; i2 < yValues.length; i2++) {
+      sum2 += yValues[i2];
+      if (sum2 >= threshold) return i2;
+    }
+    return 0;
+  }
+  function resolveHistogramChartView(dist2, opts) {
+    const y2 = dist2.YValues ?? [];
+    const full2 = opts.floatRange ?? (opts.dtypeMax === 255 ? {
+      min: 0,
+      max: 255
+    } : null);
+    const fullScale = full2 || dist2.XScale === "linear" ? "linear" : "log";
+    const fullMin = (full2 == null ? void 0 : full2.min) ?? dist2.LowerRange ?? 0;
+    const fullMax = (full2 == null ? void 0 : full2.max) ?? dist2.UpperRange ?? 0;
+    const span = fullMax - fullMin;
+    const trimAt = firstTrimBin(y2);
+    const valueBin = y2.length === 0 || span === 0 ? 0 : Math.min(y2.length, Math.max(0, Math.floor((opts.lowerLimit - fullMin) / span * y2.length)));
+    const start = opts.expanded ? 0 : Math.min(trimAt, valueBin);
+    const distMin = y2.length === 0 ? fullMin : fullMin + span * (start / y2.length);
+    return {
+      yValues: start > 0 ? y2.slice(start) : y2,
+      startBin: start,
+      scaleInput: {
+        distScale: fullScale,
+        distMin,
+        distMax: fullMax,
+        dtypeMin: (full2 == null ? void 0 : full2.min) ?? 0,
+        dtypeMax: (full2 == null ? void 0 : full2.max) ?? opts.dtypeMax
+      }
+    };
+  }
+  const wrap$2 = "_wrap_1l99m_1";
+  const histogramHost = "_histogramHost_1l99m_13";
+  const histogramPlot = "_histogramPlot_1l99m_22";
+  const histogramPlotTrimmed = "_histogramPlotTrimmed_1l99m_30";
+  const histogramLoading = "_histogramLoading_1l99m_35";
+  const histogramLoadingVisible = "_histogramLoadingVisible_1l99m_47";
+  const sliderRow = "_sliderRow_1l99m_52";
+  const histogramSvg = "_histogramSvg_1l99m_56";
+  const axisBreak = "_axisBreak_1l99m_64";
+  const histogramFill = "_histogramFill_1l99m_89";
+  const histogramLine = "_histogramLine_1l99m_94";
+  const histogramOutOfRange = "_histogramOutOfRange_1l99m_101";
+  const rangeInput = "_rangeInput_1l99m_118";
+  const rangeInputMin = "_rangeInputMin_1l99m_143";
+  const rangeInputMax = "_rangeInputMax_1l99m_150";
+  const limitInput = "_limitInput_1l99m_188";
+  const wrapInline = "_wrapInline_1l99m_207";
+  const wrapCompact = "_wrapCompact_1l99m_236";
+  const styles$u = {
+    wrap: wrap$2,
+    histogramHost,
+    histogramPlot,
+    histogramPlotTrimmed,
+    histogramLoading,
+    histogramLoadingVisible,
+    sliderRow,
+    histogramSvg,
+    axisBreak,
+    histogramFill,
+    histogramLine,
+    histogramOutOfRange,
+    rangeInput,
+    rangeInputMin,
+    rangeInputMax,
+    limitInput,
+    wrapInline,
+    wrapCompact
+  };
+  const SLIDER_DOMAIN_STEPS = 8192;
+  function snapContrastLimit(value, fractional) {
+    if (!fractional) return Math.round(value);
+    return Number(value.toPrecision(6));
+  }
+  function formatContrastLimit(value, range2) {
+    if (!Number.isFinite(value)) return "";
+    if (!range2) return String(Math.round(value));
+    const span = range2.max - range2.min;
+    const exp = Math.floor(Math.log10(span));
+    const wanted = Number.isFinite(exp) ? Math.max(0, 3 - exp) : 3;
+    for (let decimals = Math.min(wanted, 6); decimals >= 0; decimals--) {
+      const text2 = value.toFixed(decimals);
+      if (text2.length <= 6 && (Number(text2) !== 0 || value === 0)) return text2;
+    }
+    return value.toExponential(2);
+  }
+  const EMPTY_DIST = {
+    id: "",
+    YValues: [],
+    XScale: "log",
+    YScale: "linear",
+    LowerRange: 0,
+    UpperRange: 16
+  };
+  function buildContrastScale(input2) {
+    const { dtypeMin, dtypeMax } = input2;
+    const chart_x_steps = SLIDER_DOMAIN_STEPS;
+    const chart_x_max = input2.distMax;
+    const chart_x_origin = input2.distMin;
+    const chart_x_range = chart_x_max - chart_x_origin;
+    const chart_x_scale = chart_x_steps / chart_x_range;
+    const fromSlider = (value) => {
+      const v_linear = chart_x_origin + value / chart_x_scale;
+      let v2 = v_linear;
+      if (input2.distScale === "log") {
+        if (v_linear <= chart_x_origin) {
+          v2 = chart_x_origin === 0 ? 0 : 2 ** chart_x_origin;
+        } else {
+          v2 = 2 ** v_linear;
+        }
+      }
+      return Math.max(dtypeMin, Math.min(dtypeMax, v2));
+    };
+    const toSlider = (value) => {
+      let v2 = value;
+      if (input2.distScale === "log") {
+        if (chart_x_origin === 0 && v2 <= 0) {
+          v2 = 0;
+        } else {
+          const minPositive = chart_x_origin === 0 ? 1 : 2 ** chart_x_origin;
+          v2 = Math.log2(Math.max(minPositive, v2));
+        }
+      }
+      return Math.round(chart_x_scale * Math.max(0, Math.min(chart_x_range, v2 - chart_x_origin)));
+    };
+    return {
+      fromSlider,
+      toSlider,
+      sliderSteps: chart_x_steps,
+      dtypeMin,
+      dtypeMax
+    };
+  }
+  function histogramSparklinePaths(values, width = 100, height = 11) {
+    const line2 = [
+      0,
+      ...values,
+      0
+    ];
+    const flat = line2.slice(1, -1).every((v2) => v2 === line2[1]);
+    const max2 = Math.max(1, ...flat ? [
+      2 * line2[1]
+    ] : line2);
+    const len2 = Math.max(2, line2.length);
+    const linePath = line2.reduce((d2, v2, index2) => {
+      const i2 = Math.min(Math.max(index2, 1), len2 - 2) - 1;
+      const x2 = Math.min(Math.max(i2 / (len2 - 3), 0), 1);
+      const y2 = Math.min(Math.max(1 - v2 / max2, 0), 1);
+      const action = d2.length ? "L" : "M";
+      return `${d2} ${action} ${width * x2} ${height * y2}`;
+    }, "");
+    const fillPath = `${linePath} L ${width} ${height} L 0 ${height} Z`;
+    return {
+      linePath,
+      fillPath
+    };
+  }
+  function renderingForSource(live2, sourceChannelId, kind) {
+    if ((live2 == null ? void 0 : live2.kind) === kind && live2.sourceChannelId === sourceChannelId) {
+      return live2;
+    }
+    return null;
+  }
+  function contrastEditorPropsForSource(channelRendering, sc2, color2, limits) {
+    const liveColor = renderingForSource(channelRendering, sc2.id, "color");
+    const c2 = liveColor ?? (sc2.color ? color2 : void 0);
+    const liveContrast = renderingForSource(channelRendering, sc2.id, "contrast");
+    return {
+      groupId: "",
+      channelId: sc2.id,
+      sourceChannelId: sc2.id,
+      channelLabel: sc2.name,
+      r: c2 == null ? void 0 : c2.r,
+      g: c2 == null ? void 0 : c2.g,
+      b: c2 == null ? void 0 : c2.b,
+      lowerLimit: liveContrast ? liveContrast.lower : limits[0],
+      upperLimit: liveContrast ? liveContrast.upper : limits[1],
+      distribution: sc2.sourceDistribution ?? null,
+      sourceDataTypeId: sc2.sourceDataTypeId,
+      floatRange: channelFloatRange(sc2)
+    };
+  }
+  function contrastEditorPropsForGroupRow(channelRendering, groupId, gc2, sc2) {
+    const sourceId = (sc2 == null ? void 0 : sc2.id) ?? gc2.channelId;
+    const liveColor = renderingForSource(channelRendering, sourceId, "color");
+    const c2 = liveColor ?? gc2.color;
+    const liveContrast = renderingForSource(channelRendering, sourceId, "contrast");
+    return {
+      groupId,
+      channelId: gc2.id,
+      sourceChannelId: sourceId,
+      channelLabel: (sc2 == null ? void 0 : sc2.name) ?? "Channel",
+      r: c2.r ?? 0,
+      g: c2.g ?? 0,
+      b: c2.b ?? 0,
+      lowerLimit: liveContrast ? liveContrast.lower : gc2.lowerLimit,
+      upperLimit: liveContrast ? liveContrast.upper : gc2.upperLimit,
+      distribution: (sc2 == null ? void 0 : sc2.sourceDistribution) ?? null,
+      sourceDataTypeId: sc2 == null ? void 0 : sc2.sourceDataTypeId,
+      floatRange: sc2 ? channelFloatRange(sc2) : null
+    };
+  }
+  function ChannelContrastEditor(props) {
+    var _a2, _b2;
+    const dist2 = props.distribution ?? EMPTY_DIST;
+    const [expanded, setExpanded] = reactExports.useState(false);
+    const rangeMin = (_a2 = props.floatRange) == null ? void 0 : _a2.min;
+    const rangeMax = (_b2 = props.floatRange) == null ? void 0 : _b2.max;
+    const range2 = reactExports.useMemo(() => rangeMin != null && rangeMax != null ? {
+      min: rangeMin,
+      max: rangeMax
+    } : null, [
+      rangeMin,
+      rangeMax
+    ]);
+    const fractional = range2 != null;
+    const dtypeMax = sourceDtypeMax(props.sourceDataTypeId);
+    const chart = reactExports.useMemo(() => resolveHistogramChartView(dist2, {
+      floatRange: range2,
+      dtypeMax,
+      expanded,
+      lowerLimit: props.lowerLimit
+    }), [
+      dist2,
+      expanded,
+      range2,
+      dtypeMax,
+      props.lowerLimit
+    ]);
+    const scale2 = reactExports.useMemo(() => buildContrastScale(chart.scaleInput), [
+      chart.scaleInput
+    ]);
+    const [sliderMin, setSliderMin] = reactExports.useState(() => scale2.toSlider(props.lowerLimit));
+    const [sliderMax, setSliderMax] = reactExports.useState(() => scale2.toSlider(props.upperLimit));
+    const sliderMinRef = reactExports.useRef(sliderMin);
+    const sliderMaxRef = reactExports.useRef(sliderMax);
+    const editingLimitRef = reactExports.useRef(false);
+    const scaleRef = reactExports.useRef(scale2);
+    if (scaleRef.current !== scale2) {
+      scaleRef.current = scale2;
+      if (!editingLimitRef.current) {
+        const lo = scale2.toSlider(props.lowerLimit);
+        const hi2 = scale2.toSlider(props.upperLimit);
+        sliderMinRef.current = lo;
+        sliderMaxRef.current = hi2;
+        if (lo !== sliderMin) setSliderMin(lo);
+        if (hi2 !== sliderMax) setSliderMax(hi2);
+      }
+    }
+    const [minInput, setMinInput] = reactExports.useState(() => formatContrastLimit(props.lowerLimit, range2));
+    const [maxInput, setMaxInput] = reactExports.useState(() => formatContrastLimit(props.upperLimit, range2));
+    const lastCommittedRangeRef = reactExports.useRef([
+      snapContrastLimit(props.lowerLimit, fractional),
+      snapContrastLimit(props.upperLimit, fractional)
+    ]);
+    reactExports.useEffect(() => {
+      if (editingLimitRef.current) return;
+      const lo = snapContrastLimit(props.lowerLimit, fractional);
+      const hi2 = snapContrastLimit(props.upperLimit, fractional);
+      const loStep = scale2.toSlider(props.lowerLimit);
+      const hiStep = scale2.toSlider(props.upperLimit);
+      setSliderMin(loStep);
+      setSliderMax(hiStep);
+      setMinInput(formatContrastLimit(lo, range2));
+      setMaxInput(formatContrastLimit(hi2, range2));
+      lastCommittedRangeRef.current = [
+        lo,
+        hi2
+      ];
+      sliderMinRef.current = loStep;
+      sliderMaxRef.current = hiStep;
+    }, [
+      props.lowerLimit,
+      props.upperLimit,
+      scale2,
+      fractional,
+      range2
+    ]);
+    const previewRange = (lower, upper) => {
+      useAppStore.getState().setChannelRendering({
+        kind: "contrast",
+        sourceChannelId: props.sourceChannelId,
+        lower,
+        upper
+      });
+    };
+    const commitRange = (lower, upper) => {
+      const lo = snapContrastLimit(lower, fractional);
+      const hi2 = snapContrastLimit(upper, fractional);
+      const [lastLo, lastHi] = lastCommittedRangeRef.current;
+      if (lo === lastLo && hi2 === lastHi) {
+        useAppStore.getState().clearChannelRendering();
+        return;
+      }
+      lastCommittedRangeRef.current = [
+        lo,
+        hi2
+      ];
+      writeContrastRange(props.groupId ? {
+        groupId: props.groupId,
+        rowId: props.channelId
+      } : {
+        sourceId: props.sourceChannelId
+      }, lo, hi2);
+    };
+    reactExports.useEffect(() => {
+      return () => {
+        const { channelRendering, clearChannelRendering } = useAppStore.getState();
+        if ((channelRendering == null ? void 0 : channelRendering.kind) === "contrast" && channelRendering.sourceChannelId === props.sourceChannelId) {
+          clearChannelRendering();
+        }
+      };
+    }, [
+      props.sourceChannelId
+    ]);
+    const syncFromSliders = (loStep, hiStep, commit) => {
+      const active2 = scaleRef.current;
+      const lo = snapContrastLimit(active2.fromSlider(loStep), fractional);
+      const hi2 = snapContrastLimit(active2.fromSlider(hiStep), fractional);
+      setMinInput(formatContrastLimit(lo, range2));
+      setMaxInput(formatContrastLimit(hi2, range2));
+      if (commit) {
+        commitRange(lo, hi2);
+      } else {
+        previewRange(lo, hi2);
+      }
+    };
+    const trimmedRef = reactExports.useRef(false);
+    const distRef = reactExports.useRef(dist2);
+    trimmedRef.current = chart.startBin > 0;
+    distRef.current = dist2;
+    const onMinSlider = (e2) => {
+      editingLimitRef.current = true;
+      const v2 = Math.min(Number(e2.target.value), sliderMaxRef.current);
+      sliderMinRef.current = v2;
+      setSliderMin(v2);
+      syncFromSliders(v2, sliderMaxRef.current, false);
+    };
+    const onMinPointerDown = (e2) => {
+      if (e2.button !== 0) return;
+      const pointerId = e2.pointerId;
+      let markX = sliderMinRef.current <= 0 ? e2.clientX : null;
+      const stop = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+      };
+      const openPastCut = () => {
+        editingLimitRef.current = true;
+        const active2 = scaleRef.current;
+        const lo = active2.fromSlider(sliderMinRef.current);
+        const hi2 = active2.fromSlider(sliderMaxRef.current);
+        const full2 = buildContrastScale(resolveHistogramChartView(distRef.current, {
+          floatRange: range2,
+          dtypeMax,
+          expanded: true,
+          lowerLimit: lo
+        }).scaleInput);
+        const loStep = full2.toSlider(lo);
+        const hiStep = full2.toSlider(hi2);
+        scaleRef.current = full2;
+        sliderMinRef.current = loStep;
+        sliderMaxRef.current = hiStep;
+        setSliderMin(loStep);
+        setSliderMax(hiStep);
+        setMinInput(formatContrastLimit(snapContrastLimit(lo, fractional), range2));
+        setMaxInput(formatContrastLimit(snapContrastLimit(hi2, fractional), range2));
+        setExpanded(true);
+      };
+      const move = (ev) => {
+        if (ev.pointerId !== pointerId || !trimmedRef.current) return;
+        if (sliderMinRef.current > 0) {
+          markX = null;
+          return;
+        }
+        if (markX == null) markX = ev.clientX;
+        if (markX - ev.clientX < 4) return;
+        stop();
+        openPastCut();
+      };
+      const up = (ev) => {
+        if (ev.pointerId !== pointerId) return;
+        stop();
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+    };
+    const onMaxSlider = (e2) => {
+      editingLimitRef.current = true;
+      const v2 = Math.max(Number(e2.target.value), sliderMinRef.current);
+      sliderMaxRef.current = v2;
+      setSliderMax(v2);
+      syncFromSliders(sliderMinRef.current, v2, false);
+    };
+    const onSliderCommit = () => {
+      editingLimitRef.current = false;
+      syncFromSliders(sliderMinRef.current, sliderMaxRef.current, true);
+    };
+    const commitFromInputs = () => {
+      const preciseLo = snapContrastLimit(scale2.fromSlider(sliderMinRef.current), fractional);
+      const preciseHi = snapContrastLimit(scale2.fromSlider(sliderMaxRef.current), fractional);
+      let lo = minInput === formatContrastLimit(preciseLo, range2) ? preciseLo : Number.parseFloat(minInput);
+      let hi2 = maxInput === formatContrastLimit(preciseHi, range2) ? preciseHi : Number.parseFloat(maxInput);
+      if (!Number.isFinite(lo)) lo = scale2.dtypeMin;
+      if (!Number.isFinite(hi2)) hi2 = scale2.dtypeMax;
+      lo = snapContrastLimit(Math.max(scale2.dtypeMin, Math.min(scale2.dtypeMax, lo)), fractional);
+      hi2 = snapContrastLimit(Math.max(scale2.dtypeMin, Math.min(scale2.dtypeMax, hi2)), fractional);
+      if (lo > hi2) {
+        const t2 = lo;
+        lo = hi2;
+        hi2 = t2;
+      }
+      setSliderMin(scale2.toSlider(lo));
+      setSliderMax(scale2.toSlider(hi2));
+      setMinInput(formatContrastLimit(lo, range2));
+      setMaxInput(formatContrastLimit(hi2, range2));
+      commitRange(lo, hi2);
+    };
+    const minFrac = sliderMin / scale2.sliderSteps;
+    const maxFrac = sliderMax / scale2.sliderSteps;
+    const { linePath: histLinePath, fillPath: histFillPath } = histogramSparklinePaths(chart.yValues);
+    const histogramClipId = reactExports.useId();
+    const histogramViewX = 1.15;
+    const histogramViewWidth = 96.7;
+    const histogramClipX = histogramViewX + minFrac * histogramViewWidth;
+    const histogramClipWidth = (maxFrac - minFrac) * histogramViewWidth;
+    const trimmed = chart.startBin > 0;
+    return jsxRuntimeExports.jsxs("div", {
+      className: [
+        styles$u.wrap,
+        props.look ? styles$u.wrapInline : null,
+        props.look === "compact" ? styles$u.wrapCompact : null
+      ].filter(Boolean).join(" "),
       children: [
-        jsxRuntimeExports.jsx("title", {
-          children: label2
+        jsxRuntimeExports.jsx("input", {
+          type: "number",
+          className: `${minervaTheme.input} ${styles$u.limitInput}`,
+          value: minInput,
+          "aria-label": `${props.channelLabel} contrast minimum value`,
+          min: scale2.dtypeMin,
+          max: scale2.dtypeMax,
+          step: fractional ? "any" : 1,
+          onFocus: () => {
+            editingLimitRef.current = true;
+          },
+          onChange: (e2) => setMinInput(e2.target.value),
+          onBlur: () => {
+            editingLimitRef.current = false;
+            commitFromInputs();
+          },
+          onKeyDown: (e2) => {
+            if (e2.key === "Enter") e2.currentTarget.blur();
+          }
         }),
-        jsxRuntimeExports.jsx("path", {
-          d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+        jsxRuntimeExports.jsx("div", {
+          className: styles$u.histogramHost,
+          style: props.r != null && props.g != null && props.b != null ? {
+            "--histogram-color": `rgb(${props.r},${props.g},${props.b})`
+          } : void 0,
+          children: jsxRuntimeExports.jsxs("div", {
+            className: trimmed ? `${styles$u.histogramPlot} ${styles$u.histogramPlotTrimmed}` : styles$u.histogramPlot,
+            children: [
+              trimmed ? jsxRuntimeExports.jsx("button", {
+                type: "button",
+                className: `${minervaTheme.focusRing} ${styles$u.axisBreak}`,
+                title: "Full range",
+                "aria-label": `${props.channelLabel} full histogram range`,
+                onClick: () => setExpanded(true),
+                children: jsxRuntimeExports.jsx(SvgAxisBreak, {})
+              }) : null,
+              jsxRuntimeExports.jsxs("svg", {
+                className: styles$u.histogramSvg,
+                viewBox: "1.15 0 96.7 11",
+                preserveAspectRatio: "none",
+                role: "img",
+                "aria-label": `${props.channelLabel} intensity histogram`,
+                children: [
+                  jsxRuntimeExports.jsxs("defs", {
+                    children: [
+                      jsxRuntimeExports.jsx("clipPath", {
+                        id: `${histogramClipId}-frame`,
+                        children: jsxRuntimeExports.jsx("rect", {
+                          x: histogramViewX,
+                          y: -1,
+                          width: histogramViewWidth,
+                          height: 13
+                        })
+                      }),
+                      jsxRuntimeExports.jsx("clipPath", {
+                        id: histogramClipId,
+                        children: jsxRuntimeExports.jsx("rect", {
+                          x: histogramClipX,
+                          y: 0,
+                          width: histogramClipWidth,
+                          height: 11
+                        })
+                      })
+                    ]
+                  }),
+                  jsxRuntimeExports.jsxs("g", {
+                    clipPath: `url(#${histogramClipId}-frame)`,
+                    children: [
+                      jsxRuntimeExports.jsx("path", {
+                        className: `${styles$u.histogramFill} ${styles$u.histogramOutOfRange}`,
+                        d: histFillPath
+                      }),
+                      jsxRuntimeExports.jsx("path", {
+                        className: `${styles$u.histogramLine} ${styles$u.histogramOutOfRange}`,
+                        d: histLinePath
+                      }),
+                      jsxRuntimeExports.jsxs("g", {
+                        clipPath: `url(#${histogramClipId})`,
+                        children: [
+                          jsxRuntimeExports.jsx("path", {
+                            className: styles$u.histogramFill,
+                            d: histFillPath
+                          }),
+                          jsxRuntimeExports.jsx("path", {
+                            className: styles$u.histogramLine,
+                            d: histLinePath
+                          })
+                        ]
+                      })
+                    ]
+                  })
+                ]
+              }),
+              jsxRuntimeExports.jsx("div", {
+                className: `${styles$u.histogramLoading}${props.histogramLoading ? ` ${styles$u.histogramLoadingVisible}` : ""}`,
+                title: "Loading histogram\u2026",
+                children: jsxRuntimeExports.jsx("div", {
+                  className: minervaTheme.spinnerSm
+                })
+              }),
+              jsxRuntimeExports.jsxs("div", {
+                className: styles$u.sliderRow,
+                children: [
+                  jsxRuntimeExports.jsx("input", {
+                    type: "range",
+                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMin}`,
+                    min: 0,
+                    max: scale2.sliderSteps,
+                    value: sliderMin,
+                    onChange: onMinSlider,
+                    onPointerDown: onMinPointerDown,
+                    onMouseUp: onSliderCommit,
+                    onTouchEnd: onSliderCommit,
+                    onKeyUp: onSliderCommit,
+                    onBlur: onSliderCommit,
+                    "aria-label": `${props.channelLabel} contrast minimum`,
+                    "aria-valuetext": `${formatContrastLimit(scale2.fromSlider(sliderMin), range2)} intensity`
+                  }),
+                  jsxRuntimeExports.jsx("input", {
+                    type: "range",
+                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMax}`,
+                    min: 0,
+                    max: scale2.sliderSteps,
+                    value: sliderMax,
+                    onChange: onMaxSlider,
+                    onMouseUp: onSliderCommit,
+                    onTouchEnd: onSliderCommit,
+                    onKeyUp: onSliderCommit,
+                    onBlur: onSliderCommit,
+                    "aria-label": `${props.channelLabel} contrast maximum`,
+                    "aria-valuetext": `${formatContrastLimit(scale2.fromSlider(sliderMax), range2)} intensity`
+                  })
+                ]
+              })
+            ]
+          })
+        }),
+        jsxRuntimeExports.jsx("input", {
+          type: "number",
+          className: `${minervaTheme.input} ${styles$u.limitInput}`,
+          value: maxInput,
+          "aria-label": `${props.channelLabel} contrast maximum value`,
+          min: scale2.dtypeMin,
+          max: scale2.dtypeMax,
+          step: fractional ? "any" : 1,
+          onFocus: () => {
+            editingLimitRef.current = true;
+          },
+          onChange: (e2) => setMaxInput(e2.target.value),
+          onBlur: () => {
+            editingLimitRef.current = false;
+            commitFromInputs();
+          },
+          onKeyDown: (e2) => {
+            if (e2.key === "Enter") e2.currentTarget.blur();
+          }
         })
       ]
     });
   }
-  const stack = "_stack_173h0_1";
-  const panelDock = "_panelDock_173h0_11";
-  const addStrip = "_addStrip_173h0_18";
-  const addStripRow = "_addStripRow_173h0_29";
-  const dropZone = "_dropZone_173h0_43";
-  const dropZoneTitle = "_dropZoneTitle_173h0_53";
-  const orDivider = "_orDivider_173h0_59";
-  const urlRow = "_urlRow_173h0_70";
-  const urlField = "_urlField_173h0_79";
-  const urlInput = "_urlInput_173h0_85";
-  const urlAdd = "_urlAdd_173h0_93";
-  const windowDrop = "_windowDrop_173h0_127";
-  const importError = "_importError_173h0_186";
-  const fieldLabel = "_fieldLabel_173h0_199";
-  const typeOverlay = "_typeOverlay_173h0_213";
-  const typeOverlayBackdrop = "_typeOverlayBackdrop_173h0_225";
-  const typeOverlayCard = "_typeOverlayCard_173h0_231";
-  const typeOverlayFields = "_typeOverlayFields_173h0_245";
-  const typeOverlayFile = "_typeOverlayFile_173h0_255";
-  const typeRow = "_typeRow_173h0_264";
-  const typeChipActive = "_typeChipActive_173h0_272";
-  const typeChipSuggested = "_typeChipSuggested_173h0_276";
-  const typeChipMuted = "_typeChipMuted_173h0_281";
-  const typeFooter = "_typeFooter_173h0_295";
-  const typeImport = "_typeImport_173h0_304";
-  const typeSection = "_typeSection_173h0_311";
-  const imageCard = "_imageCard_173h0_319";
-  const fileAccessOverlay = "_fileAccessOverlay_173h0_331";
-  const fileAccessName = "_fileAccessName_173h0_350";
-  const fileAccessAction = "_fileAccessAction_173h0_358";
-  const pointBackdrop = "_pointBackdrop_173h0_366";
-  const pointPopup = "_pointPopup_173h0_377";
-  const imageCardHeader = "_imageCardHeader_173h0_385";
-  const imageCardText = "_imageCardText_173h0_393";
-  const imageCardTitle = "_imageCardTitle_173h0_401";
-  const imageCardMeta = "_imageCardMeta_173h0_409";
-  const imageCardActions = "_imageCardActions_173h0_415";
-  const imageOpacity = "_imageOpacity_173h0_424";
-  const styles$q = {
+  function ChannelColorSwatchButton(props) {
+    const { hex, title: title7, ariaLabel, busy, filled = true, onClick } = props;
+    const fill = Boolean(hex) && filled;
+    return jsxRuntimeExports.jsx("button", {
+      type: "button",
+      className: [
+        minervaTheme.focusRing,
+        styles$z.channelColorSwatch,
+        fill ? null : styles$z.channelColorSwatchUnfilled,
+        busy ? minervaTheme.busyOverlay : null
+      ].filter(Boolean).join(" "),
+      style: fill ? {
+        backgroundColor: `#${hex}`
+      } : hex ? {
+        "--swatch-color": `#${hex}`
+      } : void 0,
+      title: busy ? "Optimizing color\u2026" : title7,
+      "aria-label": busy ? "Optimizing color\u2026" : ariaLabel,
+      "aria-busy": busy || void 0,
+      onClick
+    });
+  }
+  function MaskVizButton(props) {
+    return jsxRuntimeExports.jsx("button", {
+      type: "button",
+      className: `${minervaTheme.focusRing} ${styles$z.maskVizOption}${props.active ? ` ${styles$z.maskVizOptionActive}` : ""}`,
+      "aria-pressed": props.active,
+      title: props.label,
+      "aria-label": props.label,
+      onClick: props.onClick,
+      children: jsxRuntimeExports.jsx("span", {
+        className: props.iconClass,
+        "aria-hidden": true
+      })
+    });
+  }
+  function MaskModeControls(props) {
+    const { value, onChange, ariaLabel, classColors } = props;
+    const colored = value.color === "random";
+    let colorLabel = "Random colors";
+    if (classColors) colorLabel = "Class colors";
+    else if (colored) colorLabel = "Shuffle colors";
+    return jsxRuntimeExports.jsxs("div", {
+      className: styles$z.maskModeControls,
+      children: [
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$z.maskModeGroup,
+          children: [
+            jsxRuntimeExports.jsxs("fieldset", {
+              className: styles$z.maskVizToggle,
+              "aria-label": `${ariaLabel} fill`,
+              children: [
+                jsxRuntimeExports.jsx(MaskVizButton, {
+                  active: value.style === "outline",
+                  label: "Outline",
+                  iconClass: styles$z.maskVizIconOutline,
+                  onClick: () => onChange({
+                    ...value,
+                    style: "outline"
+                  })
+                }),
+                jsxRuntimeExports.jsx(MaskVizButton, {
+                  active: value.style === "full",
+                  label: "Full",
+                  iconClass: styles$z.maskVizIconFull,
+                  onClick: () => onChange({
+                    ...value,
+                    style: "full"
+                  })
+                })
+              ]
+            }),
+            jsxRuntimeExports.jsx("span", {
+              className: styles$z.maskModeGroupLabel,
+              children: "Fill"
+            })
+          ]
+        }),
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$z.maskModeGroup,
+          children: [
+            jsxRuntimeExports.jsxs("fieldset", {
+              className: styles$z.maskVizToggle,
+              "aria-label": `${ariaLabel} color`,
+              children: [
+                jsxRuntimeExports.jsx(MaskVizButton, {
+                  active: value.color === "white",
+                  label: "White",
+                  iconClass: styles$z.maskVizSwatchWhite,
+                  onClick: () => onChange({
+                    ...value,
+                    color: "white"
+                  })
+                }),
+                jsxRuntimeExports.jsx(MaskVizButton, {
+                  active: colored,
+                  label: colorLabel,
+                  iconClass: styles$z.maskVizSwatchRandom,
+                  onClick: () => onChange(classColors ? {
+                    ...value,
+                    color: "random"
+                  } : withReseededRandomColors(value))
+                })
+              ]
+            }),
+            jsxRuntimeExports.jsx("span", {
+              className: styles$z.maskModeGroupLabel,
+              children: "Color"
+            })
+          ]
+        })
+      ]
+    });
+  }
+  function ChannelRow(props) {
+    const { visible, contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorHex, colorAriaLabel, busy, fitting, onColorClick } = props;
+    const showMask = isMask && maskVisualization;
+    const showColor = !isMask && onColorClick;
+    return jsxRuntimeExports.jsxs("div", {
+      className: [
+        styles$z.channelRow,
+        props.look ? styles$z.lookInline : null,
+        props.look === "compact" ? styles$z.lookCompact : null,
+        fitting ? minervaTheme.busyOverlay : null
+      ].filter(Boolean).join(" "),
+      "aria-busy": fitting || void 0,
+      title: fitting ? "Fitting contrast\u2026" : void 0,
+      children: [
+        jsxRuntimeExports.jsxs("div", {
+          className: `${styles$z.channelRowMain}${showMask ? ` ${styles$z.channelRowMainMask}` : ""}`,
+          children: [
+            jsxRuntimeExports.jsx("div", {
+              className: `${styles$z.channelRowTitle}${props.label ? ` ${styles$z.labelSlot}` : ""}`,
+              children: jsxRuntimeExports.jsx("div", {
+                className: styles$z.channelNameSlot,
+                children: props.label
+              })
+            }),
+            jsxRuntimeExports.jsxs("div", {
+              className: styles$z.channelRowMid,
+              children: [
+                contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
+                  ...contrast,
+                  look: props.look
+                }) : null,
+                showMask && onMaskVisualizationChange ? jsxRuntimeExports.jsx(MaskModeControls, {
+                  value: maskVisualization,
+                  ariaLabel: maskAriaLabel ?? "Mask display",
+                  classColors: maskFooter != null,
+                  onChange: onMaskVisualizationChange
+                }) : null
+              ]
+            }),
+            showColor ? jsxRuntimeExports.jsx(ChannelColorSwatchButton, {
+              hex: colorHex,
+              busy,
+              filled: visible,
+              title: "Change color",
+              ariaLabel: colorAriaLabel ?? "Change color",
+              onClick: onColorClick
+            }) : null,
+            jsxRuntimeExports.jsx("div", {
+              className: styles$z.channelRowTrailing,
+              children: trailing2
+            }),
+            showMask ? maskAction : null
+          ]
+        }),
+        showMask && maskFooter ? jsxRuntimeExports.jsx("div", {
+          className: styles$z.maskControlsPanel,
+          children: maskFooter
+        }) : null
+      ]
+    });
+  }
+  const stack = "_stack_19jmf_1";
+  const addDock = "_addDock_19jmf_12";
+  const splitArea = "_splitArea_19jmf_21";
+  const splitTop = "_splitTop_19jmf_28";
+  const splitGrow = "_splitGrow_19jmf_38";
+  const splitFixed = "_splitFixed_19jmf_46";
+  const addStrip = "_addStrip_19jmf_56";
+  const addStripRow = "_addStripRow_19jmf_67";
+  const dropZone = "_dropZone_19jmf_81";
+  const dropZoneTitle = "_dropZoneTitle_19jmf_91";
+  const orDivider = "_orDivider_19jmf_97";
+  const urlRow = "_urlRow_19jmf_108";
+  const urlField = "_urlField_19jmf_117";
+  const urlInput = "_urlInput_19jmf_123";
+  const urlAdd = "_urlAdd_19jmf_131";
+  const windowDrop = "_windowDrop_19jmf_165";
+  const importError = "_importError_19jmf_224";
+  const fieldLabel = "_fieldLabel_19jmf_237";
+  const typeOverlay = "_typeOverlay_19jmf_251";
+  const typeOverlayBackdrop = "_typeOverlayBackdrop_19jmf_263";
+  const typeOverlayCard = "_typeOverlayCard_19jmf_269";
+  const typeOverlayFields = "_typeOverlayFields_19jmf_283";
+  const typeOverlayFile = "_typeOverlayFile_19jmf_293";
+  const typeRow = "_typeRow_19jmf_302";
+  const typeChipActive = "_typeChipActive_19jmf_310";
+  const typeChipSuggested = "_typeChipSuggested_19jmf_314";
+  const typeChipMuted = "_typeChipMuted_19jmf_319";
+  const typeFooter = "_typeFooter_19jmf_333";
+  const typeImport = "_typeImport_19jmf_342";
+  const typeSection = "_typeSection_19jmf_349";
+  const imageCard = "_imageCard_19jmf_357";
+  const fileAccessRow = "_fileAccessRow_19jmf_371";
+  const fileAccessName = "_fileAccessName_19jmf_387";
+  const fileAccessAction = "_fileAccessAction_19jmf_397";
+  const pointBackdrop = "_pointBackdrop_19jmf_405";
+  const pointPopup = "_pointPopup_19jmf_416";
+  const imageCardHeader = "_imageCardHeader_19jmf_424";
+  const imageCardText = "_imageCardText_19jmf_432";
+  const imageCardTitle = "_imageCardTitle_19jmf_440";
+  const imageCardMeta = "_imageCardMeta_19jmf_448";
+  const imageCardActions = "_imageCardActions_19jmf_454";
+  const imageCardTextCompact = "_imageCardTextCompact_19jmf_463";
+  const imageCardTitleCompact = "_imageCardTitleCompact_19jmf_474";
+  const stackLines = "_stackLines_19jmf_480";
+  const imageCardRow = "_imageCardRow_19jmf_491";
+  const imageCardRename = "_imageCardRename_19jmf_519";
+  const styles$t = {
     stack,
-    panelDock,
+    addDock,
+    splitArea,
+    splitTop,
+    splitGrow,
+    splitFixed,
     addStrip,
     addStripRow,
     dropZone,
@@ -94856,7 +96039,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     typeImport,
     typeSection,
     imageCard,
-    fileAccessOverlay,
+    fileAccessRow,
     fileAccessName,
     fileAccessAction,
     pointBackdrop,
@@ -94866,42 +96049,46 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     imageCardTitle,
     imageCardMeta,
     imageCardActions,
-    imageOpacity
+    imageCardTextCompact,
+    imageCardTitleCompact,
+    stackLines,
+    imageCardRow,
+    imageCardRename
   };
   function ImportOverlay(props) {
     const busy = props.busy === true;
     return reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-      className: styles$q.typeOverlay,
+      className: styles$t.typeOverlay,
       role: "dialog",
       "aria-modal": "true",
       "aria-busy": busy,
       "aria-labelledby": props.titleId,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$q.typeOverlayBackdrop,
+          className: styles$t.typeOverlayBackdrop,
           "aria-hidden": "true"
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: `${minervaTheme.surface} ${styles$q.typeOverlayCard}`,
+          className: `${minervaTheme.surface} ${styles$t.typeOverlayCard}`,
           children: [
             jsxRuntimeExports.jsx("div", {
               id: props.titleId,
-              className: styles$q.typeOverlayFile,
+              className: styles$t.typeOverlayFile,
               title: props.title,
               children: props.title
             }),
             props.children != null ? jsxRuntimeExports.jsx("fieldset", {
               disabled: props.importDisabled,
-              className: styles$q.typeOverlayFields,
+              className: styles$t.typeOverlayFields,
               children: props.children
             }) : null,
             props.error ? jsxRuntimeExports.jsx("div", {
-              className: styles$q.importError,
+              className: styles$t.importError,
               role: "alert",
               children: props.error
             }) : null,
             jsxRuntimeExports.jsxs("div", {
-              className: styles$q.typeFooter,
+              className: styles$t.typeFooter,
               children: [
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
@@ -94911,7 +96098,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
-                  className: styles$q.typeImport,
+                  className: styles$t.typeImport,
                   disabled: props.importDisabled,
                   onClick: props.onImport,
                   children: busy ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
@@ -94941,618 +96128,46 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M.75,3.82c0-.93.75-1.67,1.67-1.67h3.77c.45,0,.86.2,1.14.54l1.23,1.14h5.02c.93,0,1.67.75,1.67,1.67v6.69c0,.93-.75,1.67-1.67,1.67H2.42c-.93,0-1.67-.75-1.67-1.67V3.82Z"
   }));
-  const authorPanel = "_authorPanel_1yzv8_3";
-  const authorPanelBody = "_authorPanelBody_1yzv8_14";
-  const emptyMessage = "_emptyMessage_1yzv8_21";
-  const thinScrollbar = "_thinScrollbar_1yzv8_29";
-  const panel$1 = {
-    authorPanel,
-    authorPanelBody,
-    emptyMessage,
-    thinScrollbar
-  };
-  const DEFAULT_LUMINANCE = new Uint16Array([
-    60,
-    92
-  ]);
-  const PSUDO_INCLUDE_SPATIAL_CHANNEL_OVERLAP = false;
-  const PSUDO_MAX_ITERS = 2700;
-  const PSUDO_CONFUSION_BASELINE_SAMPLES = 32;
-  const PSUDO_NUM_RESTARTS = 18;
-  const CLASS_PALETTE_MAX_ITERS = 400;
-  const CLASS_PALETTE_CONFUSION_SAMPLES = 16;
-  const CLASS_PALETTE_RESTARTS = 3;
-  const PSUDO_CONTRAST_MIN = 0;
-  const PSUDO_CONTRAST_MAX = 65535;
-  function clampUint16(n2) {
-    return Math.max(0, Math.min(65535, Math.round(n2)));
-  }
-  function asRgbColor(color2) {
-    return {
-      r: color2.r ?? 0,
-      g: color2.g ?? 0,
-      b: color2.b ?? 0
-    };
-  }
-  const STACK_SEED_COLORS = [
-    ...IMPORT_DEFAULT_SEED_HEX.map((hex) => hexToRgb(hex)),
-    {
-      r: 255,
-      g: 255,
-      b: 255
-    },
-    {
-      r: 255,
-      g: 0,
-      b: 0
-    },
-    {
-      r: 0,
-      g: 255,
-      b: 0
-    },
-    {
-      r: 0,
-      g: 0,
-      b: 255
-    },
-    {
-      r: 255,
-      g: 255,
-      b: 0
-    }
+  const CELL_OUTLINE_RGB = [
+    [
+      82,
+      249,
+      0
+    ],
+    [
+      0,
+      251,
+      255
+    ],
+    [
+      255,
+      0,
+      40
+    ],
+    [
+      255,
+      188,
+      0
+    ],
+    [
+      145,
+      169,
+      255
+    ],
+    [
+      255,
+      0,
+      255
+    ]
   ];
-  const STACK_SEED_HEX = new Set(STACK_SEED_COLORS.map((c2) => rgbToHex$1(c2)));
-  function isStackSeedColor(color2) {
-    return STACK_SEED_HEX.has(rgbToHex$1(color2));
-  }
-  function defaultContrastLimits(nChannels) {
-    const out = new Uint16Array(nChannels * 2);
-    for (let i2 = 0; i2 < nChannels; i2++) {
-      out[i2 * 2] = PSUDO_CONTRAST_MIN;
-      out[i2 * 2 + 1] = PSUDO_CONTRAST_MAX;
-    }
-    return out;
-  }
-  function buildOptimizeInputsFromSlots(slots, lockedIds) {
-    const n2 = slots.length;
-    const colors = new Uint16Array(n2 * 3);
-    const locked = new Uint16Array(n2);
-    for (let i2 = 0; i2 < n2; i2++) {
-      const slot = slots[i2];
-      const { r: r2, g: g2, b: b2 } = slot.color;
-      colors[i2 * 3] = clampUint16(r2);
-      colors[i2 * 3 + 1] = clampUint16(g2);
-      colors[i2 * 3 + 2] = clampUint16(b2);
-      locked[i2] = (lockedIds == null ? void 0 : lockedIds.has(slot.id)) ? 1 : 0;
-    }
+  function defaultClassColor(classId, colorSeed) {
+    const i2 = ((classId ^ colorSeed) >>> 0) % CELL_OUTLINE_RGB.length;
+    const [r2, g2, b2] = CELL_OUTLINE_RGB[i2];
     return {
-      colors,
-      locked,
-      intensities: new Uint16Array(0),
-      contrastLimits: defaultContrastLimits(n2),
-      luminance: DEFAULT_LUMINANCE,
-      excluded: [],
-      colorNames: Array.from({
-        length: n2
-      }, () => ""),
-      maxIters: PSUDO_MAX_ITERS,
-      confusionSamples: PSUDO_CONFUSION_BASELINE_SAMPLES,
-      spatial: PSUDO_INCLUDE_SPATIAL_CHANNEL_OVERLAP,
-      numRestarts: PSUDO_NUM_RESTARTS
+      r: r2,
+      g: g2,
+      b: b2
     };
-  }
-  function linearToDisplayRgb(linear, channelIndex) {
-    const i2 = channelIndex * 3;
-    return {
-      r: Math.max(0, Math.min(255, Math.round(linear[i2] * 255))),
-      g: Math.max(0, Math.min(255, Math.round(linear[i2 + 1] * 255))),
-      b: Math.max(0, Math.min(255, Math.round(linear[i2 + 2] * 255)))
-    };
-  }
-  let psudoWarmupPromise = null;
-  function warmupPsudoPalette() {
-    if (!psudoWarmupPromise) {
-      psudoWarmupPromise = __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
-    }
-    return psudoWarmupPromise;
-  }
-  async function invokePsudoOptimize(inputs) {
-    const psudo = await __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url);
-    await warmupPsudoPalette();
-    const optimized = await psudo.optimize(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
-    return optimized instanceof Float32Array ? optimized : new Float32Array(optimized);
-  }
-  async function optimizePaletteSlots(slots, lockedIds = /* @__PURE__ */ new Set(), budget) {
-    if (slots.length < 2) {
-      throw new Error("At least two channels are required to optimize a palette.");
-    }
-    if (slots.every((slot) => lockedIds.has(slot.id))) {
-      return slots.map((slot) => ({
-        ...slot.color
-      }));
-    }
-    const inputs = buildOptimizeInputsFromSlots(slots, lockedIds);
-    if (budget) {
-      inputs.maxIters = budget.maxIters;
-      inputs.confusionSamples = budget.confusionSamples;
-      inputs.numRestarts = budget.numRestarts;
-    }
-    const nChannels = inputs.colorNames.length;
-    const linear = await invokePsudoOptimize(inputs);
-    const out = [];
-    for (let ch2 = 0; ch2 < nChannels; ch2++) {
-      if (inputs.locked[ch2] === 1) {
-        const i2 = ch2 * 3;
-        out.push({
-          r: inputs.colors[i2],
-          g: inputs.colors[i2 + 1],
-          b: inputs.colors[i2 + 2]
-        });
-      } else {
-        out.push(linearToDisplayRgb(linear, ch2));
-      }
-    }
-    return out;
-  }
-  async function optimizeDistinctPalette(count2) {
-    if (count2 <= 0) return [];
-    if (count2 === 1) return [
-      seedRgbForGroupChannelIndex(0)
-    ];
-    const slots = Array.from({
-      length: count2
-    }, (_2, i2) => ({
-      id: String(i2),
-      color: seedRgbForGroupChannelIndex(i2)
-    }));
-    return optimizePaletteSlots(slots, /* @__PURE__ */ new Set(), {
-      maxIters: CLASS_PALETTE_MAX_ITERS,
-      confusionSamples: CLASS_PALETTE_CONFUSION_SAMPLES,
-      numRestarts: CLASS_PALETTE_RESTARTS
-    });
-  }
-  function isGroupEligibleForPsudoOptimize(group2, sourceChannels) {
-    let imageChannelCount = 0;
-    for (const gc2 of group2.channels ?? []) {
-      const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
-      if (!sc2 || sc2.samples === 3 || !isImageChannel(sc2)) continue;
-      imageChannelCount++;
-    }
-    return imageChannelCount >= 2;
-  }
-  function seedRgbForGroupChannelIndex(index2) {
-    return hexToRgb(IMPORT_DEFAULT_SEED_HEX[index2 % IMPORT_DEFAULT_SEED_HEX.length]);
-  }
-  function currentGroupColors(group2) {
-    return (group2.channels ?? []).map((gc2) => ({
-      r: gc2.color.r,
-      g: gc2.color.g,
-      b: gc2.color.b
-    }));
-  }
-  async function optimizeChannelGroupWithLocks(group2, sourceChannels, lockedChannelRowIds = /* @__PURE__ */ new Set()) {
-    if (!isGroupEligibleForPsudoOptimize(group2, sourceChannels)) {
-      return currentGroupColors(group2);
-    }
-    const slots = (group2.channels ?? []).map((gc2) => ({
-      id: gc2.id,
-      color: asRgbColor(gc2.color)
-    }));
-    if (!slots.some((slot) => !lockedChannelRowIds.has(slot.id))) {
-      return currentGroupColors(group2);
-    }
-    return optimizePaletteSlots(slots, lockedChannelRowIds);
-  }
-  function applyOptimizedColorsToChannelGroup(channelGroups, groupId, colors, options) {
-    const locked = options == null ? void 0 : options.lockedChannelRowIds;
-    return channelGroups.map((g2) => {
-      if (g2.id !== groupId) return g2;
-      const channels2 = g2.channels.map((gc2, i2) => {
-        if (locked == null ? void 0 : locked.has(gc2.id)) return gc2;
-        const c2 = colors[i2];
-        if (!c2) return gc2;
-        return {
-          ...gc2,
-          color: {
-            r: c2.r,
-            g: c2.g,
-            b: c2.b
-          }
-        };
-      });
-      return {
-        ...g2,
-        channels: channels2
-      };
-    });
-  }
-  function usesDefaultImportGrouping(channelGroups) {
-    if (channelGroups.length === 0) return false;
-    return channelGroups.every((g2) => /^Group \d+$/.test(g2.name) && g2.channels.length >= 1 && g2.channels.length <= DEFAULT_VISIBLE_INTENSITY_CHANNELS);
-  }
-  function isImportPaletteSource(sc2, all2) {
-    return sc2.samples !== 3 && isImageChannel(sc2) && !isRgbDisplayChannel(sc2, all2);
-  }
-  function importPaletteSourceChannels(sourceChannels) {
-    if (sourceChannels.length === 0) return [];
-    const firstImageId = sourceChannels[0].imageId;
-    const fromFirst = sourceChannels.filter((sc2) => sc2.imageId === firstImageId && isImportPaletteSource(sc2, sourceChannels));
-    const pool = fromFirst.length > 0 ? fromFirst : sourceChannels.filter((sc2) => isImportPaletteSource(sc2, sourceChannels));
-    return pool.slice(0, DEFAULT_VISIBLE_INTENSITY_CHANNELS);
-  }
-  function seedPaletteForPicked(count2) {
-    return Array.from({
-      length: count2
-    }, (_2, i2) => seedRgbForGroupChannelIndex(i2));
-  }
-  function startingColorAwayFromLocked(lockedColors) {
-    return STACK_SEED_COLORS.find((c2) => !lockedColors.some((locked) => locked.r === c2.r && locked.g === c2.g && locked.b === c2.b)) ?? {
-      r: 255,
-      g: 255,
-      b: 255
-    };
-  }
-  async function optimizeImportPalette(sourceChannels) {
-    const seeds = seedPaletteForPicked(DEFAULT_VISIBLE_INTENSITY_CHANNELS);
-    const picked = importPaletteSourceChannels(sourceChannels);
-    if (picked.length < 2) return seeds;
-    const slots = picked.map((sc2, i2) => ({
-      id: sc2.id,
-      color: seeds[i2] ?? seeds[0]
-    }));
-    const optimized = await optimizePaletteSlots(slots, /* @__PURE__ */ new Set());
-    return seeds.map((fallback, i2) => optimized[i2] ?? fallback);
-  }
-  async function applySharedImportPaletteToChannelGroups(channelGroups, sourceChannels) {
-    if (!usesDefaultImportGrouping(channelGroups)) {
-      return channelGroups;
-    }
-    try {
-      const palette = await optimizeImportPalette(sourceChannels);
-      return channelGroups.map((g2) => ({
-        ...g2,
-        channels: g2.channels.map((gc2, index2) => {
-          const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
-          if ((sc2 == null ? void 0 : sc2.samples) === 3) return gc2;
-          const c2 = palette[index2 % palette.length];
-          return {
-            ...gc2,
-            color: {
-              r: c2.r,
-              g: c2.g,
-              b: c2.b
-            }
-          };
-        })
-      }));
-    } catch (e2) {
-      return channelGroups;
-    }
-  }
-  async function applySharedImportPaletteToSourceChannels(sourceChannels) {
-    const picked = importPaletteSourceChannels(sourceChannels);
-    try {
-      const palette = (await optimizeImportPalette(sourceChannels)).slice(0, picked.length);
-      return seedDefaultSourceChannelStyles(sourceChannels, palette);
-    } catch (e2) {
-      return seedDefaultSourceChannelStyles(sourceChannels, seedPaletteForPicked(picked.length));
-    }
-  }
-  async function paintUngroupedExportColors(images, channelGroups) {
-    if (channelGroups.some((g2) => g2.channels.length > 0)) return images;
-    const flat = flattenImageChannelsInDocumentOrder(images);
-    if (flat.every((ch2) => ch2.color)) return images;
-    const painted = await applySharedImportPaletteToSourceChannels(flat);
-    const colorById = new Map(painted.flatMap((ch2) => ch2.color ? [
-      [
-        ch2.id,
-        ch2.color
-      ]
-    ] : []));
-    return images.map((image2) => ({
-      ...image2,
-      channels: image2.channels.map((ch2) => {
-        const color2 = colorById.get(ch2.id);
-        return color2 && !ch2.color ? {
-          ...ch2,
-          color: color2
-        } : ch2;
-      })
-    }));
-  }
-  function needsInitPalette(picked, groups) {
-    if (picked.length < 2) return false;
-    for (const sc2 of picked) {
-      if (sc2.color && !looksLikeImportDefaultSeedColor(sc2.color)) return false;
-    }
-    const pickedIds = new Set(picked.map((sc2) => sc2.id));
-    for (const g2 of groups) {
-      for (const gc2 of g2.channels) {
-        if (!pickedIds.has(gc2.channelId)) continue;
-        if (!looksLikeImportDefaultSeedColor(gc2.color)) return false;
-      }
-    }
-    return true;
-  }
-  let initPaletteKey = null;
-  let initPaletteInFlight = null;
-  let initPaletteGeneration = 0;
-  let prevUngroupedStackVis = null;
-  function resetInitPalette() {
-    initPaletteGeneration += 1;
-    initPaletteKey = null;
-    initPaletteInFlight = null;
-    prevUngroupedStackVis = null;
-  }
-  function ensureInitPalette(storyId) {
-    const doc = useDocumentStore.getState();
-    const sources = flattenImageChannelsInDocumentOrder(doc.images);
-    const picked = importPaletteSourceChannels(sources);
-    const key2 = `${storyId}:${picked.map((sc2) => sc2.id).join(",")}`;
-    if (initPaletteKey === key2 || initPaletteInFlight === key2) {
-      return Promise.resolve();
-    }
-    if (!needsInitPalette(picked, doc.channelGroups)) {
-      initPaletteKey = key2;
-      return Promise.resolve();
-    }
-    initPaletteInFlight = key2;
-    const generation2 = initPaletteGeneration;
-    const pendingIds = picked.map((sc2) => sc2.id);
-    setStackPalettePendingMany(pendingIds, true);
-    const run = (async () => {
-      try {
-        const palette = await optimizeImportPalette(sources);
-        if (generation2 !== initPaletteGeneration) return;
-        const docNow = useDocumentStore.getState();
-        if (docNow.activeStoryId !== storyId) return;
-        const sourcesNow = flattenImageChannelsInDocumentOrder(docNow.images);
-        const pickedNow = importPaletteSourceChannels(sourcesNow);
-        if (pickedNow.map((sc2) => sc2.id).join(",") !== picked.map((sc2) => sc2.id).join(",")) {
-          return;
-        }
-        if (!needsInitPalette(pickedNow, docNow.channelGroups)) {
-          initPaletteKey = key2;
-          return;
-        }
-        const colorBySourceId = new Map(pickedNow.map((sc2, i2) => [
-          sc2.id,
-          palette[i2]
-        ]));
-        let sourcesChanged = false;
-        const nextSources = sourcesNow.map((sc2) => {
-          const c2 = colorBySourceId.get(sc2.id);
-          if (!c2 || sc2.color && !looksLikeImportDefaultSeedColor(sc2.color)) {
-            return sc2;
-          }
-          sourcesChanged = true;
-          return {
-            ...sc2,
-            color: {
-              r: c2.r,
-              g: c2.g,
-              b: c2.b
-            }
-          };
-        });
-        let groupsChanged = false;
-        const nextGroups = docNow.channelGroups.map((g2) => {
-          let rowChanged = false;
-          const channels2 = g2.channels.map((gc2) => {
-            const c2 = colorBySourceId.get(gc2.channelId);
-            if (!c2 || !looksLikeImportDefaultSeedColor(gc2.color)) return gc2;
-            rowChanged = true;
-            return {
-              ...gc2,
-              color: {
-                r: c2.r,
-                g: c2.g,
-                b: c2.b
-              }
-            };
-          });
-          if (!rowChanged) return g2;
-          groupsChanged = true;
-          return {
-            ...g2,
-            channels: channels2
-          };
-        });
-        if (!sourcesChanged && !groupsChanged) {
-          initPaletteKey = key2;
-          return;
-        }
-        if (groupsChanged) {
-          docNow.setImagesAndChannelGroups(applySourceChannelsToImages(docNow.images, nextSources), nextGroups);
-        } else {
-          docNow.setImages(applySourceChannelsToImages(docNow.images, nextSources));
-        }
-        if (false) ;
-        initPaletteKey = key2;
-      } catch (e2) {
-      } finally {
-        setStackPalettePendingMany(pendingIds, false);
-        if (initPaletteInFlight === key2) initPaletteInFlight = null;
-      }
-    })();
-    return run;
-  }
-  let stackPaletteChain = Promise.resolve();
-  const stackPalettePending = /* @__PURE__ */ new Set();
-  let stackPalettePendingSnapshot = [];
-  const stackPalettePendingListeners = /* @__PURE__ */ new Set();
-  function setStackPalettePendingMany(sourceChannelIds, pending2) {
-    if (sourceChannelIds.length === 0) return;
-    let changed = false;
-    for (const id2 of sourceChannelIds) {
-      if (pending2) {
-        if (stackPalettePending.has(id2)) continue;
-        stackPalettePending.add(id2);
-        changed = true;
-      } else if (stackPalettePending.delete(id2)) {
-        changed = true;
-      }
-    }
-    if (!changed) return;
-    stackPalettePendingSnapshot = [
-      ...stackPalettePending
-    ];
-    for (const listener of stackPalettePendingListeners) listener();
-  }
-  function subscribeStackPalettePending(onStoreChange) {
-    stackPalettePendingListeners.add(onStoreChange);
-    return () => {
-      stackPalettePendingListeners.delete(onStoreChange);
-    };
-  }
-  function getStackPalettePendingIds() {
-    return stackPalettePendingSnapshot;
-  }
-  function assignUngroupedStackSeedColor(sourceChannelId) {
-    const doc = useDocumentStore.getState();
-    if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
-    const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-    const shown = sourceChannels.find((sc2) => sc2.id === sourceChannelId);
-    if (!shown || shown.color || !isImageChannel(shown) || shown.samples === 3 || isRgbDisplayChannel(shown, sourceChannels)) {
-      return false;
-    }
-    const locked = [];
-    for (const sc2 of sourceChannels) {
-      if (sc2.color) locked.push(asRgbColor(sc2.color));
-    }
-    for (const group2 of doc.channelGroups) {
-      for (const gc2 of group2.channels) locked.push(asRgbColor(gc2.color));
-    }
-    const color2 = startingColorAwayFromLocked(locked);
-    doc.setImages(applySourceChannelsToImages(doc.images, sourceChannels.map((sc2) => sc2.id === sourceChannelId ? {
-      ...sc2,
-      color: color2
-    } : sc2)));
-    return true;
-  }
-  function markStackPalettePendingIfNeeded(sourceChannelId) {
-    const doc = useDocumentStore.getState();
-    if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
-    const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-    const shown = sourceChannels.find((sc2) => sc2.id === sourceChannelId);
-    if (!shown || !isImageChannel(shown) || shown.samples === 3 || isRgbDisplayChannel(shown, sourceChannels)) {
-      return false;
-    }
-    if (shown.color && !isStackSeedColor(shown.color)) return false;
-    setStackPalettePendingMany([
-      shown.id
-    ], true);
-    return true;
-  }
-  function optimizeUngroupedStackChannel(sourceChannelId) {
-    const pending2 = markStackPalettePendingIfNeeded(sourceChannelId);
-    const run = stackPaletteChain.then(async () => {
-      try {
-        await runEnsureStackPalette(sourceChannelId);
-      } finally {
-        if (pending2) setStackPalettePendingMany([
-          sourceChannelId
-        ], false);
-      }
-    });
-    stackPaletteChain = run.then(() => void 0, () => void 0);
-    return run;
-  }
-  function reconcileUngroupedStackPalette(stackVisibilities) {
-    const vis = stackVisibilities;
-    const prev = prevUngroupedStackVis;
-    prevUngroupedStackVis = vis;
-    if (prev === null) return;
-    const doc = useDocumentStore.getState();
-    const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-    for (const sc2 of sourceChannels) {
-      if (sourceChannelInAnyGroup(doc.channelGroups, sc2.id)) continue;
-      if (isStackVisible(prev, sc2.id) || !isStackVisible(vis, sc2.id)) continue;
-      void optimizeUngroupedStackChannel(sc2.id);
-    }
-  }
-  async function runEnsureStackPalette(sourceChannelId) {
-    const doc = useDocumentStore.getState();
-    if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return;
-    const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-    const shown = sourceChannels.find((sc2) => sc2.id === sourceChannelId);
-    if (!shown || !isImageChannel(shown) || shown.samples === 3 || isRgbDisplayChannel(shown, sourceChannels)) {
-      return;
-    }
-    if (shown.color && !isStackSeedColor(shown.color)) return;
-    const groups = doc.channelGroups;
-    const app = useAppStore.getState();
-    const visibility = applyVisibilityTransition(sourceChannels, groups, app.channelVisibilities, app.channelGroupRowVisibilities, {
-      kind: "sync"
-    });
-    const lockedSlots = [];
-    const seen2 = /* @__PURE__ */ new Set([
-      shown.id
-    ]);
-    for (const { sc: sc2, gc: gc2 } of buildCompositedIntensityLayers({
-      onLoader: sourceChannels.filter(isImageChannel),
-      activeGroup: groups.find((g2) => g2.id === app.activeChannelGroupId),
-      channelGroups: groups,
-      stackVisibilities: visibility.channelVisibilities,
-      groupRowVisibilities: visibility.channelGroupRowVisibilities,
-      hasVisibilityMap: true
-    })) {
-      if (seen2.has(sc2.id)) continue;
-      if (sc2.samples === 3 || isRgbDisplayChannel(sc2, sourceChannels)) continue;
-      seen2.add(sc2.id);
-      const color2 = (gc2 == null ? void 0 : gc2.color) ?? sc2.color;
-      if (color2) {
-        lockedSlots.push({
-          id: sc2.id,
-          color: asRgbColor(color2)
-        });
-      }
-    }
-    const lockedIds = new Set(lockedSlots.map((slot) => slot.id));
-    const unlockedStart = shown.color ? asRgbColor(shown.color) : startingColorAwayFromLocked(lockedSlots.map((slot) => slot.color));
-    const slots = [
-      ...lockedSlots,
-      {
-        id: shown.id,
-        color: unlockedStart
-      }
-    ];
-    if (slots.length < 2) {
-      if (shown.color) return;
-      doc.setImages(applySourceChannelsToImages(doc.images, sourceChannels.map((sc2) => sc2.id === shown.id ? {
-        ...sc2,
-        color: unlockedStart
-      } : sc2)));
-      return;
-    }
-    let colors;
-    try {
-      colors = await optimizePaletteSlots(slots, lockedIds);
-    } catch (e2) {
-      return;
-    }
-    const docNow = useDocumentStore.getState();
-    const sourcesNow = flattenImageChannelsInDocumentOrder(docNow.images);
-    const unlockedIdx = slots.length - 1;
-    let changed = false;
-    const next2 = sourcesNow.map((sc2) => {
-      if (sc2.id !== shown.id) return sc2;
-      if (sc2.color && !isStackSeedColor(sc2.color)) return sc2;
-      const c2 = colors[unlockedIdx];
-      if (!c2) return sc2;
-      changed = true;
-      return {
-        ...sc2,
-        color: {
-          r: c2.r,
-          g: c2.g,
-          b: c2.b
-        }
-      };
-    });
-    if (!changed) return;
-    docNow.setImages(applySourceChannelsToImages(docNow.images, next2));
   }
   function isAbsoluteUrl(url) {
     const u2 = url.trim();
@@ -95564,7 +96179,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-D49gK7gt.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-DI4N0bC-.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -95765,14 +96380,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       name: name2
     };
   }
-  function parseCsvLine(line) {
+  function parseCsvLine(line2) {
     const out = [];
     let cur = "";
     let quoted = false;
-    for (let i2 = 0; i2 < line.length; i2++) {
-      const ch2 = line[i2];
+    for (let i2 = 0; i2 < line2.length; i2++) {
+      const ch2 = line2[i2];
       if (ch2 === '"') {
-        if (quoted && line[i2 + 1] === '"') {
+        if (quoted && line2[i2 + 1] === '"') {
           cur += '"';
           i2++;
         } else quoted = !quoted;
@@ -95788,9 +96403,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function peekCsvHeaders(bytes) {
     const text2 = new TextDecoder().decode(bytes.subarray(0, Math.min(bytes.byteLength, 8192)));
-    let line = text2.split(/\r?\n/).find((l2) => l2.trim().length > 0) ?? "";
-    if (line.charCodeAt(0) === 65279) line = line.slice(1);
-    const headers = parseCsvLine(line).filter((h2) => h2.length > 0);
+    let line2 = text2.split(/\r?\n/).find((l2) => l2.trim().length > 0) ?? "";
+    if (line2.charCodeAt(0) === 65279) line2 = line2.slice(1);
+    const headers = parseCsvLine(line2).filter((h2) => h2.length > 0);
     if (headers.length < 2) return null;
     const guess = pickClassColumns(headers) ?? (/^\d+$/.test(headers[0]) ? null : {
       id: headers[0],
@@ -96125,7 +96740,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       console.error("[featureTable] ingest failed", e2);
       return {
         ok: false,
-        error: e2 instanceof Error ? e2.message : "Could not index feature table CSV"
+        error: e2 instanceof Error && e2.message ? `Couldn't read the feature table: ${e2.message.replace(/\.$/, "")}.` : "Couldn't read the feature table."
       };
     }
   }
@@ -96206,10 +96821,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       view: classViewFor(waypoint, channelId)
     };
   }
-  function updateClassView(waypointId, featureTableId, update) {
+  function updateClassView(waypointId, featureTableId, update2) {
     const target = classViewTarget(waypointId, featureTableId);
     if (!target) return;
-    const next2 = update(target.view);
+    const next2 = update2(target.view);
     const isDefault = next2.visibility.mode === "all" && next2.colors.length === 0;
     useAppStore.getState().setWaypointClassView(waypointId, target.channelId, isDefault ? null : next2);
   }
@@ -96312,7 +96927,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const attach = "_attach_1qjry_1";
   const attachBtn = "_attachBtn_1qjry_9";
   const attachLabel = "_attachLabel_1qjry_34";
-  const root$a = "_root_1qjry_43";
+  const root$9 = "_root_1qjry_43";
   const waypointClasses = "_waypointClasses_1qjry_51";
   const toolbar$2 = "_toolbar_1qjry_59";
   const viewTitle = "_viewTitle_1qjry_66";
@@ -96327,11 +96942,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const swatch$1 = "_swatch_1qjry_193";
   const swatchPending = "_swatchPending_1qjry_208";
   const name$3 = "_name_1qjry_213";
-  const styles$p = {
+  const styles$s = {
     attach,
     attachBtn,
     attachLabel,
-    root: root$a,
+    root: root$9,
     waypointClasses,
     toolbar: toolbar$2,
     viewTitle,
@@ -96378,11 +96993,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       width: 12,
       height: 12,
       viewBox: "0 0 12 12",
-      "aria-hidden": true,
+      "aria-hidden": "true",
       children: [
-        jsxRuntimeExports.jsx("title", {
-          children: "Class Table"
-        }),
         jsxRuntimeExports.jsx("rect", {
           x: "1",
           y: "1",
@@ -96410,7 +97022,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function TableLoading() {
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$p.loading,
+      className: styles$s.loading,
       children: [
         jsxRuntimeExports.jsx("div", {
           className: minervaTheme.spinnerSm,
@@ -96553,7 +97165,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         label2,
         jsxRuntimeExports.jsx("select", {
-          className: styles$p.field,
+          className: styles$s.field,
           value,
           "aria-label": `${label2} column`,
           onChange: (e2) => onChange(e2.target.value),
@@ -96565,7 +97177,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$p.colPick,
+      className: styles$s.colPick,
       children: [
         props.id != null && props.onId ? select("ID", props.id, props.onId) : null,
         select("Name", props.name, props.onName)
@@ -96589,11 +97201,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function FeatureTableGlyph(props) {
     const { wait: wait2, folder, title: title7, ariaLabel, onClick } = props;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$p.attach,
+      className: styles$s.attach,
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: `${minervaTheme.focusRing} ${styles$p.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
+          className: `${minervaTheme.focusRing} ${styles$s.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
           disabled: wait2 || onClick == null,
           title: title7,
           "aria-label": ariaLabel,
@@ -96606,8 +97218,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }) : jsxRuntimeExports.jsx(TableIcon, {})
         }),
         jsxRuntimeExports.jsx("span", {
-          className: styles$p.attachLabel,
-          children: "Class Table"
+          className: styles$s.attachLabel,
+          children: "Class table"
         })
       ]
     });
@@ -96621,20 +97233,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsx(FeatureTableGlyph, {
       wait: true,
       folder: true,
-      title: "Loading feature table",
-      ariaLabel: "Loading feature table"
+      title: "Loading feature table\u2026",
+      ariaLabel: "Loading feature table\u2026"
     });
   }
   function FeatureTableAttach(props) {
-    const pendingIds = reactExports.useSyncExternalStore(subscribeFeatureTablePending, getFeatureTablePendingSourceIds, getFeatureTablePendingSourceIds);
+    const pendingIds2 = reactExports.useSyncExternalStore(subscribeFeatureTablePending, getFeatureTablePendingSourceIds, getFeatureTablePendingSourceIds);
     const [file, setFile] = reactExports.useState(null);
-    const wait2 = pendingIds.includes(props.sourceChannelId);
+    const wait2 = pendingIds2.includes(props.sourceChannelId);
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(FeatureTableGlyph, {
           wait: wait2,
           title: "Attach feature table",
-          ariaLabel: wait2 ? "Loading feature table" : "Attach feature table",
+          ariaLabel: wait2 ? "Loading feature table\u2026" : "Attach feature table",
           onClick: () => void pickFeatureCsv().then((f2) => f2 && setFile(f2))
         }),
         file ? jsxRuntimeExports.jsx(FeatureCsvAttachDialog, {
@@ -96691,12 +97303,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onImport: () => void attach2(),
       children: [
         masks.length > 1 ? jsxRuntimeExports.jsx("div", {
-          className: styles$p.colPick,
+          className: styles$s.colPick,
           children: jsxRuntimeExports.jsxs("label", {
             children: [
               "Mask",
               jsxRuntimeExports.jsx("select", {
-                className: styles$p.field,
+                className: styles$s.field,
                 value: maskId,
                 "aria-label": "Mask",
                 onChange: (e2) => setMaskId(e2.target.value),
@@ -96725,7 +97337,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   }
   function ClassViewList(props) {
-    const { featureTableId, waypoint, tools, overlay } = props;
+    const { featureTableId, waypoint, tools: tools2, overlay } = props;
     const list2 = useFeatureTableList(featureTableId, waypoint);
     const previewOwner = reactExports.useId();
     const scrollerRef = reactExports.useRef(null);
@@ -96774,13 +97386,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$p.toolbar,
+          className: styles$s.toolbar,
           children: [
             jsxRuntimeExports.jsx("input", {
-              className: styles$p.field,
+              className: styles$s.field,
               type: "text",
               value: list2.filter,
-              placeholder: "Filter classes\u2026",
+              placeholder: "Filter classes",
               "aria-label": "Filter classes by name",
               onChange: (e2) => {
                 var _a2;
@@ -96790,7 +97402,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$p.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, true);
@@ -96799,19 +97411,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$p.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, false);
               },
               children: "Hide all"
             }),
-            tools
+            tools2
           ]
         }),
         jsxRuntimeExports.jsxs("div", {
           ref: scrollerRef,
-          className: `${styles$p.scroller} ${panel$1.thinScrollbar}`,
+          className: `${styles$s.scroller} ${panel$2.thinScrollbar}`,
           onScroll: () => {
             const el2 = scrollerRef.current;
             if (!el2) return;
@@ -96819,7 +97431,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           children: [
             overlay ? jsxRuntimeExports.jsx("div", {
-              className: styles$p.accessPrompt,
+              className: styles$s.accessPrompt,
               children: overlay
             }) : null,
             showBusy && !overlay ? jsxRuntimeExports.jsx(TableLoading, {}) : null,
@@ -96829,7 +97441,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 position: "relative"
               },
               children: list2.rows.map((row2, i2) => jsxRuntimeExports.jsxs("div", {
-                className: styles$p.row,
+                className: styles$s.row,
                 style: {
                   top: (list2.loadedOffset + i2) * ROW_H
                 },
@@ -96837,17 +97449,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
                     visible: row2.visible,
                     title: row2.visible ? `Hide ${row2.name}` : `Show ${row2.name}`,
-                    ariaLabel: `Toggle visibility for ${row2.name}`,
+                    ariaLabel: `${row2.visible ? "Hide" : "Show"} ${row2.name}`,
                     disabled: readOnly2,
                     onClick: () => toggle2(row2.name)
                   }),
                   row2.color ? jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$p.swatch}`,
+                    className: `${minervaTheme.focusRing} ${styles$s.swatch}`,
                     style: {
                       backgroundColor: `#${rgbToHex$1(row2.color)}`
                     },
-                    "aria-label": `Color for ${row2.name}`,
+                    "aria-label": `Change color of ${row2.name}`,
                     disabled: fadeColors || readOnly2,
                     onClick: (e2) => {
                       const color2 = row2.color;
@@ -96861,13 +97473,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     }
                   }) : jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${styles$p.swatch} ${styles$p.swatchPending} ${minervaTheme.busyOverlay}`,
-                    "aria-label": `Assigning color for ${row2.name}`,
+                    className: `${styles$s.swatch} ${styles$s.swatchPending} ${minervaTheme.busyOverlay}`,
+                    "aria-label": `Assigning color for ${row2.name}\u2026`,
                     disabled: true
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$p.name}`,
+                    className: `${minervaTheme.focusRing} ${styles$s.name}`,
                     title: row2.visible ? `Hide ${row2.name}` : `Show ${row2.name}`,
                     "aria-pressed": row2.visible,
                     disabled: readOnly2,
@@ -96926,7 +97538,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$p.textBtn}`,
+      className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
       disabled: !hasView,
       onClick: () => resetClassView(waypoint.id, featureTableId),
       children: "Reset"
@@ -96953,14 +97565,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     if (!hasIngestedFeatureTable(featureTableId) && !needsReselect) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$p.root,
+      className: styles$s.root,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$p.toolbar,
+          className: styles$s.toolbar,
           children: waypoint ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
             children: [
               jsxRuntimeExports.jsx("span", {
-                className: styles$p.viewTitle,
+                className: styles$s.viewTitle,
                 title: waypoint.title,
                 children: waypoint.title.trim() || "Untitled waypoint"
               }),
@@ -96970,8 +97582,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             ]
           }) : jsxRuntimeExports.jsx("span", {
-            className: styles$p.readOnlyNote,
-            children: waypointCount === 0 ? "Add a waypoint to customize classes" : "Select a waypoint to customize classes"
+            className: styles$s.readOnlyNote,
+            children: waypointCount === 0 ? "Add a waypoint to customize classes." : "Select a waypoint to customize classes."
           })
         }),
         jsxRuntimeExports.jsx(ClassViewList, {
@@ -96985,13 +97597,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               if (sourceChannelId) void detachFeatureTable(sourceChannelId);
             },
             children: jsxRuntimeExports.jsx(TrashIcon, {
-              title: "Delete table",
               size: 14
             })
           }),
           overlay: needsReselect ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$p.textBtn}`,
+            className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
             onClick: () => void restoreFile(),
             children: "Choose file again"
           }) : null
@@ -97011,18 +97622,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     if (featureTables.length === 0) return null;
     return jsxRuntimeExports.jsx("div", {
-      className: styles$p.waypointClasses,
+      className: styles$s.waypointClasses,
       children: featureTables.map((featureTable) => {
         const label2 = maskNames.get(featureTable.sourceChannelId) ?? "Mask";
         const loaded = hasIngestedFeatureTable(featureTable.id);
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$p.root,
+          className: styles$s.root,
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$p.toolbar,
+              className: styles$s.toolbar,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$p.viewTitle,
+                  className: styles$s.viewTitle,
                   title: label2,
                   children: label2
                 }),
@@ -97037,598 +97648,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               waypoint,
               readOnly: readOnly2
             }) : jsxRuntimeExports.jsx("span", {
-              className: styles$p.readOnlyNote,
+              className: styles$s.readOnlyNote,
               children: "Table not loaded. Choose the file again in the channel panel."
             })
           ]
         }, featureTable.id);
       })
     });
-  }
-  const AuthorChannelNavContext = reactExports.createContext(null);
-  const AuthorChannelNavProvider = AuthorChannelNavContext.Provider;
-  function useAuthorChannelNav() {
-    return reactExports.useContext(AuthorChannelNavContext);
-  }
-  function sanitizeGmmLimits(vmin, vmax) {
-    if (!Number.isFinite(vmin) || !Number.isFinite(vmax)) return null;
-    const lower = Math.max(0, Math.min(65535, Math.round(vmin)));
-    const upperRaw = Math.max(0, Math.min(65535, Math.round(vmax)));
-    const upper = upperRaw <= lower ? Math.min(65535, lower + 1) : upperRaw;
-    if (upper <= lower) return null;
-    return {
-      lower,
-      upper
-    };
-  }
-  function approximateAutoContrastFromUint16Histogram(u16) {
-    const n2 = u16.length;
-    if (n2 === 0) return null;
-    const hist = new Uint32Array(65536);
-    let positive = 0;
-    for (let i2 = 0; i2 < n2; i2++) {
-      const v2 = u16[i2];
-      hist[v2]++;
-      if (v2 > 0) positive++;
-    }
-    const zeroHeavy = hist[0] / n2 >= 1e-3 && positive >= 64;
-    const mass = zeroHeavy ? positive : n2;
-    const startV = zeroHeavy ? 1 : 0;
-    const idxLo = Math.max(0, Math.min(mass - 1, Math.floor(1e-3 * (mass - 1))));
-    const idxHi = Math.min(mass - 1, Math.ceil(0.999 * (mass - 1)));
-    const valuePastSortedIndex = (idx) => {
-      let cum = 0;
-      for (let v2 = startV; v2 < 65536; v2++) {
-        cum += hist[v2];
-        if (cum > idx) return v2;
-      }
-      return 65535;
-    };
-    return sanitizeGmmLimits(valuePastSortedIndex(idxLo), valuePastSortedIndex(idxHi));
-  }
-  async function fitChannelGmmContrastFromUint16(u16) {
-    if (u16.length === 0) return null;
-    try {
-      const psudo = await __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url);
-      await warmupPsudoPalette();
-      const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
-      if (result && result.length >= 2) {
-        const limits = sanitizeGmmLimits(result[0], result[1]);
-        if (limits) return limits;
-      }
-    } catch {
-    }
-    return approximateAutoContrastFromUint16Histogram(u16);
-  }
-  const FETCH_CONCURRENCY = 1;
-  const FIT_CONCURRENCY = 2;
-  const GMM_MAX_SAMPLES = 4e4;
-  const GMM_MAX_DECODE_PIXELS = 4e6;
-  const GMM_MAX_TILES = 8;
-  const emptySnapshot = {
-    pendingIds: []
-  };
-  let generation = 0;
-  const loadersByImageId = /* @__PURE__ */ new Map();
-  const jobsByKey = /* @__PURE__ */ new Map();
-  const queue = [];
-  const inFlight = /* @__PURE__ */ new Map();
-  const failedKeys = /* @__PURE__ */ new Set();
-  const listeners = /* @__PURE__ */ new Set();
-  let snapshot = emptySnapshot;
-  let pendingKey = "";
-  const fetchWaiters = [];
-  const fitWaiters = [];
-  const fetchUsedBox = {
-    n: 0
-  };
-  const fitUsedBox = {
-    n: 0
-  };
-  const rowsAwaitingFit = /* @__PURE__ */ new Set();
-  function rasterKey(sourceImageId, index2) {
-    return `${sourceImageId}\0${index2}`;
-  }
-  function limitsEqual(a2, b2) {
-    return a2 != null && a2.lower === b2.lower && a2.upper === b2.upper;
-  }
-  function asWindow(limits) {
-    if ((limits == null ? void 0 : limits.lower) == null || limits.upper == null) return void 0;
-    return {
-      lower: limits.lower,
-      upper: limits.upper
-    };
-  }
-  function documentChannels() {
-    return flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images);
-  }
-  function acquire(used, waiters, max2) {
-    return new Promise((resolve) => {
-      if (used.n < max2) {
-        used.n++;
-        resolve();
-        return;
-      }
-      waiters.push(() => {
-        used.n++;
-        resolve();
-      });
-    });
-  }
-  function release(used, waiters) {
-    var _a2;
-    used.n = Math.max(0, used.n - 1);
-    (_a2 = waiters.shift()) == null ? void 0 : _a2();
-  }
-  function notify() {
-    const pendingIds = [];
-    for (const job of jobsByKey.values()) {
-      for (const id2 of job.guards.keys()) pendingIds.push(id2);
-    }
-    pendingIds.sort();
-    const key2 = pendingIds.join("\0");
-    if (key2 === pendingKey) return;
-    pendingKey = key2;
-    snapshot = {
-      pendingIds
-    };
-    for (const listener of listeners) listener();
-  }
-  function readChannel(channelId) {
-    return documentChannels().find((sc2) => sc2.id === channelId);
-  }
-  function removeFromQueues(key2) {
-    const idx = queue.indexOf(key2);
-    if (idx >= 0) queue.splice(idx, 1);
-  }
-  function enqueue(job) {
-    removeFromQueues(job.rasterKey);
-    queue.push(job.rasterKey);
-  }
-  function finishJob(job, gen) {
-    if (gen !== generation) return;
-    jobsByKey.delete(job.rasterKey);
-    removeFromQueues(job.rasterKey);
-    inFlight.delete(job.rasterKey);
-    notify();
-  }
-  function commitFitted(job, window2, range2) {
-    const doc = useDocumentStore.getState();
-    const channels2 = flattenImageChannelsInDocumentOrder(doc.images);
-    let changed = false;
-    const next2 = channels2.map((sc2) => {
-      if (!job.guards.has(sc2.id)) return sc2;
-      const guard = job.guards.get(sc2.id) ?? {
-        kind: "still-missing"
-      };
-      if (guard.kind === "still-missing") {
-        if (sc2.gmmContrastLimits) return sc2;
-      } else if (!limitsEqual(sc2.gmmContrastLimits, guard.expected)) {
-        return sc2;
-      }
-      changed = true;
-      const dist2 = sc2.sourceDistribution;
-      const distMatches = range2 != null && (dist2 == null ? void 0 : dist2.XScale) === "linear" && dist2.LowerRange === range2.min && dist2.UpperRange === range2.max;
-      return {
-        ...sc2,
-        gmmContrastLimits: {
-          lower: window2.lower,
-          upper: window2.upper
-        },
-        lowerLimit: window2.lower,
-        upperLimit: window2.upper,
-        ...range2 ? {
-          floatRange: range2
-        } : {},
-        ...range2 && !distMatches ? {
-          sourceDistribution: void 0
-        } : {}
-      };
-    });
-    if (changed) {
-      doc.setImages(applySourceChannelsToImages(doc.images, next2));
-    }
-    const filledRowIds = [];
-    const nextGroups = doc.channelGroups.map((g2) => ({
-      ...g2,
-      channels: g2.channels.map((gc2) => {
-        if (!job.guards.has(gc2.channelId)) return gc2;
-        if (!rowsAwaitingFit.has(gc2.id)) return gc2;
-        if (!looksLikeImportDefaultLimits(gc2.lowerLimit, gc2.upperLimit)) {
-          return gc2;
-        }
-        filledRowIds.push(gc2.id);
-        return {
-          ...gc2,
-          lowerLimit: window2.lower,
-          upperLimit: window2.upper
-        };
-      })
-    }));
-    if (filledRowIds.length > 0) {
-      for (const id2 of filledRowIds) rowsAwaitingFit.delete(id2);
-      doc.setChannelGroups(nextGroups);
-    }
-  }
-  function planeSize$1(plane) {
-    const xi2 = plane.labels.indexOf("x");
-    const yi2 = plane.labels.indexOf("y");
-    return {
-      width: xi2 >= 0 ? plane.shape[xi2] : 0,
-      height: yi2 >= 0 ? plane.shape[yi2] : 0
-    };
-  }
-  function pickTileCoords(nx, ny) {
-    if (nx <= 0 || ny <= 0) return [];
-    const cx = Math.floor(nx / 2);
-    const cy = Math.floor(ny / 2);
-    const out = [];
-    const seen2 = /* @__PURE__ */ new Set();
-    const add2 = (x2, y2) => {
-      if (x2 < 0 || y2 < 0 || x2 >= nx || y2 >= ny || out.length >= GMM_MAX_TILES) {
-        return;
-      }
-      const k2 = `${x2},${y2}`;
-      if (seen2.has(k2)) return;
-      seen2.add(k2);
-      out.push([
-        x2,
-        y2
-      ]);
-    };
-    add2(cx, cy);
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) add2(cx + dx, cy + dy);
-    }
-    const sx = Math.max(1, Math.floor(nx / 3));
-    const sy = Math.max(1, Math.floor(ny / 3));
-    for (let y2 = 0; y2 < ny; y2 += sy) {
-      for (let x2 = 0; x2 < nx; x2 += sx) add2(x2, y2);
-    }
-    return out;
-  }
-  function sampleToUint16(v2, u8) {
-    if (u8) return v2 << 8;
-    if (!Number.isFinite(v2)) return 0;
-    return Math.max(0, Math.min(65535, Math.round(v2)));
-  }
-  async function fetchCoarsestUint16(loader, sourceIndex) {
-    var _a2;
-    const planes = loader.data;
-    if (!(planes == null ? void 0 : planes.length)) return null;
-    const cIdx = planes[0].labels.indexOf("c");
-    const nC = cIdx >= 0 ? planes[0].shape[cIdx] : 1;
-    if (sourceIndex < 0 || sourceIndex >= nC) return null;
-    const selection = {
-      t: 0,
-      z: 0,
-      c: sourceIndex
-    };
-    const raw2 = new Float64Array(GMM_MAX_SAMPLES);
-    for (let i2 = planes.length - 1; i2 >= 0; i2--) {
-      const plane = planes[i2];
-      const { width, height } = planeSize$1(plane);
-      if (width <= 0 || height <= 0) continue;
-      const ts = Math.max(1, plane.tileSize || Math.max(width, height));
-      const nx = Math.ceil(width / ts);
-      const ny = Math.ceil(height / ts);
-      const maxTile = Math.min(ts, width) * Math.min(ts, height);
-      if (maxTile > GMM_MAX_DECODE_PIXELS) continue;
-      let o2 = 0;
-      let sawU8 = false;
-      for (const [x2, y2] of pickTileCoords(nx, ny)) {
-        if (o2 >= GMM_MAX_SAMPLES) break;
-        let data2;
-        try {
-          const tile = await plane.getTile({
-            x: x2,
-            y: y2,
-            selection
-          });
-          if ((_a2 = tile == null ? void 0 : tile.data) == null ? void 0 : _a2.length) data2 = tile.data;
-        } catch {
-          continue;
-        }
-        if (!(data2 == null ? void 0 : data2.length) || data2.length > GMM_MAX_DECODE_PIXELS) continue;
-        if (data2 instanceof Uint8Array || data2 instanceof Uint8ClampedArray) {
-          sawU8 = true;
-        }
-        const stride = Math.max(1, Math.ceil(data2.length / (GMM_MAX_SAMPLES - o2)));
-        for (let p2 = 0; p2 < data2.length && o2 < GMM_MAX_SAMPLES; p2 += stride) {
-          raw2[o2++] = Number(data2[p2]);
-        }
-      }
-      if (o2 === 0) continue;
-      const samples = raw2.subarray(0, o2);
-      const range2 = isFloatDtype(plane.dtype) ? finiteSampleRange(samples) : null;
-      const u16 = new Uint16Array(o2);
-      for (let s2 = 0; s2 < o2; s2++) {
-        u16[s2] = range2 ? quantizeFloatToUint16(samples[s2], range2) : sampleToUint16(samples[s2], sawU8);
-      }
-      return {
-        u16,
-        range: range2
-      };
-    }
-    return null;
-  }
-  async function runJob(job, gen) {
-    await acquire(fetchUsedBox, fetchWaiters, FETCH_CONCURRENCY);
-    let sampled = null;
-    try {
-      if (gen !== generation) return {
-        kind: "failed"
-      };
-      sampled = await fetchCoarsestUint16(job.loader, job.index);
-    } finally {
-      release(fetchUsedBox, fetchWaiters);
-      pump();
-    }
-    if (gen !== generation) return {
-      kind: "failed"
-    };
-    if (!sampled) {
-      failedKeys.add(job.rasterKey);
-      finishJob(job, gen);
-      pump();
-      return {
-        kind: "failed"
-      };
-    }
-    await acquire(fitUsedBox, fitWaiters, FIT_CONCURRENCY);
-    let window2 = null;
-    try {
-      if (gen === generation) {
-        window2 = await fitChannelGmmContrastFromUint16(sampled.u16);
-      }
-    } finally {
-      release(fitUsedBox, fitWaiters);
-    }
-    if (gen !== generation) return {
-      kind: "failed"
-    };
-    if (sampled.range) {
-      const range2 = sampled.range;
-      if (window2) {
-        window2 = {
-          lower: dequantizeFromUint16(window2.lower, range2),
-          upper: dequantizeFromUint16(window2.upper, range2)
-        };
-      }
-      if (!window2 || !(window2.upper > window2.lower)) {
-        window2 = {
-          lower: range2.min,
-          upper: range2.max
-        };
-      }
-    }
-    if (!window2) {
-      failedKeys.add(job.rasterKey);
-      finishJob(job, gen);
-      pump();
-      return {
-        kind: "failed"
-      };
-    }
-    commitFitted(job, window2, sampled.range);
-    finishJob(job, gen);
-    pump();
-    return {
-      kind: "fitted",
-      window: window2
-    };
-  }
-  function intern(job) {
-    const existing = inFlight.get(job.rasterKey);
-    if (existing) return existing;
-    removeFromQueues(job.rasterKey);
-    const gen = generation;
-    const promise = runJob(job, gen).catch((error2) => {
-      if (gen === generation) {
-        failedKeys.add(job.rasterKey);
-        finishJob(job, gen);
-        pump();
-      }
-      return {
-        kind: "failed"
-      };
-    });
-    inFlight.set(job.rasterKey, promise);
-    notify();
-    return promise;
-  }
-  function pump() {
-    for (const key2 of [
-      ...queue
-    ]) {
-      const job = jobsByKey.get(key2);
-      if (!job || inFlight.has(key2)) continue;
-      intern(job);
-    }
-  }
-  function attachChannel(job, channelId, guard) {
-    const prev = job.guards.get(channelId);
-    if (!((prev == null ? void 0 : prev.kind) === "unchanged" && guard.kind === "still-missing")) {
-      job.guards.set(channelId, guard);
-    }
-  }
-  function upsertJob(args) {
-    const { sc: sc2, loader, guard, retryFailed } = args;
-    const key2 = rasterKey(sc2.imageId, sc2.index);
-    if (failedKeys.has(key2)) {
-      if (!retryFailed) return null;
-      failedKeys.delete(key2);
-    }
-    const existing = jobsByKey.get(key2);
-    if (existing) {
-      attachChannel(existing, sc2.id, guard);
-      if (!inFlight.has(key2)) enqueue(existing);
-      return existing;
-    }
-    const job = {
-      rasterKey: key2,
-      loader,
-      sourceImageId: sc2.imageId,
-      index: sc2.index,
-      guards: /* @__PURE__ */ new Map([
-        [
-          sc2.id,
-          guard
-        ]
-      ])
-    };
-    jobsByKey.set(key2, job);
-    enqueue(job);
-    return job;
-  }
-  function targetFor(channelId) {
-    const all2 = documentChannels();
-    const sc2 = all2.find((c2) => c2.id === channelId);
-    if (!sc2 || !isGmmEligible(sc2, all2)) return null;
-    const loader = loadersByImageId.get(sc2.imageId);
-    if (!loader) return null;
-    return {
-      sc: sc2,
-      loader
-    };
-  }
-  function reconcileGmm(args) {
-    const { loaderEntries, channels: channels2, visibleChannelIds } = args;
-    loadersByImageId.clear();
-    for (const entry of loaderEntries) {
-      loadersByImageId.set(entry.sourceImageId, entry.loader);
-    }
-    const liveIds = new Set(loaderEntries.map((e2) => e2.sourceImageId));
-    for (const [key2, job] of [
-      ...jobsByKey
-    ]) {
-      if (liveIds.has(job.sourceImageId)) continue;
-      if (!inFlight.has(key2)) {
-        jobsByKey.delete(key2);
-        removeFromQueues(key2);
-      }
-    }
-    for (const sc2 of channels2) {
-      if (!isGmmEligible(sc2, channels2)) continue;
-      if (sc2.gmmContrastLimits) continue;
-      if (!visibleChannelIds.has(sc2.id)) continue;
-      const loader = loadersByImageId.get(sc2.imageId);
-      if (!loader) continue;
-      upsertJob({
-        sc: sc2,
-        loader,
-        guard: {
-          kind: "still-missing"
-        },
-        retryFailed: false
-      });
-    }
-    notify();
-    pump();
-  }
-  async function ensureGmm(channelIds) {
-    const result = /* @__PURE__ */ new Map();
-    const waits = [];
-    for (const channelId of channelIds) {
-      const target = targetFor(channelId);
-      if (!target) continue;
-      const current = asWindow(target.sc.gmmContrastLimits);
-      if (current) {
-        result.set(channelId, {
-          lower: current.lower,
-          upper: current.upper
-        });
-        continue;
-      }
-      const job = upsertJob({
-        sc: target.sc,
-        loader: target.loader,
-        guard: {
-          kind: "still-missing"
-        },
-        retryFailed: true
-      });
-      if (!job) continue;
-      waits.push(intern(job).then(() => {
-        const sc2 = readChannel(channelId);
-        const limits = asWindow(sc2 == null ? void 0 : sc2.gmmContrastLimits);
-        if (limits) result.set(channelId, {
-          lower: limits.lower,
-          upper: limits.upper
-        });
-      }));
-    }
-    notify();
-    pump();
-    await Promise.all(waits);
-    return result;
-  }
-  async function refitGmm(channelId) {
-    const target = targetFor(channelId);
-    if (!target) return null;
-    const key2 = rasterKey(target.sc.imageId, target.sc.index);
-    const running = inFlight.get(key2);
-    if (running) await running;
-    const latest = targetFor(channelId);
-    if (!latest) return null;
-    const expected = asWindow(latest.sc.gmmContrastLimits);
-    const guard = expected ? {
-      kind: "unchanged",
-      expected: {
-        lower: expected.lower,
-        upper: expected.upper
-      }
-    } : {
-      kind: "still-missing"
-    };
-    const job = upsertJob({
-      sc: latest.sc,
-      loader: latest.loader,
-      guard,
-      retryFailed: true
-    });
-    if (!job) return null;
-    notify();
-    const outcome = await intern(job);
-    if (outcome.kind !== "fitted") return null;
-    const sc2 = readChannel(channelId);
-    if (!limitsEqual(sc2 == null ? void 0 : sc2.gmmContrastLimits, outcome.window)) return null;
-    return {
-      lower: outcome.window.lower,
-      upper: outcome.window.upper
-    };
-  }
-  function awaitGroupRowFits(rows2) {
-    const all2 = documentChannels();
-    for (const row2 of rows2) {
-      const sc2 = all2.find((c2) => c2.id === row2.channelId);
-      if (sc2 && !sc2.gmmContrastLimits && isGmmEligible(sc2, all2)) {
-        rowsAwaitingFit.add(row2.id);
-      }
-    }
-  }
-  function isGroupRowAwaitingFit(rowId) {
-    return rowsAwaitingFit.has(rowId);
-  }
-  function subscribeGmmFit(onStoreChange) {
-    listeners.add(onStoreChange);
-    return () => {
-      listeners.delete(onStoreChange);
-    };
-  }
-  function getGmmPendingIds() {
-    return snapshot.pendingIds;
-  }
-  function clearGmmScheduler() {
-    generation += 1;
-    loadersByImageId.clear();
-    jobsByKey.clear();
-    queue.length = 0;
-    inFlight.clear();
-    failedKeys.clear();
-    pendingKey = "";
-    snapshot = emptySnapshot;
-    for (const listener of listeners) listener();
   }
   const HISTOGRAM_BIN_COUNT = 100;
   const MAX_HISTOGRAM_TILE_PIXELS = 4e6;
@@ -97953,44 +97979,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ChannelGroups: []
     };
   };
-  function scheduleBackgroundTask(fn, opts) {
-    const timeout = 2500;
-    let cancelled = false;
-    let idleId;
-    let timeoutId;
-    const run = () => {
-      if (cancelled) return;
-      fn();
-    };
-    if (typeof requestIdleCallback !== "undefined") {
-      idleId = requestIdleCallback(run, {
-        timeout
-      });
-    } else {
-      timeoutId = setTimeout(run, 16);
-    }
-    return {
-      cancel: () => {
-        cancelled = true;
-        if (idleId != null && typeof cancelIdleCallback !== "undefined") {
-          cancelIdleCallback(idleId);
-        }
-        if (timeoutId != null) clearTimeout(timeoutId);
-      }
-    };
-  }
   function sourceDistributionYValuesLength(sc2) {
     var _a2;
     const d2 = sc2.sourceDistribution;
     return ((_a2 = d2 == null ? void 0 : d2.YValues) == null ? void 0 : _a2.length) ?? 0;
   }
   const omeHistogramCache = /* @__PURE__ */ new Map();
+  const inFlight = /* @__PURE__ */ new Map();
   function cacheKey(imageKey, sourceImageId, sourceIndex, range2) {
     const span = range2 ? `\0${range2.min}\0${range2.max}` : "";
     return `${imageKey}\0${sourceImageId}\0${sourceIndex}${span}`;
   }
   function clearOmeHistogramCache() {
     omeHistogramCache.clear();
+    inFlight.clear();
   }
   function mergeHistogramsIntoSourceChannelsByChannelId(channels2, byChannelId) {
     let changed = false;
@@ -98026,24 +98028,49 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (toCompute.length === 0) {
       return result;
     }
-    const fresh = await extractDistributionsForSourceIndices(loader, toCompute, ranges);
+    const waits = [];
+    const start = [];
     for (const c2 of toCompute) {
-      const dist2 = fresh.get(c2);
-      if (dist2) {
-        omeHistogramCache.set(cacheKey(imageKey, sourceImageId, c2, ranges == null ? void 0 : ranges.get(c2)), dist2);
-        result.set(c2, dist2);
+      const running = inFlight.get(cacheKey(imageKey, sourceImageId, c2, ranges == null ? void 0 : ranges.get(c2)));
+      if (running) waits.push([
+        c2,
+        running
+      ]);
+      else start.push(c2);
+    }
+    if (start.length > 0) {
+      const batch2 = extractDistributionsForSourceIndices(loader, start, ranges);
+      for (const c2 of start) {
+        const key2 = cacheKey(imageKey, sourceImageId, c2, ranges == null ? void 0 : ranges.get(c2));
+        const one2 = batch2.then((fresh) => {
+          const dist2 = fresh.get(c2);
+          if (dist2) omeHistogramCache.set(key2, dist2);
+          return dist2;
+        }).finally(() => inFlight.delete(key2));
+        inFlight.set(key2, one2);
+        waits.push([
+          c2,
+          one2
+        ]);
       }
     }
+    const dists = await Promise.all(waits.map(([, one2]) => one2));
+    waits.forEach(([c2], i2) => {
+      const dist2 = dists[i2];
+      if (dist2) result.set(c2, dist2);
+    });
     return result;
   }
   function commitChannelColorTarget(target) {
     var _a2;
-    if (!target) return;
+    if (!target) return false;
+    let picked = false;
     const live2 = useAppStore.getState().channelRendering;
     const doc = useDocumentStore.getState();
     if (target.scope === "source") {
       const colorLive = renderingForSource(live2, target.sourceId, "color");
       if (colorLive) {
+        picked = true;
         doc.setImages(patchSourceChannelOnImages(doc.images, target.sourceId, {
           color: {
             r: colorLive.r,
@@ -98056,6 +98083,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const groupRow = (_a2 = doc.channelGroups.find((g2) => g2.id === target.groupId)) == null ? void 0 : _a2.channels.find((gc2) => gc2.id === target.rowId);
       const colorLive = groupRow ? renderingForSource(live2, groupRow.channelId, "color") : null;
       if (colorLive) {
+        picked = true;
         doc.setChannelGroups(doc.channelGroups.map((g2) => g2.id !== target.groupId ? g2 : {
           ...g2,
           channels: g2.channels.map((gc2) => gc2.id === target.rowId ? {
@@ -98070,22 +98098,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
     useAppStore.getState().clearChannelRendering();
+    return picked;
   }
-  function hexForColorTarget(target, channelRendering, sourceChannels, channelGroups) {
+  function hexForColorTarget(target, channelRendering, sourceChannels2, channelGroups) {
     if (target.scope === "source") {
       const live22 = renderingForSource(channelRendering, target.sourceId, "color");
       if (live22) return rgbToHex$1(live22);
-      const sc22 = findSourceChannel(sourceChannels, target.sourceId);
+      const sc22 = findSourceChannel(sourceChannels2, target.sourceId);
       if (!sc22) return null;
-      return rgbToHex$1(effectiveSourceColor(sc22, sourceChannels));
+      return rgbToHex$1(effectiveSourceColor(sc22, sourceChannels2));
     }
     const g2 = channelGroups.find((x2) => x2.id === target.groupId);
     const gc2 = g2 == null ? void 0 : g2.channels.find((c2) => c2.id === target.rowId);
     if (!gc2) return null;
-    const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
+    const sc2 = findSourceChannel(sourceChannels2, gc2.channelId);
     const live2 = renderingForSource(channelRendering, gc2.channelId, "color");
     if (live2) return rgbToHex$1(live2);
-    return rgbToHex$1(sc2 ? effectiveDisplayColor(sc2, sourceChannels, gc2) : gc2.color);
+    return rgbToHex$1(sc2 ? effectiveDisplayColor(sc2, sourceChannels2, gc2) : gc2.color);
   }
   function previewLiveColor(target, hex) {
     var _a2, _b2;
@@ -98112,20 +98141,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function ChannelColorPicker(props) {
     const { target, position: position2, onDismiss } = props;
+    const commitRef = reactExports.useRef(props.commit);
+    commitRef.current = props.commit;
     const images = useDocumentStore((s2) => s2.images);
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const channelRendering = useAppStore((s2) => s2.channelRendering);
     const targetRef = reactExports.useRef(target);
     targetRef.current = target;
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
+    const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
-    const hex = target ? hexForColorTarget(target, channelRendering, sourceChannels, channelGroups) : null;
+    const hex = target ? hexForColorTarget(target, channelRendering, sourceChannels2, channelGroups) : null;
     reactExports.useEffect(() => () => {
-      commitChannelColorTarget(targetRef.current);
+      commitRef.current(targetRef.current);
     }, []);
     const close = () => {
-      commitChannelColorTarget(target);
+      props.commit(target);
       targetRef.current = null;
       onDismiss();
     };
@@ -98142,48 +98173,36 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function ChannelEditor(props) {
     var _a2;
-    const { chip: chip2 } = props;
+    const { chip } = props;
     const nav = useAuthorChannelNav();
     const images = useDocumentStore((s2) => s2.images);
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const featureTables = useDocumentStore((s2) => s2.featureTables);
-    const setImages = useDocumentStore((s2) => s2.setImages);
     const setImagesAndChannelGroups = useDocumentStore((s2) => s2.setImagesAndChannelGroups);
-    const storedStackVisibilities = useAppStore((s2) => s2.channelVisibilities);
-    const storedGroupRowVisibilities = useAppStore((s2) => s2.channelGroupRowVisibilities);
     const channelRendering = useAppStore((s2) => s2.channelRendering);
-    const setChannelVisibilities = useAppStore((s2) => s2.setChannelVisibilities);
-    const setChannelGroupRowVisibilities = useAppStore((s2) => s2.setChannelGroupRowVisibilities);
-    const activeChannelGroupId = useAppStore((s2) => s2.activeChannelGroupId);
     const palettePendingIds = reactExports.useSyncExternalStore(subscribeStackPalettePending, getStackPalettePendingIds, getStackPalettePendingIds);
     const gmmPendingIds = reactExports.useSyncExternalStore(subscribeGmmFit, getGmmPendingIds, getGmmPendingIds);
     const [colorTarget, setColorTarget] = reactExports.useState(null);
     const [colorPos, setColorPos] = reactExports.useState(null);
-    const [histogramLoading2, setHistogramLoading] = reactExports.useState(false);
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
+    const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
-    const stackVisibilities = reactExports.useMemo(() => applyStackVisibilities(sourceChannels, storedStackVisibilities, visibilityKindForMap(storedStackVisibilities)), [
-      sourceChannels,
-      storedStackVisibilities
-    ]);
-    const groupRowVisibilities = reactExports.useMemo(() => applyGroupRowVisibilities(channelGroups, storedGroupRowVisibilities, visibilityKindForMap(storedGroupRowVisibilities)), [
-      channelGroups,
-      storedGroupRowVisibilities
-    ]);
-    const sc2 = findSourceChannel(sourceChannels, chip2.sourceId);
-    const gc2 = chip2.groupId && chip2.groupRowId ? ((_a2 = channelGroups.find((g2) => g2.id === chip2.groupId)) == null ? void 0 : _a2.channels.find((ch2) => ch2.id === chip2.groupRowId)) ?? null : null;
+    const sc2 = findSourceChannel(sourceChannels2, chip.sourceId);
+    const gc2 = chip.groupId && chip.groupRowId ? ((_a2 = channelGroups.find((g2) => g2.id === chip.groupId)) == null ? void 0 : _a2.channels.find((ch2) => ch2.id === chip.groupRowId)) ?? null : null;
     const distLen = sc2 ? sourceDistributionYValuesLength(sc2) : 0;
+    const contrastEditable = (nav == null ? void 0 : nav.contrastEditable) !== false;
+    const loadable = Boolean((nav == null ? void 0 : nav.ensureChannelHistograms) && sc2 && isImageChannel(sc2) && !isRgbDisplayChannel(sc2, sourceChannels2));
+    const [histogramLoading2, setHistogramLoading] = reactExports.useState(() => contrastEditable && loadable && distLen === 0);
     reactExports.useEffect(() => {
       var _a3;
-      if (!chip2.sourceId || !sc2 || !isImageChannel(sc2) || distLen > 0 || isRgbDisplayChannel(sc2, sourceChannels)) {
+      if (!contrastEditable || !chip.sourceId || !loadable || distLen > 0) {
         setHistogramLoading(false);
         return;
       }
       let cancelled = false;
       setHistogramLoading(true);
       void ((_a3 = nav == null ? void 0 : nav.ensureChannelHistograms) == null ? void 0 : _a3.call(nav, [
-        chip2.sourceId
+        chip.sourceId
       ]).catch(() => void 0).finally(() => {
         if (!cancelled) setHistogramLoading(false);
       }));
@@ -98192,88 +98211,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       };
     }, [
       nav,
-      chip2.sourceId,
+      contrastEditable,
+      chip.sourceId,
       distLen,
-      sc2,
-      sourceChannels
+      loadable
     ]);
     if (!sc2) return null;
-    const rgbDisplay = isRgbDisplayChannel(sc2, sourceChannels);
-    const visible = gc2 ? isGroupRowVisible(groupRowVisibilities, gc2.id) : isStackVisible(stackVisibilities, sc2.id);
-    const color2 = effectiveDisplayColor(sc2, sourceChannels, gc2);
-    const hex = assignedDisplayHex(sc2, sourceChannels, gc2, channelRendering);
+    const rgbDisplay = isRgbDisplayChannel(sc2, sourceChannels2);
+    const color2 = effectiveDisplayColor(sc2, sourceChannels2, gc2);
+    const hex = assignedDisplayHex(sc2, sourceChannels2, gc2, channelRendering);
     const palettePending = palettePendingIds.includes(sc2.id);
-    const showHistogram = isImageChannel(sc2) && !rgbDisplay;
-    const colorTargetForRow = gc2 && chip2.groupId ? {
+    const showHistogram = contrastEditable && isImageChannel(sc2) && !rgbDisplay;
+    const colorTargetForRow = gc2 && chip.groupId ? {
       scope: "group",
-      groupId: chip2.groupId,
+      groupId: chip.groupId,
       rowId: gc2.id
     } : {
       scope: "source",
       sourceId: sc2.id
-    };
-    const capVis = {
-      channels: sourceChannels,
-      activeGroup: channelGroups.find((g2) => g2.id === activeChannelGroupId),
-      channelGroups,
-      stackVisibilities,
-      groupRowVisibilities
-    };
-    const fits = (next2) => !vivIntensityCapExceeded(sc2.imageId, {
-      ...capVis,
-      ...next2
-    });
-    const rgbUnit = rgbDisplay ? visibilitiesForRgbUnit({
-      rgbChannels: sourceChannels.filter((c2) => c2.imageId === sc2.imageId && isImageChannel(c2)),
-      channelGroups,
-      groupRowVisibilities,
-      stackVisibilities,
-      visible: !visible,
-      groupId: chip2.groupId ?? void 0
-    }) : null;
-    const nextGroupVis = gc2 ? withGroupRowVisible(groupRowVisibilities, channelGroups, gc2.id, !visible) : null;
-    const nextStackVis = {
-      ...stackVisibilities,
-      [sc2.id]: !visible
-    };
-    const toggleVisible = () => {
-      if (rgbUnit) {
-        if (!visible && !fits({
-          stackVisibilities: rgbUnit.channelVisibilities,
-          groupRowVisibilities: rgbUnit.channelGroupRowVisibilities
-        })) {
-          return;
-        }
-        setChannelGroupRowVisibilities(rgbUnit.channelGroupRowVisibilities);
-        setChannelVisibilities(rgbUnit.channelVisibilities);
-        return;
-      }
-      if (nextGroupVis) {
-        if (!visible && !fits({
-          groupRowVisibilities: nextGroupVis
-        })) return;
-        setChannelGroupRowVisibilities(nextGroupVis);
-        return;
-      }
-      if (!visible && !fits({
-        stackVisibilities: nextStackVis
-      })) return;
-      setChannelVisibilities(nextStackVis);
-    };
-    const showBlocked = Boolean(rgbUnit ? !visible && !fits({
-      stackVisibilities: rgbUnit.channelVisibilities,
-      groupRowVisibilities: rgbUnit.channelGroupRowVisibilities
-    }) : isImageChannel(sc2) && !visible && !fits(nextGroupVis ? {
-      groupRowVisibilities: nextGroupVis
-    } : {
-      stackVisibilities: nextStackVis
-    }));
-    const rename = (value) => {
-      const trimmed = value.trim();
-      if (!trimmed || trimmed === sc2.name) return;
-      setImages(patchSourceChannelOnImages(images, sc2.id, {
-        name: trimmed
-      }));
     };
     const syncMask = (viz) => {
       const nextImages = patchSourceChannelOnImages(images, sc2.id, {
@@ -98283,7 +98238,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         ...g2,
         channels: g2.channels.map((rowCh) => {
           if (gc2) {
-            return g2.id === chip2.groupId && rowCh.id === gc2.id ? {
+            return g2.id === chip.groupId && rowCh.id === gc2.id ? {
               ...rowCh,
               maskVisualization: viz
             } : rowCh;
@@ -98296,13 +98251,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }));
       setImagesAndChannelGroups(nextImages, nextGroups);
     };
+    const commitColor = (target) => {
+      var _a3;
+      if (commitChannelColorTarget(target) && (target == null ? void 0 : target.scope) === "group") {
+        (_a3 = props.onGroupColorPicked) == null ? void 0 : _a3.call(props, target.groupId, target.rowId);
+      }
+    };
     const openColor = (el2) => {
-      commitChannelColorTarget(colorTarget);
+      commitColor(colorTarget);
       setColorTarget(colorTargetForRow);
       setColorPos(colorPickerAnchorPosition(el2.getBoundingClientRect()));
     };
-    const contrast = showHistogram ? gc2 && chip2.groupId ? {
-      ...contrastEditorPropsForGroupRow(channelRendering, chip2.groupId, gc2, sc2),
+    const contrast = showHistogram ? gc2 && chip.groupId ? {
+      ...contrastEditorPropsForGroupRow(channelRendering, chip.groupId, gc2, sc2),
       histogramLoading: histogramLoading2
     } : {
       ...contrastEditorPropsForSource(channelRendering, sc2, color2, effectiveSourceLimits(sc2)),
@@ -98311,18 +98272,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(ChannelRow, {
-          visible,
+          visible: chip.visible,
           fitting: gmmPendingIds.includes(sc2.id),
-          visibilityTitle: visible ? `Hide ${sc2.name}` : `Show ${sc2.name}`,
-          visibilityAriaLabel: `Toggle visibility for ${sc2.name}`,
-          visibilityBlocked: showBlocked,
-          onToggleVisibility: toggleVisible,
-          name: {
-            mode: "editable",
-            name: sc2.name,
-            meta: `Index ${sc2.index}`,
-            onBlur: rename
-          },
+          look: props.look,
+          label: props.label,
+          trailing: props.actions,
           contrast,
           ...!rgbDisplay && isMaskChannel(sc2) ? {
             isMask: true,
@@ -98333,7 +98287,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           } : !rgbDisplay ? {
             busy: palettePending,
             colorHex: hex,
-            colorTitle: `Pick color for ${sc2.name}`,
+            colorAriaLabel: `Change color of ${sc2.name}`,
             onColorClick: (e2) => {
               e2.stopPropagation();
               openColor(e2.currentTarget);
@@ -98343,6 +98297,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         colorTarget && colorPos ? jsxRuntimeExports.jsx(ChannelColorPicker, {
           target: colorTarget,
           position: colorPos,
+          commit: commitColor,
           onDismiss: () => {
             setColorTarget(null);
             setColorPos(null);
@@ -98351,545 +98306,1129 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function channelNameMatchesQuery(name2, query) {
-    const qRaw = query.trim().toLowerCase();
-    if (qRaw.length === 0) return true;
-    const nRaw = name2.toLowerCase();
-    if (nRaw.includes(qRaw)) return true;
-    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
-    if (q2.length === 0) return true;
-    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
-    if (n2.includes(q2)) return true;
-    let i2 = 0;
-    for (let k2 = 0; k2 < n2.length; k2++) {
-      if (n2[k2] === q2[i2]) {
-        i2 += 1;
-        if (i2 === q2.length) return true;
-      }
-    }
-    return false;
-  }
-  function groupHome(groups, sourceId, groupRowVisibilities, activeGroupId) {
-    const memberships = [];
-    for (const g2 of groups) {
-      const row2 = g2.channels.find((gc2) => gc2.channelId === sourceId);
-      if (row2) memberships.push({
-        groupId: g2.id,
-        row: row2
-      });
-    }
-    if (memberships.length === 0) return null;
-    return memberships.find((m2) => isGroupRowVisible(groupRowVisibilities, m2.row.id)) ?? memberships.find((m2) => m2.groupId === activeGroupId) ?? memberships[0];
-  }
-  function buildImageChannelOverview(args) {
-    const byId = new Map(args.image.channels.map((c2) => [
-      c2.id,
-      c2
-    ]));
-    const groups = [];
-    for (const group2 of args.channelGroups) {
-      const chips = [];
-      for (const gc2 of group2.channels) {
-        const sc2 = byId.get(gc2.channelId);
-        if (!sc2) continue;
-        const channel = {
-          ...sc2,
-          imageId: args.image.id
-        };
-        chips.push({
-          key: `g:${group2.id}:${gc2.id}`,
-          sourceId: sc2.id,
-          name: sc2.name,
-          hex: assignedDisplayHex(channel, args.allSourceChannels, gc2, args.channelRendering) ?? "",
-          visible: isGroupRowVisible(args.groupRowVisibilities, gc2.id),
-          groupId: group2.id,
-          groupRowId: gc2.id
-        });
-      }
-      if (chips.length === 0) continue;
-      groups.push({
-        id: group2.id,
-        name: group2.name,
-        allVisible: chips.every((c2) => c2.visible),
-        chips
-      });
-    }
-    const allChannels = [];
-    for (const sc2 of args.image.channels) {
-      const home = groupHome(args.channelGroups, sc2.id, args.groupRowVisibilities, args.activeChannelGroupId);
-      const channel = {
-        ...sc2,
-        imageId: args.image.id
-      };
-      allChannels.push({
-        key: `e:${sc2.id}`,
-        sourceId: sc2.id,
-        name: sc2.name,
-        hex: assignedDisplayHex(channel, args.allSourceChannels, (home == null ? void 0 : home.row) ?? null, args.channelRendering) ?? "",
-        visible: home ? isDisplayedViaGroupRow(sc2.id, args.channelGroups, args.groupRowVisibilities) : isStackVisible(args.stackVisibilities, sc2.id),
-        groupId: (home == null ? void 0 : home.groupId) ?? null,
-        groupRowId: home == null ? void 0 : home.row.id
-      });
-    }
-    return {
-      groups,
-      allChannels
-    };
-  }
-  const root$9 = "_root_stc7x_1";
-  const groupCard = "_groupCard_stc7x_9";
-  const groupHeader = "_groupHeader_stc7x_16";
-  const channelFilter$1 = "_channelFilter_stc7x_23";
-  const groupLabel = "_groupLabel_stc7x_28";
-  const filterEmpty$1 = "_filterEmpty_stc7x_70";
-  const chipWrap = "_chipWrap_stc7x_76";
-  const chipCell = "_chipCell_stc7x_83";
-  const chipOn = "_chipOn_stc7x_94";
-  const chipOutlined = "_chipOutlined_stc7x_100";
-  const chipUnassigned = "_chipUnassigned_stc7x_105";
-  const chip = "_chip_stc7x_76";
-  const chipMenu = "_chipMenu_stc7x_111";
-  const chipHint = "_chipHint_stc7x_121";
-  const chipDim = "_chipDim_stc7x_160";
-  const editor = "_editor_stc7x_164";
-  const styles$o = {
-    root: root$9,
-    groupCard,
-    groupHeader,
-    channelFilter: channelFilter$1,
-    groupLabel,
-    filterEmpty: filterEmpty$1,
-    chipWrap,
-    chipCell,
-    chipOn,
-    chipOutlined,
-    chipUnassigned,
-    chip,
-    chipMenu,
-    chipHint,
-    chipDim,
-    editor
-  };
-  const HE_CHIP_HEX = "cc00ff";
-  function heUnitChip(base2, key2, visible) {
-    return {
-      ...base2,
-      key: key2,
-      name: "H&E",
-      hex: HE_CHIP_HEX,
-      visible
-    };
-  }
-  function chipAriaLabel(chip2) {
-    return chip2.visible ? `Hide ${chip2.name}` : `Show ${chip2.name}`;
-  }
-  function ChipButton(props) {
-    const { chip: chip2, open, dim, colorPending, gmmPending, shown, showBlocked, onClick, onOpenEditor, onDismiss } = props;
-    const pending2 = colorPending || gmmPending;
-    const pendingLabel2 = gmmPending ? `Fitting contrast for ${chip2.name}` : `Assigning color to ${chip2.name}`;
-    const showEditor = !chip2.key.endsWith(":rgb");
+  function SectionHead(props) {
     return jsxRuntimeExports.jsxs("div", {
-      className: [
-        styles$o.chipCell,
-        chip2.visible && chip2.hex && shown ? styles$o.chipOn : null,
-        chip2.hex && (!chip2.visible || !shown) ? styles$o.chipOutlined : null,
-        chip2.hex ? null : styles$o.chipUnassigned,
-        pending2 ? minervaTheme.busyOverlay : null,
-        dim ? styles$o.chipDim : null
-      ].filter(Boolean).join(" "),
-      style: chip2.hex ? {
-        "--ch": `#${chip2.hex}`
-      } : void 0,
-      "aria-busy": pending2 || void 0,
-      "data-open-channel-card": open ? "" : void 0,
+      className: cx(styles$x.head, props.className),
       children: [
-        jsxRuntimeExports.jsx(CursorHint, {
-          enabled: showBlocked,
-          label: VIEWER_INTENSITY_LIMIT_HINT,
-          className: styles$o.chipHint,
-          children: jsxRuntimeExports.jsx("button", {
+        jsxRuntimeExports.jsx("h2", {
+          className: styles$x.sectionLabel,
+          children: jsxRuntimeExports.jsxs("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$o.chip}`,
-            title: pending2 ? pendingLabel2 : void 0,
-            "aria-label": pending2 ? pendingLabel2 : showBlocked ? VIEWER_INTENSITY_LIMIT_HINT : chipAriaLabel(chip2),
-            "aria-pressed": chip2.visible,
-            "aria-disabled": showBlocked || void 0,
-            onClick: () => {
-              if (showBlocked) return;
-              if (dim) {
-                onDismiss();
-                return;
-              }
-              onClick(chip2);
-            },
-            children: chip2.name
+            className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.fold),
+            "aria-expanded": !props.folded,
+            onClick: props.onToggle,
+            children: [
+              jsxRuntimeExports.jsx(ChevronIcon, {
+                direction: props.folded ? "right" : "down"
+              }),
+              props.label,
+              props.folded ? jsxRuntimeExports.jsx("span", {
+                className: styles$x.count,
+                children: props.count
+              }) : null
+            ]
           })
         }),
-        showEditor ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: `${minervaTheme.focusRing} ${styles$o.chipMenu}`,
-          title: `Edit ${chip2.name}`,
-          "aria-label": `Edit ${chip2.name}`,
-          "aria-expanded": open,
-          onClick: (e2) => {
-            e2.stopPropagation();
-            onOpenEditor(chip2);
+        props.children
+      ]
+    });
+  }
+  function UnitChip(props) {
+    const [renaming, setRenaming] = reactExports.useState(false);
+    const ref = reactExports.useRef(null);
+    const refocus = reactExports.useRef(false);
+    reactExports.useEffect(() => {
+      var _a2, _b2;
+      if (renaming || !refocus.current) return;
+      refocus.current = false;
+      (_b2 = (_a2 = ref.current) == null ? void 0 : _a2.querySelector("button[aria-pressed]")) == null ? void 0 : _b2.focus();
+    }, [
+      renaming
+    ]);
+    const rename2 = props.onRename;
+    const [box2, setBox] = reactExports.useState(null);
+    reactExports.useLayoutEffect(() => {
+      const el2 = ref.current;
+      if (!renaming || !el2) return setBox(null);
+      const scope2 = el2.closest(`.${styles$x.chLines}, .${styles$x.line}, .${styles$x.imageBody}`);
+      const chip = el2.getBoundingClientRect();
+      const line2 = (scope2 == null ? void 0 : scope2.getBoundingClientRect()) ?? chip;
+      const width = Math.max(chip.width, Math.min(192, line2.width));
+      setBox({
+        width,
+        left: Math.min(0, line2.right - chip.left - width)
+      });
+    }, [
+      renaming
+    ]);
+    return jsxRuntimeExports.jsxs("div", {
+      ref,
+      ...dragSource(props.id, props.fromGroupId),
+      draggable: !renaming,
+      className: cx(props.className, rename2 && styles$x.renameHost),
+      children: [
+        jsxRuntimeExports.jsx(ChannelChip, {
+          name: props.name,
+          hex: props.hex,
+          tone: props.tone,
+          pressed: props.pressed,
+          ariaLabel: props.ariaLabel,
+          blocked: props.blocked,
+          mark: props.mark,
+          onClick: props.onClick,
+          onKeyDown: (e2) => {
+            if (e2.key === "F2" && rename2 && !renaming) {
+              e2.preventDefault();
+              setRenaming(true);
+            }
           },
+          trailing: rename2 && !renaming ? jsxRuntimeExports.jsx(RenamePencil, {
+            name: props.name,
+            title: "Rename (F2)",
+            onClick: () => setRenaming(true)
+          }) : null
+        }),
+        renaming && rename2 ? jsxRuntimeExports.jsx("input", {
+          autoFocus: true,
+          className: styles$x.chipRename,
+          style: box2 ?? void 0,
+          defaultValue: props.name,
+          "aria-label": `Rename ${props.name}`,
+          onFocus: (e2) => e2.currentTarget.select(),
+          onBlur: (e2) => {
+            const next2 = e2.currentTarget.value.trim();
+            setRenaming(false);
+            if (next2 && next2 !== props.name) rename2(next2);
+          },
+          onKeyDown: (e2) => {
+            e2.stopPropagation();
+            if (e2.key === "Escape") e2.currentTarget.value = props.name;
+            if (e2.key === "Enter" || e2.key === "Escape") {
+              e2.preventDefault();
+              refocus.current = true;
+              e2.currentTarget.blur();
+            }
+          }
+        }) : null
+      ]
+    });
+  }
+  function InlineEditor(props) {
+    return jsxRuntimeExports.jsx("div", {
+      className: props.className,
+      children: jsxRuntimeExports.jsx(ChannelEditor, {
+        chip: props.chip,
+        look: "compact",
+        actions: props.actions,
+        label: props.label,
+        onGroupColorPicked: lockRow
+      }, props.chip.key)
+    });
+  }
+  function EditorActions(props) {
+    const { chip, state } = props;
+    const nav = useAuthorChannelNav();
+    const sc2 = findChannel(state, chip.sourceId);
+    if ((nav == null ? void 0 : nav.contrastEditable) === false || !sc2 || !isGmmEligible(sc2, state.sourceChannels)) {
+      return null;
+    }
+    const { groupId, groupRowId: rowId } = chip;
+    return jsxRuntimeExports.jsx(MoreMenu, {
+      name: sc2.name,
+      items: [
+        {
+          label: "Reset to auto limits",
+          onSelect: () => void resetContrastToAuto(sc2.id, groupId && rowId ? {
+            groupId,
+            rowId
+          } : void 0)
+        }
+      ]
+    });
+  }
+  const toneOf = (hex, drawn) => !hex ? "unassigned" : drawn ? "on" : "outlined";
+  function Groups(props) {
+    const { state, folded, onFold } = props;
+    const [renaming, setRenaming] = reactExports.useState(null);
+    const board = {
+      ...props,
+      renaming,
+      setRenaming
+    };
+    return jsxRuntimeExports.jsxs("section", {
+      className: styles$x.groups,
+      "aria-label": "Channel groups",
+      children: [
+        jsxRuntimeExports.jsx(SectionHead, {
+          label: "Channel groups",
+          folded,
+          count: state.groups.length,
+          onToggle: () => onFold(!folded),
+          children: jsxRuntimeExports.jsx(PanelIconButton, {
+            variant: "row",
+            title: "New group from view",
+            "aria-label": "New group",
+            onClick: () => {
+              onFold(false);
+              setRenaming(channelActions.createGroupFromView());
+            },
+            children: jsxRuntimeExports.jsx(PlusIcon, {})
+          })
+        }),
+        folded ? null : jsxRuntimeExports.jsx("ul", {
+          className: cx(styles$x.list, panel$2.thinScrollbar),
+          children: state.groups.map((group2) => jsxRuntimeExports.jsx(Group, {
+            ...board,
+            group: group2
+          }, group2.id))
+        })
+      ]
+    });
+  }
+  function Group(props) {
+    const { group: group2, state } = props;
+    const open2 = state.activeGroupId === group2.id;
+    const [wrapped, setWrapped] = reactExports.useState(false);
+    const expand = () => {
+      setWrapped(false);
+      channelActions.showGroup(group2.id);
+    };
+    const collapse = () => channelActions.clearGroup();
+    const { over: over2, dropProps } = useGroupDrop(group2.id);
+    const ref = reactExports.useRef(null);
+    const optimizable = canOptimize(group2, state.sourceChannels);
+    const shown = isGroupShown(state, group2);
+    const adding = props.adding === group2.id;
+    const members = groupMembers(state, group2);
+    const byImage = state.images.flatMap((im) => {
+      const ms = members.filter((m2) => m2.imageId === im.id);
+      return ms.length ? [
+        {
+          id: im.id,
+          ms
+        }
+      ] : [];
+    });
+    reactExports.useEffect(() => {
+      var _a2;
+      if (open2) (_a2 = ref.current) == null ? void 0 : _a2.scrollIntoView({
+        block: "nearest"
+      });
+    }, [
+      open2
+    ]);
+    const chip = (m2) => {
+      const visible = isRowVisible(state, m2.row.id);
+      const hex = m2.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, m2.id, m2.row);
+      return jsxRuntimeExports.jsx(UnitChip, {
+        id: m2.id,
+        fromGroupId: group2.id,
+        name: m2.name,
+        hex,
+        tone: toneOf(hex, visible && isChannelPainted(state, m2.id)),
+        pressed: visible,
+        ariaLabel: `${visible ? "Hide" : "Show"} ${m2.name}`,
+        blocked: !visible && !canShowChannel(state, m2.id),
+        onClick: () => {
+          if (channelActions.toggleRowShown(group2.id, m2.id) && !m2.rgb) {
+            props.onWarm(m2.id);
+          }
+        },
+        onRename: m2.rgb ? void 0 : (name2) => channelActions.renameChannel(m2.id, name2)
+      }, m2.key);
+    };
+    const lineActs2 = (m2, more2) => jsxRuntimeExports.jsxs("span", {
+      className: styles$x.lineActs,
+      children: [
+        jsxRuntimeExports.jsx("span", {
+          className: styles$x.moreSlot,
+          children: more2
+        }),
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          variant: "row",
+          title: "Remove from group",
+          "aria-label": `Remove ${m2.name} from ${group2.name}`,
+          onClick: () => channelActions.removeFromGroup(group2.id, m2.id),
+          children: jsxRuntimeExports.jsx(TrashIcon, {
+            size: 14
+          })
+        })
+      ]
+    });
+    const channelLine = (m2) => {
+      const editing = m2.rgb ? null : editorChip(state, m2.id, group2.id);
+      if (!editing) {
+        return jsxRuntimeExports.jsxs("div", {
+          className: styles$x.chLine,
+          children: [
+            jsxRuntimeExports.jsx("div", {
+              className: styles$x.chLabel,
+              children: chip(m2)
+            }),
+            lineActs2(m2, null)
+          ]
+        }, m2.key);
+      }
+      return jsxRuntimeExports.jsx(InlineEditor, {
+        chip: editing,
+        className: styles$x.chLine,
+        label: chip(m2),
+        actions: lineActs2(m2, jsxRuntimeExports.jsx(EditorActions, {
+          chip: editing,
+          state
+        }))
+      }, m2.key);
+    };
+    return jsxRuntimeExports.jsxs("li", {
+      ref,
+      className: cx(styles$x.group, open2 && styles$x.active, over2 && styles$x.over, props.adding && (adding ? styles$x.addingFrame : styles$x.addingDim)),
+      ...dropProps,
+      children: [
+        jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.disclose),
+          title: open2 ? "Collapse" : "Expand",
+          "aria-label": `${open2 ? "Collapse" : "Expand"} ${group2.name}`,
+          "aria-expanded": open2,
+          onClick: open2 ? collapse : expand,
           children: jsxRuntimeExports.jsx(ChevronIcon, {
-            direction: open ? "up" : "down"
+            direction: open2 ? "down" : "right"
+          })
+        }),
+        props.renaming === group2.id ? jsxRuntimeExports.jsx("input", {
+          autoFocus: true,
+          className: styles$x.rename,
+          defaultValue: group2.name,
+          "aria-label": "Group name",
+          onFocus: (e2) => e2.currentTarget.select(),
+          onBlur: (e2) => {
+            channelActions.renameGroup(group2.id, e2.currentTarget.value);
+            props.setRenaming(null);
+          },
+          onKeyDown: (e2) => {
+            if (e2.key === "Escape") {
+              e2.preventDefault();
+              e2.currentTarget.value = group2.name;
+            }
+            if (e2.key === "Enter" || e2.key === "Escape") {
+              e2.currentTarget.blur();
+            }
+          }
+        }) : jsxRuntimeExports.jsx(ScrollName, {
+          name: group2.name,
+          className: styles$x.nameBox,
+          renameTitle: "Rename (F2)",
+          onRename: () => props.setRenaming(group2.id),
+          children: (text2) => jsxRuntimeExports.jsx("button", {
+            type: "button",
+            className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.name),
+            onClick: open2 ? collapse : expand,
+            onKeyDown: (e2) => {
+              if (e2.key === "F2") {
+                e2.preventDefault();
+                props.setRenaming(group2.id);
+              }
+            },
+            children: text2
+          })
+        }),
+        open2 ? null : jsxRuntimeExports.jsx(ClampedChips, {
+          rows: 1,
+          className: styles$x.line,
+          open: wrapped,
+          onOpen: () => setWrapped(true),
+          onClose: () => setWrapped(false),
+          sig: members.map((m2) => m2.key).join(),
+          children: byImage.flatMap(({ id: id2, ms }, i2) => [
+            i2 > 0 ? jsxRuntimeExports.jsx("div", {
+              "data-sep": "",
+              className: styles$x.sepRule,
+              title: state.imageLabels.get(id2),
+              "aria-hidden": true
+            }, `sep:${id2}`) : null,
+            ...ms.map(chip)
+          ])
+        }),
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$x.acts,
+          children: [
+            jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
+              visible: shown,
+              title: shown ? "Hide all" : "Show all",
+              ariaLabel: `${shown ? "Hide" : "Show"} all of ${group2.name}`,
+              blocked: !canShowGroup(state, group2),
+              disabled: group2.channels.length === 0,
+              onClick: () => channelActions.setGroupShown(group2.id, !shown)
+            }),
+            jsxRuntimeExports.jsxs("span", {
+              className: styles$x.lineActs,
+              children: [
+                jsxRuntimeExports.jsx("span", {
+                  className: cx(styles$x.moreSlot, styles$x.groupMore),
+                  children: jsxRuntimeExports.jsx(MoreMenu, {
+                    name: group2.name,
+                    items: [
+                      {
+                        label: "Optimize colors",
+                        disabled: !optimizable,
+                        title: optimizable ? void 0 : OPTIMIZE_NEEDS,
+                        panel: {
+                          label: `Optimize colors for ${group2.name}`,
+                          render: (done) => jsxRuntimeExports.jsx(OptimizePanel, {
+                            group: group2,
+                            state,
+                            onDone: done
+                          })
+                        }
+                      }
+                    ]
+                  })
+                }),
+                jsxRuntimeExports.jsx(PanelIconButton, {
+                  variant: "row",
+                  className: styles$x.groupTrash,
+                  title: "Delete group",
+                  "aria-label": `Delete ${group2.name}`,
+                  onClick: () => channelActions.deleteGroup(group2.id),
+                  children: jsxRuntimeExports.jsx(TrashIcon, {
+                    size: 14
+                  })
+                })
+              ]
+            })
+          ]
+        }),
+        open2 ? jsxRuntimeExports.jsxs("div", {
+          className: styles$x.chLines,
+          children: [
+            byImage.flatMap(({ id: id2, ms }) => [
+              byImage.length > 1 ? jsxRuntimeExports.jsx("div", {
+                className: styles$x.chImage,
+                children: state.imageLabels.get(id2)
+              }, `sep:${id2}`) : null,
+              ...ms.map(channelLine)
+            ]),
+            adding ? null : jsxRuntimeExports.jsx("div", {
+              className: styles$x.chLine,
+              children: jsxRuntimeExports.jsx("button", {
+                type: "button",
+                className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.addChip),
+                title: "Add channels",
+                "aria-label": `Add channels to ${group2.name}`,
+                onClick: () => props.setAdding(group2.id),
+                children: jsxRuntimeExports.jsx(PlusIcon, {
+                  size: 12
+                })
+              })
+            })
+          ]
+        }) : null
+      ]
+    });
+  }
+  const eye = "_eye_16wgf_1";
+  const off = "_off_16wgf_20";
+  const pct = "_pct_16wgf_24";
+  const styles$r = {
+    eye,
+    off,
+    pct
+  };
+  function ImageEye(props) {
+    const { image: image2, label: label2 } = props;
+    const pct2 = Math.round(clampImageOpacity(image2.opacity) * 100);
+    const shown = pct2 > 0;
+    return jsxRuntimeExports.jsxs("button", {
+      type: "button",
+      className: cx(minervaTheme.focusRing, styles$r.eye, !props.drawn && styles$r.off),
+      title: shown ? "Hide image" : "Show image",
+      "aria-label": `${shown ? "Hide" : "Show"} ${label2}`,
+      onClick: () => {
+        const doc = useDocumentStore.getState();
+        doc.setImages(setImageOpacity(doc.images, image2.id, shown ? 0 : 1));
+      },
+      children: [
+        shown && pct2 < 100 ? jsxRuntimeExports.jsxs("span", {
+          className: styles$r.pct,
+          children: [
+            pct2,
+            "%"
+          ]
+        }) : null,
+        shown ? jsxRuntimeExports.jsx(EyeIcon, {}) : jsxRuntimeExports.jsx(EyeOffIcon, {})
+      ]
+    });
+  }
+  function isImageDrawn(state, units) {
+    return units.some((u2) => isChannelPainted(state, u2.id));
+  }
+  function ImagesTab(props) {
+    const state = useChannelState();
+    const [groupsFolded, setGroupsFolded] = reactExports.useState(false);
+    const [imagesFolded, setImagesFolded] = reactExports.useState(false);
+    const [open2, setOpen] = reactExports.useState(/* @__PURE__ */ new Set());
+    const [queries, setQueries] = reactExports.useState(/* @__PURE__ */ new Map());
+    const setQuery = (imageId, q2) => setQueries((m2) => new Map(m2).set(imageId, q2));
+    const nav = useAuthorChannelNav();
+    useRemoveOnDropOutside();
+    const onWarm = (id2) => {
+      var _a2;
+      return void ((_a2 = nav == null ? void 0 : nav.ensureChannelHistograms) == null ? void 0 : _a2.call(nav, [
+        id2
+      ]).catch(() => void 0));
+    };
+    const [adding, setAdding] = reactExports.useState(null);
+    const addingGroup = adding ? state.groups.find((g2) => g2.id === adding) : void 0;
+    const [seenActive, setSeenActive] = reactExports.useState(state.activeGroupId);
+    if (seenActive !== state.activeGroupId) {
+      setSeenActive(state.activeGroupId);
+      if (adding) setAdding(null);
+    }
+    if (adding && !addingGroup) setAdding(null);
+    const firstSearch = reactExports.useRef(null);
+    reactExports.useEffect(() => {
+      var _a2;
+      if (!adding) return;
+      setImagesFolded(false);
+      (_a2 = firstSearch.current) == null ? void 0 : _a2.focus();
+      const onKey = (e2) => {
+        if (e2.key === "Escape" && !e2.defaultPrevented) setAdding(null);
+      };
+      addEventListener("keydown", onKey);
+      return () => removeEventListener("keydown", onKey);
+    }, [
+      adding
+    ]);
+    const shared = {
+      state,
+      onWarm,
+      adding,
+      setAdding
+    };
+    const showGroups = state.images.length > 0 || state.groups.length > 0;
+    const label2 = (image2) => state.imageLabels.get(image2.id) ?? "Image";
+    const units = new Map(state.images.map((im) => [
+      im.id,
+      imageUnits(state, im.id)
+    ]));
+    const unitsOf = (image2) => units.get(image2.id) ?? [];
+    return props.renderUpload({
+      split: {
+        dock: !groupsFolded,
+        body: !imagesFolded
+      },
+      picking: Boolean(addingGroup),
+      bodyClassName: addingGroup ? styles$x.addingFrame : void 0,
+      dockAfter: showGroups ? jsxRuntimeExports.jsx(Groups, {
+        ...shared,
+        folded: groupsFolded,
+        onFold: setGroupsFolded
+      }) : null,
+      bodyBefore: (addImage) => state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+        children: [
+          jsxRuntimeExports.jsx(SectionHead, {
+            className: styles$x.imagesHead,
+            label: "Images",
+            folded: imagesFolded,
+            count: state.images.length,
+            onToggle: () => setImagesFolded(!imagesFolded),
+            children: jsxRuntimeExports.jsx(PanelIconButton, {
+              variant: "row",
+              title: "Add image",
+              "aria-label": "Add image",
+              "aria-haspopup": "dialog",
+              onClick: (e2) => addImage(e2.currentTarget),
+              children: jsxRuntimeExports.jsx(PlusIcon, {})
+            })
+          }),
+          addingGroup ? jsxRuntimeExports.jsxs("div", {
+            className: styles$x.addingBar,
+            children: [
+              jsxRuntimeExports.jsxs("output", {
+                className: styles$x.addingText,
+                children: [
+                  "Adding to ",
+                  jsxRuntimeExports.jsx("b", {
+                    children: addingGroup.name
+                  })
+                ]
+              }),
+              jsxRuntimeExports.jsx(PanelActionButton, {
+                onClick: () => setAdding(null),
+                children: "Done"
+              })
+            ]
+          }) : null
+        ]
+      }) : null,
+      renderImageHeaderExtra: (image2) => {
+        var _a2;
+        return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+          children: [
+            unitsOf(image2).length > 1 ? jsxRuntimeExports.jsx("span", {
+              className: styles$x.imageSearchCell,
+              children: jsxRuntimeExports.jsx(ChannelSearch, {
+                inputRef: image2.id === ((_a2 = state.images[0]) == null ? void 0 : _a2.id) ? firstSearch : void 0,
+                label: `Search ${label2(image2)} channels`,
+                value: queries.get(image2.id) ?? "",
+                onChange: (v2) => setQuery(image2.id, v2),
+                onEscapeEmpty: () => setAdding(null)
+              })
+            }) : null,
+            jsxRuntimeExports.jsx("span", {
+              className: styles$x.imageEyeCell,
+              children: addingGroup ? null : jsxRuntimeExports.jsx(ImageEye, {
+                image: image2,
+                label: label2(image2),
+                drawn: isImageDrawn(state, unitsOf(image2))
+              })
+            })
+          ]
+        });
+      },
+      renderImageBody: (image2) => jsxRuntimeExports.jsx(ImageChips, {
+        ...shared,
+        addTo: addingGroup,
+        units: unitsOf(image2),
+        open: open2.has(image2.id),
+        onOpen: () => setOpen(/* @__PURE__ */ new Set([
+          ...open2,
+          image2.id
+        ])),
+        onClose: () => {
+          const next2 = new Set(open2);
+          next2.delete(image2.id);
+          setOpen(next2);
+        },
+        query: queries.get(image2.id) ?? ""
+      })
+    });
+  }
+  function imageLooks(state, units) {
+    const target = state.activeGroup;
+    return units.map((u2) => {
+      const row2 = rowInGroup(target, u2.id);
+      const inNoGroup = groupsUsing(state, u2).length === 0;
+      const viaRow = isShownViaRow(state, u2.id);
+      const on2 = viaRow || isDrawnOwnStyle(state, u2.id);
+      const hex = u2.rgb ? RGB_UNIT_CHIP_HEX : !viaRow ? displayHex(state, u2.id) : row2 && isRowVisible(state, row2.id) ? displayHex(state, u2.id, row2) : shownHex(state, u2.id);
+      const tone = !on2 ? row2 ? "outlined" : "neutral" : !isChannelPainted(state, u2.id) ? "outlined" : !hex ? "unassigned" : viaRow ? "faded" : "on";
+      return {
+        ...u2,
+        hex: on2 ? hex : row2 && !u2.rgb ? displayHex(state, u2.id, row2) : "",
+        tone,
+        unused: Boolean(target) && !row2 && inNoGroup,
+        pressed: on2,
+        label: `${on2 ? "Hide" : "Show"} ${u2.name}`,
+        blocked: !on2 && !canShowChannel(state, u2.id)
+      };
+    });
+  }
+  function addLooks(state, units, group2) {
+    return units.map((u2) => {
+      const row2 = rowInGroup(group2, u2.id);
+      const inNoGroup = groupsUsing(state, u2).length === 0;
+      const hex = !row2 ? "" : u2.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, u2.id, row2);
+      const tone = !row2 ? "neutral" : hex ? "on" : "unassigned";
+      return {
+        ...u2,
+        hex,
+        tone,
+        unused: inNoGroup,
+        pressed: Boolean(row2),
+        label: row2 ? `${u2.name} \xB7 in ${group2.name}` : `Add ${u2.name} to ${group2.name}`,
+        blocked: false,
+        mark: row2 ? "added" : "addable"
+      };
+    });
+  }
+  function clickUnit({ onWarm }, u2, addTo) {
+    if (addTo) {
+      channelActions.addToGroup(addTo.id, u2.id);
+      return false;
+    }
+    const shown = channelActions.toggleFromImage(u2.id);
+    if (shown && !u2.rgb) onWarm(u2.id);
+    return shown;
+  }
+  function ImageChips(props) {
+    const { state, addTo } = props;
+    const inline = props.units.length === 1;
+    const q2 = props.query.trim();
+    const matching = props.units.filter((u2) => channelNameMatchesQuery(u2.name, q2));
+    const looks = addTo ? addLooks(state, matching, addTo) : imageLooks(state, matching);
+    const own2 = imageLooks(state, props.units.filter((u2) => !u2.rgb && isDrawnOwnStyle(state, u2.id)));
+    const [shownNow, setShownNow] = reactExports.useState(null);
+    const linesRef = reactExports.useRef(null);
+    reactExports.useEffect(() => {
+      var _a2, _b2;
+      if (!shownNow) return;
+      const i2 = own2.findIndex((u2) => u2.id === shownNow);
+      if (i2 >= 0) {
+        (_b2 = (_a2 = linesRef.current) == null ? void 0 : _a2.children[i2]) == null ? void 0 : _b2.scrollIntoView({
+          block: "nearest"
+        });
+      }
+      setShownNow(null);
+    });
+    const chip = (u2, className2) => jsxRuntimeExports.jsx(UnitChip, {
+      id: u2.id,
+      className: className2,
+      name: u2.name,
+      hex: u2.hex,
+      tone: u2.tone,
+      pressed: u2.pressed,
+      ariaLabel: u2.label,
+      blocked: u2.blocked,
+      mark: u2.mark,
+      onClick: () => {
+        if (clickUnit(props, u2, addTo)) setShownNow(u2.id);
+      },
+      onRename: u2.rgb || addTo ? void 0 : (name2) => channelActions.renameChannel(u2.id, name2)
+    }, u2.key);
+    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsxs(ClampedChips, {
+          rows: inline ? 1 : 2,
+          open: props.open || Boolean(q2) || Boolean(addTo),
+          onOpen: props.onOpen,
+          onClose: q2 || addTo ? void 0 : props.onClose,
+          sig: looks.map((u2) => u2.key).join(),
+          className: cx(styles$x.imageBody, inline ? styles$x.imageBodyInline : styles$x.tiles),
+          children: [
+            q2 && looks.length === 0 ? jsxRuntimeExports.jsx("div", {
+              "data-aux": "",
+              className: styles$x.noMatch,
+              children: "No matches."
+            }) : null,
+            looks.map((u2) => chip(u2, cx(u2.unused && styles$x.unused)))
+          ]
+        }),
+        own2.length > 0 ? jsxRuntimeExports.jsx("div", {
+          ref: linesRef,
+          className: cx(styles$x.chLines, styles$x.imageLines),
+          children: own2.map((u2) => {
+            const editing = editorChip(state, u2.id);
+            return editing ? jsxRuntimeExports.jsx(InlineEditor, {
+              chip: editing,
+              className: styles$x.chLine,
+              label: chip(u2),
+              actions: jsxRuntimeExports.jsx(EditorActions, {
+                chip: editing,
+                state
+              })
+            }, u2.key) : null;
           })
         }) : null
       ]
     });
   }
-  const CHIP_COLS = 5;
-  function ChipGrid(props) {
-    const { chips, openChip, shownIds, blockedIds } = props;
-    const pendingIds = reactExports.useSyncExternalStore(subscribeStackPalettePending, getStackPalettePendingIds, getStackPalettePendingIds);
-    const gmmPendingIds = reactExports.useSyncExternalStore(subscribeGmmFit, getGmmPendingIds, getGmmPendingIds);
-    const openIndex = openChip ? chips.findIndex((c2) => c2.key === openChip.key) : -1;
-    const rowEnd = openIndex < 0 ? -1 : Math.min(chips.length - 1, openIndex - openIndex % CHIP_COLS + CHIP_COLS - 1);
-    return jsxRuntimeExports.jsx("div", {
-      className: styles$o.chipWrap,
-      children: chips.map((chip2, i2) => jsxRuntimeExports.jsxs(reactExports.Fragment, {
-        children: [
-          jsxRuntimeExports.jsx(ChipButton, {
-            chip: chip2,
-            open: (openChip == null ? void 0 : openChip.key) === chip2.key,
-            dim: openChip != null && openChip.key !== chip2.key,
-            colorPending: pendingIds.includes(chip2.sourceId),
-            gmmPending: gmmPendingIds.includes(chip2.sourceId),
-            shown: shownIds.has(chip2.sourceId),
-            showBlocked: blockedIds.has(chip2.sourceId),
-            onClick: props.onChip,
-            onOpenEditor: props.onOpenEditor,
-            onDismiss: props.onDismiss
-          }),
-          i2 === rowEnd && openChip ? jsxRuntimeExports.jsx("div", {
-            className: styles$o.editor,
-            "data-channel-editor": "",
-            children: jsxRuntimeExports.jsx(ChannelEditor, {
-              chip: openChip
-            })
-          }) : null
-        ]
-      }, chip2.key))
+  const SvgRedo = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 14 14",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M4.94,11.98h4.81c.28,0,.52-.23.52-.52s-.23-.52-.52-.52h-4.81c-1.19,0-1.79,0-2.15-.21-.23-.14-.43-.33-.57-.57-.21-.36-.21-.96-.21-2.15s0-1.79.21-2.15c.14-.23.33-.43.57-.57.36-.21.96-.21,2.15-.21h6.31l-1.18,1.18c-.2.2-.2.53,0,.73.2.2.53.2.73,0l2.06-2.06s0,0,0,0h0s0,0,0,0c0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,.05-.05.08-.1.1-.16,0,0,0,0,0,0,0,0,0,0,0,0,.02-.05.04-.11.04-.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.01,0-.02s0-.01,0-.02c0,0,0,0,0,0,0,0,0,0,0,0,0-.06-.01-.12-.04-.17,0,0,0,0,0,0h0c-.03-.06-.06-.12-.11-.17l-2.06-2.06c-.2-.2-.53-.2-.73,0s-.2.53,0,.73l1.18,1.18h-6.31c-1.37,0-2.06,0-2.66.35-.39.23-.72.55-.94.94-.35.6-.35,1.29-.35,2.66s0,2.06.34,2.66c.23.39.55.72.94.94.6.34,1.29.34,2.66.34Z"
+  }));
+  const SvgUndo = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 14 14",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M9.06,11.98h-4.81c-.28,0-.52-.23-.52-.52s.23-.52.52-.52h4.81c1.19,0,1.79,0,2.15-.21.23-.14.43-.33.57-.57.21-.36.21-.96.21-2.15s0-1.79-.21-2.15c-.14-.23-.33-.43-.57-.57-.36-.21-.96-.21-2.15-.21H2.75l1.18,1.18c.2.2.2.53,0,.73-.2.2-.53.2-.73,0l-2.06-2.06s0,0,0,0h0s0,0,0,0c0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.05-.05-.08-.1-.1-.16,0,0,0,0,0,0,0,0,0,0,0,0-.02-.05-.04-.11-.04-.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.01,0-.02s0-.01,0-.02c0,0,0,0,0,0,0,0,0,0,0,0,0-.06.01-.12.04-.17,0,0,0,0,0,0h0c.03-.06.06-.12.11-.17l2.06-2.06c.2-.2.53-.2.73,0s.2.53,0,.73l-1.18,1.18h6.31c1.37,0,2.06,0,2.66.35.39.23.72.55.94.94.35.6.35,1.29.35,2.66s0,2.06-.34,2.66c-.23.39-.55.72-.94.94-.6.34-1.29.34-2.66.34Z"
+  }));
+  function syncAppStoreChannelMirrorsFromDocument() {
+    var _a2;
+    const doc = useDocumentStore.getState();
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
+    const groups2 = doc.channelGroups;
+    const groupNames = Object.fromEntries(groups2.map(({ name: name2, id: id2 }) => [
+      id2,
+      name2
+    ]));
+    const app = useAppStore.getState();
+    const visibility = applyVisibilityTransition(sourceChannels2, groups2, app.channelVisibilities, app.channelGroupRowVisibilities, {
+      kind: "sync"
+    }, app.activeChannelGroupId);
+    const { channelVisibilities } = visibility;
+    const activeId = app.activeChannelGroupId;
+    const nextActiveId = activeId && groups2.some((g2) => g2.id === activeId) ? activeId : activeId == null && app.channelGroupCleared ? null : ((_a2 = groups2[0]) == null ? void 0 : _a2.id) ?? null;
+    useAppStore.setState({
+      groupNames,
+      channelVisibilities,
+      channelGroupRowVisibilities: visibility.channelGroupRowVisibilities,
+      activeChannelGroupId: nextActiveId
     });
   }
-  function GroupStrip(props) {
-    const visLabel = props.allVisible ? `Hide every channel in ${props.name}` : `Show every channel in ${props.name}`;
-    const filtering = props.onNameFilterChange != null;
-    const cardRef = reactExports.useRef(null);
-    const dismiss = props.onDismiss;
-    reactExports.useEffect(() => {
-      const card = cardRef.current;
-      if (!props.openChip || !card) return;
-      const onPointerDown = (event) => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-        if (target.closest("[data-channel-editor], [data-open-channel-card], button, input")) {
-          return;
-        }
-        dismiss();
-      };
-      card.addEventListener("pointerdown", onPointerDown);
-      return () => card.removeEventListener("pointerdown", onPointerDown);
-    }, [
-      props.openChip,
-      dismiss
-    ]);
-    return jsxRuntimeExports.jsxs("div", {
-      ref: cardRef,
-      className: styles$o.groupCard,
+  function syncAppStoreWaypointsFromDocument() {
+    const doc = useDocumentStore.getState();
+    const app = useAppStore.getState();
+    const waypoints = doc.waypoints;
+    const ids = new Set(waypoints.map((w2) => w2.id));
+    const waypointAuthoring = new Map(app.waypointAuthoring);
+    for (const id2 of waypointAuthoring.keys()) {
+      if (!ids.has(id2)) waypointAuthoring.delete(id2);
+    }
+    let activeStoryIndex = app.activeStoryIndex;
+    if (activeStoryIndex !== null && activeStoryIndex >= waypoints.length) {
+      activeStoryIndex = waypoints.length > 0 ? waypoints.length - 1 : null;
+    }
+    let authoringWaypointShapesIndex = app.authoringWaypointShapesIndex;
+    if (authoringWaypointShapesIndex !== null && authoringWaypointShapesIndex >= waypoints.length) {
+      authoringWaypointShapesIndex = waypoints.length > 0 ? waypoints.length - 1 : null;
+    }
+    useAppStore.setState({
+      waypointAuthoring,
+      activeStoryIndex,
+      authoringWaypointShapesIndex
+    });
+  }
+  function syncAppStoreShapesFromDocument() {
+    const doc = useDocumentStore.getState();
+    const app = useAppStore.getState();
+    const waypoints = doc.waypoints;
+    useAppStore.setState({
+      shapes: []
+    });
+    const idx = app.authoringWaypointShapesIndex ?? app.activeStoryIndex;
+    if (idx === null || idx < 0 || idx >= waypoints.length) return;
+    useAppStore.getState().importWaypointShapes(waypoints[idx], true);
+  }
+  function syncAppStoreFromDocument() {
+    useAppStore.getState().clearChannelRendering();
+    useAppStore.setState({
+      imageOrientationPreview: null,
+      imageOpacityPreview: null
+    });
+    syncAppStoreChannelMirrorsFromDocument();
+    syncAppStoreWaypointsFromDocument();
+    syncAppStoreShapesFromDocument();
+  }
+  function documentUndo() {
+    const { pastStates, undo } = useDocumentStore.temporal.getState();
+    if (pastStates.length === 0) return;
+    undo();
+    syncAppStoreFromDocument();
+  }
+  function documentRedo() {
+    const { futureStates, redo } = useDocumentStore.temporal.getState();
+    if (futureStates.length === 0) return;
+    redo();
+    syncAppStoreFromDocument();
+  }
+  function useCanDocumentUndo() {
+    return useStore(useDocumentStore.temporal, (s2) => s2.pastStates.length > 0);
+  }
+  function useCanDocumentRedo() {
+    return useStore(useDocumentStore.temporal, (s2) => s2.futureStates.length > 0);
+  }
+  const clusterFieldset = "_clusterFieldset_18uri_1";
+  const styles$q = {
+    clusterFieldset
+  };
+  function DocumentUndoControls() {
+    const canUndo = useCanDocumentUndo();
+    const canRedo = useCanDocumentRedo();
+    return jsxRuntimeExports.jsxs("fieldset", {
+      className: styles$q.clusterFieldset,
+      "aria-label": "Undo and redo",
       children: [
-        jsxRuntimeExports.jsxs("div", {
-          className: styles$o.groupHeader,
-          children: [
-            props.onToggleVisibility ? jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
-              visible: Boolean(props.allVisible),
-              title: visLabel,
-              ariaLabel: visLabel,
-              blocked: props.showAllBlocked,
-              onClick: props.onToggleVisibility
-            }) : null,
-            jsxRuntimeExports.jsx("div", {
-              className: styles$o.groupLabel,
-              children: props.name
-            }),
-            props.onNameFilterChange ? jsxRuntimeExports.jsx("input", {
-              className: styles$o.channelFilter,
-              type: "text",
-              value: props.nameFilter ?? "",
-              placeholder: "Search...",
-              autoComplete: "off",
-              autoCorrect: "off",
-              autoCapitalize: "off",
-              spellCheck: false,
-              "aria-label": "Filter channels by name",
-              onChange: (e2) => {
-                var _a2;
-                return (_a2 = props.onNameFilterChange) == null ? void 0 : _a2.call(props, e2.target.value);
-              }
-            }) : null
-          ]
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          onClick: () => documentUndo(),
+          disabled: !canUndo,
+          title: "Undo",
+          "aria-label": "Undo",
+          children: jsxRuntimeExports.jsx(SvgUndo, {
+            "aria-hidden": true
+          })
         }),
-        filtering && props.chips.length === 0 ? jsxRuntimeExports.jsx("div", {
-          className: styles$o.filterEmpty,
-          children: "No matching channels"
-        }) : jsxRuntimeExports.jsx(ChipGrid, {
-          chips: props.chips,
-          openChip: props.openChip,
-          shownIds: props.shownIds,
-          blockedIds: props.blockedIds,
-          onChip: props.onChip,
-          onOpenEditor: props.onOpenEditor,
-          onDismiss: props.onDismiss
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          onClick: () => documentRedo(),
+          disabled: !canRedo,
+          title: "Redo",
+          "aria-label": "Redo",
+          children: jsxRuntimeExports.jsx(SvgRedo, {
+            "aria-hidden": true
+          })
         })
       ]
     });
   }
-  function ImageChannelOverviewCard(props) {
-    var _a2;
-    const { image: image2 } = props;
-    const channelGroups = useDocumentStore((s2) => s2.channelGroups);
-    const images = useDocumentStore((s2) => s2.images);
-    const stackVisibilities = useAppStore((s2) => s2.channelVisibilities);
-    const groupRowVisibilities = useAppStore((s2) => s2.channelGroupRowVisibilities);
-    const setChannelVisibilities = useAppStore((s2) => s2.setChannelVisibilities);
-    const setChannelGroupRowVisibilities = useAppStore((s2) => s2.setChannelGroupRowVisibilities);
-    const activeChannelGroupId = useAppStore((s2) => s2.activeChannelGroupId);
-    const channelRendering = useAppStore((s2) => s2.channelRendering);
-    const nav = useAuthorChannelNav();
-    const [openKey, setOpenKey] = reactExports.useState(void 0);
-    const [channelNameFilter, setChannelNameFilter] = reactExports.useState("");
-    const allSourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
-      images
-    ]);
-    const filledStackVis = reactExports.useMemo(() => applyStackVisibilities(allSourceChannels, stackVisibilities, visibilityKindForMap(stackVisibilities)), [
-      allSourceChannels,
-      stackVisibilities
-    ]);
-    const filledGroupVis = reactExports.useMemo(() => applyGroupRowVisibilities(channelGroups, groupRowVisibilities, visibilityKindForMap(groupRowVisibilities)), [
-      channelGroups,
-      groupRowVisibilities
-    ]);
-    const model = reactExports.useMemo(() => buildImageChannelOverview({
-      image: image2,
-      channelGroups,
-      allSourceChannels,
-      stackVisibilities: filledStackVis,
-      groupRowVisibilities: filledGroupVis,
-      activeChannelGroupId,
-      channelRendering
-    }), [
-      image2,
-      channelGroups,
-      allSourceChannels,
-      filledStackVis,
-      filledGroupVis,
-      activeChannelGroupId,
-      channelRendering
-    ]);
-    const channelSearch = model.allChannels.length > 1;
-    const filteredAllChannels = reactExports.useMemo(() => channelSearch ? model.allChannels.filter((chip2) => channelNameMatchesQuery(chip2.name, channelNameFilter)) : model.allChannels, [
-      model.allChannels,
-      channelNameFilter,
-      channelSearch
-    ]);
-    const rgbDisplay = isRgbDisplayImage(image2);
-    const rgbChannels = flattenImageChannelsInDocumentOrder([
-      image2
-    ]);
-    const showAllChannelsStrip = model.allChannels.length > 0;
-    const overviewChips = [
-      ...model.groups.flatMap((g2) => g2.chips),
-      ...model.allChannels
-    ];
-    const maskIds = new Set(image2.channels.filter(isMaskChannel).map((c2) => c2.id));
-    const defaultMaskKey = ((_a2 = overviewChips.find((c2) => maskIds.has(c2.sourceId))) == null ? void 0 : _a2.key) ?? null;
-    const resolvedOpenKey = openKey === void 0 ? defaultMaskKey : openKey;
-    const openChip = resolvedOpenKey == null ? null : overviewChips.find((c2) => c2.key === resolvedOpenKey) ?? null;
-    const onOpenEditor = (chip2) => {
-      setOpenKey(resolvedOpenKey === chip2.key ? null : chip2.key);
-    };
-    const dismissEditor = reactExports.useCallback(() => setOpenKey(null), []);
-    const capVis = {
-      channels: allSourceChannels,
-      activeGroup: channelGroups.find((g2) => g2.id === activeChannelGroupId),
-      channelGroups,
-      stackVisibilities: filledStackVis,
-      groupRowVisibilities: filledGroupVis
-    };
-    const shownIds = vivShownIntensitySourceIds(capVis);
-    for (const chip2 of model.allChannels) {
-      if (maskIds.has(chip2.sourceId) && chip2.visible) shownIds.add(chip2.sourceId);
-    }
-    const atCap = vivIntensityLayerCount(image2.id, capVis) >= MAX_VIV_INTENSITY_CHANNELS;
-    const fits = (next2) => !vivIntensityCapExceeded(image2.id, {
-      ...capVis,
-      ...next2
+  const SvgMenu = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 14 14",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M2,2.5h10v1H2v-1ZM2,6.5h10v1H2v-1ZM2,10.5h10v1H2v-1Z"
+  }));
+  const menuWrap = "_menuWrap_doy1a_1";
+  const exportChoice = "_exportChoice_doy1a_9";
+  const styles$p = {
+    menuWrap,
+    exportChoice
+  };
+  function downloadStoryJsonExport(data2, filename2 = "document.json") {
+    const clone2 = JSON.parse(JSON.stringify(data2));
+    const doc = validateDocumentData(clone2);
+    const blob = new Blob([
+      JSON.stringify(doc, null, 2)
+    ], {
+      type: "application/json"
     });
-    const applyRgbUnit = (visible, groupId) => {
-      const next2 = visibilitiesForRgbUnit({
-        rgbChannels,
-        channelGroups,
-        groupRowVisibilities: filledGroupVis,
-        stackVisibilities: filledStackVis,
-        visible,
-        groupId
-      });
-      if (visible && !fits({
-        stackVisibilities: next2.channelVisibilities,
-        groupRowVisibilities: next2.channelGroupRowVisibilities
-      })) {
-        return;
-      }
-      setChannelGroupRowVisibilities(next2.channelGroupRowVisibilities);
-      setChannelVisibilities(next2.channelVisibilities);
+    const url = URL.createObjectURL(blob);
+    const a2 = document.createElement("a");
+    a2.href = url;
+    a2.download = filename2;
+    a2.click();
+    URL.revokeObjectURL(url);
+  }
+  function StoryAuthorOverflowMenu(props) {
+    const { onReturnToLibrary, onExport } = props;
+    const [open2, setOpen] = reactExports.useState(false);
+    const [exportChoice2, setExportChoice] = reactExports.useState(false);
+    const wrapRef = reactExports.useRef(null);
+    const waypointsOk = useDocumentStore((s2) => s2.waypoints.length > 0);
+    const close = () => {
+      setOpen(false);
+      setExportChoice(false);
     };
-    const onGroupChip = (chip2) => {
-      var _a3;
-      if (!chip2.groupRowId) return;
-      if (rgbDisplay) {
-        applyRgbUnit(!chip2.visible, chip2.groupId ?? void 0);
-        return;
-      }
-      const vis = filledGroupVis;
-      if (chip2.visible) {
-        setChannelGroupRowVisibilities({
-          ...vis,
-          [chip2.groupRowId]: false
-        });
-        return;
-      }
-      const next2 = withGroupRowVisible(vis, channelGroups, chip2.groupRowId, true);
-      if (!fits({
-        groupRowVisibilities: next2
-      })) return;
-      setChannelGroupRowVisibilities(next2);
-      void ((_a3 = nav == null ? void 0 : nav.ensureChannelHistograms) == null ? void 0 : _a3.call(nav, [
-        chip2.sourceId
-      ]).catch(() => void 0));
-    };
-    const onAllChannelsChip = (chip2) => {
-      var _a3, _b2;
-      if (rgbDisplay) {
-        applyRgbUnit(!chip2.visible);
-        return;
-      }
-      if (chip2.groupRowId) {
-        const vis2 = filledGroupVis;
-        const nextOn = !chip2.visible;
-        const next2 = nextOn ? withGroupRowVisible(vis2, channelGroups, chip2.groupRowId, true) : {
-          ...vis2
-        };
-        if (!nextOn) {
-          for (const g2 of channelGroups) {
-            for (const gc2 of g2.channels) {
-              if (gc2.channelId === chip2.sourceId) next2[gc2.id] = false;
-            }
-          }
-        }
-        if (nextOn && !fits({
-          groupRowVisibilities: next2
-        })) return;
-        setChannelGroupRowVisibilities(next2);
-        if (nextOn) {
-          void ((_a3 = nav == null ? void 0 : nav.ensureChannelHistograms) == null ? void 0 : _a3.call(nav, [
-            chip2.sourceId
-          ]).catch(() => void 0));
-        }
-        return;
-      }
-      const vis = filledStackVis;
-      const turningOn = !isStackVisible(vis, chip2.sourceId);
-      const nextStack = {
-        ...vis,
-        [chip2.sourceId]: turningOn
-      };
-      if (turningOn && !fits({
-        stackVisibilities: nextStack
-      })) return;
-      if (turningOn && !chip2.hex) {
-        assignUngroupedStackSeedColor(chip2.sourceId);
-        void optimizeUngroupedStackChannel(chip2.sourceId);
-      }
-      setChannelVisibilities(nextStack);
-      if (!turningOn) return;
-      void ((_b2 = nav == null ? void 0 : nav.ensureChannelHistograms) == null ? void 0 : _b2.call(nav, [
-        chip2.sourceId
-      ]).catch(() => void 0));
-    };
-    const blockedIds = /* @__PURE__ */ new Set();
-    if (atCap) {
-      for (const chip2 of overviewChips) {
-        if (!chip2.visible && !shownIds.has(chip2.sourceId)) {
-          blockedIds.add(chip2.sourceId);
-        }
-      }
-    }
-    if (image2.channels.length === 0) return null;
+    useClickOutside(open2, close, [
+      wrapRef
+    ]);
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$o.root,
+      className: styles$p.menuWrap,
+      ref: wrapRef,
       children: [
-        model.groups.map((group2) => {
-          const rgbUnit = rgbDisplay && group2.chips[0] ? [
-            heUnitChip(group2.chips[0], `g:${group2.id}:rgb`, group2.allVisible)
-          ] : group2.chips;
-          const docGroup = channelGroups.find((g2) => g2.id === group2.id);
-          const showAllNext = {
-            ...filledGroupVis
-          };
-          if (docGroup) {
-            for (const gc2 of docGroup.channels) showAllNext[gc2.id] = true;
-          }
-          const showAllBlocked = !group2.allVisible && !rgbDisplay && docGroup != null && !fits({
-            groupRowVisibilities: showAllNext
-          });
-          return jsxRuntimeExports.jsx(GroupStrip, {
-            name: group2.name,
-            chips: rgbUnit,
-            openChip,
-            shownIds,
-            blockedIds,
-            allVisible: group2.allVisible,
-            showAllBlocked,
-            onChip: onGroupChip,
-            onOpenEditor,
-            onDismiss: dismissEditor,
-            onToggleVisibility: () => {
-              if (rgbDisplay) {
-                applyRgbUnit(!group2.allVisible, group2.id);
-                return;
-              }
-              const next2 = {
-                ...filledGroupVis
-              };
-              for (const chip2 of group2.chips) {
-                if (chip2.groupRowId) next2[chip2.groupRowId] = !group2.allVisible;
-              }
-              if (!group2.allVisible && !fits({
-                groupRowVisibilities: next2
-              })) {
-                return;
-              }
-              setChannelGroupRowVisibilities(next2);
-            }
-          }, group2.id);
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          title: "Menu",
+          "aria-label": "Menu",
+          "aria-expanded": open2,
+          "aria-haspopup": "menu",
+          onClick: (e2) => {
+            e2.stopPropagation();
+            setExportChoice(false);
+            setOpen((v2) => !v2);
+          },
+          children: jsxRuntimeExports.jsx(SvgMenu, {
+            "aria-hidden": true
+          })
         }),
-        showAllChannelsStrip ? jsxRuntimeExports.jsx(GroupStrip, {
-          name: "All channels",
-          chips: rgbDisplay && filteredAllChannels[0] ? [
-            heUnitChip(filteredAllChannels[0], "e:rgb", filteredAllChannels.every((c2) => c2.visible))
-          ] : filteredAllChannels,
-          openChip,
-          shownIds,
-          blockedIds,
-          onChip: onAllChannelsChip,
-          onOpenEditor,
-          onDismiss: dismissEditor,
-          nameFilter: channelNameFilter,
-          onNameFilterChange: channelSearch ? setChannelNameFilter : void 0
+        open2 ? jsxRuntimeExports.jsxs("div", {
+          className: minervaTheme.menu,
+          role: "menu",
+          children: [
+            jsxRuntimeExports.jsx("button", {
+              type: "button",
+              role: "menuitem",
+              className: minervaTheme.menuItem,
+              onClick: (e2) => {
+                e2.stopPropagation();
+                close();
+                onReturnToLibrary();
+              },
+              children: "Back to library"
+            }),
+            jsxRuntimeExports.jsx("button", {
+              type: "button",
+              role: "menuitem",
+              className: minervaTheme.menuItem,
+              disabled: !waypointsOk,
+              "aria-expanded": exportChoice2,
+              onClick: (e2) => {
+                e2.stopPropagation();
+                if (!waypointsOk) return;
+                setExportChoice((v2) => !v2);
+              },
+              children: "Export story"
+            }),
+            exportChoice2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+              children: [
+                jsxRuntimeExports.jsx("button", {
+                  type: "button",
+                  role: "menuitem",
+                  className: `${minervaTheme.menuItem} ${styles$p.exportChoice}`,
+                  onClick: (e2) => {
+                    e2.stopPropagation();
+                    close();
+                    onExport();
+                  },
+                  children: "Full export"
+                }),
+                jsxRuntimeExports.jsx("button", {
+                  type: "button",
+                  role: "menuitem",
+                  className: `${minervaTheme.menuItem} ${styles$p.exportChoice}`,
+                  onClick: (e2) => {
+                    e2.stopPropagation();
+                    close();
+                    downloadStoryJsonExport(useDocumentStore.getState().toDocumentData());
+                  },
+                  children: "Save config JSON"
+                })
+              ]
+            }) : null
+          ]
+        }) : null
+      ]
+    });
+  }
+  const SvgPlay = (props) => reactExports.createElement("svg", {
+    width: "1em",
+    height: "1em",
+    viewBox: "0 0 16 16",
+    fill: "currentColor",
+    xmlns: "http://www.w3.org/2000/svg",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M4 2.5v11L13 8 4 2.5z"
+  }));
+  const volume = "_volume_drqkm_1";
+  const spine = "_spine_drqkm_9";
+  const styles$o = {
+    volume,
+    spine
+  };
+  const SPINE_CLOTH = [
+    1,
+    4,
+    5
+  ];
+  const SPINE_HEIGHTS = [
+    0.72,
+    1,
+    0.86
+  ];
+  function StorySpines() {
+    return jsxRuntimeExports.jsx("span", {
+      className: styles$o.volume,
+      "aria-hidden": true,
+      children: SPINE_HEIGHTS.map((frac, i2) => jsxRuntimeExports.jsx("span", {
+        className: styles$o.spine,
+        style: {
+          height: `${frac * 100}%`,
+          background: `var(--cloth-${SPINE_CLOTH[i2]})`
+        }
+      }, frac))
+    });
+  }
+  const banner = "_banner_1juq2_1";
+  const leading = "_leading_1juq2_8";
+  const play = "_play_1juq2_25";
+  const wordmark = "_wordmark_1juq2_30";
+  const titleFieldWrap = "_titleFieldWrap_1juq2_41";
+  const titleDisplay = "_titleDisplay_1juq2_52";
+  const titleInput = "_titleInput_1juq2_53";
+  const titlePlaceholder = "_titlePlaceholder_1juq2_67";
+  const styles$n = {
+    banner,
+    leading,
+    play,
+    wordmark,
+    titleFieldWrap,
+    titleDisplay,
+    titleInput,
+    titlePlaceholder
+  };
+  function StoryTitleBar(props) {
+    const { onReturnToLibrary, onExport, onEnterPlaybackPreview, playbackPreviewDisabled } = props;
+    const titleText = useDocumentStore((s2) => s2.metadata.title ?? "");
+    const setMetadata = useDocumentStore((s2) => s2.setMetadata);
+    const fieldId = reactExports.useId();
+    const inputRef = reactExports.useRef(null);
+    const [editing, setEditing] = reactExports.useState(false);
+    const [draftTitle, setDraftTitle] = reactExports.useState("");
+    reactExports.useEffect(() => {
+      if (!editing) return;
+      const el2 = inputRef.current;
+      if (!el2) return;
+      el2.focus();
+      const n2 = el2.value.length;
+      el2.setSelectionRange(n2, n2);
+    }, [
+      editing
+    ]);
+    return jsxRuntimeExports.jsxs("section", {
+      className: `${minervaTheme.bar} ${styles$n.banner}`,
+      "aria-label": "Story title",
+      children: [
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$n.leading,
+          children: [
+            onExport ? jsxRuntimeExports.jsx(StoryAuthorOverflowMenu, {
+              onReturnToLibrary,
+              onExport
+            }) : null,
+            jsxRuntimeExports.jsx("span", {
+              className: `${minervaTheme.wordmark} ${styles$n.wordmark}`,
+              children: "Minerva"
+            }),
+            jsxRuntimeExports.jsx(DocumentUndoControls, {})
+          ]
+        }),
+        jsxRuntimeExports.jsxs("label", {
+          className: styles$n.titleFieldWrap,
+          htmlFor: editing ? fieldId : void 0,
+          children: [
+            jsxRuntimeExports.jsx(StorySpines, {}),
+            editing ? jsxRuntimeExports.jsx("input", {
+              ref: inputRef,
+              id: fieldId,
+              className: `${minervaTheme.field} ${styles$n.titleInput}`,
+              type: "text",
+              value: draftTitle,
+              placeholder: UNTITLED_STORY,
+              "aria-label": "Story title",
+              onChange: (e2) => setDraftTitle(e2.target.value),
+              onBlur: (e2) => {
+                setEditing(false);
+                const trimmed = e2.target.value.trim();
+                if (trimmed !== titleText) {
+                  setMetadata({
+                    title: trimmed
+                  });
+                }
+                void (async () => {
+                  const s2 = useDocumentStore.getState();
+                  const id2 = s2.activeStoryId;
+                  if (!id2) return;
+                  await saveStoryDocument(id2, s2.toDocumentData());
+                })();
+              },
+              autoComplete: "off",
+              spellCheck: false
+            }) : jsxRuntimeExports.jsx("button", {
+              type: "button",
+              className: `${minervaTheme.field} ${styles$n.titleDisplay}`,
+              "aria-label": "Story title",
+              onClick: () => {
+                setDraftTitle(titleText);
+                setEditing(true);
+              },
+              children: titleText.trim() ? titleText : jsxRuntimeExports.jsx("span", {
+                className: styles$n.titlePlaceholder,
+                children: UNTITLED_STORY
+              })
+            })
+          ]
+        }),
+        onEnterPlaybackPreview ? jsxRuntimeExports.jsx(PanelIconButton, {
+          className: styles$n.play,
+          onClick: onEnterPlaybackPreview,
+          disabled: playbackPreviewDisabled,
+          title: "Preview story",
+          "aria-label": "Preview story",
+          children: jsxRuntimeExports.jsx(SvgPlay, {
+            "aria-hidden": true
+          })
         }) : null
       ]
     });
@@ -100373,11 +100912,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   const fill_window = (s2) => {
     const _w_size = s2.w_size;
-    let n2, more, str2;
+    let n2, more2, str2;
     do {
-      more = s2.window_size - s2.lookahead - s2.strstart;
+      more2 = s2.window_size - s2.lookahead - s2.strstart;
       if (s2.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
-        s2.window.set(s2.window.subarray(_w_size, _w_size + _w_size - more), 0);
+        s2.window.set(s2.window.subarray(_w_size, _w_size + _w_size - more2), 0);
         s2.match_start -= _w_size;
         s2.strstart -= _w_size;
         s2.block_start -= _w_size;
@@ -100385,12 +100924,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           s2.insert = s2.strstart;
         }
         slide_hash(s2);
-        more += _w_size;
+        more2 += _w_size;
       }
       if (s2.strm.avail_in === 0) {
         break;
       }
-      n2 = read_buf(s2.strm, s2.window, s2.strstart + s2.lookahead, more);
+      n2 = read_buf(s2.strm, s2.window, s2.strstart + s2.lookahead, more2);
       s2.lookahead += n2;
       if (s2.lookahead + s2.insert >= MIN_MATCH) {
         str2 = s2.strstart - s2.insert;
@@ -102005,7 +102544,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let incr;
     let fill;
     let low;
-    let mask2;
+    let mask;
     let next2;
     let base2 = null;
     let match;
@@ -102082,7 +102621,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     drop = 0;
     low = -1;
     used = 1 << root2;
-    mask2 = used - 1;
+    mask = used - 1;
     if (type === LENS$1 && used > ENOUGH_LENS$1 || type === DISTS$1 && used > ENOUGH_DISTS$1) {
       return 1;
     }
@@ -102122,7 +102661,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         len2 = lens2[lens_index + work[sym]];
       }
-      if (len2 > root2 && (huff & mask2) !== low) {
+      if (len2 > root2 && (huff & mask) !== low) {
         if (drop === 0) {
           drop = root2;
         }
@@ -102141,7 +102680,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         if (type === LENS$1 && used > ENOUGH_LENS$1 || type === DISTS$1 && used > ENOUGH_DISTS$1) {
           return 1;
         }
-        low = huff & mask2;
+        low = huff & mask;
         table2[low] = root2 << 24 | curr << 16 | next2 - table_index | 0;
       }
     }
@@ -103891,7 +104430,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "more",
-        value: function more(length2) {
+        value: function more2(length2) {
           if (this.offset + length2 > this.endOffset) {
             throw new Error("Request more than currently allocated buffer");
           }
@@ -170115,7 +170654,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function csvRows(text2) {
     let body2 = text2;
     if (body2.charCodeAt(0) === 65279) body2 = body2.slice(1);
-    return body2.split(/\r?\n/).map((line) => parseCsvLine(line)).filter((cells2) => cells2.some((cell) => cell.length > 0));
+    return body2.split(/\r?\n/).map((line2) => parseCsvLine(line2)).filter((cells2) => cells2.some((cell2) => cell2.length > 0));
   }
   function guessMarkerName(headers) {
     if (headers.length === 0 || /^\d+$/.test(headers[0] ?? "")) return null;
@@ -170332,11 +170871,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     try {
       root2 = JSON.parse(json2);
     } catch {
-      throw new Error("The file is not valid JSON.");
+      throw new Error("Couldn't read the file as JSON.");
     }
     const list2 = features(root2);
     if (list2.length === 0) {
-      throw new Error("The file has no GeoJSON features.");
+      throw new Error("Couldn't find any GeoJSON features in the file.");
     }
     const rois = [];
     list2.forEach((feature, i2) => {
@@ -170632,13 +171171,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function parseOmeXmlStringToRois(xml2) {
     var _a2;
     if (typeof DOMParser === "undefined") {
-      throw new Error("XML parsing is not available in this environment.");
+      throw new Error("Couldn't parse XML in this browser.");
     }
     const parser2 = new DOMParser();
     const doc = parser2.parseFromString(xml2, "application/xml");
     const perr = doc.getElementsByTagName("parsererror")[0];
     if ((_a2 = perr == null ? void 0 : perr.textContent) == null ? void 0 : _a2.trim()) {
-      throw new Error("The file is not well-formed XML.");
+      throw new Error("Couldn't read the file as XML.");
     }
     const roiEls = collectRoiElements(doc);
     const rois = [];
@@ -171000,8 +171539,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (name2) return name2;
     const desc = (_b2 = roi.Description) == null ? void 0 : _b2.trim();
     if (desc) {
-      const line = ((_c2 = desc.split(/\r?\n/)[0]) == null ? void 0 : _c2.trim()) ?? "";
-      if (line) return line.length > 120 ? `${line.slice(0, 117)}\u2026` : line;
+      const line2 = ((_c2 = desc.split(/\r?\n/)[0]) == null ? void 0 : _c2.trim()) ?? "";
+      if (line2) return line2.length > 120 ? `${line2.slice(0, 117)}\u2026` : line2;
     }
     return null;
   }
@@ -171193,7 +171732,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (rois.length === 0) {
       return {
         success: false,
-        error: "No ROIs with drawable shapes were found in the XML.",
+        error: "Couldn't find any drawable ROIs in the XML.",
         shapeCount: 0
       };
     }
@@ -171242,7 +171781,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (rois.length === 0) {
       return {
         success: false,
-        error: "No features with drawable geometry were found in the GeoJSON.",
+        error: "Couldn't find any drawable features in the GeoJSON.",
         shapeCount: 0
       };
     }
@@ -171254,7 +171793,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (storyShapes.length === 0) {
       return {
         success: false,
-        error: `No valid annotations could be built from the ${format}.`,
+        error: `Couldn't build any annotations from the ${format}.`,
         shapeCount: 0
       };
     }
@@ -171262,7 +171801,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (added === 0 || waypointId === null) {
       return {
         success: false,
-        error: "All annotations from this file are already present (duplicate import skipped).",
+        error: "All annotations in this file were already imported.",
         shapeCount: 0
       };
     }
@@ -171272,22 +171811,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       waypointId
     };
   }
-  function BrowseIcon({ title: title7, size = 14 }) {
-    const label2 = title7 ?? "Browse for image";
-    return jsxRuntimeExports.jsxs("svg", {
-      "aria-hidden": title7 ? void 0 : true,
-      width: size,
-      height: size,
+  function BrowseIcon() {
+    return jsxRuntimeExports.jsx("svg", {
+      "aria-hidden": "true",
+      width: 14,
+      height: 14,
       viewBox: "0 0 24 24",
       fill: "currentColor",
-      children: [
-        jsxRuntimeExports.jsx("title", {
-          children: label2
-        }),
-        jsxRuntimeExports.jsx("path", {
-          d: "M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
-        })
-      ]
+      children: jsxRuntimeExports.jsx("path", {
+        d: "M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+      })
     });
   }
   const FORMAT_OPTIONS = [
@@ -171305,9 +171838,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       type: "button",
       "aria-pressed": selected,
       className: [
-        selected ? styles$q.typeChipActive : null,
-        suggested ? styles$q.typeChipSuggested : null,
-        muted ? styles$q.typeChipMuted : null
+        selected ? styles$t.typeChipActive : null,
+        suggested ? styles$t.typeChipSuggested : null,
+        muted ? styles$t.typeChipMuted : null
       ].filter(Boolean).join(" "),
       onClick,
       children: label2
@@ -171331,6 +171864,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return base2 || null;
   }
   function imageDisplayLabel(im, index2, opts) {
+    var _a2;
+    const given = (_a2 = im.label) == null ? void 0 : _a2.trim();
+    if (given) return given;
     const base2 = im.basename.trim();
     if (base2) return base2;
     const src = im.source;
@@ -171348,16 +171884,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return `Image ${index2 + 1}`;
   }
-  const roleBadgeLabel = (role) => {
-    switch (role) {
-      case "segmentation":
-        return "Mask";
-      case "mixed":
-        return "Mixed roles";
-      default:
-        return null;
-    }
-  };
   function resolveImportRole(selected, pathOrName) {
     const leaf = (pathOrName.split(/[\\/]/).pop() ?? pathOrName).toLowerCase();
     if (/(?:^|[^a-z0-9])(?:masks?|labels?|labelmap|segmentation|segs?)(?:[^a-z0-9]|$)/.test(leaf)) {
@@ -171382,15 +171908,35 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       maxHeight: window.innerHeight - top2 - 8
     };
   }
+  function besidePanel(el2, panelEl) {
+    const at = pointPopupPosition(el2);
+    if (!panelEl) return at;
+    const right = panelEl.getBoundingClientRect().right;
+    return {
+      ...at,
+      left: Math.max(8, right - 328)
+    };
+  }
   const IDLE_STRIP = {
     draft: "",
     dropError: null,
     urlError: null
   };
   const Upload = (props) => {
-    const { onAllow, onImportStory, importRevision = 0, imageLoaded = false, loadedSource, fileName = "", lastOmeTiffUrl = null, onImportOme, onImportDicomWeb, needsFileAccess = false, onRequestFileAccess, missingHandleKeys = [], loadedImageIds, onLocateImage, needsStoryRootReconnect = false, onReconnectStoryRoot, onRemoveImage, onReplaceImage, row: row2 = false, disabled: disabled2 = false } = props;
+    const { onAllow, onImportStory, importRevision = 0, imageLoaded = false, loadedSource, fileName = "", lastOmeTiffUrl = null, onImportOme, onImportDicomWeb, needsFileAccess = false, onRequestFileAccess, missingHandleKeys = [], loadedImageIds, onLocateImage, needsStoryRootReconnect = false, onReconnectStoryRoot, onRemoveImage, onReplaceImage, row: row2 = false, disabled: disabled2 = false, renderImageBody, renderImageHeaderExtra, dockAfter, bodyBefore, split = {
+      dock: true,
+      body: true
+    }, picking: picking2 = false, bodyClassName } = props;
     const [pointTarget, setPointTarget] = reactExports.useState(null);
+    const [addAt, setAddAt] = reactExports.useState(null);
+    const toggleAdd = (el2) => {
+      setPointTarget(null);
+      setAddAt(addAt ? null : besidePanel(el2, el2.closest(`.${panel$2.authorPanel}`)));
+      setUrlDraft("");
+      setImportError(null);
+    };
     const togglePoint = (imageId, mode, el2) => {
+      setAddAt(null);
       setPointTarget((pointTarget == null ? void 0 : pointTarget.imageId) === imageId && pointTarget.mode === mode ? null : {
         imageId,
         mode,
@@ -171400,26 +171946,46 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setImportError(null);
     };
     const images = useDocumentStore((s2) => s2.images);
+    const [renamingImageId, setRenamingImageId] = reactExports.useState(null);
+    const renameImage = (imageId, value, shown) => {
+      const doc = useDocumentStore.getState();
+      const label2 = value.trim();
+      const im = doc.images.find((i2) => i2.id === imageId);
+      if (!im || (im.label ?? "") === label2) return;
+      if (!im.label && label2 === shown) return;
+      doc.setImages(doc.images.map((i2) => i2.id === imageId ? {
+        ...i2,
+        label: label2 || void 0
+      } : i2));
+    };
     reactExports.useEffect(() => {
-      if (!pointTarget) return;
-      if (!images.some((im) => im.id === pointTarget.imageId)) {
+      if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
         setPointTarget(null);
         return;
       }
+      if (!pointTarget && !addAt) return;
       const onKey = (e2) => {
-        if (e2.key === "Escape") setPointTarget(null);
+        if (e2.key !== "Escape") return;
+        setPointTarget(null);
+        setAddAt(null);
       };
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
     }, [
       images,
-      pointTarget
+      pointTarget,
+      addAt
     ]);
     const arrangeImageId = useAppStore((s2) => s2.arrangeImageId);
     const setArrangeImageId = useAppStore((s2) => s2.setArrangeImageId);
     const hasImages = images.length > 0 || !!imageLoaded && loadedSource != null;
     const [urlDraft, setUrlDraft] = reactExports.useState("");
     const [pending2, setPending] = reactExports.useState(null);
+    reactExports.useEffect(() => {
+      if (pending2) setAddAt(null);
+    }, [
+      pending2
+    ]);
     const [overlayRole, setOverlayRole] = reactExports.useState("intensity");
     const [overlayFormat, setOverlayFormat] = reactExports.useState("ome-tiff");
     const [detectedRole, setDetectedRole] = reactExports.useState("intensity");
@@ -171731,14 +172297,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (!await findFile({
         handle: handle2
       })) {
-        failDrop("Could not read the selected file.");
+        failDrop("Couldn't read the selected file.");
         return;
       }
       if (kind !== "image") {
         try {
           await importOtherFile(kind, await handle2.getFile());
         } catch (e2) {
-          failDrop(e2 instanceof Error ? e2.message : "Could not read the selected file.");
+          failDrop(e2 instanceof Error ? e2.message : "Couldn't read the selected file.");
         }
         return;
       }
@@ -171803,7 +172369,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       const handle2 = await fileHandleFromDataTransferItem(items[0]);
       if (!handle2) {
-        failDrop("Could not read the dropped file.");
+        failDrop("Couldn't read the dropped file.");
         return;
       }
       await acceptLocalHandle(handle2);
@@ -171891,16 +172457,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       lastOmeTiffUrl
     };
     const renderImageCard = (im, index2) => {
-      var _a2, _b2, _c2, _d, _e, _f;
+      var _a2, _b2, _c2, _d, _e, _f, _g2;
       const title7 = imageDisplayLabel(im, index2, labelOpts);
-      const role = roleBadgeLabel(resolveImageContentRole({
-        contentRole: im.contentRole,
-        channels: im.channels ?? []
-      }));
-      const metaParts = [
-        role,
-        formatDims(im.sizeX, im.sizeY, im.sizeC ?? im.channels.length)
-      ].filter(Boolean);
       const localKey = ((_a2 = im.source) == null ? void 0 : _a2.kind) === "local" ? im.source.handleKey : void 0;
       const needsReselect = !!localKey && missingHandleKeys.includes(localKey) && !!onLocateImage;
       const unloaded = !(loadedImageIds == null ? void 0 : loadedImageIds.has(im.id));
@@ -171908,130 +172466,125 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const needsPermission = needsFileAccess && !!onRequestFileAccess && (((_c2 = im.source) == null ? void 0 : _c2.kind) === "local" ? !needsReselect && unloaded : relativeUnloaded);
       const needsLocateFile = !!onLocateImage && relativeUnloaded && !needsPermission;
       const needsStoryDir = needsStoryRootReconnect && !!onReconnectStoryRoot && ((_d = im.source) == null ? void 0 : _d.kind) === "jpeg" && jpegSourceNeedsLocalRoot(im.source.url);
-      const showAccessOverlay = needsReselect || needsLocateFile || needsPermission || needsStoryDir;
-      const fileReference = showAccessOverlay ? sourceFileReference(im) : null;
+      const showAccessRow = needsReselect || needsLocateFile || needsPermission || needsStoryDir;
+      const fileReference = showAccessRow ? sourceFileReference(im) : null;
       const pointing = (pointTarget == null ? void 0 : pointTarget.imageId) === im.id ? pointTarget.mode : null;
-      return jsxRuntimeExports.jsxs("article", {
-        className: styles$q.imageCard,
-        children: [
-          jsxRuntimeExports.jsxs("div", {
-            className: styles$q.imageCardHeader,
-            children: [
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$q.imageCardText,
-                children: [
-                  jsxRuntimeExports.jsx("div", {
-                    className: styles$q.imageCardTitle,
-                    title: title7,
-                    children: title7
-                  }),
-                  jsxRuntimeExports.jsx("div", {
-                    className: styles$q.imageCardMeta,
-                    children: metaParts.join(" \xB7 ")
+      const removeImage = () => {
+        if (!window.confirm(`Delete \u201C${title7}\u201D? Its channels are also removed from any channel groups.`)) return;
+        void (onRemoveImage == null ? void 0 : onRemoveImage(im.id));
+      };
+      const deleteButton = (className2) => onRemoveImage ? jsxRuntimeExports.jsx(PanelIconButton, {
+        className: className2,
+        title: `Delete ${title7}`,
+        "aria-label": `Delete ${title7}`,
+        onClick: removeImage,
+        children: jsxRuntimeExports.jsx(TrashIcon, {
+          size: 14
+        })
+      }) : null;
+      return jsxRuntimeExports.jsx("article", {
+        className: `${styles$t.imageCard} ${styles$t.imageCardRow}`,
+        children: showAccessRow ? jsxRuntimeExports.jsxs("div", {
+          className: styles$t.fileAccessRow,
+          children: [
+            fileReference ? jsxRuntimeExports.jsx("div", {
+              className: styles$t.fileAccessName,
+              title: fileReference,
+              children: fileReference
+            }) : null,
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              type: "button",
+              className: styles$t.fileAccessAction,
+              active: pointing === "locate",
+              "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
+              onClick: (e2) => {
+                if (needsStoryDir) void (onReconnectStoryRoot == null ? void 0 : onReconnectStoryRoot());
+                else if (needsReselect || needsLocateFile) {
+                  togglePoint(im.id, "locate", e2.currentTarget);
+                } else void (onRequestFileAccess == null ? void 0 : onRequestFileAccess());
+              },
+              children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
+            }),
+            deleteButton(styles$t.fileAccessAction)
+          ]
+        }) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+          children: [
+            jsxRuntimeExports.jsxs("div", {
+              className: styles$t.imageCardHeader,
+              children: [
+                jsxRuntimeExports.jsx("div", {
+                  className: styles$t.imageCardTextCompact,
+                  children: renamingImageId === im.id ? jsxRuntimeExports.jsx("input", {
+                    autoFocus: true,
+                    className: styles$t.imageCardRename,
+                    defaultValue: ((_e = im.label) == null ? void 0 : _e.trim()) || title7,
+                    "aria-label": "Image name",
+                    onFocus: (e2) => e2.currentTarget.select(),
+                    onBlur: (e2) => {
+                      renameImage(im.id, e2.currentTarget.value, title7);
+                      setRenamingImageId(null);
+                    },
+                    onKeyDown: (e2) => {
+                      var _a3;
+                      if (e2.key === "Escape") {
+                        e2.currentTarget.value = ((_a3 = im.label) == null ? void 0 : _a3.trim()) || title7;
+                      }
+                      if (e2.key === "Enter" || e2.key === "Escape") {
+                        e2.currentTarget.blur();
+                      }
+                    }
+                  }) : jsxRuntimeExports.jsx(ScrollName, {
+                    name: title7,
+                    className: styles$t.imageCardTitleCompact,
+                    onRename: picking2 ? void 0 : () => setRenamingImageId(im.id)
                   })
-                ]
-              }),
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$q.imageCardActions,
-                children: [
-                  jsxRuntimeExports.jsx(PanelIconButton, {
-                    title: "Arrange",
-                    "aria-label": `Arrange ${title7}`,
-                    "aria-pressed": arrangeImageId === im.id,
-                    active: arrangeImageId === im.id,
-                    onClick: () => setArrangeImageId(arrangeImageId === im.id ? null : im.id),
-                    children: jsxRuntimeExports.jsx(SvgMove, {
-                      "aria-hidden": true
-                    })
-                  }),
-                  onReplaceImage && ((_e = im.source) == null ? void 0 : _e.kind) !== "jpeg" && ((_f = im.source) == null ? void 0 : _f.kind) !== "dicomWeb" ? jsxRuntimeExports.jsx(PanelIconButton, {
-                    title: `Browse for an image to replace ${title7}`,
-                    "aria-label": `Browse for an image to replace ${title7}`,
-                    "aria-pressed": pointing === "replace",
-                    active: pointing === "replace",
-                    onClick: (e2) => togglePoint(im.id, "replace", e2.currentTarget),
-                    children: jsxRuntimeExports.jsx(BrowseIcon, {
-                      title: "Browse for image",
-                      size: 14
-                    })
-                  }) : null,
-                  onRemoveImage ? jsxRuntimeExports.jsx(PanelIconButton, {
-                    title: `Delete ${title7}`,
-                    "aria-label": `Delete ${title7}`,
-                    onClick: () => void onRemoveImage(im.id),
-                    children: jsxRuntimeExports.jsx(TrashIcon, {
-                      title: "Delete",
-                      size: 14
-                    })
-                  }) : null
-                ]
-              })
-            ]
-          }),
-          jsxRuntimeExports.jsx(OpacitySlider, {
-            className: styles$q.imageOpacity,
-            value: clampImageOpacity(im.opacity),
-            ariaLabel: title7,
-            onPreview: (opacity) => {
-              var _a3;
-              const app = useAppStore.getState();
-              if (opacity !== null) {
-                app.setImageOpacityPreview({
-                  imageId: im.id,
-                  opacity
-                });
-              } else if (((_a3 = app.imageOpacityPreview) == null ? void 0 : _a3.imageId) === im.id) {
-                app.setImageOpacityPreview(null);
-              }
-            },
-            onCommit: (opacity) => {
-              const doc = useDocumentStore.getState();
-              doc.setImages(setImageOpacity(doc.images, im.id, opacity));
-            }
-          }),
-          jsxRuntimeExports.jsx(ImageChannelOverviewCard, {
-            image: im
-          }),
-          showAccessOverlay ? jsxRuntimeExports.jsxs("div", {
-            className: styles$q.fileAccessOverlay,
-            children: [
-              fileReference ? jsxRuntimeExports.jsx("div", {
-                className: styles$q.fileAccessName,
-                title: fileReference,
-                children: fileReference
-              }) : null,
-              jsxRuntimeExports.jsx(PanelActionButton, {
-                type: "button",
-                className: styles$q.fileAccessAction,
-                active: pointing === "locate",
-                "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
-                onClick: (e2) => {
-                  if (needsStoryDir) void (onReconnectStoryRoot == null ? void 0 : onReconnectStoryRoot());
-                  else if (needsReselect || needsLocateFile) {
-                    togglePoint(im.id, "locate", e2.currentTarget);
-                  } else void (onRequestFileAccess == null ? void 0 : onRequestFileAccess());
-                },
-                children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
-              })
-            ]
-          }) : null
-        ]
+                }),
+                renderImageHeaderExtra == null ? void 0 : renderImageHeaderExtra(im),
+                picking2 ? null : jsxRuntimeExports.jsxs("div", {
+                  className: styles$t.imageCardActions,
+                  children: [
+                    jsxRuntimeExports.jsx(PanelIconButton, {
+                      title: "Arrange",
+                      "aria-label": `Arrange ${title7}`,
+                      "aria-pressed": arrangeImageId === im.id,
+                      active: arrangeImageId === im.id,
+                      onClick: () => setArrangeImageId(arrangeImageId === im.id ? null : im.id),
+                      children: jsxRuntimeExports.jsx(SvgMove, {
+                        "aria-hidden": true
+                      })
+                    }),
+                    onReplaceImage && ((_f = im.source) == null ? void 0 : _f.kind) !== "jpeg" && ((_g2 = im.source) == null ? void 0 : _g2.kind) !== "dicomWeb" ? jsxRuntimeExports.jsx(PanelIconButton, {
+                      title: "Replace image",
+                      "aria-label": `Replace ${title7}`,
+                      "aria-pressed": pointing === "replace",
+                      active: pointing === "replace",
+                      onClick: (e2) => togglePoint(im.id, "replace", e2.currentTarget),
+                      children: jsxRuntimeExports.jsx(BrowseIcon, {})
+                    }) : null,
+                    deleteButton()
+                  ]
+                })
+              ]
+            }),
+            renderImageBody == null ? void 0 : renderImageBody(im)
+          ]
+        })
       }, im.id);
     };
     const imageCards = images.length > 0 ? images.map((im, i2) => renderImageCard(im, i2)) : imageLoaded && loadedSource ? [
       jsxRuntimeExports.jsx("article", {
-        className: styles$q.imageCard,
+        className: styles$t.imageCard,
         children: jsxRuntimeExports.jsx("div", {
-          className: styles$q.imageCardHeader,
+          className: styles$t.imageCardHeader,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$q.imageCardText,
+            className: styles$t.imageCardText,
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$q.imageCardTitle,
+                className: styles$t.imageCardTitle,
                 children: loadedSource.label
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$q.imageCardMeta,
+                className: styles$t.imageCardMeta,
                 children: formatDims(loadedSource.width, loadedSource.height, loadedSource.channelCount) ?? "Loading dimensions\u2026"
               })
             ]
@@ -172048,39 +172601,39 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const renderAddStrip = (popup) => {
       const strip2 = popup || !pointTarget ? liveStrip : IDLE_STRIP;
       return jsxRuntimeExports.jsxs("div", {
-        className: popup ? styles$q.addStrip : `${styles$q.addStrip} ${styles$q.addStripRow}`,
+        className: popup ? styles$t.addStrip : `${styles$t.addStrip} ${styles$t.addStripRow}`,
         children: [
           jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$q.dropZone,
+            className: styles$t.dropZone,
             disabled: disabled2,
             "aria-invalid": strip2.dropError ? true : void 0,
             onClick: () => void browseLocal(),
             children: jsxRuntimeExports.jsx("span", {
               className: [
-                styles$q.dropZoneTitle,
-                strip2.dropError ? styles$q.importError : ""
+                styles$t.dropZoneTitle,
+                strip2.dropError ? styles$t.importError : ""
               ].filter(Boolean).join(" "),
               role: strip2.dropError ? "alert" : notice ? "status" : void 0,
-              children: strip2.dropError ?? (popup ? "Drop or Browse Image File" : notice ?? "Drop or Browse File")
+              children: strip2.dropError ?? (popup && pointTarget ? "Drop or browse image file" : notice ?? "Drop or browse file")
             })
           }),
           jsxRuntimeExports.jsx("div", {
-            className: styles$q.orDivider,
+            className: styles$t.orDivider,
             children: jsxRuntimeExports.jsx("span", {
               children: "or"
             })
           }),
           jsxRuntimeExports.jsxs("div", {
-            className: styles$q.urlRow,
+            className: styles$t.urlRow,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$q.urlField,
+                className: styles$t.urlField,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     id: popup ? void 0 : "upload-add-url",
                     type: "url",
-                    className: `${minervaTheme.input} ${styles$q.urlInput}`,
+                    className: `${minervaTheme.input} ${styles$t.urlInput}`,
                     placeholder: "Image URL",
                     "aria-label": "Image URL",
                     "aria-invalid": strip2.urlError ? true : void 0,
@@ -172099,7 +172652,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   strip2.draft.trim() ? jsxRuntimeExports.jsx(PanelActionButton, {
                     type: "button",
-                    className: styles$q.urlAdd,
+                    className: styles$t.urlAdd,
                     disabled: disabled2 || !urlReady,
                     onClick: acceptUrlDraft,
                     children: "Add"
@@ -172107,7 +172660,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               strip2.urlError ? jsxRuntimeExports.jsx("div", {
-                className: styles$q.importError,
+                className: styles$t.importError,
                 role: "alert",
                 children: strip2.urlError
               }) : null
@@ -172122,51 +172675,67 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       overlayBusyLabel = "Loading feature table\u2026";
     }
     const addStrip2 = renderAddStrip(false);
+    const popupAt = pointTarget ?? addAt;
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         dragging ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$q.windowDrop,
+          className: styles$t.windowDrop,
           children: pointTarget ? "Drop image file" : "Drop file"
         }), document.body) : null,
-        pointTarget ? reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+        popupAt ? reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: styles$q.pointBackdrop,
+              className: styles$t.pointBackdrop,
               "aria-label": "Close",
-              onClick: () => setPointTarget(null)
+              onClick: () => {
+                setPointTarget(null);
+                setAddAt(null);
+              }
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$q.pointPopup,
+              className: styles$t.pointPopup,
               style: {
-                top: pointTarget.top,
-                left: pointTarget.left,
-                maxHeight: pointTarget.maxHeight
+                top: popupAt.top,
+                left: popupAt.left,
+                maxHeight: popupAt.maxHeight
               },
               role: "dialog",
-              "aria-label": pointTarget.mode === "locate" ? "Locate image file or URL" : "Replace image with a file or URL",
+              "aria-label": !pointTarget ? "Add image" : pointTarget.mode === "locate" ? "Locate image file or URL" : "Replace image with a file or URL",
               children: renderAddStrip(true)
             })
           ]
         }), document.body) : null,
-        row2 ? addStrip2 : jsxRuntimeExports.jsxs("div", {
-          className: panel$1.authorPanel,
-          children: [
-            jsxRuntimeExports.jsx("div", {
-              className: styles$q.panelDock,
-              children: addStrip2
-            }),
-            jsxRuntimeExports.jsx("div", {
-              className: [
-                panel$1.authorPanelBody,
-                panel$1.thinScrollbar
-              ].join(" "),
-              children: imageCards.length > 0 ? jsxRuntimeExports.jsx("div", {
-                className: styles$q.stack,
-                children: imageCards
-              }) : null
-            })
-          ]
+        row2 ? addStrip2 : jsxRuntimeExports.jsx("div", {
+          className: panel$2.authorPanel,
+          children: jsxRuntimeExports.jsxs("div", {
+            className: styles$t.splitArea,
+            children: [
+              dockAfter != null ? jsxRuntimeExports.jsx("div", {
+                className: `${styles$t.splitTop} ${split.dock ? styles$t.splitGrow : styles$t.splitFixed}`,
+                children: dockAfter
+              }) : null,
+              jsxRuntimeExports.jsxs("div", {
+                className: [
+                  panel$2.authorPanelBody,
+                  panel$2.thinScrollbar,
+                  split.body ? styles$t.splitGrow : styles$t.splitFixed,
+                  bodyClassName
+                ].join(" "),
+                children: [
+                  bodyBefore == null ? void 0 : bodyBefore(toggleAdd),
+                  split.body && imageCards.length > 0 ? jsxRuntimeExports.jsx("div", {
+                    className: `${styles$t.stack} ${styles$t.stackLines}`,
+                    children: imageCards
+                  }) : null,
+                  imageCards.length === 0 ? jsxRuntimeExports.jsx("div", {
+                    className: styles$t.addDock,
+                    children: addStrip2
+                  }) : null
+                ]
+              })
+            ]
+          })
         }),
         pending2 ? jsxRuntimeExports.jsxs(ImportOverlay, {
           title: pendingLabel(pending2),
@@ -172180,11 +172749,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onImport: () => void runImport(),
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$q.typeRow,
+              className: styles$t.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$q.fieldLabel,
-                  children: "Image Type"
+                  className: styles$t.fieldLabel,
+                  children: "Image type"
                 }),
                 jsxRuntimeExports.jsx(FormatChip, {
                   label: "Fluorescence",
@@ -172211,7 +172780,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }
                 }) : null,
                 jsxRuntimeExports.jsx(FormatChip, {
-                  label: "Segmentation Mask",
+                  label: "Segmentation mask",
                   selected: overlayRole === "segmentation",
                   suggested: overlayRole === "segmentation",
                   onClick: () => {
@@ -172224,12 +172793,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             dicomAllowed ? jsxRuntimeExports.jsx("div", {
-              className: styles$q.typeSection,
+              className: styles$t.typeSection,
               children: jsxRuntimeExports.jsxs("div", {
-                className: styles$q.typeRow,
+                className: styles$t.typeRow,
                 children: [
                   jsxRuntimeExports.jsx("span", {
-                    className: styles$q.fieldLabel,
+                    className: styles$t.fieldLabel,
                     children: "Format"
                   }),
                   FORMAT_OPTIONS.map(({ format, label: label2 }) => jsxRuntimeExports.jsx(FormatChip, {
@@ -172246,10 +172815,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             }) : null,
             overlayRole === "segmentation" || overlayRole === "intensity" && !overlayRgbDisplay ? jsxRuntimeExports.jsxs("div", {
-              className: styles$q.typeRow,
+              className: styles$t.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$q.fieldLabel,
+                  className: styles$t.fieldLabel,
                   children: overlayRole === "segmentation" ? "Feature table" : "Markers"
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
@@ -172261,7 +172830,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       setFeatureCsvFile(file);
                     })();
                   },
-                  children: featureCsvFile ? featureCsvFile.name : "Optional CSV\u2026"
+                  children: featureCsvFile ? featureCsvFile.name : "Optional CSV"
                 })
               ]
             }) : null,
@@ -172325,7 +172894,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (dtype === "Uint8" || dtype === "Uint16" || dtype === "Uint32" || dtype === "Int8" || dtype === "Int16" || dtype === "Int32") {
       return dtype;
     }
-    throw new Error(`Mask OME-TIFF export requires integer pixels (got ${dtype})`);
+    throw new Error(`Masks need integer pixel values (got ${dtype}).`);
   }
   function escapeXmlAttr(value) {
     return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -172673,7 +173242,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           sourceImageId: im.id
         };
       } catch (e2) {
-        loaderErrors.push(e2 instanceof Error ? e2.message : `Could not load ${im.basename}`);
+        loaderErrors.push(e2 instanceof Error ? e2.message : `Couldn't load \u201C${im.basename}\u201D.`);
       }
       settle(index2, entry);
     };
@@ -172777,7 +173346,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function fetchStoryDocument(documentUrl) {
     const res = await fetch(documentUrl);
     if (!res.ok) {
-      throw new Error(`Failed to load ${documentUrl} (${res.status})`);
+      throw new Error(`Couldn't load ${documentUrl} (${res.status}).`);
     }
     return validateDocumentData(await res.json());
   }
@@ -172953,6 +173522,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       css: `${base2}/minerva.css`
     };
   }
+  const LINKED_EXPORT_NEEDS_URLS = "Couldn't export with linked images. Every image needs to come from a URL, not a local file.";
   function canExportWithRemoteUrls(images) {
     const withSource = images.filter((im) => im.source);
     if (withSource.length === 0) return false;
@@ -173003,7 +173573,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function storyIndexHtml(title7, version$12 = version) {
     const { js, css: css2 } = playerAssetUrls(version$12);
-    const safeTitle = ((title7 == null ? void 0 : title7.trim()) || "Minerva Story").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const safeTitle = ((title7 == null ? void 0 : title7.trim()) || "Minerva story").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -173077,15 +173647,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!base2) return;
     const manifestRes = await fetch(`${base2}/manifest.json`);
     if (!manifestRes.ok) {
-      throw new Error(`Story player manifest missing at ${base2}/manifest.json (${manifestRes.status})`);
+      throw new Error(`Couldn't find the story player manifest at ${base2}/manifest.json (${manifestRes.status}).`);
     }
     const listed = await manifestRes.json();
     if (!Array.isArray(listed)) {
-      throw new Error("Story player manifest is invalid");
+      throw new Error("The story player manifest is invalid.");
     }
     const files = listed.filter((name2) => typeof name2 === "string");
     if (files.length === 0) {
-      throw new Error("Story player manifest is empty");
+      throw new Error("The story player manifest is empty.");
     }
     const playerDir = await directory.getDirectoryHandle(LOCAL_PLAYER_DIR, {
       create: true
@@ -173093,7 +173663,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     for (const relativePath of files) {
       const fileRes = await fetch(`${base2}/${relativePath}`);
       if (!fileRes.ok) {
-        throw new Error(`Failed to copy story player file ${relativePath} (${fileRes.status})`);
+        throw new Error(`Couldn't copy story player file ${relativePath} (${fileRes.status}).`);
       }
       await writeDirectoryFile(playerDir, relativePath, await fileRes.arrayBuffer());
     }
@@ -173101,7 +173671,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function writeStoryBundleSidecars(directory, data2, opts) {
     const mode = (opts == null ? void 0 : opts.mode) ?? "jpeg-pyramid";
     if (mode === "remote-url" && !canExportWithRemoteUrls(data2.images)) {
-      throw new Error("Remote URL export requires all images to use OME-TIFF URLs (no local files).");
+      throw new Error(LINKED_EXPORT_NEEDS_URLS);
     }
     const { featureTables, skipped } = await writeFeatureTableSidecars(directory, data2);
     const exported = toExportedStoryDocument({
@@ -173115,6 +173685,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       skippedFeatureTables: skipped
     };
   }
+  const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
   const STORY_ROOT_HANDLE_SUFFIX = ":storyRoot";
   function storyRootHandleKey(storyId) {
     return `story:${storyId}${STORY_ROOT_HANDLE_SUFFIX}`;
@@ -173208,7 +173779,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...needed
     ].filter((name2) => !existing.has(name2));
     if (missing.length > 0) {
-      throw new Error("Missing JPEG pyramid folders. Pick the folder created by Export (document.json plus channel directories).");
+      throw new Error("Couldn't find the story's image folders. Choose the folder the story was exported to.");
     }
   }
   async function readDocumentJson(root2) {
@@ -173217,14 +173788,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       fh2 = await root2.getFileHandle("document.json");
     } catch (e2) {
       if (e2 instanceof DOMException && e2.name === "NotFoundError") {
-        throw new Error("Pick the export folder that contains document.json.");
+        throw new Error("Couldn't find document.json. Choose the folder the story was exported to.");
       }
       throw e2;
     }
     const file = await fh2.getFile();
     const raw2 = JSON.parse(await file.text());
     if (!looksLikeStoryJson(raw2)) {
-      throw new Error("document.json is not a Minerva story.");
+      throw new Error("Couldn't import story. This document.json isn't a Minerva story.");
     }
     return validateDocumentData(raw2);
   }
@@ -173237,7 +173808,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function persistImportedStory(data2, titleFallback, root2) {
     var _a2, _b2;
-    const title7 = ((_a2 = data2.metadata.title) == null ? void 0 : _a2.trim()) || titleFallback || "Imported Story";
+    const title7 = ((_a2 = data2.metadata.title) == null ? void 0 : _a2.trim()) || titleFallback || "Imported story";
     const hasLocalSources = data2.images.some((im) => {
       var _a3;
       return ((_a3 = im.source) == null ? void 0 : _a3.kind) === "local";
@@ -173347,11 +173918,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function importStoryJsonFile(file) {
     const raw2 = JSON.parse(await file.text());
     if (!looksLikeStoryJson(raw2)) {
-      throw new Error(`${file.name} is not a Minerva story.`);
+      throw new Error(`Couldn't import story. \u201C${file.name}\u201D isn't a Minerva story.`);
     }
     const data2 = validateDocumentData(raw2);
     const base2 = file.name.replace(/\.json$/i, "").trim();
-    const fallback = /^(document|story)$/i.test(base2) ? "Imported Story" : base2;
+    const fallback = /^(document|story)$/i.test(base2) ? "Imported story" : base2;
     return persistImportedStory(data2, fallback);
   }
   function withHostedSources(data2, documentUrl) {
@@ -173401,7 +173972,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function importStoryFolderFromPicker() {
     if (!hasDirectoryPickerAccess()) {
-      throw new Error("Importing a story folder needs the File System Access API (Chrome or Edge).");
+      throw new Error(NO_FOLDER_ACCESS);
     }
     const root2 = await window.showDirectoryPicker({
       id: "minerva-story-import",
@@ -173413,7 +173984,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function reconnectStoryRootFromPicker(storyId) {
     if (!hasDirectoryPickerAccess()) {
-      throw new Error("Reconnecting a story folder needs the File System Access API (Chrome or Edge).");
+      throw new Error(NO_FOLDER_ACCESS);
     }
     const root2 = await window.showDirectoryPicker({
       id: "minerva-story-import",
@@ -173435,8 +174006,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-11-19T15:44:28.045Z";
-    const sha = "1acb1747d31de895258466945541ea6c3688de46";
+    const iso = "2026-11-30T19:39:18.987Z";
+    const sha = "e1a860dca8599521efb370ba14ee6da45476227d";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -173482,7 +174053,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const buildInfo = "_buildInfo_1nhe6_311";
   const buildInfoButton = "_buildInfoButton_1nhe6_322";
   const buildInfoStamp = "_buildInfoStamp_1nhe6_345";
-  const styles$n = {
+  const styles$m = {
     root: root$8,
     masthead,
     addWrap,
@@ -173563,7 +174134,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function ShelfBoard() {
     return jsxRuntimeExports.jsx("div", {
-      className: styles$n.shelfBoard,
+      className: styles$m.shelfBoard,
       "aria-hidden": true
     });
   }
@@ -173627,10 +174198,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     return jsxRuntimeExports.jsx("div", {
       ref: shelfRef,
-      className: styles$n.ghostShelf,
+      className: styles$m.ghostShelf,
       "aria-hidden": true,
       children: books.map((b2) => jsxRuntimeExports.jsx("div", {
-        className: styles$n.ghostBook,
+        className: styles$m.ghostBook,
         style: {
           width: b2.width,
           height: b2.height,
@@ -173671,26 +174242,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function LibraryBuildInfo() {
-    const [open, setOpen] = reactExports.useState(false);
+    const [open2, setOpen] = reactExports.useState(false);
     const ref = reactExports.useRef(null);
-    useClickOutside(open, () => setOpen(false), [
+    useClickOutside(open2, () => setOpen(false), [
       ref
     ]);
     if (!BUILD_STAMP$1) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$n.buildInfo,
+      className: styles$m.buildInfo,
       ref,
       children: [
-        open ? jsxRuntimeExports.jsx("div", {
-          className: styles$n.buildInfoStamp,
+        open2 ? jsxRuntimeExports.jsx("div", {
+          className: styles$m.buildInfoStamp,
           title: BUILD_STAMP$1.title,
           children: BUILD_STAMP$1.text
         }) : null,
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: `${minervaTheme.focusRing} ${styles$n.buildInfoButton}`,
+          className: `${minervaTheme.focusRing} ${styles$m.buildInfoButton}`,
           "aria-label": "Build information",
-          "aria-expanded": open,
+          "aria-expanded": open2,
           onClick: () => setOpen((v2) => !v2),
           children: jsxRuntimeExports.jsx("svg", {
             viewBox: "0 0 16 16",
@@ -173733,7 +174304,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setError(null);
       void listStorySummaries().then(setSummaries).catch((e2) => {
         setSummaries([]);
-        setError(e2 instanceof Error ? e2.message : "Failed to load stories");
+        setError(e2 instanceof Error ? e2.message : "Couldn't load stories.");
       });
     }, []);
     const storyOpen = useDocumentStore((s2) => s2.activeStoryId !== null);
@@ -173744,7 +174315,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       refresh
     ]);
     reactExports.useEffect(() => {
-      document.title = `${APP_TAB_TITLE_PREFIX$1} | Minerva Library`;
+      document.title = `${APP_TAB_TITLE_PREFIX$1} | Library`;
     }, []);
     useClickOutside(addOpen, () => setAddOpen(false), [
       addRef
@@ -173774,7 +174345,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         await switchStory(id2);
         goToStory(id2);
       } catch (e2) {
-        setError(e2 instanceof Error ? e2.message : "Could not open story");
+        setError(e2 instanceof Error ? e2.message : "Couldn't open story.");
       } finally {
         setBusyId(null);
       }
@@ -173795,7 +174366,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       try {
         goToStory(await openNewStory());
       } catch (e2) {
-        setError(e2 instanceof Error ? e2.message : "Could not create story");
+        setError(e2 instanceof Error ? e2.message : "Couldn't create story.");
       } finally {
         setShelfBusy(false);
       }
@@ -173813,7 +174384,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ok: true
         };
       } catch (e2) {
-        const error22 = e2 instanceof Error ? e2.message : "Could not create story";
+        const error22 = e2 instanceof Error ? e2.message : "Couldn't create story.";
         setError(error22);
         return {
           ok: false,
@@ -173833,7 +174404,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         goToStory(await importStory());
       } catch (e2) {
         if (!(e2 instanceof DOMException && e2.name === "AbortError")) {
-          setError(e2 instanceof Error ? e2.message : "Could not import story");
+          setError(e2 instanceof Error ? e2.message : "Couldn't import story.");
         }
       } finally {
         setShelfBusy(false);
@@ -173856,7 +174427,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             useAppStore.getState().resetStoryViewerSession();
             goToStory(await importStoryFromUrl(launch.url), launchUrl);
           } catch (e2) {
-            setError(e2 instanceof Error ? e2.message : "Could not open config.json");
+            setError(e2 instanceof Error ? e2.message : "Couldn't open story.");
           }
         })();
         return;
@@ -173878,7 +174449,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       startStoryWithPendingImport
     ]);
     const handleDelete2 = reactExports.useCallback((id2, title7) => {
-      if (!window.confirm(`Remove \u201C${title7}\u201D from the shelf?`)) return;
+      if (!window.confirm(`Delete \u201C${title7}\u201D?`)) return;
       setBusyId(id2);
       setError(null);
       void (async () => {
@@ -173886,7 +174457,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           await deleteStory(id2);
           refresh();
         } catch (e2) {
-          setError(e2 instanceof Error ? e2.message : "Could not delete");
+          setError(e2 instanceof Error ? e2.message : "Couldn't delete story.");
         } finally {
           setBusyId(null);
         }
@@ -173900,25 +174471,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     const openingLaunch = Boolean(launchUrl) && error2 === null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$n.root,
+      className: styles$m.root,
       children: [
         error2 ? jsxRuntimeExports.jsx("p", {
-          className: styles$n.error,
+          className: styles$m.error,
           children: error2
         }) : null,
         openingLaunch ? null : jsxRuntimeExports.jsxs("header", {
-          className: styles$n.masthead,
+          className: styles$m.masthead,
           children: [
             jsxRuntimeExports.jsx("h1", {
               className: `${minervaTheme.wordmark} ${minervaTheme.wordmarkDisplay}`,
               children: "Minerva"
             }),
             jsxRuntimeExports.jsx("p", {
-              className: styles$n.tagline,
+              className: styles$m.tagline,
               children: "a microscopy viewer for non-experts"
             }),
             jsxRuntimeExports.jsx("a", {
-              className: `${minervaTheme.focusRing} ${styles$n.exampleLink}`,
+              className: `${minervaTheme.focusRing} ${styles$m.exampleLink}`,
               href: `?src=${DEMO_STORY_URL}`,
               onClick: (event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -173936,37 +174507,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ]
         }),
         jsxRuntimeExports.jsx("section", {
-          className: styles$n.bookcase,
+          className: styles$m.bookcase,
           "aria-label": "Library",
           hidden: openingLaunch,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$n.bookcaseInner,
+            className: styles$m.bookcaseInner,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$n.shelfBay,
+                className: styles$m.shelfBay,
                 children: [
                   jsxRuntimeExports.jsx("div", {
-                    className: styles$n.bayContent,
+                    className: styles$m.bayContent,
                     children: jsxRuntimeExports.jsxs("div", {
-                      className: styles$n.intakeRow,
+                      className: styles$m.intakeRow,
                       children: [
                         jsxRuntimeExports.jsxs("div", {
-                          className: styles$n.addWrap,
+                          className: styles$m.addWrap,
                           ref: addRef,
                           children: [
                             jsxRuntimeExports.jsx("button", {
                               type: "button",
-                              className: `${minervaTheme.focusRing} ${styles$n.addTrigger}`,
+                              className: `${minervaTheme.focusRing} ${styles$m.addTrigger}`,
                               disabled: shelfBusy,
-                              "aria-label": "Add story",
-                              title: "New or import story",
+                              "aria-label": "New story",
+                              title: "New story",
                               "aria-expanded": addOpen,
                               "aria-haspopup": "menu",
                               onClick: () => setAddOpen((v2) => !v2),
                               children: jsxRuntimeExports.jsx(PlusIcon, {})
                             }),
                             addOpen ? jsxRuntimeExports.jsxs("div", {
-                              className: `${minervaTheme.menu} ${styles$n.addMenu}`,
+                              className: `${minervaTheme.menu} ${styles$m.addMenu}`,
                               role: "menu",
                               children: [
                                 jsxRuntimeExports.jsx("button", {
@@ -174020,48 +174591,48 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               bays.map((bay, index2) => {
                 const key2 = bay.kind === "story" ? bay.story.id : `bay-${index2}`;
                 return jsxRuntimeExports.jsxs("div", {
-                  className: styles$n.shelfBay,
+                  className: styles$m.shelfBay,
                   children: [
                     jsxRuntimeExports.jsxs("div", {
-                      className: bay.kind === "empty" ? `${styles$n.bayContent} ${styles$n.bayContentEmpty}` : styles$n.bayContent,
+                      className: bay.kind === "empty" ? `${styles$m.bayContent} ${styles$m.bayContentEmpty}` : styles$m.bayContent,
                       "aria-hidden": bay.kind === "empty" ? true : void 0,
                       children: [
                         bay.kind === "empty" ? jsxRuntimeExports.jsx(GhostBooks, {
                           bayIndex: index2
                         }) : null,
                         bay.kind === "loading" ? jsxRuntimeExports.jsx("p", {
-                          className: styles$n.whisper,
-                          children: "Opening the stacks\u2026"
+                          className: styles$m.whisper,
+                          children: "Loading stories\u2026"
                         }) : null,
                         bay.kind === "story" ? jsxRuntimeExports.jsxs("div", {
-                          className: styles$n.storyRow,
+                          className: styles$m.storyRow,
                           children: [
                             jsxRuntimeExports.jsxs("button", {
                               type: "button",
-                              className: `${minervaTheme.focusRing} ${styles$n.rowOpen}`,
+                              className: `${minervaTheme.focusRing} ${styles$m.rowOpen}`,
                               disabled: busyId === bay.story.id,
                               onClick: () => void openStory(bay.story.id),
                               children: [
                                 jsxRuntimeExports.jsx("span", {
-                                  className: styles$n.rowThumb,
+                                  className: styles$m.rowThumb,
                                   "aria-hidden": true,
                                   children: bay.story.thumbnail ? jsxRuntimeExports.jsx("img", {
                                     src: bay.story.thumbnail,
                                     alt: "",
-                                    className: styles$n.rowThumbImg
+                                    className: styles$m.rowThumbImg
                                   }) : jsxRuntimeExports.jsx("span", {
-                                    className: styles$n.rowThumbBlank
+                                    className: styles$m.rowThumbBlank
                                   })
                                 }),
                                 jsxRuntimeExports.jsxs("span", {
-                                  className: styles$n.rowText,
+                                  className: styles$m.rowText,
                                   children: [
                                     jsxRuntimeExports.jsx("span", {
-                                      className: styles$n.rowTitle,
+                                      className: styles$m.rowTitle,
                                       children: bay.story.title
                                     }),
                                     jsxRuntimeExports.jsx("span", {
-                                      className: styles$n.rowDate,
+                                      className: styles$m.rowDate,
                                       children: formatShortDate(bay.story.modifiedAt)
                                     })
                                   ]
@@ -174070,9 +174641,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                             }),
                             jsxRuntimeExports.jsx("button", {
                               type: "button",
-                              className: `${minervaTheme.focusRing} ${styles$n.scrap}`,
+                              className: `${minervaTheme.focusRing} ${styles$m.scrap}`,
                               disabled: busyId === bay.story.id,
-                              "aria-label": `Remove ${bay.story.title}`,
+                              "aria-label": `Delete ${bay.story.title}`,
+                              title: "Delete story",
                               onClick: (e2) => {
                                 e2.stopPropagation();
                                 handleDelete2(bay.story.id, bay.story.title);
@@ -174138,7 +174710,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const headerTitle = "_headerTitle_o47qu_12";
   const headerCount = "_headerCount_o47qu_24";
   const headerActions = "_headerActions_o47qu_30";
-  const styles$m = {
+  const styles$l = {
     compactHeader,
     headerTitle,
     headerCount,
@@ -174169,7 +174741,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const showTitle = title7 != null && title7 !== "";
     const slot = reactExports.useContext(SidebarStripSlotContext);
     const actionsNode = actions2 == null ? null : jsxRuntimeExports.jsx("div", {
-      className: styles$m.headerActions,
+      className: styles$l.headerActions,
       children: actions2
     });
     if (!showTitle) {
@@ -174178,18 +174750,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return jsxRuntimeExports.jsxs("div", {
       className: [
-        styles$m.compactHeader,
+        styles$l.compactHeader,
         className2
       ].filter(Boolean).join(" "),
       children: [
         showTitle ? jsxRuntimeExports.jsxs("div", {
-          className: styles$m.headerTitle,
+          className: styles$l.headerTitle,
           children: [
             jsxRuntimeExports.jsx("span", {
               children: title7
             }),
             count2 != null ? jsxRuntimeExports.jsx("span", {
-              className: styles$m.headerCount,
+              className: styles$l.headerCount,
               children: count2
             }) : null
           ]
@@ -174225,7 +174797,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const brushEditIcon = "_brushEditIcon_1qxur_61";
   const itemListRoot = "_itemListRoot_1qxur_66";
   const metaIcon = "_metaIcon_1qxur_70";
-  const styles$l = {
+  const styles$k = {
     layersPanel,
     layersUnifiedTop,
     layersToolbarSlot,
@@ -174257,7 +174829,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const itemRowMainStatic = "_itemRowMainStatic_1ftcd_161";
   const itemListMarkdownEditor = "_itemListMarkdownEditor_1ftcd_167";
   const itemListCompact = "_itemListCompact_1ftcd_197";
-  const styles$k = {
+  const styles$j = {
     itemList,
     headerMarkdown,
     list: list$3,
@@ -174324,29 +174896,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return jsxRuntimeExports.jsx("button", {
         type: "button",
-        className: styles$k.button,
+        className: styles$j.button,
         onClick: (e2) => {
           e2.stopPropagation();
           onToggleVisibility(item2.id);
         },
         title: item2.isHidden ? "Show" : "Hide",
-        children: jsxRuntimeExports.jsxs("svg", {
-          "aria-labelledby": "show-title",
+        children: jsxRuntimeExports.jsx("svg", {
+          "aria-hidden": "true",
           width: "14",
           height: "14",
           viewBox: "0 0 24 24",
           fill: "currentColor",
-          children: [
-            jsxRuntimeExports.jsx("title", {
-              id: "show-title",
-              children: "show"
-            }),
-            item2.isHidden ? jsxRuntimeExports.jsx("path", {
-              d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"
-            }) : jsxRuntimeExports.jsx("path", {
-              d: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
-            })
-          ]
+          children: item2.isHidden ? jsxRuntimeExports.jsx("path", {
+            d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"
+          }) : jsxRuntimeExports.jsx("path", {
+            d: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+          })
         })
       });
     };
@@ -174354,23 +174920,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const isDragging = draggedItemId === item2.id;
       const isDropTarget = dropTargetId === item2.id;
       const itemClasses = [
-        styles$k.item,
+        styles$j.item,
         item2.isActive ? minervaTheme.selectLeft : "",
-        item2.pulse ? styles$k.itemPulse : "",
-        item2.isHidden ? styles$k.itemHidden : "",
-        isDragging ? styles$k.itemDragging : "",
-        isDropTarget ? styles$k.itemDropTarget : "",
-        isChild2 ? styles$k.itemChild : ""
+        item2.pulse ? styles$j.itemPulse : "",
+        item2.isHidden ? styles$j.itemHidden : "",
+        isDragging ? styles$j.itemDragging : "",
+        isDropTarget ? styles$j.itemDropTarget : "",
+        isChild2 ? styles$j.itemChild : ""
       ].filter(Boolean).join(" ");
       const contentBlock = jsxRuntimeExports.jsxs("span", {
-        className: styles$k.content,
+        className: styles$j.content,
         children: [
           jsxRuntimeExports.jsx("span", {
-            className: `${styles$k.title} ${item2.isActive ? styles$k.titleActive : ""}`,
+            className: `${styles$j.title} ${item2.isActive ? styles$j.titleActive : ""}`,
             children: item2.title
           }),
           item2.subtitle ? jsxRuntimeExports.jsx("span", {
-            className: styles$k.subtitle,
+            className: styles$j.subtitle,
             children: item2.subtitle
           }) : null
         ]
@@ -174385,25 +174951,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         onDrop: (e2) => handleDrop(item2.id, e2),
         children: [
           visibilityToggleLeading ? jsxRuntimeExports.jsx("span", {
-            className: styles$k.itemLeadingVisibility,
+            className: styles$j.itemLeadingVisibility,
             children: renderVisibilityToggle(item2)
           }) : null,
           item2.icon ? onItemClick ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$k.itemIconHit}`,
+            className: `${minervaTheme.focusRing} ${styles$j.itemIconHit}`,
             onClick: (e2) => onItemClick(item2, e2),
             onDoubleClick: () => onItemDoubleClick == null ? void 0 : onItemDoubleClick(item2),
             children: jsxRuntimeExports.jsx("span", {
-              className: styles$k.icon,
+              className: styles$j.icon,
               children: item2.icon
             })
           }) : jsxRuntimeExports.jsx("div", {
-            className: styles$k.icon,
+            className: styles$j.icon,
             children: item2.icon
           }) : null,
           showExpandToggle && item2.children && jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$k.button,
+            className: styles$j.button,
             onClick: (e2) => {
               e2.stopPropagation();
               onToggleExpand == null ? void 0 : onToggleExpand(item2.id);
@@ -174414,29 +174980,28 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }),
           onItemClick ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$k.itemRowMain}`,
+            className: `${minervaTheme.focusRing} ${styles$j.itemRowMain}`,
             onClick: (e2) => onItemClick(item2, e2),
             onDoubleClick: () => onItemDoubleClick == null ? void 0 : onItemDoubleClick(item2),
             children: contentBlock
           }) : jsxRuntimeExports.jsx("div", {
-            className: styles$k.itemRowMainStatic,
+            className: styles$j.itemRowMainStatic,
             children: contentBlock
           }),
           jsxRuntimeExports.jsxs("div", {
-            className: styles$k.actions,
+            className: styles$j.actions,
             children: [
               !visibilityToggleLeading ? renderVisibilityToggle(item2) : null,
               itemActions == null ? void 0 : itemActions(item2),
               showDeleteButton && onDelete && jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: styles$k.button,
+                className: styles$j.button,
                 onClick: (e2) => {
                   e2.stopPropagation();
                   onDelete(item2.id);
                 },
                 title: "Delete",
                 children: jsxRuntimeExports.jsx(TrashIcon, {
-                  title: "Delete",
                   size: 14
                 })
               })
@@ -174449,12 +175014,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       title: title7,
       count: `(${items.length})`,
       actions: headerActions2,
-      className: variant === "markdownEditor" ? styles$k.headerMarkdown : void 0
+      className: variant === "markdownEditor" ? styles$j.headerMarkdown : void 0
     });
     const rootClass = [
-      styles$k.itemList,
-      variant === "markdownEditor" ? styles$k.itemListMarkdownEditor : "",
-      compactRows ? styles$k.itemListCompact : "",
+      styles$j.itemList,
+      variant === "markdownEditor" ? styles$j.itemListMarkdownEditor : "",
+      compactRows ? styles$j.itemListCompact : "",
       className2
     ].filter(Boolean).join(" ");
     return jsxRuntimeExports.jsxs("div", {
@@ -174462,18 +175027,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         noHeader ? "" : header,
         items.length === 0 ? jsxRuntimeExports.jsx("div", {
-          className: panel$1.emptyMessage,
+          className: panel$2.emptyMessage,
           children: emptyMessage2
         }) : jsxRuntimeExports.jsx("ul", {
           className: [
-            styles$k.list,
-            panel$1.thinScrollbar
+            styles$j.list,
+            panel$2.thinScrollbar
           ].join(" "),
           children: items.map((item2) => jsxRuntimeExports.jsxs(reactExports.Fragment, {
             children: [
               renderItem(item2),
               item2.isExpanded && item2.children && item2.children.map((child) => customChildRenderer ? jsxRuntimeExports.jsx("li", {
-                className: styles$k.itemChild,
+                className: styles$j.itemChild,
                 children: customChildRenderer(child, item2)
               }, `${item2.id}-child-${child.id}`) : jsxRuntimeExports.jsx(reactExports.Fragment, {
                 children: renderItem(child, true)
@@ -174603,16 +175168,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     fill: "currentColor",
     stroke: "none"
   }));
-  const panel = "_panel_ex885_1";
-  const title = "_title_ex885_12";
-  const field$1 = "_field_ex885_19";
-  const label = "_label_ex885_23";
-  const numberInput = "_numberInput_ex885_30";
-  const textarea = "_textarea_ex885_35";
-  const textInput = "_textInput_ex885_42";
-  const actions = "_actions_ex885_48";
-  const hint = "_hint_ex885_55";
-  const styles$j = {
+  const panel = "_panel_zzj06_1";
+  const title = "_title_zzj06_12";
+  const field$1 = "_field_zzj06_19";
+  const label = "_label_zzj06_23";
+  const numberInput = "_numberInput_zzj06_30";
+  const textarea = "_textarea_zzj06_35";
+  const textInput = "_textInput_zzj06_42";
+  const actions = "_actions_zzj06_48";
+  const styles$i = {
     panel,
     title,
     field: field$1,
@@ -174620,35 +175184,34 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     numberInput,
     textarea,
     textInput,
-    actions,
-    hint
+    actions
   };
-  const TextEditPanel = ({ title: title7, textValue, fontSize = 14, onTextChange, onFontSizeChange, onSubmit, onCancel, submitButtonText, allowEmpty = false, showFontSize = true, singleLine = false, placeholder = "Enter your text here..." }) => {
+  const TextEditPanel = ({ title: title7, textValue, fontSize = 14, onTextChange, onFontSizeChange, onSubmit, onCancel, submitButtonText, allowEmpty = false, showFontSize = true, singleLine = false, placeholder = "Enter text" }) => {
     const canSubmit = allowEmpty || !!(textValue == null ? void 0 : textValue.trim());
     return jsxRuntimeExports.jsxs("div", {
-      className: `${minervaTheme.surface} ${styles$j.panel}`,
+      className: `${minervaTheme.surface} ${styles$i.panel}`,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$j.title,
+          className: styles$i.title,
           children: title7
         }),
         showFontSize ? jsxRuntimeExports.jsxs("div", {
-          className: styles$j.field,
+          className: styles$i.field,
           children: [
             jsxRuntimeExports.jsx("label", {
               htmlFor: "fontSizeInput",
-              className: styles$j.label,
-              children: "Font Size:"
+              className: styles$i.label,
+              children: "Font size"
             }),
             jsxRuntimeExports.jsx("input", {
-              "aria-label": "Font Size",
+              "aria-label": "Font size",
               id: "fontSizeInput",
               type: "number",
               value: fontSize,
               onChange: (e2) => onFontSizeChange == null ? void 0 : onFontSizeChange(parseInt(e2.target.value, 10) || 14),
               min: "8",
               max: "72",
-              className: `${minervaTheme.input} ${styles$j.numberInput}`
+              className: `${minervaTheme.input} ${styles$i.numberInput}`
             })
           ]
         }) : null,
@@ -174657,7 +175220,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           value: textValue,
           onChange: (e2) => onTextChange(e2.target.value),
           placeholder,
-          className: `${minervaTheme.input} ${styles$j.textInput}`,
+          className: `${minervaTheme.input} ${styles$i.textInput}`,
           onKeyDown: (e2) => {
             if (e2.key === "Enter") {
               onSubmit();
@@ -174669,7 +175232,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           value: textValue,
           onChange: (e2) => onTextChange(e2.target.value),
           placeholder,
-          className: `${minervaTheme.input} ${styles$j.textarea}`,
+          className: `${minervaTheme.input} ${styles$i.textarea}`,
           onKeyDown: (e2) => {
             if (e2.key === "Enter" && e2.ctrlKey) {
               onSubmit();
@@ -174679,7 +175242,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$j.actions,
+          className: styles$i.actions,
           children: [
             jsxRuntimeExports.jsx(PanelActionButton, {
               type: "button",
@@ -174691,13 +175254,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               onClick: onSubmit,
               disabled: !canSubmit,
               active: canSubmit,
+              title: singleLine ? void 0 : `${submitButtonText} (Ctrl+Enter)`,
               children: submitButtonText
             })
           ]
-        }),
-        jsxRuntimeExports.jsx("div", {
-          className: styles$j.hint,
-          children: singleLine ? "Press Enter to submit, Escape to cancel" : "Press Ctrl+Enter to submit, Escape to cancel"
         })
       ]
     });
@@ -174898,7 +175458,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return baseLabel;
       }
       if (annotation.text) {
-        const textPreview = annotation.text.length > 20 ? `${annotation.text.substring(0, 20)}...` : annotation.text;
+        const textPreview = annotation.text.length > 20 ? `${annotation.text.substring(0, 20)}\u2026` : annotation.text;
         return `${baseLabel}: ${textPreview}`;
       }
       return baseLabel;
@@ -174969,13 +175529,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return {
         id: group2.id,
         title: group2.name,
-        subtitle: `${groupAnnotations.length} shapes`,
+        subtitle: `${groupAnnotations.length} ${groupAnnotations.length === 1 ? "annotation" : "annotations"}`,
         isHidden: groupIsHidden,
         isExpanded: group2.isExpanded,
         isActive: selectedGroupId === group2.id,
         pulse: flashGroupId === group2.id,
         icon: jsxRuntimeExports.jsx(SvgFolder, {
-          className: styles$l.metaIcon
+          className: styles$k.metaIcon
         }),
         children,
         metadata: {
@@ -175201,7 +175761,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         const isBrushActive = isPolygon && brushEditTargetId === annotation.id && brushEditMode === "add";
         const isEraserActive = isPolygon && brushEditTargetId === annotation.id && brushEditMode === "subtract";
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$l.brushEditActions,
+          className: styles$k.brushEditActions,
           children: [
             isPolygon && jsxRuntimeExports.jsx(PanelIconButton, {
               variant: "row",
@@ -175217,9 +175777,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   startBrushEdit(annotation.id, "add");
                 }
               },
-              title: "Brush add to polygon",
+              title: "Add with brush",
               children: jsxRuntimeExports.jsx(SvgAddBrush, {
-                className: styles$l.brushEditIcon
+                className: styles$k.brushEditIcon
               })
             }),
             isPolygon && jsxRuntimeExports.jsx(PanelIconButton, {
@@ -175236,9 +175796,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   startBrushEdit(annotation.id, "subtract");
                 }
               },
-              title: "Brush subtract from polygon",
+              title: "Erase with brush",
               children: jsxRuntimeExports.jsx(SvgEraser, {
-                className: styles$l.brushEditIcon
+                className: styles$k.brushEditIcon
               })
             })
           ]
@@ -175256,58 +175816,58 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: () => createGroup(),
-          title: "Add",
-          "aria-label": "Add group",
+          title: "Add annotation group",
+          "aria-label": "Add annotation group",
           children: jsxRuntimeExports.jsx(SvgFolder, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderEditTextClick,
           disabled: headerEditTextDisabled,
-          title: headerEditTextDisabled ? "Select an annotation to edit text" : "Edit text \u2014 selected annotation",
+          title: "Edit text",
           children: jsxRuntimeExports.jsx(SvgCursor, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderColorClick,
           disabled: headerColorDisabled,
-          title: layerColorLocked ? "Color is fixed for arrows and text shapes" : headerColorDisabled ? "Select a layer or group to change color" : shapes.some((a2) => a2.id === selectedLayerId) ? "Color \u2014 selected annotation" : "Color \u2014 global (group selected)",
+          title: layerColorLocked ? "Color locked" : headerColorDisabled || shapes.some((a2) => a2.id === selectedLayerId) ? "Color" : "New annotation color",
           children: jsxRuntimeExports.jsx(SvgAnnotationColor, {})
         }),
+        waypointClipboardActions,
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderDeleteClick,
           disabled: !selectedGroupId && selectedShapeIds.length === 0,
-          title: selectedGroupId || selectedShapeIds.length > 0 ? selectedShapeIds.length > 1 ? "Delete selected shapes" : "Delete selected layer or group" : "Select a layer or group to delete",
+          title: selectedGroupId ? "Delete annotation group" : selectedShapeIds.length > 1 ? "Delete annotations" : "Delete annotation",
           children: jsxRuntimeExports.jsx(TrashIcon, {})
-        }),
-        waypointClipboardActions
+        })
       ]
     });
     const hasUnifiedToolbar = !!toolbarSlot2;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$l.layersPanel,
+      className: styles$k.layersPanel,
       children: [
         hasUnifiedToolbar ? jsxRuntimeExports.jsxs("div", {
-          className: styles$l.layersUnifiedTop,
+          className: styles$k.layersUnifiedTop,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: styles$l.layersToolbarSlot,
+              className: styles$k.layersToolbarSlot,
               children: toolbarSlot2
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$l.layersMetaCluster,
+              className: styles$k.layersMetaCluster,
               children: layerMetaButtons
             })
           ]
         }) : null,
         jsxRuntimeExports.jsx("div", {
           ref: itemListRootRef,
-          className: styles$l.itemListRoot,
+          className: styles$k.itemListRoot,
           children: jsxRuntimeExports.jsx(ItemList, {
             className: className2,
             variant: itemListVariant,
             items: allItems,
-            title: "Layers",
+            title: "Annotations",
             noHeader: hasUnifiedToolbar,
-            emptyMessage: "No layers yet",
+            emptyMessage: "No annotations yet",
             onItemClick: handleItemClick,
             onToggleVisibility: handleToggleVisibility,
             onItemDoubleClick: handleItemDoubleClick,
@@ -175324,25 +175884,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             showDeleteButton: false,
             showExpandToggle: true,
             headerActions: hasUnifiedToolbar ? void 0 : jsxRuntimeExports.jsx("div", {
-              className: styles$l.layersMetaCluster,
+              className: styles$k.layersMetaCluster,
               children: layerMetaButtons
             }),
             itemActions
           })
         }),
         editingTextId && jsxRuntimeExports.jsx(TextEditPanel, {
-          title: editingIsShape ? "Edit Shape Label" : "Edit Text Shape",
+          title: editingIsShape ? "Edit label" : "Edit text",
           textValue: editTextValue,
           fontSize: editFontSize,
           onTextChange: setEditTextValue,
           onFontSizeChange: setEditFontSize,
           onSubmit: handleSubmitTextEdit,
           onCancel: handleCancelTextEdit,
-          submitButtonText: editingIsShape ? "Update Label" : "Update Text",
+          submitButtonText: editingIsShape ? "Update label" : "Update text",
           allowEmpty: editingIsShape
         }),
         editingLabelId && jsxRuntimeExports.jsx(TextEditPanel, {
-          title: "Rename Shape",
+          title: "Rename annotation",
           textValue: editLabelValue,
           onTextChange: setEditLabelValue,
           onSubmit: handleSubmitLabelEdit,
@@ -175350,35 +175910,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           submitButtonText: "Save",
           showFontSize: false,
           singleLine: true,
-          placeholder: "Enter layer name"
+          placeholder: "Name"
         })
       ]
     });
   };
-  const VIEWPORT_MARGIN = 8;
-  function anchoredMenuPosition(anchor, menu2, opts = {}) {
-    const { gap: gap2 = 4, align = "start" } = opts;
-    const maxTop = window.innerHeight - VIEWPORT_MARGIN - menu2.height;
-    const below = anchor.bottom + gap2;
-    const above = anchor.top - gap2 - menu2.height;
-    let top2 = below;
-    if (below > maxTop) {
-      top2 = above >= VIEWPORT_MARGIN ? above : maxTop;
-    }
-    const left = align === "end" ? anchor.right - menu2.width : anchor.left;
-    const maxLeft = window.innerWidth - VIEWPORT_MARGIN - menu2.width;
-    return {
-      top: Math.max(VIEWPORT_MARGIN, top2),
-      left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
-    };
-  }
   const container = "_container_1gwwf_1";
   const toggle = "_toggle_1gwwf_6";
   const chevron = "_chevron_1gwwf_23";
   const menu = "_menu_1gwwf_36";
   const menuItem = "_menuItem_1gwwf_48";
   const menuItemLabel = "_menuItemLabel_1gwwf_54";
-  const styles$i = {
+  const styles$h = {
     container,
     toggle,
     chevron,
@@ -175413,58 +175956,52 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setIsOpen(false);
     };
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$i.container,
+      className: styles$h.container,
       children: [
         jsxRuntimeExports.jsxs("button", {
           ref: toggleRef,
           type: "button",
-          className: `${styles$i.toggle} ${buttonClassName} ${isActive ? activeClassName : ""}`,
+          className: `${styles$h.toggle} ${buttonClassName} ${isActive ? activeClassName : ""}`,
           title: parentTitle,
           onClick: () => setIsOpen((prev) => !prev),
           children: [
             activeItem ? activeItem.icon : parentIcon,
             jsxRuntimeExports.jsx("span", {
-              className: styles$i.chevron,
+              className: styles$h.chevron,
               "aria-hidden": true,
-              children: jsxRuntimeExports.jsxs("svg", {
+              children: jsxRuntimeExports.jsx("svg", {
                 width: "8",
                 height: "8",
                 viewBox: "0 0 8 8",
                 fill: "currentColor",
-                "aria-hidden": true,
-                children: [
-                  jsxRuntimeExports.jsx("title", {
-                    children: "Submenu"
-                  }),
-                  jsxRuntimeExports.jsx("path", {
-                    d: "M1 3L4 6L7 3",
-                    stroke: "currentColor",
-                    strokeWidth: "1.5",
-                    strokeLinecap: "round",
-                    strokeLinejoin: "round",
-                    fill: "none"
-                  })
-                ]
+                "aria-hidden": "true",
+                children: jsxRuntimeExports.jsx("path", {
+                  d: "M1 3L4 6L7 3",
+                  stroke: "currentColor",
+                  strokeWidth: "1.5",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  fill: "none"
+                })
               })
             })
           ]
         }),
         isOpen && reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
           ref: menuRef,
-          className: `${minervaTheme.menuFixed} ${styles$i.menu}`,
+          className: `${minervaTheme.menuFixed} ${styles$h.menu}`,
           style: {
             top: menuPos.top,
             left: menuPos.left
           },
           children: items.map((item2) => jsxRuntimeExports.jsxs("button", {
             type: "button",
-            className: `${minervaTheme.menuItem} ${styles$i.menuItem} ${activeTool === item2.id ? minervaTheme.selectLeft : ""}`,
-            title: item2.title,
+            className: `${minervaTheme.menuItem} ${styles$h.menuItem} ${activeTool === item2.id ? minervaTheme.selectLeft : ""}`,
             onClick: () => handleSelect(item2.id),
             children: [
               item2.icon,
               jsxRuntimeExports.jsx("span", {
-                className: styles$i.menuItemLabel,
+                className: styles$h.menuItemLabel,
                 children: item2.title
               })
             ]
@@ -175743,7 +176280,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ctx.putImageData(imageData, 0, 0);
     return canvas;
   }
-  function maskFloatToCanvas(mask2, w2, h2) {
+  function maskFloatToCanvas(mask, w2, h2) {
     const canvas = document.createElement("canvas");
     canvas.width = w2;
     canvas.height = h2;
@@ -175751,7 +176288,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!ctx) throw new Error("Could not get 2d context");
     const imageData = ctx.createImageData(w2, h2);
     for (let i2 = 0; i2 < w2 * h2; i2++) {
-      const v2 = Math.round(Math.min(255, Math.max(0, mask2[i2] * 255)));
+      const v2 = Math.round(Math.min(255, Math.max(0, mask[i2] * 255)));
       imageData.data[i2 * 4] = v2;
       imageData.data[i2 * 4 + 1] = v2;
       imageData.data[i2 * 4 + 2] = v2;
@@ -175802,11 +176339,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       cropOffsetY + y2 * scaleY2
     ]);
   }
-  function convexHullOfForeground(mask2, w2, h2, threshold) {
+  function convexHullOfForeground(mask, w2, h2, threshold) {
     const points = [];
     for (let y2 = 0; y2 < h2; y2++) {
       for (let x2 = 0; x2 < w2; x2++) {
-        if (mask2[y2 * w2 + x2] > threshold) points.push([
+        if (mask[y2 * w2 + x2] > threshold) points.push([
           x2,
           y2
         ]);
@@ -175874,10 +176411,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       0
     ]
   ];
-  function traceContour(mask2, w2, h2, threshold) {
+  function traceContour(mask, w2, h2, threshold) {
     const get2 = (x2, y2) => {
       if (x2 < 0 || x2 >= w2 || y2 < 0 || y2 >= h2) return false;
-      return mask2[y2 * w2 + x2] > threshold;
+      return mask[y2 * w2 + x2] > threshold;
     };
     const boundary = [];
     const visited = /* @__PURE__ */ new Set();
@@ -175903,9 +176440,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
     if (boundary.length === 0) return [];
-    let cx = boundary[0][0];
+    let cx2 = boundary[0][0];
     let cy = boundary[0][1];
-    const startCx = cx;
+    const startCx = cx2;
     const startCy = cy;
     let dir2 = 0;
     const maxSteps = w2 * h2;
@@ -175915,7 +176452,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       for (let i2 = 0; i2 < 8; i2++) {
         const idx = (dir2 + i2) % 8;
         const [dx, dy] = MOORE_NEIGHBORS[idx];
-        const nx = cx + dx;
+        const nx = cx2 + dx;
         const ny = cy + dy;
         if (get2(nx, ny)) {
           if (!visited.has(key2(nx, ny))) {
@@ -175925,11 +176462,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             ]);
             visited.add(key2(nx, ny));
           }
-          cx = nx;
+          cx2 = nx;
           cy = ny;
           dir2 = (idx + 5) % 8;
           found = true;
-          if (boundary.length > 2 && Math.abs(cx - startCx) <= 1 && Math.abs(cy - startCy) <= 1) {
+          if (boundary.length > 2 && Math.abs(cx2 - startCx) <= 1 && Math.abs(cy - startCy) <= 1) {
             return boundary;
           }
           break;
@@ -176004,15 +176541,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       score: iou[bestIdx]
     };
   }
-  function countForegroundRatio(mask2, transform, threshold = 0.25) {
+  function countForegroundRatio(mask, transform, threshold = 0.25) {
     const { padX, padY, samSize } = transform;
     const contentFracX = (samSize - 2 * padX) / samSize;
     const contentFracY = (samSize - 2 * padY) / samSize;
     const contentPixels = MASK_SIZE * MASK_SIZE * contentFracX * contentFracY;
     if (contentPixels <= 0) return 1;
     let fg2 = 0;
-    for (let i2 = 0; i2 < mask2.length; i2++) {
-      if (mask2[i2] > threshold) fg2++;
+    for (let i2 = 0; i2 < mask.length; i2++) {
+      if (mask[i2] > threshold) fg2++;
     }
     return fg2 / contentPixels;
   }
@@ -176052,7 +176589,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Clc5RZYk.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-4j8laVv7.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -176098,11 +176635,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       };
       const onError = (e2) => {
         var _a2;
-        setError(e2.message || "Worker error");
+        setError(e2.message || "Couldn't run the magic wand.");
         setIsLoading(false);
         setIsProcessing(false);
         useAppStore.getState().setSam2Processing(false);
-        const err2 = new Error(e2.message || "Worker error");
+        const err2 = new Error(e2.message || "Couldn't run the magic wand.");
         (_a2 = encodeWaiterRef.current) == null ? void 0 : _a2.reject(err2);
         encodeWaiterRef.current = null;
         resolveDecodeRef.current = null;
@@ -176125,12 +176662,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return new Promise((resolve, reject) => {
         const worker2 = workerRef.current;
         if (!worker2) {
-          reject(new Error("Worker not ready"));
+          reject(new Error("Couldn't start the magic wand."));
           return;
         }
         const timeout = setTimeout(() => {
           worker2.removeEventListener("message", handler2);
-          reject(new Error("SAM2 load timeout (2 min)"));
+          reject(new Error("Couldn't load the magic wand model within 2 minutes."));
         }, 12e4);
         const handler2 = (e2) => {
           if (e2.data.type === "pong" && e2.data.success) {
@@ -176156,7 +176693,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return new Promise((res, rej) => {
         const t2 = setTimeout(() => {
           encodeWaiterRef.current = null;
-          rej(new Error("Encode timeout"));
+          rej(new Error("Couldn't analyze the image in time."));
         }, 6e4);
         encodeWaiterRef.current = {
           resolve: () => {
@@ -176179,7 +176716,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       try {
         await ensureReady();
       } catch (e2) {
-        setError(e2 instanceof Error ? e2.message : "SAM2 load failed");
+        setError(e2 instanceof Error ? e2.message : "Couldn't load the magic wand model.");
       } finally {
         setIsLoading(false);
         useAppStore.getState().setSam2Processing(false);
@@ -176208,7 +176745,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         setTimeout(() => {
           if (resolveDecodeRef.current) {
             resolveDecodeRef.current = null;
-            rej(new Error("Decode timeout"));
+            rej(new Error("Couldn't find an object in time."));
           }
         }, 3e4);
       });
@@ -176216,7 +176753,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const decodeMask = reactExports.useCallback(async (points, samTransform, previousMask) => {
       var _a2;
       const worker2 = workerRef.current;
-      if (!worker2) throw new Error("Worker not ready");
+      if (!worker2) throw new Error("Couldn't start the magic wand.");
       const samPoints = points.map((p2) => {
         const [sx, sy] = samTransform.imageToSam([
           p2.x,
@@ -176256,12 +176793,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     const startSession = reactExports.useCallback(async (clickX, clickY) => {
       if (!sam2ImageFetcher || !workerRef.current) {
-        setError("No image loaded or worker not ready");
+        setError("Couldn't start the magic wand. Check that an image is loaded.");
         return false;
       }
       const { sam2ViewState, sam2ViewportSize } = useAppStore.getState();
       if (!sam2ViewState || !sam2ViewportSize) {
-        setError("Viewer state not available");
+        setError("Couldn't read the current view.");
         return false;
       }
       setError(null);
@@ -176285,7 +176822,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         try {
           await ensureReady();
         } catch (e2) {
-          setError(e2 instanceof Error ? e2.message : "SAM2 load failed");
+          setError(e2 instanceof Error ? e2.message : "Couldn't load the magic wand model.");
           return false;
         }
         workerRef.current.postMessage({
@@ -176305,14 +176842,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         const MIN_IOU = 0.5;
         if (iou < MIN_IOU) {
           console.log(`[SAM2] Rejected initial mask: IoU ${iou.toFixed(3)} < ${MIN_IOU}`);
-          setError("No clear object detected at click location");
+          setError("No clear object found at that point.");
           return false;
         }
         const MAX_AREA = 0.7;
         const area2 = countForegroundRatio(mask256, samTransform);
         if (area2 > MAX_AREA) {
           console.log(`[SAM2] Rejected initial mask: area ${area2.toFixed(3)} > ${MAX_AREA}`);
-          setError("No clear object detected at click location");
+          setError("No clear object found at that point.");
           return false;
         }
         setSession({
@@ -176850,7 +177387,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const debugLabel = "_debugLabel_1fd03_64";
   const debugImage = "_debugImage_1fd03_70";
   const debugWaiting = "_debugWaiting_1fd03_76";
-  const styles$h = {
+  const styles$g = {
     errorToast,
     hintBar,
     hintAdd,
@@ -177758,7 +178295,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (activeTool !== "brush") return null;
       const type = currentInteraction == null ? void 0 : currentInteraction.type;
       if (type !== "hover" && type !== "drag" && type !== "dragStart") return null;
-      const [cx, cy] = currentInteraction.coordinate;
+      const [cx2, cy] = currentInteraction.coordinate;
       const scale2 = 2 ** (viewportZoom ?? 0);
       const radiusWorld = brushRadiusPx / Math.max(scale2, 0.01);
       const segments = 32;
@@ -177766,7 +178303,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       for (let i2 = 0; i2 <= segments; i2++) {
         const angle2 = i2 / segments * 2 * Math.PI;
         circle.push([
-          cx + radiusWorld * Math.cos(angle2),
+          cx2 + radiusWorld * Math.cos(angle2),
           cy + radiusWorld * Math.sin(angle2)
         ]);
       }
@@ -177798,13 +178335,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const pointHoverLayer = reactExports.useMemo(() => {
       if (activeTool !== "point") return null;
       if ((currentInteraction == null ? void 0 : currentInteraction.type) !== "hover") return null;
-      const [cx, cy] = currentInteraction.coordinate;
+      const [cx2, cy] = currentInteraction.coordinate;
       return new ScatterplotLayer({
         id: "point-hover-preview",
         data: [
           {
             position: [
-              cx,
+              cx2,
               cy,
               0
             ],
@@ -178138,16 +178675,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         sam2Error && activeTool === "magic_wand" && !sam2Session && jsxRuntimeExports.jsx("div", {
-          className: styles$h.errorToast,
+          className: styles$g.errorToast,
           children: sam2Error
         }),
         sam2Session && activeTool === "magic_wand" && jsxRuntimeExports.jsxs("div", {
-          className: styles$h.hintBar,
+          className: styles$g.hintBar,
           children: [
             jsxRuntimeExports.jsxs("span", {
               children: [
                 jsxRuntimeExports.jsx("strong", {
-                  className: styles$h.hintAdd,
+                  className: styles$g.hintAdd,
                   children: "Click"
                 }),
                 " to add"
@@ -178156,7 +178693,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             jsxRuntimeExports.jsxs("span", {
               children: [
                 jsxRuntimeExports.jsx("strong", {
-                  className: styles$h.hintRemove,
+                  className: styles$g.hintRemove,
                   children: "Shift+Click"
                 }),
                 " to remove"
@@ -178165,7 +178702,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             jsxRuntimeExports.jsxs("span", {
               children: [
                 jsxRuntimeExports.jsx("strong", {
-                  className: styles$h.hintConfirm,
+                  className: styles$g.hintConfirm,
                   children: "Enter"
                 }),
                 " to confirm"
@@ -178174,14 +178711,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             jsxRuntimeExports.jsxs("span", {
               children: [
                 jsxRuntimeExports.jsx("strong", {
-                  className: styles$h.hintCancel,
+                  className: styles$g.hintCancel,
                   children: "Esc"
                 }),
                 " to cancel"
               ]
             }),
             jsxRuntimeExports.jsxs("span", {
-              className: styles$h.hintCount,
+              className: styles$g.hintCount,
               children: [
                 "(",
                 sam2Session.points.length,
@@ -178193,18 +178730,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ]
         }),
         sam2DebugImages && jsxRuntimeExports.jsxs("div", {
-          className: styles$h.debugOverlay,
+          className: styles$g.debugOverlay,
           children: [
             sam2DebugImages.encoded ? jsxRuntimeExports.jsxs("div", {
               children: [
                 jsxRuntimeExports.jsx("div", {
-                  className: styles$h.debugLabel,
+                  className: styles$g.debugLabel,
                   children: "Encoded (1024\xD71024)"
                 }),
                 jsxRuntimeExports.jsx("img", {
                   src: sam2DebugImages.encoded,
                   alt: "SAM2 encoded",
-                  className: styles$h.debugImage,
+                  className: styles$g.debugImage,
                   title: "Right-click \u2192 Save image as"
                 })
               ]
@@ -178212,31 +178749,31 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             sam2DebugImages.mask ? jsxRuntimeExports.jsxs("div", {
               children: [
                 jsxRuntimeExports.jsx("div", {
-                  className: styles$h.debugLabel,
+                  className: styles$g.debugLabel,
                   children: "Mask (256\xD7256)"
                 }),
                 jsxRuntimeExports.jsx("img", {
                   src: sam2DebugImages.mask,
                   alt: "SAM2 mask",
-                  className: styles$h.debugImage,
+                  className: styles$g.debugImage,
                   title: "Right-click \u2192 Save image as"
                 })
               ]
             }) : jsxRuntimeExports.jsx("div", {
-              className: styles$h.debugWaiting,
+              className: styles$g.debugWaiting,
               children: "Mask: waiting for decode\u2026"
             })
           ]
         }),
         showTextInput && textInputPosition && jsxRuntimeExports.jsx(TextEditPanel, {
-          title: "Add Text Shape",
+          title: "Add text",
           textValue: textInputValue,
           fontSize: textFontSize,
           onTextChange: setTextInputValue,
           onFontSizeChange: setTextFontSize,
           onSubmit: handleTextSubmit,
           onCancel: handleTextCancel,
-          submitButtonText: "Add Text"
+          submitButtonText: "Add text"
         })
       ]
     });
@@ -178308,7 +178845,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const annotationsPanelContent = "_annotationsPanelContent_fxe56_15";
   const layersContainer = "_layersContainer_fxe56_22";
   const annotationsPanelEmbedded = "_annotationsPanelEmbedded_fxe56_30";
-  const styles$g = {
+  const styles$f = {
     annotationsPanel,
     annotationsPanelContent,
     layersContainer,
@@ -178454,12 +178991,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           disabled: layersPanelSelectedShapeIds.length === 0,
-          title: "Copy selected shapes to the clipboard",
+          title: "Copy annotations",
           onClick: () => void copySelectedWaypointShapes(),
           children: jsxRuntimeExports.jsx(SvgCopyAnnotations, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
-          title: "Paste shapes from the clipboard",
+          title: "Paste annotations",
           onClick: () => void pasteWaypointShapesFromClipboard(),
           children: jsxRuntimeExports.jsx(SvgPasteAnnotations, {})
         })
@@ -178472,7 +179009,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.MOVE,
-          title: "Move Tool",
+          title: "Move",
           onClick: () => handleToolChangeLocal(TOOLS.MOVE),
           children: jsxRuntimeExports.jsx(SvgMove, {})
         }),
@@ -178491,7 +179028,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             {
               id: TOOLS.LASSO,
               icon: jsxRuntimeExports.jsx(SvgPolygon, {}),
-              title: "Lasso Polygon"
+              title: "Lasso"
             }
           ],
           activeTool,
@@ -178530,32 +179067,32 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.TEXT,
-          title: "Text Tool",
+          title: "Text",
           onClick: () => handleToolChangeLocal(TOOLS.TEXT),
           children: jsxRuntimeExports.jsx(SvgText, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.POINT,
-          title: "Point Tool",
+          title: "Point",
           onClick: () => handleToolChangeLocal(TOOLS.POINT),
           children: jsxRuntimeExports.jsx(SvgPoint, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.MAGIC_WAND,
-          title: "Magic Wand",
+          title: "Magic wand",
           onClick: () => handleToolChangeLocal(TOOLS.MAGIC_WAND),
           children: jsxRuntimeExports.jsx(SvgMagicWand, {})
         })
       ]
     });
     return jsxRuntimeExports.jsxs("div", {
-      className: embeddedInScrollParent ? `${styles$g.annotationsPanel} ${styles$g.annotationsPanelEmbedded}` : styles$g.annotationsPanel,
+      className: embeddedInScrollParent ? `${styles$f.annotationsPanel} ${styles$f.annotationsPanelEmbedded}` : styles$f.annotationsPanel,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$g.annotationsPanelContent,
+          className: styles$f.annotationsPanelContent,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: styles$g.layersContainer,
+              className: styles$f.layersContainer,
               children: jsxRuntimeExports.jsx(LayersPanel, {
                 itemListVariant: embeddedInScrollParent ? "markdownEditor" : "default",
                 toolbarSlot: drawingToolbar,
@@ -182240,14 +182777,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }));
   const checks$1 = Object.keys(types$1);
   let DefinedInfo$1 = class DefinedInfo extends Info$1 {
-    constructor(property, attribute2, mask2, space2) {
+    constructor(property, attribute2, mask, space2) {
       let index2 = -1;
       super(property, attribute2);
       mark$1(this, "space", space2);
-      if (typeof mask2 === "number") {
+      if (typeof mask === "number") {
         while (++index2 < checks$1.length) {
           const check = checks$1[index2];
-          mark$1(this, checks$1[index2], (mask2 & types$1[check]) === types$1[check]);
+          mark$1(this, checks$1[index2], (mask & types$1[check]) === types$1[check]);
         }
       }
     }
@@ -183696,7 +184233,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         point2 = settings.position;
       }
     }
-    let line = (point2 ? point2.line : 0) || 1;
+    let line2 = (point2 ? point2.line : 0) || 1;
     let column = (point2 ? point2.column : 0) || 1;
     let previous2 = now();
     let character;
@@ -183835,7 +184372,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       } else {
         if (character === 10) {
-          line++;
+          line2++;
           lines++;
           column = 0;
         }
@@ -183850,7 +184387,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return result.join("");
     function now() {
       return {
-        line,
+        line: line2,
         column,
         offset: index2 + ((point2 ? point2.offset : 0) || 0)
       };
@@ -189738,13 +190275,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         return true;
       }
-      function findClosingBracket(open, close) {
+      function findClosingBracket(open2, close) {
         var stackHeight = 1;
         for (var i3 = currentIndex; i3 < validTokens.length; i3++) {
           var token = validTokens[i3];
           var content2 = token.content;
           if (token.type === "punctuation" && typeof content2 === "string") {
-            if (open.test(content2)) {
+            if (open2.test(content2)) {
               stackHeight++;
             } else if (close.test(content2)) {
               stackHeight--;
@@ -191869,19 +192406,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         ]
       });
-      function withId(source2, flags) {
+      function withId2(source2, flags) {
         return RegExp(source2.replace(/<ID>/g, function() {
           return /(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*/.source;
         }), flags);
       }
       Prism3.languages.insertBefore("javascript", "keyword", {
         imports: {
-          pattern: withId(/(\bimport\b\s*)(?:<ID>(?:\s*,\s*(?:\*\s*as\s+<ID>|\{[^{}]*\}))?|\*\s*as\s+<ID>|\{[^{}]*\})(?=\s*\bfrom\b)/.source),
+          pattern: withId2(/(\bimport\b\s*)(?:<ID>(?:\s*,\s*(?:\*\s*as\s+<ID>|\{[^{}]*\}))?|\*\s*as\s+<ID>|\{[^{}]*\})(?=\s*\bfrom\b)/.source),
           lookbehind: true,
           inside: Prism3.languages.javascript
         },
         exports: {
-          pattern: withId(/(\bexport\b\s*)(?:\*(?:\s*as\s+<ID>)?(?=\s*\bfrom\b)|\{[^{}]*\})/.source),
+          pattern: withId2(/(\bexport\b\s*)(?:\*(?:\s*as\s+<ID>)?(?=\s*\bfrom\b)|\{[^{}]*\})/.source),
           lookbehind: true,
           inside: Prism3.languages.javascript
         }
@@ -191914,7 +192451,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
       Prism3.languages.insertBefore("javascript", "punctuation", {
         "property-access": {
-          pattern: withId(/(\.\s*)#?<ID>/.source),
+          pattern: withId2(/(\.\s*)#?<ID>/.source),
           lookbehind: true
         },
         "maybe-class-name": {
@@ -200636,14 +201173,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }));
   const checks = Object.keys(types);
   class DefinedInfo extends Info {
-    constructor(property, attribute2, mask2, space2) {
+    constructor(property, attribute2, mask, space2) {
       let index2 = -1;
       super(property, attribute2);
       mark(this, "space", space2);
-      if (typeof mask2 === "number") {
+      if (typeof mask === "number") {
         while (++index2 < checks.length) {
           const check = checks[index2];
-          mark(this, checks[index2], (mask2 & types[check]) === types[check]);
+          mark(this, checks[index2], (mask & types[check]) === types[check]);
         }
       }
     }
@@ -205088,13 +205625,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return this.droppedBufferSize + this.pos;
     }
     getError(code2, cpOffset) {
-      const { line, col, offset } = this;
+      const { line: line2, col, offset } = this;
       const startCol = col + cpOffset;
       const startOffset = offset + cpOffset;
       return {
         code: code2,
-        startLine: line,
-        endLine: line,
+        startLine: line2,
+        endLine: line2,
         startCol,
         endCol: startCol,
         startOffset,
@@ -214496,7 +215033,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   function resolveAllAttention(events, context) {
     let index2 = -1;
-    let open;
+    let open2;
     let group2;
     let text2;
     let openingSequence;
@@ -214506,15 +215043,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let offset;
     while (++index2 < events.length) {
       if (events[index2][0] === "enter" && events[index2][1].type === "attentionSequence" && events[index2][1]._close) {
-        open = index2;
-        while (open--) {
-          if (events[open][0] === "exit" && events[open][1].type === "attentionSequence" && events[open][1]._open && context.sliceSerialize(events[open][1]).charCodeAt(0) === context.sliceSerialize(events[index2][1]).charCodeAt(0)) {
-            if ((events[open][1]._close || events[index2][1]._open) && (events[index2][1].end.offset - events[index2][1].start.offset) % 3 && !((events[open][1].end.offset - events[open][1].start.offset + events[index2][1].end.offset - events[index2][1].start.offset) % 3)) {
+        open2 = index2;
+        while (open2--) {
+          if (events[open2][0] === "exit" && events[open2][1].type === "attentionSequence" && events[open2][1]._open && context.sliceSerialize(events[open2][1]).charCodeAt(0) === context.sliceSerialize(events[index2][1]).charCodeAt(0)) {
+            if ((events[open2][1]._close || events[index2][1]._open) && (events[index2][1].end.offset - events[index2][1].start.offset) % 3 && !((events[open2][1].end.offset - events[open2][1].start.offset + events[index2][1].end.offset - events[index2][1].start.offset) % 3)) {
               continue;
             }
-            use = events[open][1].end.offset - events[open][1].start.offset > 1 && events[index2][1].end.offset - events[index2][1].start.offset > 1 ? 2 : 1;
+            use = events[open2][1].end.offset - events[open2][1].start.offset > 1 && events[index2][1].end.offset - events[index2][1].start.offset > 1 ? 2 : 1;
             const start = {
-              ...events[open][1].end
+              ...events[open2][1].end
             };
             const end = {
               ...events[index2][1].start
@@ -214525,7 +215062,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               type: use > 1 ? "strongSequence" : "emphasisSequence",
               start,
               end: {
-                ...events[open][1].end
+                ...events[open2][1].end
               }
             };
             closingSequence = {
@@ -214538,7 +215075,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             text2 = {
               type: use > 1 ? "strongText" : "emphasisText",
               start: {
-                ...events[open][1].end
+                ...events[open2][1].end
               },
               end: {
                 ...events[index2][1].start
@@ -214553,23 +215090,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ...closingSequence.end
               }
             };
-            events[open][1].end = {
+            events[open2][1].end = {
               ...openingSequence.start
             };
             events[index2][1].start = {
               ...closingSequence.end
             };
             nextEvents = [];
-            if (events[open][1].end.offset - events[open][1].start.offset) {
+            if (events[open2][1].end.offset - events[open2][1].start.offset) {
               nextEvents = push(nextEvents, [
                 [
                   "enter",
-                  events[open][1],
+                  events[open2][1],
                   context
                 ],
                 [
                   "exit",
-                  events[open][1],
+                  events[open2][1],
                   context
                 ]
               ]);
@@ -214596,7 +215133,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 context
               ]
             ]);
-            nextEvents = push(nextEvents, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open + 1, index2), context));
+            nextEvents = push(nextEvents, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open2 + 1, index2), context));
             nextEvents = push(nextEvents, [
               [
                 "exit",
@@ -214636,8 +215173,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             } else {
               offset = 0;
             }
-            splice(events, open - 1, index2 - open + 3, nextEvents);
-            index2 = open + nextEvents.length - offset - 2;
+            splice(events, open2 - 1, index2 - open2 + 3, nextEvents);
+            index2 = open2 + nextEvents.length - offset - 2;
             break;
           }
         }
@@ -214669,10 +215206,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       const token = effects.exit("attentionSequence");
       const after = classifyCharacter(code2);
-      const open = !after || after === 2 && before || attentionMarkers2.includes(code2);
+      const open2 = !after || after === 2 && before || attentionMarkers2.includes(code2);
       const close = !before || before === 2 && after || attentionMarkers2.includes(previous2);
-      token._open = Boolean(marker === 42 ? open : open && (before || !close));
-      token._close = Boolean(marker === 42 ? close : close && (after || !open));
+      token._open = Boolean(marker === 42 ? open2 : open2 && (before || !close));
+      token._close = Boolean(marker === 42 ? close : close && (after || !open2));
       return ok2(code2);
     }
   }
@@ -214694,9 +215231,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       effects.consume(code2);
       effects.exit("autolinkMarker");
       effects.enter("autolinkProtocol");
-      return open;
+      return open2;
     }
-    function open(code2) {
+    function open2(code2) {
       if (asciiAlpha(code2)) {
         effects.consume(code2);
         return schemeOrEmailAtext;
@@ -214888,9 +215425,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       effects.enter("characterReferenceMarker");
       effects.consume(code2);
       effects.exit("characterReferenceMarker");
-      return open;
+      return open2;
     }
-    function open(code2) {
+    function open2(code2) {
       if (code2 === 35) {
         effects.enter("characterReferenceMarkerNumeric");
         effects.consume(code2);
@@ -215380,7 +215917,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let otherEvent;
     let parameters;
     let subevents;
-    let more;
+    let more2;
     const events = new SpliceBuffer(eventsArray);
     while (++index2 < events.length) {
       while (index2 in jumps) {
@@ -215409,7 +215946,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         if (event[1].contentType) {
           Object.assign(jumps, subcontent(events, index2));
           index2 = jumps[index2];
-          more = true;
+          more2 = true;
         }
       } else if (event[1]._container) {
         otherIndex = index2;
@@ -215440,7 +215977,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
     splice(eventsArray, 0, Number.POSITIVE_INFINITY, events.slice(0));
-    return !more;
+    return !more2;
   }
   function subcontent(events, eventIndex) {
     const token = events.get(eventIndex)[1];
@@ -216121,9 +216658,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       effects.enter("htmlFlow");
       effects.enter("htmlFlowData");
       effects.consume(code2);
-      return open;
+      return open2;
     }
-    function open(code2) {
+    function open2(code2) {
       if (code2 === 33) {
         effects.consume(code2);
         return declarationOpen;
@@ -216469,9 +217006,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       effects.enter("htmlText");
       effects.enter("htmlTextData");
       effects.consume(code2);
-      return open;
+      return open2;
     }
-    function open(code2) {
+    function open2(code2) {
       if (code2 === 33) {
         effects.consume(code2);
         return declarationOpen;
@@ -216795,12 +217332,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let index2 = events.length;
     let offset = 0;
     let token;
-    let open;
+    let open2;
     let close;
     let media;
     while (index2--) {
       token = events[index2][1];
-      if (open) {
+      if (open2) {
         if (token.type === "link" || token.type === "labelLink" && token._inactive) {
           break;
         }
@@ -216809,7 +217346,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       } else if (close) {
         if (events[index2][0] === "enter" && (token.type === "labelImage" || token.type === "labelLink") && !token._balanced) {
-          open = index2;
+          open2 = index2;
           if (token.type !== "labelLink") {
             offset = 2;
             break;
@@ -216820,9 +217357,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
     const group2 = {
-      type: events[open][1].type === "labelLink" ? "link" : "image",
+      type: events[open2][1].type === "labelLink" ? "link" : "image",
       start: {
-        ...events[open][1].start
+        ...events[open2][1].start
       },
       end: {
         ...events[events.length - 1][1].end
@@ -216831,7 +217368,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const label2 = {
       type: "label",
       start: {
-        ...events[open][1].start
+        ...events[open2][1].start
       },
       end: {
         ...events[close][1].end
@@ -216840,7 +217377,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const text2 = {
       type: "labelText",
       start: {
-        ...events[open + offset + 2][1].end
+        ...events[open2 + offset + 2][1].end
       },
       end: {
         ...events[close - 2][1].start
@@ -216858,7 +217395,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         context
       ]
     ];
-    media = push(media, events.slice(open + 1, open + offset + 3));
+    media = push(media, events.slice(open2 + 1, open2 + offset + 3));
     media = push(media, [
       [
         "enter",
@@ -216866,7 +217403,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         context
       ]
     ]);
-    media = push(media, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open + offset + 4, close - 3), context));
+    media = push(media, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open2 + offset + 4, close - 3), context));
     media = push(media, [
       [
         "exit",
@@ -216889,7 +217426,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         context
       ]
     ]);
-    splice(events, open, events.length, media);
+    splice(events, open2, events.length, media);
     return events;
   }
   function tokenizeLabelEnd(effects, ok2, nok) {
@@ -217032,9 +217569,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       effects.enter("labelImageMarker");
       effects.consume(code2);
       effects.exit("labelImageMarker");
-      return open;
+      return open2;
     }
-    function open(code2) {
+    function open2(code2) {
       if (code2 === 91) {
         effects.enter("labelMarker");
         effects.consume(code2);
@@ -217664,11 +218201,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return sliceChunks(chunks, token);
     }
     function now() {
-      const { _bufferIndex, _index, line, column, offset } = point2;
+      const { _bufferIndex, _index, line: line2, column, offset } = point2;
       return {
         _bufferIndex,
         _index,
-        line,
+        line: line2,
         column,
         offset
       };
@@ -218306,8 +218843,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return length2;
     }
     function opener(create2, and) {
-      return open;
-      function open(token) {
+      return open2;
+      function open2(token) {
         enter.call(this, create2(token), token);
         if (and) and.call(this, token);
       }
@@ -218341,18 +218878,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     function exit2(token, onExitError) {
       const node2 = this.stack.pop();
-      const open = this.tokenStack.pop();
-      if (!open) {
+      const open2 = this.tokenStack.pop();
+      if (!open2) {
         throw new Error("Cannot close `" + token.type + "` (" + stringifyPosition({
           start: token.start,
           end: token.end
         }) + "): it\u2019s not open");
-      } else if (open[0].type !== token.type) {
+      } else if (open2[0].type !== token.type) {
         if (onExitError) {
-          onExitError.call(this, token, open[0]);
+          onExitError.call(this, token, open2[0]);
         } else {
-          const handler2 = open[1] || defaultOnError;
-          handler2.call(this, token, open[0]);
+          const handler2 = open2[1] || defaultOnError;
+          handler2.call(this, token, open2[0]);
         }
       }
       node2.position.end = point(token.end);
@@ -219237,7 +219774,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let cellIndex = -1;
     const cells2 = [];
     while (++cellIndex < length2) {
-      const cell = node2.children[cellIndex];
+      const cell2 = node2.children[cellIndex];
       const properties2 = {};
       const alignValue = align ? align[cellIndex] : void 0;
       if (alignValue) {
@@ -219249,10 +219786,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         properties: properties2,
         children: []
       };
-      if (cell) {
-        result2.children = state.all(cell);
-        state.patch(cell, result2);
-        result2 = state.applyData(cell, result2);
+      if (cell2) {
+        result2.children = state.all(cell2);
+        state.patch(cell2, result2);
+        result2 = state.applyData(cell2, result2);
       }
       cells2.push(result2);
     }
@@ -221199,11 +221736,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return value;
     }
   }
-  function mapExceptFirst(line, index2, blank2) {
-    return index2 === 0 ? line : mapAll(line, index2, blank2);
+  function mapExceptFirst(line2, index2, blank2) {
+    return index2 === 0 ? line2 : mapAll(line2, index2, blank2);
   }
-  function mapAll(line, index2, blank2) {
-    return (blank2 ? "" : "    ") + line;
+  function mapAll(line2, index2, blank2) {
+    return (blank2 ? "" : "    ") + line2;
   }
   const constructsWithoutStrikethrough = [
     "autolink",
@@ -221287,15 +221824,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         mostCellsPerRow = table2[rowIndex].length;
       }
       while (++columnIndex2 < table2[rowIndex].length) {
-        const cell = serialize(table2[rowIndex][columnIndex2]);
+        const cell2 = serialize(table2[rowIndex][columnIndex2]);
         if (settings.alignDelimiters !== false) {
-          const size = stringLength(cell);
+          const size = stringLength(cell2);
           sizes2[columnIndex2] = size;
           if (longestCellByColumn[columnIndex2] === void 0 || size > longestCellByColumn[columnIndex2]) {
             longestCellByColumn[columnIndex2] = size;
           }
         }
-        row3.push(cell);
+        row3.push(cell2);
       }
       cellMatrix[rowIndex] = row3;
       sizeMatrix[rowIndex] = sizes2;
@@ -221327,7 +221864,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         after = ":";
       }
       let size = settings.alignDelimiters === false ? 1 : Math.max(1, longestCellByColumn[columnIndex] - before.length - after.length);
-      const cell = before + "-".repeat(size) + after;
+      const cell2 = before + "-".repeat(size) + after;
       if (settings.alignDelimiters !== false) {
         size = before.length + size + after.length;
         if (size > longestCellByColumn[columnIndex]) {
@@ -221335,7 +221872,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         sizes[columnIndex] = size;
       }
-      row2[columnIndex] = cell;
+      row2[columnIndex] = cell2;
     }
     cellMatrix.splice(1, 0, row2);
     sizeMatrix.splice(1, 0, sizes);
@@ -221345,9 +221882,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const row3 = cellMatrix[rowIndex];
       const sizes2 = sizeMatrix[rowIndex];
       columnIndex = -1;
-      const line = [];
+      const line2 = [];
       while (++columnIndex < mostCellsPerRow) {
-        const cell = row3[columnIndex] || "";
+        const cell2 = row3[columnIndex] || "";
         let before = "";
         let after = "";
         if (settings.alignDelimiters !== false) {
@@ -221368,26 +221905,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }
         if (settings.delimiterStart !== false && !columnIndex) {
-          line.push("|");
+          line2.push("|");
         }
-        if (settings.padding !== false && !(settings.alignDelimiters === false && cell === "") && (settings.delimiterStart !== false || columnIndex)) {
-          line.push(" ");
+        if (settings.padding !== false && !(settings.alignDelimiters === false && cell2 === "") && (settings.delimiterStart !== false || columnIndex)) {
+          line2.push(" ");
         }
         if (settings.alignDelimiters !== false) {
-          line.push(before);
+          line2.push(before);
         }
-        line.push(cell);
+        line2.push(cell2);
         if (settings.alignDelimiters !== false) {
-          line.push(after);
+          line2.push(after);
         }
         if (settings.padding !== false) {
-          line.push(" ");
+          line2.push(" ");
         }
         if (settings.delimiterEnd !== false || columnIndex !== mostCellsPerRow - 1) {
-          line.push("|");
+          line2.push("|");
         }
       }
-      lines.push(settings.delimiterEnd === false ? line.join("").replace(/ +$/, "") : line.join(""));
+      lines.push(settings.delimiterEnd === false ? line2.join("").replace(/ +$/, "") : line2.join(""));
     }
     return lines.join("\n");
   }
@@ -221407,8 +221944,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     exit2();
     return value;
   }
-  function map$1(line, _2, blank2) {
-    return ">" + (blank2 ? "" : " ") + line;
+  function map$1(line2, _2, blank2) {
+    return ">" + (blank2 ? "" : " ") + line2;
   }
   function patternInScope(stack2, pattern) {
     return listInScope(stack2, pattern.inConstruct, true) && !listInScope(stack2, pattern.notInConstruct, false);
@@ -221518,8 +222055,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     exit2();
     return value;
   }
-  function map(line, _2, blank2) {
-    return (blank2 ? "" : "    ") + line;
+  function map(line2, _2, blank2) {
+    return (blank2 ? "" : "    ") + line2;
   }
   function checkQuote(state) {
     const marker = state.options.quote || '"';
@@ -221637,8 +222174,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...tracker.current()
     }));
     const betweenHead = between.charCodeAt(0);
-    const open = encodeInfo(info.before.charCodeAt(info.before.length - 1), betweenHead, marker);
-    if (open.inside) {
+    const open2 = encodeInfo(info.before.charCodeAt(info.before.length - 1), betweenHead, marker);
+    if (open2.inside) {
       between = encodeCharacterReference(betweenHead) + between.slice(1);
     }
     const betweenTail = between.charCodeAt(between.length - 1);
@@ -221650,7 +222187,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     exit2();
     state.attentionEncodeSurroundingInfo = {
       after: close.outside,
-      before: open.outside
+      before: open2.outside
     };
     return before + between + after;
   }
@@ -222026,11 +222563,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const value = state.indentLines(state.containerFlow(node2, tracker.current()), map2);
     exit2();
     return value;
-    function map2(line, index2, blank2) {
+    function map2(line2, index2, blank2) {
       if (index2) {
-        return (blank2 ? "" : " ".repeat(size)) + line;
+        return (blank2 ? "" : " ".repeat(size)) + line2;
       }
-      return (blank2 ? bullet : bullet + " ".repeat(size - bullet.length)) + line;
+      return (blank2 ? bullet : bullet + " ".repeat(size - bullet.length)) + line2;
     }
   }
   function paragraph(node2, _2, state, info) {
@@ -222085,8 +222622,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...tracker.current()
     }));
     const betweenHead = between.charCodeAt(0);
-    const open = encodeInfo(info.before.charCodeAt(info.before.length - 1), betweenHead, marker);
-    if (open.inside) {
+    const open2 = encodeInfo(info.before.charCodeAt(info.before.length - 1), betweenHead, marker);
+    if (open2.inside) {
       between = encodeCharacterReference(betweenHead) + between.slice(1);
     }
     const betweenTail = between.charCodeAt(between.length - 1);
@@ -222098,7 +222635,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     exit2();
     state.attentionEncodeSurroundingInfo = {
       after: close.outside,
-      before: open.outside
+      before: open2.outside
     };
     return before + between + after;
   }
@@ -223068,19 +223605,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       let index2 = -1;
       while (++index2 < events.length) {
         if (events[index2][0] === "enter" && events[index2][1].type === "strikethroughSequenceTemporary" && events[index2][1]._close) {
-          let open = index2;
-          while (open--) {
-            if (events[open][0] === "exit" && events[open][1].type === "strikethroughSequenceTemporary" && events[open][1]._open && events[index2][1].end.offset - events[index2][1].start.offset === events[open][1].end.offset - events[open][1].start.offset) {
+          let open2 = index2;
+          while (open2--) {
+            if (events[open2][0] === "exit" && events[open2][1].type === "strikethroughSequenceTemporary" && events[open2][1]._open && events[index2][1].end.offset - events[index2][1].start.offset === events[open2][1].end.offset - events[open2][1].start.offset) {
               events[index2][1].type = "strikethroughSequence";
-              events[open][1].type = "strikethroughSequence";
+              events[open2][1].type = "strikethroughSequence";
               const strikethrough2 = {
                 type: "strikethrough",
-                start: Object.assign({}, events[open][1].start),
+                start: Object.assign({}, events[open2][1].start),
                 end: Object.assign({}, events[index2][1].end)
               };
               const text2 = {
                 type: "strikethroughText",
-                start: Object.assign({}, events[open][1].end),
+                start: Object.assign({}, events[open2][1].end),
                 end: Object.assign({}, events[index2][1].start)
               };
               const nextEvents = [
@@ -223091,12 +223628,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ],
                 [
                   "enter",
-                  events[open][1],
+                  events[open2][1],
                   context
                 ],
                 [
                   "exit",
-                  events[open][1],
+                  events[open2][1],
                   context
                 ],
                 [
@@ -223107,7 +223644,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ];
               const insideSpan2 = context.parser.constructs.insideSpan.null;
               if (insideSpan2) {
-                splice(nextEvents, nextEvents.length, 0, resolveAll(insideSpan2, events.slice(open + 1, index2), context));
+                splice(nextEvents, nextEvents.length, 0, resolveAll(insideSpan2, events.slice(open2 + 1, index2), context));
               }
               splice(nextEvents, nextEvents.length, 0, [
                 [
@@ -223131,8 +223668,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   context
                 ]
               ]);
-              splice(events, open - 1, index2 - open + 3, nextEvents);
-              index2 = open + nextEvents.length - 2;
+              splice(events, open2 - 1, index2 - open2 + 3, nextEvents);
+              index2 = open2 + nextEvents.length - 2;
               break;
             }
           }
@@ -223156,15 +223693,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           return nok(code2);
         }
         effects.enter("strikethroughSequenceTemporary");
-        return more(code2);
+        return more2(code2);
       }
-      function more(code2) {
+      function more2(code2) {
         const before = classifyCharacter(previous2);
         if (code2 === 126) {
           if (size > 1) return nok(code2);
           effects.consume(code2);
           size++;
-          return more;
+          return more2;
         }
         if (size < 2 && !single) return nok(code2);
         const token = effects.exit("strikethroughSequenceTemporary");
@@ -223487,7 +224024,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       0,
       0
     ];
-    let cell = [
+    let cell2 = [
       0,
       0,
       0,
@@ -223531,7 +224068,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             0,
             0
           ];
-          cell = [
+          cell2 = [
             0,
             index2 + 1,
             0,
@@ -223555,9 +224092,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           rowKind = token.type === "tableDelimiterRow" ? 2 : currentBody ? 3 : 1;
         } else if (rowKind && (token.type === "data" || token.type === "tableDelimiterMarker" || token.type === "tableDelimiterFiller")) {
           inFirstCellAwaitingPipe = false;
-          if (cell[2] === 0) {
+          if (cell2[2] === 0) {
             if (lastCell[1] !== 0) {
-              cell[0] = cell[1];
+              cell2[0] = cell2[1];
               currentCell = flushCell(map2, context, lastCell, rowKind, void 0, currentCell);
               lastCell = [
                 0,
@@ -223566,18 +224103,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 0
               ];
             }
-            cell[2] = index2;
+            cell2[2] = index2;
           }
         } else if (token.type === "tableCellDivider") {
           if (inFirstCellAwaitingPipe) {
             inFirstCellAwaitingPipe = false;
           } else {
             if (lastCell[1] !== 0) {
-              cell[0] = cell[1];
+              cell2[0] = cell2[1];
               currentCell = flushCell(map2, context, lastCell, rowKind, void 0, currentCell);
             }
-            lastCell = cell;
-            cell = [
+            lastCell = cell2;
+            cell2 = [
               lastCell[1],
               index2,
               0,
@@ -223591,14 +224128,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       } else if (token.type === "tableRow" || token.type === "tableDelimiterRow") {
         lastTableEnd = index2;
         if (lastCell[1] !== 0) {
-          cell[0] = cell[1];
+          cell2[0] = cell2[1];
           currentCell = flushCell(map2, context, lastCell, rowKind, index2, currentCell);
-        } else if (cell[1] !== 0) {
-          currentCell = flushCell(map2, context, cell, rowKind, index2, currentCell);
+        } else if (cell2[1] !== 0) {
+          currentCell = flushCell(map2, context, cell2, rowKind, index2, currentCell);
         }
         rowKind = 0;
       } else if (rowKind && (token.type === "data" || token.type === "tableDelimiterMarker" || token.type === "tableDelimiterFiller")) {
-        cell[3] = index2;
+        cell2[3] = index2;
       }
     }
     if (lastTableEnd !== 0) {
@@ -223725,8 +224262,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function tokenizeTasklistCheck(effects, ok2, nok) {
     const self2 = this;
-    return open;
-    function open(code2) {
+    return open2;
+    function open2(code2) {
       if (self2.previous !== null || !self2._gfmTasklistFirstContentOfListItem) {
         return nok(code2);
       }
@@ -224177,7 +224714,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     } else if (behavior === "wrap") {
       method = wrap2;
     } else {
-      method = inject2;
+      method = inject;
       if (!properties2) {
         properties2 = {
           ariaHidden: "true",
@@ -224193,7 +224730,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       });
     };
-    function inject2(node2) {
+    function inject(node2) {
       const children = toChildren(content2 || contentDefaults, node2);
       node2.children[behavior === "prepend" ? "unshift" : "push"](create(node2, toProperties(properties2, node2), children));
       return [
@@ -225052,12 +225589,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return cached;
   }
   function charactersToExpression(subset) {
-    const groups = [];
+    const groups2 = [];
     let index2 = -1;
     while (++index2 < subset.length) {
-      groups.push(subset[index2].replace(regexEscapeRegex, "\\$&"));
+      groups2.push(subset[index2].replace(regexEscapeRegex, "\\$&"));
     }
-    return new RegExp("(?:" + groups.join("|") + ")", "g");
+    return new RegExp("(?:" + groups2.join("|") + ")", "g");
   }
   const hexadecimalRegex = /[\dA-Fa-f]/;
   function toHexadecimal(code2, next2, omit) {
@@ -234987,13 +235524,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         return true;
       }
-      function findClosingBracket(open, close) {
+      function findClosingBracket(open2, close) {
         var stackHeight = 1;
         for (var i3 = currentIndex; i3 < validTokens.length; i3++) {
           var token = validTokens[i3];
           var content2 = token.content;
           if (token.type === "punctuation" && typeof content2 === "string") {
-            if (open.test(content2)) {
+            if (open2.test(content2)) {
               stackHeight++;
             } else if (close.test(content2)) {
               stackHeight--;
@@ -237118,19 +237655,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         ]
       });
-      function withId(source2, flags) {
+      function withId2(source2, flags) {
         return RegExp(source2.replace(/<ID>/g, function() {
           return /(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*/.source;
         }), flags);
       }
       Prism3.languages.insertBefore("javascript", "keyword", {
         imports: {
-          pattern: withId(/(\bimport\b\s*)(?:<ID>(?:\s*,\s*(?:\*\s*as\s+<ID>|\{[^{}]*\}))?|\*\s*as\s+<ID>|\{[^{}]*\})(?=\s*\bfrom\b)/.source),
+          pattern: withId2(/(\bimport\b\s*)(?:<ID>(?:\s*,\s*(?:\*\s*as\s+<ID>|\{[^{}]*\}))?|\*\s*as\s+<ID>|\{[^{}]*\})(?=\s*\bfrom\b)/.source),
           lookbehind: true,
           inside: Prism3.languages.javascript
         },
         exports: {
-          pattern: withId(/(\bexport\b\s*)(?:\*(?:\s*as\s+<ID>)?(?=\s*\bfrom\b)|\{[^{}]*\})/.source),
+          pattern: withId2(/(\bexport\b\s*)(?:\*(?:\s*as\s+<ID>)?(?=\s*\bfrom\b)|\{[^{}]*\})/.source),
           lookbehind: true,
           inside: Prism3.languages.javascript
         }
@@ -237163,7 +237700,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
       Prism3.languages.insertBefore("javascript", "punctuation", {
         "property-access": {
-          pattern: withId(/(\.\s*)#?<ID>/.source),
+          pattern: withId2(/(\.\s*)#?<ID>/.source),
           lookbehind: true
         },
         "maybe-class-name": {
@@ -247703,16 +248240,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       props.extraCommands
     ]);
     var textareaDomRef = reactExports.useRef();
-    var active = reactExports.useRef("preview");
+    var active2 = reactExports.useRef("preview");
     var initScroll = reactExports.useRef(false);
     reactExports.useMemo(() => {
       textareaDomRef.current = state.textareaWarp;
       if (state.textareaWarp) {
         state.textareaWarp.addEventListener("mouseover", () => {
-          active.current = "text";
+          active2.current = "text";
         });
         state.textareaWarp.addEventListener("mouseleave", () => {
-          active.current = "preview";
+          active2.current = "preview";
         });
       }
     }, [
@@ -247723,21 +248260,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       var textareaDom = textareaDomRef.current;
       var previewDom = previewRef.current ? previewRef.current : void 0;
       if (!initScroll.current) {
-        active.current = type;
+        active2.current = type;
         initScroll.current = true;
       }
       if (textareaDom && previewDom) {
         var scale2 = (textareaDom.scrollHeight - textareaDom.offsetHeight) / (previewDom.scrollHeight - previewDom.offsetHeight);
-        if (e2.target === textareaDom && active.current === "text") {
+        if (e2.target === textareaDom && active2.current === "text") {
           previewDom.scrollTop = textareaDom.scrollTop / scale2;
         }
-        if (e2.target === previewDom && active.current === "preview") {
+        if (e2.target === previewDom && active2.current === "preview") {
           textareaDom.scrollTop = previewDom.scrollTop * scale2;
         }
         var scrollTop = 0;
-        if (active.current === "text") {
+        if (active2.current === "text") {
           scrollTop = textareaDom.scrollTop || 0;
-        } else if (active.current === "preview") {
+        } else if (active2.current === "preview") {
           scrollTop = previewDom.scrollTop || 0;
         }
         dispatch({
@@ -247917,62 +248454,60 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }, variant === "detail" ? story.id : storyIndex)
     });
   };
-  const rows = "_rows_17hko_1";
-  const compactRow = "_compactRow_17hko_10";
-  const compactRowEditable = "_compactRowEditable_17hko_23";
-  const rowChevronSpacer = "_rowChevronSpacer_17hko_27";
-  const rowThumbnail = "_rowThumbnail_17hko_33";
-  const dragHandle$1 = "_dragHandle_17hko_44";
-  const rowMainHit = "_rowMainHit_17hko_71";
-  const rowTextStack = "_rowTextStack_17hko_89";
-  const rowTitleRow = "_rowTitleRow_17hko_98";
-  const compactRowDragging = "_compactRowDragging_17hko_110";
-  const compactRowDropTarget = "_compactRowDropTarget_17hko_116";
-  const rowOpenDetailButton = "_rowOpenDetailButton_17hko_120";
-  const rowTitle = "_rowTitle_17hko_98";
-  const rowContent = "_rowContent_17hko_144";
-  const annotationBadge = "_annotationBadge_17hko_161";
-  const rowViewportActions = "_rowViewportActions_17hko_180";
-  const annotationIcon = "_annotationIcon_17hko_191";
-  const annotationCount = "_annotationCount_17hko_199";
-  const visuallyHidden = "_visuallyHidden_17hko_204";
-  const detailView = "_detailView_17hko_216";
-  const detailHeader = "_detailHeader_17hko_224";
-  const backButton = "_backButton_17hko_235";
-  const detailTitle = "_detailTitle_17hko_252";
-  const detailBody = "_detailBody_17hko_263";
-  const detailBodyInner = "_detailBodyInner_17hko_271";
-  const detailTitleFieldWrap = "_detailTitleFieldWrap_17hko_277";
-  const detailTitleLabel = "_detailTitleLabel_17hko_285";
-  const detailTitleInput = "_detailTitleInput_17hko_293";
-  const detailMarkdownSection = "_detailMarkdownSection_17hko_305";
-  const detailAnnotationsSection = "_detailAnnotationsSection_17hko_309";
-  const detailClassesSection = "_detailClassesSection_17hko_313";
-  const detailSelectionActions = "_detailSelectionActions_17hko_317";
-  const detailSelectionButton = "_detailSelectionButton_17hko_321";
-  const detailCollapsible = "_detailCollapsible_17hko_338";
-  const detailCollapsibleHeader = "_detailCollapsibleHeader_17hko_343";
-  const detailCollapsibleCollapsed = "_detailCollapsibleCollapsed_17hko_372";
-  const detailCollapsibleChevron = "_detailCollapsibleChevron_17hko_376";
-  const detailCollapsibleTitle = "_detailCollapsibleTitle_17hko_389";
-  const detailCollapsibleCount = "_detailCollapsibleCount_17hko_394";
-  const detailCollapsibleBody = "_detailCollapsibleBody_17hko_400";
-  const channelGroupDropdown = "_channelGroupDropdown_17hko_406";
-  const channelGroupDropdownTrigger = "_channelGroupDropdownTrigger_17hko_411";
-  const channelGroupDropdownTriggerMain = "_channelGroupDropdownTriggerMain_17hko_433";
-  const channelGroupDropdownTitle = "_channelGroupDropdownTitle_17hko_442";
-  const channelGroupDropdownChannels = "_channelGroupDropdownChannels_17hko_449";
-  const channelGroupDropdownChevron = "_channelGroupDropdownChevron_17hko_457";
-  const channelGroupDropdownMenu = "_channelGroupDropdownMenu_17hko_466";
-  const channelGroupDropdownItem = "_channelGroupDropdownItem_17hko_485";
-  const channelGroupDropdownOption = "_channelGroupDropdownOption_17hko_490";
-  const styles$f = {
+  const rows = "_rows_1navb_1";
+  const compactRow = "_compactRow_1navb_10";
+  const compactRowEditable = "_compactRowEditable_1navb_23";
+  const rowChevronSpacer = "_rowChevronSpacer_1navb_27";
+  const rowThumbnail = "_rowThumbnail_1navb_33";
+  const dragHandle = "_dragHandle_1navb_44";
+  const rowMainHit = "_rowMainHit_1navb_71";
+  const rowTextStack = "_rowTextStack_1navb_89";
+  const rowTitleRow = "_rowTitleRow_1navb_98";
+  const compactRowDragging = "_compactRowDragging_1navb_110";
+  const compactRowDropTarget = "_compactRowDropTarget_1navb_116";
+  const rowOpenDetailButton = "_rowOpenDetailButton_1navb_120";
+  const rowTitle = "_rowTitle_1navb_98";
+  const rowContent = "_rowContent_1navb_144";
+  const annotationBadge = "_annotationBadge_1navb_161";
+  const rowViewportActions = "_rowViewportActions_1navb_180";
+  const annotationIcon = "_annotationIcon_1navb_191";
+  const annotationCount = "_annotationCount_1navb_199";
+  const visuallyHidden = "_visuallyHidden_1navb_204";
+  const detailView = "_detailView_1navb_216";
+  const detailHeader = "_detailHeader_1navb_224";
+  const backButton = "_backButton_1navb_235";
+  const detailTitle = "_detailTitle_1navb_252";
+  const detailBody = "_detailBody_1navb_263";
+  const detailBodyInner = "_detailBodyInner_1navb_271";
+  const detailTitleFieldWrap = "_detailTitleFieldWrap_1navb_277";
+  const detailTitleLabel = "_detailTitleLabel_1navb_285";
+  const detailTitleInput = "_detailTitleInput_1navb_293";
+  const detailMarkdownSection = "_detailMarkdownSection_1navb_305";
+  const detailAnnotationsSection = "_detailAnnotationsSection_1navb_309";
+  const detailClassesSection = "_detailClassesSection_1navb_313";
+  const detailCollapsible = "_detailCollapsible_1navb_318";
+  const detailCollapsibleHeader = "_detailCollapsibleHeader_1navb_323";
+  const detailCollapsibleCollapsed = "_detailCollapsibleCollapsed_1navb_352";
+  const detailCollapsibleChevron = "_detailCollapsibleChevron_1navb_356";
+  const detailCollapsibleTitle = "_detailCollapsibleTitle_1navb_369";
+  const detailCollapsibleCount = "_detailCollapsibleCount_1navb_374";
+  const detailCollapsibleBody = "_detailCollapsibleBody_1navb_380";
+  const channelGroupDropdown = "_channelGroupDropdown_1navb_386";
+  const channelGroupDropdownTrigger = "_channelGroupDropdownTrigger_1navb_391";
+  const channelGroupDropdownTriggerMain = "_channelGroupDropdownTriggerMain_1navb_413";
+  const channelGroupDropdownTitle = "_channelGroupDropdownTitle_1navb_422";
+  const channelGroupDropdownChannels = "_channelGroupDropdownChannels_1navb_429";
+  const channelGroupDropdownChevron = "_channelGroupDropdownChevron_1navb_437";
+  const channelGroupDropdownMenu = "_channelGroupDropdownMenu_1navb_446";
+  const channelGroupDropdownItem = "_channelGroupDropdownItem_1navb_465";
+  const channelGroupDropdownOption = "_channelGroupDropdownOption_1navb_470";
+  const styles$e = {
     rows,
     compactRow,
     compactRowEditable,
     rowChevronSpacer,
     rowThumbnail,
-    dragHandle: dragHandle$1,
+    dragHandle,
     rowMainHit,
     rowTextStack,
     rowTitleRow,
@@ -247998,8 +248533,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     detailMarkdownSection,
     detailAnnotationsSection,
     detailClassesSection,
-    detailSelectionActions,
-    detailSelectionButton,
     detailCollapsible,
     detailCollapsibleHeader,
     detailCollapsibleCollapsed,
@@ -248021,9 +248554,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     var _a2;
     return ((_a2 = story.shapeIds) == null ? void 0 : _a2.length) ?? 0;
   };
-  const annotationCountLabel = (count2) => `${count2} ${count2 === 1 ? "shape" : "shapes"}`;
-  function channelNamesForGroup(group2, sourceChannels) {
-    return (group2.channels ?? []).map((gc2) => findSourceChannel(sourceChannels, gc2.channelId)).filter((sc2) => sc2 != null).map((sc2) => sc2.name);
+  const annotationCountLabel = (count2) => `${count2} ${count2 === 1 ? "annotation" : "annotations"}`;
+  function channelNamesForGroup(group2, sourceChannels2) {
+    return (group2.channels ?? []).map((gc2) => findSourceChannel(sourceChannels2, gc2.channelId)).filter((sc2) => sc2 != null).map((sc2) => sc2.name);
   }
   const WaypointsList = (props) => {
     var _a2;
@@ -248033,7 +248566,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const images = useDocumentStore((s2) => s2.images);
     const featureTables = useDocumentStore((s2) => s2.featureTables);
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
+    const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
     const docImageWidth = useDocumentStore((s2) => {
@@ -248048,7 +248581,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     const imageWidth = frame2.pixelWidth;
     const imageHeight = frame2.pixelHeight;
-    const { activeStoryIndex, setActiveStory, showOnlyChannelGroup, addStory, updateStory, reorderStories, persistImportedShapesToStory, setTargetWaypointCamera, captureSquareViewportThumbnail, removeStory, setShowSquareViewportOverlay, setAuthoringWaypointEditorOpen, setAuthoringWaypointShapesIndex, setOpenWaypointId, handleToolChange, setImageSelectionMaskFromWaypoint, layersPanelSelectedShapeIds, editWaypointOnOpen, setEditWaypointOnOpen } = useAppStore();
+    const { activeStoryIndex, setActiveStory, showOnlyChannelGroup, addStory, updateStory, reorderStories, persistImportedShapesToStory, setTargetWaypointCamera, captureSquareViewportThumbnail, removeStory, setShowSquareViewportOverlay, setAuthoringWaypointEditorOpen, setAuthoringWaypointShapesIndex, setOpenWaypointId, handleToolChange, editWaypointOnOpen, setEditWaypointOnOpen } = useAppStore();
     const previousDetailStoryIdRef = reactExports.useRef(null);
     const detailBodyRef = reactExports.useRef(null);
     const detailTitleFieldId = reactExports.useId();
@@ -248425,7 +248958,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const listHeader = jsxRuntimeExports.jsx(CompactHeader, {
       actions: canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
         onClick: handleAddWaypoint,
-        title: "Add",
+        title: "Add waypoint",
         "aria-label": "Add waypoint",
         children: jsxRuntimeExports.jsx(PlusIcon, {})
       }) : void 0
@@ -248434,13 +248967,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         listHeader,
         waypoints.length === 0 ? jsxRuntimeExports.jsx("div", {
-          className: panel$1.emptyMessage,
+          className: panel$2.emptyMessage,
           children: "No waypoints yet"
         }) : jsxRuntimeExports.jsx("ul", {
           className: [
-            styles$f.rows,
-            panel$1.authorPanelBody,
-            panel$1.thinScrollbar
+            styles$e.rows,
+            panel$2.authorPanelBody,
+            panel$2.thinScrollbar
           ].join(" "),
           children: waypoints.map((story, index2) => {
             const storyId = story.id;
@@ -248451,11 +248984,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             const isDropTarget = dropTargetStoryId === storyId;
             return jsxRuntimeExports.jsxs("li", {
               className: [
-                styles$f.compactRow,
-                canEdit ? styles$f.compactRowEditable : "",
+                styles$e.compactRow,
+                canEdit ? styles$e.compactRowEditable : "",
                 isActive ? minervaTheme.selectLeft : "",
-                isDragging ? styles$f.compactRowDragging : "",
-                isDropTarget ? styles$f.compactRowDropTarget : ""
+                isDragging ? styles$e.compactRowDragging : "",
+                isDropTarget ? styles$e.compactRowDropTarget : ""
               ].filter(Boolean).join(" "),
               onDragOver: (e2) => handleDragOverRow(storyId, e2),
               onDragLeave: handleDragLeaveRow,
@@ -248466,69 +248999,69 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               children: [
                 canEdit ? jsxRuntimeExports.jsx("button", {
                   type: "button",
-                  className: styles$f.dragHandle,
+                  className: styles$e.dragHandle,
                   draggable: true,
-                  title: `Drag ${story.title}`,
-                  "aria-label": `Drag ${story.title}`,
+                  title: "Reorder",
+                  "aria-label": `Reorder ${story.title}`,
                   onDragStart: (e2) => handleDragStart(storyId, e2),
                   onDragEnd: handleDragEnd,
                   children: "\u22EE\u22EE"
                 }) : null,
                 canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
                   variant: "row",
-                  className: styles$f.rowOpenDetailButton,
-                  title: "Open waypoint details",
+                  className: styles$e.rowOpenDetailButton,
+                  title: "Edit waypoint",
                   onClick: () => openDetailForStoryId(storyId),
                   children: jsxRuntimeExports.jsx(ChevronIcon, {
                     direction: "right"
                   })
                 }) : jsxRuntimeExports.jsx("div", {
-                  className: styles$f.rowChevronSpacer,
+                  className: styles$e.rowChevronSpacer,
                   "aria-hidden": true
                 }),
                 jsxRuntimeExports.jsxs("button", {
                   type: "button",
-                  className: `${minervaTheme.focusRing} ${styles$f.rowMainHit}`,
-                  "aria-label": `Select waypoint: ${story.title}`,
+                  className: `${minervaTheme.focusRing} ${styles$e.rowMainHit}`,
+                  "aria-label": `Select ${story.title}`,
                   onClick: () => activateStoryIndex(index2, true),
                   onDoubleClick: () => openDetailForStoryId(storyId),
                   children: [
                     story.thumbnail ? jsxRuntimeExports.jsx("img", {
-                      className: `${minervaTheme.surface} ${styles$f.rowThumbnail}`,
+                      className: `${minervaTheme.surface} ${styles$e.rowThumbnail}`,
                       src: story.thumbnail,
                       width: WAYPOINT_THUMBNAIL_PIXEL_SIZE,
                       height: WAYPOINT_THUMBNAIL_PIXEL_SIZE,
                       alt: "",
                       "aria-hidden": true
                     }) : jsxRuntimeExports.jsx("div", {
-                      className: `${minervaTheme.surface} ${styles$f.rowThumbnail}`,
+                      className: `${minervaTheme.surface} ${styles$e.rowThumbnail}`,
                       "aria-hidden": true
                     }),
                     jsxRuntimeExports.jsxs("div", {
-                      className: styles$f.rowTextStack,
+                      className: styles$e.rowTextStack,
                       children: [
                         jsxRuntimeExports.jsxs("div", {
-                          className: styles$f.rowTitleRow,
+                          className: styles$e.rowTitleRow,
                           children: [
                             jsxRuntimeExports.jsx("span", {
-                              className: styles$f.rowTitle,
+                              className: styles$e.rowTitle,
                               title: story.title,
                               children: story.title
                             }),
                             jsxRuntimeExports.jsxs("span", {
-                              className: `${minervaTheme.surface} ${styles$f.annotationBadge}`,
+                              className: `${minervaTheme.surface} ${styles$e.annotationBadge}`,
                               title: annotationTitle,
                               children: [
                                 jsxRuntimeExports.jsx("span", {
-                                  className: styles$f.visuallyHidden,
+                                  className: styles$e.visuallyHidden,
                                   children: annotationTitle
                                 }),
                                 jsxRuntimeExports.jsx(SvgShapes, {
-                                  className: styles$f.annotationIcon,
+                                  className: styles$e.annotationIcon,
                                   "aria-hidden": true
                                 }),
                                 jsxRuntimeExports.jsx("span", {
-                                  className: styles$f.annotationCount,
+                                  className: styles$e.annotationCount,
                                   "aria-hidden": true,
                                   children: annotationCount2
                                 })
@@ -248537,7 +249070,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                           ]
                         }),
                         jsxRuntimeExports.jsx("span", {
-                          className: styles$f.rowContent,
+                          className: styles$e.rowContent,
                           title: story.content ?? "",
                           children: story.content ?? ""
                         })
@@ -248546,21 +249079,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   ]
                 }),
                 jsxRuntimeExports.jsxs("div", {
-                  className: styles$f.rowViewportActions,
+                  className: styles$e.rowViewportActions,
                   children: [
-                    canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
-                      variant: "row",
-                      title: "Delete waypoint",
-                      "aria-label": `Delete waypoint: ${story.title}`,
-                      onClick: () => removeStory(index2),
-                      children: jsxRuntimeExports.jsx(TrashIcon, {
-                        title: "Delete",
-                        size: 14
-                      })
-                    }) : null,
                     jsxRuntimeExports.jsxs(PanelIconButton, {
                       variant: "row",
-                      title: "Jump to waypoint view",
                       onClick: () => activateStoryIndex(index2),
                       children: [
                         jsxRuntimeExports.jsx(SvgJumpToView, {
@@ -248569,14 +249091,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                           "aria-hidden": true
                         }),
                         jsxRuntimeExports.jsx("span", {
-                          className: styles$f.visuallyHidden,
+                          className: styles$e.visuallyHidden,
                           children: "Jump to waypoint view"
                         })
                       ]
                     }),
                     jsxRuntimeExports.jsxs(PanelIconButton, {
                       variant: "row",
-                      title: "Update viewport",
                       onClick: (event) => handleOverwriteView(index2, event),
                       children: [
                         jsxRuntimeExports.jsx(SvgOverwriteView, {
@@ -248585,11 +249106,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                           "aria-hidden": true
                         }),
                         jsxRuntimeExports.jsx("span", {
-                          className: styles$f.visuallyHidden,
+                          className: styles$e.visuallyHidden,
                           children: "Update viewport"
                         })
                       ]
-                    })
+                    }),
+                    canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
+                      variant: "row",
+                      title: "Delete waypoint",
+                      "aria-label": `Delete ${story.title}`,
+                      onClick: () => removeStory(index2),
+                      children: jsxRuntimeExports.jsx(TrashIcon, {
+                        size: 14
+                      })
+                    }) : null
                   ]
                 })
               ]
@@ -248601,7 +249131,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const renderDetail = () => {
       if (!detailStory) return renderList();
       const detailAnnotationCount = countWaypointAnnotations(detailStory);
-      const detailAnnotationText = annotationCountLabel(detailAnnotationCount);
       const handleDetailTitleBlur = (event) => {
         if (!canEdit) return;
         const raw2 = event.target.value;
@@ -248622,7 +249151,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (channelGroups.length > 0) {
         selectedGroup = channelGroups.find((group2) => group2.id === detailStory.groupId) ?? channelGroups[0];
         selectedGroupUuid = selectedGroup.id;
-        const selectedChannelNames = channelNamesForGroup(selectedGroup, sourceChannels);
+        const selectedChannelNames = channelNamesForGroup(selectedGroup, sourceChannels2);
         selectedChannelsSubtitle = selectedChannelNames.join(", ");
       }
       const classTables = featureTables.filter((table2) => selectedGroup == null ? void 0 : selectedGroup.channels.some((gc2) => gc2.channelId === table2.sourceChannelId));
@@ -248637,16 +249166,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         scheduleThumbnailCaptureForStory(detailStoryIndex, true, true, 1100);
       };
       return jsxRuntimeExports.jsxs("div", {
-        className: styles$f.detailView,
+        className: styles$e.detailView,
         children: [
           jsxRuntimeExports.jsxs("div", {
-            className: styles$f.detailHeader,
+            className: styles$e.detailHeader,
             children: [
               jsxRuntimeExports.jsxs("button", {
                 type: "button",
-                className: `${minervaTheme.focusRing} ${styles$f.backButton}`,
+                className: `${minervaTheme.focusRing} ${styles$e.backButton}`,
                 onClick: () => setDetailStoryId(null),
-                title: "Back to waypoint list",
                 children: [
                   jsxRuntimeExports.jsx(ChevronIcon, {
                     direction: "left"
@@ -248657,7 +249185,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$f.detailTitle,
+                className: styles$e.detailTitle,
                 title: detailStory.title,
                 children: detailStory.title
               })
@@ -248665,24 +249193,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }),
           jsxRuntimeExports.jsx("div", {
             className: [
-              styles$f.detailBody,
-              panel$1.thinScrollbar
+              styles$e.detailBody,
+              panel$2.thinScrollbar
             ].join(" "),
             ref: detailBodyRef,
             children: jsxRuntimeExports.jsxs("div", {
-              className: styles$f.detailBodyInner,
+              className: styles$e.detailBodyInner,
               children: [
                 jsxRuntimeExports.jsxs("div", {
-                  className: `${minervaTheme.surface} ${styles$f.detailTitleFieldWrap}`,
+                  className: `${minervaTheme.surface} ${styles$e.detailTitleFieldWrap}`,
                   children: [
                     jsxRuntimeExports.jsx("label", {
-                      className: styles$f.detailTitleLabel,
+                      className: styles$e.detailTitleLabel,
                       htmlFor: detailTitleFieldId,
                       children: "Title"
                     }),
                     jsxRuntimeExports.jsx("input", {
                       id: detailTitleFieldId,
-                      className: `${minervaTheme.input} ${styles$f.detailTitleInput}`,
+                      className: `${minervaTheme.input} ${styles$e.detailTitleInput}`,
                       type: "text",
                       value: detailStory.title ?? "",
                       onChange: (e2) => updateStory(detailStoryIndex, {
@@ -248698,72 +249226,72 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   ]
                 }),
                 channelGroups.length > 0 ? jsxRuntimeExports.jsxs("div", {
-                  className: `${minervaTheme.surface} ${styles$f.detailTitleFieldWrap}`,
+                  className: `${minervaTheme.surface} ${styles$e.detailTitleFieldWrap}`,
                   children: [
                     jsxRuntimeExports.jsx("label", {
-                      className: styles$f.detailTitleLabel,
+                      className: styles$e.detailTitleLabel,
                       htmlFor: detailGroupFieldId,
                       children: "Channel group"
                     }),
                     jsxRuntimeExports.jsxs("div", {
-                      className: styles$f.channelGroupDropdown,
+                      className: styles$e.channelGroupDropdown,
                       ref: channelGroupDropdownRef,
                       children: [
                         jsxRuntimeExports.jsxs("button", {
                           type: "button",
                           id: detailGroupFieldId,
-                          className: `${minervaTheme.input} ${minervaTheme.focusRing} ${styles$f.channelGroupDropdownTrigger}`,
+                          className: `${minervaTheme.input} ${minervaTheme.focusRing} ${styles$e.channelGroupDropdownTrigger}`,
                           "aria-haspopup": "listbox",
                           "aria-expanded": channelGroupMenuOpen,
                           disabled: !canEdit,
-                          onClick: () => setChannelGroupMenuOpen((open) => !open),
+                          onClick: () => setChannelGroupMenuOpen((open2) => !open2),
                           children: [
                             jsxRuntimeExports.jsxs("span", {
-                              className: styles$f.channelGroupDropdownTriggerMain,
+                              className: styles$e.channelGroupDropdownTriggerMain,
                               children: [
                                 jsxRuntimeExports.jsx("span", {
-                                  className: styles$f.channelGroupDropdownTitle,
+                                  className: styles$e.channelGroupDropdownTitle,
                                   children: selectedGroup.name
                                 }),
                                 jsxRuntimeExports.jsx("span", {
-                                  className: styles$f.channelGroupDropdownChannels,
+                                  className: styles$e.channelGroupDropdownChannels,
                                   children: selectedChannelsSubtitle || "\u2014"
                                 })
                               ]
                             }),
                             jsxRuntimeExports.jsx(ChevronIcon, {
                               direction: channelGroupMenuOpen ? "up" : "down",
-                              className: styles$f.channelGroupDropdownChevron
+                              className: styles$e.channelGroupDropdownChevron
                             })
                           ]
                         }),
                         channelGroupMenuOpen ? jsxRuntimeExports.jsx("div", {
-                          className: `${minervaTheme.menu} ${styles$f.channelGroupDropdownMenu}`,
+                          className: `${minervaTheme.menu} ${styles$e.channelGroupDropdownMenu}`,
                           role: "listbox",
                           "aria-label": "Channel groups",
                           children: channelGroups.map((group2) => {
-                            const names = channelNamesForGroup(group2, sourceChannels);
+                            const names = channelNamesForGroup(group2, sourceChannels2);
                             const subtitle2 = names.join(", ");
                             const isSelected = group2.id === selectedGroupUuid;
                             return jsxRuntimeExports.jsx("div", {
-                              className: styles$f.channelGroupDropdownItem,
+                              className: styles$e.channelGroupDropdownItem,
                               children: jsxRuntimeExports.jsxs("button", {
                                 type: "button",
                                 role: "option",
                                 "aria-selected": isSelected,
                                 className: [
                                   minervaTheme.menuItem,
-                                  styles$f.channelGroupDropdownOption,
+                                  styles$e.channelGroupDropdownOption,
                                   isSelected ? minervaTheme.selectLeft : ""
                                 ].filter(Boolean).join(" "),
                                 onClick: () => selectChannelGroupByUuid(group2.id),
                                 children: [
                                   jsxRuntimeExports.jsx("span", {
-                                    className: styles$f.channelGroupDropdownTitle,
+                                    className: styles$e.channelGroupDropdownTitle,
                                     children: group2.name
                                   }),
                                   jsxRuntimeExports.jsx("span", {
-                                    className: styles$f.channelGroupDropdownChannels,
+                                    className: styles$e.channelGroupDropdownChannels,
                                     children: subtitle2 || "\u2014"
                                   })
                                 ]
@@ -248777,29 +249305,29 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }) : null,
                 jsxRuntimeExports.jsxs("div", {
                   className: [
-                    styles$f.detailCollapsible,
+                    styles$e.detailCollapsible,
                     minervaTheme.surface,
-                    styles$f.detailMarkdownSection,
-                    !detailMarkdownExpanded ? styles$f.detailCollapsibleCollapsed : ""
+                    styles$e.detailMarkdownSection,
+                    !detailMarkdownExpanded ? styles$e.detailCollapsibleCollapsed : ""
                   ].filter(Boolean).join(" "),
                   children: [
                     jsxRuntimeExports.jsxs("button", {
                       type: "button",
-                      className: `${minervaTheme.focusRing} ${styles$f.detailCollapsibleHeader}`,
+                      className: `${minervaTheme.focusRing} ${styles$e.detailCollapsibleHeader}`,
                       "aria-expanded": detailMarkdownExpanded,
                       onClick: () => setDetailMarkdownExpanded((prev) => !prev),
                       children: [
                         jsxRuntimeExports.jsx(ChevronIcon, {
-                          className: styles$f.detailCollapsibleChevron
+                          className: styles$e.detailCollapsibleChevron
                         }),
                         jsxRuntimeExports.jsx("span", {
-                          className: styles$f.detailCollapsibleTitle,
+                          className: styles$e.detailCollapsibleTitle,
                           children: "Markdown"
                         })
                       ]
                     }),
                     detailMarkdownExpanded ? jsxRuntimeExports.jsx("div", {
-                      className: styles$f.detailCollapsibleBody,
+                      className: styles$e.detailCollapsibleBody,
                       children: jsxRuntimeExports.jsx(WaypointContentEditor, {
                         variant: "detail",
                         story: detailStory,
@@ -248810,28 +249338,28 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 classTables.length > 0 ? jsxRuntimeExports.jsxs("div", {
                   className: [
-                    styles$f.detailCollapsible,
+                    styles$e.detailCollapsible,
                     minervaTheme.surface,
-                    styles$f.detailClassesSection,
-                    !detailClassesExpanded ? styles$f.detailCollapsibleCollapsed : ""
+                    styles$e.detailClassesSection,
+                    !detailClassesExpanded ? styles$e.detailCollapsibleCollapsed : ""
                   ].filter(Boolean).join(" "),
                   children: [
                     jsxRuntimeExports.jsxs("button", {
                       type: "button",
-                      className: `${minervaTheme.focusRing} ${styles$f.detailCollapsibleHeader}`,
+                      className: `${minervaTheme.focusRing} ${styles$e.detailCollapsibleHeader}`,
                       "aria-expanded": detailClassesExpanded,
                       onClick: () => setDetailClassesExpanded((prev) => !prev),
                       children: [
                         jsxRuntimeExports.jsx(ChevronIcon, {
-                          className: styles$f.detailCollapsibleChevron
+                          className: styles$e.detailCollapsibleChevron
                         }),
                         jsxRuntimeExports.jsxs("span", {
-                          className: styles$f.detailCollapsibleTitle,
+                          className: styles$e.detailCollapsibleTitle,
                           children: [
                             "Classes",
                             " ",
                             jsxRuntimeExports.jsxs("span", {
-                              className: styles$f.detailCollapsibleCount,
+                              className: styles$e.detailCollapsibleCount,
                               children: [
                                 "(",
                                 classTables.length,
@@ -248843,7 +249371,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       ]
                     }),
                     detailClassesExpanded ? jsxRuntimeExports.jsx("div", {
-                      className: styles$f.detailCollapsibleBody,
+                      className: styles$e.detailCollapsibleBody,
                       children: jsxRuntimeExports.jsx(WaypointClassViews, {
                         waypoint: detailStory,
                         featureTables: classTables,
@@ -248854,29 +249382,28 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }) : null,
                 jsxRuntimeExports.jsxs("div", {
                   className: [
-                    styles$f.detailCollapsible,
+                    styles$e.detailCollapsible,
                     minervaTheme.surface,
-                    styles$f.detailAnnotationsSection,
-                    !detailAnnotationsExpanded ? styles$f.detailCollapsibleCollapsed : ""
+                    styles$e.detailAnnotationsSection,
+                    !detailAnnotationsExpanded ? styles$e.detailCollapsibleCollapsed : ""
                   ].filter(Boolean).join(" "),
                   children: [
                     jsxRuntimeExports.jsxs("button", {
                       type: "button",
-                      className: `${minervaTheme.focusRing} ${styles$f.detailCollapsibleHeader}`,
+                      className: `${minervaTheme.focusRing} ${styles$e.detailCollapsibleHeader}`,
                       "aria-expanded": detailAnnotationsExpanded,
-                      title: detailAnnotationText,
                       onClick: () => setDetailAnnotationsExpanded((prev) => !prev),
                       children: [
                         jsxRuntimeExports.jsx(ChevronIcon, {
-                          className: styles$f.detailCollapsibleChevron
+                          className: styles$e.detailCollapsibleChevron
                         }),
                         jsxRuntimeExports.jsxs("span", {
-                          className: styles$f.detailCollapsibleTitle,
+                          className: styles$e.detailCollapsibleTitle,
                           children: [
                             "Annotations",
                             " ",
                             jsxRuntimeExports.jsxs("span", {
-                              className: styles$f.detailCollapsibleCount,
+                              className: styles$e.detailCollapsibleCount,
                               children: [
                                 "(",
                                 detailAnnotationCount,
@@ -248887,28 +249414,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                         })
                       ]
                     }),
-                    detailAnnotationsExpanded ? jsxRuntimeExports.jsxs("div", {
-                      className: styles$f.detailCollapsibleBody,
-                      children: [
-                        detailAnnotationCount > 0 ? jsxRuntimeExports.jsx("div", {
-                          className: styles$f.detailSelectionActions,
-                          children: jsxRuntimeExports.jsx("button", {
-                            type: "button",
-                            className: `${minervaTheme.focusRing} ${styles$f.detailSelectionButton}`,
-                            title: "Use a waypoint annotation as the spatial selection mask (prefers the selected shape in the layers list)",
-                            onClick: () => {
-                              const shapeIds = detailStory.shapeIds ?? [];
-                              setImageSelectionMaskFromWaypoint(shapeIds, layersPanelSelectedShapeIds);
-                            },
-                            children: "Use annotation as selection"
-                          })
-                        }) : null,
-                        jsxRuntimeExports.jsx(WaypointAnnotationEditor, {
-                          embeddedInScrollParent: true,
-                          story: detailStory,
-                          storyIndex: detailStoryIndex
-                        })
-                      ]
+                    detailAnnotationsExpanded ? jsxRuntimeExports.jsx("div", {
+                      className: styles$e.detailCollapsibleBody,
+                      children: jsxRuntimeExports.jsx(WaypointAnnotationEditor, {
+                        embeddedInScrollParent: true,
+                        story: detailStory,
+                        storyIndex: detailStoryIndex
+                      })
                     }) : null
                   ]
                 })
@@ -248919,1429 +249431,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
     };
     return jsxRuntimeExports.jsx("div", {
-      className: panel$1.authorPanel,
+      className: panel$2.authorPanel,
       children: detailStoryId ? renderDetail() : renderList()
-    });
-  };
-  const SvgLock = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
-  }));
-  const SvgLockOpen = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
-  }));
-  const channelActionButton = "_channelActionButton_1wvsk_3";
-  const colorLockButtonLocked = "_colorLockButtonLocked_1wvsk_20";
-  const dropHint = "_dropHint_1wvsk_29";
-  const groupFolders = "_groupFolders_1wvsk_36";
-  const groupFolder = "_groupFolder_1wvsk_36";
-  const dropTargetActive = "_dropTargetActive_1wvsk_51";
-  const groupFolderHeader = "_groupFolderHeader_1wvsk_56";
-  const groupFolderActivate = "_groupFolderActivate_1wvsk_68";
-  const groupFolderChevron = "_groupFolderChevron_1wvsk_89";
-  const groupFolderName = "_groupFolderName_1wvsk_107";
-  const groupFolderTrailing = "_groupFolderTrailing_1wvsk_114";
-  const groupFolderBody = "_groupFolderBody_1wvsk_121";
-  const groupChildList = "_groupChildList_1wvsk_126";
-  const groupChildBlock = "_groupChildBlock_1wvsk_132";
-  const channelRowWrap = "_channelRowWrap_1wvsk_140";
-  const ungrouping = "_ungrouping_1wvsk_148";
-  const groupChildName = "_groupChildName_1wvsk_165";
-  const dragHandle = "_dragHandle_1wvsk_175";
-  const treeSeparator = "_treeSeparator_1wvsk_198";
-  const treeSeparatorLabel = "_treeSeparatorLabel_1wvsk_212";
-  const channelFilter = "_channelFilter_1wvsk_217";
-  const filterEmpty = "_filterEmpty_1wvsk_240";
-  const rootChannelList = "_rootChannelList_1wvsk_247";
-  const rootChannelBlock = "_rootChannelBlock_1wvsk_255";
-  const styles$e = {
-    channelActionButton,
-    colorLockButtonLocked,
-    dropHint,
-    groupFolders,
-    groupFolder,
-    dropTargetActive,
-    groupFolderHeader,
-    groupFolderActivate,
-    groupFolderChevron,
-    groupFolderName,
-    groupFolderTrailing,
-    groupFolderBody,
-    groupChildList,
-    groupChildBlock,
-    channelRowWrap,
-    ungrouping,
-    groupChildName,
-    dragHandle,
-    treeSeparator,
-    treeSeparatorLabel,
-    channelFilter,
-    filterEmpty,
-    rootChannelList,
-    rootChannelBlock
-  };
-  const CHANNEL_DRAG_MIME = "application/x-minerva-channel-ref";
-  function toggleWithScrollOnShow(event, becomingVisible, apply) {
-    apply();
-    if (!becomingVisible) return;
-    const block = event.currentTarget.closest("li");
-    if (!block) return;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        block.scrollIntoView({
-          block: "nearest",
-          inline: "nearest",
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-        });
-      });
-    });
-  }
-  function imageSubtitleIfDistinct(channelName2, imageLabel) {
-    if (!imageLabel) return null;
-    if (imageLabel.trim().toLowerCase() === channelName2.trim().toLowerCase()) {
-      return null;
-    }
-    return imageLabel;
-  }
-  const EMPTY_LOCKED_ROW_IDS = /* @__PURE__ */ new Set();
-  let groupChannelDragActive = false;
-  function readDragPayload(e2) {
-    const raw2 = e2.dataTransfer.getData(CHANNEL_DRAG_MIME) || e2.dataTransfer.getData("text/plain");
-    if (!raw2) return null;
-    try {
-      const parsed = JSON.parse(raw2);
-      if (parsed && typeof parsed.sourceId === "string") return parsed;
-    } catch {
-    }
-    return null;
-  }
-  function startChannelDrag(e2, payload) {
-    groupChannelDragActive = Boolean(payload.fromGroupId);
-    const encoded = JSON.stringify(payload);
-    e2.dataTransfer.setData(CHANNEL_DRAG_MIME, encoded);
-    e2.dataTransfer.setData("text/plain", encoded);
-    e2.dataTransfer.effectAllowed = "move";
-  }
-  function isChannelDrag(e2) {
-    const types2 = Array.from(e2.dataTransfer.types);
-    return types2.includes(CHANNEL_DRAG_MIME) || types2.includes("text/plain");
-  }
-  function previewUngroupWhileDragging(row2) {
-    const onOver = (ev) => {
-      const el2 = document.elementFromPoint(ev.clientX, ev.clientY);
-      const overGroup = el2 instanceof Element && el2.closest(`.${styles$e.groupFolder}`);
-      row2.classList.toggle(styles$e.ungrouping, !overGroup);
-    };
-    const onEnd = () => {
-      row2.classList.remove(styles$e.ungrouping);
-      document.removeEventListener("dragover", onOver, true);
-      document.removeEventListener("dragend", onEnd);
-    };
-    document.addEventListener("dragover", onOver, true);
-    document.addEventListener("dragend", onEnd);
-  }
-  function DraggableChannelRow(props) {
-    const payload = {
-      sourceId: props.sourceId,
-      fromGroupId: props.fromGroupId,
-      fromRowId: props.fromRowId
-    };
-    return jsxRuntimeExports.jsxs("div", {
-      className: styles$e.channelRowWrap,
-      children: [
-        jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: styles$e.dragHandle,
-          draggable: true,
-          onDragStart: (e2) => {
-            startChannelDrag(e2, payload);
-            if (!props.onRemoveFromGroup) return;
-            const row2 = e2.currentTarget.closest(`.${styles$e.channelRowWrap}`);
-            if (row2 instanceof HTMLElement) previewUngroupWhileDragging(row2);
-          },
-          onDragEnd: (e2) => {
-            if (!props.onRemoveFromGroup) return;
-            if (e2.dataTransfer.dropEffect !== "none") return;
-            const el2 = document.elementFromPoint(e2.clientX, e2.clientY);
-            const folder = e2.currentTarget.closest(`.${styles$e.groupFolder}`);
-            if (folder && el2 && folder.contains(el2)) return;
-            props.onRemoveFromGroup();
-          },
-          title: `Drag ${props.label}`,
-          "aria-label": `Drag ${props.label}`,
-          children: "\u22EE\u22EE"
-        }),
-        props.children
-      ]
-    });
-  }
-  function useAnchoredMenu(align) {
-    const [open, setOpen] = reactExports.useState(false);
-    const wrapRef = reactExports.useRef(null);
-    const menuRef = reactExports.useRef(null);
-    const anchorRef = reactExports.useRef(null);
-    const [menuStyle, setMenuStyle] = reactExports.useState({});
-    const close = reactExports.useCallback(() => setOpen(false), []);
-    const toggleFromButton = (btn) => {
-      if (open) {
-        close();
-        return;
-      }
-      anchorRef.current = btn;
-      setOpen(true);
-    };
-    reactExports.useLayoutEffect(() => {
-      if (!open || !anchorRef.current || !menuRef.current) return;
-      setMenuStyle(anchoredMenuPosition(anchorRef.current.getBoundingClientRect(), menuRef.current.getBoundingClientRect(), {
-        align
-      }));
-    }, [
-      open,
-      align
-    ]);
-    reactExports.useEffect(() => {
-      if (!open) return;
-      const onDoc = (e2) => {
-        var _a2, _b2;
-        const t2 = e2.target;
-        if (((_a2 = wrapRef.current) == null ? void 0 : _a2.contains(t2)) || ((_b2 = menuRef.current) == null ? void 0 : _b2.contains(t2))) return;
-        setOpen(false);
-      };
-      const onKey = (e2) => {
-        if (e2.key === "Escape") setOpen(false);
-      };
-      document.addEventListener("mousedown", onDoc);
-      document.addEventListener("keydown", onKey);
-      return () => {
-        document.removeEventListener("mousedown", onDoc);
-        document.removeEventListener("keydown", onKey);
-      };
-    }, [
-      open
-    ]);
-    return {
-      open,
-      wrapRef,
-      menuRef,
-      menuStyle,
-      toggleFromButton,
-      close
-    };
-  }
-  function ChannelRowMoreMenu(props) {
-    const { channelName: channelName2, onFitContrast, fitBusy, onRemoveFromGroup } = props;
-    const hasItems = Boolean(onFitContrast || onRemoveFromGroup);
-    const menu2 = useAnchoredMenu("end");
-    if (!hasItems) return null;
-    return jsxRuntimeExports.jsxs("div", {
-      ref: menu2.wrapRef,
-      children: [
-        jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: styles$e.channelActionButton,
-          "aria-label": `More actions for ${channelName2}`,
-          "aria-expanded": menu2.open,
-          "aria-haspopup": "menu",
-          onClick: (e2) => {
-            e2.stopPropagation();
-            menu2.toggleFromButton(e2.currentTarget);
-          },
-          children: "\u22EE"
-        }),
-        menu2.open ? reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-          ref: menu2.menuRef,
-          className: minervaTheme.menuFixed,
-          role: "menu",
-          style: menu2.menuStyle,
-          children: [
-            onFitContrast ? jsxRuntimeExports.jsx("button", {
-              type: "button",
-              role: "menuitem",
-              className: minervaTheme.menuItem,
-              disabled: fitBusy,
-              onClick: (e2) => {
-                e2.stopPropagation();
-                menu2.close();
-                onFitContrast();
-              },
-              children: fitBusy ? "Fitting contrast\u2026" : "Fit contrast"
-            }) : null,
-            onRemoveFromGroup ? jsxRuntimeExports.jsx("button", {
-              type: "button",
-              role: "menuitem",
-              className: minervaTheme.menuItem,
-              onClick: (e2) => {
-                e2.stopPropagation();
-                menu2.close();
-                onRemoveFromGroup();
-              },
-              children: "Remove from group"
-            }) : null
-          ]
-        }), document.body) : null
-      ]
-    });
-  }
-  function GearIcon({ size = 14 }) {
-    return jsxRuntimeExports.jsxs("svg", {
-      "aria-hidden": true,
-      width: size,
-      height: size,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: "2",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      children: [
-        jsxRuntimeExports.jsx("path", {
-          d: "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
-        }),
-        jsxRuntimeExports.jsx("circle", {
-          cx: "12",
-          cy: "12",
-          r: "3"
-        })
-      ]
-    });
-  }
-  function GroupFolderGearMenu(props) {
-    const { groupName, canOptimize, optimizeBusy, onOptimize } = props;
-    const menu2 = useAnchoredMenu("start");
-    return jsxRuntimeExports.jsxs("div", {
-      ref: menu2.wrapRef,
-      children: [
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          variant: "row",
-          title: "Group settings",
-          "aria-label": `Group settings for ${groupName}`,
-          "aria-expanded": menu2.open,
-          "aria-haspopup": "menu",
-          onClick: (e2) => {
-            e2.stopPropagation();
-            menu2.toggleFromButton(e2.currentTarget);
-          },
-          children: jsxRuntimeExports.jsx(GearIcon, {})
-        }),
-        menu2.open ? reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
-          ref: menu2.menuRef,
-          className: minervaTheme.menuFixed,
-          role: "menu",
-          style: menu2.menuStyle,
-          children: jsxRuntimeExports.jsx("button", {
-            type: "button",
-            role: "menuitem",
-            className: minervaTheme.menuItem,
-            disabled: !canOptimize || optimizeBusy,
-            title: canOptimize ? void 0 : "Needs at least two image channels",
-            onClick: (e2) => {
-              e2.stopPropagation();
-              if (!canOptimize || optimizeBusy) return;
-              menu2.close();
-              onOptimize();
-            },
-            children: optimizeBusy ? "Optimizing\u2026" : "Optimize colors"
-          })
-        }), document.body) : null
-      ]
-    });
-  }
-  function dedupeGroupChannels(channels2) {
-    const seen2 = /* @__PURE__ */ new Set();
-    return channels2.filter((gc2) => {
-      if (seen2.has(gc2.channelId)) return false;
-      seen2.add(gc2.channelId);
-      return true;
-    });
-  }
-  function makeGroupChannelRow(sc2, slotIndex, sourceChannels) {
-    const [srcLo, srcHi] = effectiveSourceLimits(sc2);
-    const seed = planarRgbDisplayColor(sc2, sourceChannels) ?? seedRgbForGroupChannelIndex(slotIndex);
-    const isMask = isMaskChannel(sc2);
-    return {
-      id: crypto.randomUUID(),
-      lowerLimit: srcLo,
-      upperLimit: srcHi,
-      color: sc2.color ?? seed,
-      channelId: sc2.id,
-      ...isMask ? {
-        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
-      } : {}
-    };
-  }
-  function groupOptimizePendingSourceIds(group2, sourceChannels, lockedRowIds) {
-    const ids = [];
-    for (const gc2 of group2.channels) {
-      if (lockedRowIds.has(gc2.id)) continue;
-      const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
-      if (!sc2 || !isImageChannel(sc2) || sc2.samples === 3 || isMaskChannel(sc2) || isRgbDisplayChannel(sc2, sourceChannels)) {
-        continue;
-      }
-      ids.push(sc2.id);
-    }
-    return ids;
-  }
-  const ChannelGroupsMasterDetail = (props) => {
-    const setActiveChannelGroup = useAppStore((s2) => s2.setActiveChannelGroup);
-    const showOnlyChannelGroup = useAppStore((s2) => s2.showOnlyChannelGroup);
-    const clearImageSelectionMask = useAppStore((s2) => s2.clearImageSelectionMask);
-    const setImageSelectionMaskVisualization = useAppStore((s2) => s2.setImageSelectionMaskVisualization);
-    const activeChannelGroupId = useAppStore((s2) => s2.activeChannelGroupId);
-    const imageSelectionMask = useAppStore((s2) => s2.imageSelectionMask);
-    const channelVisibilities = useAppStore((s2) => s2.channelVisibilities);
-    const storedGroupRowVisibilities = useAppStore((s2) => s2.channelGroupRowVisibilities);
-    const setChannelGroupRowVisibilities = useAppStore((s2) => s2.setChannelGroupRowVisibilities);
-    const channelRendering = useAppStore((s2) => s2.channelRendering);
-    const channelGroups = useDocumentStore((s2) => s2.channelGroups);
-    const images = useDocumentStore((s2) => s2.images);
-    const featureTables = useDocumentStore((s2) => s2.featureTables);
-    const setChannelGroups = useDocumentStore((s2) => s2.setChannelGroups);
-    const setImages = useDocumentStore((s2) => s2.setImages);
-    const setImagesAndChannelGroups = useDocumentStore((s2) => s2.setImagesAndChannelGroups);
-    const setGroupNames = useAppStore((s2) => s2.setGroupNames);
-    const setChannelVisibilities = useAppStore((s2) => s2.setChannelVisibilities);
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
-      images
-    ]);
-    const uniqueSourceChannels = reactExports.useMemo(() => {
-      const seen2 = /* @__PURE__ */ new Set();
-      const out = [];
-      for (const sc2 of sourceChannels) {
-        if (seen2.has(sc2.id)) continue;
-        seen2.add(sc2.id);
-        out.push(sc2);
-      }
-      return out;
-    }, [
-      sourceChannels
-    ]);
-    const stackVisibilities = reactExports.useMemo(() => applyStackVisibilities(sourceChannels, channelVisibilities, visibilityKindForMap(channelVisibilities)), [
-      sourceChannels,
-      channelVisibilities
-    ]);
-    const channelGroupRowVisibilities = reactExports.useMemo(() => applyGroupRowVisibilities(channelGroups, storedGroupRowVisibilities, visibilityKindForMap(storedGroupRowVisibilities)), [
-      channelGroups,
-      storedGroupRowVisibilities
-    ]);
-    const capVis = {
-      channels: uniqueSourceChannels,
-      activeGroup: channelGroups.find((g2) => g2.id === activeChannelGroupId),
-      channelGroups,
-      stackVisibilities,
-      groupRowVisibilities: channelGroupRowVisibilities
-    };
-    const fitsImage = (imageId, next2) => !vivIntensityCapExceeded(imageId, {
-      ...capVis,
-      ...next2
-    });
-    const applyRgbUnit = (imageId, visible, groupId) => {
-      const next2 = visibilitiesForRgbUnit({
-        rgbChannels: imageIntensityChannels(sourceChannels, imageId),
-        channelGroups,
-        groupRowVisibilities: channelGroupRowVisibilities,
-        stackVisibilities,
-        visible,
-        groupId
-      });
-      if (visible && !fitsImage(imageId, {
-        stackVisibilities: next2.channelVisibilities,
-        groupRowVisibilities: next2.channelGroupRowVisibilities
-      })) {
-        return;
-      }
-      setChannelGroupRowVisibilities(next2.channelGroupRowVisibilities);
-      setChannelVisibilities(next2.channelVisibilities);
-    };
-    const palettePendingIds = reactExports.useSyncExternalStore(subscribeStackPalettePending, getStackPalettePendingIds, getStackPalettePendingIds);
-    const gmmPendingIds = reactExports.useSyncExternalStore(subscribeGmmFit, getGmmPendingIds, getGmmPendingIds);
-    const [loadingHistogramSourceIds, setLoadingHistogramSourceIds] = reactExports.useState([]);
-    const [colorPickerTarget, setColorPickerTarget] = reactExports.useState(null);
-    const [colorPickerPos, setColorPickerPos] = reactExports.useState(null);
-    const [optimizePaletteBusy, setOptimizePaletteBusy] = reactExports.useState(false);
-    const [refittingContrastIds, setRefittingContrastIds] = reactExports.useState(() => /* @__PURE__ */ new Set());
-    const [dragOverGroupId, setDragOverGroupId] = reactExports.useState(null);
-    reactExports.useEffect(() => {
-      const hide2 = () => {
-        groupChannelDragActive = false;
-        setDragOverGroupId(null);
-      };
-      document.addEventListener("dragend", hide2);
-      return () => document.removeEventListener("dragend", hide2);
-    }, []);
-    const [lockedColorRowIdsByGroup, setLockedColorRowIdsByGroup] = reactExports.useState(() => /* @__PURE__ */ new Map());
-    const [channelNameFilter, setChannelNameFilter] = reactExports.useState("");
-    const channelSearch = uniqueSourceChannels.length > 1;
-    const filteredAllChannels = reactExports.useMemo(() => {
-      const matched = channelSearch ? uniqueSourceChannels.filter((sc2) => channelNameMatchesQuery(sc2.name, channelNameFilter)) : uniqueSourceChannels;
-      if (!isRgbDisplaySource(uniqueSourceChannels)) return matched;
-      const first = matched.find((sc2) => isImageChannel(sc2));
-      const rest2 = matched.filter((sc2) => !isImageChannel(sc2));
-      return first ? [
-        first,
-        ...rest2
-      ] : matched;
-    }, [
-      uniqueSourceChannels,
-      channelNameFilter,
-      channelSearch
-    ]);
-    const showAllChannelsList = uniqueSourceChannels.length > 0;
-    reactExports.useEffect(() => {
-      setLockedColorRowIdsByGroup((prev) => {
-        const validGroupIds = new Set(channelGroups.map((g2) => g2.id));
-        const validRowIds = new Set(channelGroups.flatMap((g2) => g2.channels.map((gc2) => gc2.id)));
-        let changed = false;
-        const next2 = /* @__PURE__ */ new Map();
-        for (const [groupId, rowIds] of prev) {
-          if (!validGroupIds.has(groupId)) {
-            changed = true;
-            continue;
-          }
-          const filtered = new Set([
-            ...rowIds
-          ].filter((rowId) => validRowIds.has(rowId)));
-          if (filtered.size !== rowIds.size) changed = true;
-          if (filtered.size > 0) next2.set(groupId, filtered);
-        }
-        return changed ? next2 : prev;
-      });
-    }, [
-      channelGroups
-    ]);
-    const lockedIdsForGroup = reactExports.useCallback((groupId) => lockedColorRowIdsByGroup.get(groupId) ?? EMPTY_LOCKED_ROW_IDS, [
-      lockedColorRowIdsByGroup
-    ]);
-    const toggleColorLock = reactExports.useCallback((groupId, rowId) => {
-      setLockedColorRowIdsByGroup((prev) => {
-        const next2 = new Map(prev);
-        const set2 = new Set(next2.get(groupId) ?? []);
-        if (set2.has(rowId)) set2.delete(rowId);
-        else set2.add(rowId);
-        if (set2.size === 0) next2.delete(groupId);
-        else next2.set(groupId, set2);
-        return next2;
-      });
-    }, []);
-    const selectionMaskVisible = channelVisibilities[SELECTION_MASK_CHANNEL_KEY] ?? true;
-    const syncGroupState = reactExports.useCallback((newGroups) => {
-      const normalized = newGroups.map((g2) => ({
-        ...g2,
-        channels: dedupeGroupChannels(g2.channels)
-      }));
-      setChannelGroups(normalized);
-      setGroupNames(Object.fromEntries(normalized.map(({ name: name2, id: id2 }) => [
-        id2,
-        name2
-      ])));
-      const app = useAppStore.getState();
-      setChannelGroupRowVisibilities(applyGroupRowVisibilities(normalized, app.channelGroupRowVisibilities, {
-        kind: "sync"
-      }, app.activeChannelGroupId));
-    }, [
-      setChannelGroups,
-      setGroupNames,
-      setChannelGroupRowVisibilities
-    ]);
-    const activateGroup = reactExports.useCallback((groupId) => {
-      if (useAppStore.getState().activeChannelGroupId === groupId) {
-        setActiveChannelGroup(groupId);
-      } else {
-        showOnlyChannelGroup(groupId);
-      }
-      const groups = useDocumentStore.getState().channelGroups;
-      syncGroupState(groups.map((g2) => ({
-        ...g2,
-        expanded: g2.id === groupId
-      })));
-    }, [
-      setActiveChannelGroup,
-      showOnlyChannelGroup,
-      syncGroupState
-    ]);
-    const renameSourceChannelDisplayName = reactExports.useCallback((channelId, rawName) => {
-      const trimmed = rawName.trim();
-      if (!trimmed) return;
-      const doc = useDocumentStore.getState();
-      const flatBefore = flattenImageChannelsInDocumentOrder(doc.images);
-      const prev = findSourceChannel(flatBefore, channelId);
-      if (!prev || prev.name === trimmed) return;
-      const nextImages = doc.images.map((im) => ({
-        ...im,
-        channels: im.channels.map((ch2) => ch2.id === channelId ? {
-          ...ch2,
-          name: trimmed
-        } : ch2)
-      }));
-      setImages(nextImages);
-    }, [
-      setImages
-    ]);
-    const createGroup = () => {
-      const seedingFirst = channelGroups.length === 0;
-      const toSeed = seedingFirst ? uniqueSourceChannels.filter((sc2) => isStackVisible(stackVisibilities, sc2.id)) : [];
-      const sourcesNow = flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images);
-      const seededChannels = seedingFirst ? toSeed.map((sc2, i2) => {
-        const fresh = sourcesNow.find((c2) => c2.id === sc2.id) ?? sc2;
-        return makeGroupChannelRow(fresh, i2, sourcesNow);
-      }) : [];
-      const newGroup = {
-        id: crypto.randomUUID(),
-        name: `Group ${channelGroups.length + 1}`,
-        expanded: true,
-        channels: seededChannels
-      };
-      awaitGroupRowFits(seededChannels);
-      syncGroupState([
-        ...channelGroups.map((g2) => ({
-          ...g2,
-          expanded: false
-        })),
-        newGroup
-      ]);
-      if (seedingFirst) setActiveChannelGroup(newGroup.id);
-      else showOnlyChannelGroup(newGroup.id);
-      if (seedingFirst && seededChannels.length > 0) {
-        const stackOff = {
-          ...stackVisibilities
-        };
-        for (const gc2 of seededChannels) {
-          const sc2 = findSourceChannel(sourcesNow, gc2.channelId);
-          if (sc2) stackOff[sc2.id] = false;
-        }
-        setChannelVisibilities(stackOff);
-        setChannelGroupRowVisibilities({
-          ...channelGroupRowVisibilities,
-          ...Object.fromEntries(seededChannels.map((gc2) => [
-            gc2.id,
-            true
-          ]))
-        });
-      }
-    };
-    const deleteGroup = (groupId) => {
-      var _a2;
-      const newGroups = channelGroups.filter(({ id: id2 }) => id2 !== groupId);
-      syncGroupState(newGroups);
-      setLockedColorRowIdsByGroup((prev) => {
-        if (!prev.has(groupId)) return prev;
-        const next2 = new Map(prev);
-        next2.delete(groupId);
-        return next2;
-      });
-      if (activeChannelGroupId === groupId) {
-        const next2 = (_a2 = newGroups[0]) == null ? void 0 : _a2.id;
-        if (next2) activateGroup(next2);
-        else useAppStore.setState({
-          activeChannelGroupId: null
-        });
-      }
-    };
-    const renameGroup = (groupId, newName) => {
-      const groups = useDocumentStore.getState().channelGroups;
-      syncGroupState(groups.map((g2) => g2.id === groupId ? {
-        ...g2,
-        name: newName
-      } : g2));
-    };
-    const toggleGroupExpanded = (groupId) => {
-      const groups = useDocumentStore.getState().channelGroups;
-      syncGroupState(groups.map((g2, i2) => {
-        if (g2.id !== groupId) return g2;
-        const currentlyExpanded = g2.expanded ?? i2 === 0;
-        return {
-          ...g2,
-          expanded: !currentlyExpanded
-        };
-      }));
-    };
-    const toggleGroupMasterVisibility = (group2, showAllNext) => {
-      if (group2.channels.length === 0) return;
-      const allOn = group2.channels.every((gc2) => isGroupRowVisible(channelGroupRowVisibilities, gc2.id));
-      if (!allOn) {
-        const imageIds = /* @__PURE__ */ new Set();
-        for (const gc2 of group2.channels) {
-          const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
-          if (sc2 && isImageChannel(sc2)) imageIds.add(sc2.imageId);
-        }
-        for (const imageId of imageIds) {
-          if (!fitsImage(imageId, {
-            groupRowVisibilities: showAllNext
-          })) return;
-        }
-        setChannelGroupRowVisibilities(showAllNext);
-        return;
-      }
-      const next2 = {
-        ...channelGroupRowVisibilities
-      };
-      for (const gc2 of group2.channels) next2[gc2.id] = false;
-      setChannelGroupRowVisibilities(next2);
-    };
-    const { ensureChannelHistograms } = useAuthorChannelNav() ?? {};
-    const refitAutoContrast = reactExports.useCallback(async (sourceChannelId) => {
-      const sc2 = sourceChannels.find((c2) => c2.id === sourceChannelId);
-      if (!sc2 || isMaskChannel(sc2) || isRgbDisplayChannel(sc2, sourceChannels)) {
-        return;
-      }
-      setRefittingContrastIds((prev) => {
-        const next2 = new Set(prev);
-        next2.add(sourceChannelId);
-        return next2;
-      });
-      useAppStore.getState().clearChannelRendering();
-      try {
-        const limits = await refitGmm(sourceChannelId);
-        if (!limits) return;
-        const groups = useDocumentStore.getState().channelGroups;
-        let changed = false;
-        const nextGroups = groups.map((g2) => {
-          const channels2 = g2.channels.map((gc2) => {
-            if (gc2.channelId !== sourceChannelId) return gc2;
-            changed = true;
-            return {
-              ...gc2,
-              lowerLimit: limits.lower,
-              upperLimit: limits.upper
-            };
-          });
-          return {
-            ...g2,
-            channels: channels2
-          };
-        });
-        if (changed) setChannelGroups(nextGroups);
-      } catch {
-      } finally {
-        setRefittingContrastIds((prev) => {
-          const next2 = new Set(prev);
-          next2.delete(sourceChannelId);
-          return next2;
-        });
-      }
-    }, [
-      setChannelGroups,
-      sourceChannels
-    ]);
-    const canFitContrast = (sc2) => Boolean(props.contrastEditable && sc2 && !isMaskChannel(sc2) && !isRgbDisplayChannel(sc2, sourceChannels));
-    const channelMoreMenu = (sc2, name2, onRemoveFromGroup) => jsxRuntimeExports.jsx(ChannelRowMoreMenu, {
-      channelName: name2,
-      onFitContrast: canFitContrast(sc2) ? () => void refitAutoContrast(sc2.id) : void 0,
-      fitBusy: sc2 ? refittingContrastIds.has(sc2.id) : false,
-      onRemoveFromGroup
-    });
-    const addChannelToGroup = reactExports.useCallback(async (groupId, sourceChannelUUID) => {
-      if (optimizePaletteBusy) return;
-      const group2 = channelGroups.find((g2) => g2.id === groupId);
-      if (!group2) return;
-      if (group2.channels.some((gc2) => gc2.channelId === sourceChannelUUID)) {
-        return;
-      }
-      const sc2 = sourceChannels.find(({ id: id2 }) => id2 === sourceChannelUUID);
-      if (!sc2) return;
-      const lockedIds = new Set(group2.channels.map((gc2) => gc2.id));
-      const slotIndex = group2.channels.length;
-      const isMask = isMaskChannel(sc2);
-      const rgbUnit = isRgbDisplayChannel(sc2, sourceChannels);
-      let fittedLimits = null;
-      if (!isMask && !rgbUnit) {
-        fittedLimits = sc2.gmmContrastLimits ? {
-          lower: sc2.gmmContrastLimits.lower,
-          upper: sc2.gmmContrastLimits.upper
-        } : null;
-        if (!fittedLimits) {
-          try {
-            const map2 = await ensureGmm([
-              sc2.id
-            ]);
-            fittedLimits = map2.get(sc2.id) ?? null;
-          } catch {
-          }
-        }
-      }
-      const newRows = (rgbUnit ? imageIntensityChannels(sourceChannels, sc2.imageId) : [
-        sc2
-      ]).map((c2, i2) => makeGroupChannelRow(c2, slotIndex + i2, sourceChannels));
-      if (fittedLimits) {
-        newRows[0].lowerLimit = fittedLimits.lower;
-        newRows[0].upperLimit = fittedLimits.upper;
-      } else {
-        awaitGroupRowFits(newRows);
-      }
-      const newGroups = channelGroups.map((g2) => g2.id !== groupId ? g2 : {
-        ...g2,
-        channels: [
-          ...g2.channels,
-          ...newRows
-        ]
-      });
-      const updatedGroup = newGroups.find((g2) => g2.id === groupId);
-      setChannelGroupRowVisibilities({
-        ...channelGroupRowVisibilities,
-        ...Object.fromEntries(newRows.map((gc2) => [
-          gc2.id,
-          true
-        ]))
-      });
-      if (!updatedGroup || isMask || rgbUnit || !isGroupEligibleForPsudoOptimize(updatedGroup, sourceChannels)) {
-        syncGroupState(newGroups);
-        return;
-      }
-      setOptimizePaletteBusy(true);
-      const pendingIds = groupOptimizePendingSourceIds(updatedGroup, sourceChannels, lockedIds);
-      setStackPalettePendingMany(pendingIds, true);
-      useAppStore.getState().clearChannelRendering();
-      try {
-        const colors = await optimizeChannelGroupWithLocks(updatedGroup, sourceChannels, lockedIds);
-        syncGroupState(applyOptimizedColorsToChannelGroup(newGroups, groupId, colors, {
-          lockedChannelRowIds: lockedIds
-        }));
-      } catch {
-        syncGroupState(newGroups);
-      } finally {
-        setStackPalettePendingMany(pendingIds, false);
-        setOptimizePaletteBusy(false);
-      }
-    }, [
-      channelGroups,
-      sourceChannels,
-      syncGroupState,
-      optimizePaletteBusy,
-      setChannelGroupRowVisibilities,
-      channelGroupRowVisibilities
-    ]);
-    const removeChannelFromGroup = (groupId, rowId) => {
-      var _a2;
-      const groups = useDocumentStore.getState().channelGroups;
-      const removedRow = (_a2 = groups.find((g2) => g2.id === groupId)) == null ? void 0 : _a2.channels.find((gc2) => gc2.id === rowId);
-      const removedSc = removedRow ? findSourceChannel(sourceChannels, removedRow.channelId) : void 0;
-      const unitIds = removedSc && isRgbDisplayChannel(removedSc, sourceChannels) ? new Set(imageIntensityChannels(sourceChannels, removedSc.imageId).map((c2) => c2.id)) : null;
-      syncGroupState(groups.map((g2) => g2.id !== groupId ? g2 : {
-        ...g2,
-        channels: g2.channels.filter((gc2) => unitIds ? !unitIds.has(gc2.channelId) : gc2.id !== rowId)
-      }));
-    };
-    const syncMaskVisualization = (sourceId, viz, groupId, rowId) => {
-      const doc = useDocumentStore.getState();
-      const nextImages = patchSourceChannelOnImages(doc.images, sourceId, {
-        maskVisualization: viz
-      });
-      const nextGroups = doc.channelGroups.map((g2) => ({
-        ...g2,
-        channels: g2.channels.map((gc2) => {
-          if (groupId != null && rowId != null) {
-            return g2.id === groupId && gc2.id === rowId ? {
-              ...gc2,
-              maskVisualization: viz
-            } : gc2;
-          }
-          return gc2.channelId === sourceId ? {
-            ...gc2,
-            maskVisualization: viz
-          } : gc2;
-        })
-      }));
-      setImagesAndChannelGroups(nextImages, nextGroups);
-    };
-    const runOptimizePaletteForGroup = async (groupId) => {
-      if (optimizePaletteBusy) return;
-      const group2 = channelGroups.find((g2) => g2.id === groupId);
-      if (!group2 || !isGroupEligibleForPsudoOptimize(group2, sourceChannels)) {
-        return;
-      }
-      const lockedIds = lockedIdsForGroup(groupId);
-      const pendingIds = groupOptimizePendingSourceIds(group2, sourceChannels, lockedIds);
-      setOptimizePaletteBusy(true);
-      setStackPalettePendingMany(pendingIds, true);
-      useAppStore.getState().clearChannelRendering();
-      try {
-        const colors = await optimizeChannelGroupWithLocks(group2, sourceChannels, lockedIds);
-        syncGroupState(applyOptimizedColorsToChannelGroup(useDocumentStore.getState().channelGroups, groupId, colors, {
-          lockedChannelRowIds: lockedIds
-        }));
-      } catch {
-      } finally {
-        setStackPalettePendingMany(pendingIds, false);
-        setOptimizePaletteBusy(false);
-      }
-    };
-    const handleDropOnGroup = (groupId, e2) => {
-      e2.preventDefault();
-      e2.stopPropagation();
-      setDragOverGroupId(null);
-      const payload = readDragPayload(e2);
-      if (!(payload == null ? void 0 : payload.sourceId)) return;
-      void addChannelToGroup(groupId, payload.sourceId);
-    };
-    const handleDropRemoveFromGroup = (e2) => {
-      e2.preventDefault();
-      const payload = readDragPayload(e2);
-      if (!(payload == null ? void 0 : payload.fromGroupId) || !payload.fromRowId) return;
-      removeChannelFromGroup(payload.fromGroupId, payload.fromRowId);
-    };
-    const visibleHistogramTargets = reactExports.useMemo(() => {
-      const seen2 = /* @__PURE__ */ new Set();
-      const consider = (sc2) => {
-        if (!sc2 || seen2.has(sc2.id)) return;
-        if (!isImageChannel(sc2) || isRgbDisplayChannel(sc2, sourceChannels)) return;
-        if (sourceDistributionYValuesLength(sc2) > 0) {
-          const range2 = channelFloatRange(sc2);
-          const dist2 = sc2.sourceDistribution;
-          const axisMatches = (dist2 == null ? void 0 : dist2.XScale) === "linear" && dist2.LowerRange === (range2 == null ? void 0 : range2.min) && dist2.UpperRange === (range2 == null ? void 0 : range2.max);
-          const stale = range2 ? !axisMatches : isFloatDtype(sc2.sourceDataTypeId) && (dist2 == null ? void 0 : dist2.XScale) === "log";
-          if (!stale) return;
-        }
-        seen2.add(sc2.id);
-      };
-      for (const group2 of channelGroups) {
-        for (const gc2 of group2.channels) {
-          if (!isGroupRowVisible(channelGroupRowVisibilities, gc2.id)) continue;
-          consider(uniqueSourceChannels.find((c2) => c2.id === gc2.channelId));
-        }
-      }
-      for (const sc2 of uniqueSourceChannels) {
-        const inGroup = channelGroups.some((g2) => g2.channels.some((gc2) => gc2.channelId === sc2.id));
-        if (inGroup || !isStackVisible(stackVisibilities, sc2.id)) continue;
-        consider(sc2);
-      }
-      return [
-        ...seen2
-      ];
-    }, [
-      channelGroups,
-      channelGroupRowVisibilities,
-      stackVisibilities,
-      uniqueSourceChannels,
-      sourceChannels
-    ]);
-    reactExports.useEffect(() => {
-      if (!ensureChannelHistograms || props.noLoader) return;
-      if (visibleHistogramTargets.length === 0) {
-        setLoadingHistogramSourceIds([]);
-        return;
-      }
-      let cancelled = false;
-      const targets = visibleHistogramTargets;
-      const idleHandle = scheduleBackgroundTask(() => {
-        if (cancelled) return;
-        setLoadingHistogramSourceIds(targets);
-        void (async () => {
-          try {
-            await ensureChannelHistograms(targets);
-          } finally {
-            if (!cancelled) setLoadingHistogramSourceIds([]);
-          }
-        })();
-      });
-      return () => {
-        cancelled = true;
-        idleHandle.cancel();
-        setLoadingHistogramSourceIds([]);
-      };
-    }, [
-      visibleHistogramTargets,
-      ensureChannelHistograms,
-      props.noLoader
-    ]);
-    const openColorPicker = (target, rect) => {
-      commitChannelColorTarget(colorPickerTarget);
-      setColorPickerTarget(target);
-      setColorPickerPos(colorPickerAnchorPosition(rect));
-    };
-    const showImageBadge = images.length > 1;
-    const imageLabels = reactExports.useMemo(() => uniqueImageDisplayLabels(images), [
-      images
-    ]);
-    const renderGroupFolder = (group2, groupIndex) => {
-      var _a2, _b2;
-      const expanded = group2.expanded ?? groupIndex === 0;
-      const isActive = activeChannelGroupId === group2.id;
-      const isDropTarget = dragOverGroupId === group2.id;
-      const rowsVisible = group2.channels.length === 0 || group2.channels.some((gc2) => isGroupRowVisible(channelGroupRowVisibilities, gc2.id));
-      const rgbImagesShown = /* @__PURE__ */ new Set();
-      const shownRows = expanded ? group2.channels.flatMap((gc2) => {
-        const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
-        const rgbDisplay = sc2 ? isRgbDisplayChannel(sc2, sourceChannels) : false;
-        if (sc2 && rgbDisplay) {
-          if (rgbImagesShown.has(sc2.imageId)) return [];
-          rgbImagesShown.add(sc2.imageId);
-        }
-        return [
-          {
-            gc: gc2,
-            sc: sc2,
-            rgbDisplay
-          }
-        ];
-      }) : [];
-      const lockedIds = lockedIdsForGroup(group2.id);
-      const allGroupRowsOn = group2.channels.length > 0 && group2.channels.every((gc2) => isGroupRowVisible(channelGroupRowVisibilities, gc2.id));
-      const groupShowAllNext = {
-        ...channelGroupRowVisibilities
-      };
-      for (const gc2 of group2.channels) groupShowAllNext[gc2.id] = true;
-      const groupShowImageId = (_b2 = findSourceChannel(sourceChannels, (_a2 = group2.channels[0]) == null ? void 0 : _a2.channelId)) == null ? void 0 : _b2.imageId;
-      const showAllBlocked = !allGroupRowsOn && groupShowImageId != null && !fitsImage(groupShowImageId, {
-        groupRowVisibilities: groupShowAllNext
-      });
-      const folderDropProps = {
-        onDragOver: (e2) => {
-          if (!isChannelDrag(e2)) return;
-          e2.preventDefault();
-          e2.stopPropagation();
-          e2.dataTransfer.dropEffect = "move";
-          setDragOverGroupId(group2.id);
-        },
-        onDragLeave: (e2) => {
-          if (e2.currentTarget.contains(e2.relatedTarget)) return;
-          if (dragOverGroupId === group2.id) setDragOverGroupId(null);
-        },
-        onDrop: (e2) => handleDropOnGroup(group2.id, e2)
-      };
-      return jsxRuntimeExports.jsxs("div", {
-        className: [
-          styles$e.groupFolder,
-          isActive ? minervaTheme.selectLeft : "",
-          isDropTarget ? styles$e.dropTargetActive : ""
-        ].join(" "),
-        ...folderDropProps,
-        children: [
-          jsxRuntimeExports.jsxs("div", {
-            className: styles$e.groupFolderHeader,
-            children: [
-              jsxRuntimeExports.jsx("button", {
-                type: "button",
-                className: `${minervaTheme.focusRing} ${styles$e.groupFolderActivate}`,
-                "aria-label": `Select group ${group2.name}`,
-                "aria-pressed": isActive,
-                onClick: () => activateGroup(group2.id)
-              }),
-              jsxRuntimeExports.jsx("button", {
-                type: "button",
-                className: styles$e.groupFolderChevron,
-                "aria-expanded": expanded,
-                title: expanded ? "Collapse group" : "Expand group",
-                onClick: () => toggleGroupExpanded(group2.id),
-                children: jsxRuntimeExports.jsx(ChevronIcon, {
-                  direction: expanded ? "down" : "right"
-                })
-              }),
-              jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
-                visible: rowsVisible,
-                title: "Toggle visibility for all channels in this group",
-                ariaLabel: `Toggle visibility for group ${group2.name}`,
-                blocked: showAllBlocked,
-                onClick: () => toggleGroupMasterVisibility(group2, groupShowAllNext)
-              }),
-              jsxRuntimeExports.jsx("input", {
-                className: `${minervaTheme.input} ${styles$e.groupFolderName}`,
-                type: "text",
-                defaultValue: group2.name,
-                maxLength: 200,
-                autoComplete: "off",
-                spellCheck: false,
-                "aria-label": "Group name",
-                onClick: () => activateGroup(group2.id),
-                onFocus: () => activateGroup(group2.id),
-                onBlur: (e2) => {
-                  const trimmed = e2.target.value.trim() || "Untitled group";
-                  if (trimmed === group2.name) return;
-                  renameGroup(group2.id, trimmed);
-                },
-                onKeyDown: (e2) => {
-                  if (e2.key === "Enter") {
-                    e2.preventDefault();
-                    e2.target.blur();
-                  }
-                }
-              }),
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$e.groupFolderTrailing,
-                children: [
-                  jsxRuntimeExports.jsx(GroupFolderGearMenu, {
-                    groupName: group2.name,
-                    canOptimize: isGroupEligibleForPsudoOptimize(group2, sourceChannels),
-                    optimizeBusy: optimizePaletteBusy,
-                    onOptimize: () => {
-                      void runOptimizePaletteForGroup(group2.id);
-                    }
-                  }),
-                  jsxRuntimeExports.jsx(PanelIconButton, {
-                    variant: "row",
-                    title: "Delete group",
-                    "aria-label": `Delete group ${group2.name}`,
-                    onClick: (event) => {
-                      event.stopPropagation();
-                      deleteGroup(group2.id);
-                    },
-                    children: jsxRuntimeExports.jsx(TrashIcon, {
-                      title: "Delete",
-                      size: 14
-                    })
-                  })
-                ]
-              })
-            ]
-          }),
-          expanded ? jsxRuntimeExports.jsxs("div", {
-            className: styles$e.groupFolderBody,
-            children: [
-              jsxRuntimeExports.jsx("ul", {
-                className: styles$e.groupChildList,
-                children: shownRows.map(({ gc: gc2, sc: sc2, rgbDisplay }) => {
-                  const name2 = rgbDisplay ? "H&E" : (sc2 == null ? void 0 : sc2.name) ?? "Unknown";
-                  const visible = isGroupRowVisible(channelGroupRowVisibilities, gc2.id);
-                  const nextRowVis = withGroupRowVisible(channelGroupRowVisibilities, channelGroups, gc2.id, true);
-                  const showBlocked = sc2 != null && isImageChannel(sc2) && !visible && !fitsImage(sc2.imageId, {
-                    groupRowVisibilities: nextRowVis
-                  });
-                  const hex = sc2 ? assignedDisplayHex(sc2, sourceChannels, gc2, channelRendering) : rgbToHex$1(gc2.color);
-                  const palettePending = palettePendingIds.includes(gc2.channelId);
-                  const contrast = props.contrastEditable && sc2 && isImageChannel(sc2) && visible && !rgbDisplay ? {
-                    ...contrastEditorPropsForGroupRow(channelRendering, group2.id, gc2, sc2),
-                    histogramLoading: loadingHistogramSourceIds.includes(sc2.id)
-                  } : void 0;
-                  const imageSubtitle = showImageBadge && sc2 ? imageSubtitleIfDistinct(name2, imageLabels.get(sc2.imageId) ?? null) : null;
-                  const channelMeta = sc2 ? imageSubtitle ? `${imageSubtitle} \xB7 index ${sc2.index}` : `Index ${sc2.index}` : "";
-                  const colorLocked = lockedIds.has(gc2.id);
-                  const showColorLock = !(sc2 && isMaskChannel(sc2)) && !rgbDisplay;
-                  return jsxRuntimeExports.jsx("li", {
-                    className: styles$e.groupChildBlock,
-                    children: jsxRuntimeExports.jsx(DraggableChannelRow, {
-                      label: name2,
-                      sourceId: gc2.channelId,
-                      fromGroupId: group2.id,
-                      fromRowId: gc2.id,
-                      onRemoveFromGroup: () => removeChannelFromGroup(group2.id, gc2.id),
-                      children: jsxRuntimeExports.jsx(ChannelRow, {
-                        visible,
-                        fitting: sc2 ? gmmPendingIds.includes(sc2.id) : false,
-                        visibilityTitle: visible ? `Hide ${name2}` : `Show ${name2}`,
-                        visibilityAriaLabel: `Toggle visibility for ${name2}`,
-                        visibilityBlocked: showBlocked,
-                        onToggleVisibility: (event) => toggleWithScrollOnShow(event, !visible, () => {
-                          if (rgbDisplay && sc2) {
-                            applyRgbUnit(sc2.imageId, !visible, group2.id);
-                            return;
-                          }
-                          setChannelGroupRowVisibilities(visible ? {
-                            ...channelGroupRowVisibilities,
-                            [gc2.id]: false
-                          } : nextRowVis);
-                        }),
-                        name: sc2 ? {
-                          mode: "editable",
-                          name: name2,
-                          meta: channelMeta,
-                          onBlur: (value) => renameSourceChannelDisplayName(sc2.id, value)
-                        } : {
-                          mode: "label",
-                          name: name2,
-                          title: name2,
-                          className: styles$e.groupChildName
-                        },
-                        imageSubtitle,
-                        contrast,
-                        locked: colorLocked,
-                        ...!rgbDisplay && sc2 && isMaskChannel(sc2) ? {
-                          isMask: true,
-                          maskVisualization: effectiveMaskVisualization(gc2),
-                          maskAriaLabel: `Mask display for ${name2}`,
-                          ...featureTableRowExtras(sc2.id, featureTables),
-                          onMaskVisualizationChange: (viz) => syncMaskVisualization(gc2.channelId, viz, group2.id, gc2.id)
-                        } : !rgbDisplay ? {
-                          busy: palettePending,
-                          colorHex: hex,
-                          colorTitle: `Pick color for ${name2} in this group`,
-                          onColorClick: (e2) => {
-                            openColorPicker({
-                              scope: "group",
-                              groupId: group2.id,
-                              rowId: gc2.id
-                            }, e2.currentTarget.getBoundingClientRect());
-                          }
-                        } : {},
-                        trailing: rgbDisplay ? channelMoreMenu(sc2, name2, () => removeChannelFromGroup(group2.id, gc2.id)) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-                          children: [
-                            showColorLock ? jsxRuntimeExports.jsx("button", {
-                              type: "button",
-                              className: [
-                                styles$e.channelActionButton,
-                                colorLocked ? styles$e.colorLockButtonLocked : ""
-                              ].join(" "),
-                              title: colorLocked ? "Unlock color" : "Lock color",
-                              "aria-label": colorLocked ? `Unlock color for ${name2}` : `Lock color for ${name2}`,
-                              "aria-pressed": colorLocked,
-                              onClick: () => toggleColorLock(group2.id, gc2.id),
-                              children: colorLocked ? jsxRuntimeExports.jsx(SvgLock, {
-                                width: 12,
-                                height: 12,
-                                "aria-hidden": true
-                              }) : jsxRuntimeExports.jsx(SvgLockOpen, {
-                                width: 12,
-                                height: 12,
-                                "aria-hidden": true
-                              })
-                            }) : null,
-                            channelMoreMenu(sc2, name2, () => removeChannelFromGroup(group2.id, gc2.id))
-                          ]
-                        })
-                      })
-                    })
-                  }, gc2.id);
-                })
-              }),
-              group2.channels.length === 0 ? jsxRuntimeExports.jsx("div", {
-                className: styles$e.dropHint,
-                children: "Drag channels"
-              }) : null
-            ]
-          }) : null
-        ]
-      }, group2.id);
-    };
-    const stackLayerTitle = (sc2, stackOn) => {
-      if (channelGroups.length === 0) {
-        return stackOn ? `Hide ${sc2.name}` : `Show ${sc2.name}`;
-      }
-      return stackOn ? `Hide ${sc2.name} layer on top of groups` : `Show ${sc2.name} on top of groups`;
-    };
-    const renderAllChannelsRow = (sc2) => {
-      const stackOn = isStackVisible(stackVisibilities, sc2.id);
-      const groupRows = channelGroups.flatMap((g2) => g2.channels.filter((gc2) => gc2.channelId === sc2.id).map((gc2) => ({
-        groupId: g2.id,
-        row: gc2
-      })));
-      const inAnyGroup = groupRows.length > 0;
-      const viaGroup = isDisplayedViaGroupRow(sc2.id, channelGroups, channelGroupRowVisibilities);
-      const shownInViewer = inAnyGroup ? viaGroup : stackOn;
-      const home = groupRows.find((m2) => isGroupRowVisible(channelGroupRowVisibilities, m2.row.id)) ?? groupRows.find((m2) => m2.groupId === activeChannelGroupId) ?? groupRows[0];
-      const imageLabel = showImageBadge ? imageLabels.get(sc2.imageId) ?? "" : "";
-      const imageSubtitle = imageSubtitleIfDistinct(sc2.name, imageLabel || null);
-      const meta = imageLabel ? `${imageLabel} \xB7 index ${sc2.index}` : `Index ${sc2.index}`;
-      const visibilityAriaLabel = imageLabel ? `Toggle layer for ${sc2.name} from ${imageLabel}` : `Toggle layer for ${sc2.name}`;
-      const showGroupVis = inAnyGroup ? withGroupRowVisible(channelGroupRowVisibilities, channelGroups, home.row.id, true) : channelGroupRowVisibilities;
-      const showStackVis = inAnyGroup ? stackVisibilities : {
-        ...stackVisibilities,
-        [sc2.id]: true
-      };
-      const toggleAllChannelsVisibility = (nextVisible) => {
-        if (isRgbDisplayChannel(sc2, sourceChannels)) {
-          applyRgbUnit(sc2.imageId, nextVisible);
-          return;
-        }
-        if (groupRows.length > 0) {
-          const vis = nextVisible ? showGroupVis : {
-            ...channelGroupRowVisibilities
-          };
-          if (!nextVisible) {
-            for (const { row: row2 } of groupRows) vis[row2.id] = false;
-          }
-          if (nextVisible && !fitsImage(sc2.imageId, {
-            groupRowVisibilities: vis
-          })) {
-            return;
-          }
-          setChannelGroupRowVisibilities(vis);
-          return;
-        }
-        const nextStack = nextVisible ? showStackVis : {
-          ...stackVisibilities,
-          [sc2.id]: false
-        };
-        if (nextVisible && !fitsImage(sc2.imageId, {
-          stackVisibilities: nextStack
-        })) {
-          return;
-        }
-        setChannelVisibilities(nextStack);
-      };
-      const palettePending = palettePendingIds.includes(sc2.id);
-      const rgbDisplay = isRgbDisplayChannel(sc2, sourceChannels);
-      const hex = assignedDisplayHex(sc2, sourceChannels, (home == null ? void 0 : home.row) ?? null, channelRendering);
-      const colorSwatch = rgbDisplay || isMaskChannel(sc2) ? void 0 : {
-        busy: palettePending,
-        colorHex: hex,
-        colorTitle: `Pick color for ${sc2.name}`,
-        onColorClick: (e2) => {
-          e2.stopPropagation();
-          if (home) {
-            openColorPicker({
-              scope: "group",
-              groupId: home.groupId,
-              rowId: home.row.id
-            }, e2.currentTarget.getBoundingClientRect());
-            return;
-          }
-          openColorPicker({
-            scope: "source",
-            sourceId: sc2.id
-          }, e2.currentTarget.getBoundingClientRect());
-        }
-      };
-      const expanded = !inAnyGroup && shownInViewer;
-      const showBlocked = isImageChannel(sc2) && !shownInViewer && !fitsImage(sc2.imageId, {
-        stackVisibilities: showStackVis,
-        groupRowVisibilities: showGroupVis
-      });
-      const displayColor = effectiveDisplayColor(sc2, sourceChannels, null);
-      const displayLimits = effectiveSourceLimits(sc2);
-      const contrast = expanded && props.contrastEditable && isImageChannel(sc2) && !rgbDisplay ? {
-        ...contrastEditorPropsForSource(channelRendering, sc2, displayColor, displayLimits),
-        histogramLoading: loadingHistogramSourceIds.includes(sc2.id)
-      } : void 0;
-      return jsxRuntimeExports.jsx("li", {
-        className: styles$e.rootChannelBlock,
-        children: jsxRuntimeExports.jsx(DraggableChannelRow, {
-          label: sc2.name,
-          sourceId: sc2.id,
-          children: jsxRuntimeExports.jsx(ChannelRow, {
-            visible: shownInViewer,
-            fitting: gmmPendingIds.includes(sc2.id),
-            visibilityTitle: home ? shownInViewer ? `Hide ${sc2.name} in groups` : `Show ${sc2.name} in groups` : stackLayerTitle(sc2, shownInViewer),
-            visibilityAriaLabel,
-            visibilityBlocked: showBlocked,
-            onToggleVisibility: expanded ? () => toggleAllChannelsVisibility(false) : (event) => toggleWithScrollOnShow(event, !shownInViewer, () => {
-              toggleAllChannelsVisibility(!shownInViewer);
-            }),
-            name: {
-              mode: "editable",
-              name: rgbDisplay ? "H&E" : sc2.name,
-              meta,
-              onBlur: (value) => renameSourceChannelDisplayName(sc2.id, value)
-            },
-            imageSubtitle,
-            contrast,
-            ...expanded && !rgbDisplay && isMaskChannel(sc2) ? {
-              isMask: true,
-              maskVisualization: effectiveMaskVisualization(sc2),
-              maskAriaLabel: `Mask display for ${sc2.name}`,
-              ...featureTableRowExtras(sc2.id, featureTables),
-              onMaskVisualizationChange: (viz) => syncMaskVisualization(sc2.id, viz)
-            } : colorSwatch,
-            trailing: expanded && !rgbDisplay ? channelMoreMenu(sc2, sc2.name) : void 0
-          })
-        })
-      }, `all-${sc2.id}`);
-    };
-    return jsxRuntimeExports.jsxs("div", {
-      className: panel$1.authorPanel,
-      children: [
-        jsxRuntimeExports.jsx(CompactHeader, {
-          actions: jsxRuntimeExports.jsx(PanelIconButton, {
-            title: "Add",
-            "aria-label": "Add group",
-            onClick: createGroup,
-            children: jsxRuntimeExports.jsx(PlusIcon, {})
-          })
-        }),
-        jsxRuntimeExports.jsxs("div", {
-          className: [
-            panel$1.authorPanelBody,
-            panel$1.thinScrollbar
-          ].join(" "),
-          onDragOver: (e2) => {
-            if (!isChannelDrag(e2) || !groupChannelDragActive) return;
-            e2.preventDefault();
-            e2.dataTransfer.dropEffect = "move";
-            setDragOverGroupId(null);
-          },
-          onDrop: handleDropRemoveFromGroup,
-          children: [
-            channelGroups.length > 0 ? jsxRuntimeExports.jsx("div", {
-              className: styles$e.groupFolders,
-              children: channelGroups.map((group2, i2) => renderGroupFolder(group2, i2))
-            }) : null,
-            showAllChannelsList ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-              children: [
-                jsxRuntimeExports.jsxs("div", {
-                  className: styles$e.treeSeparator,
-                  children: [
-                    jsxRuntimeExports.jsx("span", {
-                      className: styles$e.treeSeparatorLabel,
-                      children: "All channels"
-                    }),
-                    channelSearch ? jsxRuntimeExports.jsx("input", {
-                      className: styles$e.channelFilter,
-                      type: "text",
-                      value: channelNameFilter,
-                      placeholder: "Search...",
-                      autoComplete: "off",
-                      autoCorrect: "off",
-                      autoCapitalize: "off",
-                      spellCheck: false,
-                      "aria-label": "Filter channels by name",
-                      onChange: (e2) => setChannelNameFilter(e2.target.value)
-                    }) : null
-                  ]
-                }),
-                filteredAllChannels.length === 0 ? jsxRuntimeExports.jsx("div", {
-                  className: styles$e.filterEmpty,
-                  children: "No matching channels"
-                }) : jsxRuntimeExports.jsx("ul", {
-                  className: styles$e.rootChannelList,
-                  children: filteredAllChannels.map(renderAllChannelsRow)
-                })
-              ]
-            }) : channelGroups.length === 0 ? jsxRuntimeExports.jsx("div", {
-              className: panel$1.emptyMessage,
-              children: "No channels yet"
-            }) : null,
-            imageSelectionMask ? jsxRuntimeExports.jsx(ChannelRow, {
-              visible: selectionMaskVisible,
-              visibilityTitle: "Toggle selection mask visibility",
-              visibilityAriaLabel: "Toggle selection mask visibility",
-              onToggleVisibility: () => {
-                setChannelVisibilities({
-                  ...stackVisibilities,
-                  [SELECTION_MASK_CHANNEL_KEY]: !selectionMaskVisible
-                });
-              },
-              name: {
-                mode: "label",
-                className: styles$e.groupChildName,
-                name: `${SELECTION_MASK_CHANNEL_KEY}${imageSelectionMask.sourceShapeLabel ? ` (${imageSelectionMask.sourceShapeLabel})` : ""}`
-              },
-              isMask: true,
-              maskVisualization: imageSelectionMask.maskVisualization ?? DEFAULT_MASK_VISUALIZATION,
-              maskAriaLabel: "Selection mask display",
-              onMaskVisualizationChange: setImageSelectionMaskVisualization,
-              fixedColorHex: "ffcc00",
-              trailing: jsxRuntimeExports.jsx("button", {
-                type: "button",
-                className: styles$e.channelActionButton,
-                title: "Clear selection",
-                "aria-label": "Clear selection",
-                onClick: () => clearImageSelectionMask(),
-                children: jsxRuntimeExports.jsx(TrashIcon, {
-                  title: "Remove from group",
-                  size: 12
-                })
-              })
-            }) : null
-          ]
-        }),
-        colorPickerTarget && colorPickerPos ? jsxRuntimeExports.jsx(ChannelColorPicker, {
-          target: colorPickerTarget,
-          position: colorPickerPos,
-          onDismiss: () => {
-            setColorPickerTarget(null);
-            setColorPickerPos(null);
-          }
-        }) : null
-      ]
     });
   };
   function TabBar(props) {
@@ -250354,14 +249445,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         className2
       ].filter(Boolean).join(" "),
       children: tabs.map((tab2) => {
-        const active = tab2.id === value;
+        const active2 = tab2.id === value;
         return jsxRuntimeExports.jsx("button", {
           type: "button",
           role: "tab",
-          "aria-selected": active,
+          "aria-selected": active2,
           className: [
             minervaTheme.tab,
-            active ? minervaTheme.tabActive : null
+            active2 ? minervaTheme.tabActive : null
           ].filter(Boolean).join(" "),
           onClick: () => onChange(tab2.id),
           children: tab2.label
@@ -250468,12 +249559,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   const TAB_ORDER = [
     "images",
-    "channels",
     "story"
   ];
   const TAB_LABELS = {
     images: "Images",
-    channels: "Channels",
     story: "Story"
   };
   const TAB_ITEMS = TAB_ORDER.map((id2) => ({
@@ -250509,14 +249598,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       activeTab
     ]);
     const channelNav = reactExports.useMemo(() => ({
-      ensureChannelHistograms: props.ensureChannelHistograms
-    }), [
-      props.ensureChannelHistograms
-    ]);
-    const otherPanel = activeTab === "channels" ? jsxRuntimeExports.jsx(ChannelGroupsMasterDetail, {
-      noLoader: props.noLoader,
+      ensureChannelHistograms: props.ensureChannelHistograms,
       contrastEditable: props.contrastEditable
-    }) : activeTab === "story" ? jsxRuntimeExports.jsx(WaypointsList, {}) : null;
+    }), [
+      props.ensureChannelHistograms,
+      props.contrastEditable
+    ]);
     return jsxRuntimeExports.jsx(AuthorChannelNavProvider, {
       value: channelNav,
       children: jsxRuntimeExports.jsx(SidebarStripSlotProvider, {
@@ -250551,7 +249638,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     hidden: activeTab !== "images",
                     children: props.imagesPanel
                   }),
-                  otherPanel
+                  activeTab === "story" ? jsxRuntimeExports.jsx(WaypointsList, {}) : null
                 ]
               })
             ]
@@ -250596,7 +249683,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           children: [
             jsxRuntimeExports.jsx(AuthorSidebar, {
               imagesPanel: props.imagesPanel,
-              noLoader: props.noLoader,
               ensureChannelHistograms: props.ensureChannelHistograms,
               contrastEditable: props.contrastEditable,
               expanded
@@ -250609,7 +249695,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               title: expanded ? "Collapse panel" : "Expand panel",
               "aria-label": expanded ? "Collapse panel" : "Expand panel",
               "aria-expanded": expanded,
-              onClick: () => setExpanded((open) => !open),
+              onClick: () => setExpanded((open2) => !open2),
               children: jsxRuntimeExports.jsx(ChevronIcon, {
                 direction: expanded ? "left" : "right"
               })
@@ -251315,9 +250401,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         const inline = !tagIsOutOfLine(tag, dialect.inlineValueSize);
         const fillSubIfdPointers = (at) => {
           for (let i2 = 0; i2 < slot.subIfds.length; i2++) {
-            const off = slot.subIfds[i2].ifdOffset;
-            dialect.validateOffset(off, "SubIFD offset");
-            dialect.writeIfdPointer(view, at + i2 * dialect.offsetWidth, off, le2);
+            const off2 = slot.subIfds[i2].ifdOffset;
+            dialect.validateOffset(off2, "SubIFD offset");
+            dialect.writeIfdPointer(view, at + i2 * dialect.offsetWidth, off2, le2);
           }
         };
         if (inline) {
@@ -251476,7 +250562,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         for (const slot of this.plan.writeOrder) {
           const offsets = slot.segments.map((s2) => s2.status === "written" ? s2.offset : 0n);
           const counts = slot.segments.map((s2) => s2.status === "written" ? s2.byteCount : 0n);
-          for (const off of offsets) this.dialect.validateOffset(off, "tile offset");
+          for (const off2 of offsets) this.dialect.validateOffset(off2, "tile offset");
           for (const bc2 of counts) {
             this.dialect.validateOffset(bc2, "tile byte count");
           }
@@ -251974,7 +251060,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let out;
     for (let sy = Math.floor(y0 / src); sy * src < y0 + h2; sy++) {
       const top2 = sy * src;
-      const tiles = Array.from({
+      const tiles2 = Array.from({
         length: columns
       }, async (_2, i2) => {
         const sx = sx0 + i2;
@@ -251996,7 +251082,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           out.set(tile.data.subarray(from, from + run), to);
         }
       });
-      await Promise.all(tiles);
+      await Promise.all(tiles2);
     }
     if (!out) throw new Error(`No source tiles under export tile ${x2},${y2}`);
     return {
@@ -252258,7 +251344,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const workSignal = localAbort.signal;
     const failExport = (e2) => {
       if (!exportFailed) {
-        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Mask OME-TIFF export failed"));
+        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Couldn't export masks."));
       }
       localAbort.abort();
     };
@@ -254088,7 +253174,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return copy2;
   }
   function WorkerWrapper$1(options) {
-    return new Worker("" + new URL("jpegExport.worker-BWQe4CTF.js", import.meta.url).href, {
+    return new Worker("" + new URL("jpegExport.worker-CaMG52D3.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -254314,13 +253400,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       sourceDataTypeId: "Uint8"
     };
   }
-  function collapsePlanarRgbRows(groups, triplets) {
-    if (triplets.length === 0) return groups;
+  function collapsePlanarRgbRows(groups2, triplets) {
+    if (triplets.length === 0) return groups2;
     const keepOf = new Map(triplets.flatMap((rgb) => rgb.map((c2) => [
       c2.id,
       rgb[0].id
     ])));
-    return groups.map((group2) => {
+    return groups2.map((group2) => {
       const seen2 = /* @__PURE__ */ new Set();
       return {
         ...group2,
@@ -254363,9 +253449,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         if (signal.aborted) return false;
         const x2 = Math.floor(x0 / tile);
         const y2 = Math.floor(y0 / tile);
-        let tiles;
+        let tiles2;
         try {
-          tiles = await Promise.all(use.map((ch2) => level.getTile({
+          tiles2 = await Promise.all(use.map((ch2) => level.getTile({
             selection: {
               t: 0,
               z: 0,
@@ -254379,14 +253465,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           continue;
         }
         if (signal.aborted) return false;
-        const sampleMax = brightfieldSampleMax(tiles[0].data, level.dtype);
+        const sampleMax = brightfieldSampleMax(tiles2[0].data, level.dtype);
         if (use.length >= 3) {
-          tallyBrightfieldSamples(interleavePlanar(tiles.map((t2) => t2.data)), {
+          tallyBrightfieldSamples(interleavePlanar(tiles2.map((t2) => t2.data)), {
             sampleMax,
             channels: 3
           }, tally);
         } else {
-          tallyBrightfieldSamples(tiles[0].data, {
+          tallyBrightfieldSamples(tiles2[0].data, {
             sampleMax,
             channels: 1
           }, tally);
@@ -254429,7 +253515,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const { directory, layoutPlanes, image: image2, channelSources, channelGroups, fileName, transfer, signal, onProgress, rgb, pixels, sourceCubeRoot = false } = opts;
     const channels2 = channelSources.map((s2) => s2.channel);
     if (channels2.length === 0) {
-      throw new Error(`No intensity channels to export for ${image2.basename || image2.id}`);
+      throw new Error(`No channels to export for ${image2.basename || image2.id}.`);
     }
     if (!layoutPlanes.length) {
       throw new Error(`Loader has no pyramid levels for ${image2.basename || image2.id}`);
@@ -254495,7 +253581,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const workSignal = localAbort.signal;
     const failExport = (e2) => {
       if (!exportFailed) {
-        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "OME-TIFF export failed"));
+        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Couldn't export images."));
       }
       localAbort.abort();
     };
@@ -254553,12 +253639,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         z: 0,
         c: channel.index
       }, job.x, job.y, workSignal);
-      const tiles = await Promise.all((rgb ?? [
+      const tiles2 = await Promise.all((rgb ?? [
         source2.channel
       ]).map(readTile2));
       if (workSignal.aborted) return;
-      const { width, height } = tiles[0];
-      const data2 = tiles.length === 3 ? interleavePlanar(tiles.map((t2) => t2.data)) : tiles[0].data;
+      const { width, height } = tiles2[0];
+      const data2 = tiles2.length === 3 ? interleavePlanar(tiles2.map((t2) => t2.data)) : tiles2[0].data;
       const jpeg = await encodeTileJpeg({
         width,
         height,
@@ -254623,7 +253709,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     var _a2;
     const { directory, omeLoaderEntries, images, channelGroups, transfer, signal, onProgress } = opts;
     if (omeLoaderEntries.length === 0) {
-      throw new Error("OME-TIFF export needs an OME or DICOM source image loaded.");
+      throw new Error("Load the original OME-TIFF or DICOM images first.");
     }
     const perImage = [];
     for (const entry of omeLoaderEntries) {
@@ -254650,7 +253736,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const intensityItems = perImage.filter((w2) => w2.intensity.length > 0).sort(byDoc);
     const maskItems = perImage.filter((w2) => w2.masks.length > 0).sort(byDoc);
     if (intensityItems.length === 0 && maskItems.length === 0) {
-      throw new Error("No channels available for OME-TIFF export.");
+      throw new Error("No channels to export.");
     }
     const decisions = [];
     let totalTiles = 0;
@@ -254741,14 +253827,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }))
     };
   }
-  const imageExporter = "_imageExporter_s6bvo_1";
-  const exportStatus = "_exportStatus_s6bvo_13";
-  const dismissButton = "_dismissButton_s6bvo_19";
-  const progressBar = "_progressBar_s6bvo_33";
-  const etaLine = "_etaLine_s6bvo_60";
-  const exportMessage = "_exportMessage_s6bvo_67";
-  const exportHint = "_exportHint_s6bvo_75";
-  const confirmActions = "_confirmActions_s6bvo_91";
+  const imageExporter = "_imageExporter_1fvem_1";
+  const exportStatus = "_exportStatus_1fvem_13";
+  const dismissButton = "_dismissButton_1fvem_19";
+  const progressBar = "_progressBar_1fvem_33";
+  const etaLine = "_etaLine_1fvem_60";
+  const exportMessage = "_exportMessage_1fvem_67";
+  const confirmActions = "_confirmActions_1fvem_75";
   const styles$c = {
     imageExporter,
     exportStatus,
@@ -254756,7 +253841,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     progressBar,
     etaLine,
     exportMessage,
-    exportHint,
     confirmActions
   };
   const PROGRESS_INTERVAL_MS = 250;
@@ -254904,10 +253988,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           zoom,
           tileProps: tileProps2
         });
-        const tiles = [];
+        const tiles2 = [];
         for (let x2 = 0; x2 < counts.x; x2++) {
           for (let y2 = 0; y2 < counts.y; y2++) {
-            tiles.push({
+            tiles2.push({
               ...opts,
               z: zoom,
               x: x2,
@@ -254915,7 +253999,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             });
           }
         }
-        return tiles;
+        return tiles2;
       });
     });
     const tileProps = cRangeUnique[0] != null ? toTileLayer(cRangeUnique[0].loader) : {
@@ -255012,7 +254096,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }).catch((e2) => {
         if (cancelled) return;
         console.error("[minerva] jpeg export setup failed", e2);
-        setExportError(e2 instanceof Error ? e2.message : "Failed to prepare JPEG export");
+        setExportError(e2 instanceof Error ? e2.message : "Couldn't prepare export.");
       });
       return () => {
         cancelled = true;
@@ -255070,7 +254154,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         } catch (e2) {
           if (cancelled) return;
           console.error("[minerva] failed to write story bundle sidecars", e2);
-          setExportError(e2 instanceof Error ? e2.message : "Failed to write document.json / index.html");
+          setExportError(e2 instanceof Error ? e2.message : "Couldn't save story.");
         }
       })();
       return () => {
@@ -255162,7 +254246,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         } catch (e2) {
           if (cancelled || abort.signal.aborted) return;
           console.error("[minerva] jpeg-ome-tiff export failed", e2);
-          setExportError(e2 instanceof Error ? e2.message : "Failed to export OME-TIFF");
+          setExportError(e2 instanceof Error ? e2.message : "Couldn't export images.");
         }
       })();
       return () => {
@@ -255204,7 +254288,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         const concurrency = Math.min(jpegExportConcurrency(), total2);
         const failExport = (e2) => {
           if (exportFailed || cancelled) return;
-          exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "JPEG export failed"));
+          exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Couldn't export images."));
           abort.abort();
         };
         const workerLoop = async () => {
@@ -255264,7 +254348,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           });
         } catch (e2) {
           console.error("[minerva] failed to write story bundle sidecars", e2);
-          setExportError(e2 instanceof Error ? e2.message : "Failed to write document.json / index.html");
+          setExportError(e2 instanceof Error ? e2.message : "Couldn't save story.");
           return;
         }
         setProgress({
@@ -255276,7 +254360,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       void run().catch((e2) => {
         if (cancelled) return;
         console.error("[minerva] jpeg-export failed", e2);
-        setExportError(e2 instanceof Error ? e2.message : "JPEG export failed");
+        setExportError(e2 instanceof Error ? e2.message : "Couldn't export images.");
       });
       return () => {
         cancelled = true;
@@ -255309,9 +254393,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           samples.shift();
         }
       }
-      const update = () => setRemainingMs(estimateRemainingMs(samples, total, performance.now()));
-      update();
-      const tick = window.setInterval(update, 1e3);
+      const update2 = () => setRemainingMs(estimateRemainingMs(samples, total, performance.now()));
+      update2();
+      const tick = window.setInterval(update2, 1e3);
       return () => window.clearInterval(tick);
     }, [
       completed,
@@ -255326,7 +254410,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     } else if (!done && total === 1) {
       ratio = 0;
     }
-    const percentLabel = `${(ratio * 100).toFixed(3)}%`;
+    const percentLabel = `${Math.floor(ratio * 100)}%`;
     let etaLabel = "";
     if (done) {
       etaLabel = "Done";
@@ -255339,8 +254423,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const skippedNote = done && skippedTables.length > 0 ? jsxRuntimeExports.jsxs("div", {
       className: styles$c.exportMessage,
       children: [
-        "Feature tables not loaded, left out: ",
-        skippedTables.join(", ")
+        "Some feature tables weren't loaded and were left out:",
+        " ",
+        skippedTables.join(", "),
+        "."
       ]
     }) : null;
     return jsxRuntimeExports.jsx("div", {
@@ -255351,7 +254437,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           jsxRuntimeExports.jsxs("div", {
             className: styles$c.exportMessage,
             children: [
-              "Export failed: ",
+              "Couldn't export. ",
               exportError
             ]
           }),
@@ -255367,7 +254453,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         children: [
           jsxRuntimeExports.jsx("div", {
             className: styles$c.exportMessage,
-            children: done ? "Exported document.json + index.html (remote URLs)" : "Writing document.json + index.html\u2026"
+            children: done ? "Story saved." : "Saving story\u2026"
           }),
           skippedNote,
           done ? jsxRuntimeExports.jsx("button", {
@@ -255380,17 +254466,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }) : !exportArmed ? jsxRuntimeExports.jsxs("div", {
         className: styles$c.exportStatus,
         children: [
-          jsxRuntimeExports.jsxs("div", {
+          jsxRuntimeExports.jsx("div", {
             className: styles$c.exportMessage,
-            children: [
-              jsxRuntimeExports.jsx("div", {
-                children: "Export JPEG OME-TIFF"
-              }),
-              jsxRuntimeExports.jsx("div", {
-                className: styles$c.exportHint,
-                children: "Brightfield: RGB. Fluorescence: cube-root."
-              })
-            ]
+            children: "Export images"
           }),
           jsxRuntimeExports.jsxs("div", {
             className: styles$c.confirmActions,
@@ -255408,10 +254486,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   var _a2;
                   void ((_a2 = props.onDocumentOnlyUpdate) == null ? void 0 : _a2.call(props).catch((e2) => {
                     console.error("[minerva] failed to write story bundle sidecars", e2);
-                    setExportError(e2 instanceof Error ? e2.message : "Failed to write document.json / index.html");
+                    setExportError(e2 instanceof Error ? e2.message : "Couldn't save story.");
                   }));
                 },
-                children: "Update document.json only"
+                children: "Update story only"
               }) : null,
               jsxRuntimeExports.jsx("button", {
                 type: "button",
@@ -255811,7 +254889,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function PresentationRibbon(props) {
     const documentTitle = useDocumentStore((s2) => s2.metadata.title ?? "");
-    const ribbonDocTitle = documentTitle.trim() || "Untitled story";
+    const ribbonDocTitle = documentTitle.trim() || UNTITLED_STORY;
     const flushTitle = !props.exitPlaybackPreview;
     return jsxRuntimeExports.jsxs("div", {
       className: `${minervaTheme.bar} ${styles$a.previewRibbon}`,
@@ -255874,7 +254952,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const shapes = useDocumentStore((s2) => s2.shapes);
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const images = useDocumentStore((s2) => s2.images);
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
+    const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
     const docImageWidth = useDocumentStore((s2) => {
@@ -255982,7 +255060,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const toc_button = jsxRuntimeExports.jsx("button", {
       type: "button",
       className: styles$a.tocButton,
-      title: "View table of contents",
+      title: "Table of contents",
       onMouseDown: (e2) => {
         e2.preventDefault();
         storyFirst();
@@ -256032,7 +255110,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           styles$a.navLeft,
           props2.active ? null : styles$a.navInactive
         ].filter(Boolean).join(" "),
-        title: "View previous waypoint",
+        title: "Previous waypoint",
         onMouseDown: handleMouseDown,
         children: jsxRuntimeExports.jsx(NavChevron, {
           dir: "left",
@@ -256067,7 +255145,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           styles$a.navRight,
           props2.active ? null : styles$a.navInactive
         ].filter(Boolean).join(" "),
-        title: "View next waypoint",
+        title: "Next waypoint",
         onMouseDown: handleMouseDown,
         children: jsxRuntimeExports.jsx(NavChevron, {
           dir: "right",
@@ -256077,7 +255155,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const story_next = jsxRuntimeExports.jsx("p", {
       className: styles$a.nextLink,
-      title: "View next waypoint",
       onMouseDown: (e2) => {
         e2.preventDefault();
         storyRight();
@@ -256091,7 +255168,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         children: [
           jsxRuntimeExports.jsx("h2", {
             className: styles$a.heading,
-            children: "Table of Contents"
+            children: "Table of contents"
           }),
           jsxRuntimeExports.jsx("ol", {
             children: tocWaypoints.map((wp, i2) => {
@@ -256131,7 +255208,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       let content2 = story_content;
       const colors = /* @__PURE__ */ new Map();
       channels2.forEach((channel) => {
-        const { name: chName } = findSourceChannel(sourceChannels, channel.channelId) || {
+        const { name: chName } = findSourceChannel(sourceChannels2, channel.channelId) || {
           name: "unknown"
         };
         const escapedName = chName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -256153,7 +255230,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       story_content,
       activeChannelGroupId,
       channelGroups,
-      sourceChannels
+      sourceChannels2
     ]);
     const navStoryName = props.showStoryName && documentTitle.trim() ? documentTitle.trim() : "";
     const hideNavPane = usePresentationNavHidden();
@@ -256540,7 +255617,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       cache: /* @__PURE__ */ new Map(),
       uuid
     };
-    const swatchLabel = colorPending ? `Optimizing color of ${channelName2}` : `Change color of ${channelName2}`;
+    const swatchLabel = colorPending ? `Optimizing color of ${channelName2}\u2026` : `Change color of ${channelName2}`;
     const coreUI = jsxRuntimeExports.jsxs("div", {
       className: styles$6.rowClickArea,
       style: {
@@ -256700,7 +255777,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               "aria-expanded": legendOpen,
               onClick: () => {
                 if (legendOpen) closeColorPicker();
-                setLegendOpen((open) => !open);
+                setLegendOpen((open2) => !open2);
               },
               children: [
                 jsxRuntimeExports.jsx(ChevronIcon, {
@@ -256800,8 +255877,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const CLASS_LEGEND_ROWS = 12;
   function ClassLegendList({ section, onToggle }) {
     const [expanded, setExpanded] = reactExports.useState(false);
-    const more = section.rows.length - CLASS_LEGEND_ROWS;
-    const rows2 = expanded || more <= 0 ? section.rows : section.rows.slice(0, CLASS_LEGEND_ROWS);
+    const more2 = section.rows.length - CLASS_LEGEND_ROWS;
+    const rows2 = expanded || more2 <= 0 ? section.rows : section.rows.slice(0, CLASS_LEGEND_ROWS);
     return jsxRuntimeExports.jsxs("div", {
       className: styles$6.imageSection,
       children: [
@@ -256847,7 +255924,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 })
               }, row2.name);
             }),
-            more > 0 && !expanded ? jsxRuntimeExports.jsx("div", {
+            more2 > 0 && !expanded ? jsxRuntimeExports.jsx("div", {
               className: styles$6.legendRowWrap,
               children: jsxRuntimeExports.jsx("button", {
                 type: "button",
@@ -256857,7 +255934,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   className: styles$6.nameSlot,
                   children: [
                     "+",
-                    more,
+                    more2,
                     " more"
                   ]
                 })
@@ -256916,20 +255993,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const docChannelGroups = useDocumentStore((s2) => s2.channelGroups);
     const storeImages = useDocumentStore((s2) => s2.images);
     const images = props.images ?? storeImages;
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
+    const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
     const legendSections = reactExports.useMemo(() => {
+      var _a2;
       const activeGroup = activeChannelGroupId ? docChannelGroups.find((g2) => g2.id === activeChannelGroupId) : void 0;
       const hasStackVisibilityMap = Object.keys(channelVisibilities).length > 0;
       const sections = [];
       for (const im of images) {
         const entries = [];
-        const imageSources = sourceChannels.filter((sc2) => sc2.imageId === im.id && (isImageChannel(sc2) || isMaskChannel(sc2)));
+        const imageSources = sourceChannels2.filter((sc2) => sc2.imageId === im.id && (isImageChannel(sc2) || isMaskChannel(sc2)));
         if (activeGroup) {
           const groupChannels = [];
           for (const gc2 of activeGroup.channels) {
-            const sc2 = findSourceChannel(sourceChannels, gc2.channelId);
+            const sc2 = findSourceChannel(sourceChannels2, gc2.channelId);
             if (!sc2 || sc2.imageId !== im.id) continue;
             groupChannels.push(legendChannelFromLayer(sc2, gc2, activeGroup.id));
           }
@@ -256938,7 +256016,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             for (const sc2 of imageSources) {
               if (sourceChannelInAnyGroup(docChannelGroups, sc2.id)) continue;
               if (!isStackVisible(channelVisibilities, sc2.id)) continue;
-              overlayChannels.push(legendChannelFromSource(sc2, sourceChannels));
+              overlayChannels.push(legendChannelFromSource(sc2, sourceChannels2));
             }
           }
           for (const c2 of groupChannels) {
@@ -256966,21 +256044,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             if (!visible) continue;
             entries.push({
               type: "channel",
-              channel: legendChannelFromSource(sc2, sourceChannels)
+              channel: legendChannelFromSource(sc2, sourceChannels2)
             });
           }
         }
         if (entries.length === 0) continue;
         sections.push({
           imageId: im.id,
-          label: legendLabelForImage(im.basename ?? ""),
+          label: ((_a2 = im.label) == null ? void 0 : _a2.trim()) || legendLabelForImage(im.basename ?? ""),
           entries
         });
       }
       return sections;
     }, [
       images,
-      sourceChannels,
+      sourceChannels2,
       docChannelGroups,
       activeChannelGroupId,
       channelVisibilities
@@ -257005,7 +256083,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const out = [];
       for (const featureTable of featureTables) {
         if (!inLegend.has(featureTable.sourceChannelId)) continue;
-        const sc2 = findSourceChannel(sourceChannels, featureTable.sourceChannelId);
+        const sc2 = findSourceChannel(sourceChannels2, featureTable.sourceChannelId);
         if (!sc2 || !isMaskChannel(sc2)) continue;
         const viz = effectiveMaskVisualizationForSource(sc2, docChannelGroups, activeChannelGroupId);
         const rows2 = shownClassRows(featureTable, classViewFor(activeWaypoint, sc2.id), viz.colorSeed ?? 0, activeWaypoint == null ? void 0 : activeWaypoint.id);
@@ -257026,7 +256104,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }, [
       legendSections,
       featureTables,
-      sourceChannels,
+      sourceChannels2,
       docChannelGroups,
       activeChannelGroupId,
       activeWaypoint,
@@ -257034,7 +256112,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ingestEpoch2,
       lutEpoch2
     ]);
-    const groups = useDocumentStore((s2) => s2.channelGroups);
+    const groups2 = useDocumentStore((s2) => s2.channelGroups);
     const setChannelGroups = useDocumentStore((s2) => s2.setChannelGroups);
     const setGroupNames = useAppStore((s2) => s2.setGroupNames);
     const syncGroupState = reactExports.useCallback((newGroups) => {
@@ -257050,9 +256128,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const updateChannel = reactExports.useCallback((groupId, channelId, newChannel) => {
       const copy_name = (g2) => `${g2.name} copy`;
       const is_copied = (g2) => " copy" === g2.name.slice(-5);
-      const id_group = groups.find(({ id: id2 }) => groupId === id2);
+      const id_group = groups2.find(({ id: id2 }) => groupId === id2);
       if (!id_group) return;
-      const existingCopy = groups.find(({ name: name2 }) => name2 === copy_name(id_group));
+      const existingCopy = groups2.find(({ name: name2 }) => name2 === copy_name(id_group));
       const group2 = existingCopy || id_group;
       const withColor = (g2) => ({
         ...g2,
@@ -257062,7 +256140,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         } : gc2)
       });
       if (is_copied(group2)) {
-        syncGroupState(groups.map((g2) => g2.id === group2.id ? withColor(g2) : g2));
+        syncGroupState(groups2.map((g2) => g2.id === group2.id ? withColor(g2) : g2));
         setActiveChannelGroup(group2.id);
         return;
       }
@@ -257086,26 +256164,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         channels: channels2
       };
       syncGroupState([
-        ...groups,
+        ...groups2,
         new_group
       ]);
       setChannelGroupRowVisibilities(nextVis);
       setActiveChannelGroup(new_group.id);
     }, [
-      groups,
+      groups2,
       syncGroupState,
       setActiveChannelGroup,
       setChannelGroupRowVisibilities
     ]);
     const toggleChannel = (c2) => {
-      const stackVisibilities = Object.keys(channelVisibilities).length > 0 ? channelVisibilities : applyStackVisibilities(sourceChannels, {}, {
+      const stackVisibilities = Object.keys(channelVisibilities).length > 0 ? channelVisibilities : applyStackVisibilities(sourceChannels2, {}, {
         kind: "fresh"
-      });
-      const sc2 = findSourceChannel(sourceChannels, c2.source_uuid);
-      if (sc2 && isRgbDisplayChannel(sc2, sourceChannels)) {
+      }, docChannelGroups.length > 0);
+      const sc2 = findSourceChannel(sourceChannels2, c2.source_uuid);
+      if (sc2 && isRgbDisplayChannel(sc2, sourceChannels2)) {
         const nextVisible2 = c2.group_uuid && c2.channel_uuid ? !(channelGroupRowVisibilities[c2.channel_uuid] ?? true) : !isStackVisible(stackVisibilities, c2.source_uuid);
         const next2 = visibilitiesForRgbUnit({
-          rgbChannels: sourceChannels.filter((ch2) => ch2.imageId === sc2.imageId && isImageChannel(ch2)),
+          rgbChannels: sourceChannels2.filter((ch2) => ch2.imageId === sc2.imageId && isImageChannel(ch2)),
           channelGroups: docChannelGroups,
           groupRowVisibilities: channelGroupRowVisibilities,
           stackVisibilities: channelVisibilities,
@@ -257228,7 +256306,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               }) : null,
               jsxRuntimeExports.jsx(AuthorView, {
                 imagesPanel: props.imagesPanel,
-                noLoader: props.noLoader,
                 ensureChannelHistograms: props.ensureChannelHistograms,
                 contrastEditable: props.contrastEditable,
                 previewNav: presenting ? jsxRuntimeExports.jsx(PresentationNav, {
@@ -257275,7 +256352,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
                     onClick: sourcePrompt.onSaveOmeTiff,
-                    children: "Save OME-TIFF copy"
+                    children: "Save a copy"
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
@@ -257321,7 +256398,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
                     onClick: folderPrompt2.onChooseDifferent,
-                    children: "Choose different folder\u2026"
+                    children: "Choose different folder"
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
@@ -257564,12 +256641,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }), reactExports.createElement("path", {
     d: "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
   }));
-  const toolbar = "_toolbar_1nh7k_1";
-  const group = "_group_1nh7k_20";
-  const field = "_field_1nh7k_33";
-  const prefix = "_prefix_1nh7k_44";
-  const input = "_input_1nh7k_51";
-  const inputWide = "_inputWide_1nh7k_63";
+  const toolbar = "_toolbar_17nwv_1";
+  const group = "_group_17nwv_20";
+  const field = "_field_17nwv_33";
+  const prefix = "_prefix_17nwv_44";
+  const input = "_input_17nwv_49";
+  const inputWide = "_inputWide_17nwv_61";
   const styles$3 = {
     toolbar,
     group,
@@ -257960,17 +257037,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ];
       const anchor = worldAt(anchorUv);
       const handle2 = worldAt(HANDLES[i2]);
-      const bare = layerModelMatrix(item2.loader, {
+      const bare2 = layerModelMatrix(item2.loader, {
         ...frameO,
         displayScale: 1,
         translateX: 0,
         translateY: 0
       });
-      const localAnchor = worldAt(anchorUv, bare);
+      const localAnchor = worldAt(anchorUv, bare2);
       const centerUm = worldAt([
         0.5,
         0.5
-      ], bare);
+      ], bare2);
       const lx = localAnchor[0] - centerUm[0];
       const ly = localAnchor[1] - centerUm[1];
       const dx = handle2[0] - anchor[0];
@@ -258072,7 +257149,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const LoadingWidget = reactExports.forwardRef(({ placement = "top-left", label: label2 = "Loading layer data" }, ref) => {
+  const LoadingWidget = reactExports.forwardRef(({ placement = "top-left", label: label2 = "Loading\u2026" }, ref) => {
     const [loading2, setLoading] = reactExports.useState(false);
     const onRedraw = reactExports.useCallback(({ layers }) => {
       const isLoading = layers.some((layer2) => !layer2.isLoaded);
@@ -259118,7 +258195,6 @@ uniform classStyleUniforms {
     const channelGroupRowVisibilities = useAppStore((s2) => s2.channelGroupRowVisibilities);
     const sam2Processing = useAppStore((s2) => s2.sam2Processing);
     const authoringWaypointEditorOpen = useAppStore((s2) => s2.authoringWaypointEditorOpen);
-    const imageSelectionMask = useAppStore((s2) => s2.imageSelectionMask);
     const imageOrientationPreview = useAppStore((s2) => s2.imageOrientationPreview);
     const imageOpacityPreview = useAppStore((s2) => s2.imageOpacityPreview);
     const arrangeImageId = useAppStore((s2) => s2.arrangeImageId);
@@ -259128,8 +258204,6 @@ uniform classStyleUniforms {
     const activeWaypoint = useActiveWaypoint();
     const hiddenLegendClasses = useAppStore((s2) => s2.hiddenLegendClasses);
     const featureTableLutEpoch = useFeatureTableLutEpoch();
-    const selectionMaskActive = imageSelectionMask != null && (channelVisibilities[SELECTION_MASK_CHANNEL_KEY] ?? true);
-    const maskExtension = reactExports.useMemo(() => new MaskExtension(), []);
     useShapeLayers(authoringWaypointEditorOpen);
     const [viewportSize, setViewportSize] = reactExports.useState(windowSize);
     const [viewportMeasured, setViewportMeasured] = reactExports.useState(false);
@@ -259188,8 +258262,8 @@ uniform classStyleUniforms {
     const publishPyramidHud = reactExports.useCallback((zoom) => {
       const next2 = formatPyramidHudLines(zoom, loaderList, images);
       setPyramidHud((prev) => {
-        const prevKey = prev.map((line) => line.text).join("\n");
-        const nextKey = next2.map((line) => line.text).join("\n");
+        const prevKey = prev.map((line2) => line2.text).join("\n");
+        const nextKey = next2.map((line2) => line2.text).join("\n");
         return prevKey === nextKey ? prev : next2;
       });
     }, [
@@ -259245,10 +258319,10 @@ uniform classStyleUniforms {
         const entry = omeLoaderEntries.find((e2) => e2.sourceImageId === sc2.imageId);
         if (!(entry == null ? void 0 : entry.loader)) continue;
         const visualization = effectiveMaskVisualizationForSource(sc2, channelGroups, activeChannelGroupId);
-        const imageOpacity2 = opacityForImage(images, sc2.imageId, imageOpacityPreview);
-        const paintedVisualization = imageOpacity2 < 1 ? {
+        const imageOpacity = opacityForImage(images, sc2.imageId, imageOpacityPreview);
+        const paintedVisualization = imageOpacity < 1 ? {
           ...visualization,
-          opacity: visualization.opacity * imageOpacity2
+          opacity: visualization.opacity * imageOpacity
         } : visualization;
         const orientation = orientationForImage(images, sc2.imageId, imageOrientationPreview);
         const featureTable = featureTables.find((c2) => c2.sourceChannelId === sc2.id);
@@ -259577,24 +258651,24 @@ uniform classStyleUniforms {
     const worldPickSurfaceLayer = reactExports.useMemo(() => {
       const w2 = (frame2 == null ? void 0 : frame2.worldWidth) ?? 0;
       const h2 = (frame2 == null ? void 0 : frame2.worldHeight) ?? 0;
-      const cx = w2 > 0 ? w2 / 2 : 0;
+      const cx2 = w2 > 0 ? w2 / 2 : 0;
       const cy = h2 > 0 ? h2 / 2 : 0;
       const R2 = Math.min(Math.max(Math.max(w2, h2, 4096) * 8, 512e3), 5e7);
       const polygon = [
         [
-          cx - R2,
+          cx2 - R2,
           cy - R2
         ],
         [
-          cx + R2,
+          cx2 + R2,
           cy - R2
         ],
         [
-          cx + R2,
+          cx2 + R2,
           cy + R2
         ],
         [
-          cx - R2,
+          cx2 - R2,
           cy + R2
         ]
       ];
@@ -259620,61 +258694,10 @@ uniform classStyleUniforms {
     }, [
       frame2
     ]);
-    const selectionMaskDeckLayers = reactExports.useMemo(() => {
-      if (!imageSelectionMask) return [];
-      const [minX, minY, maxX, maxY] = imageSelectionMask.bounds;
-      const bounds = [
-        minX,
-        minY,
-        maxX,
-        maxY
-      ];
-      const visualization = imageSelectionMask.maskVisualization ?? DEFAULT_MASK_VISUALIZATION;
-      const layers = [
-        new BitmapLayer$1({
-          id: IMAGE_SELECTION_MASK_LAYER_ID,
-          operation: "mask",
-          bounds,
-          image: selectionMaskBinaryImageData(imageSelectionMask),
-          pickable: false
-        })
-      ];
-      if (selectionMaskActive) {
-        layers.push(new BitmapLayer$1({
-          id: "image-selection-display",
-          bounds,
-          image: selectionMaskDisplayImageData({
-            ...imageSelectionMask,
-            maskVisualization: visualization
-          }),
-          opacity: visualization.opacity,
-          pickable: false
-        }));
-      }
-      return layers;
-    }, [
-      imageSelectionMask,
-      selectionMaskActive
-    ]);
-    const clippedImageLayers = reactExports.useMemo(() => {
-      if (!selectionMaskActive || !imageSelectionMask) return imageLayers;
-      return imageLayers.map((layer2) => layer2.clone({
-        extensions: [
-          maskExtension
-        ],
-        maskId: IMAGE_SELECTION_MASK_LAYER_ID
-      }));
-    }, [
-      imageLayers,
-      selectionMaskActive,
-      imageSelectionMask,
-      maskExtension
-    ]);
     const allLayers = reactExports.useMemo(() => {
       const layers = [
         worldPickSurfaceLayer,
-        ...selectionMaskDeckLayers,
-        ...clippedImageLayers,
+        ...imageLayers,
         ...maskDisplayLayers,
         ...overlayLayers
       ];
@@ -259682,8 +258705,7 @@ uniform classStyleUniforms {
       return layers;
     }, [
       worldPickSurfaceLayer,
-      selectionMaskDeckLayers,
-      clippedImageLayers,
+      imageLayers,
       maskDisplayLayers,
       overlayLayers,
       scaleBarLayer
@@ -259987,10 +259009,10 @@ uniform classStyleUniforms {
                 }),
                 pyramidHud.length > 0 ? jsxRuntimeExports.jsx("output", {
                   className: styles$1.viewerInfoList,
-                  children: pyramidHud.map((line) => jsxRuntimeExports.jsx("div", {
-                    title: line.text,
-                    children: line.text
-                  }, line.key))
+                  children: pyramidHud.map((line2) => jsxRuntimeExports.jsx("div", {
+                    title: line2.text,
+                    children: line2.text
+                  }, line2.key))
                 }) : null,
                 jsxRuntimeExports.jsx("div", {
                   className: styles$1.viewerInfoStamp,
@@ -260013,7 +259035,7 @@ uniform classStyleUniforms {
               className: styles$1.viewerInfoButton,
               "aria-label": "Image list and resolution",
               "aria-expanded": pyramidInfoOpen,
-              onClick: () => setPyramidInfoOpen((open) => !open),
+              onClick: () => setPyramidInfoOpen((open2) => !open2),
               children: jsxRuntimeExports.jsxs("svg", {
                 viewBox: "0 0 16 16",
                 "aria-hidden": "true",
@@ -260131,15 +259153,15 @@ uniform classStyleUniforms {
     return findLocalDuplicate(candidates, pending2.handle);
   }
   function duplicateImportError(existing) {
-    const label2 = existing.basename.trim() || "an existing image";
-    return `This source is already imported as "${label2}".`;
+    const label2 = existing.basename.trim();
+    return label2 ? `Couldn't import this source: it's already imported as \u201C${label2}\u201D.` : "Couldn't import this source: it's already imported.";
   }
-  function prepareImportedSourceChannels(sourceChannels, role, basename2, existingImages) {
-    if (role !== "segmentation") return sourceChannels;
-    return uniquifyMaskChannelNames(sourceChannels, basename2, new Set(flattenImageChannelsInDocumentOrder(existingImages).map((c2) => c2.name)));
+  function prepareImportedSourceChannels(sourceChannels2, role, basename2, existingImages) {
+    if (role !== "segmentation") return sourceChannels2;
+    return uniquifyMaskChannelNames(sourceChannels2, basename2, new Set(flattenImageChannelsInDocumentOrder(existingImages).map((c2) => c2.name)));
   }
-  function mergeExtractedChannelsIntoImages(images, sourceImageId, loader, basename2, role, sourceChannels, rgbDisplay) {
-    let next2 = applySourceChannelsToImages(images, sourceChannels);
+  function mergeExtractedChannelsIntoImages(images, sourceImageId, loader, basename2, role, sourceChannels2, rgbDisplay) {
+    let next2 = applySourceChannelsToImages(images, sourceChannels2);
     next2 = applyLoaderPixelSizeToImage(next2, sourceImageId, loader);
     next2 = setImageBasename(next2, sourceImageId, basename2);
     next2 = setImageContentRole(next2, sourceImageId, role);
@@ -260184,25 +259206,25 @@ uniform classStyleUniforms {
     const { loader, role, basename: basename2, sourceImageId, existingImages, rgbDisplay, channelNames } = args;
     const defaultKind = role === "segmentation" ? "mask" : "channel";
     const extracted = extractChannels(loader, "Colorimetric", sourceImageId, defaultKind);
-    let sourceChannels = prepareImportedSourceChannels(extracted.SourceChannels, role, basename2, existingImages);
+    let sourceChannels2 = prepareImportedSourceChannels(extracted.SourceChannels, role, basename2, existingImages);
     if (role === "intensity" && rgbDisplay === false) {
-      sourceChannels = namePackedRgbIfChannels(sourceChannels);
-      sourceChannels = sourceChannels.map((c2, i2) => c2.name === "H&E" ? {
+      sourceChannels2 = namePackedRgbIfChannels(sourceChannels2);
+      sourceChannels2 = sourceChannels2.map((c2, i2) => c2.name === "H&E" ? {
         ...c2,
         name: `Channel ${i2 + 1}`
       } : c2);
     }
     if (role === "segmentation") {
-      sourceChannels = seedMaskSourceChannelStyles(sourceChannels);
+      sourceChannels2 = seedMaskSourceChannelStyles(sourceChannels2);
     }
     if (role === "intensity" && channelNames && channelNames.size > 0) {
-      const renamed = renameChannelsFromMarkers(sourceChannels, channelNames);
+      const renamed = renameChannelsFromMarkers(sourceChannels2, channelNames);
       if (renamed.applied === 0) {
-        throw new Error("Markers CSV did not match any channel.");
+        throw new Error("Couldn't match the markers CSV to any channel.");
       }
-      sourceChannels = renamed.channels;
+      sourceChannels2 = renamed.channels;
     }
-    const taggedForRgb = rgbDisplay == null ? sourceChannels : sourceChannels.map((c2) => ({
+    const taggedForRgb = rgbDisplay == null ? sourceChannels2 : sourceChannels2.map((c2) => ({
       ...c2,
       rgbDisplay
     }));
@@ -260268,7 +259290,7 @@ uniform classStyleUniforms {
       return {
         ok: false,
         reason: "error",
-        error: "Replacement image was not created."
+        error: "Couldn't create the replacement image."
       };
     }
     const rebound = rebindReplacementImageChannels(oldImage, incoming);
@@ -260313,7 +259335,7 @@ uniform classStyleUniforms {
         mv: sc2.maskVisualization
       };
     });
-    const groups = channelGroups.map((g2) => ({
+    const groups2 = channelGroups.map((g2) => ({
       u: g2.id,
       n: g2.name,
       e: g2.expanded ?? false,
@@ -260332,7 +259354,7 @@ uniform classStyleUniforms {
     }));
     return JSON.stringify({
       sources,
-      groups
+      groups: groups2
     });
   }
   const proto = XRLayer.prototype;
@@ -260537,14 +259559,14 @@ uniform classStyleUniforms {
     ];
   }
   function useViewerLayers(args) {
-    const { dicomIndexList = [], omeLoaderEntries, jpegLoaderEntries, sourceChannels, channelGroups, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering = null, images, orientationPreview = null, opacityPreview = null, remountKey } = args;
-    const channelsSignature = buildImageViewerSignature(channelGroups, sourceChannels);
+    const { dicomIndexList = [], omeLoaderEntries, jpegLoaderEntries, sourceChannels: sourceChannels2, channelGroups, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering = null, images, orientationPreview = null, opacityPreview = null, remountKey } = args;
+    const channelsSignature = buildImageViewerSignature(channelGroups, sourceChannels2);
     const channelsRef = reactExports.useRef({
-      sourceChannels,
+      sourceChannels: sourceChannels2,
       channelGroups
     });
     channelsRef.current = {
-      sourceChannels,
+      sourceChannels: sourceChannels2,
       channelGroups
     };
     const toDocSettings = reactExports.useMemo(() => {
@@ -260774,13 +259796,13 @@ uniform classStyleUniforms {
     }
     if (imageWidth > 0 && imageHeight > 0) {
       const authoringMap = useAppStore.getState().waypointAuthoring;
-      const mask2 = storeWaypoints.map((sw) => needsPanMigration(waypointToConfigWaypoint(sw, authoringMap.get(sw.id))));
-      if (mask2.some(Boolean)) {
+      const mask = storeWaypoints.map((sw) => needsPanMigration(waypointToConfigWaypoint(sw, authoringMap.get(sw.id))));
+      if (mask.some(Boolean)) {
         return {
           type: "migratePan",
           stories: storeWaypoints.map((sw, i2) => {
             const c2 = waypointToConfigWaypoint(sw, authoringMap.get(sw.id));
-            return mask2[i2] ? normalizeWaypointToBounds(c2, imageWidth, imageHeight, cw, ch2) : c2;
+            return mask[i2] ? normalizeWaypointToBounds(c2, imageWidth, imageHeight, cw, ch2) : c2;
           })
         };
       }
@@ -260942,7 +259964,6 @@ uniform classStyleUniforms {
       channelGroups,
       stackVisibilities: visibility.channelVisibilities,
       groupRowVisibilities: visibility.channelGroupRowVisibilities,
-      hasVisibilityMap: true,
       requireColor: false
     });
     return new Set(layers.filter((l2) => isGmmEligible(l2.sc, channels2) && (l2.gc == null || isGroupRowAwaitingFit(l2.gc.id))).map((l2) => l2.sc.id));
@@ -260971,7 +259992,7 @@ uniform classStyleUniforms {
     ]);
     const storyTitleForTab = useDocumentStore((s2) => s2.metadata.title ?? "");
     reactExports.useEffect(() => {
-      const label2 = storyTitleForTab.trim() ? storyTitleForTab.trim() : "Untitled story";
+      const label2 = storyTitleForTab.trim() || UNTITLED_STORY;
       document.title = `${APP_TAB_TITLE_PREFIX} | ${label2}`;
     }, [
       storyTitleForTab
@@ -261102,7 +260123,7 @@ uniform classStyleUniforms {
       activeStoryId,
       channelVisibilities
     ]);
-    const sourceChannels = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
+    const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
     const [waypointMirror, setWaypointMirror] = reactExports.useState(() => ({
@@ -261134,17 +260155,17 @@ uniform classStyleUniforms {
     };
     const startExport = async (mode = "jpeg-ome-tiff") => {
       if (!hasDirectoryPickerAccess()) {
-        window.alert("Export to a folder needs the File System Access API (directory picker). Try Chrome or Edge, or use \u201COME-TIFF URL\u201D workflows in other browsers.");
+        window.alert("This browser can't export to a folder. Try Chrome or Edge.");
         return;
       }
       const doc = useDocumentStore.getState();
       if (mode === "remote-url" && !canExportWithRemoteUrls(doc.images)) {
-        window.alert("Remote URL export needs every image to use an OME-TIFF URL (no local files).");
+        window.alert(LINKED_EXPORT_NEEDS_URLS);
         return;
       }
       if (mode === "jpeg-ome-tiff") {
         if (omeLoaderEntries.length === 0 && dicomIndexList.length === 0) {
-          window.alert("OME-TIFF export needs the original OME-TIFF or DICOM image loaded (not a JPEG-only story).");
+          window.alert("Couldn't export images. Load the original OME-TIFF or DICOM images first.");
           return;
         }
       }
@@ -261225,16 +260246,18 @@ uniform classStyleUniforms {
       setGroupNames
     ]);
     reactExports.useEffect(() => {
-      if (channelGroups.length === 0 || sourceChannels.length === 0) return;
-      const active = useAppStore.getState().activeChannelGroupId;
-      if (active != null && channelGroups.some((g2) => g2.id === active)) return;
+      if (channelGroups.length === 0 || sourceChannels2.length === 0) return;
+      const app = useAppStore.getState();
+      const active2 = app.activeChannelGroupId;
+      if (active2 != null && channelGroups.some((g2) => g2.id === active2)) return;
+      if (active2 == null && app.channelGroupCleared) return;
       updateGroupChannelLists({
         ChannelGroups: channelGroups
       });
       setActiveChannelGroup(channelGroups[0].id);
     }, [
       channelGroups,
-      sourceChannels,
+      sourceChannels2,
       updateGroupChannelLists,
       setActiveChannelGroup
     ]);
@@ -261272,16 +260295,7 @@ uniform classStyleUniforms {
     ]);
     const clearRemovedImageState = reactExports.useCallback((removed) => {
       if (removed.length === 0) return;
-      const app = useAppStore.getState();
-      app.clearChannelRendering();
-      const channelVisibilities2 = {
-        ...app.channelVisibilities
-      };
-      delete channelVisibilities2[SELECTION_MASK_CHANNEL_KEY];
-      useAppStore.setState({
-        imageSelectionMask: null,
-        channelVisibilities: channelVisibilities2
-      });
+      useAppStore.getState().clearChannelRendering();
       const keys2 = removed.flatMap((im) => {
         var _a2;
         return ((_a2 = im.source) == null ? void 0 : _a2.kind) === "local" ? [
@@ -261424,7 +260438,7 @@ uniform classStyleUniforms {
       } catch (e2) {
         if (!(e2 instanceof DOMException && e2.name === "AbortError")) {
           console.error("[minerva] onReplaceImage failed", e2);
-          window.alert(e2 instanceof Error ? e2.message : "Could not replace image");
+          window.alert(e2 instanceof Error ? e2.message : "Couldn't replace image.");
         }
       } finally {
         endImageLoading(loadEpoch);
@@ -261706,7 +260720,7 @@ uniform classStyleUniforms {
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
         return {
           ok: false,
-          error: "Import was superseded by a newer request."
+          error: "A newer import replaced this one."
         };
       }
       const basename2 = url.split("/").pop() || "remote.ome.tif";
@@ -261751,7 +260765,7 @@ uniform classStyleUniforms {
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
         return {
           ok: false,
-          error: "Import was superseded by a newer request."
+          error: "A newer import replaced this one."
         };
       }
       skipLoaderHydrateRef.current = true;
@@ -261773,7 +260787,7 @@ uniform classStyleUniforms {
         if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
           return {
             ok: false,
-            error: "Import was superseded by a newer request."
+            error: "A newer import replaced this one."
           };
         }
         applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
@@ -261832,7 +260846,7 @@ uniform classStyleUniforms {
       } catch (e2) {
         if (!(e2 instanceof DOMException && e2.name === "AbortError")) {
           console.error("[minerva] reconnectStoryRoot failed", e2);
-          window.alert(e2 instanceof Error ? e2.message : "Could not open story folder");
+          window.alert(e2 instanceof Error ? e2.message : "Couldn't open story folder.");
         }
       } finally {
         endImageLoading(loadEpoch);
@@ -261899,7 +260913,7 @@ uniform classStyleUniforms {
             documentUrl: window.location.href
           });
           if (result2.omeLoaderEntries.length === 0) {
-            window.alert(result2.loaderErrors.join("\n") || "Could not load image URL");
+            window.alert(result2.loaderErrors.join("\n") || "Couldn't load image from URL.");
             return;
           }
           const current = useDocumentStore.getState();
@@ -261941,7 +260955,7 @@ uniform classStyleUniforms {
         }
       } catch (e2) {
         console.error("[minerva] locateImage failed", e2);
-        window.alert(e2 instanceof Error ? e2.message : "Could not load image");
+        window.alert(e2 instanceof Error ? e2.message : "Couldn't load image.");
       } finally {
         endImageLoading(loadEpoch);
         (_a2 = document.getElementById("global-loader")) == null ? void 0 : _a2.remove();
@@ -262251,14 +261265,14 @@ uniform classStyleUniforms {
       onDocumentOnlyUpdate: exportAllowDocumentOnly ? async () => {
         const handle2 = directory_handle;
         if (!handle2) {
-          throw new Error("No export folder selected");
+          throw new Error("No export folder selected.");
         }
         const written = await writeStoryBundleSidecars(handle2, useDocumentStore.getState().toDocumentData(), {
           mode: "jpeg-ome-tiff"
         });
         stopExport();
         if (written.skippedFeatureTables.length > 0) {
-          window.alert(`document.json updated. Feature tables not loaded, left out: ${written.skippedFeatureTables.join(", ")}`);
+          window.alert(`Story updated. Some feature tables weren't loaded and were left out: ${written.skippedFeatureTables.join(", ")}.`);
         }
       } : void 0,
       presenting,
@@ -262500,7 +261514,7 @@ uniform classStyleUniforms {
           } catch (e2) {
             return {
               ok: false,
-              error: e2 instanceof Error ? e2.message : "Could not load the image file."
+              error: e2 instanceof Error ? e2.message : "Couldn't load the image file."
             };
           }
         };
@@ -262535,7 +261549,7 @@ uniform classStyleUniforms {
           } catch (e2) {
             return {
               ok: false,
-              error: e2 instanceof Error ? e2.message : "Could not load the DICOMweb series."
+              error: e2 instanceof Error ? e2.message : "Couldn't load the DICOMweb series."
             };
           }
         };
@@ -262570,8 +261584,11 @@ uniform classStyleUniforms {
           exitPlaybackPreview,
           viewerImages
         };
-        const imagesPanel = jsxRuntimeExports.jsx(Upload, {
-          ...uploadProps
+        const imagesPanel = jsxRuntimeExports.jsx(ImagesTab, {
+          renderUpload: (slots) => jsxRuntimeExports.jsx(Upload, {
+            ...uploadProps,
+            ...slots
+          })
         });
         const viewer = jsxRuntimeExports.jsxs("div", {
           className: styles.viewerHost,

@@ -4253,7 +4253,10 @@ const ImageSchema = objectType({
     imageIdentifier: numberType().int()
   }).optional(),
   omeXmlHash: stringType(),
+  /** The file's name; matching (e.g. OME ROI import) and exports use it. */
   basename: stringType(),
+  /** A name the author gave the image; shown instead of the file's. */
+  label: stringType().optional(),
   /** Import intent: intensity stack vs segmentation labels (persisted for Images tab). */
   contentRole: enumType(["intensity", "segmentation"]).optional(),
   /**
