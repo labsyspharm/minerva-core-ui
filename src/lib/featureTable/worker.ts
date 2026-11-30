@@ -261,14 +261,14 @@ async function ingest(
     );
     const badId = firstValue(bad);
     if (badId != null && String(badId).length > 0) {
-      throw new Error(`Invalid classID "${String(badId)}"`);
+      throw new Error(`invalid classID “${String(badId)}”`);
     }
     const dup = await c.query(
       `SELECT TRY_CAST(class_id AS UINTEGER) FROM ${raw} WHERE ${valid} GROUP BY 1 HAVING COUNT(*) > 1 LIMIT 1`,
     );
     const dupId = firstValue(dup);
     if (dupId != null) {
-      throw new Error(`Duplicate classID ${Number(dupId)}`);
+      throw new Error(`duplicate classID ${Number(dupId)}`);
     }
     await c.query(
       `CREATE TABLE ${staging} AS SELECT CAST(class_id AS UINTEGER) AS class_id, class_name FROM ${raw} WHERE ${valid} ORDER BY rowid`,
@@ -295,7 +295,7 @@ async function ingest(
       /Referenced column|does not exist/i.test(message) &&
       (message.includes(cols.id) || message.includes(cols.name))
     ) {
-      throw new Error(`CSV is missing "${cols.id}" or "${cols.name}"`);
+      throw new Error(`CSV is missing “${cols.id}” or “${cols.name}”`);
     }
     throw e;
   } finally {

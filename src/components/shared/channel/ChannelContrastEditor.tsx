@@ -1,17 +1,13 @@
 import * as React from "react";
 import AxisBreakIcon from "@/components/shared/icons/axis-break.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { writeContrastRange } from "@/lib/imaging/channelColorTools";
 import { sourceDtypeMax } from "@/lib/imaging/channelKind";
 import { channelFloatRange } from "@/lib/imaging/floatRange";
 import { resolveHistogramChartView } from "@/lib/imaging/histogramChartView";
 import { type ChannelRendering, useAppStore } from "@/lib/stores/appStore";
 import type { SourceDistributionData } from "@/lib/stores/documentSchema";
 import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
-import { useDocumentStore } from "@/lib/stores/documentStore";
-import {
-  applyGroupChannelRange,
-  applySourceChannelRange,
-} from "@/lib/stores/storeUtils";
 import styles from "./ChannelContrastEditor.module.css";
 
 /** Internal slider resolution; not tied to histogram bin count so handles move smoothly. */
@@ -150,6 +146,11 @@ export type ChannelContrastEditorProps = {
   sourceDataTypeId?: string;
   /** Finite sample span for a float plane. Absent for integer dtypes. */
   floatRange?: { min: number; max: number } | null;
+  /**
+   * `inline` (Images tab): quiet limits and a taller plot, on one line.
+   * `compact`: the same, with a plot no taller than a chip.
+   */
+  look?: "inline" | "compact";
 };
 
 export function renderingForSource<K extends ChannelRendering["kind"]>(
@@ -219,9 +220,6 @@ export function contrastEditorPropsForGroupRow(
 }
 
 export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
-  const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
-  const setImages = useDocumentStore((s) => s.setImages);
-
   const dist = props.distribution ?? EMPTY_DIST;
 
   const [expanded, setExpanded] = React.useState(false);
@@ -317,25 +315,13 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
       return;
     }
     lastCommittedRangeRef.current = [lo, hi];
-    // Read document slices at commit time — avoid stale closures from drag start.
-    const doc = useDocumentStore.getState();
-    if (props.groupId) {
-      setChannelGroups(
-        applyGroupChannelRange(doc.channelGroups, {
-          LowerRange: lo,
-          UpperRange: hi,
-          group_uuid: props.groupId,
-          channel_uuid: props.channelId,
-        }),
-      );
-    } else {
-      // Keep gmmContrastLimits in sync: stack/ungrouped display uses
-      // effectiveSourceLimits → gmm when present.
-      setImages(
-        applySourceChannelRange(doc.images, props.sourceChannelId, lo, hi),
-      );
-    }
-    useAppStore.getState().clearChannelRendering();
+    writeContrastRange(
+      props.groupId
+        ? { groupId: props.groupId, rowId: props.channelId }
+        : { sourceId: props.sourceChannelId },
+      lo,
+      hi,
+    );
   };
 
   React.useEffect(() => {
@@ -500,7 +486,15 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
   const trimmed = chart.startBin > 0;
 
   return (
-    <div className={styles.wrap}>
+    <div
+      className={[
+        styles.wrap,
+        props.look ? styles.wrapInline : null,
+        props.look === "compact" ? styles.wrapCompact : null,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <input
         type="number"
         className={`${minervaTheme.input} ${styles.limitInput}`}
@@ -593,7 +587,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
             className={`${styles.histogramLoading}${
               props.histogramLoading ? ` ${styles.histogramLoadingVisible}` : ""
             }`}
-            title="Loading histogram"
+            title="Loading histogram…"
           >
             <div className={minervaTheme.spinnerSm} />
           </div>

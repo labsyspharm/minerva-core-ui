@@ -95,8 +95,7 @@ export async function pickFeatureCsv(
 
 function TableIcon() {
   return (
-    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden>
-      <title>Class Table</title>
+    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden="true">
       <rect
         x="1"
         y="1"
@@ -347,7 +346,7 @@ function FeatureTableGlyph(props: {
           <TableIcon />
         )}
       </button>
-      <span className={styles.attachLabel}>Class Table</span>
+      <span className={styles.attachLabel}>Class table</span>
     </div>
   );
 }
@@ -363,8 +362,8 @@ function FeatureTableMaskAction(props: { featureTableId: string }) {
     <FeatureTableGlyph
       wait
       folder
-      title="Loading feature table"
-      ariaLabel="Loading feature table"
+      title="Loading feature table…"
+      ariaLabel="Loading feature table…"
     />
   );
 }
@@ -383,7 +382,7 @@ function FeatureTableAttach(props: { sourceChannelId: string }) {
       <FeatureTableGlyph
         wait={wait}
         title="Attach feature table"
-        ariaLabel={wait ? "Loading feature table" : "Attach feature table"}
+        ariaLabel={wait ? "Loading feature table…" : "Attach feature table"}
         onClick={() => void pickFeatureCsv().then((f) => f && setFile(f))}
       />
       {file ? (
@@ -559,7 +558,7 @@ function ClassViewList(props: {
           className={styles.field}
           type="text"
           value={list.filter}
-          placeholder="Filter classes…"
+          placeholder="Filter classes"
           aria-label="Filter classes by name"
           onChange={(e) => {
             list.setFilter(e.target.value);
@@ -616,7 +615,7 @@ function ClassViewList(props: {
               <ChannelVisibilitySwatch
                 visible={row.visible}
                 title={row.visible ? `Hide ${row.name}` : `Show ${row.name}`}
-                ariaLabel={`Toggle visibility for ${row.name}`}
+                ariaLabel={`${row.visible ? "Hide" : "Show"} ${row.name}`}
                 disabled={readOnly}
                 onClick={() => toggle(row.name)}
               />
@@ -626,7 +625,7 @@ function ClassViewList(props: {
                   className={`${minervaTheme.focusRing} ${styles.swatch}`}
                   // `row.color` already carries the open picker's preview.
                   style={{ backgroundColor: `#${rgbToHex(row.color)}` }}
-                  aria-label={`Color for ${row.name}`}
+                  aria-label={`Change color of ${row.name}`}
                   disabled={fadeColors || readOnly}
                   onClick={(e) => {
                     const color = row.color;
@@ -645,7 +644,7 @@ function ClassViewList(props: {
                 <button
                   type="button"
                   className={`${styles.swatch} ${styles.swatchPending} ${minervaTheme.busyOverlay}`}
-                  aria-label={`Assigning color for ${row.name}`}
+                  aria-label={`Assigning color for ${row.name}…`}
                   disabled
                 />
               )}
@@ -761,8 +760,8 @@ function FeatureTableListBody(props: { featureTableId: string }) {
         ) : (
           <span className={styles.readOnlyNote}>
             {waypointCount === 0
-              ? "Add a waypoint to customize classes"
-              : "Select a waypoint to customize classes"}
+              ? "Add a waypoint to customize classes."
+              : "Select a waypoint to customize classes."}
           </span>
         )}
       </div>
@@ -778,7 +777,7 @@ function FeatureTableListBody(props: { featureTableId: string }) {
               if (sourceChannelId) void detachFeatureTable(sourceChannelId);
             }}
           >
-            <TrashIcon title="Delete table" size={14} />
+            <TrashIcon size={14} />
           </PanelIconButton>
         }
         overlay={

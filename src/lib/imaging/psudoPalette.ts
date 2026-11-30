@@ -1,6 +1,7 @@
 import {
   applyVisibilityTransition,
   buildCompositedIntensityLayers,
+  isOwnStyleShown,
   isStackVisible,
   sourceChannelInAnyGroup,
 } from "@/lib/imaging/channelCompositor";
@@ -24,7 +25,10 @@ import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
-import { applySourceChannelsToImages } from "@/lib/stores/storeUtils";
+import {
+  applySourceChannelsToImages,
+  patchSourceChannelOnImages,
+} from "@/lib/stores/storeUtils";
 
 /** OKLab L bounds × 100 (psudo 0.15+ / palette study default). */
 const DEFAULT_LUMINANCE = new Uint16Array([60, 92]);
@@ -240,19 +244,6 @@ export async function optimizeDistinctPalette(
   });
 }
 
-export function isGroupEligibleForPsudoOptimize(
-  group: ChannelGroup,
-  sourceChannels: Channel[],
-): boolean {
-  let imageChannelCount = 0;
-  for (const gc of group.channels ?? []) {
-    const sc = findSourceChannel(sourceChannels, gc.channelId);
-    if (!sc || sc.samples === 3 || !isImageChannel(sc)) continue;
-    imageChannelCount++;
-  }
-  return imageChannelCount >= 2;
-}
-
 export function seedRgbForGroupChannelIndex(index: number): RgbColor {
   return hexToRgb(
     IMPORT_DEFAULT_SEED_HEX[index % IMPORT_DEFAULT_SEED_HEX.length],
@@ -269,12 +260,8 @@ function currentGroupColors(group: ChannelGroup): RgbColor[] {
 
 export async function optimizeChannelGroupWithLocks(
   group: ChannelGroup,
-  sourceChannels: Channel[],
   lockedChannelRowIds: ReadonlySet<string> = new Set(),
 ): Promise<RgbColor[]> {
-  if (!isGroupEligibleForPsudoOptimize(group, sourceChannels)) {
-    return currentGroupColors(group);
-  }
   const slots: PaletteSlot[] = (group.channels ?? []).map((gc) => ({
     id: gc.id,
     color: asRgbColor(gc.color),
@@ -603,41 +590,6 @@ export function getStackPalettePendingIds(): readonly string[] {
   return stackPalettePendingSnapshot;
 }
 
-export function assignUngroupedStackSeedColor(
-  sourceChannelId: string,
-): boolean {
-  const doc = useDocumentStore.getState();
-  if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
-  const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-  const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
-  if (
-    !shown ||
-    shown.color ||
-    !isImageChannel(shown) ||
-    shown.samples === 3 ||
-    isRgbDisplayChannel(shown, sourceChannels)
-  ) {
-    return false;
-  }
-  const locked: RgbColor[] = [];
-  for (const sc of sourceChannels) {
-    if (sc.color) locked.push(asRgbColor(sc.color));
-  }
-  for (const group of doc.channelGroups) {
-    for (const gc of group.channels) locked.push(asRgbColor(gc.color));
-  }
-  const color = startingColorAwayFromLocked(locked);
-  doc.setImages(
-    applySourceChannelsToImages(
-      doc.images,
-      sourceChannels.map((sc) =>
-        sc.id === sourceChannelId ? { ...sc, color } : sc,
-      ),
-    ),
-  );
-  return true;
-}
-
 function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
   const doc = useDocumentStore.getState();
   if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
@@ -656,9 +608,7 @@ function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
   return true;
 }
 
-export function optimizeUngroupedStackChannel(
-  sourceChannelId: string,
-): Promise<void> {
+function optimizeUngroupedStackChannel(sourceChannelId: string): Promise<void> {
   const pending = markStackPalettePendingIfNeeded(sourceChannelId);
   const run = stackPaletteChain.then(async () => {
     try {
@@ -705,33 +655,7 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
   }
   if (shown.color && !isStackSeedColor(shown.color)) return;
 
-  const groups = doc.channelGroups;
-  const app = useAppStore.getState();
-  const visibility = applyVisibilityTransition(
-    sourceChannels,
-    groups,
-    app.channelVisibilities,
-    app.channelGroupRowVisibilities,
-    { kind: "sync" },
-  );
-  const lockedSlots: PaletteSlot[] = [];
-  const seen = new Set<string>([shown.id]);
-  for (const { sc, gc } of buildCompositedIntensityLayers({
-    onLoader: sourceChannels.filter(isImageChannel),
-    activeGroup: groups.find((g) => g.id === app.activeChannelGroupId),
-    channelGroups: groups,
-    stackVisibilities: visibility.channelVisibilities,
-    groupRowVisibilities: visibility.channelGroupRowVisibilities,
-    hasVisibilityMap: true,
-  })) {
-    if (seen.has(sc.id)) continue;
-    if (sc.samples === 3 || isRgbDisplayChannel(sc, sourceChannels)) continue;
-    seen.add(sc.id);
-    const color = gc?.color ?? sc.color;
-    if (color) {
-      lockedSlots.push({ id: sc.id, color: asRgbColor(color) });
-    }
-  }
+  const lockedSlots = slotsOnScreen(sourceChannels, shown.id);
 
   const lockedIds = new Set(lockedSlots.map((slot) => slot.id));
   const unlockedStart = shown.color
@@ -780,4 +704,120 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
   });
   if (!changed) return;
   docNow.setImages(applySourceChannelsToImages(docNow.images, next));
+}
+
+/**
+ * The color of every intensity channel on screen now, except `exceptId` and
+ * H&E planes (one slot per channel), for psudo to keep while it picks.
+ */
+/** Colors the viewer draws now (not H&E), except `exceptId`'s. */
+function slotsOnScreen(
+  sourceChannels: Channel[],
+  exceptId: string,
+): PaletteSlot[] {
+  const doc = useDocumentStore.getState();
+  const groups = doc.channelGroups;
+  const app = useAppStore.getState();
+  const visibility = applyVisibilityTransition(
+    sourceChannels,
+    groups,
+    app.channelVisibilities,
+    app.channelGroupRowVisibilities,
+    { kind: "sync" },
+  );
+  const lockedSlots: PaletteSlot[] = [];
+  const seen = new Set<string>([exceptId]);
+  for (const { sc, gc } of buildCompositedIntensityLayers({
+    onLoader: sourceChannels.filter(isImageChannel),
+    activeGroup: groups.find((g) => g.id === app.activeChannelGroupId),
+    channelGroups: groups,
+    stackVisibilities: visibility.channelVisibilities,
+    groupRowVisibilities: visibility.channelGroupRowVisibilities,
+  })) {
+    if (seen.has(sc.id)) continue;
+    if (sc.samples === 3 || isRgbDisplayChannel(sc, sourceChannels)) continue;
+    seen.add(sc.id);
+    const color = gc?.color ?? sc.color;
+    if (color) {
+      lockedSlots.push({ id: sc.id, color: asRgbColor(color) });
+    }
+  }
+  return lockedSlots;
+}
+
+/** Shown in its own style now (hidden again, e.g. by a double-click, it isn't). */
+function stillShownOwnStyle(sourceId: string): boolean {
+  const stack = useAppStore.getState().channelVisibilities;
+  return sourceChannelInAnyGroup(
+    useDocumentStore.getState().channelGroups,
+    sourceId,
+  )
+    ? isOwnStyleShown(stack, sourceId)
+    : isStackVisible(stack, sourceId);
+}
+
+/**
+ * Give a channel just shown in its own style (from an image's channel list)
+ * a color that stands apart from everything else on screen, as its own
+ * color. One with no color yet gets a start color at once, so it draws.
+ * psudo's pick then replaces the color, unless it changed meanwhile (an edit
+ * or an undo) or the channel was hidden again. With nothing else on screen a colored channel keeps its color.
+ * Runs on the stack palette chain, so the ungrouped reconcile that follows
+ * sees the pick and leaves it.
+ */
+/**
+ * Color for a channel just shown in its own style: a seed at once if it has
+ * none, then one psudo picks to stand apart from what's on screen (dropped if
+ * the color changed or the channel was hidden meanwhile).
+ */
+export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
+  const doc = useDocumentStore.getState();
+  const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
+  const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
+  if (!shown || !isImportPaletteSource(shown, sourceChannels)) {
+    return Promise.resolve();
+  }
+  const locked = slotsOnScreen(sourceChannels, shown.id);
+  const start = startingColorAwayFromLocked(locked.map((slot) => slot.color));
+  const write = (color: RgbColor) => {
+    const now = useDocumentStore.getState();
+    now.setImages(
+      patchSourceChannelOnImages(now.images, shown.id, {
+        color: { r: color.r, g: color.g, b: color.b },
+      }),
+    );
+  };
+  if (!shown.color) write(start);
+  if (locked.length === 0) return Promise.resolve();
+  const before = shown.color ?? start;
+  const colorNow = () =>
+    findSourceChannel(
+      flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images),
+      shown.id,
+    )?.color;
+  setStackPalettePendingMany([shown.id], true);
+  const run = stackPaletteChain.then(async () => {
+    try {
+      const colors = await optimizePaletteSlots(
+        [...locked, { id: shown.id, color: start }],
+        new Set(locked.map((slot) => slot.id)),
+      );
+      const picked = colors[locked.length];
+      const now = colorNow();
+      const unchanged =
+        now?.r === before.r && now?.g === before.g && now?.b === before.b;
+      if (picked && unchanged && stillShownOwnStyle(shown.id)) write(picked);
+    } catch (e) {
+      if (import.meta.env.DEV) {
+        console.warn("[psudo] own-style color failed", e);
+      }
+    } finally {
+      setStackPalettePendingMany([shown.id], false);
+    }
+  });
+  stackPaletteChain = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
 }

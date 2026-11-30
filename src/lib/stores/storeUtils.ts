@@ -300,6 +300,8 @@ export function rebindReplacementImageChannels(
     contentRole: previous.contentRole ?? incoming.contentRole,
     rgbDisplay: previous.rgbDisplay ?? incoming.rgbDisplay,
     opacity: clampImageOpacity(previous.opacity),
+    // The author's name for the image outlives a new file.
+    label: previous.label,
   };
 }
 
@@ -391,6 +393,8 @@ export function uniqueImageDisplayLabels(
   images: readonly Image[],
 ): Map<string, string> {
   const rows = images.map((im) => {
+    const given = im.label?.trim();
+    if (given) return { id: im.id, base: given };
     const trimmed = (im.basename ?? "").trim();
     const base = trimmed
       ? trimmed.replace(/\.ome\.tiff?$/i, "").replace(/\.tiff?$/i, "") ||
@@ -438,28 +442,6 @@ export function uniquifyMaskChannelNames<T extends { name?: string }>(
     existingNames.add(candidate);
     return { ...ch, name: candidate };
   });
-}
-
-/** Update contrast limits on a source channel row (napari layer list). */
-export function applySourceChannelRange(
-  images: Image[],
-  sourceChannelId: string,
-  lower: number,
-  upper: number,
-): Image[] {
-  return images.map((im) => ({
-    ...im,
-    channels: im.channels.map((ch) =>
-      ch.id === sourceChannelId
-        ? {
-            ...ch,
-            lowerLimit: lower,
-            upperLimit: upper,
-            gmmContrastLimits: { lower, upper },
-          }
-        : ch,
-    ),
-  }));
 }
 
 export function patchSourceChannelOnImages(

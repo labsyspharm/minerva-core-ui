@@ -375,7 +375,7 @@ async function maskLoader(source: Blob | string): Promise<Loader> {
     const maxTextureSize = queryMaxTextureSize();
     if (width > maxTextureSize || height > maxTextureSize) {
       throw new Error(
-        `This mask is not tiled or pyramided and is too large for the GPU (${width}×${height}; max texture ${maxTextureSize}). Export it as a tiled OME-TIFF pyramid and import again.`,
+        `Couldn't open this mask. It isn't tiled and is too large for the GPU (${width}×${height}; max texture ${maxTextureSize}). Save it as a tiled OME-TIFF pyramid and import it again.`,
       );
     }
   }

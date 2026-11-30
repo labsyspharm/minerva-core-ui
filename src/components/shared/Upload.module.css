@@ -8,11 +8,49 @@
   box-sizing: border-box;
 }
 
-.panelDock {
-  flex: 0 0 auto;
+/* The add strip in the Images section while there are no images. */
+.addDock {
+  padding: 8px var(--minerva-inset);
+}
+
+/*
+ * The panel's room: `dockAfter` (splitTop) and the body each take the height
+ * their content needs, up to half of it, and scroll past that. A folded one
+ * (`splitFixed`) keeps only its header and the other may take all the room.
+ */
+.splitArea {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.splitTop {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 10px var(--minerva-inset) 8px;
+  min-height: 0;
+  padding: 0 var(--minerva-inset) 8px;
   border-bottom: 1px solid var(--minerva-edge);
+}
+
+/* Chained to .splitTop to beat the panel body's own `flex: 1`. */
+.splitTop.splitGrow,
+.splitTop ~ .splitGrow {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: 50%;
+}
+
+.splitTop.splitFixed ~ .splitGrow,
+.splitTop.splitGrow:has(~ .splitFixed) {
+  max-height: none;
+}
+
+.splitTop.splitFixed,
+.splitTop ~ .splitFixed {
+  flex: none;
 }
 
 .addStrip {
@@ -328,17 +366,16 @@
   min-width: 0;
 }
 
-.fileAccessOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+/* A file to allow or locate: the whole row, its name then its actions
+   (filling the row's padding too). */
+.fileAccessRow {
   display: flex;
-  flex-direction: column;
+  grid-column: 1 / -1;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  padding: 12px;
-  text-align: center;
+  min-height: 34px;
+  margin: -2px -6px -2px 0;
+  padding: 0 8px;
   background: color-mix(
     in srgb,
     var(--minerva-danger-surface) 88%,
@@ -348,11 +385,13 @@
 }
 
 .fileAccessName {
-  max-width: 100%;
-  font-size: var(--minerva-size);
-  line-height: 1.3;
-  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   color: var(--minerva-danger);
+  font-size: var(--minerva-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fileAccessAction {
@@ -421,6 +460,74 @@
   gap: 2px;
 }
 
-.imageOpacity {
-  padding: 0 12px 8px;
+.imageCardTextCompact {
+  grid-row: 1;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
+  white-space: nowrap;
+}
+
+/* An image's name (ScrollName: "…" at rest, its pencil and slide on hover). */
+.imageCardTitleCompact {
+  height: 100%;
+  color: var(--minerva-ink);
+}
+
+/* Images as lines, not cards. */
+.stackLines {
+  gap: 0;
+  padding: 0;
+}
+
+/*
+ * One grid line per image, like a group line: spacer, name, two cells for
+ * `renderImageHeaderExtra`, then Arrange / Replace / Delete, which show on
+ * hover or focus but keep their room (nothing shifts, and nothing lands
+ * under the pointer). The body goes underneath.
+ */
+.imageCardRow {
+  display: grid;
+  /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
+  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto auto;
+  column-gap: 6px;
+  align-items: start;
+  padding: 2px 6px 2px 0;
+  border: 0;
+  border-top: 1px solid var(--minerva-edge);
+  overflow: visible;
+}
+
+.imageCardRow > .imageCardHeader {
+  display: contents;
+}
+
+.imageCardRow .imageCardActions {
+  grid-row: 1;
+  grid-column: 5;
+  height: 22px;
+}
+
+.imageCardRow:not(:hover, :focus-within)
+  .imageCardActions:not(:has([aria-pressed="true"])) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.imageCardRename {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  margin-left: -7px;
+  padding: 0 6px;
+  border: 1px solid var(--minerva-ink);
+  border-radius: 0;
+  background: var(--minerva-paper);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
 }

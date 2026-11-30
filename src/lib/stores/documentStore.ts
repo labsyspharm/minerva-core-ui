@@ -29,6 +29,7 @@ import {
   listStorySummaries,
   setActiveStoryId as persistActiveStoryId,
   saveStoryDocument,
+  UNTITLED_STORY,
 } from "../persistence/storyPersistence";
 import type {
   Channel,
@@ -317,7 +318,7 @@ export const useDocumentStore = create<DocumentStore>()(
 
           const summaries = await listStorySummaries();
           if (summaries.length === 0) {
-            const rec = await createStoryRecord("Untitled Story");
+            const rec = await createStoryRecord(UNTITLED_STORY);
             await persistActiveStoryId(rec.id);
             set({
               activeStoryId: rec.id,
