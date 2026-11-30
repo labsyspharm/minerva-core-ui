@@ -26,8 +26,6 @@ export function MoreMenu(props: {
   /** What it's for, e.g. a group's name: "More for {name}", "{name} actions". */
   name: string;
   items: MoreMenuItem[];
-  /** On the button, e.g. to hide it until its row is hovered. */
-  className?: string;
 }) {
   const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
   const anchor = useRef<HTMLSpanElement>(null);
@@ -63,7 +61,6 @@ export function MoreMenu(props: {
       <span ref={anchor} className={styles.moreWrap}>
         <PanelIconButton
           variant="row"
-          className={props.className}
           title="More"
           aria-label={`More for ${props.name}`}
           aria-haspopup={panel ? "dialog" : "menu"}

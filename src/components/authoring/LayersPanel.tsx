@@ -750,6 +750,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
       >
         <AnnotationColorIcon />
       </PanelIconButton>
+      {waypointClipboardActions}
       <PanelIconButton
         onClick={handleHeaderDeleteClick}
         disabled={!selectedGroupId && selectedShapeIds.length === 0}
@@ -763,7 +764,6 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
       >
         <TrashIcon />
       </PanelIconButton>
-      {waypointClipboardActions}
     </>
   );
 

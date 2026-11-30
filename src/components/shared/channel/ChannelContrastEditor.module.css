@@ -48,6 +48,11 @@
   display: flex;
 }
 
+/* No handles until the histogram they sit on has loaded. */
+.histogramLoadingVisible ~ .sliderRow {
+  visibility: hidden;
+}
+
 .histogramSvg {
   background: transparent;
   width: 100%;

@@ -54,8 +54,9 @@ type Board = Shared & {
  * it (so does clicking the open group's name). Its name's pencil, or F2,
  * renames it. The dashed "+" chip after its last channel turns the image
  * tiles into its add list (`adding`, owned by the tab), ended by the bar's
- * Done; the chip hides meanwhile. A channel line's trash and "⋯" show on
- * hover or focus; a group's "⋯" holds Delete (and, open, Optimize colors).
+ * Done; the chip hides meanwhile. Trashes show on hover or focus: a
+ * channel line's removes it from the group, a group line's deletes the
+ * group. The open group's "⋯" holds Optimize colors.
  * Each line's eye shows or hides all of that group, leaving the others (and
  * the selection) alone.
  */
@@ -149,10 +150,11 @@ function Group(props: Board & { group: ChannelGroup }) {
     );
   };
 
-  // A line's end: remove it from the group, then its "⋯" (a slot kept
-  // empty without one, so every line's trash lines up).
+  // A line's end: its "⋯" (a slot kept empty without one, so every line's
+  // trash lines up), then remove it from the group.
   const lineActs = (m: Member, more: ReactNode) => (
     <span className={styles.lineActs}>
+      <span className={styles.moreSlot}>{more}</span>
       <PanelIconButton
         variant="row"
         title="Remove from group"
@@ -161,7 +163,6 @@ function Group(props: Board & { group: ChannelGroup }) {
       >
         <TrashIcon size={14} />
       </PanelIconButton>
-      <span className={styles.moreSlot}>{more}</span>
     </span>
   );
 
@@ -290,20 +291,21 @@ function Group(props: Board & { group: ChannelGroup }) {
           disabled={group.channels.length === 0}
           onClick={() => channelActions.setGroupShown(group.id, !shown)}
         />
-        {/* Optimize colors only for the open group (its lines are the panel's chips). */}
-        <MoreMenu
-          name={group.name}
-          className={styles.idle}
-          items={[
-            ...(open
-              ? [
+        {/* Like a channel line's end, so the trashes line up. */}
+        <span className={styles.lineActs}>
+          <span className={styles.moreSlot}>
+            {/* Optimize colors only for the open group (its lines are the panel's chips). */}
+            {open ? (
+              <MoreMenu
+                name={group.name}
+                items={[
                   {
                     label: "Optimize colors",
                     disabled: !optimizable,
                     title: optimizable ? undefined : OPTIMIZE_NEEDS,
                     panel: {
                       label: `Optimize colors for ${group.name}`,
-                      render: (done: () => void) => (
+                      render: (done) => (
                         <OptimizePanel
                           group={group}
                           state={state}
@@ -312,14 +314,20 @@ function Group(props: Board & { group: ChannelGroup }) {
                       ),
                     },
                   },
-                ]
-              : []),
-            {
-              label: "Delete group",
-              onSelect: () => channelActions.deleteGroup(group.id),
-            },
-          ]}
-        />
+                ]}
+              />
+            ) : null}
+          </span>
+          <PanelIconButton
+            variant="row"
+            className={styles.groupTrash}
+            title="Delete group"
+            aria-label={`Delete ${group.name}`}
+            onClick={() => channelActions.deleteGroup(group.id)}
+          >
+            <TrashIcon size={14} />
+          </PanelIconButton>
+        </span>
       </div>
       {open ? (
         <div className={styles.chLines}>

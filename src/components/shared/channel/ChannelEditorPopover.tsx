@@ -232,8 +232,6 @@ export function ChannelEditor(props: {
     top: number;
     left: number;
   } | null>(null);
-  const [histogramLoading, setHistogramLoading] = React.useState(false);
-
   const sourceChannels = React.useMemo(
     () => flattenImageChannelsInDocumentOrder(images),
     [images],
@@ -248,9 +246,17 @@ export function ChannelEditor(props: {
   const distLen = sc ? sourceDistributionYValuesLength(sc) : 0;
   const contrastEditable = nav?.contrastEditable !== false;
 
-  // A boolean, so a document change elsewhere doesn't re-request it.
+  // A boolean, so a document change elsewhere doesn't re-request it. Without
+  // a way to load, it never loads (and its handles show).
   const loadable = Boolean(
-    sc && isImageChannel(sc) && !isRgbDisplayChannel(sc, sourceChannels),
+    nav?.ensureChannelHistograms &&
+      sc &&
+      isImageChannel(sc) &&
+      !isRgbDisplayChannel(sc, sourceChannels),
+  );
+  // Loading from the first paint, so the handles never show before it.
+  const [histogramLoading, setHistogramLoading] = React.useState(
+    () => contrastEditable && loadable && distLen === 0,
   );
   React.useEffect(() => {
     if (!contrastEditable || !chip.sourceId || !loadable || distLen > 0) {

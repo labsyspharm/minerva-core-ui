@@ -695,16 +695,6 @@ const WaypointsList = (props: WaypointsListProps) => {
                   </div>
                 </button>
                 <div className={styles.rowViewportActions}>
-                  {canEdit ? (
-                    <PanelIconButton
-                      variant="row"
-                      title="Delete waypoint"
-                      aria-label={`Delete ${story.title}`}
-                      onClick={() => removeStory(index)}
-                    >
-                      <TrashIcon size={14} />
-                    </PanelIconButton>
-                  ) : null}
                   <PanelIconButton
                     variant="row"
                     onClick={() => activateStoryIndex(index)}
@@ -723,6 +713,16 @@ const WaypointsList = (props: WaypointsListProps) => {
                       Update viewport
                     </span>
                   </PanelIconButton>
+                  {canEdit ? (
+                    <PanelIconButton
+                      variant="row"
+                      title="Delete waypoint"
+                      aria-label={`Delete ${story.title}`}
+                      onClick={() => removeStory(index)}
+                    >
+                      <TrashIcon size={14} />
+                    </PanelIconButton>
+                  ) : null}
                 </div>
               </li>
             );

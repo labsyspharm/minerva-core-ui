@@ -203,8 +203,11 @@
   padding-right: 6px;
 }
 
-/* A group's "⋯" menu: open group, hover or focus only. */
-.group:not(.active, :hover, :focus-within) .idle:not([aria-expanded="true"]) {
+/* A group's trash: only while its own line (not its channels') is hovered
+   or focused. */
+.group:not(:hover, :focus-within) .groupTrash,
+.group:has(.chLines:hover) .groupTrash,
+.group:has(.chLines:focus-within) .groupTrash {
   opacity: 0;
 }
 
@@ -244,7 +247,7 @@
   grid-column: 1;
 }
 
-/* A line's end: trash, then its "⋯" slot (kept when empty). */
+/* A line's end: its "⋯" slot (kept when empty), then trash. */
 .lineActs {
   display: flex;
   align-items: center;
