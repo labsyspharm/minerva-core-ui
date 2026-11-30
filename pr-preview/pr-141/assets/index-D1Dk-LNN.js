@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-9lmYoE7Q.js","./pako.esm-KbdoS3Oq.js","./lerc-DatLrzH5.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DXafuhZO.js","./pako.esm-KbdoS3Oq.js","./lerc-BlYTVfL9.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -18313,7 +18313,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "ec6b43ec6010f8270283fa02e746a8607db8a9da",
+    "VITE_APP_GIT_SHA": "f5437ee1a7b0af3809e2d0e92ceb9a12a52e6c10",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -78387,26 +78387,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CnJw39Tf.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-BUxJpC8h.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-Dik_4PQ6.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CggxoXuk.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BA7-nHFi.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-vi2WRmvm.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-9lmYoE7Q.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DxQDsNtW.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DatLrzH5.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DXafuhZO.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BwTnvR5U.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BlYTVfL9.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B9U0VBa4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-vtqpkfm_.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-C3tygOFg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-asKcmv_U.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -93886,55 +93886,56 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }), document.body);
   }
-  const bare = "_bare_1k795_1";
-  const head$1 = "_head_1k795_20";
-  const sectionLabel$1 = "_sectionLabel_1k795_28";
-  const fold = "_fold_1k795_41";
-  const count$2 = "_count_1k795_52";
-  const groups = "_groups_1k795_59";
-  const list$4 = "_list_1k795_71";
-  const group$2 = "_group_1k795_59";
-  const active = "_active_1k795_94";
-  const over = "_over_1k795_103";
-  const addingBar = "_addingBar_1k795_109";
-  const addingText = "_addingText_1k795_129";
-  const addingFrame = "_addingFrame_1k795_139";
-  const addingDim = "_addingDim_1k795_145";
-  const disclose = "_disclose_1k795_153";
-  const nameBox = "_nameBox_1k795_164";
-  const name$4 = "_name_1k795_164";
-  const rename = "_rename_1k795_183";
-  const acts = "_acts_1k795_197";
-  const groupTrash = "_groupTrash_1k795_208";
-  const chLines = "_chLines_1k795_209";
-  const moreWrap = "_moreWrap_1k795_214";
-  const moreMenu = "_moreMenu_1k795_218";
-  const chLine = "_chLine_1k795_209";
-  const chLabel = "_chLabel_1k795_246";
-  const lineActs = "_lineActs_1k795_251";
-  const moreSlot = "_moreSlot_1k795_267";
-  const renameHost = "_renameHost_1k795_275";
-  const chipRename = "_chipRename_1k795_280";
-  const imageLines = "_imageLines_1k795_299";
-  const chImage = "_chImage_1k795_303";
-  const line = "_line_1k795_251";
-  const imageBody = "_imageBody_1k795_318";
-  const unused = "_unused_1k795_323";
-  const sepRule = "_sepRule_1k795_328";
-  const addChip = "_addChip_1k795_337";
-  const imagesHead = "_imagesHead_1k795_350";
-  const imageEyeCell = "_imageEyeCell_1k795_361";
-  const tiles = "_tiles_1k795_375";
-  const noMatch = "_noMatch_1k795_383";
-  const imageSearchCell = "_imageSearchCell_1k795_391";
-  const imageBodyInline = "_imageBodyInline_1k795_399";
-  const optPanel = "_optPanel_1k795_405";
-  const optHead = "_optHead_1k795_410";
-  const optHint = "_optHint_1k795_415";
-  const optRows = "_optRows_1k795_422";
-  const optRow = "_optRow_1k795_422";
-  const optLock = "_optLock_1k795_448";
-  const optFoot = "_optFoot_1k795_454";
+  const bare = "_bare_1n90z_1";
+  const head$1 = "_head_1n90z_20";
+  const sectionLabel$1 = "_sectionLabel_1n90z_28";
+  const fold = "_fold_1n90z_41";
+  const count$2 = "_count_1n90z_52";
+  const groups = "_groups_1n90z_59";
+  const list$4 = "_list_1n90z_71";
+  const group$2 = "_group_1n90z_59";
+  const active = "_active_1n90z_94";
+  const over = "_over_1n90z_103";
+  const addingBar = "_addingBar_1n90z_109";
+  const addingText = "_addingText_1n90z_129";
+  const addingFrame = "_addingFrame_1n90z_139";
+  const addingDim = "_addingDim_1n90z_145";
+  const disclose = "_disclose_1n90z_153";
+  const nameBox = "_nameBox_1n90z_164";
+  const name$4 = "_name_1n90z_164";
+  const rename = "_rename_1n90z_183";
+  const acts = "_acts_1n90z_197";
+  const groupTrash = "_groupTrash_1n90z_208";
+  const chLines = "_chLines_1n90z_209";
+  const groupMore = "_groupMore_1n90z_217";
+  const moreWrap = "_moreWrap_1n90z_221";
+  const moreMenu = "_moreMenu_1n90z_225";
+  const chLine = "_chLine_1n90z_209";
+  const chLabel = "_chLabel_1n90z_253";
+  const lineActs = "_lineActs_1n90z_258";
+  const moreSlot = "_moreSlot_1n90z_274";
+  const renameHost = "_renameHost_1n90z_282";
+  const chipRename = "_chipRename_1n90z_287";
+  const imageLines = "_imageLines_1n90z_306";
+  const chImage = "_chImage_1n90z_310";
+  const line = "_line_1n90z_258";
+  const imageBody = "_imageBody_1n90z_325";
+  const unused = "_unused_1n90z_330";
+  const sepRule = "_sepRule_1n90z_335";
+  const addChip = "_addChip_1n90z_344";
+  const imagesHead = "_imagesHead_1n90z_357";
+  const imageEyeCell = "_imageEyeCell_1n90z_368";
+  const tiles = "_tiles_1n90z_382";
+  const noMatch = "_noMatch_1n90z_390";
+  const imageSearchCell = "_imageSearchCell_1n90z_398";
+  const imageBodyInline = "_imageBodyInline_1n90z_406";
+  const optPanel = "_optPanel_1n90z_412";
+  const optHead = "_optHead_1n90z_417";
+  const optHint = "_optHint_1n90z_422";
+  const optRows = "_optRows_1n90z_429";
+  const optRow = "_optRow_1n90z_429";
+  const optLock = "_optLock_1n90z_455";
+  const optFoot = "_optFoot_1n90z_461";
   const styles$x = {
     bare,
     head: head$1,
@@ -93957,6 +93958,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     acts,
     groupTrash,
     chLines,
+    groupMore,
     moreWrap,
     moreMenu,
     chLine,
@@ -98663,8 +98665,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               className: styles$x.lineActs,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$x.moreSlot,
-                  children: open2 ? jsxRuntimeExports.jsx(MoreMenu, {
+                  className: cx(styles$x.moreSlot, styles$x.groupMore),
+                  children: jsxRuntimeExports.jsx(MoreMenu, {
                     name: group2.name,
                     items: [
                       {
@@ -98681,7 +98683,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                         }
                       }
                     ]
-                  }) : null
+                  })
                 }),
                 jsxRuntimeExports.jsx(PanelIconButton, {
                   variant: "row",
@@ -174008,8 +174010,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-11-30T15:39:12.522Z";
-    const sha = "ec6b43ec6010f8270283fa02e746a8607db8a9da";
+    const iso = "2026-11-30T17:01:33.108Z";
+    const sha = "f5437ee1a7b0af3809e2d0e92ceb9a12a52e6c10";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [

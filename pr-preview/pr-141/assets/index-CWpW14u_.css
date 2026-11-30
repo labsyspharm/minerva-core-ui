@@ -955,7 +955,7 @@ body {
   width: 11px;
   height: 11px;
 }
-._bare_1k795_1 {
+._bare_1n90z_1 {
   display: flex;
   flex: none;
   align-items: center;
@@ -969,12 +969,12 @@ body {
   cursor: pointer;
 }
 
-._bare_1k795_1:hover:not(:disabled) {
+._bare_1n90z_1:hover:not(:disabled) {
   color: var(--minerva-ink);
 }
 
 /* Section headers: chevron and label fold the section; actions at the end. */
-._head_1k795_20 {
+._head_1n90z_20 {
   display: flex;
   flex: none;
   align-items: center;
@@ -982,7 +982,7 @@ body {
   height: 24px;
 }
 
-._sectionLabel_1k795_28 {
+._sectionLabel_1n90z_28 {
   flex: 0 1 auto;
   min-width: 0;
   margin: 0 auto 0 0;
@@ -995,25 +995,25 @@ body {
   white-space: nowrap;
 }
 
-._fold_1k795_41 {
+._fold_1n90z_41 {
   gap: 6px;
   letter-spacing: inherit;
   text-transform: inherit;
 }
 
-._fold_1k795_41 svg {
+._fold_1n90z_41 svg {
   width: 10px;
   height: 10px;
 }
 
-._count_1k795_52 {
+._count_1n90z_52 {
   color: var(--minerva-quiet);
   font-size: 12px;
   font-weight: 400;
 }
 
 /* Channel groups: the dock's growing half; the list scrolls inside it. */
-._groups_1k795_59 {
+._groups_1n90z_59 {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
@@ -1025,7 +1025,7 @@ body {
  * One grid for every group line, so the names share a column as wide as the
  * longest (up to a cap) and every chip line starts at the same x.
  */
-._list_1k795_71 {
+._list_1n90z_71 {
   display: grid;
   flex: 0 1 auto;
   /* 36px indent + 6px gap, as image lines (Upload.module.css). */
@@ -1039,7 +1039,7 @@ body {
   list-style: none;
 }
 
-._group_1k795_59 {
+._group_1n90z_59 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -1048,22 +1048,22 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._group_1k795_59:not(._active_1k795_94):hover {
+._group_1n90z_59:not(._active_1n90z_94):hover {
   background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
 }
 
-._active_1k795_94 {
+._active_1n90z_94 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
-._group_1k795_59._over_1k795_103 {
+._group_1n90z_59._over_1n90z_103 {
   background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
   box-shadow: inset 0 0 0 1px var(--minerva-blue);
 }
 
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
-._addingBar_1k795_109 {
+._addingBar_1n90z_109 {
   position: sticky;
   top: 24px;
   z-index: 2;
@@ -1083,7 +1083,7 @@ body {
     inset -2px 0 0 var(--minerva-blue);
 }
 
-._addingText_1k795_129 {
+._addingText_1n90z_129 {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -1093,13 +1093,13 @@ body {
 
 /* While adding, a frame ties the group being added to and the images; the
    other groups dim. */
-._addingFrame_1k795_139 {
+._addingFrame_1n90z_139 {
   outline: 2px solid var(--minerva-blue);
   outline-offset: -2px;
   padding-bottom: 8px;
 }
 
-._addingDim_1k795_145 {
+._addingDim_1n90z_145 {
   opacity: 0.35;
 }
 
@@ -1107,22 +1107,22 @@ body {
  * The line's first column indents it under the section title; the expand /
  * collapse chevron sits at its end, under the title's text.
  */
-._disclose_1k795_153 {
+._disclose_1n90z_153 {
   justify-self: end;
   width: 12px;
 }
 
-._disclose_1k795_153 svg {
+._disclose_1n90z_153 svg {
   width: 10px;
   height: 10px;
 }
 
 /* A group's name (ScrollName: "…" at rest, its pencil and slide on hover). */
-._nameBox_1k795_164 {
+._nameBox_1n90z_164 {
   height: 22px;
 }
 
-._name_1k795_164 {
+._name_1n90z_164 {
   display: block;
   flex: 0 1 auto;
   min-width: 0;
@@ -1133,11 +1133,11 @@ body {
   white-space: nowrap;
 }
 
-._active_1k795_94 ._name_1k795_164 {
+._active_1n90z_94 ._name_1n90z_164 {
   font-weight: 600;
 }
 
-._rename_1k795_183 {
+._rename_1n90z_183 {
   min-width: 0;
   height: 22px;
   margin-left: -7px;
@@ -1151,7 +1151,7 @@ body {
   outline: none;
 }
 
-._acts_1k795_197 {
+._acts_1n90z_197 {
   display: flex;
   /* Its own column, even when an open group leaves the chip line empty. */
   grid-column: 4;
@@ -1162,17 +1162,24 @@ body {
 
 /* A group's trash: only while its own line (not its channels') is hovered
    or focused. */
-._group_1k795_59:not(:hover, :focus-within) ._groupTrash_1k795_208,
-._group_1k795_59:has(._chLines_1k795_209:hover) ._groupTrash_1k795_208,
-._group_1k795_59:has(._chLines_1k795_209:focus-within) ._groupTrash_1k795_208 {
+._group_1n90z_59:not(:hover, :focus-within) ._groupTrash_1n90z_208,
+._group_1n90z_59:has(._chLines_1n90z_209:hover) ._groupTrash_1n90z_208,
+._group_1n90z_59:has(._chLines_1n90z_209:focus-within) ._groupTrash_1n90z_208 {
   opacity: 0;
 }
 
-._moreWrap_1k795_214 {
+/* Its "⋯": always for the open group, else on hover or focus (or while its
+   menu, portaled out of the line, is open). */
+._group_1n90z_59:not(._active_1n90z_94, :hover, :focus-within)
+._groupMore_1n90z_217:not(:has([aria-expanded="true"])) {
+  opacity: 0;
+}
+
+._moreWrap_1n90z_221 {
   display: inline-flex;
 }
 
-._moreMenu_1k795_218 {
+._moreMenu_1n90z_225 {
   min-width: 10rem;
 }
 
@@ -1180,7 +1187,7 @@ body {
  * An opened group: a line per channel under the name, from the names' column
  * to the end, its chip as the label beside its histogram and color.
  */
-._chLines_1k795_209 {
+._chLines_1n90z_209 {
   display: grid;
   grid-column: 2 / -1;
   grid-template-columns: max-content minmax(0, 1fr) auto auto;
@@ -1192,7 +1199,7 @@ body {
 
 /* Each line spans the grid above and passes its columns on (subgrid; see
    ChannelRow's compact look). */
-._chLine_1k795_209 {
+._chLine_1n90z_209 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -1200,28 +1207,28 @@ body {
 }
 
 /* A line with no histogram (H&E): just its chip. */
-._chLabel_1k795_246 {
+._chLabel_1n90z_253 {
   grid-column: 1;
 }
 
 /* A line's end: its "⋯" slot (kept when empty), then trash. */
-._lineActs_1k795_251 {
+._lineActs_1n90z_258 {
   display: flex;
   align-items: center;
 }
 
-._chLine_1k795_209 > ._lineActs_1k795_251 {
+._chLine_1n90z_209 > ._lineActs_1n90z_258 {
   grid-column: -2;
   justify-self: end;
 }
 
 /* A channel line's trash and "⋯": only on hover or focus (or while its
    menu, portaled out of the line, is open), so lines show no buttons at rest. */
-._chLine_1k795_209:not(:hover, :focus-within, :has([aria-expanded="true"])) ._lineActs_1k795_251 {
+._chLine_1n90z_209:not(:hover, :focus-within, :has([aria-expanded="true"])) ._lineActs_1n90z_258 {
   opacity: 0;
 }
 
-._moreSlot_1k795_267 {
+._moreSlot_1n90z_274 {
   display: flex;
   justify-content: center;
   width: 24px;
@@ -1229,12 +1236,12 @@ body {
 
 /* A chip that renames: its pencil shows on hover or focus (ChannelChip's
    `trailing`) and its rename box overlays it. */
-._renameHost_1k795_275 {
+._renameHost_1n90z_282 {
   position: relative;
 }
 
 /* The rename box, over the chip and on along its line (width set inline). */
-._chipRename_1k795_280 {
+._chipRename_1n90z_287 {
   position: absolute;
   top: 0;
   left: 0;
@@ -1253,11 +1260,11 @@ body {
 }
 
 /* An image's channels drawn in their own style, under its tiles. */
-._imageLines_1k795_299 {
+._imageLines_1n90z_306 {
   padding: 0 0 4px;
 }
 
-._chImage_1k795_303 {
+._chImage_1n90z_310 {
   grid-column: 1 / -1;
   overflow: hidden;
   color: var(--minerva-quiet);
@@ -1267,22 +1274,22 @@ body {
   white-space: nowrap;
 }
 
-._chImage_1k795_303:not(:first-child) {
+._chImage_1n90z_310:not(:first-child) {
   margin-top: 4px;
 }
 
 /* Chips drag onto groups (dragDrop.ts). */
-:is(._chLines_1k795_209, ._line_1k795_251, ._imageBody_1k795_318) [draggable="true"] {
+:is(._chLines_1n90z_209, ._line_1n90z_258, ._imageBody_1n90z_325) [draggable="true"] {
   cursor: grab;
 }
 
 /* In no group. */
-._imageBody_1k795_318 > ._unused_1k795_323 > div {
+._imageBody_1n90z_325 > ._unused_1n90z_330 > div {
   border-style: dashed;
 }
 
 /* Between a closed group line's images. */
-._sepRule_1k795_328 {
+._sepRule_1n90z_335 {
   align-self: center;
   width: 1px;
   height: 14px;
@@ -1291,7 +1298,7 @@ body {
 }
 
 /* The dashed "+" chip ending an open group's lines (on .bare). */
-._addChip_1k795_337 {
+._addChip_1n90z_344 {
   grid-column: 1;
   box-sizing: border-box;
   width: 60px;
@@ -1299,12 +1306,12 @@ body {
   font-size: 13px;
 }
 
-._addChip_1k795_337:hover {
+._addChip_1n90z_344:hover {
   border-color: var(--minerva-ink);
 }
 
 /* Images: the body's half; its header stays put while the images scroll. */
-._imagesHead_1k795_350 {
+._imagesHead_1n90z_357 {
   position: sticky;
   top: 0;
   /* Above rows scrolled under it (their actions stack). */
@@ -1315,21 +1322,21 @@ body {
 }
 
 /* An image line's eye: after the search, before the hover actions. */
-._imageEyeCell_1k795_361 {
+._imageEyeCell_1n90z_368 {
   display: flex;
   grid-row: 1;
   grid-column: 4;
 }
 
 /* An image line's chips: under the name, to the line's end. */
-._imageBody_1k795_318 {
+._imageBody_1n90z_325 {
   grid-row: 2;
   grid-column: 2 / -1;
   min-height: 22px;
 }
 
 /* An image's channels: even tiles on their own line under the name. */
-._imageBody_1k795_318._tiles_1k795_375 {
+._imageBody_1n90z_325._tiles_1n90z_382 {
   display: grid;
   /* As many chip-wide columns as fit (ChannelChip's one width). */
   grid-template-columns: repeat(auto-fill, 60px);
@@ -1337,7 +1344,7 @@ body {
   font-size: 11px;
 }
 
-._noMatch_1k795_383 {
+._noMatch_1n90z_390 {
   grid-column: 1 / -1;
   color: var(--minerva-quiet);
   font-size: 12px;
@@ -1345,7 +1352,7 @@ body {
 }
 
 /* An image's channel search, beside its name. */
-._imageSearchCell_1k795_391 {
+._imageSearchCell_1n90z_398 {
   display: flex;
   grid-row: 1;
   grid-column: 3;
@@ -1353,30 +1360,30 @@ body {
 }
 
 /* A one-channel image's chip: on its name line, in the search's cell. */
-._imageBody_1k795_318._imageBodyInline_1k795_399 {
+._imageBody_1n90z_325._imageBodyInline_1n90z_406 {
   grid-row: 1;
   grid-column: 3;
 }
 
 /* Optimize colors: lock chips to keep, Optimize recolors the rest. */
-._optPanel_1k795_405 {
+._optPanel_1n90z_412 {
   width: 15rem;
   padding: 8px;
 }
 
-._optHead_1k795_410 {
+._optHead_1n90z_417 {
   color: var(--minerva-ink);
   font-weight: 500;
 }
 
-._optHint_1k795_415 {
+._optHint_1n90z_422 {
   margin: 2px 0 8px;
   color: var(--minerva-quiet);
   font-size: 12px;
   line-height: 1.35;
 }
 
-._optRows_1k795_422 {
+._optRows_1n90z_429 {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1389,7 +1396,7 @@ body {
 }
 
 /* On minervaTheme.menuItem: a chip, its lock, "Locked". */
-._optRow_1k795_422 {
+._optRow_1n90z_429 {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1398,17 +1405,17 @@ body {
   font-size: 12px;
 }
 
-._optRow_1k795_422[aria-pressed="true"] {
+._optRow_1n90z_429[aria-pressed="true"] {
   color: var(--minerva-ink);
 }
 
-._optLock_1k795_448 {
+._optLock_1n90z_455 {
   flex: none;
   width: 12px;
   height: 12px;
 }
 
-._optFoot_1k795_454 {
+._optFoot_1n90z_461 {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
@@ -1416,11 +1423,11 @@ body {
 }
 
 /* A group's chip dragged out: a drop here would remove it from the group. */
-._groups_1k795_59 [data-leaving] {
+._groups_1n90z_59 [data-leaving] {
   opacity: 0.45;
 }
 
-._groups_1k795_59 [data-leaving] button {
+._groups_1n90z_59 [data-leaving] button {
   text-decoration: line-through;
 }
 /* The author Images tab's channel chips and tiles. */
