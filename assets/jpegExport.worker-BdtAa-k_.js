@@ -4278,6 +4278,8 @@ const ImageSchema = objectType({
   displayScale: numberType().positive().default(1),
   /** Whole-image alpha (`0…1`). Omitted input parses as 1. */
   opacity: numberType().min(0).max(1).default(1),
+  /** Hidden by its eye (opacity 0): the opacity it shows at again. */
+  shownOpacity: numberType().min(0).max(1).optional(),
   /** µm per pixel on both axes. Omitted uses the file's PhysicalSize. */
   umPerPixel: numberType().positive().optional(),
   channels: arrayType(ImageChannelSchema),
@@ -4290,7 +4292,9 @@ const ChannelGroupChannelSchema = objectType({
   lowerLimit: numberType(),
   upperLimit: numberType(),
   /** When {@link ImageChannelSchema.kind} is `mask`, fill + color mode. */
-  maskVisualization: MaskVisualizationSchema.optional()
+  maskVisualization: MaskVisualizationSchema.optional(),
+  /** Just added, its black `color` waits for an optimized one. */
+  awaitingColor: booleanType().optional()
 });
 const ChannelGroupSchema = objectType({
   id: IdSchema,
