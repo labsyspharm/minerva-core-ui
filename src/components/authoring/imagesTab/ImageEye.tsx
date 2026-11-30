@@ -5,14 +5,14 @@ import {
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
 import { type Image, useDocumentStore } from "@/lib/stores/documentStore";
-import { setImageOpacity } from "@/lib/stores/storeUtils";
 import { cx } from "./cx";
 import styles from "./ImageEye.module.css";
 
 /**
- * An image's eye: a click hides the image (opacity 0) or shows it (full),
- * one undo step. Open while shown, with its opacity beside it when under 100%
- * (from a story); dimmed when none of its channels are on screen.
+ * An image's eye: a click hides the image (opacity 0) or shows it again at
+ * the opacity it had, one undo step. Open while shown, with its opacity
+ * beside it when under 100% (from a story); dimmed when none of its channels
+ * are on screen.
  */
 export function ImageEye(props: {
   image: Image;
@@ -34,7 +34,23 @@ export function ImageEye(props: {
       aria-label={`${shown ? "Hide" : "Show"} ${label}`}
       onClick={() => {
         const doc = useDocumentStore.getState();
-        doc.setImages(setImageOpacity(doc.images, image.id, shown ? 0 : 1));
+        doc.setImages(
+          doc.images.map((im) =>
+            im.id !== image.id
+              ? im
+              : shown
+                ? {
+                    ...im,
+                    opacity: 0,
+                    shownOpacity: clampImageOpacity(im.opacity),
+                  }
+                : {
+                    ...im,
+                    opacity: im.shownOpacity ?? 1,
+                    shownOpacity: undefined,
+                  },
+          ),
+        );
       }}
     >
       {shown && pct < 100 ? <span className={styles.pct}>{pct}%</span> : null}

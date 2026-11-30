@@ -373,18 +373,15 @@ export function seedRgbForGroupChannelIndex(index: number): RgbColor {
   );
 }
 
-function currentGroupColors(group: ChannelGroup): RgbColor[] {
-  return (group.channels ?? []).map((gc) => ({
-    r: gc.color.r,
-    g: gc.color.g,
-    b: gc.color.b,
-  }));
-}
-
+/**
+ * Optimized colors for a group's rows, in row order: each draw mode with two
+ * colors to tell apart is optimized among its own. Rows left as they are
+ * (masks, RGB, locked, or of a mode with nothing to tell apart) get none.
+ */
 export async function optimizeChannelGroupWithLocks(
   group: ChannelGroup,
   lockedChannelRowIds: ReadonlySet<string> = new Set(),
-): Promise<RgbColor[]> {
+): Promise<(RgbColor | undefined)[]> {
   const sourceChannels = flattenImageChannelsInDocumentOrder(
     useDocumentStore.getState().images,
   );
@@ -394,7 +391,7 @@ export async function optimizeChannelGroupWithLocks(
   const fluorescence =
     modes.canOptimizeFluorescence && anyUnlocked(modes.fluorescence);
   const stains = modes.canOptimizeStains && anyUnlocked(modes.stains);
-  if (!fluorescence && !stains) return currentGroupColors(group);
+  if (!fluorescence && !stains) return group.channels.map(() => undefined);
   // Started now so the H&E fit overlaps the fluorescence pass.
   const he = stains ? heContextSlots(modes.he) : null;
   const colorById = new Map<string, RgbColor>();
@@ -418,8 +415,8 @@ export async function optimizeChannelGroupWithLocks(
     ]);
     keep(slots, await optimizePaletteSlots(slots, locked, STAIN_OVERRIDES));
   }
-  return (group.channels ?? []).map(
-    (gc) => colorById.get(gc.id) ?? asRgbColor(gc.color),
+  return (group.channels ?? []).map((gc) =>
+    lockedChannelRowIds.has(gc.id) ? undefined : colorById.get(gc.id),
   );
 }
 
@@ -428,34 +425,6 @@ function sameRgb(
   b: { r?: number; g?: number; b?: number } | undefined,
 ): boolean {
   return a?.r === b?.r && a?.g === b?.g && a?.b === b?.b;
-}
-
-/**
- * `channelGroups` with `colors`, optimized for `from` (the group as it was),
- * applied by row id. Rows removed, recolored or locked since are left alone:
- * the optimize can take seconds while the H&E fit loads.
- */
-export function applyOptimizedColorsToChannelGroup(
-  channelGroups: ChannelGroup[],
-  from: ChannelGroup,
-  colors: RgbColor[],
-  options?: { lockedChannelRowIds?: ReadonlySet<string> },
-): ChannelGroup[] {
-  const locked = options?.lockedChannelRowIds;
-  const optimized = new Map(
-    from.channels.map((gc, i) => [gc.id, { was: gc.color, c: colors[i] }]),
-  );
-  return channelGroups.map((g) => {
-    if (g.id !== from.id) return g;
-    const channels = g.channels.map((gc) => {
-      const row = optimized.get(gc.id);
-      if (!row?.c || locked?.has(gc.id) || !sameRgb(gc.color, row.was)) {
-        return gc;
-      }
-      return { ...gc, color: { r: row.c.r, g: row.c.g, b: row.c.b } };
-    });
-    return { ...g, channels };
-  });
 }
 
 function usesDefaultImportGrouping(channelGroups: ChannelGroup[]): boolean {
@@ -1127,24 +1096,20 @@ function stillShownOwnStyle(sourceId: string): boolean {
 }
 
 /**
- * Give a channel just shown in its own style (from an image's channel list)
- * a color that stands apart from everything else on screen, as its own
- * color. One with no color yet gets a start color at once, so it draws.
- * psudo's pick then replaces the color, unless it changed meanwhile (an edit
- * or an undo) or the channel was hidden again. With nothing else on screen a colored channel keeps its color.
- * Runs on the stack palette chain, so the ungrouped reconcile that follows
- * sees the pick and leaves it.
- */
-/**
  * Color for a channel just shown in its own style: a seed at once if it has
  * none, then one psudo picks to stand apart from what's on screen (dropped if
- * the color changed or the channel was hidden meanwhile).
+ * the color changed or the channel was hidden meanwhile). A color of its own
+ * (picked by hand, or here before) stays.
  */
 export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
   const doc = useDocumentStore.getState();
   const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
   const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
-  if (!shown || !isImportPaletteSource(shown, sourceChannels)) {
+  if (
+    !shown ||
+    !isImportPaletteSource(shown, sourceChannels) ||
+    (shown.color && !isStackSeedColor(shown.color))
+  ) {
     return Promise.resolve();
   }
   // A stain is colored apart from the other stains and the H&E under it
