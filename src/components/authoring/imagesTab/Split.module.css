@@ -211,6 +211,13 @@
   opacity: 0;
 }
 
+/* Its "⋯": always for the open group, else on hover or focus (or while its
+   menu, portaled out of the line, is open). */
+.group:not(.active, :hover, :focus-within)
+.groupMore:not(:has([aria-expanded="true"])) {
+  opacity: 0;
+}
+
 .moreWrap {
   display: inline-flex;
 }

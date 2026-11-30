@@ -56,7 +56,8 @@ type Board = Shared & {
  * tiles into its add list (`adding`, owned by the tab), ended by the bar's
  * Done; the chip hides meanwhile. Trashes show on hover or focus: a
  * channel line's removes it from the group, a group line's deletes the
- * group. The open group's "⋯" holds Optimize colors.
+ * group. A group's "⋯" (on hover; always for the open one) holds Optimize
+ * colors.
  * Each line's eye shows or hides all of that group, leaving the others (and
  * the selection) alone.
  */
@@ -293,30 +294,27 @@ function Group(props: Board & { group: ChannelGroup }) {
         />
         {/* Like a channel line's end, so the trashes line up. */}
         <span className={styles.lineActs}>
-          <span className={styles.moreSlot}>
-            {/* Optimize colors only for the open group (its lines are the panel's chips). */}
-            {open ? (
-              <MoreMenu
-                name={group.name}
-                items={[
-                  {
-                    label: "Optimize colors",
-                    disabled: !optimizable,
-                    title: optimizable ? undefined : OPTIMIZE_NEEDS,
-                    panel: {
-                      label: `Optimize colors for ${group.name}`,
-                      render: (done) => (
-                        <OptimizePanel
-                          group={group}
-                          state={state}
-                          onDone={done}
-                        />
-                      ),
-                    },
+          <span className={cx(styles.moreSlot, styles.groupMore)}>
+            <MoreMenu
+              name={group.name}
+              items={[
+                {
+                  label: "Optimize colors",
+                  disabled: !optimizable,
+                  title: optimizable ? undefined : OPTIMIZE_NEEDS,
+                  panel: {
+                    label: `Optimize colors for ${group.name}`,
+                    render: (done) => (
+                      <OptimizePanel
+                        group={group}
+                        state={state}
+                        onDone={done}
+                      />
+                    ),
                   },
-                ]}
-              />
-            ) : null}
+                },
+              ]}
+            />
           </span>
           <PanelIconButton
             variant="row"
