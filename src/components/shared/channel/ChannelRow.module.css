@@ -164,34 +164,6 @@
 }
 
 /* Flat, square swatch (no button bevel). */
-.channelColorSwatch {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  padding: 0;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  cursor: pointer;
-}
-
-.channelColorSwatchUnfilled {
-  background: transparent;
-  border-color: var(--swatch-color, #fff);
-}
-
-.channelColorSwatch:hover {
-  border-color: var(--minerva-ink);
-}
-
-.channelColorSwatchUnfilled:hover {
-  border-color: var(--swatch-color, var(--minerva-ink));
-}
-
-.channelColorSwatch:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
 .maskVizOption {
   display: inline-flex;
   align-items: center;
@@ -291,16 +263,6 @@
 
 .lookInline .channelRowMain {
   gap: 8px;
-}
-
-.lookInline .channelColorSwatch {
-  width: 16px;
-  height: 16px;
-}
-
-.lookCompact .channelColorSwatch {
-  width: 14px;
-  height: 14px;
 }
 
 /*
