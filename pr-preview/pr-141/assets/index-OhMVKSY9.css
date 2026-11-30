@@ -390,27 +390,13 @@ body {
     border-top-color: var(--minerva-quiet);
   }
 }
-._search_tnavs_1 {
-  box-sizing: border-box;
+/* On minervaTheme.input. */
+._search_jypkg_2 {
   width: 100%;
   min-width: 0;
   height: 22px;
   padding: 0 6px;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  background: transparent;
-  color: var(--minerva-ink);
-  font: inherit;
   font-size: 12px;
-}
-
-._search_tnavs_1::placeholder {
-  color: var(--minerva-quiet);
-}
-
-._search_tnavs_1:focus {
-  border-color: var(--minerva-ink);
-  outline: none;
 }
 ._chevronRight_m5cf6_1,
 ._chevronLeft_m5cf6_2,
@@ -442,7 +428,7 @@ body {
  * Chips clamped to `--rows` rows of 22px; past the fit they stay laid out but
  * unseen, so they can be measured. Open, they all wrap.
  */
-._clamp_1mw5v_5 {
+._clamp_12u14_5 {
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -451,79 +437,66 @@ body {
   min-height: 22px;
 }
 
-._clamp_1mw5v_5:not(._open_1mw5v_14) {
+._clamp_12u14_5:not(._open_12u14_14) {
   max-height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px);
   overflow: hidden;
 }
 
-._clamp_1mw5v_5._open_1mw5v_14 {
+._clamp_12u14_5._open_12u14_14 {
   padding-bottom: 2px;
 }
 
 /* Chips keep their one width (ChannelChip's cell). */
-._clamp_1mw5v_5 > div {
+._clamp_12u14_5 > div {
   flex: none;
   min-width: 0;
 }
 
-._more_1mw5v_29 {
+._more_12u14_29,
+._less_12u14_30 {
   position: absolute;
   height: 22px;
-  padding: 0 4px;
   border: 0;
   background: transparent;
   color: var(--minerva-quiet);
-  font: inherit;
-  font-size: 12px;
-  line-height: 22px;
   cursor: pointer;
 }
 
-._more_1mw5v_29:hover {
+._more_12u14_29:hover,
+._less_12u14_30:hover {
   color: var(--minerva-ink);
 }
 
+._more_12u14_29 {
+  padding: 0 4px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+}
+
 /* Closes an opened line (when `onClose` is given). */
-._less_1mw5v_47 {
+._less_12u14_30 {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 22px;
-  height: 22px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  cursor: pointer;
 }
 
-._less_1mw5v_47:hover {
-  color: var(--minerva-ink);
-}
-
-._less_1mw5v_47 svg {
+._less_12u14_30 svg {
   width: 10px;
   height: 10px;
 }
 /* Channel row — story look. */
 
-._channelNameInput_eol8g_3 {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._channelRowMain_eol8g_12 {
+._channelRowMain_5lz5e_3 {
   display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;
 }
 
-._channelRowTitle_eol8g_19 {
+._channelRowTitle_5lz5e_10 {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -533,7 +506,7 @@ body {
   min-width: 0;
 }
 
-._channelRowMid_eol8g_29 {
+._channelRowMid_5lz5e_20 {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -541,22 +514,22 @@ body {
   gap: 4px;
 }
 
-._channelRowMainMask_eol8g_37 {
+._channelRowMainMask_5lz5e_28 {
   align-items: flex-start;
 }
 
-._channelRowMainMask_eol8g_37 ._channelRowMid_eol8g_29 {
+._channelRowMainMask_5lz5e_28 ._channelRowMid_5lz5e_20 {
   flex: 0 0 auto;
   margin-left: auto;
 }
 
-._channelNameSlot_eol8g_46 {
+._channelNameSlot_5lz5e_37 {
   flex: 0 0 10ch;
   min-width: 0;
   overflow: hidden;
 }
 
-._channelNameSlot_eol8g_46 > * {
+._channelNameSlot_5lz5e_37 > * {
   display: block;
   width: 100%;
   min-width: 0;
@@ -565,23 +538,23 @@ body {
   white-space: nowrap;
 }
 
-._channelRowTrailing_eol8g_61 {
+._channelRowTrailing_5lz5e_52 {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  /* lock 16px + more 9px; keep swatches aligned when a row has neither */
+  /* one row button's width; keeps swatches aligned when a row has none */
   flex: 0 0 25px;
   width: 25px;
   min-width: 25px;
 }
 
-._channelRowMainMask_eol8g_37 ._channelRowTrailing_eol8g_61 {
+._channelRowMainMask_5lz5e_28 ._channelRowTrailing_5lz5e_52 {
   flex: 0 0 auto;
   width: auto;
   min-width: 0;
 }
 
-._maskModeControls_eol8g_77 {
+._maskModeControls_5lz5e_68 {
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-start;
@@ -590,7 +563,7 @@ body {
   width: 100%;
 }
 
-._maskModeGroup_eol8g_86 {
+._maskModeGroup_5lz5e_77 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -599,7 +572,7 @@ body {
   min-width: 0;
 }
 
-._maskModeGroupLabel_eol8g_95 {
+._maskModeGroupLabel_5lz5e_86 {
   font-size: 10px;
   line-height: 1;
   color: var(--minerva-quiet);
@@ -607,12 +580,12 @@ body {
   text-align: center;
 }
 
-._maskControlsPanel_eol8g_103 {
+._maskControlsPanel_5lz5e_94 {
   min-width: 0;
   padding-left: 26px;
 }
 
-._maskVizToggle_eol8g_108 {
+._maskVizToggle_5lz5e_99 {
   display: inline-flex;
   flex: 0 0 auto;
   margin: 0;
@@ -624,12 +597,12 @@ body {
   gap: 2px;
 }
 
-._cursorHintHost_eol8g_120 {
+._cursorHintHost_5lz5e_111 {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-._cursorHint_eol8g_120 {
+._cursorHint_5lz5e_111 {
   position: fixed;
   left: 0;
   top: 0;
@@ -651,7 +624,7 @@ body {
   white-space: nowrap;
 }
 
-._channelVisibilityButton_eol8g_147 {
+._channelVisibilityButton_5lz5e_138 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -666,21 +639,21 @@ body {
   cursor: pointer;
 }
 
-._channelVisibilityButton_eol8g_147:hover {
+._channelVisibilityButton_5lz5e_138:hover {
   background: var(--minerva-wash);
 }
 
-._channelVisibilityButton_eol8g_147:focus-visible {
+._channelVisibilityButton_5lz5e_138:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._channelVisibilityButtonHidden_eol8g_171 {
+._channelVisibilityButtonHidden_5lz5e_162 {
   color: var(--minerva-quiet);
 }
 
 /* Flat, square swatch (no button bevel). */
-._channelColorSwatch_eol8g_176 {
+._channelColorSwatch_5lz5e_167 {
   flex-shrink: 0;
   width: 14px;
   height: 14px;
@@ -690,25 +663,25 @@ body {
   cursor: pointer;
 }
 
-._channelColorSwatchUnfilled_eol8g_186 {
+._channelColorSwatchUnfilled_5lz5e_177 {
   background: transparent;
   border-color: var(--swatch-color, #fff);
 }
 
-._channelColorSwatch_eol8g_176:hover {
+._channelColorSwatch_5lz5e_167:hover {
   border-color: var(--minerva-ink);
 }
 
-._channelColorSwatchUnfilled_eol8g_186:hover {
+._channelColorSwatchUnfilled_5lz5e_177:hover {
   border-color: var(--swatch-color, var(--minerva-ink));
 }
 
-._channelColorSwatch_eol8g_176:focus-visible {
+._channelColorSwatch_5lz5e_167:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._maskVizOption_eol8g_204 {
+._maskVizOption_5lz5e_195 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -723,25 +696,25 @@ body {
   cursor: pointer;
 }
 
-._maskVizOption_eol8g_204:hover {
+._maskVizOption_5lz5e_195:hover {
   color: var(--minerva-ink);
   background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
 }
 
-._maskVizOption_eol8g_204:focus-visible {
+._maskVizOption_5lz5e_195:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 
-._maskVizOptionActive_eol8g_229 {
+._maskVizOptionActive_5lz5e_220 {
   background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
   color: var(--minerva-ink);
 }
 
-._maskVizIconOutline_eol8g_234,
-._maskVizIconFull_eol8g_235,
-._maskVizSwatchWhite_eol8g_236,
-._maskVizSwatchRandom_eol8g_237 {
+._maskVizIconOutline_5lz5e_225,
+._maskVizIconFull_5lz5e_226,
+._maskVizSwatchWhite_5lz5e_227,
+._maskVizSwatchRandom_5lz5e_228 {
   display: block;
   width: 9px;
   height: 9px;
@@ -749,21 +722,21 @@ body {
   box-sizing: border-box;
 }
 
-._maskVizIconOutline_eol8g_234 {
+._maskVizIconOutline_5lz5e_225 {
   border: 1.5px solid currentColor;
   background: transparent;
 }
 
-._maskVizIconFull_eol8g_235 {
+._maskVizIconFull_5lz5e_226 {
   background: currentColor;
 }
 
-._maskVizSwatchWhite_eol8g_236 {
+._maskVizSwatchWhite_5lz5e_227 {
   border: 1px solid var(--minerva-quiet);
   background: var(--minerva-ink);
 }
 
-._maskVizSwatchRandom_eol8g_237 {
+._maskVizSwatchRandom_5lz5e_228 {
   background: conic-gradient(
     from 45deg,
     #ff6b6b,
@@ -774,7 +747,7 @@ body {
   );
 }
 
-._channelRow_eol8g_12 {
+._channelRow_5lz5e_3 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -783,66 +756,38 @@ body {
   min-height: 0;
 }
 
-._channelRow_eol8g_12 ._channelNameInput_eol8g_3 {
-  box-sizing: border-box;
-  height: 22px;
-  padding: 2px 0;
-  font-size: inherit;
-  line-height: 1.2;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  color: var(--minerva-ink);
-  font-family: inherit;
-}
-
-._channelRow_eol8g_12 ._channelNameInput_eol8g_3:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: 1px;
-}
-
-/* look "inline" (Images tab): a narrow, quiet name (click to rename). */
-._lookInline_eol8g_298 ._channelRowTitle_eol8g_19,
-._lookInline_eol8g_298 ._channelNameSlot_eol8g_46 {
+/* look "inline" (Images tab): a narrow name slot. */
+._lookInline_5lz5e_271 ._channelRowTitle_5lz5e_10,
+._lookInline_5lz5e_271 ._channelNameSlot_5lz5e_37 {
   flex: 0 0 8ch;
   width: 8ch;
 }
 
-._lookInline_eol8g_298 ._channelNameInput_eol8g_3 {
-  color: var(--minerva-quiet);
-  font-size: 12px;
-}
-
-._lookInline_eol8g_298 ._channelNameInput_eol8g_3:hover,
-._lookInline_eol8g_298 ._channelNameInput_eol8g_3:focus {
-  color: var(--minerva-ink);
-}
-
-._lookInline_eol8g_298 ._channelRowTrailing_eol8g_61 {
+._lookInline_5lz5e_271 ._channelRowTrailing_5lz5e_52 {
   flex: none;
   width: auto;
   min-width: 0;
   gap: 2px;
 }
 
-._lookInline_eol8g_298 ._channelRowTrailing_eol8g_61:empty {
+._lookInline_5lz5e_271 ._channelRowTrailing_5lz5e_52:empty {
   display: none;
 }
 
-._lookInline_eol8g_298 {
+._lookInline_5lz5e_271 {
   padding-block: 0;
 }
 
-._lookInline_eol8g_298 ._channelRowMain_eol8g_12 {
+._lookInline_5lz5e_271 ._channelRowMain_5lz5e_3 {
   gap: 8px;
 }
 
-._lookInline_eol8g_298 ._channelColorSwatch_eol8g_176 {
+._lookInline_5lz5e_271 ._channelColorSwatch_5lz5e_167 {
   width: 16px;
   height: 16px;
 }
 
-._lookCompact_eol8g_338 ._channelColorSwatch_eol8g_176 {
+._lookCompact_5lz5e_301 ._channelColorSwatch_5lz5e_167 {
   width: 14px;
   height: 14px;
 }
@@ -853,37 +798,44 @@ body {
  * label; each label (a chip) keeps its own width and every row's plot,
  * swatch and actions line up. The row keeps its box (its busy overlay).
  */
-._lookCompact_eol8g_338,
-._lookCompact_eol8g_338 ._channelRowMain_eol8g_12 {
+._lookCompact_5lz5e_301,
+._lookCompact_5lz5e_301 ._channelRowMain_5lz5e_3 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
 }
 
-._lookCompact_eol8g_338 ._channelRowTitle_eol8g_19 {
+._lookCompact_5lz5e_301 ._channelRowTitle_5lz5e_10 {
   grid-column: 1;
   flex: none;
   width: auto;
   max-width: 160px;
 }
 
-._lookCompact_eol8g_338 ._channelNameSlot_eol8g_46 {
+._lookCompact_5lz5e_301 ._channelNameSlot_5lz5e_37 {
   flex: none;
   width: auto;
   max-width: 100%;
 }
 
-._lookCompact_eol8g_338 ._labelSlot_eol8g_370 ._channelNameSlot_eol8g_46 > * {
+._lookCompact_5lz5e_301 ._labelSlot_5lz5e_333 ._channelNameSlot_5lz5e_37 > * {
   width: fit-content;
   max-width: 100%;
 }
 
-._lookCompact_eol8g_338 ._channelRowMid_eol8g_29 {
+._lookCompact_5lz5e_301 ._channelRowMid_5lz5e_20 {
   grid-column: 2;
 }
 
-._lookCompact_eol8g_338 ._maskControlsPanel_eol8g_103 {
+/* The caller's last column sizes the end controls; they line up by it. */
+._lookCompact_5lz5e_301 ._channelRowTrailing_5lz5e_52 {
+  flex: none;
+  width: auto;
+  min-width: 0;
+}
+
+._lookCompact_5lz5e_301 ._maskControlsPanel_5lz5e_94 {
   grid-column: 1 / -1;
 }
 /* Shared authoring-panel layout. Type and color come from the story look. */
@@ -931,10 +883,547 @@ body {
   background-color: var(--minerva-quiet);
   border-radius: 0;
 }
+/*
+ * A name that ends in "…" at rest. On hover or focus of its host, a pencil
+ * (`.trailing`) shows at the host's right edge and the name slides over (by
+ * --shift, set by `revealName`) to show its end, then back. `.host` lays
+ * nothing out (a chip's grid keeps its own); `.box` is ScrollName's row.
+ */
+._host_15iwo_4 {
+  min-width: 0;
+}
+
+._box_15iwo_5 {
+  display: flex;
+  align-items: center;
+}
+
+._clip_15iwo_16 {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+._text_15iwo_23 {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  transition: transform 200ms ease-out;
+}
+
+._host_15iwo_4:is(:hover, :focus-within) ._text_15iwo_23 {
+  max-width: none;
+  overflow: visible;
+  transform: translateX(calc(-1 * var(--shift, 0px)));
+  transition: transform var(--slide, 300ms) linear 250ms;
+}
+
+._trailing_15iwo_3 {
+  display: none;
+}
+
+._host_15iwo_4:is(:hover, :focus-within) ._trailing_15iwo_3 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The rename pencil: takes its host's ink. */
+._pencil_15iwo_51 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+._pencil_15iwo_51:hover {
+  opacity: 1;
+}
+
+._pencil_15iwo_51 svg {
+  width: 11px;
+  height: 11px;
+}
+._bare_1okan_1 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+
+._bare_1okan_1:hover:not(:disabled) {
+  color: var(--minerva-ink);
+}
+
+/* Section headers: chevron and label fold the section; actions at the end. */
+._head_1okan_20 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+}
+
+._sectionLabel_1okan_28 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._fold_1okan_41 {
+  gap: 6px;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+._fold_1okan_41 svg {
+  width: 10px;
+  height: 10px;
+}
+
+._count_1okan_52 {
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Channel groups: the dock's growing half; the list scrolls inside it. */
+._groups_1okan_59 {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+/*
+ * One grid for every group line, so the names share a column as wide as the
+ * longest (up to a cap) and every chip line starts at the same x.
+ */
+._list_1okan_71 {
+  display: grid;
+  flex: 0 1 auto;
+  /* 36px indent + 6px gap, as image lines (Upload.module.css). */
+  grid-template-columns: 36px fit-content(130px) minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 6px;
+  min-height: 0;
+  margin: 2px calc(-1 * var(--minerva-inset)) -8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+._group_1okan_59 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding: 2px 0;
+  border-top: 1px solid var(--minerva-edge);
+}
+
+._group_1okan_59:not(._active_1okan_94):hover {
+  background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
+}
+
+._active_1okan_94 {
+  background: var(--minerva-wash);
+  box-shadow: inset 2px 0 0 var(--minerva-blue);
+}
+
+._group_1okan_59._over_1okan_103 {
+  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--minerva-blue);
+}
+
+/* Under the Images header while a group's "+" is on: the tiles add to it. */
+._addingBar_1okan_109 {
+  position: sticky;
+  top: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* Text starts where image and group names do (36px column + 6px gap). */
+  padding: 4px var(--minerva-inset) 4px 42px;
+  background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
+  color: var(--minerva-ink);
+  font-size: 12px;
+  /* The frame's top edge: the images body's outline starts under the sticky
+     header and bar, which cover it. */
+  box-shadow:
+    inset 0 2px 0 var(--minerva-blue),
+    inset 2px 0 0 var(--minerva-blue),
+    inset -2px 0 0 var(--minerva-blue);
+}
+
+._addingText_1okan_129 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While adding, a frame ties the group being added to and the images; the
+   other groups dim. */
+._addingFrame_1okan_139 {
+  outline: 2px solid var(--minerva-blue);
+  outline-offset: -2px;
+  padding-bottom: 8px;
+}
+
+._addingDim_1okan_145 {
+  opacity: 0.35;
+}
+
+/*
+ * The line's first column indents it under the section title; the expand /
+ * collapse chevron sits at its end, under the title's text.
+ */
+._disclose_1okan_153 {
+  justify-self: end;
+  width: 12px;
+}
+
+._disclose_1okan_153 svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* A group's name (ScrollName: "…" at rest, its pencil and slide on hover). */
+._nameBox_1okan_164 {
+  height: 22px;
+}
+
+._name_1okan_164 {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--minerva-ink);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+._active_1okan_94 ._name_1okan_164 {
+  font-weight: 600;
+}
+
+._rename_1okan_183 {
+  min-width: 0;
+  height: 22px;
+  margin-left: -7px;
+  padding: 0 6px;
+  border: 1px solid var(--minerva-ink);
+  border-radius: 0;
+  background: var(--minerva-paper);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+._acts_1okan_197 {
+  display: flex;
+  /* Its own column, even when an open group leaves the chip line empty. */
+  grid-column: 4;
+  align-items: center;
+  height: 22px;
+  padding-right: 6px;
+}
+
+/* A group's "⋯" menu: open group, hover or focus only. */
+._group_1okan_59:not(._active_1okan_94, :hover, :focus-within) ._idle_1okan_207:not([aria-expanded="true"]) {
+  opacity: 0;
+}
+
+._moreWrap_1okan_211 {
+  display: inline-flex;
+}
+
+._moreMenu_1okan_215 {
+  min-width: 10rem;
+}
+
+/*
+ * An opened group: a line per channel under the name, from the names' column
+ * to the end, its chip as the label beside its histogram and color.
+ */
+._chLines_1okan_223 {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: max-content minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  /* Right edge as the group line's actions (.acts), so the ends line up. */
+  padding: 0 6px 4px 0;
+}
+
+/* Each line spans the grid above and passes its columns on (subgrid; see
+   ChannelRow's compact look). */
+._chLine_1okan_223 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+/* A line with no histogram (H&E): just its chip. */
+._chLabel_1okan_243 {
+  grid-column: 1;
+}
+
+/* A line's end: trash, then its "⋯" slot (kept when empty). */
+._lineActs_1okan_248 {
+  display: flex;
+  align-items: center;
+}
+
+._chLine_1okan_223 > ._lineActs_1okan_248 {
+  grid-column: -2;
+  justify-self: end;
+}
+
+/* A channel line's trash and "⋯": only on hover or focus (or while its
+   menu, portaled out of the line, is open), so lines show no buttons at rest. */
+._chLine_1okan_223:not(:hover, :focus-within, :has([aria-expanded="true"])) ._lineActs_1okan_248 {
+  opacity: 0;
+}
+
+._moreSlot_1okan_264 {
+  display: flex;
+  justify-content: center;
+  width: 24px;
+}
+
+/* A chip that renames: its pencil shows on hover or focus (ChannelChip's
+   `trailing`) and its rename box overlays it. */
+._renameHost_1okan_272 {
+  position: relative;
+}
+
+/* The rename box, over the chip and on along its line (width set inline). */
+._chipRename_1okan_277 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 12rem;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--minerva-ink);
+  border-radius: 0;
+  background: var(--minerva-paper);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+/* An image's channels drawn in their own style, under its tiles. */
+._imageLines_1okan_296 {
+  padding: 0 0 4px;
+}
+
+._chImage_1okan_300 {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--minerva-quiet);
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._chImage_1okan_300:not(:first-child) {
+  margin-top: 4px;
+}
+
+/* Chips drag onto groups (dragDrop.ts). */
+:is(._chLines_1okan_223, ._line_1okan_248, ._imageBody_1okan_315) [draggable="true"] {
+  cursor: grab;
+}
+
+/* In no group. */
+._imageBody_1okan_315 > ._unused_1okan_320 > div {
+  border-style: dashed;
+}
+
+/* Between a closed group line's images. */
+._sepRule_1okan_325 {
+  align-self: center;
+  width: 1px;
+  height: 14px;
+  margin: 0 3px;
+  background: var(--minerva-edge);
+}
+
+/* The dashed "+" chip ending an open group's lines (on .bare). */
+._addChip_1okan_334 {
+  grid-column: 1;
+  box-sizing: border-box;
+  width: 60px;
+  border: 1px dashed var(--minerva-edge);
+  font-size: 13px;
+}
+
+._addChip_1okan_334:hover {
+  border-color: var(--minerva-ink);
+}
+
+/* Images: the body's half; its header stays put while the images scroll. */
+._imagesHead_1okan_347 {
+  position: sticky;
+  top: 0;
+  /* Above rows scrolled under it (their actions stack). */
+  z-index: 3;
+  height: auto;
+  padding: 8px var(--minerva-inset) 0;
+  background: var(--minerva-paper);
+}
+
+/* An image line's eye: after the search, before the hover actions. */
+._imageEyeCell_1okan_358 {
+  display: flex;
+  grid-row: 1;
+  grid-column: 4;
+}
+
+/* An image line's chips: under the name, to the line's end. */
+._imageBody_1okan_315 {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  min-height: 22px;
+}
+
+/* An image's channels: even tiles on their own line under the name. */
+._imageBody_1okan_315._tiles_1okan_372 {
+  display: grid;
+  /* As many chip-wide columns as fit (ChannelChip's one width). */
+  grid-template-columns: repeat(auto-fill, 60px);
+  margin: 2px 0 4px;
+  font-size: 11px;
+}
+
+._noMatch_1okan_380 {
+  grid-column: 1 / -1;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  line-height: 22px;
+}
+
+/* An image's channel search, beside its name. */
+._imageSearchCell_1okan_388 {
+  display: flex;
+  grid-row: 1;
+  grid-column: 3;
+  min-width: 0;
+}
+
+/* A one-channel image's chip: on its name line, in the search's cell. */
+._imageBody_1okan_315._imageBodyInline_1okan_396 {
+  grid-row: 1;
+  grid-column: 3;
+}
+
+/* Optimize colors: lock chips to keep, Optimize recolors the rest. */
+._optPanel_1okan_402 {
+  width: 15rem;
+  padding: 8px;
+}
+
+._optHead_1okan_407 {
+  color: var(--minerva-ink);
+  font-weight: 500;
+}
+
+._optHint_1okan_412 {
+  margin: 2px 0 8px;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+._optRows_1okan_419 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 16rem;
+  /* Room for the rows' focus outlines, which the scroll would clip. */
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+/* On minervaTheme.menuItem: a chip, its lock, "Locked". */
+._optRow_1okan_419 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+}
+
+._optRow_1okan_419[aria-pressed="true"] {
+  color: var(--minerva-ink);
+}
+
+._optLock_1okan_445 {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+._optFoot_1okan_451 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* A group's chip dragged out: a drop here would remove it from the group. */
+._groups_1okan_59 [data-leaving] {
+  opacity: 0.45;
+}
+
+._groups_1okan_59 [data-leaving] button {
+  text-decoration: line-through;
+}
 /* The author Images tab's channel chips and tiles. */
 
 /* One size for every channel chip: group lines, channel lines, image tiles. */
-._cell_brbk8_4 {
+._cell_1rysa_4 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   flex: none;
@@ -947,41 +1436,40 @@ body {
   color: var(--minerva-quiet);
 }
 
-._on_brbk8_17 {
+._on_1rysa_17 {
   border-color: var(--ch);
   background: var(--ch);
   color: var(--ch-ink, #000);
 }
 
-._faded_brbk8_23 {
+._faded_1rysa_23 {
   border-color: color-mix(in srgb, var(--ch) 45%, transparent);
   background: color-mix(in srgb, var(--ch) 28%, transparent);
   color: var(--minerva-ink);
 }
 
-._outlined_brbk8_29 {
+._outlined_1rysa_29 {
   border-color: var(--ch);
   color: var(--minerva-ink);
 }
 
-._unassigned_brbk8_34 {
+._unassigned_1rysa_34 {
   border-color: #fff;
   color: var(--minerva-ink);
 }
 
-._neutral_brbk8_39 {
+._neutral_1rysa_39 {
   border-color: var(--minerva-edge);
   color: var(--minerva-quiet);
 }
 
-._hint_brbk8_44 {
+._hint_1rysa_44 {
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
 }
 
-._button_brbk8_50,
-._trailing_brbk8_51 {
+._button_1rysa_50 {
   appearance: none;
   margin: 0;
   border: none;
@@ -989,9 +1477,6 @@ body {
   color: inherit;
   cursor: pointer;
   font: inherit;
-}
-
-._button_brbk8_50 {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -1006,38 +1491,50 @@ body {
   text-align: center;
 }
 
-._trailing_brbk8_51 {
-  grid-column: 1;
+/* A chip with a trailing control: its column while shown (ScrollName's
+   styles show it and slide the name). */
+._scrolls_1rysa_74:is(:hover, :focus-within) {
+  grid-template-columns: minmax(0, 1fr) 14px;
+}
+
+._trailing_1rysa_78 {
+  grid-column: 2;
   grid-row: 1;
-  z-index: 1;
-  justify-self: end;
+}
+
+._scrolls_1rysa_74:is(:hover, :focus-within) ._button_1rysa_50 {
+  padding-right: 2px;
+  text-overflow: clip;
+}
+
+/* In a group's add list: the name and its check (already in it) or plus,
+   centered together. */
+._marked_1rysa_90 ._button_1rysa_50 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 100%;
-  padding: 0;
+  gap: 2px;
+  padding: 0 3px;
 }
 
-._trailing_brbk8_51 svg {
-  width: 8px;
-  height: 8px;
+._marked_1rysa_90 ._button_1rysa_50[aria-disabled="true"] {
+  cursor: default;
 }
 
-/* Section label above a chip list ("Channels", a group, an image). */
-._label_brbk8_95 {
-  margin: 0;
+._markText_1rysa_102 {
   min-width: 0;
-  flex: 0 1 auto;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+._mark_1rysa_90 {
+  flex: none;
+  display: flex;
+}
+
+._mark_1rysa_90 svg {
+  width: 10px;
+  height: 10px;
 }
 ._backdrop_1v3n3_1 {
   position: fixed;
@@ -1363,7 +1860,7 @@ body {
 ._wrapCompact_f3mqv_231 ._histogramSvg_f3mqv_51 {
   height: 15px;
 }
-._stack_o1lku_1 {
+._stack_19jmf_1 {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1373,33 +1870,24 @@ body {
   box-sizing: border-box;
 }
 
-._panelDock_o1lku_11 {
-  flex: 0 0 auto;
-  min-width: 0;
-  padding: 10px var(--minerva-inset) 8px;
-  border-bottom: 1px solid var(--minerva-edge);
+/* The add strip in the Images section while there are no images. */
+._addDock_19jmf_12 {
+  padding: 8px var(--minerva-inset);
 }
 
 /*
- * splitPanel: under the add strip, `dockAfter` and the body each take the
- * height their content needs, up to 50% of the panel, and scroll inside
- * themselves past that. A folded one (`splitFixed`) keeps only its header
- * and the other may then take all the room.
+ * The panel's room: `dockAfter` (splitTop) and the body each take the height
+ * their content needs, up to half of it, and scroll past that. A folded one
+ * (`splitFixed`) keeps only its header and the other may take all the room.
  */
-._panelDockSplit_o1lku_24 {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-/* The room under the add strip, which the two halves' 50% is of. */
-._splitArea_o1lku_30 {
+._splitArea_19jmf_21 {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   min-height: 0;
 }
 
-._splitTop_o1lku_37 {
+._splitTop_19jmf_28 {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1409,25 +1897,25 @@ body {
 }
 
 /* Chained to .splitTop to beat the panel body's own `flex: 1`. */
-._splitTop_o1lku_37._splitGrow_o1lku_47,
-._splitTop_o1lku_37 ~ ._splitGrow_o1lku_47 {
+._splitTop_19jmf_28._splitGrow_19jmf_38,
+._splitTop_19jmf_28 ~ ._splitGrow_19jmf_38 {
   flex: 0 1 auto;
   box-sizing: border-box;
   min-height: 0;
   max-height: 50%;
 }
 
-._splitTop_o1lku_37._splitFixed_o1lku_55 ~ ._splitGrow_o1lku_47,
-._splitTop_o1lku_37._splitGrow_o1lku_47:has(~ ._splitFixed_o1lku_55) {
+._splitTop_19jmf_28._splitFixed_19jmf_46 ~ ._splitGrow_19jmf_38,
+._splitTop_19jmf_28._splitGrow_19jmf_38:has(~ ._splitFixed_19jmf_46) {
   max-height: none;
 }
 
-._splitTop_o1lku_37._splitFixed_o1lku_55,
-._splitTop_o1lku_37 ~ ._splitFixed_o1lku_55 {
+._splitTop_19jmf_28._splitFixed_19jmf_46,
+._splitTop_19jmf_28 ~ ._splitFixed_19jmf_46 {
   flex: none;
 }
 
-._addStrip_o1lku_65 {
+._addStrip_19jmf_56 {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1438,7 +1926,7 @@ body {
 }
 
 /* Same strip, horizontal. */
-._addStripRow_o1lku_76 {
+._addStripRow_19jmf_67 {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1452,7 +1940,7 @@ body {
   min-width: 0;
 }
 
-._addStripRow_o1lku_76 ._dropZone_o1lku_90 {
+._addStripRow_19jmf_67 ._dropZone_19jmf_81 {
   width: auto;
   min-width: 0;
   min-height: 32px;
@@ -1462,24 +1950,24 @@ body {
   box-sizing: border-box;
 }
 
-._addStripRow_o1lku_76 ._dropZoneTitle_o1lku_100 {
+._addStripRow_19jmf_67 ._dropZoneTitle_19jmf_91 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-._addStripRow_o1lku_76 ._orDivider_o1lku_106 {
+._addStripRow_19jmf_67 ._orDivider_19jmf_97 {
   flex: 0 0 auto;
   gap: 0;
   align-self: center;
 }
 
-._addStripRow_o1lku_76 ._orDivider_o1lku_106::before,
-._addStripRow_o1lku_76 ._orDivider_o1lku_106::after {
+._addStripRow_19jmf_67 ._orDivider_19jmf_97::before,
+._addStripRow_19jmf_67 ._orDivider_19jmf_97::after {
   display: none;
 }
 
-._addStripRow_o1lku_76 ._urlRow_o1lku_117 {
+._addStripRow_19jmf_67 ._urlRow_19jmf_108 {
   flex-direction: column;
   flex-wrap: nowrap;
   width: auto;
@@ -1488,13 +1976,13 @@ body {
   align-items: stretch;
 }
 
-._addStripRow_o1lku_76 ._urlField_o1lku_126 {
+._addStripRow_19jmf_67 ._urlField_19jmf_117 {
   min-height: 32px;
   flex: 1 1 auto;
   gap: 0;
 }
 
-._addStripRow_o1lku_76 ._urlInput_o1lku_132 {
+._addStripRow_19jmf_67 ._urlInput_19jmf_123 {
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -1502,18 +1990,18 @@ body {
   box-sizing: border-box;
 }
 
-._addStripRow_o1lku_76 ._urlField_o1lku_126:has(._urlAdd_o1lku_140) ._urlInput_o1lku_132 {
+._addStripRow_19jmf_67 ._urlField_19jmf_117:has(._urlAdd_19jmf_131) ._urlInput_19jmf_123 {
   padding-right: 3.25rem;
 }
 
-._addStripRow_o1lku_76 ._urlAdd_o1lku_140 {
+._addStripRow_19jmf_67 ._urlAdd_19jmf_131 {
   position: absolute;
   right: 4px;
   top: 50%;
   transform: translateY(-50%);
 }
 
-._dropZone_o1lku_90 {
+._dropZone_19jmf_81 {
   appearance: none;
   width: 100%;
   box-sizing: border-box;
@@ -1531,12 +2019,12 @@ body {
   justify-content: center;
 }
 
-._dropZone_o1lku_90:hover {
+._dropZone_19jmf_81:hover {
   border-width: 2px;
   border-color: var(--minerva-ink);
 }
 
-._windowDrop_o1lku_174 {
+._windowDrop_19jmf_165 {
   position: fixed;
   inset: 0;
   z-index: 10000;
@@ -1552,12 +2040,12 @@ body {
   background: color-mix(in srgb, var(--minerva-paper, #000) 72%, transparent);
 }
 
-._dropZoneTitle_o1lku_100 {
+._dropZoneTitle_19jmf_91 {
   font-size: var(--minerva-size);
   color: var(--minerva-ink);
 }
 
-._orDivider_o1lku_106 {
+._orDivider_19jmf_97 {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1565,19 +2053,19 @@ body {
   font-size: var(--minerva-size-note);
 }
 
-._orDivider_o1lku_106::before,
-._orDivider_o1lku_106::after {
+._orDivider_19jmf_97::before,
+._orDivider_19jmf_97::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--minerva-edge);
 }
 
-._orDivider_o1lku_106 span {
+._orDivider_19jmf_97 span {
   flex-shrink: 0;
 }
 
-._urlRow_o1lku_117 {
+._urlRow_19jmf_108 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1586,7 +2074,7 @@ body {
   min-width: 0;
 }
 
-._urlField_o1lku_126 {
+._urlField_19jmf_117 {
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -1595,11 +2083,11 @@ body {
   gap: 8px;
 }
 
-._urlRow_o1lku_117 ._importError_o1lku_233 {
+._urlRow_19jmf_108 ._importError_19jmf_224 {
   flex: 1 1 100%;
 }
 
-._urlInput_o1lku_132 {
+._urlInput_19jmf_123 {
   flex: 1;
   min-width: 120px;
   min-height: 2.75rem;
@@ -1608,21 +2096,21 @@ body {
   font-size: var(--minerva-size);
 }
 
-._fieldLabel_o1lku_246 {
+._fieldLabel_19jmf_237 {
   font-size: var(--minerva-size-note);
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--minerva-quiet);
 }
 
-._importError_o1lku_233 {
+._importError_19jmf_224 {
   font-size: var(--minerva-size-note);
   line-height: 1.4;
   color: var(--minerva-ink);
   font-style: italic;
 }
 
-._typeOverlay_o1lku_260 {
+._typeOverlay_19jmf_251 {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -1634,13 +2122,13 @@ body {
   pointer-events: all;
 }
 
-._typeOverlayBackdrop_o1lku_272 {
+._typeOverlayBackdrop_19jmf_263 {
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--minerva-paper, #111) 88%, transparent);
 }
 
-._typeOverlayCard_o1lku_278 {
+._typeOverlayCard_19jmf_269 {
   position: relative;
   z-index: 1;
   margin: 0;
@@ -1654,7 +2142,7 @@ body {
   overflow: auto;
 }
 
-._typeOverlayFields_o1lku_292 {
+._typeOverlayFields_19jmf_283 {
   margin: 0;
   padding: 0;
   border: 0;
@@ -1664,7 +2152,7 @@ body {
   gap: 10px;
 }
 
-._typeOverlayFile_o1lku_302 {
+._typeOverlayFile_19jmf_293 {
   min-width: 0;
   font-size: var(--minerva-size-note);
   color: var(--minerva-quiet);
@@ -1673,7 +2161,7 @@ body {
   white-space: nowrap;
 }
 
-._typeRow_o1lku_311 {
+._typeRow_19jmf_302 {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -1681,30 +2169,30 @@ body {
   min-width: 0;
 }
 
-._typeChipActive_o1lku_319 {
+._typeChipActive_19jmf_310 {
   background: var(--minerva-wash);
 }
 
-._typeChipSuggested_o1lku_323 {
+._typeChipSuggested_19jmf_314 {
   box-shadow: inset 0 -2px 0 var(--minerva-blue);
   color: var(--minerva-ink);
 }
 
-._typeChipMuted_o1lku_328 {
+._typeChipMuted_19jmf_319 {
   color: var(--minerva-ink);
   background: color-mix(in srgb, var(--minerva-ink) 5%, transparent);
 }
 
-._typeChipActive_o1lku_319._typeChipMuted_o1lku_328 {
+._typeChipActive_19jmf_310._typeChipMuted_19jmf_319 {
   background: var(--minerva-wash);
 }
 
-._typeChipMuted_o1lku_328:hover,
-._typeChipMuted_o1lku_328:focus-visible {
+._typeChipMuted_19jmf_319:hover,
+._typeChipMuted_19jmf_319:focus-visible {
   background: var(--minerva-wash);
 }
 
-._typeFooter_o1lku_342 {
+._typeFooter_19jmf_333 {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1713,14 +2201,14 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._typeImport_o1lku_351 {
+._typeImport_19jmf_342 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   color: var(--minerva-blue);
 }
 
-._typeSection_o1lku_358 {
+._typeSection_19jmf_349 {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1728,7 +2216,7 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._imageCard_o1lku_366 {
+._imageCard_19jmf_357 {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1740,17 +2228,16 @@ body {
   min-width: 0;
 }
 
-._fileAccessOverlay_o1lku_378 {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+/* A file to allow or locate: the whole row, its name then its actions
+   (filling the row's padding too). */
+._fileAccessRow_19jmf_371 {
   display: flex;
-  flex-direction: column;
+  grid-column: 1 / -1;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  padding: 12px;
-  text-align: center;
+  min-height: 34px;
+  margin: -2px -6px -2px 0;
+  padding: 0 8px;
   background: color-mix(
     in srgb,
     var(--minerva-danger-surface) 88%,
@@ -1759,23 +2246,25 @@ body {
   border: 1px solid var(--minerva-danger-border);
 }
 
-._fileAccessName_o1lku_397 {
-  max-width: 100%;
+._fileAccessName_19jmf_387 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--minerva-danger);
   font-size: var(--minerva-size);
-  line-height: 1.3;
-  word-break: break-word;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._fileAccessAction_19jmf_397 {
   color: var(--minerva-danger);
 }
 
-._fileAccessAction_o1lku_405 {
-  color: var(--minerva-danger);
-}
-
-._fileAccessAction_o1lku_405:hover:not(:disabled) {
+._fileAccessAction_19jmf_397:hover:not(:disabled) {
   background: var(--minerva-danger-wash);
 }
 
-._pointBackdrop_o1lku_413 {
+._pointBackdrop_19jmf_405 {
   position: fixed;
   inset: 0;
   z-index: 9998;
@@ -1786,7 +2275,7 @@ body {
   cursor: default;
 }
 
-._pointPopup_o1lku_424 {
+._pointPopup_19jmf_416 {
   position: fixed;
   z-index: 9999;
   width: 320px;
@@ -1794,7 +2283,7 @@ body {
   background: var(--minerva-paper);
 }
 
-._imageCardHeader_o1lku_432 {
+._imageCardHeader_19jmf_424 {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -1802,7 +2291,7 @@ body {
   padding: 10px 12px;
 }
 
-._imageCardText_o1lku_440 {
+._imageCardText_19jmf_432 {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1810,7 +2299,7 @@ body {
   flex: 1;
 }
 
-._imageCardTitle_o1lku_448 {
+._imageCardTitle_19jmf_440 {
   font-size: inherit;
   font-weight: 400;
   line-height: 1.3;
@@ -1818,13 +2307,13 @@ body {
   color: var(--minerva-ink);
 }
 
-._imageCardMeta_o1lku_456 {
+._imageCardMeta_19jmf_448 {
   font-size: var(--minerva-size-note);
   line-height: 1.45;
   color: var(--minerva-quiet);
 }
 
-._imageCardActions_o1lku_462 {
+._imageCardActions_19jmf_454 {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
@@ -1833,24 +2322,24 @@ body {
   gap: 2px;
 }
 
-._imageCardTextCompact_o1lku_471 {
-  flex: 1;
-  min-width: 0;
+._imageCardTextCompact_19jmf_463 {
+  grid-row: 1;
+  grid-column: 2;
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
   white-space: nowrap;
 }
 
-._imageCardTitleCompact_o1lku_480 {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* An image's name (ScrollName: "…" at rest, its pencil and slide on hover). */
+._imageCardTitleCompact_19jmf_474 {
+  height: 100%;
   color: var(--minerva-ink);
 }
 
 /* Images as lines, not cards. */
-._stackLines_o1lku_488 {
+._stackLines_19jmf_480 {
   gap: 0;
   padding: 0;
 }
@@ -1861,7 +2350,7 @@ body {
  * hover or focus but keep their room (nothing shifts, and nothing lands
  * under the pointer). The body goes underneath.
  */
-._imageCardRow_o1lku_499 {
+._imageCardRow_19jmf_491 {
   display: grid;
   /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
   grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto auto;
@@ -1873,56 +2362,23 @@ body {
   overflow: visible;
 }
 
-._imageCardRow_o1lku_499 > ._imageCardHeader_o1lku_432 {
+._imageCardRow_19jmf_491 > ._imageCardHeader_19jmf_424 {
   display: contents;
 }
 
-._imageCardRow_o1lku_499 ._imageCardTextCompact_o1lku_471 {
-  grid-row: 1;
-  grid-column: 2;
-  align-items: center;
-  height: 22px;
-}
-
-._imageCardRow_o1lku_499 ._imageCardActions_o1lku_462 {
+._imageCardRow_19jmf_491 ._imageCardActions_19jmf_454 {
   grid-row: 1;
   grid-column: 5;
   height: 22px;
 }
 
-._imageCardRow_o1lku_499:not(:hover, :focus-within)
-  ._imageCardActions_o1lku_462:not(:has([aria-pressed="true"])) {
+._imageCardRow_19jmf_491:not(:hover, :focus-within)
+  ._imageCardActions_19jmf_454:not(:has([aria-pressed="true"])) {
   opacity: 0;
   pointer-events: none;
 }
 
-/* A file to allow or locate: one line across the row, inside it. */
-._imageCardRow_o1lku_499:has(> ._fileAccessOverlay_o1lku_378) {
-  min-height: 34px;
-  overflow: hidden;
-}
-
-._imageCardRow_o1lku_499 ._fileAccessOverlay_o1lku_378 {
-  flex-direction: row;
-  justify-content: flex-start;
-  padding: 0 8px;
-}
-
-._imageCardRow_o1lku_499 ._fileAccessName_o1lku_397 {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: left;
-}
-
-/* Double-click an image's name to rename it. */
-._imageCardTextCompact_o1lku_471 ._imageCardTitleCompact_o1lku_480 {
-  cursor: text;
-}
-
-._imageCardRename_o1lku_560 {
+._imageCardRename_19jmf_519 {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -2167,430 +2623,7 @@ body {
 ._name_1qjry_213:disabled {
   cursor: default;
 }
-._bare_86pyy_1 {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font: inherit;
-  cursor: pointer;
-}
-
-._bare_86pyy_1:hover:not(:disabled) {
-  color: var(--minerva-ink);
-}
-
-/* Section headers: chevron and label fold the section; actions at the end. */
-._head_86pyy_20 {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  height: 24px;
-}
-
-._head_86pyy_20 h2 {
-  margin-right: auto;
-}
-
-._fold_86pyy_32 {
-  gap: 6px;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
-._fold_86pyy_32 svg {
-  width: 10px;
-  height: 10px;
-}
-
-._count_86pyy_43 {
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-/* Channel groups: the dock's growing half; the list scrolls inside it. */
-._groups_86pyy_50 {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  min-height: 0;
-  margin-top: 8px;
-}
-
-/*
- * One grid for every group line, so the names share a column as wide as the
- * longest (up to a cap) and every chip line starts at the same x.
- */
-._list_86pyy_62 {
-  display: grid;
-  flex: 0 1 auto;
-  /* 36px indent + 6px gap, as image lines (Upload.module.css). */
-  grid-template-columns: 36px fit-content(130px) minmax(0, 1fr) auto;
-  align-content: start;
-  column-gap: 6px;
-  min-height: 0;
-  margin: 2px calc(-1 * var(--minerva-inset)) -8px;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
-
-._group_86pyy_50 {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: start;
-  padding: 2px 0;
-  border-top: 1px solid var(--minerva-edge);
-}
-
-._group_86pyy_50:not(._active_86pyy_85):hover {
-  background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
-}
-
-._active_86pyy_85 {
-  background: var(--minerva-wash);
-  box-shadow: inset 2px 0 0 var(--minerva-blue);
-}
-
-._group_86pyy_50._over_86pyy_94 {
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  box-shadow: inset 0 0 0 1px var(--minerva-blue);
-}
-
-/* Under the Images header while a group's "+" is on: the tiles add to it. */
-._addingBar_86pyy_100 {
-  display: flex;
-  position: sticky;
-  top: 24px;
-  z-index: 2;
-  align-items: center;
-  gap: 8px;
-  /* Text starts where image and group names do (36px column + 6px gap). */
-  padding: 4px var(--minerva-inset) 4px 42px;
-  background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
-  color: var(--minerva-ink);
-  font-size: 12px;
-}
-
-._addingBar_86pyy_100 > span {
-  flex: 1;
-  min-width: 0;
-}
-
-._done_86pyy_119 {
-  padding: 0 6px;
-  height: 22px;
-  color: var(--minerva-ink);
-  font-size: 12px;
-  text-decoration: underline;
-}
-
-/*
- * The line's first column indents it under the section title; the expand /
- * collapse chevron sits at its end, under the title's text.
- */
-._disclose_86pyy_131 {
-  justify-self: end;
-  width: 12px;
-}
-
-._disclose_86pyy_131 svg {
-  width: 10px;
-  height: 10px;
-}
-
-._name_86pyy_141 {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--minerva-ink);
-  font-size: 13px;
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._active_86pyy_85 ._name_86pyy_141 {
-  font-weight: 600;
-  cursor: text;
-}
-
-._rename_86pyy_157 {
-  min-width: 0;
-  height: 22px;
-  margin-left: -7px;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-._acts_86pyy_171 {
-  display: flex;
-  align-items: center;
-  height: 22px;
-  padding-right: 6px;
-}
-
-/* The "⋯" menu and trash: active line, hover or focus only. */
-._group_86pyy_50:not(._active_86pyy_85, :hover, :focus-within) ._idle_86pyy_179:not(._held_86pyy_179) {
-  opacity: 0;
-}
-
-._moreWrap_86pyy_183 {
-  display: inline-flex;
-}
-
-._groupMenu_86pyy_187 {
-  min-width: 10rem;
-}
-
-/*
- * An opened group: a line per channel under the name, from the names' column
- * to the end, its chip as the label beside its histogram and color.
- */
-._chLines_86pyy_195 {
-  display: grid;
-  grid-column: 2 / -1;
-  grid-template-columns: max-content minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 2px 8px;
-  padding: 0 8px 4px 0;
-}
-
-/* Each line spans the grid above and passes its columns on (subgrid; see
-   ChannelRow's compact look). */
-._chLine_86pyy_195 {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-}
-
-/* A line with no histogram (H&E): just its chip. */
-._chLabel_86pyy_214 {
-  grid-column: 1;
-}
-
-/* A chip that renames: its pencil shows on hover or focus. */
-._renameHost_86pyy_219 {
-  position: relative;
-}
-
-._renameHost_86pyy_219:not(:hover, :focus-within) ._pencil_86pyy_223 {
-  opacity: 0;
-}
-
-/* While it shows, the name makes room for it (ending in "…" if need be). */
-._renameHost_86pyy_219:is(:hover, :focus-within) button[aria-pressed] {
-  padding-right: 16px;
-}
-
-/* Chained to beat the chip's own trailing-slot size. */
-._renameHost_86pyy_219 ._pencil_86pyy_223 {
-  width: 16px;
-  opacity: 0.85;
-}
-
-._renameHost_86pyy_219 ._pencil_86pyy_223:hover {
-  opacity: 1;
-}
-
-._renameHost_86pyy_219 ._pencil_86pyy_223 svg {
-  width: 11px;
-  height: 11px;
-}
-
-/* The rename box, over the chip and on along its line (width set inline). */
-._chipRename_86pyy_248 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  box-sizing: border-box;
-  width: 12rem;
-  height: 22px;
-  padding: 0 4px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-._chLines_86pyy_195 [draggable] {
-  cursor: grab;
-}
-
-/* An image's channels drawn in their own style, under its tiles. */
-._imageLines_86pyy_271 {
-  padding: 0 0 4px;
-}
-
-._chEmpty_86pyy_275 {
-  grid-column: 1 / -1;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  line-height: 22px;
-}
-
-._chImage_86pyy_282 {
-  grid-column: 1 / -1;
-  overflow: hidden;
-  color: var(--minerva-quiet);
-  font-size: 11px;
-  line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._chImage_86pyy_282:not(:first-child) {
-  margin-top: 4px;
-}
-
-/* Add channels, on the name line of an opened group. */
-._openTools_86pyy_297 {
-  display: flex;
-  grid-column: 3;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-  height: 22px;
-}
-
-/* Chip lines (clamped by ClampedChips). */
-._line_86pyy_307 > div,
-._imageBody_86pyy_308 > div {
-  cursor: grab;
-}
-
-/* In no group. */
-._imageBody_86pyy_308 > ._unused_86pyy_313 > div {
-  border-style: dashed;
-}
-
-/* Between a closed group line's images. */
-._sepRule_86pyy_318 {
-  align-self: center;
-  width: 1px;
-  height: 14px;
-  margin: 0 3px;
-  background: var(--minerva-edge);
-}
-
-._add_86pyy_100 {
-  box-sizing: border-box;
-  width: 22px;
-  border: 1px dashed var(--minerva-edge);
-}
-
-._add_86pyy_100[aria-pressed="true"] {
-  border-style: solid;
-  border-color: var(--minerva-blue);
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  color: var(--minerva-ink);
-}
-
-._add_86pyy_100:hover,
-._add_86pyy_100[aria-pressed="true"] {
-  border-color: var(--minerva-ink);
-  color: var(--minerva-ink);
-}
-
-/* Images: the body's half; its header stays put while the cards scroll. */
-._imagesHead_86pyy_346 {
-  position: sticky;
-  top: 0;
-  /* Above rows scrolled under it (their actions and file overlay stack). */
-  z-index: 3;
-  height: auto;
-  padding: 8px var(--minerva-inset) 0;
-  background: var(--minerva-paper);
-}
-
-/* An image line's eye: after the search, before the hover actions. */
-._imageEyeCell_86pyy_357 {
-  display: flex;
-  grid-row: 1;
-  grid-column: 4;
-}
-
-/* An image line's chips: under the name, to the line's end. */
-._imageBody_86pyy_308 {
-  grid-row: 2;
-  grid-column: 2 / -1;
-  min-height: 22px;
-}
-
-/* An image's channels: even tiles on their own line under the name. */
-._imageBody_86pyy_308._tiles_86pyy_371 {
-  display: grid;
-  /* As many chip-wide columns as fit (ChannelChip's one width). */
-  grid-template-columns: repeat(auto-fill, 60px);
-  margin: 2px 0 4px;
-  font-size: 11px;
-}
-
-._noMatch_86pyy_379 {
-  grid-column: 1 / -1;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  line-height: 22px;
-}
-
-/* An image's channel search, beside its name. */
-._imageSearchCell_86pyy_387 {
-  display: flex;
-  grid-row: 1;
-  grid-column: 3;
-  min-width: 0;
-}
-
-/* A one-channel image's chip: on its name line, in the search's cell. */
-._imageBody_86pyy_308._imageBodyInline_86pyy_395 {
-  grid-row: 1;
-  grid-column: 3;
-  margin: 0;
-}
-
-/* The channel editor's "Fit" and color lock. */
-._textAction_86pyy_402 {
-  height: 22px;
-  padding: 0 4px;
-  font-size: 12px;
-}
-
-._textAction_86pyy_402:disabled {
-  cursor: default;
-}
-
-._lock_86pyy_412 {
-  width: 22px;
-}
-
-._lock_86pyy_412 svg {
-  width: 12px;
-  height: 12px;
-}
-
-._lock_86pyy_412[aria-pressed="true"] {
-  color: var(--minerva-ink);
-}
-._eye_1kipi_1 {
+._eye_16wgf_1 {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -2605,96 +2638,18 @@ body {
   cursor: pointer;
 }
 
-._eye_1kipi_1:hover,
-._eye_1kipi_1[aria-expanded="true"] {
+._eye_16wgf_1:hover {
   background: var(--minerva-wash);
 }
 
-._off_1kipi_21 {
+._off_16wgf_20 {
   color: var(--minerva-quiet);
 }
 
-._pct_1kipi_25 {
+._pct_16wgf_24 {
   color: var(--minerva-quiet);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-}
-
-._pop_1kipi_31 {
-  position: fixed;
-  z-index: 1000;
-  box-sizing: border-box;
-  padding: 8px 10px 10px;
-  border: 1px solid var(--minerva-edge);
-  background: var(--minerva-paper);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
-  color: var(--minerva-ink);
-  font-size: 12px;
-}
-
-._row_1kipi_43 {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  row-gap: 6px;
-  align-items: center;
-  color: var(--minerva-quiet);
-}
-
-._value_1kipi_51 {
-  color: var(--minerva-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-/* A plain track filled to the value, with a square thumb. */
-._slider_1kipi_57 {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 14px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  appearance: none;
-}
-
-._slider_1kipi_57::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(
-    to right,
-    var(--minerva-ink) var(--pct),
-    color-mix(in srgb, var(--minerva-ink) 18%, transparent) var(--pct)
-  );
-}
-
-._slider_1kipi_57::-moz-range-track {
-  height: 4px;
-  background: color-mix(in srgb, var(--minerva-ink) 18%, transparent);
-}
-
-._slider_1kipi_57::-moz-range-progress {
-  height: 4px;
-  background: var(--minerva-ink);
-}
-
-._slider_1kipi_57::-webkit-slider-thumb {
-  width: 12px;
-  height: 12px;
-  margin-top: -4px;
-  border: 0;
-  background: var(--minerva-ink);
-  appearance: none;
-}
-
-._slider_1kipi_57::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border: 0;
-  border-radius: 0;
-  background: var(--minerva-ink);
-}
-
-._slider_1kipi_57:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
 }
 ._clusterFieldset_18uri_1 {
   display: contents;
@@ -3506,7 +3461,7 @@ button._exportChoice_doy1a_9 {
   padding: 6px 10px;
   gap: 8px;
 }
-._panel_ex885_1 {
+._panel_zzj06_1 {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -3517,53 +3472,47 @@ button._exportChoice_doy1a_9 {
   font-size: var(--minerva-size);
 }
 
-._title_ex885_12 {
+._title_zzj06_12 {
   margin-bottom: 15px;
   color: var(--minerva-ink);
   font-size: inherit;
   font-weight: 400;
 }
 
-._field_ex885_19 {
+._field_zzj06_19 {
   margin-bottom: 15px;
 }
 
-._label_ex885_23 {
+._label_zzj06_23 {
   color: var(--minerva-quiet);
   font-size: var(--minerva-size-note);
   margin-bottom: 5px;
   display: block;
 }
 
-._numberInput_ex885_30 {
+._numberInput_zzj06_30 {
   width: 80px;
   padding: 5px 8px;
 }
 
-._textarea_ex885_35 {
+._textarea_zzj06_35 {
   width: 100%;
   min-height: 80px;
   padding: 10px;
   resize: vertical;
 }
 
-._textInput_ex885_42 {
+._textInput_zzj06_42 {
   width: 100%;
   padding: 8px;
   margin-bottom: 15px;
 }
 
-._actions_ex885_48 {
+._actions_zzj06_48 {
   margin-top: 15px;
   display: flex;
   gap: 8px;
   justify-content: flex-end;
-}
-
-._hint_ex885_55 {
-  margin-top: 10px;
-  font-size: var(--minerva-size-note);
-  color: var(--minerva-quiet);
 }
 ._container_1gwwf_1 {
   position: relative;
@@ -6222,25 +6171,25 @@ body[data-color-mode*='light'] {
     width: auto;
   }
 }
-._imageExporter_s6bvo_1 {
+._imageExporter_1fvem_1 {
   height: 100%;
   display: grid;
   grid-template-rows: 1fr auto 1fr;
   grid-template-columns: 1fr minmax(300px, 420px) 1fr;
 }
 
-._imageExporter_s6bvo_1 > div {
+._imageExporter_1fvem_1 > div {
   grid-row: 2;
   grid-column: 2;
 }
 
-._exportStatus_s6bvo_13 {
+._exportStatus_1fvem_13 {
   display: flex;
   flex-direction: column;
   gap: 0.25em;
 }
 
-._dismissButton_s6bvo_19 {
+._dismissButton_1fvem_19 {
   align-self: center;
   padding: 0.4em 0.8em;
   border: 1px solid var(--minerva-edge);
@@ -6250,18 +6199,18 @@ body[data-color-mode*='light'] {
   font: inherit;
 }
 
-._dismissButton_s6bvo_19:hover {
+._dismissButton_1fvem_19:hover {
   background: var(--minerva-wash);
 }
 
-._progressBar_s6bvo_33 {
+._progressBar_1fvem_33 {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.5em;
   align-items: center;
 }
 
-._progressBar_s6bvo_33 > div:first-child {
+._progressBar_1fvem_33 > div:first-child {
   box-sizing: border-box;
   height: 1.25em;
   border: 1px solid var(--minerva-edge);
@@ -6269,26 +6218,26 @@ body[data-color-mode*='light'] {
   overflow: hidden;
 }
 
-._progressBar_s6bvo_33 > div:first-child > div {
+._progressBar_1fvem_33 > div:first-child > div {
   height: 100%;
   width: calc(var(--progress-ratio, 0) * 100%);
   background-color: var(--minerva-ink);
 }
 
-._progressBar_s6bvo_33 > div:last-child {
+._progressBar_1fvem_33 > div:last-child {
   padding: 0.25em;
   font-family: inherit;
   white-space: nowrap;
 }
 
-._etaLine_s6bvo_60 {
+._etaLine_1fvem_60 {
   font-family: inherit;
   font-size: 0.9em;
   text-align: center;
   color: var(--minerva-quiet);
 }
 
-._exportMessage_s6bvo_67 {
+._exportMessage_1fvem_67 {
   grid-row: 2;
   grid-column: 2;
   padding: 0.5em 0.75em;
@@ -6296,23 +6245,7 @@ body[data-color-mode*='light'] {
   text-align: center;
 }
 
-._exportHint_s6bvo_75 {
-  margin-top: 0.35em;
-  font-size: 0.9em;
-  color: var(--minerva-quiet);
-}
-
-._transferToggle_s6bvo_81 {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35em 0.75em;
-  font-size: 0.9em;
-  cursor: pointer;
-}
-
-._confirmActions_s6bvo_91 {
+._confirmActions_1fvem_75 {
   display: flex;
   gap: 0.5em;
   justify-content: center;
@@ -7970,7 +7903,7 @@ body[data-color-mode*='light'] {
   margin-top: -1px;
   cursor: row-resize;
 }
-._toolbar_1nh7k_1 {
+._toolbar_17nwv_1 {
   position: absolute;
   top: 10px;
   left: 50%;
@@ -7989,20 +7922,20 @@ body[data-color-mode*='light'] {
   transform: translateX(-50%);
 }
 
-._group_1nh7k_20 {
+._group_17nwv_20 {
   display: flex;
   align-items: center;
   gap: 2px;
   white-space: nowrap;
 }
 
-._group_1nh7k_20 + ._group_1nh7k_20 {
+._group_17nwv_20 + ._group_17nwv_20 {
   margin-left: 6px;
   padding-left: 6px;
   border-left: 1px solid var(--minerva-edge);
 }
 
-._field_1nh7k_33 {
+._field_17nwv_33 {
   display: inline-flex;
   align-items: center;
   gap: 1px;
@@ -8013,14 +7946,12 @@ body[data-color-mode*='light'] {
   user-select: none;
 }
 
-._prefix_1nh7k_44 {
+._prefix_17nwv_44 {
   margin-right: 4px;
   font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
-._input_1nh7k_51 {
+._input_17nwv_49 {
   box-sizing: border-box;
   width: 4rem;
   height: 26px;
@@ -8032,7 +7963,7 @@ body[data-color-mode*='light'] {
   line-height: 24px;
 }
 
-._inputWide_1nh7k_63 {
+._inputWide_17nwv_61 {
   width: 5.5rem;
 }
 ._layer_y32ny_1 {

@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DChKW4K1.js","./pako.esm-KbdoS3Oq.js","./lerc-Di6P8qAb.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Dm7BBe9s.js","./pako.esm-KbdoS3Oq.js","./lerc-DZupDax9.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -421,14 +421,14 @@ let __tla = (async () => {
   }
   var jsxRuntimeExports = jsxRuntime.exports;
   var useLayoutEffect$1 = typeof window !== "undefined" ? reactExports.useLayoutEffect : reactExports.useEffect;
-  function usePrevious(value2) {
+  function usePrevious(value) {
     const ref = reactExports.useRef({
-      value: value2,
+      value,
       prev: null
     });
     const current = ref.current.value;
-    if (value2 !== current) ref.current = {
-      value: value2,
+    if (value !== current) ref.current = {
+      value,
       prev: current
     };
     return ref.current.prev;
@@ -527,8 +527,8 @@ let __tla = (async () => {
   function hasObjectPrototype(o2) {
     return Object.prototype.toString.call(o2) === "[object Object]";
   }
-  function isPlainArray(value2) {
-    return Array.isArray(value2) && value2.length === Object.keys(value2).length;
+  function isPlainArray(value) {
+    return Array.isArray(value) && value.length === Object.keys(value).length;
   }
   function deepEqual$3(a2, b2, opts) {
     if (a2 === b2) return true;
@@ -566,11 +566,11 @@ let __tla = (async () => {
       rejectLoadPromise = reject;
     });
     controlledPromise.status = "pending";
-    controlledPromise.resolve = (value2) => {
+    controlledPromise.resolve = (value) => {
       controlledPromise.status = "resolved";
-      controlledPromise.value = value2;
-      resolveLoadPromise(value2);
-      onResolve == null ? void 0 : onResolve(value2);
+      controlledPromise.value = value;
+      resolveLoadPromise(value);
+      onResolve == null ? void 0 : onResolve(value);
     };
     controlledPromise.reject = (e2) => {
       controlledPromise.status = "rejected";
@@ -578,8 +578,8 @@ let __tla = (async () => {
     };
     return controlledPromise;
   }
-  function isPromise(value2) {
-    return Boolean(value2 && typeof value2 === "object" && typeof value2.then === "function");
+  function isPromise(value) {
+    return Boolean(value && typeof value === "object" && typeof value.then === "function");
   }
   function sanitizePathSegment(segment) {
     return segment.replace(/[\x00-\x1f\x7f]/g, "");
@@ -687,7 +687,7 @@ let __tla = (async () => {
         touch(entry);
         return entry.value;
       },
-      set(key2, value2) {
+      set(key2, value) {
         if (cache2.size >= max2 && oldest) {
           const toDelete = oldest;
           cache2.delete(toDelete.key);
@@ -699,12 +699,12 @@ let __tla = (async () => {
         }
         const existing = cache2.get(key2);
         if (existing) {
-          existing.value = value2;
+          existing.value = value;
           touch(existing);
         } else {
           const entry = {
             key: key2,
-            value: value2,
+            value,
             prev: newest
           };
           if (newest) newest.next = entry;
@@ -830,9 +830,9 @@ let __tla = (async () => {
         depth++;
         switch (segment[0]) {
           case 0: {
-            const value2 = path2.substring(segment[2], segment[3]);
+            const value = path2.substring(segment[2], segment[3]);
             if (caseSensitive) {
-              const existingNode = (_f = node2.static) == null ? void 0 : _f.get(value2);
+              const existingNode = (_f = node2.static) == null ? void 0 : _f.get(value);
               if (existingNode) nextNode = existingNode;
               else {
                 node2.static ?? (node2.static = /* @__PURE__ */ new Map());
@@ -840,10 +840,10 @@ let __tla = (async () => {
                 next2.parent = node2;
                 next2.depth = depth;
                 nextNode = next2;
-                node2.static.set(value2, next2);
+                node2.static.set(value, next2);
               }
             } else {
-              const name2 = value2.toLowerCase();
+              const name2 = value.toLowerCase();
               const existingNode = (_g2 = node2.staticInsensitive) == null ? void 0 : _g2.get(name2);
               if (existingNode) nextNode = existingNode;
               else {
@@ -1137,8 +1137,8 @@ let __tla = (async () => {
         if (nodePart.charCodeAt(preLength) === 123) {
           const sufLength = ((_f = node2.suffix) == null ? void 0 : _f.length) ?? 0;
           const name2 = nodePart.substring(preLength + 2, nodePart.length - sufLength - 1);
-          const value2 = part.substring(preLength, part.length - sufLength);
-          rawParams[name2] = decodeURIComponent(value2);
+          const value = part.substring(preLength, part.length - sufLength);
+          rawParams[name2] = decodeURIComponent(value);
         } else {
           const name2 = nodePart.substring(1);
           rawParams[name2] = decodeURIComponent(part);
@@ -1154,12 +1154,12 @@ let __tla = (async () => {
         const preLength = ((_g2 = node2.prefix) == null ? void 0 : _g2.length) ?? 0;
         const sufLength = ((_h2 = node2.suffix) == null ? void 0 : _h2.length) ?? 0;
         const name2 = nodePart.substring(preLength + 3, nodePart.length - sufLength - 1);
-        const value2 = node2.suffix || node2.prefix ? part.substring(preLength, part.length - sufLength) : part;
-        if (value2) rawParams[name2] = decodeURIComponent(value2);
+        const value = node2.suffix || node2.prefix ? part.substring(preLength, part.length - sufLength) : part;
+        if (value) rawParams[name2] = decodeURIComponent(value);
       } else if (node2.kind === 2) {
         const n2 = node2;
-        const value2 = path2.substring(currentPathIndex + (((_i2 = n2.prefix) == null ? void 0 : _i2.length) ?? 0), path2.length - (((_j = n2.suffix) == null ? void 0 : _j.length) ?? 0));
-        const splat = decodeURIComponent(value2);
+        const value = path2.substring(currentPathIndex + (((_i2 = n2.prefix) == null ? void 0 : _i2.length) ?? 0), path2.length - (((_j = n2.suffix) == null ? void 0 : _j.length) ?? 0));
+        const splat = decodeURIComponent(value);
         rawParams["*"] = splat;
         rawParams._splat = splat;
         break;
@@ -1443,9 +1443,9 @@ let __tla = (async () => {
   function trimPath(path2) {
     return trimPathRight(trimPathLeft(path2));
   }
-  function removeTrailingSlash(value2, basepath) {
-    if ((value2 == null ? void 0 : value2.endsWith("/")) && value2 !== "/" && value2 !== `${basepath}/`) return value2.slice(0, -1);
-    return value2;
+  function removeTrailingSlash(value, basepath) {
+    if ((value == null ? void 0 : value.endsWith("/")) && value !== "/" && value !== `${basepath}/`) return value.slice(0, -1);
+    return value;
   }
   function exactPathTest(pathName1, pathName2, basepath) {
     return removeTrailingSlash(pathName1, basepath) === removeTrailingSlash(pathName2, basepath);
@@ -1467,15 +1467,15 @@ let __tla = (async () => {
       while (baseSegments.length > 1 && last(baseSegments) === "") baseSegments.pop();
       const toSegments = to.split("/");
       for (let index2 = 0, length2 = toSegments.length; index2 < length2; index2++) {
-        const value2 = toSegments[index2];
-        if (value2 === "") {
+        const value = toSegments[index2];
+        if (value === "") {
           if (!index2) baseSegments = [
-            value2
+            value
           ];
-          else if (index2 === length2 - 1) baseSegments.push(value2);
-        } else if (value2 === "..") baseSegments.pop();
-        else if (value2 === ".") ;
-        else baseSegments.push(value2);
+          else if (index2 === length2 - 1) baseSegments.push(value);
+        } else if (value === "..") baseSegments.pop();
+        else if (value === ".") ;
+        else baseSegments.push(value);
       }
     }
     if (baseSegments.length > 1) {
@@ -1498,10 +1498,10 @@ let __tla = (async () => {
       const end = segment[5];
       const prefix2 = part.substring(0, segment[1]);
       const suffix = part.substring(segment[4], end);
-      const value2 = part.substring(segment[2], segment[3]);
-      if (kind === 1) joined += prefix2 || suffix ? `${prefix2}{$${value2}}${suffix}` : `$${value2}`;
+      const value = part.substring(segment[2], segment[3]);
+      if (kind === 1) joined += prefix2 || suffix ? `${prefix2}{$${value}}${suffix}` : `$${value}`;
       else if (kind === 2) joined += prefix2 || suffix ? `${prefix2}{$}${suffix}` : "$";
-      else joined += `${prefix2}{-$${value2}}${suffix}`;
+      else joined += `${prefix2}{-$${value}}${suffix}`;
     }
     joined = cleanPath(joined);
     const result = joined || "/";
@@ -1518,12 +1518,12 @@ let __tla = (async () => {
     return (encoded) => encoded.replace(regex2, (match) => charMap.get(match) ?? match);
   }
   function encodeParam(key2, params, decoder) {
-    const value2 = params[key2];
-    if (typeof value2 !== "string") return value2;
+    const value = params[key2];
+    if (typeof value !== "string") return value;
     if (key2 === "_splat") {
-      if (/^[a-zA-Z0-9\-._~!/]*$/.test(value2)) return value2;
-      return value2.split("/").map((segment) => encodePathParam(segment, decoder)).join("/");
-    } else return encodePathParam(value2, decoder);
+      if (/^[a-zA-Z0-9\-._~!/]*$/.test(value)) return value;
+      return value.split("/").map((segment) => encodePathParam(segment, decoder)).join("/");
+    } else return encodePathParam(value, decoder);
   }
   function interpolatePath({ path: path2, params, decoder, ...rest2 }) {
     let isMissingParams = false;
@@ -1564,8 +1564,8 @@ let __tla = (async () => {
           if (prefix2 || suffix) joined += "/" + prefix2 + suffix;
           continue;
         }
-        const value2 = encodeParam("_splat", params, decoder);
-        joined += "/" + prefix2 + value2 + suffix;
+        const value = encodeParam("_splat", params, decoder);
+        joined += "/" + prefix2 + value + suffix;
         continue;
       }
       if (kind === 1) {
@@ -1574,8 +1574,8 @@ let __tla = (async () => {
         usedParams[key2] = params[key2];
         const prefix2 = path2.substring(start, segment[1]);
         const suffix = path2.substring(segment[4], end);
-        const value2 = encodeParam(key2, params, decoder) ?? "undefined";
-        joined += "/" + prefix2 + value2 + suffix;
+        const value = encodeParam(key2, params, decoder) ?? "undefined";
+        joined += "/" + prefix2 + value + suffix;
         continue;
       }
       if (kind === 3) {
@@ -1585,8 +1585,8 @@ let __tla = (async () => {
         usedParams[key2] = valueRaw;
         const prefix2 = path2.substring(start, segment[1]);
         const suffix = path2.substring(segment[4], end);
-        const value2 = encodeParam(key2, params, decoder) ?? "";
-        joined += "/" + prefix2 + value2 + suffix;
+        const value = encodeParam(key2, params, decoder) ?? "";
+        joined += "/" + prefix2 + value + suffix;
         continue;
       }
     }
@@ -1597,8 +1597,8 @@ let __tla = (async () => {
       isMissingParams
     };
   }
-  function encodePathParam(value2, decoder) {
-    const encoded = encodeURIComponent(value2);
+  function encodePathParam(value, decoder) {
+    const encoded = encodeURIComponent(value);
     return (decoder == null ? void 0 : decoder(encoded)) ?? encoded;
   }
   function notFound(options = {}) {
@@ -1797,13 +1797,13 @@ let __tla = (async () => {
   function decode$1(str2) {
     const searchParams = new URLSearchParams(str2);
     const result = /* @__PURE__ */ Object.create(null);
-    for (const [key2, value2] of searchParams.entries()) {
+    for (const [key2, value] of searchParams.entries()) {
       const previousValue = result[key2];
-      if (previousValue == null) result[key2] = toValue(value2);
-      else if (Array.isArray(previousValue)) previousValue.push(toValue(value2));
+      if (previousValue == null) result[key2] = toValue(value);
+      else if (Array.isArray(previousValue)) previousValue.push(toValue(value));
       else result[key2] = [
         previousValue,
-        toValue(value2)
+        toValue(value)
       ];
     }
     return result;
@@ -1815,9 +1815,9 @@ let __tla = (async () => {
       if (searchStr[0] === "?") searchStr = searchStr.substring(1);
       const query = decode$1(searchStr);
       for (const key2 in query) {
-        const value2 = query[key2];
-        if (typeof value2 === "string") try {
-          query[key2] = parser2(value2);
+        const value = query[key2];
+        if (typeof value === "string") try {
+          query[key2] = parser2(value);
         } catch (_err) {
         }
       }
@@ -4343,8 +4343,8 @@ let __tla = (async () => {
   }
   var routerContext = reactExports.createContext(null);
   function useRouter(opts) {
-    const value2 = reactExports.useContext(routerContext);
-    return value2;
+    const value = reactExports.useContext(routerContext);
+    return value;
   }
   var matchContext = reactExports.createContext(void 0);
   var dummyMatchContext = reactExports.createContext(void 0);
@@ -4784,21 +4784,21 @@ let __tla = (async () => {
   }
   var objectIs$1 = "function" === typeof Object.is ? Object.is : is$2, useState = React$1.useState, useEffect$1 = React$1.useEffect, useLayoutEffect = React$1.useLayoutEffect, useDebugValue$1 = React$1.useDebugValue;
   function useSyncExternalStore$2(subscribe2, getSnapshot) {
-    var value2 = getSnapshot(), _useState = useState({
+    var value = getSnapshot(), _useState = useState({
       inst: {
-        value: value2,
+        value,
         getSnapshot
       }
     }), inst = _useState[0].inst, forceUpdate = _useState[1];
     useLayoutEffect(function() {
-      inst.value = value2;
+      inst.value = value;
       inst.getSnapshot = getSnapshot;
       checkIfSnapshotChanged(inst) && forceUpdate({
         inst
       });
     }, [
       subscribe2,
-      value2,
+      value,
       getSnapshot
     ]);
     useEffect$1(function() {
@@ -4813,8 +4813,8 @@ let __tla = (async () => {
     }, [
       subscribe2
     ]);
-    useDebugValue$1(value2);
-    return value2;
+    useDebugValue$1(value);
+    return value;
   }
   function checkIfSnapshotChanged(inst) {
     var latestGetSnapshot = inst.getSnapshot;
@@ -4883,15 +4883,15 @@ let __tla = (async () => {
       selector,
       isEqual2
     ]);
-    var value2 = useSyncExternalStore(subscribe2, instRef[0], instRef[1]);
+    var value = useSyncExternalStore(subscribe2, instRef[0], instRef[1]);
     useEffect(function() {
       inst.hasValue = true;
-      inst.value = value2;
+      inst.value = value;
     }, [
-      value2
+      value
     ]);
-    useDebugValue(value2);
-    return value2;
+    useDebugValue(value);
+    return value;
   };
   {
     withSelector.exports = withSelector_production;
@@ -12824,7 +12824,7 @@ let __tla = (async () => {
       invariant();
     }
     const resetKey = useStore$1(router.stores.loadedAt, (loadedAt) => loadedAt);
-    const match = useStore$1(matchStore, (value2) => value2);
+    const match = useStore$1(matchStore, (value) => value);
     return jsxRuntimeExports.jsx(MatchView, {
       router,
       matchId,
@@ -12933,7 +12933,7 @@ let __tla = (async () => {
     if (!matchStore) {
       invariant();
     }
-    const match = useStore$1(matchStore, (value2) => value2);
+    const match = useStore$1(matchStore, (value) => value);
     const routeId = match.routeId;
     const route = router.routesById[routeId];
     const key2 = reactExports.useMemo(() => {
@@ -13039,8 +13039,8 @@ let __tla = (async () => {
       mounted: false
     });
     const [isTransitioning, setIsTransitioning] = reactExports.useState(false);
-    const isLoading = useStore$1(router.stores.isLoading, (value2) => value2);
-    const hasPending = useStore$1(router.stores.hasPending, (value2) => value2);
+    const isLoading = useStore$1(router.stores.isLoading, (value) => value);
+    const hasPending = useStore$1(router.stores.hasPending, (value) => value);
     const previousIsLoading = usePrevious(isLoading);
     const isAnyPending = isLoading || isTransitioning || hasPending;
     const previousIsAnyPending = usePrevious(isAnyPending);
@@ -13227,6 +13227,24 @@ let __tla = (async () => {
   function useAuthorChannelNav() {
     return reactExports.useContext(AuthorChannelNavContext);
   }
+  const SvgPlus = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
+  }));
+  function PlusIcon({ title: title7, size = 14 }) {
+    return jsxRuntimeExports.jsx(SvgPlus, {
+      "aria-hidden": title7 ? void 0 : true,
+      "aria-label": title7,
+      width: size,
+      height: size
+    });
+  }
   const bar = "_bar_68zcf_7";
   const wordmark$1 = "_wordmark_68zcf_20";
   const wordmarkDisplay = "_wordmarkDisplay_68zcf_32";
@@ -13277,70 +13295,33 @@ let __tla = (async () => {
     spinnerSm,
     busyOverlay
   };
-  function channelNameMatchesQuery(name2, query) {
-    const qRaw = query.trim().toLowerCase();
-    if (qRaw.length === 0) return true;
-    const nRaw = name2.toLowerCase();
-    if (nRaw.includes(qRaw)) return true;
-    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
-    if (q2.length === 0) return true;
-    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
-    if (n2.includes(q2)) return true;
-    let i2 = 0;
-    for (let k2 = 0; k2 < n2.length; k2++) {
-      if (n2[k2] === q2[i2]) {
-        i2 += 1;
-        if (i2 === q2.length) return true;
-      }
-    }
-    return false;
+  function PanelIconButton({ children, variant = "header", active: active2, className: className2, type = "button", ...rest2 }) {
+    const base2 = variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
+    return jsxRuntimeExports.jsx("button", {
+      type,
+      "data-icon-button": "",
+      className: [
+        base2,
+        active2 ? minervaTheme.controlActive : null,
+        className2
+      ].filter(Boolean).join(" "),
+      ...rest2,
+      children
+    });
   }
-  function clampImageOpacity(value2) {
-    if (typeof value2 !== "number" || !Number.isFinite(value2)) return 1;
-    return Math.min(1, Math.max(0, value2));
+  function PanelActionButton({ children, active: active2, className: className2, type = "button", ...rest2 }) {
+    return jsxRuntimeExports.jsx("button", {
+      type,
+      className: [
+        minervaTheme.control,
+        minervaTheme.controlText,
+        active2 ? minervaTheme.controlActive : null,
+        className2
+      ].filter(Boolean).join(" "),
+      ...rest2,
+      children
+    });
   }
-  function opacityForImage(images, sourceImageId, preview) {
-    if (preview && sourceImageId && preview.imageId === sourceImageId) {
-      return clampImageOpacity(preview.opacity);
-    }
-    const image2 = sourceImageId ? images == null ? void 0 : images.find((im) => im.id === sourceImageId) : void 0;
-    return clampImageOpacity(image2 == null ? void 0 : image2.opacity);
-  }
-  function bitmapLayerOpacity(linear) {
-    return linear ** 2.2;
-  }
-  function imageFadeParameters(overlay, opacity) {
-    if (opacity >= 1) return {};
-    if (overlay) {
-      return {
-        parameters: {
-          blend: true,
-          blendColorOperation: "add",
-          blendAlphaOperation: "add",
-          blendColorSrcFactor: "src-alpha",
-          blendColorDstFactor: "one",
-          blendAlphaSrcFactor: "src-alpha",
-          blendAlphaDstFactor: "one"
-        }
-      };
-    }
-    return {
-      refinementStrategy: "no-overlap",
-      parameters: {
-        blend: true,
-        blendColorOperation: "add",
-        blendAlphaOperation: "add",
-        blendColorSrcFactor: "src-alpha",
-        blendColorDstFactor: "one-minus-src-alpha",
-        blendAlphaSrcFactor: "one",
-        blendAlphaDstFactor: "one-minus-src-alpha"
-      }
-    };
-  }
-  const search$3 = "_search_tnavs_1";
-  const styles$B = {
-    search: search$3
-  };
   var util;
   (function(util2) {
     util2.assertEqual = (_2) => {
@@ -13392,11 +13373,11 @@ let __tla = (async () => {
       return array.map((val) => typeof val === "string" ? `'${val}'` : val).join(separator);
     }
     util2.joinValues = joinValues;
-    util2.jsonStringifyReplacer = (_2, value2) => {
-      if (typeof value2 === "bigint") {
-        return value2.toString();
+    util2.jsonStringifyReplacer = (_2, value) => {
+      if (typeof value === "bigint") {
+        return value.toString();
       }
-      return value2;
+      return value;
     };
   })(util || (util = {}));
   var objectUtil;
@@ -13559,9 +13540,9 @@ let __tla = (async () => {
       processError(this);
       return fieldErrors;
     }
-    static assert(value2) {
-      if (!(value2 instanceof ZodError)) {
-        throw new Error(`Not a ZodError: ${value2}`);
+    static assert(value) {
+      if (!(value instanceof ZodError)) {
+        throw new Error(`Not a ZodError: ${value}`);
       }
     }
     toString() {
@@ -13764,10 +13745,10 @@ let __tla = (async () => {
       const syncPairs = [];
       for (const pair of pairs) {
         const key2 = await pair.key;
-        const value2 = await pair.value;
+        const value = await pair.value;
         syncPairs.push({
           key: key2,
-          value: value2
+          value
         });
       }
       return ParseStatus.mergeObjectSync(status, syncPairs);
@@ -13775,13 +13756,13 @@ let __tla = (async () => {
     static mergeObjectSync(status, pairs) {
       const finalObject = {};
       for (const pair of pairs) {
-        const { key: key2, value: value2 } = pair;
+        const { key: key2, value } = pair;
         if (key2.status === "aborted") return INVALID$1;
-        if (value2.status === "aborted") return INVALID$1;
+        if (value.status === "aborted") return INVALID$1;
         if (key2.status === "dirty") status.dirty();
-        if (value2.status === "dirty") status.dirty();
-        if (key2.value !== "__proto__" && (typeof value2.value !== "undefined" || pair.alwaysSet)) {
-          finalObject[key2.value] = value2.value;
+        if (value.status === "dirty") status.dirty();
+        if (key2.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
+          finalObject[key2.value] = value.value;
         }
       }
       return {
@@ -13793,13 +13774,13 @@ let __tla = (async () => {
   const INVALID$1 = Object.freeze({
     status: "aborted"
   });
-  const DIRTY = (value2) => ({
+  const DIRTY = (value) => ({
     status: "dirty",
-    value: value2
+    value
   });
-  const OK = (value2) => ({
+  const OK = (value) => ({
     status: "valid",
-    value: value2
+    value
   });
   const isAborted = (x2) => x2.status === "aborted";
   const isDirty = (x2) => x2.status === "dirty";
@@ -13813,10 +13794,10 @@ let __tla = (async () => {
     errorUtil2.toString = (message2) => typeof message2 === "string" ? message2 : message2 == null ? void 0 : message2.message;
   })(errorUtil || (errorUtil = {}));
   class ParseInputLazyPath {
-    constructor(parent2, value2, path2, key2) {
+    constructor(parent2, value, path2, key2) {
       this._cachedPath = [];
       this.parent = parent2;
-      this.data = value2;
+      this.data = value;
       this._path = path2;
       this._key = key2;
     }
@@ -14725,25 +14706,25 @@ let __tla = (async () => {
         ...errorUtil.errToObj(message2)
       });
     }
-    includes(value2, options) {
+    includes(value, options) {
       return this._addCheck({
         kind: "includes",
-        value: value2,
+        value,
         position: options == null ? void 0 : options.position,
         ...errorUtil.errToObj(options == null ? void 0 : options.message)
       });
     }
-    startsWith(value2, message2) {
+    startsWith(value, message2) {
       return this._addCheck({
         kind: "startsWith",
-        value: value2,
+        value,
         ...errorUtil.errToObj(message2)
       });
     }
-    endsWith(value2, message2) {
+    endsWith(value, message2) {
       return this._addCheck({
         kind: "endsWith",
-        value: value2,
+        value,
         ...errorUtil.errToObj(message2)
       });
     }
@@ -14978,26 +14959,26 @@ let __tla = (async () => {
         value: input2.data
       };
     }
-    gte(value2, message2) {
-      return this.setLimit("min", value2, true, errorUtil.toString(message2));
+    gte(value, message2) {
+      return this.setLimit("min", value, true, errorUtil.toString(message2));
     }
-    gt(value2, message2) {
-      return this.setLimit("min", value2, false, errorUtil.toString(message2));
+    gt(value, message2) {
+      return this.setLimit("min", value, false, errorUtil.toString(message2));
     }
-    lte(value2, message2) {
-      return this.setLimit("max", value2, true, errorUtil.toString(message2));
+    lte(value, message2) {
+      return this.setLimit("max", value, true, errorUtil.toString(message2));
     }
-    lt(value2, message2) {
-      return this.setLimit("max", value2, false, errorUtil.toString(message2));
+    lt(value, message2) {
+      return this.setLimit("max", value, false, errorUtil.toString(message2));
     }
-    setLimit(kind, value2, inclusive, message2) {
+    setLimit(kind, value, inclusive, message2) {
       return new ZodNumber({
         ...this._def,
         checks: [
           ...this._def.checks,
           {
             kind,
-            value: value2,
+            value,
             inclusive,
             message: errorUtil.toString(message2)
           }
@@ -15051,10 +15032,10 @@ let __tla = (async () => {
         message: errorUtil.toString(message2)
       });
     }
-    multipleOf(value2, message2) {
+    multipleOf(value, message2) {
       return this._addCheck({
         kind: "multipleOf",
-        value: value2,
+        value,
         message: errorUtil.toString(message2)
       });
     }
@@ -15196,26 +15177,26 @@ let __tla = (async () => {
       });
       return INVALID$1;
     }
-    gte(value2, message2) {
-      return this.setLimit("min", value2, true, errorUtil.toString(message2));
+    gte(value, message2) {
+      return this.setLimit("min", value, true, errorUtil.toString(message2));
     }
-    gt(value2, message2) {
-      return this.setLimit("min", value2, false, errorUtil.toString(message2));
+    gt(value, message2) {
+      return this.setLimit("min", value, false, errorUtil.toString(message2));
     }
-    lte(value2, message2) {
-      return this.setLimit("max", value2, true, errorUtil.toString(message2));
+    lte(value, message2) {
+      return this.setLimit("max", value, true, errorUtil.toString(message2));
     }
-    lt(value2, message2) {
-      return this.setLimit("max", value2, false, errorUtil.toString(message2));
+    lt(value, message2) {
+      return this.setLimit("max", value, false, errorUtil.toString(message2));
     }
-    setLimit(kind, value2, inclusive, message2) {
+    setLimit(kind, value, inclusive, message2) {
       return new ZodBigInt({
         ...this._def,
         checks: [
           ...this._def.checks,
           {
             kind,
-            value: value2,
+            value,
             inclusive,
             message: errorUtil.toString(message2)
           }
@@ -15263,10 +15244,10 @@ let __tla = (async () => {
         message: errorUtil.toString(message2)
       });
     }
-    multipleOf(value2, message2) {
+    multipleOf(value, message2) {
       return this._addCheck({
         kind: "multipleOf",
-        value: value2,
+        value,
         message: errorUtil.toString(message2)
       });
     }
@@ -15744,13 +15725,13 @@ let __tla = (async () => {
       const pairs = [];
       for (const key2 of shapeKeys) {
         const keyValidator = shape[key2];
-        const value2 = ctx.data[key2];
+        const value = ctx.data[key2];
         pairs.push({
           key: {
             status: "valid",
             value: key2
           },
-          value: keyValidator._parse(new ParseInputLazyPath(ctx, value2, ctx.path, key2)),
+          value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key2)),
           alwaysSet: key2 in ctx.data
         });
       }
@@ -15784,13 +15765,13 @@ let __tla = (async () => {
       } else {
         const catchall = this._def.catchall;
         for (const key2 of extraKeys) {
-          const value2 = ctx.data[key2];
+          const value = ctx.data[key2];
           pairs.push({
             key: {
               status: "valid",
               value: key2
             },
-            value: catchall._parse(new ParseInputLazyPath(ctx, value2, ctx.path, key2)),
+            value: catchall._parse(new ParseInputLazyPath(ctx, value, ctx.path, key2)),
             alwaysSet: key2 in ctx.data
           });
         }
@@ -15800,10 +15781,10 @@ let __tla = (async () => {
           const syncPairs = [];
           for (const pair of pairs) {
             const key2 = await pair.key;
-            const value2 = await pair.value;
+            const value = await pair.value;
             syncPairs.push({
               key: key2,
-              value: value2,
+              value,
               alwaysSet: pair.alwaysSet
             });
           }
@@ -16164,11 +16145,11 @@ let __tla = (async () => {
         if (!discriminatorValues.length) {
           throw new Error(`A discriminator value for key \`${discriminator}\` could not be extracted from all schema options`);
         }
-        for (const value2 of discriminatorValues) {
-          if (optionsMap.has(value2)) {
-            throw new Error(`Discriminator property ${String(discriminator)} has duplicate value ${String(value2)}`);
+        for (const value of discriminatorValues) {
+          if (optionsMap.has(value)) {
+            throw new Error(`Discriminator property ${String(discriminator)} has duplicate value ${String(value)}`);
           }
-          optionsMap.set(value2, type);
+          optionsMap.set(value, type);
         }
       }
       return new ZodDiscriminatedUnion({
@@ -16386,13 +16367,13 @@ let __tla = (async () => {
       const valueType = this._def.valueType;
       const pairs = [
         ...ctx.data.entries()
-      ].map(([key2, value2], index2) => {
+      ].map(([key2, value], index2) => {
         return {
           key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, [
             index2,
             "key"
           ])),
-          value: valueType._parse(new ParseInputLazyPath(ctx, value2, ctx.path, [
+          value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [
             index2,
             "value"
           ]))
@@ -16403,14 +16384,14 @@ let __tla = (async () => {
         return Promise.resolve().then(async () => {
           for (const pair of pairs) {
             const key2 = await pair.key;
-            const value2 = await pair.value;
-            if (key2.status === "aborted" || value2.status === "aborted") {
+            const value = await pair.value;
+            if (key2.status === "aborted" || value.status === "aborted") {
               return INVALID$1;
             }
-            if (key2.status === "dirty" || value2.status === "dirty") {
+            if (key2.status === "dirty" || value.status === "dirty") {
               status.dirty();
             }
-            finalMap.set(key2.value, value2.value);
+            finalMap.set(key2.value, value.value);
           }
           return {
             status: status.value,
@@ -16421,14 +16402,14 @@ let __tla = (async () => {
         const finalMap = /* @__PURE__ */ new Map();
         for (const pair of pairs) {
           const key2 = pair.key;
-          const value2 = pair.value;
-          if (key2.status === "aborted" || value2.status === "aborted") {
+          const value = pair.value;
+          if (key2.status === "aborted" || value.status === "aborted") {
             return INVALID$1;
           }
-          if (key2.status === "dirty" || value2.status === "dirty") {
+          if (key2.status === "dirty" || value.status === "dirty") {
             status.dirty();
           }
-          finalMap.set(key2.value, value2.value);
+          finalMap.set(key2.value, value.value);
         }
         return {
           status: status.value,
@@ -16580,9 +16561,9 @@ let __tla = (async () => {
       return this._def.value;
     }
   }
-  ZodLiteral.create = (value2, params) => {
+  ZodLiteral.create = (value, params) => {
     return new ZodLiteral({
-      value: value2,
+      value,
       typeName: ZodFirstPartyTypeKind.ZodLiteral,
       ...processCreateParams(params)
     });
@@ -17617,19 +17598,19 @@ let __tla = (async () => {
     color: "random",
     opacity: 1
   };
-  function withReseededRandomColors(value2) {
+  function withReseededRandomColors(value) {
     let colorSeed = 1 + Math.floor(Math.random() * 16777215);
-    if (colorSeed === value2.colorSeed) {
+    if (colorSeed === value.colorSeed) {
       colorSeed = colorSeed >= 16777215 ? 1 : colorSeed + 1;
     }
     return {
-      ...value2,
+      ...value,
       color: "random",
       colorSeed
     };
   }
-  function normalizeMaskVisualization(value2) {
-    const parsed = MaskVisualizationSchema.safeParse(value2);
+  function normalizeMaskVisualization(value) {
+    const parsed = MaskVisualizationSchema.safeParse(value);
     return parsed.success ? parsed.data : DEFAULT_MASK_VISUALIZATION;
   }
   const DEFAULT_VISIBLE_INTENSITY_CHANNELS = 5;
@@ -17855,13 +17836,13 @@ let __tla = (async () => {
     ];
   }
   function buildCompositedIntensityLayers(args) {
-    const { onLoader, activeGroup, channelGroups = [], stackVisibilities, groupRowVisibilities, hasVisibilityMap, requireColor = true } = args;
+    const { onLoader, activeGroup, channelGroups = [], stackVisibilities, groupRowVisibilities, requireColor = true } = args;
     const viewGroups = groupsOnView(activeGroup, channelGroups);
     const groupedIds = sourceIdsInAnyGroup(channelGroups);
     const rgbSource = isRgbDisplaySource(onLoader);
     if (rgbSource) {
       const intensity = onLoader.filter(isImageChannel);
-      const unitOn = intensity.every((sc2) => groupedIds.has(sc2.id) ? isDisplayedViaGroupRow(sc2.id, viewGroups, groupRowVisibilities) || isOwnStyleShown(stackVisibilities, sc2.id) : !hasVisibilityMap || isStackVisible(stackVisibilities, sc2.id));
+      const unitOn = intensity.every((sc2) => groupedIds.has(sc2.id) ? isDisplayedViaGroupRow(sc2.id, viewGroups, groupRowVisibilities) || isOwnStyleShown(stackVisibilities, sc2.id) : isStackVisible(stackVisibilities, sc2.id));
       if (!unitOn) return [];
       return intensity.map((sc2) => {
         let gc2 = null;
@@ -17879,7 +17860,7 @@ let __tla = (async () => {
       });
     }
     if (channelGroups.length === 0) {
-      const layers = hasVisibilityMap ? onLoader.filter((sc2) => isStackVisible(stackVisibilities, sc2.id)) : onLoader.slice(0, DEFAULT_VISIBLE_INTENSITY_CHANNELS);
+      const layers = onLoader.filter((sc2) => isStackVisible(stackVisibilities, sc2.id));
       return layers.filter((sc2) => !(requireColor && sc2.samples !== 3 && !sc2.color)).map((sc2) => ({
         sc: sc2,
         gc: null
@@ -17901,9 +17882,9 @@ let __tla = (async () => {
     }
     for (const sc2 of onLoader) {
       if (usedSourceIds.has(sc2.id)) continue;
-      const on2 = groupedIds.has(sc2.id) ? isOwnStyleShown(stackVisibilities, sc2.id) : hasVisibilityMap && isStackVisible(stackVisibilities, sc2.id);
+      const on2 = groupedIds.has(sc2.id) ? isOwnStyleShown(stackVisibilities, sc2.id) : isStackVisible(stackVisibilities, sc2.id);
       if (!on2) continue;
-      if (requireColor && !rgbSource && sc2.samples !== 3 && !sc2.color) continue;
+      if (requireColor && sc2.samples !== 3 && !sc2.color) continue;
       usedSourceIds.add(sc2.id);
       ordered.push({
         sc: sc2,
@@ -17919,12 +17900,14 @@ let __tla = (async () => {
       channelGroups: vis.channelGroups,
       stackVisibilities: vis.stackVisibilities,
       groupRowVisibilities: vis.groupRowVisibilities,
-      hasVisibilityMap: true,
       requireColor
     });
   }
   function vivIntensityCapExceeded(imageId, vis) {
     return compositedForImage(imageId, vis).length > MAX_VIV_INTENSITY_CHANNELS;
+  }
+  function paintedIntensityLayers(imageId, vis) {
+    return compositedForImage(imageId, vis, true).slice(0, MAX_VIV_INTENSITY_CHANNELS);
   }
   function isMaskSourceRendered(args) {
     const { sc: sc2, channelGroups = [], stackVisibilities, groupRowVisibilities } = args;
@@ -17947,7 +17930,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  function freshStackDefaults(sourceChannels2) {
+  function freshStackDefaults(sourceChannels2, hasGroups) {
     const out = {};
     let intensitySeen = 0;
     for (const sc2 of sourceChannels2) {
@@ -17956,7 +17939,7 @@ let __tla = (async () => {
         continue;
       }
       if (isImageChannel(sc2)) {
-        const show = intensitySeen < DEFAULT_VISIBLE_INTENSITY_CHANNELS;
+        const show = !hasGroups && intensitySeen < DEFAULT_VISIBLE_INTENSITY_CHANNELS;
         out[sc2.id] = show;
         if (show) intensitySeen++;
         continue;
@@ -17965,10 +17948,10 @@ let __tla = (async () => {
     }
     return out;
   }
-  function applyStackVisibilities(sourceChannels2, prev, transition) {
+  function applyStackVisibilities(sourceChannels2, prev, transition, hasGroups) {
     switch (transition.kind) {
       case "fresh":
-        return freshStackDefaults(sourceChannels2);
+        return freshStackDefaults(sourceChannels2, hasGroups);
       case "remove":
         return preservedStackVisibilities(sourceChannels2, prev);
       case "appendMask": {
@@ -17989,7 +17972,7 @@ let __tla = (async () => {
       }
       case "sync": {
         if (!sourceChannels2.some((sc2) => prev[sc2.id] !== void 0)) {
-          return freshStackDefaults(sourceChannels2);
+          return freshStackDefaults(sourceChannels2, hasGroups);
         }
         const out = preservedStackVisibilities(sourceChannels2, prev);
         for (const sc2 of sourceChannels2) {
@@ -18018,9 +18001,6 @@ let __tla = (async () => {
     }
     return out;
   }
-  function paintedIntensityLayers(imageId, vis) {
-    return compositedForImage(imageId, vis, true).slice(0, MAX_VIV_INTENSITY_CHANNELS);
-  }
   function visibilityKindForMap(map2) {
     return Object.keys(map2).length === 0 ? {
       kind: "fresh"
@@ -18030,7 +18010,7 @@ let __tla = (async () => {
   }
   function applyVisibilityTransition(sourceChannels2, channelGroups, stackVisibilities, groupRowVisibilities, transition, activeGroupId) {
     const useStored = transition.kind === "fresh" || transition.kind === "sync";
-    const channelVisibilities = applyStackVisibilities(sourceChannels2, stackVisibilities, useStored ? visibilityKindForMap(stackVisibilities) : transition);
+    const channelVisibilities = applyStackVisibilities(sourceChannels2, stackVisibilities, useStored ? visibilityKindForMap(stackVisibilities) : transition, channelGroups.length > 0);
     return {
       channelVisibilities,
       channelGroupRowVisibilities: applyGroupRowVisibilities(channelGroups, groupRowVisibilities, transition, activeGroupId)
@@ -18141,7 +18121,7 @@ let __tla = (async () => {
       color2.r ?? 0,
       color2.g ?? 0,
       color2.b ?? 0
-    ].map((value2) => value2.toString(16).padStart(2, "0")).join("");
+    ].map((value) => value.toString(16).padStart(2, "0")).join("");
   }
   function looksLikeImportDefaultSeedColor(color2) {
     return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex$1(color2));
@@ -18178,17 +18158,24 @@ let __tla = (async () => {
     }
     return rgbToHex$1(effectiveDisplayColor(channel, allChannels, groupRow));
   }
+  function hasOwnLimits(channel) {
+    const { lowerLimit: lo, upperLimit: hi2 } = channel;
+    return lo != null && hi2 != null && !looksLikeImportDefaultLimits(lo, hi2);
+  }
   function effectiveSourceLimits(channel) {
-    if (channel.gmmContrastLimits) {
-      return [
-        channel.gmmContrastLimits.lower,
-        channel.gmmContrastLimits.upper
-      ];
-    }
+    const { lowerLimit: lo, upperLimit: hi2, gmmContrastLimits: fit } = channel;
+    if (hasOwnLimits(channel)) return [
+      lo,
+      hi2
+    ];
+    if (fit) return [
+      fit.lower,
+      fit.upper
+    ];
     const [defLo, defHi] = defaultSourceContrastLimits(channel.sourceDataTypeId);
     return [
-      channel.lowerLimit ?? defLo,
-      channel.upperLimit ?? defHi
+      lo ?? defLo,
+      hi2 ?? defHi
     ];
   }
   function effectiveMaskVisualization(row2) {
@@ -18326,7 +18313,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "35a2e5ec2c9dffc861fb0e256600f120a6ed08c3",
+    "VITE_APP_GIT_SHA": "730f2925e20c879d30fd98a564ef84860962fb72",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -18564,15 +18551,15 @@ let __tla = (async () => {
     }
   };
   const config = globalThis.mathgl.config;
-  function formatValue(value2, { precision = config.precision } = {}) {
-    value2 = round$1(value2);
-    return `${parseFloat(value2.toPrecision(precision))}`;
+  function formatValue(value, { precision = config.precision } = {}) {
+    value = round$1(value);
+    return `${parseFloat(value.toPrecision(precision))}`;
   }
-  function isArray$4(value2) {
-    return Array.isArray(value2) || ArrayBuffer.isView(value2) && !(value2 instanceof DataView);
+  function isArray$4(value) {
+    return Array.isArray(value) || ArrayBuffer.isView(value) && !(value instanceof DataView);
   }
-  function clamp$3(value2, min2, max2) {
-    return map$3(value2, (value3) => Math.max(min2, Math.min(max2, value3)));
+  function clamp$3(value, min2, max2) {
+    return map$3(value, (value2) => Math.max(min2, Math.min(max2, value2)));
   }
   function lerp$6(a2, b2, t2) {
     if (isArray$4(a2)) {
@@ -18611,23 +18598,23 @@ let __tla = (async () => {
       config.EPSILON = oldEpsilon;
     }
   }
-  function round$1(value2) {
-    return Math.round(value2 / config.EPSILON) * config.EPSILON;
+  function round$1(value) {
+    return Math.round(value / config.EPSILON) * config.EPSILON;
   }
   function duplicateArray(array) {
     return array.clone ? array.clone() : new Array(array.length);
   }
-  function map$3(value2, func, result) {
-    if (isArray$4(value2)) {
-      const array = value2;
+  function map$3(value, func, result) {
+    if (isArray$4(value)) {
+      const array = value;
       result = result || duplicateArray(array);
       for (let i2 = 0; i2 < result.length && i2 < array.length; ++i2) {
-        const val = typeof value2 === "number" ? value2 : value2[i2];
+        const val = typeof value === "number" ? value : value[i2];
         result[i2] = func(val, i2, result);
       }
       return result;
     }
-    return func(value2);
+    return func(value);
   }
   class MathArray extends Array {
     clone() {
@@ -18825,11 +18812,11 @@ let __tla = (async () => {
     }
     return true;
   }
-  function checkNumber(value2) {
-    if (!Number.isFinite(value2)) {
-      throw new Error(`Invalid number ${JSON.stringify(value2)}`);
+  function checkNumber(value) {
+    if (!Number.isFinite(value)) {
+      throw new Error(`Invalid number ${JSON.stringify(value)}`);
     }
-    return value2;
+    return value;
   }
   function checkVector(v2, length2, callerName = "") {
     if (config.debug && !validateVector(v2, length2)) {
@@ -18846,14 +18833,14 @@ let __tla = (async () => {
     get x() {
       return this[0];
     }
-    set x(value2) {
-      this[0] = checkNumber(value2);
+    set x(value) {
+      this[0] = checkNumber(value);
     }
     get y() {
       return this[1];
     }
-    set y(value2) {
-      this[1] = checkNumber(value2);
+    set y(value) {
+      this[1] = checkNumber(value);
     }
     len() {
       return Math.sqrt(this.lengthSquared());
@@ -18927,9 +18914,9 @@ let __tla = (async () => {
       assert$8(i2 >= 0 && i2 < this.ELEMENTS, "index is out of range");
       return checkNumber(this[i2]);
     }
-    setComponent(i2, value2) {
+    setComponent(i2, value) {
       assert$8(i2 >= 0 && i2 < this.ELEMENTS, "index is out of range");
-      this[i2] = value2;
+      this[i2] = value;
       return this.check();
     }
     addVectors(a2, b2) {
@@ -18955,7 +18942,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  function add$7(out, a2, b2) {
+  function add$6(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     return out;
@@ -19334,8 +19321,8 @@ let __tla = (async () => {
     get z() {
       return this[2];
     }
-    set z(value2) {
-      this[2] = checkNumber(value2);
+    set z(value) {
+      this[2] = checkNumber(value);
     }
     angle(vector) {
       return angle$1(this, vector);
@@ -19446,14 +19433,14 @@ let __tla = (async () => {
     get z() {
       return this[2];
     }
-    set z(value2) {
-      this[2] = checkNumber(value2);
+    set z(value) {
+      this[2] = checkNumber(value);
     }
     get w() {
       return this[3];
     }
-    set w(value2) {
-      this[3] = checkNumber(value2);
+    set w(value) {
+      this[3] = checkNumber(value);
     }
     transform(matrix4) {
       transformMat4$2(this, this, matrix4);
@@ -19501,8 +19488,8 @@ let __tla = (async () => {
     getElement(row2, col) {
       return this[col * this.RANK + row2];
     }
-    setElement(row2, col, value2) {
-      this[col * this.RANK + row2] = checkNumber(value2);
+    setElement(row2, col, value) {
+      this[col * this.RANK + row2] = checkNumber(value);
       return this;
     }
     getColumn(columnIndex, result = new Array(this.RANK).fill(-0)) {
@@ -20567,7 +20554,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  function add$6(out, a2, b2) {
+  function add$5(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     out[2] = a2[2] + b2[2];
@@ -21347,7 +21334,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  const add$5 = add$6;
+  const add$4 = add$5;
   const scale$1 = scale$2;
   const dot$3 = dot$4;
   const lerp$2 = lerp$3;
@@ -21463,26 +21450,26 @@ let __tla = (async () => {
     get x() {
       return this[0];
     }
-    set x(value2) {
-      this[0] = checkNumber(value2);
+    set x(value) {
+      this[0] = checkNumber(value);
     }
     get y() {
       return this[1];
     }
-    set y(value2) {
-      this[1] = checkNumber(value2);
+    set y(value) {
+      this[1] = checkNumber(value);
     }
     get z() {
       return this[2];
     }
-    set z(value2) {
-      this[2] = checkNumber(value2);
+    set z(value) {
+      this[2] = checkNumber(value);
     }
     get w() {
       return this[3];
     }
-    set w(value2) {
-      this[3] = checkNumber(value2);
+    set w(value) {
+      this[3] = checkNumber(value);
     }
     len() {
       return length$2(this);
@@ -21498,7 +21485,7 @@ let __tla = (async () => {
       return this.check();
     }
     add(a2) {
-      add$5(this, this, a2);
+      add$4(this, this, a2);
       return this.check();
     }
     calculateW() {
@@ -21941,10 +21928,10 @@ let __tla = (async () => {
     const propNames = Object.getOwnPropertyNames(proto2);
     const object = obj;
     for (const key2 of propNames) {
-      const value2 = object[key2];
-      if (typeof value2 === "function") {
+      const value = object[key2];
+      if (typeof value === "function") {
         if (!predefined.find((name2) => key2 === name2)) {
-          object[key2] = value2.bind(obj);
+          object[key2] = value.bind(obj);
         }
       }
     }
@@ -22030,9 +22017,9 @@ let __tla = (async () => {
     get(setting) {
       return this._getConfiguration()[setting];
     }
-    set(setting, value2) {
+    set(setting, value) {
       this._updateConfiguration({
-        [setting]: value2
+        [setting]: value
       });
     }
     settings() {
@@ -22205,19 +22192,19 @@ let __tla = (async () => {
     return log3;
   }
   const log$4 = createLog();
-  const isBoolean = (value2) => typeof value2 === "boolean";
-  const isFunction = (value2) => typeof value2 === "function";
-  const isObject$2 = (value2) => value2 !== null && typeof value2 === "object";
-  const isPureObject = (value2) => isObject$2(value2) && value2.constructor === {}.constructor;
-  const isSharedArrayBuffer = (value2) => typeof SharedArrayBuffer !== "undefined" && value2 instanceof SharedArrayBuffer;
-  const isArrayBufferLike = (value2) => isObject$2(value2) && typeof value2.byteLength === "number" && typeof value2.slice === "function";
-  const isIterable = (value2) => Boolean(value2) && isFunction(value2[Symbol.iterator]);
-  const isAsyncIterable$1 = (value2) => Boolean(value2) && isFunction(value2[Symbol.asyncIterator]);
-  const isResponse = (value2) => typeof Response !== "undefined" && value2 instanceof Response || isObject$2(value2) && isFunction(value2.arrayBuffer) && isFunction(value2.text) && isFunction(value2.json);
-  const isBlob = (value2) => typeof Blob !== "undefined" && value2 instanceof Blob;
-  const isReadableDOMStream = (value2) => typeof ReadableStream !== "undefined" && value2 instanceof ReadableStream || isObject$2(value2) && isFunction(value2.tee) && isFunction(value2.cancel) && isFunction(value2.getReader);
-  const isReadableNodeStream = (value2) => isObject$2(value2) && isFunction(value2.read) && isFunction(value2.pipe) && isBoolean(value2.readable);
-  const isReadableStream = (value2) => isReadableDOMStream(value2) || isReadableNodeStream(value2);
+  const isBoolean = (value) => typeof value === "boolean";
+  const isFunction = (value) => typeof value === "function";
+  const isObject$2 = (value) => value !== null && typeof value === "object";
+  const isPureObject = (value) => isObject$2(value) && value.constructor === {}.constructor;
+  const isSharedArrayBuffer = (value) => typeof SharedArrayBuffer !== "undefined" && value instanceof SharedArrayBuffer;
+  const isArrayBufferLike = (value) => isObject$2(value) && typeof value.byteLength === "number" && typeof value.slice === "function";
+  const isIterable = (value) => Boolean(value) && isFunction(value[Symbol.iterator]);
+  const isAsyncIterable$1 = (value) => Boolean(value) && isFunction(value[Symbol.asyncIterator]);
+  const isResponse = (value) => typeof Response !== "undefined" && value instanceof Response || isObject$2(value) && isFunction(value.arrayBuffer) && isFunction(value.text) && isFunction(value.json);
+  const isBlob = (value) => typeof Blob !== "undefined" && value instanceof Blob;
+  const isReadableDOMStream = (value) => typeof ReadableStream !== "undefined" && value instanceof ReadableStream || isObject$2(value) && isFunction(value.tee) && isFunction(value.cancel) && isFunction(value.getReader);
+  const isReadableNodeStream = (value) => isObject$2(value) && isFunction(value.read) && isFunction(value.pipe) && isBoolean(value.readable);
+  const isReadableStream = (value) => isReadableDOMStream(value) || isReadableNodeStream(value);
   function mergeOptions(baseOptions, newOptions) {
     return mergeOptionsRecursively(baseOptions || {}, newOptions);
   }
@@ -22282,10 +22269,10 @@ let __tla = (async () => {
         payload
       });
     }
-    done(value2) {
+    done(value) {
       assert$5(this.isRunning);
       this.isRunning = false;
-      this._resolve(value2);
+      this._resolve(value);
     }
     error(error2) {
       assert$5(this.isRunning);
@@ -22854,14 +22841,14 @@ let __tla = (async () => {
       this.subtractCount(1);
       return this;
     }
-    addCount(value2) {
-      this._count += value2;
+    addCount(value) {
+      this._count += value;
       this._samples++;
       this._checkSampling();
       return this;
     }
-    subtractCount(value2) {
-      this._count -= value2;
+    subtractCount(value) {
+      this._count -= value;
       this._samples++;
       this._checkSampling();
       return this;
@@ -23045,7 +23032,7 @@ let __tla = (async () => {
     _issueRequest(request2) {
       const { handle: handle2, resolve } = request2;
       let isDone = false;
-      const done2 = () => {
+      const done = () => {
         if (!isDone) {
           isDone = true;
           this.requestMap.delete(handle2);
@@ -23055,9 +23042,9 @@ let __tla = (async () => {
       };
       this.activeRequestCount++;
       return resolve ? resolve({
-        done: done2
+        done
       }) : Promise.resolve({
-        done: done2
+        done
       });
     }
     _issueNewRequests() {
@@ -23121,8 +23108,8 @@ let __tla = (async () => {
   function toArrayBuffer$1(buffer2) {
     return buffer2;
   }
-  function isBuffer(value2) {
-    return value2 && typeof value2 === "object" && value2.isBuffer;
+  function isBuffer(value) {
+    return value && typeof value === "object" && value.isBuffer;
   }
   function toArrayBuffer(data2) {
     if (isBuffer(data2)) {
@@ -23624,8 +23611,8 @@ let __tla = (async () => {
   function mergeNestedFields(mergedOptions, options) {
     for (const key2 in options) {
       if (key2 in options) {
-        const value2 = options[key2];
-        if (isPureObject(value2) && isPureObject(mergedOptions[key2])) {
+        const value = options[key2];
+        if (isPureObject(value) && isPureObject(mergedOptions[key2])) {
           mergedOptions[key2] = {
             ...mergedOptions[key2],
             ...options[key2]
@@ -24016,11 +24003,11 @@ let __tla = (async () => {
         if (options == null ? void 0 : options._streamReadAhead) {
           nextBatchPromise = reader.read();
         }
-        const { done: done2, value: value2 } = await currentBatchPromise;
-        if (done2) {
+        const { done, value } = await currentBatchPromise;
+        if (done) {
           return;
         }
-        yield toArrayBuffer(value2);
+        yield toArrayBuffer(value);
       }
     } catch (error2) {
       reader.releaseLock();
@@ -24203,17 +24190,17 @@ let __tla = (async () => {
     assert$5(!loaderWithParser.parseSync);
     throw new Error(`${loader.id} loader - no parser found and worker is disabled`);
   }
-  function isTypedArray$1(value2) {
-    return ArrayBuffer.isView(value2) && !(value2 instanceof DataView);
+  function isTypedArray$1(value) {
+    return ArrayBuffer.isView(value) && !(value instanceof DataView);
   }
-  function isNumberArray$1(value2) {
-    if (Array.isArray(value2)) {
-      return value2.length === 0 || typeof value2[0] === "number";
+  function isNumberArray$1(value) {
+    if (Array.isArray(value)) {
+      return value.length === 0 || typeof value[0] === "number";
     }
     return false;
   }
-  function isNumericArray(value2) {
-    return isTypedArray$1(value2) || isNumberArray$1(value2);
+  function isNumericArray(value) {
+    return isTypedArray$1(value) || isNumberArray$1(value);
   }
   async function load(url, loaders, options, context) {
     var _a2;
@@ -24738,14 +24725,14 @@ let __tla = (async () => {
   const DEFAULT_PROP_VALIDATORS = {
     number: {
       type: "number",
-      validate(value2, propType) {
-        return Number.isFinite(value2) && typeof propType === "object" && (propType.max === void 0 || value2 <= propType.max) && (propType.min === void 0 || value2 >= propType.min);
+      validate(value, propType) {
+        return Number.isFinite(value) && typeof propType === "object" && (propType.max === void 0 || value <= propType.max) && (propType.min === void 0 || value >= propType.min);
       }
     },
     array: {
       type: "array",
-      validate(value2, propType) {
-        return Array.isArray(value2) || ArrayBuffer.isView(value2);
+      validate(value, propType) {
+        return Array.isArray(value) || ArrayBuffer.isView(value);
       }
     }
   };
@@ -24794,11 +24781,11 @@ let __tla = (async () => {
     }
     throw new Error("props");
   }
-  function getTypeOf$1(value2) {
-    if (Array.isArray(value2) || ArrayBuffer.isView(value2)) {
+  function getTypeOf$1(value) {
+    if (Array.isArray(value) || ArrayBuffer.isView(value)) {
       return "array";
     }
-    return typeof value2;
+    return typeof value;
   }
   const MODULE_INJECTORS_VS = `#ifdef MODULE_LOGDEPTH
   logdepth_adjustPosition(gl_Position);
@@ -24934,9 +24921,9 @@ let __tla = (async () => {
     let defaultProps2 = {};
     if (propTypes) {
       defaultProps2 = Object.entries(propTypes).reduce((obj, [key2, propType]) => {
-        const value2 = propType == null ? void 0 : propType.value;
-        if (value2) {
-          obj[key2] = value2;
+        const value = propType == null ? void 0 : propType.value;
+        if (value) {
+          obj[key2] = value;
         }
         return obj;
       }, {});
@@ -25169,8 +25156,8 @@ let __tla = (async () => {
   function stripShaderComments(shaderSource) {
     return shaderSource.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   }
-  function normalizeWhitespace(value2) {
-    return value2.replace(/\s+/g, " ").trim();
+  function normalizeWhitespace(value) {
+    return value.replace(/\s+/g, " ").trim();
   }
   function getFirstUniformMismatchDescription(expectedUniformNames, actualUniformNames) {
     const minimumLength = Math.min(expectedUniformNames.length, actualUniformNames.length);
@@ -25573,7 +25560,7 @@ let __tla = (async () => {
       resourceType: row2.resourceType
     };
     if (row2.accessDeclaration) {
-      const access = row2.accessDeclaration.split(",").map((value2) => value2.trim());
+      const access = row2.accessDeclaration.split(",").map((value) => value.trim());
       if (access[0] === "uniform") {
         return {
           ...baseRow,
@@ -25900,8 +25887,8 @@ ${getApplicationDefines(allDefines)}
   function getApplicationDefines(defines2 = {}) {
     let sourceText = "";
     for (const define in defines2) {
-      const value2 = defines2[define];
-      if (value2 || Number.isFinite(value2)) {
+      const value = defines2[define];
+      if (value || Number.isFinite(value)) {
         sourceText += `#define ${define.toUpperCase()} ${defines2[define]}
 `;
       }
@@ -28684,45 +28671,45 @@ vec4 picking_filterColor(vec4 color) {
       ...formattedArgs
     ].filter((arg) => arg !== void 0);
   }
-  function formatErrorLogValue(value2) {
+  function formatErrorLogValue(value) {
     var _a2;
-    if (value2 === void 0) {
+    if (value === void 0) {
       return void 0;
     }
-    if (value2 === null || typeof value2 === "string" || typeof value2 === "number" || typeof value2 === "boolean") {
-      return value2;
+    if (value === null || typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+      return value;
     }
-    if (value2 instanceof Error) {
-      return value2.message;
+    if (value instanceof Error) {
+      return value.message;
     }
-    if (Array.isArray(value2)) {
-      return value2.map(formatErrorLogValue);
+    if (Array.isArray(value)) {
+      return value.map(formatErrorLogValue);
     }
-    if (typeof value2 === "object") {
-      if (hasCustomToString(value2)) {
-        const stringValue = String(value2);
+    if (typeof value === "object") {
+      if (hasCustomToString(value)) {
+        const stringValue = String(value);
         if (stringValue !== "[object Object]") {
           return stringValue;
         }
       }
-      if (looksLikeGPUCompilationMessage(value2)) {
-        return formatGPUCompilationMessage(value2);
+      if (looksLikeGPUCompilationMessage(value)) {
+        return formatGPUCompilationMessage(value);
       }
-      return ((_a2 = value2.constructor) == null ? void 0 : _a2.name) || "Object";
+      return ((_a2 = value.constructor) == null ? void 0 : _a2.name) || "Object";
     }
-    return String(value2);
+    return String(value);
   }
-  function hasCustomToString(value2) {
-    return "toString" in value2 && typeof value2.toString === "function" && value2.toString !== Object.prototype.toString;
+  function hasCustomToString(value) {
+    return "toString" in value && typeof value.toString === "function" && value.toString !== Object.prototype.toString;
   }
-  function looksLikeGPUCompilationMessage(value2) {
-    return "message" in value2 && "type" in value2;
+  function looksLikeGPUCompilationMessage(value) {
+    return "message" in value && "type" in value;
   }
-  function formatGPUCompilationMessage(value2) {
-    const type = typeof value2.type === "string" ? value2.type : "message";
-    const message2 = typeof value2.message === "string" ? value2.message : "";
-    const lineNum = typeof value2.lineNum === "number" ? value2.lineNum : null;
-    const linePos = typeof value2.linePos === "number" ? value2.linePos : null;
+  function formatGPUCompilationMessage(value) {
+    const type = typeof value.type === "string" ? value.type : "message";
+    const message2 = typeof value.message === "string" ? value.message : "";
+    const lineNum = typeof value.lineNum === "number" ? value.lineNum : null;
+    const linePos = typeof value.linePos === "number" ? value.linePos : null;
     const location2 = lineNum !== null && linePos !== null ? ` @ ${lineNum}:${linePos}` : lineNum !== null ? ` @ ${lineNum}` : "";
     return `${type}${location2}: ${message2}`.trim();
   }
@@ -29298,9 +29285,9 @@ or create a device with the 'debug: true' prop.`;
       throw error2;
     }
   }
-  function assertDefined(value2, message2) {
-    assert$3(value2, message2);
-    return value2;
+  function assertDefined(value, message2) {
+    assert$3(value, message2);
+    return value;
   }
   const _CanvasSurface = class _CanvasSurface {
     constructor(props) {
@@ -29976,7 +29963,7 @@ or create a device with the 'debug: true' prop.`;
       return allocatedByteLength * this.samples;
     }
     static _omitUndefined(options) {
-      return Object.fromEntries(Object.entries(options).filter(([, value2]) => value2 !== void 0));
+      return Object.fromEntries(Object.entries(options).filter(([, value]) => value !== void 0));
     }
   };
   __publicField(_Texture, "SAMPLE", 4);
@@ -30747,8 +30734,8 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
         }
       }
     }
-    _hashShader(value2) {
-      return `${value2.stage}:${value2.source}`;
+    _hashShader(value) {
+      return `${value.stage}:${value.source}`;
     }
   };
   __publicField(_ShaderFactory, "defaultProps", {
@@ -31437,7 +31424,7 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
     get [Symbol.toStringTag]() {
       return "VertexArray";
     }
-    setConstantWebGL(location2, value2) {
+    setConstantWebGL(location2, value) {
       this.device.reportError(new Error("constant attributes not supported"), this)();
     }
   };
@@ -31640,8 +31627,8 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
       type: decodedType.type
     };
   }
-  function isCompositeShaderTypeStruct(value2) {
-    return Boolean(value2) && typeof value2 === "object" && !Array.isArray(value2);
+  function isCompositeShaderTypeStruct(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value);
   }
   function addToLayout(fields, name2, type, offset, layout) {
     if (typeof type === "string") {
@@ -31752,14 +31739,14 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
     const scratchArrayBuffer = getScratchArrayBuffer(Type.BYTES_PER_ELEMENT * length2);
     return new Type(scratchArrayBuffer, 0, length2);
   }
-  function isTypedArray(value2) {
-    return ArrayBuffer.isView(value2) && !(value2 instanceof DataView);
+  function isTypedArray(value) {
+    return ArrayBuffer.isView(value) && !(value instanceof DataView);
   }
-  function isNumberArray(value2) {
-    if (Array.isArray(value2)) {
-      return value2.length === 0 || typeof value2[0] === "number";
+  function isNumberArray(value) {
+    if (Array.isArray(value)) {
+      return value.length === 0 || typeof value[0] === "number";
     }
-    return isTypedArray(value2);
+    return isTypedArray(value);
   }
   class ShaderBlockWriter {
     constructor(layout) {
@@ -31778,12 +31765,12 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
     }
     getFlatUniformValues(uniformValues) {
       const flattenedUniformValues = {};
-      for (const [name2, value2] of Object.entries(uniformValues)) {
+      for (const [name2, value] of Object.entries(uniformValues)) {
         const uniformType = this.layout.uniformTypes[name2];
         if (uniformType) {
-          this._flattenCompositeValue(flattenedUniformValues, name2, uniformType, value2);
+          this._flattenCompositeValue(flattenedUniformValues, name2, uniformType, value);
         } else if (this.layout.fields[name2]) {
-          flattenedUniformValues[name2] = value2;
+          flattenedUniformValues[name2] = value;
         }
       }
       return flattenedUniformValues;
@@ -31798,17 +31785,17 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
         f16: new Uint16Array(buffer2)
       };
       const flattenedUniformValues = this.getFlatUniformValues(uniformValues);
-      for (const [name2, value2] of Object.entries(flattenedUniformValues)) {
-        this._writeLeafValue(typedArrays, name2, value2);
+      for (const [name2, value] of Object.entries(flattenedUniformValues)) {
+        this._writeLeafValue(typedArrays, name2, value);
       }
       return new Uint8Array(buffer2, 0, this.layout.byteLength);
     }
-    _flattenCompositeValue(flattenedUniformValues, baseName, uniformType, value2) {
-      if (value2 === void 0) {
+    _flattenCompositeValue(flattenedUniformValues, baseName, uniformType, value) {
+      if (value === void 0) {
         return;
       }
       if (typeof uniformType === "string" || this.layout.fields[baseName]) {
-        flattenedUniformValues[baseName] = value2;
+        flattenedUniformValues[baseName] = value;
         return;
       }
       if (Array.isArray(uniformType)) {
@@ -31817,16 +31804,16 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
         if (Array.isArray(elementType)) {
           throw new Error(`Nested arrays are not supported for ${baseName}`);
         }
-        if (typeof elementType === "string" && isNumberArray(value2)) {
-          this._flattenPackedArray(flattenedUniformValues, baseName, elementType, length2, value2);
+        if (typeof elementType === "string" && isNumberArray(value)) {
+          this._flattenPackedArray(flattenedUniformValues, baseName, elementType, length2, value);
           return;
         }
-        if (!Array.isArray(value2)) {
-          log$3.warn(`Unsupported uniform array value for ${baseName}:`, value2)();
+        if (!Array.isArray(value)) {
+          log$3.warn(`Unsupported uniform array value for ${baseName}:`, value)();
           return;
         }
-        for (let index2 = 0; index2 < Math.min(value2.length, length2); index2++) {
-          const elementValue = value2[index2];
+        for (let index2 = 0; index2 < Math.min(value.length, length2); index2++) {
+          const elementValue = value[index2];
           if (elementValue === void 0) {
             continue;
           }
@@ -31834,8 +31821,8 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
         }
         return;
       }
-      if (isCompositeShaderTypeStruct(uniformType) && isCompositeUniformObject(value2)) {
-        for (const [key2, subValue] of Object.entries(value2)) {
+      if (isCompositeShaderTypeStruct(uniformType) && isCompositeUniformObject(value)) {
+        for (const [key2, subValue] of Object.entries(value)) {
           if (subValue === void 0) {
             continue;
           }
@@ -31844,10 +31831,10 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
         }
         return;
       }
-      log$3.warn(`Unsupported uniform value for ${baseName}:`, value2)();
+      log$3.warn(`Unsupported uniform value for ${baseName}:`, value)();
     }
-    _flattenPackedArray(flattenedUniformValues, baseName, elementType, length2, value2) {
-      const numericValue = value2;
+    _flattenPackedArray(flattenedUniformValues, baseName, elementType, length2, value) {
+      const numericValue = value;
       const elementLayout = getLeafLayoutInfo(elementType, this.layout.layout);
       const packedElementLength = elementLayout.components;
       for (let index2 = 0; index2 < length2; index2++) {
@@ -31858,11 +31845,11 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
         if (packedElementLength === 1) {
           flattenedUniformValues[`${baseName}[${index2}]`] = Number(numericValue[start]);
         } else {
-          flattenedUniformValues[`${baseName}[${index2}]`] = sliceNumericArray(value2, start, start + packedElementLength);
+          flattenedUniformValues[`${baseName}[${index2}]`] = sliceNumericArray(value, start, start + packedElementLength);
         }
       }
     }
-    _writeLeafValue(typedArrays, name2, value2) {
+    _writeLeafValue(typedArrays, name2, value) {
       const entry = this.layout.fields[name2];
       if (!entry) {
         log$3.warn(`Uniform ${name2} not found in layout`)();
@@ -31871,10 +31858,10 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
       const { type, components, columns, rows: rows2, offset, columnStride } = entry;
       const array = typedArrays[type];
       if (components === 1) {
-        array[offset] = Number(value2);
+        array[offset] = Number(value);
         return;
       }
-      const sourceValue = value2;
+      const sourceValue = value;
       if (columns === 1) {
         for (let componentIndex = 0; componentIndex < components; componentIndex++) {
           array[offset + componentIndex] = Number(sourceValue[componentIndex] ?? 0);
@@ -31890,11 +31877,11 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
       }
     }
   }
-  function isCompositeUniformObject(value2) {
-    return Boolean(value2) && typeof value2 === "object" && !Array.isArray(value2) && !ArrayBuffer.isView(value2);
+  function isCompositeUniformObject(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value) && !ArrayBuffer.isView(value);
   }
-  function sliceNumericArray(value2, start, end) {
-    return Array.prototype.slice.call(value2, start, end);
+  function sliceNumericArray(value, start, end) {
+    return Array.prototype.slice.call(value, start, end);
   }
   const MAX_ELEMENTWISE_ARRAY_COMPARE_LENGTH = 128;
   function arrayEqual(a2, b2, limit = 16) {
@@ -31948,10 +31935,10 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
       }
     }
     setUniforms(uniforms) {
-      for (const [key2, value2] of Object.entries(uniforms)) {
-        this._setUniform(key2, value2);
+      for (const [key2, value] of Object.entries(uniforms)) {
+        this._setUniform(key2, value);
         if (!this.needsRedraw) {
-          this.setNeedsRedraw(`${this.name}.${key2}=${value2}`);
+          this.setNeedsRedraw(`${this.name}.${key2}=${value}`);
         }
       }
     }
@@ -31963,11 +31950,11 @@ ${numberedLines}${positionIndicator}${message2.type.toUpperCase()}: ${message2.m
       this.needsRedraw = false;
       return this.uniforms || {};
     }
-    _setUniform(key2, value2) {
-      if (arrayEqual(this.uniforms[key2], value2)) {
+    _setUniform(key2, value) {
+      if (arrayEqual(this.uniforms[key2], value)) {
         return;
       }
-      this.uniforms[key2] = arrayCopy(value2);
+      this.uniforms[key2] = arrayCopy(value);
       this.modifiedUniforms[key2] = true;
       this.modified = true;
     }
@@ -32858,18 +32845,18 @@ float smoothedge(float edge, float x) {
     return TOUCH_ACTION_AUTO;
   }
   class TouchAction {
-    constructor(manager, value2) {
+    constructor(manager, value) {
       this.actions = "";
       this.manager = manager;
-      this.set(value2);
+      this.set(value);
     }
-    set(value2) {
-      if (value2 === TOUCH_ACTION_COMPUTE) {
-        value2 = this.compute();
+    set(value) {
+      if (value === TOUCH_ACTION_COMPUTE) {
+        value = this.compute();
       }
       if (this.manager.element) {
-        this.manager.element.style.touchAction = value2;
-        this.actions = value2;
+        this.manager.element.style.touchAction = value;
+        this.actions = value;
       }
     }
     update() {
@@ -33365,11 +33352,11 @@ float smoothedge(float edge, float x) {
       if (!element2) {
         return;
       }
-      for (const [name2, value2] of Object.entries(this.options.cssProps)) {
+      for (const [name2, value] of Object.entries(this.options.cssProps)) {
         const prop = prefixed(element2.style, name2);
         if (add2) {
           this.oldCssProps[prop] = element2.style[prop];
-          element2.style[prop] = value2;
+          element2.style[prop] = value;
         } else {
           element2.style[prop] = this.oldCssProps[prop] || "";
         }
@@ -33787,20 +33774,20 @@ float smoothedge(float edge, float x) {
         if (!this.options.enable) {
           return;
         }
-        let value2 = event.deltaY;
+        let value = event.deltaY;
         if (globalThis.WheelEvent) {
           if (firefox && event.deltaMode === globalThis.WheelEvent.DOM_DELTA_PIXEL) {
-            value2 /= globalThis.devicePixelRatio;
+            value /= globalThis.devicePixelRatio;
           }
           if (event.deltaMode === globalThis.WheelEvent.DOM_DELTA_LINE) {
-            value2 *= WHEEL_DELTA_PER_LINE;
+            value *= WHEEL_DELTA_PER_LINE;
           }
         }
-        if (value2 !== 0 && value2 % WHEEL_DELTA_MAGIC_SCALER === 0) {
-          value2 = Math.floor(value2 / WHEEL_DELTA_MAGIC_SCALER);
+        if (value !== 0 && value % WHEEL_DELTA_MAGIC_SCALER === 0) {
+          value = Math.floor(value / WHEEL_DELTA_MAGIC_SCALER);
         }
-        if (event.shiftKey && value2) {
-          value2 = value2 * SHIFT_MULTIPLIER;
+        if (event.shiftKey && value) {
+          value = value * SHIFT_MULTIPLIER;
         }
         this.callback({
           type: "wheel",
@@ -33808,7 +33795,7 @@ float smoothedge(float edge, float x) {
             x: event.clientX,
             y: event.clientY
           },
-          delta: -value2,
+          delta: -value,
           srcEvent: event,
           pointerType: "mouse",
           target: event.target
@@ -36782,8 +36769,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       1
     ];
   }
-  function mod(value2, divisor) {
-    const modulus = value2 % divisor;
+  function mod(value, divisor) {
+    const modulus = value % divisor;
     return modulus < 0 ? divisor + modulus : modulus;
   }
   function getCameraPosition(viewMatrixInverse) {
@@ -36828,9 +36815,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     let targetIndex = 0;
     while (sourceIndex < endIndex) {
       for (let j2 = 0; j2 < size; j2++) {
-        const value2 = typedArray[sourceIndex++];
-        scratchArray[targetIndex + j2] = value2;
-        scratchArray[targetIndex + j2 + size] = fp64LowPart(value2);
+        const value = typedArray[sourceIndex++];
+        scratchArray[targetIndex + j2] = value;
+        scratchArray[targetIndex + j2 + size] = fp64LowPart(value);
       }
       targetIndex += size * 2;
     }
@@ -37282,8 +37269,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     panByPosition(coords, pixel, startPixel) {
       const fromLocation = pixelsToWorld(pixel, this.pixelUnprojectionMatrix);
       const toLocation = this.projectFlat(coords);
-      const translate2 = add$7([], toLocation, negate$2([], fromLocation));
-      const newCenter = add$7([], this.center, translate2);
+      const translate2 = add$6([], toLocation, negate$2([], fromLocation));
+      const newCenter = add$6([], this.center, translate2);
       const [longitude, latitude] = this.unprojectFlat(newCenter);
       return {
         longitude,
@@ -38060,13 +38047,13 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           data: attribute2.value,
           id: `${attributeName}-buffer`
         });
-        const { value: value2, size, normalized } = attribute2;
+        const { value, size, normalized } = attribute2;
         if (size === void 0) {
           throw new Error(`Attribute ${attributeName} is missing a size`);
         }
         bufferLayout.push({
           name: name2,
-          format: vertexFormatDecoder.getVertexFormatFromAttribute(value2, size, normalized)
+          format: vertexFormatDecoder.getVertexFormatFromAttribute(value, size, normalized)
         });
       }
     }
@@ -38184,18 +38171,18 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     });
     return device.userData[DEBUG_FRAMEBUFFER_STATE_KEY];
   }
-  function isFramebuffer(value2) {
-    return "colorAttachments" in value2;
+  function isFramebuffer(value) {
+    return "colorAttachments" in value;
   }
   function isDefaultRenderPass(renderPass) {
     const framebuffer = renderPass.props.framebuffer;
     return !framebuffer || framebuffer.handle === null;
   }
-  function parseCssPixel(value2, defaultValue) {
-    if (!value2) {
+  function parseCssPixel(value, defaultValue) {
+    if (!value) {
       return defaultValue;
     }
-    const parsedValue = Number.parseInt(value2, 10);
+    const parsedValue = Number.parseInt(value, 10);
     return Number.isFinite(parsedValue) ? parsedValue : defaultValue;
   }
   function deepEqual$2(a2, b2, depth) {
@@ -38351,8 +38338,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     }
     return true;
   }
-  function isUniformValue(value2) {
-    return isNumericArray(value2) || typeof value2 === "number" || typeof value2 === "boolean";
+  function isUniformValue(value) {
+    return isNumericArray(value) || typeof value === "number" || typeof value === "boolean";
   }
   function splitUniformsAndBindings(uniforms, uniformTypes = {}) {
     const result = {
@@ -38437,10 +38424,10 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       var _a2;
       const table2 = {};
       for (const [moduleName2, module] of Object.entries(this.moduleUniforms)) {
-        for (const [key2, value2] of Object.entries(module)) {
+        for (const [key2, value] of Object.entries(module)) {
           table2[`${moduleName2}.${key2}`] = {
             type: (_a2 = this.modules[moduleName2].uniformTypes) == null ? void 0 : _a2[key2],
-            value: String(value2)
+            value: String(value)
           };
         }
       }
@@ -38456,9 +38443,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     const mergedUniforms = {
       ...currentUniforms
     };
-    for (const [key2, value2] of Object.entries(nextUniforms)) {
-      if (value2 !== void 0) {
-        mergedUniforms[key2] = mergeModuleUniformValue(currentUniforms[key2], value2, uniformTypes[key2]);
+    for (const [key2, value] of Object.entries(nextUniforms)) {
+      if (value !== void 0) {
+        mergedUniforms[key2] = mergeModuleUniformValue(currentUniforms[key2], value, uniformTypes[key2]);
       }
     }
     return mergedUniforms;
@@ -38491,37 +38478,37 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     const mergedObject = {
       ...currentObject
     };
-    for (const [key2, value2] of Object.entries(nextValue)) {
-      if (value2 !== void 0) {
-        mergedObject[key2] = mergeModuleUniformValue(currentObject[key2], value2, uniformStruct[key2]);
+    for (const [key2, value] of Object.entries(nextValue)) {
+      if (value !== void 0) {
+        mergedObject[key2] = mergeModuleUniformValue(currentObject[key2], value, uniformStruct[key2]);
       }
     }
     return mergedObject;
   }
-  function cloneModuleUniformValue(value2) {
-    if (ArrayBuffer.isView(value2)) {
-      return Array.prototype.slice.call(value2);
+  function cloneModuleUniformValue(value) {
+    if (ArrayBuffer.isView(value)) {
+      return Array.prototype.slice.call(value);
     }
-    if (Array.isArray(value2)) {
-      if (isPackedUniformArrayValue(value2)) {
-        return value2.slice();
+    if (Array.isArray(value)) {
+      if (isPackedUniformArrayValue(value)) {
+        return value.slice();
       }
-      const compositeArray = value2;
+      const compositeArray = value;
       return compositeArray.map((element2) => element2 === void 0 ? void 0 : cloneModuleUniformValue(element2));
     }
-    if (isPlainUniformObject(value2)) {
-      return Object.fromEntries(Object.entries(value2).map(([key2, nestedValue]) => [
+    if (isPlainUniformObject(value)) {
+      return Object.fromEntries(Object.entries(value).map(([key2, nestedValue]) => [
         key2,
         nestedValue === void 0 ? void 0 : cloneModuleUniformValue(nestedValue)
       ]));
     }
-    return value2;
+    return value;
   }
-  function isPackedUniformArrayValue(value2) {
-    return ArrayBuffer.isView(value2) || Array.isArray(value2) && (value2.length === 0 || typeof value2[0] === "number");
+  function isPackedUniformArrayValue(value) {
+    return ArrayBuffer.isView(value) || Array.isArray(value) && (value.length === 0 || typeof value[0] === "number");
   }
-  function isPlainUniformObject(value2) {
-    return Boolean(value2) && typeof value2 === "object" && !Array.isArray(value2) && !ArrayBuffer.isView(value2);
+  function isPlainUniformObject(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value) && !ArrayBuffer.isView(value);
   }
   function isShaderInputsModuleWithDependencies(module) {
     return Boolean(module == null ? void 0 : module.dependencies);
@@ -39506,10 +39493,10 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       this.setNeedsRedraw("attributes");
     }
     setConstantAttributes(attributes2, options) {
-      for (const [attributeName, value2] of Object.entries(attributes2)) {
+      for (const [attributeName, value] of Object.entries(attributes2)) {
         const attributeInfo = this._attributeInfos[attributeName];
         if (attributeInfo) {
-          this.vertexArray.setConstantWebGL(attributeInfo.location, value2);
+          this.vertexArray.setConstantWebGL(attributeInfo.location, value);
         } else if (!((options == null ? void 0 : options.disableWarnings) ?? this.props.disableWarnings)) {
           log$3.warn(`Model "${this.id}: Ignoring constant supplied for unknown attribute "${attributeName}"`)();
         }
@@ -39899,9 +39886,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       }
       let vertexCount = Infinity;
       for (const attribute2 of Object.values(attributes2)) {
-        const { value: value2, size, constant } = attribute2;
-        if (!constant && value2 && size !== void 0 && size >= 1) {
-          vertexCount = Math.min(vertexCount, value2.length / size);
+        const { value, size, constant } = attribute2;
+        if (!constant && value && size !== void 0 && size >= 1) {
+          vertexCount = Math.min(vertexCount, value.length / size);
         }
       }
       return vertexCount;
@@ -40078,11 +40065,11 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
   function flattenArray(array, filter2, result) {
     let index2 = -1;
     while (++index2 < array.length) {
-      const value2 = array[index2];
-      if (Array.isArray(value2)) {
-        flattenArray(value2, filter2, result);
-      } else if (filter2(value2)) {
-        result.push(value2);
+      const value = array[index2];
+      if (Array.isArray(value)) {
+        flattenArray(value, filter2, result);
+      } else if (filter2(value)) {
+        result.push(value);
       }
     }
     return result;
@@ -40788,27 +40775,27 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     }
   }
   const NUMBER_REGEX = /^(?:\d+\.?\d*|\.\d+)$/;
-  function parsePosition(value2) {
-    switch (typeof value2) {
+  function parsePosition(value) {
+    switch (typeof value) {
       case "number":
-        if (!Number.isFinite(value2)) {
-          throw new Error(`Could not parse position string ${value2}`);
+        if (!Number.isFinite(value)) {
+          throw new Error(`Could not parse position string ${value}`);
         }
         return {
           type: "literal",
-          value: value2
+          value
         };
       case "string":
         try {
-          const tokens = tokenize(value2);
+          const tokens = tokenize(value);
           const parser2 = new LayoutExpressionParser(tokens);
           return parser2.parseExpression();
         } catch (error2) {
           const reason2 = error2 instanceof Error ? error2.message : String(error2);
-          throw new Error(`Could not parse position string ${value2}: ${reason2}`);
+          throw new Error(`Could not parse position string ${value}: ${reason2}`);
         }
       default:
-        throw new Error(`Could not parse position string ${value2}`);
+        throw new Error(`Could not parse position string ${value}`);
     }
   }
   function evaluateLayoutExpression(expression, extent) {
@@ -40982,9 +40969,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       }
       throw new Error("Unexpected token in expression");
     }
-    consumeSymbol(value2) {
+    consumeSymbol(value) {
       const token = this.peek();
-      if (token && token.type === "symbol" && token.value === value2) {
+      if (token && token.type === "symbol" && token.value === value) {
         this.index++;
         return true;
       }
@@ -41359,8 +41346,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         return;
       }
       this._requiredProps.forEach((propName) => {
-        const value2 = props[propName];
-        assert$1(Number.isFinite(value2) || Array.isArray(value2), `${propName} is required for transition`);
+        const value = props[propName];
+        assert$1(Number.isFinite(value) || Array.isArray(value), `${propName} is required for transition`);
       });
     }
   }
@@ -44072,11 +44059,11 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
   }
   function applyStyles(element2, style2) {
     if (style2) {
-      Object.entries(style2).map(([key2, value2]) => {
+      Object.entries(style2).map(([key2, value]) => {
         if (key2.startsWith("--")) {
-          element2.style.setProperty(key2, value2);
+          element2.style.setProperty(key2, value);
         } else {
-          element2.style[key2] = value2;
+          element2.style[key2] = value;
         }
       });
     }
@@ -45363,14 +45350,14 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     [3315]: 0,
     [32877]: 0
   };
-  const enable = (gl2, value2, key2) => value2 ? gl2.enable(key2) : gl2.disable(key2);
-  const hint$2 = (gl2, value2, key2) => gl2.hint(key2, value2);
-  const pixelStorei = (gl2, value2, key2) => gl2.pixelStorei(key2, value2);
-  const bindFramebuffer = (gl2, value2, key2) => {
+  const enable = (gl2, value, key2) => value ? gl2.enable(key2) : gl2.disable(key2);
+  const hint$1 = (gl2, value, key2) => gl2.hint(key2, value);
+  const pixelStorei = (gl2, value, key2) => gl2.pixelStorei(key2, value);
+  const bindFramebuffer = (gl2, value, key2) => {
     const target = key2 === 36006 ? 36009 : 36008;
-    return gl2.bindFramebuffer(target, value2);
+    return gl2.bindFramebuffer(target, value);
   };
-  const bindBuffer = (gl2, value2, key2) => {
+  const bindBuffer = (gl2, value, key2) => {
     const bindingMap = {
       [34964]: 34962,
       [36662]: 36662,
@@ -45379,38 +45366,38 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       [35055]: 35052
     };
     const glTarget = bindingMap[key2];
-    gl2.bindBuffer(glTarget, value2);
+    gl2.bindBuffer(glTarget, value);
   };
   function isArray$3(array) {
     return Array.isArray(array) || ArrayBuffer.isView(array) && !(array instanceof DataView);
   }
   const GL_PARAMETER_SETTERS = {
     [3042]: enable,
-    [32773]: (gl2, value2) => gl2.blendColor(...value2),
+    [32773]: (gl2, value) => gl2.blendColor(...value),
     [32777]: "blendEquation",
     [34877]: "blendEquation",
     [32969]: "blendFunc",
     [32968]: "blendFunc",
     [32971]: "blendFunc",
     [32970]: "blendFunc",
-    [3106]: (gl2, value2) => gl2.clearColor(...value2),
-    [3107]: (gl2, value2) => gl2.colorMask(...value2),
+    [3106]: (gl2, value) => gl2.clearColor(...value),
+    [3107]: (gl2, value) => gl2.colorMask(...value),
     [2884]: enable,
-    [2885]: (gl2, value2) => gl2.cullFace(value2),
+    [2885]: (gl2, value) => gl2.cullFace(value),
     [2929]: enable,
-    [2931]: (gl2, value2) => gl2.clearDepth(value2),
-    [2932]: (gl2, value2) => gl2.depthFunc(value2),
-    [2928]: (gl2, value2) => gl2.depthRange(...value2),
-    [2930]: (gl2, value2) => gl2.depthMask(value2),
+    [2931]: (gl2, value) => gl2.clearDepth(value),
+    [2932]: (gl2, value) => gl2.depthFunc(value),
+    [2928]: (gl2, value) => gl2.depthRange(...value),
+    [2930]: (gl2, value) => gl2.depthMask(value),
     [3024]: enable,
-    [35723]: hint$2,
-    [35725]: (gl2, value2) => gl2.useProgram(value2),
-    [36007]: (gl2, value2) => gl2.bindRenderbuffer(36161, value2),
-    [36389]: (gl2, value2) => {
+    [35723]: hint$1,
+    [35725]: (gl2, value) => gl2.useProgram(value),
+    [36007]: (gl2, value) => gl2.bindRenderbuffer(36161, value),
+    [36389]: (gl2, value) => {
       var _a2;
-      return (_a2 = gl2.bindTransformFeedback) == null ? void 0 : _a2.call(gl2, 36386, value2);
+      return (_a2 = gl2.bindTransformFeedback) == null ? void 0 : _a2.call(gl2, 36386, value);
     },
-    [34229]: (gl2, value2) => gl2.bindVertexArray(value2),
+    [34229]: (gl2, value) => gl2.bindVertexArray(value),
     [36006]: bindFramebuffer,
     [36010]: bindFramebuffer,
     [34964]: bindBuffer,
@@ -45418,9 +45405,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     [36663]: bindBuffer,
     [35053]: bindBuffer,
     [35055]: bindBuffer,
-    [2886]: (gl2, value2) => gl2.frontFace(value2),
-    [33170]: hint$2,
-    [2849]: (gl2, value2) => gl2.lineWidth(value2),
+    [2886]: (gl2, value) => gl2.frontFace(value),
+    [33170]: hint$1,
+    [2849]: (gl2, value) => gl2.lineWidth(value),
     [32823]: enable,
     [32824]: "polygonOffset",
     [10752]: "polygonOffset",
@@ -45430,11 +45417,11 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     [32938]: "sampleCoverage",
     [32939]: "sampleCoverage",
     [3089]: enable,
-    [3088]: (gl2, value2) => gl2.scissor(...value2),
+    [3088]: (gl2, value) => gl2.scissor(...value),
     [2960]: enable,
-    [2961]: (gl2, value2) => gl2.clearStencil(value2),
-    [2968]: (gl2, value2) => gl2.stencilMaskSeparate(1028, value2),
-    [36005]: (gl2, value2) => gl2.stencilMaskSeparate(1029, value2),
+    [2961]: (gl2, value) => gl2.clearStencil(value),
+    [2968]: (gl2, value) => gl2.stencilMaskSeparate(1028, value),
+    [36005]: (gl2, value) => gl2.stencilMaskSeparate(1029, value),
     [2962]: "stencilFuncFront",
     [2967]: "stencilFuncFront",
     [2963]: "stencilFuncFront",
@@ -45447,7 +45434,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     [34817]: "stencilOpBack",
     [34818]: "stencilOpBack",
     [34819]: "stencilOpBack",
-    [2978]: (gl2, value2) => gl2.viewport(...value2),
+    [2978]: (gl2, value) => gl2.viewport(...value),
     [34383]: enable,
     [10754]: enable,
     [12288]: enable,
@@ -45475,8 +45462,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       const handle2 = framebuffer && "handle" in framebuffer ? framebuffer.handle : framebuffer;
       return gl2.bindFramebuffer(36160, handle2);
     },
-    blend: (gl2, value2) => value2 ? gl2.enable(3042) : gl2.disable(3042),
-    blendColor: (gl2, value2) => gl2.blendColor(...value2),
+    blend: (gl2, value) => value ? gl2.enable(3042) : gl2.disable(3042),
+    blendColor: (gl2, value) => gl2.blendColor(...value),
     blendEquation: (gl2, args) => {
       const separateModes = typeof args === "number" ? [
         args,
@@ -45491,35 +45478,35 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       ] : args;
       gl2.blendFuncSeparate(...separateFuncs);
     },
-    clearColor: (gl2, value2) => gl2.clearColor(...value2),
-    clearDepth: (gl2, value2) => gl2.clearDepth(value2),
-    clearStencil: (gl2, value2) => gl2.clearStencil(value2),
-    colorMask: (gl2, value2) => gl2.colorMask(...value2),
-    cull: (gl2, value2) => value2 ? gl2.enable(2884) : gl2.disable(2884),
-    cullFace: (gl2, value2) => gl2.cullFace(value2),
-    depthTest: (gl2, value2) => value2 ? gl2.enable(2929) : gl2.disable(2929),
-    depthFunc: (gl2, value2) => gl2.depthFunc(value2),
-    depthMask: (gl2, value2) => gl2.depthMask(value2),
-    depthRange: (gl2, value2) => gl2.depthRange(...value2),
-    dither: (gl2, value2) => value2 ? gl2.enable(3024) : gl2.disable(3024),
-    derivativeHint: (gl2, value2) => {
-      gl2.hint(35723, value2);
+    clearColor: (gl2, value) => gl2.clearColor(...value),
+    clearDepth: (gl2, value) => gl2.clearDepth(value),
+    clearStencil: (gl2, value) => gl2.clearStencil(value),
+    colorMask: (gl2, value) => gl2.colorMask(...value),
+    cull: (gl2, value) => value ? gl2.enable(2884) : gl2.disable(2884),
+    cullFace: (gl2, value) => gl2.cullFace(value),
+    depthTest: (gl2, value) => value ? gl2.enable(2929) : gl2.disable(2929),
+    depthFunc: (gl2, value) => gl2.depthFunc(value),
+    depthMask: (gl2, value) => gl2.depthMask(value),
+    depthRange: (gl2, value) => gl2.depthRange(...value),
+    dither: (gl2, value) => value ? gl2.enable(3024) : gl2.disable(3024),
+    derivativeHint: (gl2, value) => {
+      gl2.hint(35723, value);
     },
-    frontFace: (gl2, value2) => gl2.frontFace(value2),
-    mipmapHint: (gl2, value2) => gl2.hint(33170, value2),
-    lineWidth: (gl2, value2) => gl2.lineWidth(value2),
-    polygonOffsetFill: (gl2, value2) => value2 ? gl2.enable(32823) : gl2.disable(32823),
-    polygonOffset: (gl2, value2) => gl2.polygonOffset(...value2),
-    sampleCoverage: (gl2, value2) => gl2.sampleCoverage(value2[0], value2[1] || false),
-    scissorTest: (gl2, value2) => value2 ? gl2.enable(3089) : gl2.disable(3089),
-    scissor: (gl2, value2) => gl2.scissor(...value2),
-    stencilTest: (gl2, value2) => value2 ? gl2.enable(2960) : gl2.disable(2960),
-    stencilMask: (gl2, value2) => {
-      value2 = isArray$3(value2) ? value2 : [
-        value2,
-        value2
+    frontFace: (gl2, value) => gl2.frontFace(value),
+    mipmapHint: (gl2, value) => gl2.hint(33170, value),
+    lineWidth: (gl2, value) => gl2.lineWidth(value),
+    polygonOffsetFill: (gl2, value) => value ? gl2.enable(32823) : gl2.disable(32823),
+    polygonOffset: (gl2, value) => gl2.polygonOffset(...value),
+    sampleCoverage: (gl2, value) => gl2.sampleCoverage(value[0], value[1] || false),
+    scissorTest: (gl2, value) => value ? gl2.enable(3089) : gl2.disable(3089),
+    scissor: (gl2, value) => gl2.scissor(...value),
+    stencilTest: (gl2, value) => value ? gl2.enable(2960) : gl2.disable(2960),
+    stencilMask: (gl2, value) => {
+      value = isArray$3(value) ? value : [
+        value,
+        value
       ];
-      const [mask, backMask] = value2;
+      const [mask, backMask] = value;
       gl2.stencilMaskSeparate(1028, mask);
       gl2.stencilMaskSeparate(1029, backMask);
     },
@@ -45541,7 +45528,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       gl2.stencilOpSeparate(1028, sfail, dpfail, dppass);
       gl2.stencilOpSeparate(1029, backSfail, backDpfail, backDppass);
     },
-    viewport: (gl2, value2) => gl2.viewport(...value2)
+    viewport: (gl2, value) => gl2.viewport(...value)
   };
   function getValue(glEnum, values, cache2) {
     return values[glEnum] !== void 0 ? values[glEnum] : cache2[glEnum];
@@ -45563,23 +45550,23 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     disable: (update2, capability) => update2({
       [capability]: false
     }),
-    pixelStorei: (update2, pname, value2) => update2({
-      [pname]: value2
+    pixelStorei: (update2, pname, value) => update2({
+      [pname]: value
     }),
-    hint: (update2, pname, value2) => update2({
-      [pname]: value2
+    hint: (update2, pname, value) => update2({
+      [pname]: value
     }),
-    useProgram: (update2, value2) => update2({
-      [35725]: value2
+    useProgram: (update2, value) => update2({
+      [35725]: value
     }),
-    bindRenderbuffer: (update2, target, value2) => update2({
-      [36007]: value2
+    bindRenderbuffer: (update2, target, value) => update2({
+      [36007]: value
     }),
-    bindTransformFeedback: (update2, target, value2) => update2({
-      [36389]: value2
+    bindTransformFeedback: (update2, target, value) => update2({
+      [36389]: value
     }),
-    bindVertexArray: (update2, value2) => update2({
-      [34229]: value2
+    bindVertexArray: (update2, value) => update2({
+      [34229]: value
     }),
     bindFramebuffer: (update2, target, framebuffer) => {
       switch (target) {
@@ -45702,8 +45689,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       [32824]: factor2,
       [10752]: units
     }),
-    sampleCoverage: (update2, value2, invert2) => update2({
-      [32938]: value2,
+    sampleCoverage: (update2, value, invert2) => update2({
+      [32938]: value,
       [32939]: invert2
     }),
     scissor: (update2, x2, y2, width, height) => update2({
@@ -45912,15 +45899,15 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       let oldValue;
       const oldValues = this.stateStack.length > 0 ? this.stateStack[this.stateStack.length - 1] : null;
       for (const key2 in values) {
-        const value2 = values[key2];
+        const value = values[key2];
         const cached = this.cache[key2];
-        if (!deepArrayEqual(value2, cached)) {
+        if (!deepArrayEqual(value, cached)) {
           valueChanged = true;
           oldValue = cached;
           if (oldValues && !(key2 in oldValues)) {
             oldValues[key2] = cached;
           }
-          this.cache[key2] = value2;
+          this.cache[key2] = value;
         }
       }
       return {
@@ -47633,8 +47620,8 @@ ${source2}`;
       gl2.blendFuncSeparate(colorSrcFactor, colorDstFactor, alphaSrcFactor, alphaDstFactor);
     }
   }
-  function convertCompareFunction(parameter, value2) {
-    return map$2(parameter, value2, {
+  function convertCompareFunction(parameter, value) {
+    return map$2(parameter, value, {
       never: 512,
       less: 513,
       equal: 514,
@@ -47645,8 +47632,8 @@ ${source2}`;
       always: 519
     });
   }
-  function convertStencilOperation(parameter, value2) {
-    return map$2(parameter, value2, {
+  function convertStencilOperation(parameter, value) {
+    return map$2(parameter, value, {
       keep: 7680,
       zero: 0,
       replace: 7681,
@@ -47657,8 +47644,8 @@ ${source2}`;
       "decrement-wrap": 34056
     });
   }
-  function convertBlendOperationToEquation(parameter, value2) {
-    return map$2(parameter, value2, {
+  function convertBlendOperationToEquation(parameter, value) {
+    return map$2(parameter, value, {
       add: 32774,
       subtract: 32778,
       "reverse-subtract": 32779,
@@ -47666,8 +47653,8 @@ ${source2}`;
       max: 32776
     });
   }
-  function convertBlendFactorToFunction(parameter, value2, type = "color") {
-    return map$2(parameter, value2, {
+  function convertBlendFactorToFunction(parameter, value, type = "color") {
+    return map$2(parameter, value, {
       one: 1,
       zero: 0,
       src: 768,
@@ -47687,17 +47674,17 @@ ${source2}`;
       "one-minus-src1-alpha": 771
     });
   }
-  function message$1(parameter, value2) {
-    return `Illegal parameter ${value2} for ${parameter}`;
+  function message$1(parameter, value) {
+    return `Illegal parameter ${value} for ${parameter}`;
   }
-  function map$2(parameter, value2, valueMap) {
-    if (!(value2 in valueMap)) {
-      throw new Error(message$1(parameter, value2));
+  function map$2(parameter, value, valueMap) {
+    if (!(value in valueMap)) {
+      throw new Error(message$1(parameter, value));
     }
-    return valueMap[value2];
+    return valueMap[value];
   }
-  function mapBoolean(parameter, value2) {
-    return value2;
+  function mapBoolean(parameter, value) {
+    return value;
   }
   function isObjectEmpty$1(obj) {
     let isEmpty = true;
@@ -47804,15 +47791,15 @@ ${source2}`;
       return `Sampler(${this.id},${JSON.stringify(this.props)})`;
     }
     _setSamplerParameters(parameters) {
-      for (const [pname, value2] of Object.entries(parameters)) {
+      for (const [pname, value] of Object.entries(parameters)) {
         const param = Number(pname);
         switch (param) {
           case 33082:
           case 33083:
-            this.device.gl.samplerParameterf(this.handle, param, value2);
+            this.device.gl.samplerParameterf(this.handle, param, value);
             break;
           default:
-            this.device.gl.samplerParameteri(this.handle, param, value2);
+            this.device.gl.samplerParameteri(this.handle, param, value);
             break;
         }
       }
@@ -47826,18 +47813,18 @@ ${source2}`;
     const webglState = WebGLStateTracker.get(gl2);
     webglState.push();
     setGLParameters(gl2, parameters);
-    let value2;
+    let value;
     if (nocatch) {
-      value2 = func(gl2);
+      value = func(gl2);
       webglState.pop();
     } else {
       try {
-        value2 = func(gl2);
+        value = func(gl2);
       } finally {
         webglState.pop();
       }
     }
-    return value2;
+    return value;
   }
   function isObjectEmpty(object) {
     for (const key2 in object) {
@@ -48218,29 +48205,29 @@ ${source2}`;
       this.gl.bindTexture(this.glTarget, this.handle);
       for (const [pname, pvalue] of Object.entries(parameters)) {
         const param = Number(pname);
-        const value2 = pvalue;
+        const value = pvalue;
         switch (param) {
           case 33082:
           case 33083:
-            this.gl.texParameterf(this.glTarget, param, value2);
+            this.gl.texParameterf(this.glTarget, param, value);
             break;
           case 10240:
           case 10241:
-            this.gl.texParameteri(this.glTarget, param, value2);
+            this.gl.texParameteri(this.glTarget, param, value);
             break;
           case 10242:
           case 10243:
           case 32882:
-            this.gl.texParameteri(this.glTarget, param, value2);
+            this.gl.texParameteri(this.glTarget, param, value);
             break;
           case 34046:
             if (this.device.features.has("texture-filterable-anisotropic-webgl")) {
-              this.gl.texParameteri(this.glTarget, param, value2);
+              this.gl.texParameteri(this.glTarget, param, value);
             }
             break;
           case 34892:
           case 34893:
-            this.gl.texParameteri(this.glTarget, param, value2);
+            this.gl.texParameteri(this.glTarget, param, value);
             break;
         }
       }
@@ -48298,9 +48285,9 @@ ${source2}`;
   function getWebGLCubeFaceTarget(glTarget, dimension, level) {
     return dimension === "cube" ? 34069 + level : glTarget;
   }
-  function setUniform(gl2, location2, type, value2) {
+  function setUniform(gl2, location2, type, value) {
     const gl22 = gl2;
-    let uniformValue = value2;
+    let uniformValue = value;
     if (uniformValue === true) {
       uniformValue = 1;
     }
@@ -48326,10 +48313,10 @@ ${source2}`;
       case 36307:
       case 36308:
       case 36311:
-        if (typeof value2 !== "number") {
+        if (typeof value !== "number") {
           throw new Error("samplers must be set to integers");
         }
-        return gl2.uniform1i(location2, value2);
+        return gl2.uniform1i(location2, value);
       case 5126:
         return gl2.uniform1fv(location2, arrayValue);
       case 35664:
@@ -48457,25 +48444,25 @@ ${source2}`;
     }
     setBindings(bindings, options) {
       const flatBindings = flattenBindingsByGroup(normalizeBindingsByGroup(this.shaderLayout, bindings));
-      for (const [name2, value2] of Object.entries(flatBindings)) {
+      for (const [name2, value] of Object.entries(flatBindings)) {
         const binding = getShaderLayoutBindingByName(this.shaderLayout, name2);
         if (!binding) {
           const validBindings = this.shaderLayout.bindings.map((binding_) => `"${binding_.name}"`).join(", ");
           if (!(options == null ? void 0 : options.disableWarnings)) {
-            log$3.warn(`No binding "${name2}" in render pipeline "${this.id}", expected one of ${validBindings}`, value2)();
+            log$3.warn(`No binding "${name2}" in render pipeline "${this.id}", expected one of ${validBindings}`, value)();
           }
         } else {
-          if (!value2) {
+          if (!value) {
             log$3.warn(`Unsetting binding "${name2}" in render pipeline "${this.id}"`)();
           }
           switch (binding.type) {
             case "uniform":
-              if (!(value2 instanceof WEBGLBuffer) && !(value2.buffer instanceof WEBGLBuffer)) {
+              if (!(value instanceof WEBGLBuffer) && !(value.buffer instanceof WEBGLBuffer)) {
                 throw new Error("buffer value");
               }
               break;
             case "texture":
-              if (!(value2 instanceof WEBGLTextureView || value2 instanceof WEBGLTexture || value2 instanceof WEBGLFramebuffer)) {
+              if (!(value instanceof WEBGLTextureView || value instanceof WEBGLTexture || value instanceof WEBGLFramebuffer)) {
                 throw new Error(`${this} Bad texture binding for ${name2}`);
               }
               break;
@@ -48485,7 +48472,7 @@ ${source2}`;
             default:
               throw new Error(binding.type);
           }
-          this.bindings[name2] = value2;
+          this.bindings[name2] = value;
         }
       }
     }
@@ -48552,8 +48539,8 @@ ${source2}`;
       let textureUnit = 0;
       let uniformBufferIndex = 0;
       for (const binding of this.shaderLayout.bindings) {
-        const value2 = getBindingValueForLayoutBinding(bindings, binding.name);
-        if (!value2) {
+        const value = getBindingValueForLayoutBinding(bindings, binding.name);
+        if (!value) {
           throw new Error(`No value for binding ${binding.name} in ${this.id}`);
         }
         switch (binding.type) {
@@ -48564,26 +48551,26 @@ ${source2}`;
               throw new Error(`Invalid uniform block name ${name2}`);
             }
             gl2.uniformBlockBinding(this.handle, location2, uniformBufferIndex);
-            if (value2 instanceof WEBGLBuffer) {
-              gl2.bindBufferBase(35345, uniformBufferIndex, value2.handle);
+            if (value instanceof WEBGLBuffer) {
+              gl2.bindBufferBase(35345, uniformBufferIndex, value.handle);
             } else {
-              const bufferBinding = value2;
+              const bufferBinding = value;
               gl2.bindBufferRange(35345, uniformBufferIndex, bufferBinding.buffer.handle, bufferBinding.offset || 0, bufferBinding.size || bufferBinding.buffer.byteLength - (bufferBinding.offset || 0));
             }
             uniformBufferIndex += 1;
             break;
           case "texture":
-            if (!(value2 instanceof WEBGLTextureView || value2 instanceof WEBGLTexture || value2 instanceof WEBGLFramebuffer)) {
+            if (!(value instanceof WEBGLTextureView || value instanceof WEBGLTexture || value instanceof WEBGLFramebuffer)) {
               throw new Error("texture");
             }
             let texture;
-            if (value2 instanceof WEBGLTextureView) {
-              texture = value2.texture;
-            } else if (value2 instanceof WEBGLTexture) {
-              texture = value2;
-            } else if (value2 instanceof WEBGLFramebuffer && value2.colorAttachments[0] instanceof WEBGLTextureView) {
+            if (value instanceof WEBGLTextureView) {
+              texture = value.texture;
+            } else if (value instanceof WEBGLTexture) {
+              texture = value;
+            } else if (value instanceof WEBGLFramebuffer && value.colorAttachments[0] instanceof WEBGLTextureView) {
               log$3.warn("Passing framebuffer in texture binding may be deprecated. Use fbo.colorAttachments[0] instead")();
-              texture = value2.colorAttachments[0].texture;
+              texture = value.colorAttachments[0].texture;
             } else {
               throw new Error("No texture");
             }
@@ -48602,9 +48589,9 @@ ${source2}`;
     _applyUniforms(uniforms) {
       for (const uniformLayout of this.shaderLayout.uniforms || []) {
         const { name: name2, location: location2, type, textureUnit } = uniformLayout;
-        const value2 = uniforms[name2] ?? textureUnit;
-        if (value2 !== void 0) {
-          setUniform(this.device.gl, location2, type, value2);
+        const value = uniforms[name2] ?? textureUnit;
+        if (value !== void 0) {
+          setUniform(this.device.gl, location2, type, value);
         }
       }
     }
@@ -49408,7 +49395,7 @@ ${source2}`;
         });
       }
     }
-    clearColorBuffer(drawBuffer = 0, value2 = [
+    clearColorBuffer(drawBuffer = 0, value = [
       0,
       0,
       0,
@@ -49417,20 +49404,20 @@ ${source2}`;
       withGLParameters(this.device.gl, {
         framebuffer: this.props.framebuffer
       }, () => {
-        switch (value2.constructor) {
+        switch (value.constructor) {
           case Int8Array:
           case Int16Array:
           case Int32Array:
-            this.device.gl.clearBufferiv(6144, drawBuffer, value2);
+            this.device.gl.clearBufferiv(6144, drawBuffer, value);
             break;
           case Uint8Array:
           case Uint8ClampedArray:
           case Uint16Array:
           case Uint32Array:
-            this.device.gl.clearBufferuiv(6144, drawBuffer, value2);
+            this.device.gl.clearBufferuiv(6144, drawBuffer, value);
             break;
           case Float32Array:
-            this.device.gl.clearBufferfv(6144, drawBuffer, value2);
+            this.device.gl.clearBufferfv(6144, drawBuffer, value);
             break;
           default:
             throw new Error("clearColorBuffer: color must be typed array");
@@ -49579,9 +49566,9 @@ ${source2}`;
       this.attributes[location2] = buffer2;
       this.device.gl.bindVertexArray(null);
     }
-    setConstantWebGL(location2, value2) {
+    setConstantWebGL(location2, value) {
       this._enable(location2, false);
-      this.attributes[location2] = value2;
+      this.attributes[location2] = value;
     }
     bindBeforeRender() {
       this.device.gl.bindVertexArray(this.handle);
@@ -49628,8 +49615,8 @@ ${source2}`;
         this.device.gl.bindVertexArray(null);
       }
     }
-    getConstantBuffer(elementCount, value2) {
-      const constantValue = normalizeConstantArrayValue(value2);
+    getConstantBuffer(elementCount, value) {
+      const constantValue = normalizeConstantArrayValue(value);
       const byteLength = constantValue.byteLength * elementCount;
       const length2 = constantValue.length * elementCount;
       if (this.buffer && byteLength !== this.buffer.byteLength) {
@@ -49641,7 +49628,7 @@ ${source2}`;
       });
       updateNeeded || (updateNeeded = !compareConstantArrayValues$1(constantValue, this.bufferValue));
       if (updateNeeded) {
-        const typedArray = getScratchArray(value2.constructor, length2);
+        const typedArray = getScratchArray(value.constructor, length2);
         fillArray({
           target: typedArray,
           source: constantValue,
@@ -49649,7 +49636,7 @@ ${source2}`;
           count: length2
         });
         this.buffer.write(typedArray);
-        this.bufferValue = value2;
+        this.bufferValue = value;
       }
       return this.buffer;
     }
@@ -49747,17 +49734,17 @@ ${source2}`;
         this.gl.bindTransformFeedback(36386, funcOrHandle);
         return this;
       }
-      let value2;
+      let value;
       if (!this._bound) {
         this.gl.bindTransformFeedback(36386, this.handle);
         this._bound = true;
-        value2 = funcOrHandle();
+        value = funcOrHandle();
         this._bound = false;
         this.gl.bindTransformFeedback(36386, null);
       } else {
-        value2 = funcOrHandle();
+        value = funcOrHandle();
       }
-      return value2;
+      return value;
     }
     unbind() {
       this.bind(null);
@@ -49808,11 +49795,11 @@ ${source2}`;
       }
     }
   }
-  function isIndex(value2) {
-    if (typeof value2 === "number") {
-      return Number.isInteger(value2);
+  function isIndex(value) {
+    if (typeof value === "number") {
+      return Number.isInteger(value);
     }
-    return /^\d+$/.test(value2);
+    return /^\d+$/.test(value);
   }
   class WEBGLQuerySet extends QuerySet {
     constructor(device, props) {
@@ -50543,21 +50530,21 @@ ${source2}`;
       const webglState = WebGLStateTracker.get(this.gl);
       webglState.pop();
     }
-    getGLKey(value2, options) {
-      const number2 = Number(value2);
+    getGLKey(value, options) {
+      const number2 = Number(value);
       for (const key2 in this.gl) {
         if (this.gl[key2] === number2) {
           return `GL.${key2}`;
         }
       }
-      return (options == null ? void 0 : options.emptyIfUnknown) ? "" : String(value2);
+      return (options == null ? void 0 : options.emptyIfUnknown) ? "" : String(value);
     }
     getGLKeys(glParameters) {
       const opts = {
         emptyIfUnknown: true
       };
-      return Object.entries(glParameters).reduce((keys2, [key2, value2]) => {
-        keys2[`${key2}:${this.getGLKey(key2, opts)}`] = `${value2}:${this.getGLKey(value2, opts)}`;
+      return Object.entries(glParameters).reduce((keys2, [key2, value]) => {
+        keys2[`${key2}:${this.getGLKey(key2, opts)}`] = `${value}:${this.getGLKey(value, opts)}`;
         return keys2;
       }, {});
     }
@@ -51692,14 +51679,14 @@ ${source2}`;
     getValue(attributeName = this.id, options = null) {
       const result = {};
       if (this.state.constant) {
-        const value2 = this.value;
+        const value = this.value;
         if (options) {
           const shaderAttributeDef = resolveShaderAttribute(this.getAccessor(), options);
-          const offset = shaderAttributeDef.offset / value2.BYTES_PER_ELEMENT;
+          const offset = shaderAttributeDef.offset / value.BYTES_PER_ELEMENT;
           const size = shaderAttributeDef.size || this.size;
-          result[attributeName] = value2.subarray(offset, offset + size);
+          result[attributeName] = value.subarray(offset, offset + size);
         } else {
-          result[attributeName] = value2;
+          result[attributeName] = value;
         }
       } else {
         result[attributeName] = this.getBuffer();
@@ -51759,14 +51746,14 @@ ${source2}`;
           min2
         ];
       } else {
-        const { value: value2, numInstances, size } = this;
+        const { value, numInstances, size } = this;
         const len2 = numInstances * size;
-        if (value2 && len2 && value2.length >= len2) {
+        if (value && len2 && value.length >= len2) {
           const min2 = new Array(size).fill(Infinity);
           const max2 = new Array(size).fill(-Infinity);
           for (let i2 = 0; i2 < len2; ) {
             for (let j2 = 0; j2 < size; j2++) {
-              const v2 = value2[i2++];
+              const v2 = value[i2++];
               if (v2 < min2[j2]) min2[j2] = v2;
               if (v2 > max2[j2]) max2[j2] = v2;
             }
@@ -51813,18 +51800,18 @@ ${source2}`;
       }
       state.bounds = null;
       if (opts.constant) {
-        let value2 = opts.value;
-        value2 = this._normalizeValue(value2, [], 0);
+        let value = opts.value;
+        value = this._normalizeValue(value, [], 0);
         if (this.settings.normalized) {
-          value2 = this.normalizeConstant(value2);
+          value = this.normalizeConstant(value);
         }
-        const hasChanged = !state.constant || !this._areValuesEqual(value2, this.value);
+        const hasChanged = !state.constant || !this._areValuesEqual(value, this.value);
         if (!hasChanged) {
           return false;
         }
         state.externalBuffer = null;
         state.constant = true;
-        this.value = ArrayBuffer.isView(value2) ? value2 : new Float32Array(value2);
+        this.value = ArrayBuffer.isView(value) ? value : new Float32Array(value);
       } else if (opts.buffer) {
         const buffer2 = opts.buffer;
         state.externalBuffer = buffer2;
@@ -51832,102 +51819,102 @@ ${source2}`;
         this.value = opts.value || null;
       } else if (opts.value) {
         this._checkExternalBuffer(opts);
-        let value2 = opts.value;
+        let value = opts.value;
         state.externalBuffer = null;
         state.constant = false;
-        this.value = value2;
+        this.value = value;
         let { buffer: buffer2 } = this;
         const stride = getStride(accessor);
         const byteOffset = (accessor.vertexOffset || 0) * stride;
-        if (this.doublePrecision && value2 instanceof Float64Array) {
-          value2 = toDoublePrecisionArray(value2, accessor);
+        if (this.doublePrecision && value instanceof Float64Array) {
+          value = toDoublePrecisionArray(value, accessor);
         }
         if (this.settings.isIndexed) {
           const ArrayType = this.settings.defaultType;
-          if (value2.constructor !== ArrayType) {
-            value2 = new ArrayType(value2);
+          if (value.constructor !== ArrayType) {
+            value = new ArrayType(value);
           }
         }
-        const requiredBufferSize = value2.byteLength + byteOffset + stride * 2;
+        const requiredBufferSize = value.byteLength + byteOffset + stride * 2;
         if (!buffer2 || buffer2.byteLength < requiredBufferSize) {
           buffer2 = this._createBuffer(requiredBufferSize);
         }
-        buffer2.write(value2, byteOffset);
+        buffer2.write(value, byteOffset);
       }
       this.setAccessor(accessor);
       return true;
     }
     updateSubBuffer(opts = {}) {
       this.state.bounds = null;
-      const value2 = this.value;
+      const value = this.value;
       const { startOffset = 0, endOffset } = opts;
-      this.buffer.write(this.doublePrecision && value2 instanceof Float64Array ? toDoublePrecisionArray(value2, {
+      this.buffer.write(this.doublePrecision && value instanceof Float64Array ? toDoublePrecisionArray(value, {
         size: this.size,
         startIndex: startOffset,
         endIndex: endOffset
-      }) : value2.subarray(startOffset, endOffset), startOffset * value2.BYTES_PER_ELEMENT + this.byteOffset);
+      }) : value.subarray(startOffset, endOffset), startOffset * value.BYTES_PER_ELEMENT + this.byteOffset);
     }
     allocate(numInstances, copy2 = false) {
       const { state } = this;
       const oldValue = state.allocatedValue;
-      const value2 = defaultTypedArrayManager.allocate(oldValue, numInstances + 1, {
+      const value = defaultTypedArrayManager.allocate(oldValue, numInstances + 1, {
         size: this.size,
         type: this.settings.defaultType,
         copy: copy2
       });
-      this.value = value2;
+      this.value = value;
       const { byteOffset } = this;
       let { buffer: buffer2 } = this;
-      if (!buffer2 || buffer2.byteLength < value2.byteLength + byteOffset) {
-        buffer2 = this._createBuffer(value2.byteLength + byteOffset);
+      if (!buffer2 || buffer2.byteLength < value.byteLength + byteOffset) {
+        buffer2 = this._createBuffer(value.byteLength + byteOffset);
         if (copy2 && oldValue) {
           buffer2.write(oldValue instanceof Float64Array ? toDoublePrecisionArray(oldValue, this) : oldValue, byteOffset);
         }
       }
-      state.allocatedValue = value2;
+      state.allocatedValue = value;
       state.constant = false;
       state.externalBuffer = null;
       this.setAccessor(this.settings);
       return true;
     }
     _checkExternalBuffer(opts) {
-      const { value: value2 } = opts;
-      if (!ArrayBuffer.isView(value2)) {
+      const { value } = opts;
+      if (!ArrayBuffer.isView(value)) {
         throw new Error(`Attribute ${this.id} value is not TypedArray`);
       }
       const ArrayType = this.settings.defaultType;
       let illegalArrayType = false;
       if (this.doublePrecision) {
-        illegalArrayType = value2.BYTES_PER_ELEMENT < 4;
+        illegalArrayType = value.BYTES_PER_ELEMENT < 4;
       }
       if (illegalArrayType) {
-        throw new Error(`Attribute ${this.id} does not support ${value2.constructor.name}`);
+        throw new Error(`Attribute ${this.id} does not support ${value.constructor.name}`);
       }
-      if (!(value2 instanceof ArrayType) && this.settings.normalized && !("normalized" in opts)) {
+      if (!(value instanceof ArrayType) && this.settings.normalized && !("normalized" in opts)) {
         defaultLogger.warn(`Attribute ${this.id} is normalized`)();
       }
     }
-    normalizeConstant(value2) {
+    normalizeConstant(value) {
       switch (this.settings.type) {
         case "snorm8":
-          return new Float32Array(value2).map((x2) => (x2 + 128) / 255 * 2 - 1);
+          return new Float32Array(value).map((x2) => (x2 + 128) / 255 * 2 - 1);
         case "snorm16":
-          return new Float32Array(value2).map((x2) => (x2 + 32768) / 65535 * 2 - 1);
+          return new Float32Array(value).map((x2) => (x2 + 32768) / 65535 * 2 - 1);
         case "unorm8":
-          return new Float32Array(value2).map((x2) => x2 / 255);
+          return new Float32Array(value).map((x2) => x2 / 255);
         case "unorm16":
-          return new Float32Array(value2).map((x2) => x2 / 65535);
+          return new Float32Array(value).map((x2) => x2 / 65535);
         default:
-          return value2;
+          return value;
       }
     }
-    _normalizeValue(value2, out, start) {
+    _normalizeValue(value, out, start) {
       const { defaultValue, size } = this.settings;
-      if (Number.isFinite(value2)) {
-        out[start] = value2;
+      if (Number.isFinite(value)) {
+        out[start] = value;
         return out;
       }
-      if (!value2) {
+      if (!value) {
         let i2 = size;
         while (--i2 >= 0) {
           out[start + i2] = defaultValue[i2];
@@ -51936,18 +51923,18 @@ ${source2}`;
       }
       switch (size) {
         case 4:
-          out[start + 3] = Number.isFinite(value2[3]) ? value2[3] : defaultValue[3];
+          out[start + 3] = Number.isFinite(value[3]) ? value[3] : defaultValue[3];
         case 3:
-          out[start + 2] = Number.isFinite(value2[2]) ? value2[2] : defaultValue[2];
+          out[start + 2] = Number.isFinite(value[2]) ? value[2] : defaultValue[2];
         case 2:
-          out[start + 1] = Number.isFinite(value2[1]) ? value2[1] : defaultValue[1];
+          out[start + 1] = Number.isFinite(value[1]) ? value[1] : defaultValue[1];
         case 1:
-          out[start + 0] = Number.isFinite(value2[0]) ? value2[0] : defaultValue[0];
+          out[start + 0] = Number.isFinite(value[0]) ? value[0] : defaultValue[0];
           break;
         default:
           let i2 = size;
           while (--i2 >= 0) {
-            out[start + i2] = Number.isFinite(value2[i2]) ? value2[i2] : defaultValue[i2];
+            out[start + i2] = Number.isFinite(value[i2]) ? value[i2] : defaultValue[i2];
           }
       }
       return out;
@@ -52058,7 +52045,7 @@ ${source2}`;
       Infinity
     ]
   ];
-  function add$4(rangeList, range2) {
+  function add$3(rangeList, range2) {
     if (rangeList === FULL) {
       return rangeList;
     }
@@ -52179,7 +52166,7 @@ ${source2}`;
       this.setNeedsRedraw(reason2);
       if (dataRange) {
         const { startRow = 0, endRow = Infinity } = dataRange;
-        this.state.updateRanges = add$4(this.state.updateRanges, [
+        this.state.updateRanges = add$3(this.state.updateRanges, [
           startRow,
           endRow
         ]);
@@ -52250,11 +52237,11 @@ ${source2}`;
       this.setNeedsRedraw();
       return updated;
     }
-    setConstantValue(context, value2) {
-      if (value2 === void 0 || typeof value2 === "function") {
+    setConstantValue(context, value) {
+      if (value === void 0 || typeof value === "function") {
         return false;
       }
-      const transformedValue = this.settings.transform && context ? this.settings.transform.call(context, value2) : value2;
+      const transformedValue = this.settings.transform && context ? this.settings.transform.call(context, value) : value;
       if (this.device.type === "webgpu") {
         return this.setConstantBufferValue(transformedValue, this.numInstances);
       }
@@ -52268,9 +52255,9 @@ ${source2}`;
       this.clearNeedsUpdate();
       return true;
     }
-    setConstantBufferValue(value2, numInstances) {
+    setConstantBufferValue(value, numInstances) {
       const ArrayType = this.settings.defaultType;
-      const constantValue = this._normalizeValue(value2, new ArrayType(this.size), 0);
+      const constantValue = this._normalizeValue(value, new ArrayType(this.size), 0);
       if (this._hasConstantBufferValue(constantValue, numInstances)) {
         this.constant = false;
         this.clearNeedsUpdate();
@@ -52290,7 +52277,7 @@ ${source2}`;
       }
       return hasChanged;
     }
-    _hasConstantBufferValue(value2, numInstances) {
+    _hasConstantBufferValue(value, numInstances) {
       const currentValue = this.value;
       const expectedLength = Math.max(numInstances, 1) * this.size;
       if (!ArrayBuffer.isView(currentValue) || currentValue.length !== expectedLength || currentValue.length % this.size !== 0) {
@@ -52298,7 +52285,7 @@ ${source2}`;
       }
       for (let i2 = 0; i2 < currentValue.length; i2 += this.size) {
         for (let j2 = 0; j2 < this.size; j2++) {
-          if (currentValue[i2 + j2] !== value2[j2]) {
+          if (currentValue[i2 + j2] !== value[j2]) {
             return false;
           }
         }
@@ -52395,7 +52382,7 @@ ${source2}`;
       return result;
     }
     _autoUpdater(attribute2, { data: data2, startRow, endRow, props, numInstances }) {
-      const { settings, state, value: value2, size, startIndices } = attribute2;
+      const { settings, state, value, size, startIndices } = attribute2;
       const { accessor, transform } = settings;
       const accessorFunc = state.binaryAccessor || (typeof accessor === "function" ? accessor : props[accessor]);
       assert$1(typeof accessorFunc === "function", `accessor "${accessor}" is not a function`);
@@ -52412,15 +52399,15 @@ ${source2}`;
           if (objectValue && Array.isArray(objectValue[0])) {
             let startIndex = i2;
             for (const item2 of objectValue) {
-              attribute2._normalizeValue(item2, value2, startIndex);
+              attribute2._normalizeValue(item2, value, startIndex);
               startIndex += size;
             }
           } else if (objectValue && objectValue.length > size) {
-            value2.set(objectValue, i2);
+            value.set(objectValue, i2);
           } else {
             attribute2._normalizeValue(objectValue, objectInfo.target, 0);
             fillArray$1({
-              target: value2,
+              target: value,
               source: objectInfo.target,
               start: i2,
               count: numVertices
@@ -52428,7 +52415,7 @@ ${source2}`;
           }
           i2 += numVertices * size;
         } else {
-          attribute2._normalizeValue(objectValue, value2, i2);
+          attribute2._normalizeValue(objectValue, value, i2);
           i2 += size;
         }
       }
@@ -52441,19 +52428,19 @@ ${source2}`;
       }
     }
     _checkAttributeArray() {
-      const { value: value2 } = this;
+      const { value } = this;
       const limit = Math.min(4, this.size);
-      if (value2 && value2.length >= limit) {
+      if (value && value.length >= limit) {
         let valid2 = true;
         switch (limit) {
           case 4:
-            valid2 = valid2 && Number.isFinite(value2[3]);
+            valid2 = valid2 && Number.isFinite(value[3]);
           case 3:
-            valid2 = valid2 && Number.isFinite(value2[2]);
+            valid2 = valid2 && Number.isFinite(value[2]);
           case 2:
-            valid2 = valid2 && Number.isFinite(value2[1]);
+            valid2 = valid2 && Number.isFinite(value[1]);
           case 1:
-            valid2 = valid2 && Number.isFinite(value2[0]);
+            valid2 = valid2 && Number.isFinite(value[0]);
             break;
           default:
             valid2 = false;
@@ -52526,10 +52513,10 @@ ${source2}`;
     return target;
   }
   function cloneAttribute(attribute2) {
-    const { device, settings, value: value2 } = attribute2;
+    const { device, settings, value } = attribute2;
     const newAttribute = new Attribute(device, settings);
     newAttribute.setData({
-      value: value2 instanceof Float64Array ? new Float64Array(0) : new Float32Array(0),
+      value: value instanceof Float64Array ? new Float64Array(0) : new Float32Array(0),
       normalized: settings.normalized
     });
     return newAttribute;
@@ -52566,8 +52553,8 @@ ${source2}`;
     buffers.push(buffers.shift());
   }
   function getAttributeBufferLength(attribute2, numInstances) {
-    const { doublePrecision, settings, value: value2, size } = attribute2;
-    const multiplier = doublePrecision && value2 instanceof Float64Array ? 2 : 1;
+    const { doublePrecision, settings, value, size } = attribute2;
+    const multiplier = doublePrecision && value instanceof Float64Array ? 2 : 1;
     let maxVertexOffset = 0;
     const { shaderAttributes } = attribute2.settings;
     if (shaderAttributes) {
@@ -52575,7 +52562,7 @@ ${source2}`;
         maxVertexOffset = Math.max(maxVertexOffset, shaderAttribute.vertexOffset ?? 0);
       }
     }
-    return (settings.noAlloc ? value2.length : (numInstances + maxVertexOffset) * size) * multiplier;
+    return (settings.noAlloc ? value.length : (numInstances + maxVertexOffset) * size) * multiplier;
   }
   function matchBuffer({ device, source: source2, target }) {
     if (!target || target.byteLength < source2.byteLength) {
@@ -52602,7 +52589,7 @@ ${source2}`;
     const toData = isConstant ? attribute2.value : new ArrayType(attribute2.getBuffer().readSyncWebGL(byteOffset, toLength * ArrayType.BYTES_PER_ELEMENT).buffer);
     if (attribute2.settings.normalized && !isConstant) {
       const getter = getData;
-      getData = (value2, chunk) => attribute2.normalizeConstant(getter(value2, chunk));
+      getData = (value, chunk) => attribute2.normalizeConstant(getter(value, chunk));
     }
     const getMissingData = isConstant ? (i2, chunk) => getData(toData, chunk) : (i2, chunk) => getData(toData.subarray(i2 + byteOffset, i2 + byteOffset + size), chunk);
     const source2 = buffer2 ? new Float32Array(buffer2.readSyncWebGL(targetByteOffset, fromLength * 4).buffer) : new Float32Array(0);
@@ -53457,8 +53444,8 @@ void main(void) {
       const { transitions } = this;
       if (transitions.has(key2)) {
         const transition2 = transitions.get(key2);
-        const { value: value2 = transition2.settings.fromValue } = transition2;
-        fromValue = value2;
+        const { value = transition2.settings.fromValue } = transition2;
+        fromValue = value;
         this.remove(key2);
       }
       settings = normalizeTransitionSettings(settings);
@@ -53706,11 +53693,11 @@ void main(void) {
     }
     throw new Error(ERR_NOT_CONTAINER);
   }
-  function isPlainObject$3(value2) {
-    return value2 !== null && typeof value2 === "object" && value2.constructor === Object;
+  function isPlainObject$3(value) {
+    return value !== null && typeof value === "object" && value.constructor === Object;
   }
-  function isObject$1(value2) {
-    return value2 !== null && typeof value2 === "object";
+  function isObject$1(value) {
+    return value !== null && typeof value === "object";
   }
   function mergeShaders(target, source2) {
     if (!source2) {
@@ -53802,7 +53789,7 @@ void main(void) {
   }
   const TYPE_DEFINITIONS = {
     boolean: {
-      validate(value2, propType) {
+      validate(value, propType) {
         return true;
       },
       equal(value1, value2, propType) {
@@ -53810,21 +53797,21 @@ void main(void) {
       }
     },
     number: {
-      validate(value2, propType) {
-        return Number.isFinite(value2) && (!("max" in propType) || value2 <= propType.max) && (!("min" in propType) || value2 >= propType.min);
+      validate(value, propType) {
+        return Number.isFinite(value) && (!("max" in propType) || value <= propType.max) && (!("min" in propType) || value >= propType.min);
       }
     },
     color: {
-      validate(value2, propType) {
-        return propType.optional && !value2 || isArray$1(value2) && (value2.length === 3 || value2.length === 4);
+      validate(value, propType) {
+        return propType.optional && !value || isArray$1(value) && (value.length === 3 || value.length === 4);
       },
       equal(value1, value2, propType) {
         return deepEqual$1(value1, value2, 1);
       }
     },
     accessor: {
-      validate(value2, propType) {
-        const valueType = getTypeOf(value2);
+      validate(value, propType) {
+        const valueType = getTypeOf(value);
         return valueType === "function" || valueType === getTypeOf(propType.value);
       },
       equal(value1, value2, propType) {
@@ -53835,8 +53822,8 @@ void main(void) {
       }
     },
     array: {
-      validate(value2, propType) {
-        return propType.optional && !value2 || isArray$1(value2);
+      validate(value, propType) {
+        return propType.optional && !value || isArray$1(value);
       },
       equal(value1, value2, propType) {
         const { compare } = propType;
@@ -53855,8 +53842,8 @@ void main(void) {
       }
     },
     function: {
-      validate(value2, propType) {
-        return propType.optional && !value2 || typeof value2 === "function";
+      validate(value, propType) {
+        return propType.optional && !value || typeof value === "function";
       },
       equal(value1, value2, propType) {
         const shouldIgnore = !propType.compare && propType.ignore !== false;
@@ -53864,33 +53851,33 @@ void main(void) {
       }
     },
     data: {
-      transform: (value2, propType, component) => {
-        if (!value2) {
-          return value2;
+      transform: (value, propType, component) => {
+        if (!value) {
+          return value;
         }
         const { dataTransform } = component.props;
         if (dataTransform) {
-          return dataTransform(value2);
+          return dataTransform(value);
         }
-        if (typeof value2.shape === "string" && value2.shape.endsWith("-table") && Array.isArray(value2.data)) {
-          return value2.data;
+        if (typeof value.shape === "string" && value.shape.endsWith("-table") && Array.isArray(value.data)) {
+          return value.data;
         }
-        return value2;
+        return value;
       }
     },
     image: {
-      transform: (value2, propType, component) => {
+      transform: (value, propType, component) => {
         const context = component.context;
         if (!context || !context.device) {
           return null;
         }
-        return createTexture(component.id, context.device, value2, {
+        return createTexture(component.id, context.device, value, {
           ...propType.parameters,
           ...component.props.textureParameters
         });
       },
-      release: (value2, propType, component) => {
-        destroyTexture(component.id, value2);
+      release: (value, propType, component) => {
+        destroyTexture(component.id, value);
       }
     }
   };
@@ -53971,17 +53958,17 @@ void main(void) {
       ...propDef
     };
   }
-  function isArray$1(value2) {
-    return Array.isArray(value2) || ArrayBuffer.isView(value2);
+  function isArray$1(value) {
+    return Array.isArray(value) || ArrayBuffer.isView(value);
   }
-  function getTypeOf(value2) {
-    if (isArray$1(value2)) {
+  function getTypeOf(value) {
+    if (isArray$1(value)) {
       return "array";
     }
-    if (value2 === null) {
+    if (value === null) {
       return "null";
     }
-    return typeof value2;
+    return typeof value;
   }
   function createProps(component, propObjects) {
     let extensions;
@@ -54083,9 +54070,9 @@ void main(void) {
     const descriptors = {};
     for (const propName in propTypes) {
       const propType = propTypes[propName];
-      const { name: name2, value: value2 } = propType;
+      const { name: name2, value } = propType;
       if (propType.async) {
-        defaultValues[name2] = value2;
+        defaultValues[name2] = value;
         descriptors[name2] = getDescriptorForAsyncProp(name2);
       }
     }
@@ -54106,8 +54093,8 @@ void main(void) {
       get() {
         if (this[ASYNC_RESOLVED_SYMBOL]) {
           if (name2 in this[ASYNC_RESOLVED_SYMBOL]) {
-            const value2 = this[ASYNC_RESOLVED_SYMBOL][name2];
-            return value2 || this[ASYNC_DEFAULTS_SYMBOL][name2];
+            const value = this[ASYNC_RESOLVED_SYMBOL][name2];
+            return value || this[ASYNC_DEFAULTS_SYMBOL][name2];
           }
           if (name2 in this[ASYNC_ORIGINAL_SYMBOL]) {
             const state = this[COMPONENT_SYMBOL] && this[COMPONENT_SYMBOL].internalState;
@@ -54206,8 +54193,8 @@ void main(void) {
       }
       return false;
     }
-    reloadAsyncProp(propName, value2) {
-      this._watchPromise(propName, Promise.resolve(value2));
+    reloadAsyncProp(propName, value) {
+      this._watchPromise(propName, Promise.resolve(value));
     }
     setAsyncProps(props) {
       this.component = props[COMPONENT_SYMBOL] || this.component;
@@ -54215,40 +54202,40 @@ void main(void) {
       const originalValues = props[ASYNC_ORIGINAL_SYMBOL] || props;
       const defaultValues = props[ASYNC_DEFAULTS_SYMBOL] || {};
       for (const propName in resolvedValues) {
-        const value2 = resolvedValues[propName];
+        const value = resolvedValues[propName];
         this._createAsyncPropData(propName, defaultValues[propName]);
-        this._updateAsyncProp(propName, value2);
+        this._updateAsyncProp(propName, value);
         resolvedValues[propName] = this.getAsyncProp(propName);
       }
       for (const propName in originalValues) {
-        const value2 = originalValues[propName];
+        const value = originalValues[propName];
         this._createAsyncPropData(propName, defaultValues[propName]);
-        this._updateAsyncProp(propName, value2);
+        this._updateAsyncProp(propName, value);
       }
     }
     _fetch(propName, url) {
       return null;
     }
-    _onResolve(propName, value2) {
+    _onResolve(propName, value) {
     }
     _onError(propName, error2) {
     }
-    _updateAsyncProp(propName, value2) {
-      if (!this._didAsyncInputValueChange(propName, value2)) {
+    _updateAsyncProp(propName, value) {
+      if (!this._didAsyncInputValueChange(propName, value)) {
         return;
       }
-      if (typeof value2 === "string") {
-        value2 = this._fetch(propName, value2);
+      if (typeof value === "string") {
+        value = this._fetch(propName, value);
       }
-      if (value2 instanceof Promise) {
-        this._watchPromise(propName, value2);
+      if (value instanceof Promise) {
+        this._watchPromise(propName, value);
         return;
       }
-      if (isAsyncIterable(value2)) {
-        this._resolveAsyncIterable(propName, value2);
+      if (isAsyncIterable(value)) {
+        this._resolveAsyncIterable(propName, value);
         return;
       }
-      this._setPropValue(propName, value2);
+      this._setPropValue(propName, value);
     }
     _freezeAsyncOldProps() {
       if (!this.oldAsyncProps && this.oldProps) {
@@ -54261,31 +54248,31 @@ void main(void) {
         }
       }
     }
-    _didAsyncInputValueChange(propName, value2) {
+    _didAsyncInputValueChange(propName, value) {
       const asyncProp = this.asyncProps[propName];
-      if (value2 === asyncProp.resolvedValue || value2 === asyncProp.lastValue) {
+      if (value === asyncProp.resolvedValue || value === asyncProp.lastValue) {
         return false;
       }
-      asyncProp.lastValue = value2;
+      asyncProp.lastValue = value;
       return true;
     }
-    _setPropValue(propName, value2) {
+    _setPropValue(propName, value) {
       this._freezeAsyncOldProps();
       const asyncProp = this.asyncProps[propName];
       if (asyncProp) {
-        value2 = this._postProcessValue(asyncProp, value2);
-        asyncProp.resolvedValue = value2;
+        value = this._postProcessValue(asyncProp, value);
+        asyncProp.resolvedValue = value;
         asyncProp.pendingLoadCount++;
         asyncProp.resolvedLoadCount = asyncProp.pendingLoadCount;
       }
     }
-    _setAsyncPropValue(propName, value2, loadCount) {
+    _setAsyncPropValue(propName, value, loadCount) {
       const asyncProp = this.asyncProps[propName];
-      if (asyncProp && loadCount >= asyncProp.resolvedLoadCount && value2 !== void 0) {
+      if (asyncProp && loadCount >= asyncProp.resolvedLoadCount && value !== void 0) {
         this._freezeAsyncOldProps();
-        asyncProp.resolvedValue = value2;
+        asyncProp.resolvedValue = value;
         asyncProp.resolvedLoadCount = loadCount;
-        this.onAsyncPropUpdated(propName, value2);
+        this.onAsyncPropUpdated(propName, value);
       }
     }
     _watchPromise(propName, promise) {
@@ -54342,17 +54329,17 @@ void main(void) {
       }
       this._onResolve(propName, data2);
     }
-    _postProcessValue(asyncProp, value2) {
+    _postProcessValue(asyncProp, value) {
       const propType = asyncProp.type;
       if (propType && this.component) {
         if (propType.release) {
           propType.release(asyncProp.resolvedValue, propType, this.component);
         }
         if (propType.transform) {
-          return propType.transform(value2, propType, this.component);
+          return propType.transform(value, propType, this.component);
         }
       }
-      return value2;
+      return value;
     }
     _createAsyncPropData(propName, defaultValue) {
       const asyncProp = this.asyncProps[propName];
@@ -54391,12 +54378,12 @@ void main(void) {
       }
       return super._fetch(propName, url);
     }
-    _onResolve(propName, value2) {
+    _onResolve(propName, value) {
       const layer2 = this.layer;
       if (layer2) {
         const onDataLoad = layer2.props.onDataLoad;
         if (propName === "data" && onDataLoad) {
-          onDataLoad(value2, {
+          onDataLoad(value, {
             propName,
             layer: layer2
           });
@@ -55000,15 +54987,15 @@ void main(void) {
         }
         const values = changedAttributes[name2].getValue();
         for (const attributeName in values) {
-          const value2 = values[attributeName];
-          if (value2 instanceof Buffer$1) {
+          const value = values[attributeName];
+          if (value instanceof Buffer$1) {
             if (changedAttributes[name2].settings.isIndexed) {
-              model.setIndexBuffer(value2);
+              model.setIndexBuffer(value);
             } else {
-              attributeBuffers[attributeName] = value2;
+              attributeBuffers[attributeName] = value;
             }
-          } else if (value2) {
-            constantAttributes[attributeName] = value2;
+          } else if (value) {
+            constantAttributes[attributeName] = value;
           }
         }
       }
@@ -55656,8 +55643,8 @@ void main(void) {
     panByPosition(coords, pixel, startPixel) {
       const fromLocation = pixelsToWorld(pixel, this.pixelUnprojectionMatrix);
       const toLocation = this.projectFlat(coords);
-      const translate2 = add$7([], toLocation, negate$2([], fromLocation));
-      const newCenter = add$7([], this.center, translate2);
+      const translate2 = add$6([], toLocation, negate$2([], fromLocation));
+      const newCenter = add$6([], this.center, translate2);
       return {
         target: this.unprojectFlat(newCenter)
       };
@@ -56079,11 +56066,11 @@ void main(void) {
       });
     }
     getGeometryFromBuffer(geometryBuffer) {
-      const value2 = geometryBuffer.value || geometryBuffer;
-      if (!ArrayBuffer.isView(value2)) {
+      const value = geometryBuffer.value || geometryBuffer;
+      if (!ArrayBuffer.isView(value)) {
         return null;
       }
-      return getAccessorFromBuffer(value2, {
+      return getAccessorFromBuffer(value, {
         size: this.positionSize,
         offset: geometryBuffer.offset,
         stride: geometryBuffer.stride,
@@ -59345,8 +59332,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     }
   };
   const ATTRIBUTE_TRANSITION$1 = {
-    enter: (value2, chunk) => {
-      return chunk.length ? chunk.subarray(chunk.length - value2.length) : value2;
+    enter: (value, chunk) => {
+      return chunk.length ? chunk.subarray(chunk.length - value.length) : value;
     }
   };
   class PathLayer extends Layer {
@@ -59420,7 +59407,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         instancePickingColors: {
           size: 4,
           type: "uint8",
-          accessor: (object, { index: index2, target: value2 }) => this.encodePickingColor(object && object.__source ? object.__source.index : index2, value2)
+          accessor: (object, { index: index2, target: value }) => this.encodePickingColor(object && object.__source ? object.__source.index : index2, value)
         }
       });
       this.setState({
@@ -60476,8 +60463,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     material: true
   };
   const ATTRIBUTE_TRANSITION = {
-    enter: (value2, chunk) => {
-      return chunk.length ? chunk.subarray(chunk.length - value2.length) : value2;
+    enter: (value, chunk) => {
+      return chunk.length ? chunk.subarray(chunk.length - value.length) : value;
     }
   };
   class SolidPolygonLayer extends Layer {
@@ -60588,7 +60575,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
           size: 4,
           type: "uint8",
           stepMode: "dynamic",
-          accessor: (object, { index: index2, target: value2 }) => this.encodePickingColor(object && object.__source ? object.__source.index : index2, value2)
+          accessor: (object, { index: index2, target: value }) => this.encodePickingColor(object && object.__source ? object.__source.index : index2, value)
         }
       });
     }
@@ -61332,7 +61319,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         instancePickingColors: {
           type: "uint8",
           size: 4,
-          accessor: (object, { index: index2, target: value2 }) => this.encodePickingColor(index2, value2)
+          accessor: (object, { index: index2, target: value }) => this.encodePickingColor(index2, value)
         },
         instanceClipRect: {
           size: 4,
@@ -61722,19 +61709,19 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       size
     };
   }
-  function getTextFromBuffer({ value: value2, length: length2, stride, offset, startIndices, characterSet }) {
-    const bytesPerElement = value2.BYTES_PER_ELEMENT;
+  function getTextFromBuffer({ value, length: length2, stride, offset, startIndices, characterSet }) {
+    const bytesPerElement = value.BYTES_PER_ELEMENT;
     const elementStride = stride ? stride / bytesPerElement : 1;
     const elementOffset = offset ? offset / bytesPerElement : 0;
-    const characterCount = startIndices[length2] || Math.ceil((value2.length - elementOffset) / elementStride);
+    const characterCount = startIndices[length2] || Math.ceil((value.length - elementOffset) / elementStride);
     const autoCharacterSet = characterSet && /* @__PURE__ */ new Set();
     const texts = new Array(length2);
-    let codes = value2;
+    let codes = value;
     if (elementStride > 1 || elementOffset > 0) {
-      const ArrayType = value2.constructor;
+      const ArrayType = value.constructor;
       codes = new ArrayType(characterCount);
       for (let i2 = 0; i2 < characterCount; i2++) {
-        codes[i2] = value2[i2 * elementStride + elementOffset];
+        codes[i2] = value[i2 * elementStride + elementOffset];
       }
     }
     for (let index2 = 0; index2 < length2; index2++) {
@@ -61763,29 +61750,29 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       this.limit = limit;
     }
     get(key2) {
-      const value2 = this._cache[key2];
-      if (value2) {
+      const value = this._cache[key2];
+      if (value) {
         this._deleteOrder(key2);
         this._appendOrder(key2);
       }
-      return value2;
+      return value;
     }
-    set(key2, value2) {
+    set(key2, value) {
       if (!this._cache[key2]) {
         if (Object.keys(this._cache).length === this.limit) {
           this.delete(this._order[0]);
         }
-        this._cache[key2] = value2;
+        this._cache[key2] = value;
         this._appendOrder(key2);
       } else {
         this.delete(key2);
-        this._cache[key2] = value2;
+        this._cache[key2] = value;
         this._appendOrder(key2);
       }
     }
     delete(key2) {
-      const value2 = this._cache[key2];
-      if (value2) {
+      const value = this._cache[key2];
+      if (value) {
         delete this._cache[key2];
         this._deleteOrder(key2);
       }
@@ -62932,15 +62919,15 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     };
     for (const sourceKey in mapping) {
       const targetKey = mapping[sourceKey];
-      let value2 = layer2.props[sourceKey];
+      let value = layer2.props[sourceKey];
       if (sourceKey.startsWith("get")) {
-        value2 = layer2.getSubLayerAccessor(value2);
+        value = layer2.getSubLayerAccessor(value);
         result.updateTriggers[targetKey] = updateTriggers[sourceKey];
         if (transitions) {
           result.transitions[targetKey] = transitions[sourceKey];
         }
       }
-      result[targetKey] = value2;
+      result[targetKey] = value;
     }
     return result;
   }
@@ -63432,29 +63419,29 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     get bbox() {
       return this._bbox;
     }
-    set bbox(value2) {
+    set bbox(value) {
       if (this._bbox) return;
-      this._bbox = value2;
-      if ("west" in value2) {
+      this._bbox = value;
+      if ("west" in value) {
         this.boundingBox = [
           [
-            value2.west,
-            value2.south
+            value.west,
+            value.south
           ],
           [
-            value2.east,
-            value2.north
+            value.east,
+            value.north
           ]
         ];
       } else {
         this.boundingBox = [
           [
-            value2.left,
-            value2.top
+            value.left,
+            value.top
           ],
           [
-            value2.right,
-            value2.bottom
+            value.right,
+            value.bottom
           ]
         ];
       }
@@ -68311,8 +68298,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         activeGroup,
         channelGroups,
         stackVisibilities: filled.channelVisibilities,
-        groupRowVisibilities: filled.channelGroupRowVisibilities,
-        hasVisibilityMap: true
+        groupRowVisibilities: filled.channelGroupRowVisibilities
       });
       if (composited.length > MAX_VIV_INTENSITY_CHANNELS && false) ;
       const layers = composited.slice(0, MAX_VIV_INTENSITY_CHANNELS);
@@ -68549,8 +68535,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   function isCalibratedScale(loader) {
     var _a2;
     const pixels = (_a2 = loader.metadata) == null ? void 0 : _a2.Pixels;
-    const present = (value2) => {
-      const n2 = Number(value2);
+    const present = (value) => {
+      const n2 = Number(value);
       return Number.isFinite(n2) && n2 > 0;
     };
     return present(pixels == null ? void 0 : pixels.PhysicalSizeX) || present(pixels == null ? void 0 : pixels.PhysicalSizeY);
@@ -74723,7 +74709,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   if (_Dexie.semVer !== Dexie.semVer) {
     throw new Error(`Two different versions of Dexie loaded in the same app: ${_Dexie.semVer} and ${Dexie.semVer}`);
   }
-  const { liveQuery, mergeRanges, rangesOverlap, RangeSet, cmp, Entity, PropModification, replacePrefix, add: add$3, remove, DexieYProvider } = Dexie;
+  const { liveQuery, mergeRanges, rangesOverlap, RangeSet, cmp, Entity, PropModification, replacePrefix, add: add$2, remove, DexieYProvider } = Dexie;
   class MinervaStoriesDB extends Dexie {
     constructor() {
       super("minerva-stories");
@@ -75579,15 +75565,15 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
 }
 `;
   var __defProp$1 = Object.defineProperty;
-  var __defNormalProp$1 = (obj, key2, value2) => key2 in obj ? __defProp$1(obj, key2, {
+  var __defNormalProp$1 = (obj, key2, value) => key2 in obj ? __defProp$1(obj, key2, {
     enumerable: true,
     configurable: true,
     writable: true,
-    value: value2
-  }) : obj[key2] = value2;
-  var __publicField$1 = (obj, key2, value2) => {
-    __defNormalProp$1(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value2);
-    return value2;
+    value
+  }) : obj[key2] = value;
+  var __publicField$1 = (obj, key2, value) => {
+    __defNormalProp$1(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
+    return value;
   };
   function expandLine(line2, numChannels, numPlanes = 1) {
     if (line2.includes(VIV_CHANNEL_INDEX_PLACEHOLDER)) {
@@ -75631,19 +75617,19 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     };
     if (module.uniformTypes) {
       const expandedUniformTypes = {};
-      for (const [key2, value2] of Object.entries(module.uniformTypes)) {
+      for (const [key2, value] of Object.entries(module.uniformTypes)) {
         if (key2.includes(VIV_CHANNEL_INDEX_PLACEHOLDER)) {
           for (let i2 = 0; i2 < numChannels; i2++) {
             const expandedKey = key2.replaceAll(VIV_CHANNEL_INDEX_PLACEHOLDER, i2.toString());
-            expandedUniformTypes[expandedKey] = value2;
+            expandedUniformTypes[expandedKey] = value;
           }
         } else if (key2.includes(VIV_PLANE_INDEX_PLACEHOLDER)) {
           for (let i2 = 0; i2 < numPlanes; i2++) {
             const expandedKey = key2.replaceAll(VIV_PLANE_INDEX_PLACEHOLDER, i2.toString());
-            expandedUniformTypes[expandedKey] = value2;
+            expandedUniformTypes[expandedKey] = value;
           }
         } else {
-          expandedUniformTypes[key2] = value2;
+          expandedUniformTypes[key2] = value;
         }
       }
       expandedModule.uniformTypes = expandedUniformTypes;
@@ -78025,9 +78011,9 @@ vec4 colormap(float intensity, float opacity) {
         let openings = 1;
         let closings = 0;
         while ((relativeEnd = indexOfMatchEnd(afterStart, "[ /]" + tagName + ">", startIndex2)) !== -1) {
-          const clip = afterStart.substring(startIndex2, relativeEnd + 1);
-          openings += countSubstring(clip, "<" + tagName + "[ \n	>]");
-          closings += countSubstring(clip, "</" + tagName + ">");
+          const clip2 = afterStart.substring(startIndex2, relativeEnd + 1);
+          openings += countSubstring(clip2, "<" + tagName + "[ \n	>]");
+          closings += countSubstring(clip2, "</" + tagName + ">");
           if (closings >= openings) break;
           startIndex2 = relativeEnd;
         }
@@ -78285,24 +78271,24 @@ vec4 colormap(float intensity, float opacity) {
   function fromWhiteIsZero(raster, max2) {
     const { width, height } = raster;
     const rgbRaster = new Uint8Array(width * height * 3);
-    let value2;
+    let value;
     for (let i2 = 0, j2 = 0; i2 < raster.length; ++i2, j2 += 3) {
-      value2 = 256 - raster[i2] / max2 * 256;
-      rgbRaster[j2] = value2;
-      rgbRaster[j2 + 1] = value2;
-      rgbRaster[j2 + 2] = value2;
+      value = 256 - raster[i2] / max2 * 256;
+      rgbRaster[j2] = value;
+      rgbRaster[j2 + 1] = value;
+      rgbRaster[j2 + 2] = value;
     }
     return rgbRaster;
   }
   function fromBlackIsZero(raster, max2) {
     const { width, height } = raster;
     const rgbRaster = new Uint8Array(width * height * 3);
-    let value2;
+    let value;
     for (let i2 = 0, j2 = 0; i2 < raster.length; ++i2, j2 += 3) {
-      value2 = raster[i2] / max2 * 256;
-      rgbRaster[j2] = value2;
-      rgbRaster[j2 + 1] = value2;
-      rgbRaster[j2 + 2] = value2;
+      value = raster[i2] / max2 * 256;
+      rgbRaster[j2] = value;
+      rgbRaster[j2 + 1] = value;
+      rgbRaster[j2 + 2] = value;
     }
     return rgbRaster;
   }
@@ -78401,26 +78387,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-_9NihgYx.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CPUckgHR.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-D1lHa348.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-BYo0axsT.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CS8kio04.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-C4fG4mwf.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DChKW4K1.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-Bn3s4wRM.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-Di6P8qAb.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Dm7BBe9s.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-JK4z6cOU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DZupDax9.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-DhwIVZQx.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B5r20pce.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-D-vuz7Tg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-uvOKp0m5.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -78433,8 +78419,8 @@ vec4 colormap(float intensity, float opacity) {
         const cy = Math.min(Math.round(relY * y2), inHeight - 1);
         for (let x2 = 0; x2 < outWidth; ++x2) {
           const cx2 = Math.min(Math.round(relX * x2), inWidth - 1);
-          const value2 = array[cy * inWidth + cx2];
-          newArray[y2 * outWidth + x2] = value2;
+          const value = array[cy * inWidth + cx2];
+          newArray[y2 * outWidth + x2] = value;
         }
       }
       return newArray;
@@ -78461,8 +78447,8 @@ vec4 colormap(float intensity, float opacity) {
           const hl2 = array[yl * inWidth + xh2];
           const lh2 = array[yh2 * inWidth + xl];
           const hh2 = array[yh2 * inWidth + xh2];
-          const value2 = lerp$1(lerp$1(ll2, hl2, tx), lerp$1(lh2, hh2, tx), rawY % 1);
-          newArray[y2 * outWidth + x2] = value2;
+          const value = lerp$1(lerp$1(ll2, hl2, tx), lerp$1(lh2, hh2, tx), rawY % 1);
+          newArray[y2 * outWidth + x2] = value;
         }
       }
       return newArray;
@@ -78488,8 +78474,8 @@ vec4 colormap(float intensity, float opacity) {
       for (let x2 = 0; x2 < outWidth; ++x2) {
         const cx2 = Math.min(Math.round(relX * x2), inWidth - 1);
         for (let i2 = 0; i2 < samples; ++i2) {
-          const value2 = valueArray[cy * inWidth * samples + cx2 * samples + i2];
-          newArray[y2 * outWidth * samples + x2 * samples + i2] = value2;
+          const value = valueArray[cy * inWidth * samples + cx2 * samples + i2];
+          newArray[y2 * outWidth * samples + x2 * samples + i2] = value;
         }
       }
     }
@@ -78513,8 +78499,8 @@ vec4 colormap(float intensity, float opacity) {
           const hl2 = valueArray[yl * inWidth * samples + xh2 * samples + i2];
           const lh2 = valueArray[yh2 * inWidth * samples + xl * samples + i2];
           const hh2 = valueArray[yh2 * inWidth * samples + xh2 * samples + i2];
-          const value2 = lerp$1(lerp$1(ll2, hl2, tx), lerp$1(lh2, hh2, tx), rawY % 1);
-          newArray[y2 * outWidth * samples + x2 * samples + i2] = value2;
+          const value = lerp$1(lerp$1(ll2, hl2, tx), lerp$1(lh2, hh2, tx), rawY % 1);
+          newArray[y2 * outWidth * samples + x2 * samples + i2] = value;
         }
       }
     }
@@ -78845,14 +78831,14 @@ vec4 colormap(float intensity, float opacity) {
               for (let y2 = Math.max(0, imageWindow[1] - firstLine); y2 < ymax; ++y2) {
                 for (let x2 = Math.max(0, imageWindow[0] - firstCol); x2 < xmax; ++x2) {
                   const pixelOffset = (y2 * tileWidth + x2) * bytesPerPixel;
-                  const value2 = reader.call(dataView, pixelOffset + srcSampleOffsets[si2], littleEndian);
+                  const value = reader.call(dataView, pixelOffset + srcSampleOffsets[si2], littleEndian);
                   let windowCoordinate;
                   if (interleave) {
                     windowCoordinate = (y2 + firstLine - imageWindow[1]) * windowWidth * samples.length + (x2 + firstCol - imageWindow[0]) * samples.length + si2;
-                    valueArrays[windowCoordinate] = value2;
+                    valueArrays[windowCoordinate] = value;
                   } else {
                     windowCoordinate = (y2 + firstLine - imageWindow[1]) * windowWidth + x2 + firstCol - imageWindow[0];
-                    valueArrays[si2][windowCoordinate] = value2;
+                    valueArrays[si2][windowCoordinate] = value;
                   }
                 }
               }
@@ -79217,7 +79203,7 @@ vec4 colormap(float intensity, float opacity) {
       return combined;
     }
     getInt64(offset, littleEndian) {
-      let value2 = 0;
+      let value = 0;
       const isNegative = (this._dataView.getUint8(offset + (littleEndian ? 7 : 0)) & 128) > 0;
       let carrying = true;
       for (let i2 = 0; i2 < 8; i2++) {
@@ -79232,12 +79218,12 @@ vec4 colormap(float intensity, float opacity) {
             byte = ~byte & 255;
           }
         }
-        value2 += byte * 256 ** i2;
+        value += byte * 256 ** i2;
       }
       if (isNegative) {
-        value2 = -value2;
+        value = -value;
       }
-      return value2;
+      return value;
     }
     getUint8(offset, littleEndian) {
       return this._dataView.getUint8(offset, littleEndian);
@@ -79334,7 +79320,7 @@ vec4 colormap(float intensity, float opacity) {
       return combined;
     }
     readInt64(offset) {
-      let value2 = 0;
+      let value = 0;
       const isNegative = (this._dataView.getUint8(offset + (this._littleEndian ? 7 : 0)) & 128) > 0;
       let carrying = true;
       for (let i2 = 0; i2 < 8; i2++) {
@@ -79349,12 +79335,12 @@ vec4 colormap(float intensity, float opacity) {
             byte = ~byte & 255;
           }
         }
-        value2 += byte * 256 ** i2;
+        value += byte * 256 ** i2;
       }
       if (isNegative) {
-        value2 = -value2;
+        value = -value;
       }
-      return value2;
+      return value;
     }
     readOffset(offset) {
       if (this._bigTiff) {
@@ -79369,8 +79355,8 @@ vec4 colormap(float intensity, float opacity) {
       return Object.fromEntries(items);
     }
     const obj = {};
-    for (const [key2, value2] of items) {
-      obj[key2.toLowerCase()] = value2;
+    for (const [key2, value] of items) {
+      obj[key2.toLowerCase()] = value;
     }
     return obj;
   }
@@ -79508,8 +79494,8 @@ vec4 colormap(float intensity, float opacity) {
       const item2 = cache2.get(key2);
       return this._getItemValue(key2, item2);
     }
-    _set(key2, value2) {
-      this.cache.set(key2, value2);
+    _set(key2, value) {
+      this.cache.set(key2, value);
       this._size++;
       if (this._size >= this.maxSize) {
         this._size = 0;
@@ -79524,17 +79510,17 @@ vec4 colormap(float intensity, float opacity) {
     }
     *_entriesAscending() {
       for (const item2 of this.oldCache) {
-        const [key2, value2] = item2;
+        const [key2, value] = item2;
         if (!this.cache.has(key2)) {
-          const deleted = this._deleteIfExpired(key2, value2);
+          const deleted = this._deleteIfExpired(key2, value);
           if (deleted === false) {
             yield item2;
           }
         }
       }
       for (const item2 of this.cache) {
-        const [key2, value2] = item2;
-        const deleted = this._deleteIfExpired(key2, value2);
+        const [key2, value] = item2;
+        const deleted = this._deleteIfExpired(key2, value);
         if (deleted === false) {
           yield item2;
         }
@@ -79553,16 +79539,16 @@ vec4 colormap(float intensity, float opacity) {
         }
       }
     }
-    set(key2, value2, { maxAge = this.maxAge } = {}) {
+    set(key2, value, { maxAge = this.maxAge } = {}) {
       const expiry = typeof maxAge === "number" && maxAge !== Number.POSITIVE_INFINITY ? Date.now() + maxAge : void 0;
       if (this.cache.has(key2)) {
         this.cache.set(key2, {
-          value: value2,
+          value,
           expiry
         });
       } else {
         this._set(key2, {
-          value: value2,
+          value,
           expiry
         });
       }
@@ -79625,29 +79611,29 @@ vec4 colormap(float intensity, float opacity) {
       }
     }
     *values() {
-      for (const [, value2] of this) {
-        yield value2;
+      for (const [, value] of this) {
+        yield value;
       }
     }
     *[Symbol.iterator]() {
       for (const item2 of this.cache) {
-        const [key2, value2] = item2;
-        const deleted = this._deleteIfExpired(key2, value2);
+        const [key2, value] = item2;
+        const deleted = this._deleteIfExpired(key2, value);
         if (deleted === false) {
           yield [
             key2,
-            value2.value
+            value.value
           ];
         }
       }
       for (const item2 of this.oldCache) {
-        const [key2, value2] = item2;
+        const [key2, value] = item2;
         if (!this.cache.has(key2)) {
-          const deleted = this._deleteIfExpired(key2, value2);
+          const deleted = this._deleteIfExpired(key2, value);
           if (deleted === false) {
             yield [
               key2,
-              value2.value
+              value.value
             ];
           }
         }
@@ -79659,12 +79645,12 @@ vec4 colormap(float intensity, float opacity) {
       ];
       for (let i2 = items.length - 1; i2 >= 0; --i2) {
         const item2 = items[i2];
-        const [key2, value2] = item2;
-        const deleted = this._deleteIfExpired(key2, value2);
+        const [key2, value] = item2;
+        const deleted = this._deleteIfExpired(key2, value);
         if (deleted === false) {
           yield [
             key2,
-            value2.value
+            value.value
           ];
         }
       }
@@ -79673,23 +79659,23 @@ vec4 colormap(float intensity, float opacity) {
       ];
       for (let i2 = items.length - 1; i2 >= 0; --i2) {
         const item2 = items[i2];
-        const [key2, value2] = item2;
+        const [key2, value] = item2;
         if (!this.cache.has(key2)) {
-          const deleted = this._deleteIfExpired(key2, value2);
+          const deleted = this._deleteIfExpired(key2, value);
           if (deleted === false) {
             yield [
               key2,
-              value2.value
+              value.value
             ];
           }
         }
       }
     }
     *entriesAscending() {
-      for (const [key2, value2] of this._entriesAscending()) {
+      for (const [key2, value] of this._entriesAscending()) {
         yield [
           key2,
-          value2.value
+          value.value
         ];
       }
     }
@@ -79709,8 +79695,8 @@ vec4 colormap(float intensity, float opacity) {
       return this.entriesAscending();
     }
     forEach(callbackFunction, thisArgument = this) {
-      for (const [key2, value2] of this.entriesAscending()) {
-        callbackFunction.call(thisArgument, value2, key2, this);
+      for (const [key2, value] of this.entriesAscending()) {
+        callbackFunction.call(thisArgument, value, key2, this);
       }
     }
     get [Symbol.toStringTag]() {
@@ -80008,8 +79994,8 @@ vec4 colormap(float intensity, float opacity) {
         const xhr = new XMLHttpRequest();
         xhr.open("GET", this.url);
         xhr.responseType = "arraybuffer";
-        for (const [key2, value2] of Object.entries(headers)) {
-          xhr.setRequestHeader(key2, value2);
+        for (const [key2, value] of Object.entries(headers)) {
+          xhr.setRequestHeader(key2, value);
         }
         xhr.onload = () => {
           const data2 = xhr.response;
@@ -80416,23 +80402,23 @@ vec4 colormap(float intensity, float opacity) {
       const location2 = rawGeoKeyDirectory[i2 + 1] ? fieldTagNames[rawGeoKeyDirectory[i2 + 1]] : null;
       const count2 = rawGeoKeyDirectory[i2 + 2];
       const offset = rawGeoKeyDirectory[i2 + 3];
-      let value2 = null;
+      let value = null;
       if (!location2) {
-        value2 = offset;
+        value = offset;
       } else {
-        value2 = fileDirectory[location2];
-        if (typeof value2 === "undefined" || value2 === null) {
+        value = fileDirectory[location2];
+        if (typeof value === "undefined" || value === null) {
           throw new Error(`Could not get value of geoKey '${key2}'.`);
-        } else if (typeof value2 === "string") {
-          value2 = value2.substring(offset, offset + count2 - 1);
-        } else if (value2.subarray) {
-          value2 = value2.subarray(offset, offset + count2);
+        } else if (typeof value === "string") {
+          value = value.substring(offset, offset + count2 - 1);
+        } else if (value.subarray) {
+          value = value.subarray(offset, offset + count2);
           if (count2 === 1) {
-            value2 = value2[0];
+            value = value[0];
           }
         }
       }
-      geoKeyDirectory[key2] = value2;
+      geoKeyDirectory[key2] = value;
     }
     return geoKeyDirectory;
   }
@@ -80641,7 +80627,7 @@ vec4 colormap(float intensity, float opacity) {
         const fieldType = dataSlice.readUint16(i2 + 2);
         const typeCount = this.bigTiff ? dataSlice.readUint64(i2 + 4) : dataSlice.readUint32(i2 + 4);
         let fieldValues;
-        let value2;
+        let value;
         const fieldTypeLength = getFieldTypeLength(fieldType);
         const valueOffset = i2 + (this.bigTiff ? 12 : 8);
         if (fieldTypeLength * typeCount <= (this.bigTiff ? 8 : 4)) {
@@ -80657,15 +80643,15 @@ vec4 colormap(float intensity, float opacity) {
           }
         }
         if (typeCount === 1 && arrayFields.indexOf(fieldTag) === -1 && !(fieldType === fieldTypes.RATIONAL || fieldType === fieldTypes.SRATIONAL)) {
-          value2 = fieldValues[0];
+          value = fieldValues[0];
         } else {
-          value2 = fieldValues;
+          value = fieldValues;
         }
         const tagName = fieldTagNames[fieldTag];
         if (tagName) {
-          fileDirectory[tagName] = value2;
+          fileDirectory[tagName] = value;
         }
-        rawFileDirectory.set(fieldTag, value2);
+        rawFileDirectory.set(fieldTag, value);
       }
       const geoKeyDirectory = parseGeoKeyDirectory(fileDirectory);
       const nextIFDByteOffset = dataSlice.readOffset(offset + offsetSize + entrySize * numDirEntries);
@@ -80734,8 +80720,8 @@ vec4 colormap(float intensity, float opacity) {
         }
         const fullString = getValues(slice, fieldTypes.ASCII, metadataSize, offset);
         this.ghostValues = {};
-        fullString.split("\n").filter((line2) => line2.length > 0).map((line2) => line2.split("=")).forEach(([key2, value2]) => {
-          this.ghostValues[key2] = value2;
+        fullString.split("\n").filter((line2) => line2.length > 0).map((line2) => line2.split("=")).forEach(([key2, value]) => {
+          this.ghostValues[key2] = value;
         });
       }
       return this.ghostValues;
@@ -80939,15 +80925,15 @@ vec4 colormap(float intensity, float opacity) {
     return g2;
   }
   var __defProp2 = Object.defineProperty;
-  var __defNormalProp2 = (obj, key2, value2) => key2 in obj ? __defProp2(obj, key2, {
+  var __defNormalProp2 = (obj, key2, value) => key2 in obj ? __defProp2(obj, key2, {
     enumerable: true,
     configurable: true,
     writable: true,
-    value: value2
-  }) : obj[key2] = value2;
-  var __publicField2 = (obj, key2, value2) => {
-    __defNormalProp2(obj, key2 + "", value2);
-    return value2;
+    value
+  }) : obj[key2] = value;
+  var __publicField2 = (obj, key2, value) => {
+    __defNormalProp2(obj, key2 + "", value);
+    return value;
   };
   let LZWDecoder$1 = class LZWDecoder extends BaseDecoder {
     constructor(fileDirectory) {
@@ -81140,11 +81126,11 @@ vec4 colormap(float intensity, float opacity) {
   function readUint64(view, offset, littleEndian) {
     const lo = view.getUint32(offset, littleEndian);
     const hi2 = view.getUint32(offset + 4, littleEndian);
-    const value2 = littleEndian ? hi2 * 4294967296 + lo : lo * 4294967296 + hi2;
-    if (!Number.isSafeInteger(value2)) {
-      throw new Error(`IFD offset exceeds safe integer range: ${value2}`);
+    const value = littleEndian ? hi2 * 4294967296 + lo : lo * 4294967296 + hi2;
+    if (!Number.isSafeInteger(value)) {
+      throw new Error(`IFD offset exceeds safe integer range: ${value}`);
     }
-    return value2;
+    return value;
   }
   function computeRequiredIfdSize(buf, localOffset, format) {
     const view = new DataView(buf);
@@ -81553,15 +81539,15 @@ vec4 colormap(float intensity, float opacity) {
     return Math.max(0, Math.min(255, Math.round(v2)));
   }
   var __defProp$3 = Object.defineProperty;
-  var __defNormalProp$3 = (obj, key2, value2) => key2 in obj ? __defProp$3(obj, key2, {
+  var __defNormalProp$3 = (obj, key2, value) => key2 in obj ? __defProp$3(obj, key2, {
     enumerable: true,
     configurable: true,
     writable: true,
-    value: value2
-  }) : obj[key2] = value2;
-  var __publicField$3 = (obj, key2, value2) => {
-    __defNormalProp$3(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value2);
-    return value2;
+    value
+  }) : obj[key2] = value;
+  var __publicField$3 = (obj, key2, value) => {
+    __defNormalProp$3(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
+    return value;
   };
   function sliceInterleavedSample(data2, width, height, sample) {
     const n2 = width * height;
@@ -82337,15 +82323,15 @@ vec4 colormap(float intensity, float opacity) {
     return opts.images === "all" ? loaders : loaders[0];
   }
   var __defProp$2 = Object.defineProperty;
-  var __defNormalProp$2 = (obj, key2, value2) => key2 in obj ? __defProp$2(obj, key2, {
+  var __defNormalProp$2 = (obj, key2, value) => key2 in obj ? __defProp$2(obj, key2, {
     enumerable: true,
     configurable: true,
     writable: true,
-    value: value2
-  }) : obj[key2] = value2;
-  var __publicField$2 = (obj, key2, value2) => {
-    __defNormalProp$2(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value2);
-    return value2;
+    value
+  }) : obj[key2] = value;
+  var __publicField$2 = (obj, key2, value) => {
+    __defNormalProp$2(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
+    return value;
   };
   const defaultPoolSize$1 = ((_g = globalThis == null ? void 0 : globalThis.navigator) == null ? void 0 : _g.hardwareConcurrency) ?? 4;
   function defaultCreateWorker() {
@@ -82474,7 +82460,7 @@ vec4 colormap(float intensity, float opacity) {
   }
   function padContrastLimits({ contrastLimits = [], channelsVisible, domain: domain2, dtype }) {
     const maxSliderValue = (domain2 == null ? void 0 : domain2[1]) || getDtypeValues(dtype).max;
-    const newContrastLimits = contrastLimits.map((slider2, i2) => channelsVisible[i2] ? slider2 : [
+    const newContrastLimits = contrastLimits.map((slider, i2) => channelsVisible[i2] ? slider : [
       maxSliderValue,
       maxSliderValue
     ]);
@@ -82647,16 +82633,16 @@ vec4 colormap(float intensity, float opacity) {
     }
     throw new Error("Received unknown unit");
   }
-  function snapValue(value2) {
+  function snapValue(value) {
     let magnitude = 0;
-    if (value2 < MIN_TARGET || value2 > MAX_TARGET) {
-      magnitude = Math.floor(Math.log10(value2));
+    if (value < MIN_TARGET || value > MAX_TARGET) {
+      magnitude = Math.floor(Math.log10(value));
     }
     let snappedUnit = SI_PREFIXES.find((p2) => p2.exponent % 3 === 0 && p2.exponent <= magnitude);
-    let adjustedValue = value2 / 10 ** snappedUnit.exponent;
+    let adjustedValue = value / 10 ** snappedUnit.exponent;
     if (adjustedValue > 500 && adjustedValue <= 1e3) {
       snappedUnit = SI_PREFIXES.find((p2) => p2.exponent % 3 === 0 && p2.exponent <= magnitude + 3);
-      adjustedValue = value2 / 10 ** snappedUnit.exponent;
+      adjustedValue = value / 10 ** snappedUnit.exponent;
     }
     const targetNewUnits = TARGETS.find((t2) => t2 > adjustedValue);
     const targetOrigUnits = targetNewUnits * 10 ** snappedUnit.exponent;
@@ -86674,8 +86660,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const pixels = doc ? omePixelsElement(doc) : null;
     if (!pixels) return null;
     const num2 = (name2) => {
-      const value2 = pixels.getAttribute(name2);
-      return value2 == null ? void 0 : Number(value2);
+      const value = pixels.getAttribute(name2);
+      return value == null ? void 0 : Number(value);
     };
     const channelCount = omeChannelElements(pixels).length;
     return {
@@ -86754,9 +86740,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     (_a2 = gl2 == null ? void 0 : gl2.getExtension("WEBGL_lose_context")) == null ? void 0 : _a2.loseContext();
     return cachedMaxTextureSize;
   }
-  function tiffDirNumber(value2) {
-    if (typeof value2 === "number" && Number.isFinite(value2)) return value2;
-    if (Array.isArray(value2) && typeof value2[0] === "number") return value2[0];
+  function tiffDirNumber(value) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (Array.isArray(value) && typeof value[0] === "number") return value[0];
     return 0;
   }
   function isTiffTiled(image2) {
@@ -86878,7 +86864,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!isTiffPyramided(baseImage) && !isTiffTiled(baseImage)) {
       const maxTextureSize = queryMaxTextureSize();
       if (width > maxTextureSize || height > maxTextureSize) {
-        throw new Error(`This mask is not tiled or pyramided and is too large for the GPU (${width}\xD7${height}; max texture ${maxTextureSize}). Export it as a tiled OME-TIFF pyramid and import again.`);
+        throw new Error(`Couldn't open this mask. It isn't tiled and is too large for the GPU (${width}\xD7${height}; max texture ${maxTextureSize}). Save it as a tiled OME-TIFF pyramid and import it again.`);
       }
     }
     const dtype = dtypeFromTiffDirectory(fd2);
@@ -87159,6 +87145,48 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (id2.startsWith(prefix2)) sessionHandles.delete(id2);
     }
     await storyDb.handles.where("id").startsWith(prefix2).delete();
+  }
+  function clampImageOpacity(value) {
+    if (typeof value !== "number" || !Number.isFinite(value)) return 1;
+    return Math.min(1, Math.max(0, value));
+  }
+  function opacityForImage(images, sourceImageId, preview) {
+    if (preview && sourceImageId && preview.imageId === sourceImageId) {
+      return clampImageOpacity(preview.opacity);
+    }
+    const image2 = sourceImageId ? images == null ? void 0 : images.find((im) => im.id === sourceImageId) : void 0;
+    return clampImageOpacity(image2 == null ? void 0 : image2.opacity);
+  }
+  function bitmapLayerOpacity(linear) {
+    return linear ** 2.2;
+  }
+  function imageFadeParameters(overlay, opacity) {
+    if (opacity >= 1) return {};
+    if (overlay) {
+      return {
+        parameters: {
+          blend: true,
+          blendColorOperation: "add",
+          blendAlphaOperation: "add",
+          blendColorSrcFactor: "src-alpha",
+          blendColorDstFactor: "one",
+          blendAlphaSrcFactor: "src-alpha",
+          blendAlphaDstFactor: "one"
+        }
+      };
+    }
+    return {
+      refinementStrategy: "no-overlap",
+      parameters: {
+        blend: true,
+        blendColorOperation: "add",
+        blendAlphaOperation: "add",
+        blendColorSrcFactor: "src-alpha",
+        blendColorDstFactor: "one-minus-src-alpha",
+        blendAlphaSrcFactor: "one",
+        blendAlphaDstFactor: "one-minus-src-alpha"
+      }
+    };
   }
   const importedPolygonStyle = {
     fillColor: [
@@ -87807,20 +87835,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         name: candidate
       };
     });
-  }
-  function applySourceChannelRange(images, sourceChannelId, lower, upper) {
-    return images.map((im) => ({
-      ...im,
-      channels: im.channels.map((ch2) => ch2.id === sourceChannelId ? {
-        ...ch2,
-        lowerLimit: lower,
-        upperLimit: upper,
-        gmmContrastLimits: {
-          lower,
-          upper
-        }
-      } : ch2)
-    }));
   }
   function patchSourceChannelOnImages(images, sourceChannelId, patch2) {
     return images.map((im) => ({
@@ -88735,7 +88749,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return map2;
   }
-  function rewriteIds(value2, idMap) {
+  function rewriteIds(value, idMap) {
     const rep = (s2) => idMap.get(s2) ?? s2;
     const walk2 = (v2) => {
       if (typeof v2 === "string") return idMap.has(v2) ? rep(v2) : v2;
@@ -88756,7 +88770,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return next2;
     };
-    return walk2(value2);
+    return walk2(value);
   }
   function collectImageChannelIds(data2) {
     const imageChannelIds = /* @__PURE__ */ new Set();
@@ -88900,18 +88914,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return validateDocumentRelations(parsed);
   }
   const SETTINGS_ACTIVE_STORY_KEY = "activeStoryId";
-  const UNTITLED = "Untitled Story";
+  const UNTITLED_STORY = "Untitled story";
   function nowIso() {
     return (/* @__PURE__ */ new Date()).toISOString();
   }
   function isBlankOrUntitledStoryTitle(title7) {
     const t2 = (title7 == null ? void 0 : title7.trim()) ?? "";
-    return t2.length === 0 || t2.toLowerCase() === UNTITLED.toLowerCase();
+    return t2.length === 0 || t2.toLowerCase() === UNTITLED_STORY.toLowerCase();
   }
   function deriveTitle(data2) {
     var _a2, _b2;
     const t2 = (_b2 = (_a2 = data2.metadata) == null ? void 0 : _a2.title) == null ? void 0 : _b2.trim();
-    return t2 && t2.length > 0 ? t2 : UNTITLED;
+    return t2 && t2.length > 0 ? t2 : UNTITLED_STORY;
   }
   function deriveThumbnail(data2) {
     for (const w2 of data2.waypoints) {
@@ -89233,7 +89247,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (current !== id2) return;
       const summaries = await listStorySummaries();
       if (summaries.length === 0) {
-        const rec2 = await createStoryRecord("Untitled Story");
+        const rec2 = await createStoryRecord(UNTITLED_STORY);
         await setActiveStoryId(rec2.id);
         set2({
           activeStoryId: rec2.id,
@@ -91083,11 +91097,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
     },
     setChannelVisibilities: (vis) => {
-      const { images } = useDocumentStore.getState();
+      const { images, channelGroups } = useDocumentStore.getState();
       set2({
         channelVisibilities: applyStackVisibilities(flattenImageChannelsInDocumentOrder(images), vis, {
           kind: Object.keys(vis).length === 0 ? "fresh" : "sync"
-        })
+        }, channelGroups.length > 0)
       });
     },
     setChannelGroupRowVisibilities: (vis) => {
@@ -91427,15 +91441,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       numRestarts: CLASS_PALETTE_RESTARTS
     });
   }
-  function isGroupEligibleForPsudoOptimize(group2, sourceChannels2) {
-    let imageChannelCount = 0;
-    for (const gc2 of group2.channels ?? []) {
-      const sc2 = findSourceChannel(sourceChannels2, gc2.channelId);
-      if (!sc2 || sc2.samples === 3 || !isImageChannel(sc2)) continue;
-      imageChannelCount++;
-    }
-    return imageChannelCount >= 2;
-  }
   function seedRgbForGroupChannelIndex(index2) {
     return hexToRgb(IMPORT_DEFAULT_SEED_HEX[index2 % IMPORT_DEFAULT_SEED_HEX.length]);
   }
@@ -91446,10 +91451,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       b: gc2.color.b
     }));
   }
-  async function optimizeChannelGroupWithLocks(group2, sourceChannels2, lockedChannelRowIds = /* @__PURE__ */ new Set()) {
-    if (!isGroupEligibleForPsudoOptimize(group2, sourceChannels2)) {
-      return currentGroupColors(group2);
-    }
+  async function optimizeChannelGroupWithLocks(group2, lockedChannelRowIds = /* @__PURE__ */ new Set()) {
     const slots = (group2.channels ?? []).map((gc2) => ({
       id: gc2.id,
       color: asRgbColor(gc2.color)
@@ -91836,8 +91838,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       activeGroup: groups2.find((g2) => g2.id === app.activeChannelGroupId),
       channelGroups: groups2,
       stackVisibilities: visibility.channelVisibilities,
-      groupRowVisibilities: visibility.channelGroupRowVisibilities,
-      hasVisibilityMap: true
+      groupRowVisibilities: visibility.channelGroupRowVisibilities
     })) {
       if (seen2.has(sc2.id)) continue;
       if (sc2.samples === 3 || isRgbDisplayChannel(sc2, sourceChannels2)) continue;
@@ -92042,9 +92043,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function rasterKey(sourceImageId, index2) {
     return `${sourceImageId}\0${index2}`;
   }
-  function limitsEqual(a2, b2) {
-    return a2 != null && a2.lower === b2.lower && a2.upper === b2.upper;
-  }
   function asWindow(limits) {
     if ((limits == null ? void 0 : limits.lower) == null || limits.upper == null) return void 0;
     return {
@@ -92076,7 +92074,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function notify() {
     const pendingIds2 = [];
     for (const job of jobsByKey.values()) {
-      for (const id2 of job.guards.keys()) pendingIds2.push(id2);
+      for (const id2 of job.channelIds) pendingIds2.push(id2);
     }
     pendingIds2.sort();
     const key2 = pendingIds2.join("\0");
@@ -92110,15 +92108,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const channels2 = flattenImageChannelsInDocumentOrder(doc.images);
     let changed = false;
     const next2 = channels2.map((sc2) => {
-      if (!job.guards.has(sc2.id)) return sc2;
-      const guard = job.guards.get(sc2.id) ?? {
-        kind: "still-missing"
-      };
-      if (guard.kind === "still-missing") {
-        if (sc2.gmmContrastLimits) return sc2;
-      } else if (!limitsEqual(sc2.gmmContrastLimits, guard.expected)) {
-        return sc2;
-      }
+      if (!job.channelIds.has(sc2.id) || sc2.gmmContrastLimits) return sc2;
       changed = true;
       const dist2 = sc2.sourceDistribution;
       const distMatches = range2 != null && (dist2 == null ? void 0 : dist2.XScale) === "linear" && dist2.LowerRange === range2.min && dist2.UpperRange === range2.max;
@@ -92128,8 +92118,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           lower: window2.lower,
           upper: window2.upper
         },
-        lowerLimit: window2.lower,
-        upperLimit: window2.upper,
+        ...hasOwnLimits(sc2) ? {} : {
+          lowerLimit: window2.lower,
+          upperLimit: window2.upper
+        },
         ...range2 ? {
           floatRange: range2
         } : {},
@@ -92145,7 +92137,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const nextGroups = doc.channelGroups.map((g2) => ({
       ...g2,
       channels: g2.channels.map((gc2) => {
-        if (!job.guards.has(gc2.channelId)) return gc2;
+        if (!job.channelIds.has(gc2.channelId)) return gc2;
         if (!rowsAwaitingFit.has(gc2.id)) return gc2;
         if (!looksLikeImportDefaultLimits(gc2.lowerLimit, gc2.upperLimit)) {
           return gc2;
@@ -92269,24 +92261,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     await acquire(fetchUsedBox, fetchWaiters, FETCH_CONCURRENCY);
     let sampled = null;
     try {
-      if (gen !== generation) return {
-        kind: "failed"
-      };
+      if (gen !== generation) return;
       sampled = await fetchCoarsestUint16(job.loader, job.index);
     } finally {
       release(fetchUsedBox, fetchWaiters);
       pump();
     }
-    if (gen !== generation) return {
-      kind: "failed"
-    };
+    if (gen !== generation) return;
     if (!sampled) {
       failedKeys.add(job.rasterKey);
       finishJob(job, gen);
       pump();
-      return {
-        kind: "failed"
-      };
+      return;
     }
     await acquire(fitUsedBox, fitWaiters, FIT_CONCURRENCY);
     let window2 = null;
@@ -92297,9 +92283,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     } finally {
       release(fitUsedBox, fitWaiters);
     }
-    if (gen !== generation) return {
-      kind: "failed"
-    };
+    if (gen !== generation) return;
     if (sampled.range) {
       const range2 = sampled.range;
       if (window2) {
@@ -92319,17 +92303,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       failedKeys.add(job.rasterKey);
       finishJob(job, gen);
       pump();
-      return {
-        kind: "failed"
-      };
+      return;
     }
     commitFitted(job, window2, sampled.range);
     finishJob(job, gen);
     pump();
-    return {
-      kind: "fitted",
-      window: window2
-    };
   }
   function intern(job) {
     const existing = inFlight$1.get(job.rasterKey);
@@ -92342,9 +92320,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         finishJob(job, gen);
         pump();
       }
-      return {
-        kind: "failed"
-      };
     });
     inFlight$1.set(job.rasterKey, promise);
     notify();
@@ -92359,14 +92334,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       intern(job);
     }
   }
-  function attachChannel(job, channelId, guard) {
-    const prev = job.guards.get(channelId);
-    if (!((prev == null ? void 0 : prev.kind) === "unchanged" && guard.kind === "still-missing")) {
-      job.guards.set(channelId, guard);
-    }
-  }
   function upsertJob(args) {
-    const { sc: sc2, loader, guard, retryFailed } = args;
+    const { sc: sc2, loader, retryFailed } = args;
     const key2 = rasterKey(sc2.imageId, sc2.index);
     if (failedKeys.has(key2)) {
       if (!retryFailed) return null;
@@ -92374,7 +92343,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     const existing = jobsByKey.get(key2);
     if (existing) {
-      attachChannel(existing, sc2.id, guard);
+      existing.channelIds.add(sc2.id);
       if (!inFlight$1.has(key2)) enqueue(existing);
       return existing;
     }
@@ -92383,11 +92352,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       loader,
       sourceImageId: sc2.imageId,
       index: sc2.index,
-      guards: /* @__PURE__ */ new Map([
-        [
-          sc2.id,
-          guard
-        ]
+      channelIds: /* @__PURE__ */ new Set([
+        sc2.id
       ])
     };
     jobsByKey.set(key2, job);
@@ -92430,9 +92396,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       upsertJob({
         sc: sc2,
         loader,
-        guard: {
-          kind: "still-missing"
-        },
         retryFailed: false
       });
     }
@@ -92447,69 +92410,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (!target) continue;
       const current = asWindow(target.sc.gmmContrastLimits);
       if (current) {
-        result.set(channelId, {
-          lower: current.lower,
-          upper: current.upper
-        });
+        result.set(channelId, current);
         continue;
       }
       const job = upsertJob({
-        sc: target.sc,
-        loader: target.loader,
-        guard: {
-          kind: "still-missing"
-        },
+        ...target,
         retryFailed: true
       });
       if (!job) continue;
       waits.push(intern(job).then(() => {
-        const sc2 = readChannel(channelId);
-        const limits = asWindow(sc2 == null ? void 0 : sc2.gmmContrastLimits);
-        if (limits) result.set(channelId, {
-          lower: limits.lower,
-          upper: limits.upper
-        });
+        var _a2;
+        const limits = asWindow((_a2 = readChannel(channelId)) == null ? void 0 : _a2.gmmContrastLimits);
+        if (limits) result.set(channelId, limits);
       }));
     }
     notify();
     pump();
     await Promise.all(waits);
     return result;
-  }
-  async function refitGmm(channelId) {
-    const target = targetFor(channelId);
-    if (!target) return null;
-    const key2 = rasterKey(target.sc.imageId, target.sc.index);
-    const running = inFlight$1.get(key2);
-    if (running) await running;
-    const latest = targetFor(channelId);
-    if (!latest) return null;
-    const expected = asWindow(latest.sc.gmmContrastLimits);
-    const guard = expected ? {
-      kind: "unchanged",
-      expected: {
-        lower: expected.lower,
-        upper: expected.upper
-      }
-    } : {
-      kind: "still-missing"
-    };
-    const job = upsertJob({
-      sc: latest.sc,
-      loader: latest.loader,
-      guard,
-      retryFailed: true
-    });
-    if (!job) return null;
-    notify();
-    const outcome = await intern(job);
-    if (outcome.kind !== "fitted") return null;
-    const sc2 = readChannel(channelId);
-    if (!limitsEqual(sc2 == null ? void 0 : sc2.gmmContrastLimits, outcome.window)) return null;
-    return {
-      lower: outcome.window.lower,
-      upper: outcome.window.upper
-    };
   }
   function awaitGroupRowFits(rows2) {
     const all2 = documentChannels();
@@ -92546,18 +92464,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function makeGroupChannelRow(sc2, slotIndex, sourceChannels2) {
     const [srcLo, srcHi] = effectiveSourceLimits(sc2);
     const seed = planarRgbDisplayColor(sc2, sourceChannels2) ?? seedRgbForGroupChannelIndex(slotIndex);
-    const isMask = isMaskChannel(sc2);
     return {
       id: crypto.randomUUID(),
       lowerLimit: srcLo,
       upperLimit: srcHi,
       color: sc2.color ?? seed,
       channelId: sc2.id,
-      ...isMask ? {
+      ...isMaskChannel(sc2) ? {
         maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
       } : {}
     };
   }
+  const rerun = /* @__PURE__ */ new Set();
   let tools = {
     locks: /* @__PURE__ */ new Map(),
     optimizing: /* @__PURE__ */ new Set()
@@ -92592,8 +92510,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function toggleLock(groupId, rowId) {
     var _a2;
+    setLock(groupId, rowId, !((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId)));
+  }
+  function lockRow(groupId, rowId) {
+    setLock(groupId, rowId, true);
+  }
+  function setLock(groupId, rowId, on2) {
+    var _a2;
+    if (Boolean((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId)) === on2) return;
     const locks = new Map(tools.locks);
-    const set2 = withId(locks.get(groupId) ?? NO_LOCKS, rowId, !((_a2 = locks.get(groupId)) == null ? void 0 : _a2.has(rowId)));
+    const set2 = withId(locks.get(groupId) ?? NO_LOCKS, rowId, on2);
     if (set2.size) locks.set(groupId, set2);
     else locks.delete(groupId);
     update({
@@ -92603,20 +92529,57 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function sourceChannels() {
     return flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images);
   }
-  function pendingIds(group2, channels2, locked) {
-    return group2.channels.flatMap((gc2) => {
-      if (locked.has(gc2.id)) return [];
+  function recolorableRows(group2, channels2) {
+    return group2.channels.filter((gc2) => {
       const sc2 = findSourceChannel(channels2, gc2.channelId);
-      return sc2 && isImageChannel(sc2) && sc2.samples !== 3 && !isRgbDisplayChannel(sc2, channels2) ? [
-        sc2.id
-      ] : [];
+      return Boolean(sc2 && isImageChannel(sc2) && sc2.samples !== 3 && !isRgbDisplayChannel(sc2, channels2));
     });
   }
+  const OPTIMIZE_NEEDS = "Needs at least two image channels";
+  function canOptimize(group2, channels2) {
+    return recolorableRows(group2, channels2).length >= 2;
+  }
+  function pendingIds(group2, channels2, locked) {
+    return recolorableRows(group2, channels2).filter((gc2) => !locked.has(gc2.id)).map((gc2) => gc2.channelId);
+  }
+  const AWAITING_COLOR = {
+    r: 0,
+    g: 0,
+    b: 0
+  };
+  function isAwaitingColor(color2) {
+    return !color2.r && !color2.g && !color2.b;
+  }
+  function setGroupsInLastStep(groups2) {
+    const history = useDocumentStore.temporal.getState();
+    history.pause();
+    try {
+      useDocumentStore.getState().setChannelGroups(groups2);
+    } finally {
+      history.resume();
+    }
+  }
+  function seedAwaitingRows(groupId) {
+    const groups2 = useDocumentStore.getState().channelGroups;
+    const group2 = groups2.find((g2) => g2.id === groupId);
+    if (!(group2 == null ? void 0 : group2.channels.some((gc2) => isAwaitingColor(gc2.color)))) return;
+    setGroupsInLastStep(groups2.map((g2) => g2 !== group2 ? g2 : {
+      ...g2,
+      channels: g2.channels.map((gc2, i2) => isAwaitingColor(gc2.color) ? {
+        ...gc2,
+        color: seedRgbForGroupChannelIndex(i2)
+      } : gc2)
+    }));
+  }
   async function optimizeGroupColors(groupId, locked) {
-    if (tools.optimizing.has(groupId)) return;
+    if (tools.optimizing.has(groupId)) {
+      rerun.add(groupId);
+      return;
+    }
     const group2 = useDocumentStore.getState().channelGroups.find((g2) => g2.id === groupId);
+    if (!group2) return;
     const channels2 = sourceChannels();
-    if (!group2 || !isGroupEligibleForPsudoOptimize(group2, channels2)) return;
+    if (!canOptimize(group2, channels2)) return seedAwaitingRows(groupId);
     const keep = locked ?? lockedRows(group2);
     const pending2 = pendingIds(group2, channels2, keep);
     update({
@@ -92625,48 +92588,60 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     setStackPalettePendingMany(pending2, true);
     useAppStore.getState().clearChannelRendering();
     try {
-      const colors = await optimizeChannelGroupWithLocks(group2, channels2, keep);
-      const doc = useDocumentStore.getState();
-      doc.setChannelGroups(applyOptimizedColorsToChannelGroup(doc.channelGroups, groupId, colors, {
+      const colors = await optimizeChannelGroupWithLocks(group2, keep);
+      const next2 = applyOptimizedColorsToChannelGroup(useDocumentStore.getState().channelGroups, groupId, colors, {
         lockedChannelRowIds: keep
-      }));
+      });
+      if (group2.channels.some((gc2) => isAwaitingColor(gc2.color))) {
+        setGroupsInLastStep(next2);
+      } else {
+        useDocumentStore.getState().setChannelGroups(next2);
+      }
     } catch {
+      seedAwaitingRows(groupId);
     } finally {
       setStackPalettePendingMany(pending2, false);
       update({
         optimizing: withId(tools.optimizing, groupId, false)
       });
     }
+    if (rerun.delete(groupId)) colorAwaitingRows(groupId);
   }
-  function canFitContrast(sourceId, channels2) {
-    const sc2 = findSourceChannel(channels2, sourceId);
-    return Boolean(sc2 && isGmmEligible(sc2, channels2));
-  }
-  function useFitting(sourceId) {
-    return reactExports.useSyncExternalStore(subscribeGmmFit, getGmmPendingIds).includes(sourceId);
-  }
-  async function fitContrast(sourceId, rowId) {
-    if (getGmmPendingIds().includes(sourceId)) return;
-    if (!canFitContrast(sourceId, sourceChannels())) return;
-    useAppStore.getState().clearChannelRendering();
-    try {
-      const limits = await refitGmm(sourceId);
-      if (!limits) return;
-      const doc = useDocumentStore.getState();
-      if (rowId) {
-        doc.setChannelGroups(doc.channelGroups.map((g2) => ({
-          ...g2,
-          channels: g2.channels.map((gc2) => gc2.id === rowId ? {
-            ...gc2,
-            lowerLimit: limits.lower,
-            upperLimit: limits.upper
-          } : gc2)
-        })));
-      } else {
-        doc.setImages(applySourceChannelRange(doc.images, sourceId, limits.lower, limits.upper));
-      }
-    } catch {
+  function colorAwaitingRows(groupId) {
+    const group2 = useDocumentStore.getState().channelGroups.find((g2) => g2.id === groupId);
+    if (!(group2 == null ? void 0 : group2.channels.some((gc2) => isAwaitingColor(gc2.color)))) return;
+    const keep = new Set(lockedRows(group2));
+    for (const gc2 of group2.channels) {
+      if (!isAwaitingColor(gc2.color)) keep.add(gc2.id);
     }
+    void optimizeGroupColors(groupId, keep);
+  }
+  async function resetContrastToAuto(sourceId, row2) {
+    var _a2;
+    const fit = ((_a2 = findSourceChannel(sourceChannels(), sourceId)) == null ? void 0 : _a2.gmmContrastLimits) ?? (await ensureGmm([
+      sourceId
+    ])).get(sourceId);
+    if (!fit || !(fit.upper > fit.lower)) return;
+    writeContrastRange(row2 ?? {
+      sourceId
+    }, fit.lower, fit.upper);
+  }
+  function writeContrastRange(target, lower, upper) {
+    const doc = useDocumentStore.getState();
+    if ("rowId" in target) {
+      doc.setChannelGroups(applyGroupChannelRange(doc.channelGroups, {
+        LowerRange: lower,
+        UpperRange: upper,
+        group_uuid: target.groupId,
+        channel_uuid: target.rowId
+      }));
+    } else {
+      doc.setImages(patchSourceChannelOnImages(doc.images, target.sourceId, {
+        lowerLimit: lower,
+        upperLimit: upper
+      }));
+    }
+    useAppStore.getState().clearChannelRendering();
   }
   const RGB_UNIT_CHIP_HEX = "cc00ff";
   function buildState(args) {
@@ -92738,6 +92713,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
   }
   function getChannelState() {
+    var _a2;
     const doc = useDocumentStore.getState();
     const app = useAppStore.getState();
     return buildState({
@@ -92746,7 +92722,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       activeGroupId: app.activeChannelGroupId,
       stack: app.channelVisibilities,
       rows: app.channelGroupRowVisibilities,
-      channelRendering: app.channelRendering
+      channelRendering: ((_a2 = app.channelRendering) == null ? void 0 : _a2.kind) === "color" ? app.channelRendering : null
     });
   }
   function findChannel(state, sourceId) {
@@ -92803,7 +92779,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function displayHex(state, sourceId, row2) {
     const sc2 = findChannel(state, sourceId);
-    if (!sc2) return "";
+    if (!sc2 || row2 && isAwaitingColor(row2.color)) return "";
     return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
   }
   function shownHex(state, sourceId) {
@@ -92816,7 +92792,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const pick = groupId ? membershipsOf(state, sourceId).find((m2) => m2.group.id === groupId) : isShownViaRow(state, sourceId) ? homeMembership(state, sourceId) : null;
     const visible = pick ? isRowVisible(state, pick.row.id) : isShownOwnStyle(state, sourceId);
     return {
-      key: `kit:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
+      key: `editor:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
       sourceId,
       visible,
       groupId: (pick == null ? void 0 : pick.group.id) ?? null,
@@ -92881,16 +92857,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...useAppStore.getState().channelVisibilities
     };
     for (const sc2 of orphans) {
-      stack2[sc2.id] = isShownViaRow(before, sc2.id) || isOwnStyleShown(before.stackVisibilities, sc2.id);
+      stack2[sc2.id] = isOwnStyleShown(before.stackVisibilities, sc2.id);
       delete stack2[ownStyleKey(sc2.id)];
     }
     useAppStore.getState().setChannelVisibilities(stack2);
   }
-  function adoptHomeStyle(state, rows2) {
+  function adoptHomeStyle(state, rows2, recolor = /* @__PURE__ */ new Set()) {
     for (const row2 of rows2) {
       const home = homeMembership(state, row2.channelId);
       if (!home || isDrawnOwnStyle(state, row2.channelId)) continue;
-      row2.color = {
+      if (!recolor.has(row2.id)) row2.color = {
         ...home.row.color
       };
       row2.lowerLimit = home.row.lowerLimit;
@@ -92918,28 +92894,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function showChannelVis(state, sourceId) {
     const sc2 = findChannel(state, sourceId);
     if (!sc2) return null;
-    const vis = {
-      stack: state.stackVisibilities,
-      rows: state.groupRowVisibilities
-    };
-    const ids = unitSourceIds(state, sourceId);
-    const grouped = membershipsOf(state, sourceId).length > 0;
-    if (grouped && isImageChannel(sc2)) {
-      const stack2 = {
-        ...vis.stack
+    const { stackVisibilities: stack2, groupRowVisibilities: rows2 } = state;
+    if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc2)) {
+      const next2 = {
+        ...stack2
       };
-      for (const id2 of ids) stack2[ownStyleKey(id2)] = true;
+      for (const id2 of unitSourceIds(state, sourceId)) {
+        next2[ownStyleKey(id2)] = true;
+      }
       return {
-        stack: stack2,
-        rows: vis.rows
+        stack: next2,
+        rows: rows2
       };
     }
     if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
       const next2 = visibilitiesForRgbUnit({
         rgbChannels: channelsOfImage(state, sc2.imageId),
         channelGroups: state.groups,
-        groupRowVisibilities: vis.rows,
-        stackVisibilities: vis.stack,
+        groupRowVisibilities: rows2,
+        stackVisibilities: stack2,
         visible: true
       });
       return {
@@ -92950,16 +92923,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const home = homeMembership(state, sourceId);
     if (home) {
       return {
-        stack: vis.stack,
-        rows: withGroupRowVisible(vis.rows, state.groups, home.row.id, true)
+        stack: stack2,
+        rows: withGroupRowVisible(rows2, state.groups, home.row.id, true)
       };
     }
     return {
       stack: {
-        ...vis.stack,
+        ...stack2,
         [sourceId]: true
       },
-      rows: vis.rows
+      rows: rows2
     };
   }
   function isGroupShown(state, group2) {
@@ -93074,17 +93047,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const show = !isRowVisible(state, row2.id);
       return channelActions.setRowShown(groupId, sourceId, show) && show;
     },
-    toggleChannelShown(sourceId) {
-      const show = !isChannelShown(getChannelState(), sourceId);
-      return channelActions.setChannelShown(sourceId, show) && show;
-    },
-    toggleMembership(groupId, sourceId) {
-      const group2 = getChannelState().groups.find((g2) => g2.id === groupId);
-      if (rowInGroup(group2, sourceId)) {
-        channelActions.removeFromGroup(groupId, sourceId);
-      } else {
-        channelActions.addToGroup(groupId, sourceId);
+    toggleFromImage(sourceId) {
+      const state = getChannelState();
+      if (isChannelShown(state, sourceId)) {
+        channelActions.setChannelShown(sourceId, false);
+        return false;
       }
+      const group2 = state.activeGroup;
+      return group2 && rowInGroup(group2, sourceId) ? channelActions.setRowShown(group2.id, sourceId, true) : channelActions.setChannelShown(sourceId, true);
     },
     renameChannel(sourceId, name2) {
       const trimmed = name2.trim();
@@ -93097,13 +93067,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     showGroup(groupId) {
       useAppStore.getState().showOnlyChannelGroup(groupId);
     },
-    clearGroup(onlyIf) {
-      const app = useAppStore.getState();
-      if (onlyIf && app.activeChannelGroupId !== onlyIf) return;
-      app.clearActiveChannelGroup();
+    clearGroup() {
+      useAppStore.getState().clearActiveChannelGroup();
     },
     addToGroup(groupId, sourceId) {
-      var _a2;
       const state = getChannelState();
       const group2 = state.groups.find((g2) => g2.id === groupId);
       if (!group2) return;
@@ -93116,16 +93083,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           makeGroupChannelRow(sc2, group2.channels.length + i2, state.sourceChannels)
         ] : [];
       });
-      const fresh = new Set(newRows.filter((row2) => !homeMembership(state, row2.channelId)).map((row2) => row2.id));
-      adoptHomeStyle(state, newRows);
-      awaitGroupRowFits(newRows);
-      const nextGroups = state.groups.map((g2) => g2.id === groupId ? {
-        ...g2,
+      const nextGroup = {
+        ...group2,
         channels: [
-          ...g2.channels,
+          ...group2.channels,
           ...newRows
         ]
-      } : g2);
+      };
+      const recolorable = new Set(recolorableRows(nextGroup, state.sourceChannels).map((gc2) => gc2.id));
+      const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
+      const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
+      adoptHomeStyle(state, newRows, recolor);
+      if (optimize) {
+        for (const row2 of newRows) {
+          if (recolor.has(row2.id)) row2.color = {
+            ...AWAITING_COLOR
+          };
+        }
+      }
+      awaitGroupRowFits(newRows);
+      const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
       commitGroups(nextGroups);
       const show = wasShown || state.activeGroupId === groupId;
       const after = getChannelState();
@@ -93143,13 +93120,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         rows: rows2
       };
       if (show && !fitsCap(after, ids, next2)) {
-        for (const row2 of newRows) rows2[row2.id] = false;
+        for (const row2 of newRows) next2.rows[row2.id] = false;
       }
       commitVis(next2);
-      if (fresh.size > 0) {
-        const keep = (_a2 = nextGroups.find((g2) => g2.id === groupId)) == null ? void 0 : _a2.channels.filter((gc2) => !fresh.has(gc2.id)).map((gc2) => gc2.id);
-        void optimizeGroupColors(groupId, new Set(keep));
-      }
+      if (optimize) colorAwaitingRows(groupId);
     },
     removeFromGroup(groupId, sourceId) {
       const state = getChannelState();
@@ -93161,7 +93135,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     },
     createGroupFromView() {
       const state = getChannelState();
-      const ids = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id)).map((sc2) => sc2.id);
+      const ids = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id) && !isShownViaRow(state, sc2.id)).map((sc2) => sc2.id);
       const unique = [
         ...new Set(ids.flatMap((id2) => unitSourceIds(state, id2)))
       ];
@@ -93178,42 +93152,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         name: `Group ${state.groups.length + 1}`,
         channels: rows2
       };
-      const nextGroups = [
+      commitGroups([
         ...state.groups,
         group2
-      ];
-      commitGroups(nextGroups);
-      useAppStore.getState().setActiveChannelGroup(group2.id);
-      if (rows2.length > 0) {
-        const after = getChannelState();
-        let nextRows = {
-          ...after.groupRowVisibilities
-        };
-        const stack2 = {
-          ...after.stackVisibilities
-        };
-        for (const row2 of rows2) {
-          const wasShown = isChannelShown(state, row2.channelId);
-          nextRows = wasShown ? withGroupRowVisible(nextRows, nextGroups, row2.id, true) : {
-            ...nextRows,
-            [row2.id]: false
-          };
-          if (wasShown) {
-            stack2[row2.channelId] = false;
-            delete stack2[ownStyleKey(row2.channelId)];
-          }
-        }
-        commitVis({
-          stack: stack2,
-          rows: nextRows
-        });
-      }
+      ]);
+      channelActions.showGroup(group2.id);
       return group2.id;
     },
     renameGroup(groupId, name2) {
       const trimmed = name2.trim();
-      if (!trimmed) return;
       const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!trimmed || !group2 || group2.name === trimmed) return;
       commitGroups(state.groups.map((g2) => g2.id === groupId ? {
         ...g2,
         name: trimmed
@@ -93264,11 +93214,221 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function groupsUsing(state, unit) {
     return state.groups.filter((g2) => g2.channels.some((gc2) => gc2.channelId === unit.id));
   }
+  function channelNameMatchesQuery(name2, query) {
+    const qRaw = query.trim().toLowerCase();
+    if (qRaw.length === 0) return true;
+    const nRaw = name2.toLowerCase();
+    if (nRaw.includes(qRaw)) return true;
+    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
+    if (q2.length === 0) return true;
+    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
+    if (n2.includes(q2)) return true;
+    let i2 = 0;
+    for (let k2 = 0; k2 < n2.length; k2++) {
+      if (n2[k2] === q2[i2]) {
+        i2 += 1;
+        if (i2 === q2.length) return true;
+      }
+    }
+    return false;
+  }
+  const search$3 = "_search_jypkg_2";
+  const styles$C = {
+    search: search$3
+  };
   function cx(...names) {
     return names.filter(Boolean).join(" ");
   }
+  function ChannelSearch(props) {
+    return jsxRuntimeExports.jsx("input", {
+      ref: props.inputRef,
+      type: "search",
+      className: cx(minervaTheme.input, styles$C.search),
+      placeholder: "Search channels",
+      "aria-label": props.label,
+      value: props.value,
+      onChange: (e2) => props.onChange(e2.target.value),
+      onKeyDown: (e2) => {
+        var _a2;
+        if (e2.key === "Escape") {
+          e2.preventDefault();
+          if (props.value) props.onChange("");
+          else (_a2 = props.onEscapeEmpty) == null ? void 0 : _a2.call(props);
+        }
+      }
+    });
+  }
+  const SvgChevronDown = (props) => reactExports.createElement("svg", {
+    width: "1em",
+    height: "1em",
+    viewBox: "0 0 12 12",
+    fill: "currentColor",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M2 4L6 8L10 4",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    fill: "none"
+  }));
+  const chevronRight = "_chevronRight_m5cf6_1";
+  const chevronLeft = "_chevronLeft_m5cf6_2";
+  const chevronDown = "_chevronDown_m5cf6_3";
+  const chevronUp = "_chevronUp_m5cf6_4";
+  const styles$B = {
+    chevronRight,
+    chevronLeft,
+    chevronDown,
+    chevronUp
+  };
+  const DIRECTION_CLASS = {
+    right: styles$B.chevronRight,
+    left: styles$B.chevronLeft,
+    down: styles$B.chevronDown,
+    up: styles$B.chevronUp
+  };
+  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
+    return jsxRuntimeExports.jsx(SvgChevronDown, {
+      className: [
+        DIRECTION_CLASS[direction2],
+        className2
+      ].filter(Boolean).join(" "),
+      "aria-hidden": true
+    });
+  }
+  const clamp$1 = "_clamp_12u14_5";
+  const open = "_open_12u14_14";
+  const more = "_more_12u14_29";
+  const less$2 = "_less_12u14_30";
+  const styles$A = {
+    clamp: clamp$1,
+    open,
+    more,
+    less: less$2
+  };
+  const MORE_W = 30;
+  function ClampedChips(props) {
+    const { rows: rows2, open: open2, sig } = props;
+    const ref = reactExports.useRef(null);
+    const [fit, setFit] = reactExports.useState(null);
+    const focusNext = reactExports.useRef(null);
+    const firstHidden = reactExports.useRef(0);
+    const keepSpot = !open2 || Boolean(props.onClose);
+    reactExports.useLayoutEffect(() => {
+      const el2 = ref.current;
+      if (!el2) return;
+      const measure = () => {
+        const list2 = [
+          ...el2.querySelectorAll(":scope > div:not([data-aux])")
+        ];
+        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
+        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
+        const clamped = !open2;
+        for (const c2 of list2) {
+          c2.style.marginRight = "";
+          c2.style.gridColumnStart = "";
+        }
+        let n2 = list2.length;
+        const tops = [
+          ...new Set(list2.map((c2) => c2.offsetTop))
+        ].sort((a2, b2) => a2 - b2);
+        if (tops.length > rows2) {
+          const lastTop = tops[rows2 - 1];
+          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
+          const room = el2.clientWidth - MORE_W;
+          while (n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > room)) {
+            n2--;
+          }
+        }
+        for (const [i2, c2] of list2.entries()) {
+          c2.style.visibility = clamped && i2 >= n2 ? "hidden" : "";
+        }
+        const hidden = list2.slice(n2).filter((c2) => !isSep(c2)).length;
+        firstHidden.current = n2;
+        const last2 = list2[n2 - 1];
+        if (last2 && hidden && keepSpot) {
+          if (getComputedStyle(el2).display === "grid") {
+            list2[n2].style.gridColumnStart = "1";
+          } else {
+            last2.style.marginRight = `${MORE_W}px`;
+          }
+        }
+        const left = last2 ? end(last2) + 4 : 0;
+        const top2 = last2 ? last2.offsetTop : 0;
+        setFit((f2) => !hidden || !keepSpot ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
+          hidden,
+          left,
+          top: top2
+        });
+      };
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(el2);
+      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
+      return () => ro.disconnect();
+    }, [
+      open2,
+      sig,
+      rows2,
+      keepSpot
+    ]);
+    reactExports.useEffect(() => {
+      var _a2;
+      const el2 = ref.current;
+      const target = focusNext.current;
+      if (!el2 || target === null) return;
+      const to = target === "more" ? el2.querySelector(`.${styles$A.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
+      if (!to) return;
+      focusNext.current = null;
+      to.focus();
+    });
+    return jsxRuntimeExports.jsxs("div", {
+      ref,
+      className: cx(styles$A.clamp, open2 && styles$A.open, props.className),
+      style: {
+        "--rows": rows2
+      },
+      children: [
+        props.children,
+        fit && open2 ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$A.less),
+          style: {
+            left: fit.left,
+            top: fit.top
+          },
+          title: "Show fewer",
+          "aria-label": "Show fewer",
+          onClick: () => {
+            var _a2;
+            focusNext.current = "more";
+            (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
+          },
+          children: jsxRuntimeExports.jsx(ChevronIcon, {
+            direction: "up"
+          })
+        }) : fit ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$A.more),
+          style: {
+            left: fit.left,
+            top: fit.top
+          },
+          title: "Show all",
+          onClick: () => {
+            focusNext.current = firstHidden.current;
+            props.onOpen();
+          },
+          children: `+${fit.hidden}`
+        }) : null
+      ]
+    });
+  }
   const DRAG_MIME = "application/x-minerva-channel";
   const FROM_MIME = "application/x-minerva-from-group";
+  let leaving = null;
+  const markLeaving = (on2) => leaving == null ? void 0 : leaving.toggleAttribute("data-leaving", on2);
   function dragSource(sourceId, fromGroupId) {
     return {
       draggable: true,
@@ -93278,6 +93438,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           e2.dataTransfer.setData(FROM_MIME, `${fromGroupId} ${sourceId}`);
         }
         e2.dataTransfer.effectAllowed = fromGroupId ? "copyMove" : "copy";
+        leaving = fromGroupId ? e2.currentTarget : null;
+      },
+      onDragEnd: () => {
+        markLeaving(false);
+        leaving = null;
       }
     };
   }
@@ -93313,9 +93478,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     reactExports.useEffect(() => {
       const over2 = (e2) => {
         var _a2;
-        if (e2.defaultPrevented || !((_a2 = e2.dataTransfer) == null ? void 0 : _a2.types.includes(FROM_MIME))) return;
+        const out = !e2.defaultPrevented && !!((_a2 = e2.dataTransfer) == null ? void 0 : _a2.types.includes(FROM_MIME));
+        markLeaving(out);
+        if (!out || !e2.dataTransfer) return;
         e2.preventDefault();
         e2.dataTransfer.dropEffect = "move";
+      };
+      const leave = (e2) => {
+        if (!e2.relatedTarget) markLeaving(false);
       };
       const drop = (e2) => {
         var _a2;
@@ -93326,219 +93496,43 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         channelActions.removeFromGroup(groupId, sourceId);
       };
       window.addEventListener("dragover", over2);
+      window.addEventListener("dragleave", leave);
       window.addEventListener("drop", drop);
       return () => {
         window.removeEventListener("dragover", over2);
+        window.removeEventListener("dragleave", leave);
         window.removeEventListener("drop", drop);
       };
     }, []);
   }
-  function ChannelSearch(props) {
-    return jsxRuntimeExports.jsx("input", {
-      ref: props.inputRef,
-      type: "search",
-      className: cx(minervaTheme.focusRing, styles$B.search),
-      placeholder: "Search channels",
-      "aria-label": props.label,
-      value: props.value,
-      onChange: (e2) => props.onChange(e2.target.value),
-      onKeyDown: (e2) => {
-        var _a2;
-        if (e2.key === "Escape") {
-          e2.preventDefault();
-          if (props.value) props.onChange("");
-          else (_a2 = props.onEscapeEmpty) == null ? void 0 : _a2.call(props);
-        }
-      }
-    });
-  }
-  const SvgChevronDown = (props) => reactExports.createElement("svg", {
-    width: "1em",
-    height: "1em",
-    viewBox: "0 0 12 12",
-    fill: "currentColor",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M2 4L6 8L10 4",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    fill: "none"
-  }));
-  const chevronRight = "_chevronRight_m5cf6_1";
-  const chevronLeft = "_chevronLeft_m5cf6_2";
-  const chevronDown = "_chevronDown_m5cf6_3";
-  const chevronUp = "_chevronUp_m5cf6_4";
-  const styles$A = {
-    chevronRight,
-    chevronLeft,
-    chevronDown,
-    chevronUp
-  };
-  const DIRECTION_CLASS = {
-    right: styles$A.chevronRight,
-    left: styles$A.chevronLeft,
-    down: styles$A.chevronDown,
-    up: styles$A.chevronUp
-  };
-  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
-    return jsxRuntimeExports.jsx(SvgChevronDown, {
-      className: [
-        DIRECTION_CLASS[direction2],
-        className2
-      ].filter(Boolean).join(" "),
-      "aria-hidden": true
-    });
-  }
-  const clamp$1 = "_clamp_1mw5v_5";
-  const open = "_open_1mw5v_14";
-  const more = "_more_1mw5v_29";
-  const less$2 = "_less_1mw5v_47";
+  const channelRowMain = "_channelRowMain_5lz5e_3";
+  const channelRowTitle = "_channelRowTitle_5lz5e_10";
+  const channelRowMid = "_channelRowMid_5lz5e_20";
+  const channelRowMainMask = "_channelRowMainMask_5lz5e_28";
+  const channelNameSlot = "_channelNameSlot_5lz5e_37";
+  const channelRowTrailing = "_channelRowTrailing_5lz5e_52";
+  const maskModeControls = "_maskModeControls_5lz5e_68";
+  const maskModeGroup = "_maskModeGroup_5lz5e_77";
+  const maskModeGroupLabel = "_maskModeGroupLabel_5lz5e_86";
+  const maskControlsPanel = "_maskControlsPanel_5lz5e_94";
+  const maskVizToggle = "_maskVizToggle_5lz5e_99";
+  const cursorHintHost = "_cursorHintHost_5lz5e_111";
+  const cursorHint = "_cursorHint_5lz5e_111";
+  const channelVisibilityButton = "_channelVisibilityButton_5lz5e_138";
+  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_5lz5e_162";
+  const channelColorSwatch = "_channelColorSwatch_5lz5e_167";
+  const channelColorSwatchUnfilled = "_channelColorSwatchUnfilled_5lz5e_177";
+  const maskVizOption = "_maskVizOption_5lz5e_195";
+  const maskVizOptionActive = "_maskVizOptionActive_5lz5e_220";
+  const maskVizIconOutline = "_maskVizIconOutline_5lz5e_225";
+  const maskVizIconFull = "_maskVizIconFull_5lz5e_226";
+  const maskVizSwatchWhite = "_maskVizSwatchWhite_5lz5e_227";
+  const maskVizSwatchRandom = "_maskVizSwatchRandom_5lz5e_228";
+  const channelRow = "_channelRow_5lz5e_3";
+  const lookInline = "_lookInline_5lz5e_271";
+  const lookCompact = "_lookCompact_5lz5e_301";
+  const labelSlot = "_labelSlot_5lz5e_333";
   const styles$z = {
-    clamp: clamp$1,
-    open,
-    more,
-    less: less$2
-  };
-  const MORE_W = 30;
-  function ClampedChips(props) {
-    const { rows: rows2 } = props;
-    const ref = reactExports.useRef(null);
-    const [fit, setFit] = reactExports.useState(null);
-    const [wasCut, setWasCut] = reactExports.useState(false);
-    const focusNext = reactExports.useRef(null);
-    const firstHidden = reactExports.useRef(0);
-    const { open: open2, sig } = props;
-    reactExports.useLayoutEffect(() => {
-      const el2 = ref.current;
-      if (!el2) return;
-      const measure = () => {
-        const list2 = [
-          ...el2.querySelectorAll(":scope > div:not([data-aux])")
-        ];
-        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
-        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
-        const clamped = !open2;
-        let n2 = list2.length;
-        const tops = [
-          ...new Set(list2.map((c2) => c2.offsetTop))
-        ].sort((a2, b2) => a2 - b2);
-        if (tops.length > rows2) {
-          const lastTop = tops[rows2 - 1];
-          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
-          const room = el2.clientWidth - MORE_W;
-          while (clamped && n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > room)) {
-            n2--;
-          }
-        }
-        for (const [i2, c2] of list2.entries()) {
-          c2.style.visibility = clamped && i2 >= n2 ? "hidden" : "";
-        }
-        const hidden = list2.slice(n2).filter((c2) => !isSep(c2)).length;
-        firstHidden.current = n2;
-        setWasCut(hidden > 0);
-        const last2 = list2[n2 - 1];
-        const left = last2 ? end(last2) + 4 : 0;
-        const top2 = last2 ? last2.offsetTop : 0;
-        setFit((f2) => !clamped || !hidden ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
-          hidden,
-          left,
-          top: top2
-        });
-      };
-      measure();
-      const ro = new ResizeObserver(measure);
-      ro.observe(el2);
-      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
-      return () => ro.disconnect();
-    }, [
-      open2,
-      sig,
-      rows2
-    ]);
-    reactExports.useEffect(() => {
-      var _a2;
-      const el2 = ref.current;
-      const target = focusNext.current;
-      if (!el2 || target === null) return;
-      const to = target === "more" ? el2.querySelector(`.${styles$z.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
-      if (!to) return;
-      focusNext.current = null;
-      to.focus();
-    });
-    return jsxRuntimeExports.jsxs("div", {
-      ref,
-      className: cx(styles$z.clamp, open2 && styles$z.open, props.className),
-      style: {
-        "--rows": rows2
-      },
-      children: [
-        props.children,
-        open2 && props.onClose && wasCut ? jsxRuntimeExports.jsx("div", {
-          "data-aux": "",
-          children: jsxRuntimeExports.jsx("button", {
-            type: "button",
-            className: cx(minervaTheme.focusRing, styles$z.less),
-            title: "Show fewer",
-            "aria-label": "Show fewer",
-            onClick: () => {
-              var _a2;
-              focusNext.current = "more";
-              (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
-            },
-            children: jsxRuntimeExports.jsx(ChevronIcon, {
-              direction: "up"
-            })
-          })
-        }) : null,
-        fit ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$z.more),
-          style: {
-            left: fit.left,
-            top: fit.top
-          },
-          title: "Show all",
-          onClick: () => {
-            focusNext.current = firstHidden.current;
-            props.onOpen();
-          },
-          children: `+${fit.hidden}`
-        }) : null
-      ]
-    });
-  }
-  const channelNameInput = "_channelNameInput_eol8g_3";
-  const channelRowMain = "_channelRowMain_eol8g_12";
-  const channelRowTitle = "_channelRowTitle_eol8g_19";
-  const channelRowMid = "_channelRowMid_eol8g_29";
-  const channelRowMainMask = "_channelRowMainMask_eol8g_37";
-  const channelNameSlot = "_channelNameSlot_eol8g_46";
-  const channelRowTrailing = "_channelRowTrailing_eol8g_61";
-  const maskModeControls = "_maskModeControls_eol8g_77";
-  const maskModeGroup = "_maskModeGroup_eol8g_86";
-  const maskModeGroupLabel = "_maskModeGroupLabel_eol8g_95";
-  const maskControlsPanel = "_maskControlsPanel_eol8g_103";
-  const maskVizToggle = "_maskVizToggle_eol8g_108";
-  const cursorHintHost = "_cursorHintHost_eol8g_120";
-  const cursorHint = "_cursorHint_eol8g_120";
-  const channelVisibilityButton = "_channelVisibilityButton_eol8g_147";
-  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_eol8g_171";
-  const channelColorSwatch = "_channelColorSwatch_eol8g_176";
-  const channelColorSwatchUnfilled = "_channelColorSwatchUnfilled_eol8g_186";
-  const maskVizOption = "_maskVizOption_eol8g_204";
-  const maskVizOptionActive = "_maskVizOptionActive_eol8g_229";
-  const maskVizIconOutline = "_maskVizIconOutline_eol8g_234";
-  const maskVizIconFull = "_maskVizIconFull_eol8g_235";
-  const maskVizSwatchWhite = "_maskVizSwatchWhite_eol8g_236";
-  const maskVizSwatchRandom = "_maskVizSwatchRandom_eol8g_237";
-  const channelRow = "_channelRow_eol8g_12";
-  const lookInline = "_lookInline_eol8g_298";
-  const lookCompact = "_lookCompact_eol8g_338";
-  const labelSlot = "_labelSlot_eol8g_370";
-  const styles$y = {
-    channelNameInput,
     channelRowMain,
     channelRowTitle,
     channelRowMid,
@@ -93568,7 +93562,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     labelSlot
   };
   const EyeIcon = () => jsxRuntimeExports.jsxs("svg", {
-    "aria-hidden": true,
+    "aria-hidden": "true",
     width: "14",
     height: "14",
     viewBox: "0 0 24 24",
@@ -93578,9 +93572,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     strokeLinecap: "round",
     strokeLinejoin: "round",
     children: [
-      jsxRuntimeExports.jsx("title", {
-        children: "Visible"
-      }),
       jsxRuntimeExports.jsx("path", {
         d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
       }),
@@ -93592,7 +93583,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]
   });
   const EyeOffIcon = () => jsxRuntimeExports.jsxs("svg", {
-    "aria-hidden": true,
+    "aria-hidden": "true",
     width: "14",
     height: "14",
     viewBox: "0 0 24 24",
@@ -93602,9 +93593,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     strokeLinecap: "round",
     strokeLinejoin: "round",
     children: [
-      jsxRuntimeExports.jsx("title", {
-        children: "Hidden"
-      }),
       jsxRuntimeExports.jsx("path", {
         d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
       }),
@@ -93632,7 +93620,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     return jsxRuntimeExports.jsxs("span", {
       className: [
-        styles$y.cursorHintHost,
+        styles$z.cursorHintHost,
         props.className
       ].filter(Boolean).join(" "),
       onPointerEnter: track,
@@ -93641,7 +93629,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         props.children,
         props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$y.cursorHint,
+          className: styles$z.cursorHint,
           style: {
             "--hint-x": `${pos.x}px`,
             "--hint-y": `${pos.y}px`
@@ -93660,8 +93648,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         type: "button",
         className: [
           minervaTheme.focusRing,
-          styles$y.channelVisibilityButton,
-          visible ? "" : styles$y.channelVisibilityButtonHidden
+          styles$z.channelVisibilityButton,
+          visible ? "" : styles$z.channelVisibilityButtonHidden
         ].filter(Boolean).join(" "),
         title: blocked ? void 0 : title7,
         "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : ariaLabel,
@@ -93676,39 +93664,100 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       })
     });
   }
-  const SvgPlus = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
-  }));
-  function PlusIcon({ title: title7, size = 14 }) {
-    return jsxRuntimeExports.jsx(SvgPlus, {
-      "aria-hidden": title7 ? void 0 : true,
-      "aria-label": title7,
-      width: size,
-      height: size
-    });
-  }
-  function TrashIcon({ title: title7, size = 14 }) {
-    const label2 = title7 ?? "Delete";
-    return jsxRuntimeExports.jsxs("svg", {
-      "aria-hidden": title7 ? void 0 : true,
+  function TrashIcon({ size = 14 }) {
+    return jsxRuntimeExports.jsx("svg", {
+      "aria-hidden": "true",
       width: size,
       height: size,
       viewBox: "0 0 24 24",
       fill: "currentColor",
+      children: jsxRuntimeExports.jsx("path", {
+        d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+      })
+    });
+  }
+  const authorPanel = "_authorPanel_1yzv8_3";
+  const authorPanelBody = "_authorPanelBody_1yzv8_14";
+  const emptyMessage = "_emptyMessage_1yzv8_21";
+  const thinScrollbar = "_thinScrollbar_1yzv8_29";
+  const panel$2 = {
+    authorPanel,
+    authorPanelBody,
+    emptyMessage,
+    thinScrollbar
+  };
+  const SvgPencil = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+  }));
+  const host = "_host_15iwo_4";
+  const box = "_box_15iwo_5";
+  const clip = "_clip_15iwo_16";
+  const text$a = "_text_15iwo_23";
+  const trailing$1 = "_trailing_15iwo_3";
+  const pencil = "_pencil_15iwo_51";
+  const styles$y = {
+    host,
+    box,
+    clip,
+    text: text$a,
+    trailing: trailing$1,
+    pencil
+  };
+  const scrollNameStyles = styles$y;
+  function revealName(host2, text2) {
+    requestAnimationFrame(() => {
+      const box2 = text2 == null ? void 0 : text2.parentElement;
+      if (!text2 || !box2) return;
+      const cs = getComputedStyle(box2);
+      const room = box2.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight);
+      const shift = Math.max(0, Math.ceil(text2.scrollWidth - room));
+      host2.style.setProperty("--shift", `${shift}px`);
+      host2.style.setProperty("--slide", `${Math.max(300, shift * 30)}ms`);
+    });
+  }
+  function RenamePencil(props) {
+    return jsxRuntimeExports.jsx("button", {
+      type: "button",
+      className: `${minervaTheme.focusRing} ${styles$y.pencil}`,
+      title: props.title ?? "Rename",
+      "aria-label": `Rename ${props.name}`,
+      onClick: props.onClick,
+      children: jsxRuntimeExports.jsx(SvgPencil, {
+        "aria-hidden": true
+      })
+    });
+  }
+  function ScrollName(props) {
+    const textRef = reactExports.useRef(null);
+    const text2 = jsxRuntimeExports.jsx("span", {
+      ref: textRef,
+      className: styles$y.text,
+      children: props.name
+    });
+    return jsxRuntimeExports.jsxs("span", {
+      className: `${styles$y.host} ${styles$y.box} ${props.className ?? ""}`,
+      onPointerEnter: (e2) => revealName(e2.currentTarget, textRef.current),
+      onFocus: (e2) => revealName(e2.currentTarget, textRef.current),
       children: [
-        jsxRuntimeExports.jsx("title", {
-          children: label2
+        props.children ? props.children(text2) : jsxRuntimeExports.jsx("span", {
+          className: styles$y.clip,
+          children: text2
         }),
-        jsxRuntimeExports.jsx("path", {
-          d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-        })
+        props.onRename ? jsxRuntimeExports.jsx("span", {
+          className: styles$y.trailing,
+          children: jsxRuntimeExports.jsx(RenamePencil, {
+            name: props.name,
+            title: props.renameTitle,
+            onClick: props.onRename
+          })
+        }) : null
       ]
     });
   }
@@ -93734,43 +93783,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     cy: 7,
     r: 1.1
   }));
-  function PanelIconButton({ children, variant = "header", active: active2, className: className2, type = "button", ...rest2 }) {
-    const base2 = variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
-    return jsxRuntimeExports.jsx("button", {
-      type,
-      "data-icon-button": "",
-      className: [
-        base2,
-        active2 ? minervaTheme.controlActive : null,
-        className2
-      ].filter(Boolean).join(" "),
-      ...rest2,
-      children
-    });
-  }
-  function PanelActionButton({ children, active: active2, className: className2, type = "button", ...rest2 }) {
-    return jsxRuntimeExports.jsx("button", {
-      type,
-      className: [
-        minervaTheme.control,
-        minervaTheme.controlText,
-        active2 ? minervaTheme.controlActive : null,
-        className2
-      ].filter(Boolean).join(" "),
-      ...rest2,
-      children
-    });
-  }
-  const authorPanel = "_authorPanel_1yzv8_3";
-  const authorPanelBody = "_authorPanelBody_1yzv8_14";
-  const emptyMessage = "_emptyMessage_1yzv8_21";
-  const thinScrollbar = "_thinScrollbar_1yzv8_29";
-  const panel$2 = {
-    authorPanel,
-    authorPanelBody,
-    emptyMessage,
-    thinScrollbar
-  };
   function useClickOutside(armed, onDismiss, refs) {
     const onDismissRef = reactExports.useRef(onDismiss);
     onDismissRef.current = onDismiss;
@@ -93810,27 +93822,286 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
     };
   }
-  const cell = "_cell_brbk8_4";
-  const on = "_on_brbk8_17";
-  const faded = "_faded_brbk8_23";
-  const outlined = "_outlined_brbk8_29";
-  const unassigned = "_unassigned_brbk8_34";
-  const neutral = "_neutral_brbk8_39";
-  const hint$1 = "_hint_brbk8_44";
-  const button$1 = "_button_brbk8_50";
-  const trailing = "_trailing_brbk8_51";
-  const label$1 = "_label_brbk8_95";
+  function AnchoredPopover({ anchor, onClose, role, style: style2, onKeyDown, ...rest2 }) {
+    const ref = reactExports.useRef(null);
+    const [at, setAt] = reactExports.useState(null);
+    const placed = at !== null;
+    reactExports.useLayoutEffect(() => {
+      const a2 = anchor.current;
+      const pop = ref.current;
+      if (!a2 || !pop) return;
+      setAt(anchoredMenuPosition(a2.getBoundingClientRect(), pop.getBoundingClientRect(), {
+        align: "end"
+      }));
+    }, [
+      anchor
+    ]);
+    reactExports.useEffect(() => {
+      var _a2, _b2;
+      if (!placed) return;
+      (_b2 = (_a2 = ref.current) == null ? void 0 : _a2.querySelector("button:not(:disabled), input:not(:disabled)")) == null ? void 0 : _b2.focus();
+    }, [
+      placed
+    ]);
+    useClickOutside(true, onClose, [
+      anchor,
+      ref
+    ]);
+    const closeRef = reactExports.useRef(onClose);
+    closeRef.current = onClose;
+    reactExports.useEffect(() => {
+      const onScroll = (e2) => {
+        var _a2;
+        if (e2.target instanceof Node && ((_a2 = ref.current) == null ? void 0 : _a2.contains(e2.target))) return;
+        closeRef.current();
+      };
+      const onResize = () => closeRef.current();
+      addEventListener("scroll", onScroll, true);
+      addEventListener("resize", onResize);
+      return () => {
+        removeEventListener("scroll", onScroll, true);
+        removeEventListener("resize", onResize);
+      };
+    }, []);
+    return reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
+      ref,
+      role,
+      ...rest2,
+      style: {
+        ...style2,
+        ...at ?? {
+          top: 0,
+          left: 0,
+          visibility: "hidden"
+        }
+      },
+      onKeyDown: (e2) => {
+        var _a2, _b2;
+        onKeyDown == null ? void 0 : onKeyDown(e2);
+        if (e2.key !== "Escape" || e2.defaultPrevented) return;
+        e2.preventDefault();
+        e2.stopPropagation();
+        onClose();
+        (_b2 = (_a2 = anchor.current) == null ? void 0 : _a2.querySelector("button")) == null ? void 0 : _b2.focus();
+      }
+    }), document.body);
+  }
+  const bare = "_bare_1okan_1";
+  const head$1 = "_head_1okan_20";
+  const sectionLabel$1 = "_sectionLabel_1okan_28";
+  const fold = "_fold_1okan_41";
+  const count$2 = "_count_1okan_52";
+  const groups = "_groups_1okan_59";
+  const list$4 = "_list_1okan_71";
+  const group$2 = "_group_1okan_59";
+  const active = "_active_1okan_94";
+  const over = "_over_1okan_103";
+  const addingBar = "_addingBar_1okan_109";
+  const addingText = "_addingText_1okan_129";
+  const addingFrame = "_addingFrame_1okan_139";
+  const addingDim = "_addingDim_1okan_145";
+  const disclose = "_disclose_1okan_153";
+  const nameBox = "_nameBox_1okan_164";
+  const name$4 = "_name_1okan_164";
+  const rename = "_rename_1okan_183";
+  const acts = "_acts_1okan_197";
+  const idle = "_idle_1okan_207";
+  const moreWrap = "_moreWrap_1okan_211";
+  const moreMenu = "_moreMenu_1okan_215";
+  const chLines = "_chLines_1okan_223";
+  const chLine = "_chLine_1okan_223";
+  const chLabel = "_chLabel_1okan_243";
+  const lineActs = "_lineActs_1okan_248";
+  const moreSlot = "_moreSlot_1okan_264";
+  const renameHost = "_renameHost_1okan_272";
+  const chipRename = "_chipRename_1okan_277";
+  const imageLines = "_imageLines_1okan_296";
+  const chImage = "_chImage_1okan_300";
+  const line = "_line_1okan_248";
+  const imageBody = "_imageBody_1okan_315";
+  const unused = "_unused_1okan_320";
+  const sepRule = "_sepRule_1okan_325";
+  const addChip = "_addChip_1okan_334";
+  const imagesHead = "_imagesHead_1okan_347";
+  const imageEyeCell = "_imageEyeCell_1okan_358";
+  const tiles = "_tiles_1okan_372";
+  const noMatch = "_noMatch_1okan_380";
+  const imageSearchCell = "_imageSearchCell_1okan_388";
+  const imageBodyInline = "_imageBodyInline_1okan_396";
+  const optPanel = "_optPanel_1okan_402";
+  const optHead = "_optHead_1okan_407";
+  const optHint = "_optHint_1okan_412";
+  const optRows = "_optRows_1okan_419";
+  const optRow = "_optRow_1okan_419";
+  const optLock = "_optLock_1okan_445";
+  const optFoot = "_optFoot_1okan_451";
   const styles$x = {
+    bare,
+    head: head$1,
+    sectionLabel: sectionLabel$1,
+    fold,
+    count: count$2,
+    groups,
+    list: list$4,
+    group: group$2,
+    active,
+    over,
+    addingBar,
+    addingText,
+    addingFrame,
+    addingDim,
+    disclose,
+    nameBox,
+    name: name$4,
+    rename,
+    acts,
+    idle,
+    moreWrap,
+    moreMenu,
+    chLines,
+    chLine,
+    chLabel,
+    lineActs,
+    moreSlot,
+    renameHost,
+    chipRename,
+    imageLines,
+    chImage,
+    line,
+    imageBody,
+    unused,
+    sepRule,
+    addChip,
+    imagesHead,
+    imageEyeCell,
+    tiles,
+    noMatch,
+    imageSearchCell,
+    imageBodyInline,
+    optPanel,
+    optHead,
+    optHint,
+    optRows,
+    optRow,
+    optLock,
+    optFoot
+  };
+  function MoreMenu(props) {
+    var _a2;
+    const [view, setView] = reactExports.useState(null);
+    const anchor = reactExports.useRef(null);
+    const panel2 = view && view !== "menu" ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
+    const open2 = view === "menu" || panel2 !== void 0;
+    const close = (refocus = false) => {
+      var _a3, _b2;
+      setView(null);
+      if (refocus) (_b2 = (_a3 = anchor.current) == null ? void 0 : _a3.querySelector("button")) == null ? void 0 : _b2.focus();
+    };
+    const surface2 = {
+      anchor,
+      onClose: () => close(),
+      className: minervaTheme.menuFixed
+    };
+    const onArrow = (e2) => {
+      var _a3;
+      if (e2.key !== "ArrowDown" && e2.key !== "ArrowUp") return;
+      e2.preventDefault();
+      const items = [
+        ...e2.currentTarget.querySelectorAll("button:not(:disabled)")
+      ];
+      const i2 = items.indexOf(document.activeElement);
+      const step = e2.key === "ArrowDown" ? 1 : -1;
+      (_a3 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _a3.focus();
+    };
+    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsx("span", {
+          ref: anchor,
+          className: styles$x.moreWrap,
+          children: jsxRuntimeExports.jsx(PanelIconButton, {
+            variant: "row",
+            className: props.className,
+            title: "More",
+            "aria-label": `More for ${props.name}`,
+            "aria-haspopup": panel2 ? "dialog" : "menu",
+            "aria-expanded": open2,
+            onClick: () => open2 ? close() : setView("menu"),
+            children: jsxRuntimeExports.jsx(SvgMore, {
+              "aria-hidden": true
+            })
+          })
+        }),
+        panel2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "dialog",
+          "aria-label": panel2.label,
+          ...surface2,
+          children: panel2.render(() => close(true))
+        }, panel2.label) : view === "menu" ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "menu",
+          "aria-label": `${props.name} actions`,
+          ...surface2,
+          className: cx(surface2.className, styles$x.moreMenu),
+          onKeyDown: onArrow,
+          children: props.items.map((item2) => jsxRuntimeExports.jsx("button", {
+            type: "button",
+            role: "menuitem",
+            className: minervaTheme.menuItem,
+            disabled: item2.disabled,
+            title: item2.title,
+            onClick: () => {
+              var _a3;
+              if (item2.panel) {
+                setView({
+                  panelOf: item2.label
+                });
+                return;
+              }
+              close();
+              (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
+            },
+            children: item2.label
+          }, item2.label))
+        }, "menu") : null
+      ]
+    });
+  }
+  const SvgCheck = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+  }));
+  const cell = "_cell_1rysa_4";
+  const on = "_on_1rysa_17";
+  const faded = "_faded_1rysa_23";
+  const outlined = "_outlined_1rysa_29";
+  const unassigned = "_unassigned_1rysa_34";
+  const neutral = "_neutral_1rysa_39";
+  const hint = "_hint_1rysa_44";
+  const button$1 = "_button_1rysa_50";
+  const scrolls = "_scrolls_1rysa_74";
+  const trailing = "_trailing_1rysa_78";
+  const marked = "_marked_1rysa_90";
+  const markText = "_markText_1rysa_102";
+  const mark$2 = "_mark_1rysa_90";
+  const styles$w = {
     cell,
     on,
     faded,
     outlined,
     unassigned,
     neutral,
-    hint: hint$1,
+    hint,
     button: button$1,
+    scrolls,
     trailing,
-    label: label$1
+    marked,
+    markText,
+    mark: mark$2
   };
   function inkOnHex(hex) {
     const n2 = Number.parseInt(hex.slice(0, 6), 16);
@@ -93840,48 +94111,170 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const b2 = n2 & 255;
     return 0.2126 * r2 + 0.7152 * g2 + 0.0722 * b2 > 110 ? "#000" : "#fff";
   }
-  const TONE_CLASS = {
-    on: styles$x.on,
-    faded: styles$x.faded,
-    outlined: styles$x.outlined,
-    neutral: styles$x.neutral,
-    unassigned: styles$x.unassigned
-  };
-  function ChannelChip(props) {
-    const { hex, tone, blocked } = props;
-    const style2 = hex ? {
+  function chipColorStyle(hex) {
+    return hex ? {
       "--ch": `#${hex}`,
       "--ch-ink": inkOnHex(hex)
     } : void 0;
+  }
+  function ChannelChip(props) {
+    const { hex, tone, blocked, mark: mark2, trailing: trailing2 } = props;
+    const added = mark2 === "added";
+    const textRef = reactExports.useRef(null);
+    const reveal = (e2) => revealName(e2.currentTarget, textRef.current);
     return jsxRuntimeExports.jsxs("div", {
-      className: `${styles$x.cell} ${TONE_CLASS[tone]}`,
-      style: style2,
+      className: [
+        styles$w.cell,
+        styles$w[tone],
+        trailing2 ? `${styles$w.scrolls} ${scrollNameStyles.host}` : "",
+        mark2 ? styles$w.marked : ""
+      ].join(" "),
+      style: chipColorStyle(hex),
+      onPointerEnter: trailing2 ? reveal : void 0,
+      onFocus: trailing2 ? reveal : void 0,
       children: [
         jsxRuntimeExports.jsx(CursorHint, {
           enabled: Boolean(blocked),
           label: VIEWER_INTENSITY_LIMIT_HINT,
-          className: styles$x.hint,
+          className: styles$w.hint,
           children: jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$x.button}`,
-            title: props.title,
+            className: `${minervaTheme.focusRing} ${styles$w.button}`,
             "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
             "aria-pressed": props.pressed,
-            "aria-disabled": blocked || void 0,
+            "aria-disabled": blocked || added || void 0,
             onKeyDown: props.onKeyDown,
             onClick: () => {
               var _a2;
-              if (blocked) return;
+              if (blocked || added) return;
               (_a2 = props.onClick) == null ? void 0 : _a2.call(props);
             },
-            children: props.name
+            children: trailing2 ? jsxRuntimeExports.jsx("span", {
+              ref: textRef,
+              className: scrollNameStyles.text,
+              children: props.name
+            }) : mark2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+              children: [
+                jsxRuntimeExports.jsx("span", {
+                  className: styles$w.markText,
+                  children: props.name
+                }),
+                jsxRuntimeExports.jsx("span", {
+                  className: styles$w.mark,
+                  "aria-hidden": "true",
+                  children: added ? jsxRuntimeExports.jsx(SvgCheck, {}) : jsxRuntimeExports.jsx(PlusIcon, {})
+                })
+              ]
+            }) : props.name
           })
         }),
-        props.trailing
+        trailing2 ? jsxRuntimeExports.jsx("span", {
+          className: `${scrollNameStyles.trailing} ${styles$w.trailing}`,
+          children: trailing2
+        }) : null
       ]
     });
   }
-  const channelChipStyles = styles$x;
+  function ChipFace(props) {
+    return jsxRuntimeExports.jsx("span", {
+      className: `${styles$w.cell} ${styles$w[props.tone]}`,
+      style: chipColorStyle(props.hex),
+      children: jsxRuntimeExports.jsx("span", {
+        className: styles$w.button,
+        children: props.name
+      })
+    });
+  }
+  const SvgLock = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+  }));
+  const SvgLockOpen = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
+  }));
+  function OptimizePanel(props) {
+    const { group: group2, state } = props;
+    const optimizing = useColorTools().optimizing.has(group2.id);
+    const locked = lockedRows(group2);
+    const rows2 = recolorableRows(group2, state.sourceChannels);
+    const optimizable = canOptimize(group2, state.sourceChannels);
+    const free = rows2.filter((gc2) => !locked.has(gc2.id)).length;
+    return jsxRuntimeExports.jsxs("div", {
+      className: styles$x.optPanel,
+      children: [
+        jsxRuntimeExports.jsx("div", {
+          className: styles$x.optHead,
+          children: "Optimize colors"
+        }),
+        jsxRuntimeExports.jsx("p", {
+          className: styles$x.optHint,
+          children: "Locked colors stay."
+        }),
+        jsxRuntimeExports.jsx("ul", {
+          className: styles$x.optRows,
+          children: rows2.map((gc2) => {
+            var _a2;
+            const isLocked = locked.has(gc2.id);
+            const hex = displayHex(state, gc2.channelId, gc2);
+            return jsxRuntimeExports.jsx("li", {
+              children: jsxRuntimeExports.jsxs("button", {
+                type: "button",
+                className: cx(minervaTheme.menuItem, styles$x.optRow),
+                "aria-pressed": isLocked,
+                title: isLocked ? "Unlock color" : "Lock color",
+                onClick: () => toggleLock(group2.id, gc2.id),
+                children: [
+                  jsxRuntimeExports.jsx(ChipFace, {
+                    name: ((_a2 = findChannel(state, gc2.channelId)) == null ? void 0 : _a2.name) ?? "",
+                    hex,
+                    tone: hex ? "on" : "unassigned"
+                  }),
+                  isLocked ? jsxRuntimeExports.jsx(SvgLock, {
+                    "aria-hidden": true,
+                    className: styles$x.optLock
+                  }) : jsxRuntimeExports.jsx(SvgLockOpen, {
+                    "aria-hidden": true,
+                    className: styles$x.optLock
+                  }),
+                  isLocked ? "Locked" : null
+                ]
+              })
+            }, gc2.id);
+          })
+        }),
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$x.optFoot,
+          children: [
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              onClick: props.onDone,
+              children: "Done"
+            }),
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              active: true,
+              disabled: !optimizable || free === 0 || optimizing,
+              "aria-busy": optimizing || void 0,
+              title: !optimizable ? OPTIMIZE_NEEDS : free === 0 ? "Every color is locked" : void 0,
+              onClick: () => void optimizeGroupColors(group2.id),
+              children: optimizing ? "Optimizing\u2026" : "Optimize"
+            })
+          ]
+        })
+      ]
+    });
+  }
   function _extends() {
     return _extends = Object.assign ? Object.assign.bind() : function(n2) {
       for (var e2 = 1; e2 < arguments.length; e2++) {
@@ -94085,7 +94478,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     reactExports.useEffect(() => {
       callbackRef.current = handler2;
     });
-    return reactExports.useCallback((value2, event) => callbackRef.current && callbackRef.current(value2, event), []);
+    return reactExports.useCallback((value, event) => callbackRef.current && callbackRef.current(value, event), []);
   }
   var isTouch = (event) => "touches" in event;
   var preventDefaultMove = (event) => {
@@ -94250,11 +94643,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   var Alpha = React$2.forwardRef((props, ref) => {
     var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-alpha" : _props$prefixCls, className2 = props.className, hsva = props.hsva, background = props.background, _props$bgProps = props.bgProps, bgProps = _props$bgProps === void 0 ? {} : _props$bgProps, _props$innerProps = props.innerProps, innerProps = _props$innerProps === void 0 ? {} : _props$innerProps, _props$pointerProps = props.pointerProps, pointerProps = _props$pointerProps === void 0 ? {} : _props$pointerProps, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, width = props.width, _props$height = props.height, height = _props$height === void 0 ? 16 : _props$height, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, style2 = props.style, onChange = props.onChange, pointer = props.pointer, other = _objectWithoutPropertiesLoose(props, _excluded$6);
     var offsetToAlpha = reactExports.useCallback((offset) => {
-      var value2 = direction2 === "horizontal" ? offset.left : offset.top;
+      var value = direction2 === "horizontal" ? offset.left : offset.top;
       if (direction2 === "horizontal") {
-        return reverse ? 1 - value2 : value2;
+        return reverse ? 1 - value : value;
       }
-      return reverse ? value2 : 1 - value2;
+      return reverse ? value : 1 - value;
     }, [
       direction2,
       reverse
@@ -94421,12 +94814,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       reverse
     ]);
     var getHueFromInteraction = reactExports.useCallback((interaction) => {
-      var value2 = direction2 === "horizontal" ? interaction.left : interaction.top;
+      var value = direction2 === "horizontal" ? interaction.left : interaction.top;
       var normalizedValue;
       if (direction2 === "horizontal") {
-        normalizedValue = reverse ? 1 - value2 : value2;
+        normalizedValue = reverse ? 1 - value : value;
       } else {
-        normalizedValue = reverse ? value2 : 1 - value2;
+        normalizedValue = reverse ? value : 1 - value;
       }
       return 360 * normalizedValue;
     }, [
@@ -94645,7 +95038,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const closeIcon = "_closeIcon_1v3n3_54";
   const saturation = "_saturation_1v3n3_77";
   const saturationHidden = "_saturationHidden_1v3n3_83";
-  const styles$w = {
+  const styles$v = {
     backdrop,
     panel: panel$1,
     colorGrid,
@@ -94692,7 +95085,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const saturationProps = {
       hsva: currentColor.hsva,
-      className: expanded ? styles$w.saturation : `${styles$w.saturation} ${styles$w.saturationHidden}`,
+      className: expanded ? styles$v.saturation : `${styles$v.saturation} ${styles$v.saturationHidden}`,
       style: expanded ? void 0 : {
         height: 0
       },
@@ -94710,26 +95103,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: styles$w.backdrop,
+          className: styles$v.backdrop,
           "aria-label": "Close color picker",
           onClick: onClose
         }),
         jsxRuntimeExports.jsx("div", {
           "data-minerva-color-picker": "",
-          className: styles$w.panel,
+          className: styles$v.panel,
           style: {
             top: position2.top,
             left: position2.left
           },
           children: jsxRuntimeExports.jsxs("div", {
-            className: expanded ? `${styles$w.colorGrid} ${styles$w.colorGridExpanded}` : styles$w.colorGrid,
+            className: expanded ? `${styles$v.colorGrid} ${styles$v.colorGridExpanded}` : styles$v.colorGrid,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$w.hueRow,
+                className: styles$v.hueRow,
                 children: [
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: styles$w.iconButton,
+                    className: styles$v.iconButton,
                     "aria-expanded": expanded,
                     title: expanded ? "Fewer colors" : "More colors",
                     onClick: () => setExpanded(!expanded),
@@ -94746,7 +95139,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: styles$w.whiteSwatch,
+                    className: styles$v.whiteSwatch,
                     "aria-pressed": isWhite,
                     "aria-label": "White",
                     title: "White",
@@ -94756,14 +95149,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     type: "button",
                     title: "Close",
                     "aria-label": "Close color picker",
-                    className: styles$w.iconButton,
+                    className: styles$v.iconButton,
                     onClick: (e2) => {
                       e2.stopPropagation();
                       onClose();
                     },
                     children: jsxRuntimeExports.jsx(SvgClose, {
                       "aria-hidden": true,
-                      className: styles$w.closeIcon
+                      className: styles$v.closeIcon
                     })
                   })
                 ]
@@ -94847,7 +95240,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const limitInput = "_limitInput_f3mqv_183";
   const wrapInline = "_wrapInline_f3mqv_202";
   const wrapCompact = "_wrapCompact_f3mqv_231";
-  const styles$v = {
+  const styles$u = {
     wrap: wrap$2,
     histogramHost,
     histogramPlot,
@@ -94868,21 +95261,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     wrapCompact
   };
   const SLIDER_DOMAIN_STEPS = 8192;
-  function snapContrastLimit(value2, fractional) {
-    if (!fractional) return Math.round(value2);
-    return Number(value2.toPrecision(6));
+  function snapContrastLimit(value, fractional) {
+    if (!fractional) return Math.round(value);
+    return Number(value.toPrecision(6));
   }
-  function formatContrastLimit(value2, range2) {
-    if (!Number.isFinite(value2)) return "";
-    if (!range2) return String(Math.round(value2));
+  function formatContrastLimit(value, range2) {
+    if (!Number.isFinite(value)) return "";
+    if (!range2) return String(Math.round(value));
     const span = range2.max - range2.min;
     const exp = Math.floor(Math.log10(span));
     const wanted = Number.isFinite(exp) ? Math.max(0, 3 - exp) : 3;
     for (let decimals = Math.min(wanted, 6); decimals >= 0; decimals--) {
-      const text2 = value2.toFixed(decimals);
-      if (text2.length <= 6 && (Number(text2) !== 0 || value2 === 0)) return text2;
+      const text2 = value.toFixed(decimals);
+      if (text2.length <= 6 && (Number(text2) !== 0 || value === 0)) return text2;
     }
-    return value2.toExponential(2);
+    return value.toExponential(2);
   }
   const EMPTY_DIST = {
     id: "",
@@ -94899,8 +95292,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const chart_x_origin = input2.distMin;
     const chart_x_range = chart_x_max - chart_x_origin;
     const chart_x_scale = chart_x_steps / chart_x_range;
-    const fromSlider = (value2) => {
-      const v_linear = chart_x_origin + value2 / chart_x_scale;
+    const fromSlider = (value) => {
+      const v_linear = chart_x_origin + value / chart_x_scale;
       let v2 = v_linear;
       if (input2.distScale === "log") {
         if (v_linear <= chart_x_origin) {
@@ -94911,8 +95304,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return Math.max(dtypeMin, Math.min(dtypeMax, v2));
     };
-    const toSlider = (value2) => {
-      let v2 = value2;
+    const toSlider = (value) => {
+      let v2 = value;
       if (input2.distScale === "log") {
         if (chart_x_origin === 0 && v2 <= 0) {
           v2 = 0;
@@ -95002,8 +95395,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function ChannelContrastEditor(props) {
     var _a2, _b2;
-    const setChannelGroups = useDocumentStore((s2) => s2.setChannelGroups);
-    const setImages = useDocumentStore((s2) => s2.setImages);
     const dist2 = props.distribution ?? EMPTY_DIST;
     const [expanded, setExpanded] = reactExports.useState(false);
     const rangeMin = (_a2 = props.floatRange) == null ? void 0 : _a2.min;
@@ -95098,18 +95489,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         lo,
         hi2
       ];
-      const doc = useDocumentStore.getState();
-      if (props.groupId) {
-        setChannelGroups(applyGroupChannelRange(doc.channelGroups, {
-          LowerRange: lo,
-          UpperRange: hi2,
-          group_uuid: props.groupId,
-          channel_uuid: props.channelId
-        }));
-      } else {
-        setImages(applySourceChannelRange(doc.images, props.sourceChannelId, lo, hi2));
-      }
-      useAppStore.getState().clearChannelRendering();
+      writeContrastRange(props.groupId ? {
+        groupId: props.groupId,
+        rowId: props.channelId
+      } : {
+        sourceId: props.sourceChannelId
+      }, lo, hi2);
     };
     reactExports.useEffect(() => {
       return () => {
@@ -95236,14 +95621,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const trimmed = chart.startBin > 0;
     return jsxRuntimeExports.jsxs("div", {
       className: [
-        styles$v.wrap,
-        props.look ? styles$v.wrapInline : null,
-        props.look === "compact" ? styles$v.wrapCompact : null
+        styles$u.wrap,
+        props.look ? styles$u.wrapInline : null,
+        props.look === "compact" ? styles$u.wrapCompact : null
       ].filter(Boolean).join(" "),
       children: [
         jsxRuntimeExports.jsx("input", {
           type: "number",
-          className: `${minervaTheme.input} ${styles$v.limitInput}`,
+          className: `${minervaTheme.input} ${styles$u.limitInput}`,
           value: minInput,
           "aria-label": `${props.channelLabel} contrast minimum value`,
           min: scale2.dtypeMin,
@@ -95262,23 +95647,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }),
         jsxRuntimeExports.jsx("div", {
-          className: styles$v.histogramHost,
+          className: styles$u.histogramHost,
           style: props.r != null && props.g != null && props.b != null ? {
             "--histogram-color": `rgb(${props.r},${props.g},${props.b})`
           } : void 0,
           children: jsxRuntimeExports.jsxs("div", {
-            className: trimmed ? `${styles$v.histogramPlot} ${styles$v.histogramPlotTrimmed}` : styles$v.histogramPlot,
+            className: trimmed ? `${styles$u.histogramPlot} ${styles$u.histogramPlotTrimmed}` : styles$u.histogramPlot,
             children: [
               trimmed ? jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: `${minervaTheme.focusRing} ${styles$v.axisBreak}`,
+                className: `${minervaTheme.focusRing} ${styles$u.axisBreak}`,
                 title: "Full range",
                 "aria-label": `${props.channelLabel} full histogram range`,
                 onClick: () => setExpanded(true),
                 children: jsxRuntimeExports.jsx(SvgAxisBreak, {})
               }) : null,
               jsxRuntimeExports.jsxs("svg", {
-                className: styles$v.histogramSvg,
+                className: styles$u.histogramSvg,
                 viewBox: "1.15 0 96.7 11",
                 preserveAspectRatio: "none",
                 role: "img",
@@ -95310,22 +95695,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     clipPath: `url(#${histogramClipId}-frame)`,
                     children: [
                       jsxRuntimeExports.jsx("path", {
-                        className: `${styles$v.histogramFill} ${styles$v.histogramOutOfRange}`,
+                        className: `${styles$u.histogramFill} ${styles$u.histogramOutOfRange}`,
                         d: histFillPath
                       }),
                       jsxRuntimeExports.jsx("path", {
-                        className: `${styles$v.histogramLine} ${styles$v.histogramOutOfRange}`,
+                        className: `${styles$u.histogramLine} ${styles$u.histogramOutOfRange}`,
                         d: histLinePath
                       }),
                       jsxRuntimeExports.jsxs("g", {
                         clipPath: `url(#${histogramClipId})`,
                         children: [
                           jsxRuntimeExports.jsx("path", {
-                            className: styles$v.histogramFill,
+                            className: styles$u.histogramFill,
                             d: histFillPath
                           }),
                           jsxRuntimeExports.jsx("path", {
-                            className: styles$v.histogramLine,
+                            className: styles$u.histogramLine,
                             d: histLinePath
                           })
                         ]
@@ -95335,18 +95720,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               jsxRuntimeExports.jsx("div", {
-                className: `${styles$v.histogramLoading}${props.histogramLoading ? ` ${styles$v.histogramLoadingVisible}` : ""}`,
-                title: "Loading histogram",
+                className: `${styles$u.histogramLoading}${props.histogramLoading ? ` ${styles$u.histogramLoadingVisible}` : ""}`,
+                title: "Loading histogram\u2026",
                 children: jsxRuntimeExports.jsx("div", {
                   className: minervaTheme.spinnerSm
                 })
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$v.sliderRow,
+                className: styles$u.sliderRow,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     type: "range",
-                    className: `${styles$v.rangeInput} ${styles$v.rangeInputMin}`,
+                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMin}`,
                     min: 0,
                     max: scale2.sliderSteps,
                     value: sliderMin,
@@ -95361,7 +95746,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   jsxRuntimeExports.jsx("input", {
                     type: "range",
-                    className: `${styles$v.rangeInput} ${styles$v.rangeInputMax}`,
+                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMax}`,
                     min: 0,
                     max: scale2.sliderSteps,
                     value: sliderMax,
@@ -95380,7 +95765,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         jsxRuntimeExports.jsx("input", {
           type: "number",
-          className: `${minervaTheme.input} ${styles$v.limitInput}`,
+          className: `${minervaTheme.input} ${styles$u.limitInput}`,
           value: maxInput,
           "aria-label": `${props.channelLabel} contrast maximum value`,
           min: scale2.dtypeMin,
@@ -95408,8 +95793,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       type: "button",
       className: [
         minervaTheme.focusRing,
-        styles$y.channelColorSwatch,
-        fill ? null : styles$y.channelColorSwatchUnfilled,
+        styles$z.channelColorSwatch,
+        fill ? null : styles$z.channelColorSwatchUnfilled,
         busy ? minervaTheme.busyOverlay : null
       ].filter(Boolean).join(" "),
       style: fill ? {
@@ -95417,8 +95802,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       } : hex ? {
         "--swatch-color": `#${hex}`
       } : void 0,
-      title: busy ? "Optimizing color" : title7,
-      "aria-label": busy ? "Optimizing color" : ariaLabel,
+      title: busy ? "Optimizing color\u2026" : title7,
+      "aria-label": busy ? "Optimizing color\u2026" : ariaLabel,
       "aria-busy": busy || void 0,
       onClick
     });
@@ -95426,9 +95811,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function MaskVizButton(props) {
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$y.maskVizOption}${props.active ? ` ${styles$y.maskVizOptionActive}` : ""}`,
+      className: `${minervaTheme.focusRing} ${styles$z.maskVizOption}${props.active ? ` ${styles$z.maskVizOptionActive}` : ""}`,
       "aria-pressed": props.active,
-      title: props.title ?? props.label,
+      title: props.label,
       "aria-label": props.label,
       onClick: props.onClick,
       children: jsxRuntimeExports.jsx("span", {
@@ -95438,83 +95823,76 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   }
   function MaskModeControls(props) {
-    const { value: value2, onChange, ariaLabel, classColors } = props;
-    const colored = value2.color === "random";
+    const { value, onChange, ariaLabel, classColors } = props;
+    const colored = value.color === "random";
     let colorLabel = "Random colors";
-    let colorTitle = "Random colors";
-    if (classColors) {
-      colorLabel = "Colored";
-      colorTitle = "Class colors";
-    } else if (colored) {
-      colorLabel = "Random colors, re-seed";
-      colorTitle = "Random colors (click to re-seed)";
-    }
+    if (classColors) colorLabel = "Class colors";
+    else if (colored) colorLabel = "Shuffle colors";
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$y.maskModeControls,
+      className: styles$z.maskModeControls,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$y.maskModeGroup,
+          className: styles$z.maskModeGroup,
           children: [
             jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$y.maskVizToggle,
+              className: styles$z.maskVizToggle,
               "aria-label": `${ariaLabel} fill`,
               children: [
                 jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: value2.style === "outline",
+                  active: value.style === "outline",
                   label: "Outline",
-                  iconClass: styles$y.maskVizIconOutline,
+                  iconClass: styles$z.maskVizIconOutline,
                   onClick: () => onChange({
-                    ...value2,
+                    ...value,
                     style: "outline"
                   })
                 }),
                 jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: value2.style === "full",
+                  active: value.style === "full",
                   label: "Full",
-                  iconClass: styles$y.maskVizIconFull,
+                  iconClass: styles$z.maskVizIconFull,
                   onClick: () => onChange({
-                    ...value2,
+                    ...value,
                     style: "full"
                   })
                 })
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$y.maskModeGroupLabel,
+              className: styles$z.maskModeGroupLabel,
               children: "Fill"
             })
           ]
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$y.maskModeGroup,
+          className: styles$z.maskModeGroup,
           children: [
             jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$y.maskVizToggle,
+              className: styles$z.maskVizToggle,
               "aria-label": `${ariaLabel} color`,
               children: [
                 jsxRuntimeExports.jsx(MaskVizButton, {
-                  active: value2.color === "white",
+                  active: value.color === "white",
                   label: "White",
-                  iconClass: styles$y.maskVizSwatchWhite,
+                  iconClass: styles$z.maskVizSwatchWhite,
                   onClick: () => onChange({
-                    ...value2,
+                    ...value,
                     color: "white"
                   })
                 }),
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: colored,
                   label: colorLabel,
-                  title: colorTitle,
-                  iconClass: styles$y.maskVizSwatchRandom,
+                  iconClass: styles$z.maskVizSwatchRandom,
                   onClick: () => onChange(classColors ? {
-                    ...value2,
+                    ...value,
                     color: "random"
-                  } : withReseededRandomColors(value2))
+                  } : withReseededRandomColors(value))
                 })
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$y.maskModeGroupLabel,
+              className: styles$z.maskModeGroupLabel,
               children: "Color"
             })
           ]
@@ -95522,78 +95900,32 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function EditableChannelRowName(props) {
-    const [draft, setDraft] = reactExports.useState(props.name);
-    const cancelCommit = reactExports.useRef(false);
-    reactExports.useEffect(() => {
-      setDraft(props.name);
-    }, [
-      props.name
-    ]);
-    const commit = () => {
-      if (cancelCommit.current) {
-        cancelCommit.current = false;
-        setDraft(props.name);
-        return;
-      }
-      const trimmed = draft.trim();
-      if (!trimmed || trimmed === props.name) {
-        setDraft(props.name);
-        return;
-      }
-      setDraft(trimmed);
-      props.onBlur(trimmed);
-    };
-    return jsxRuntimeExports.jsx("input", {
-      className: `${minervaTheme.field} ${styles$y.channelNameInput}`,
-      type: "text",
-      value: draft,
-      title: props.name,
-      maxLength: 200,
-      autoComplete: "off",
-      spellCheck: false,
-      "aria-label": `Channel name (${props.meta})`,
-      onChange: (e2) => setDraft(e2.target.value),
-      onBlur: commit,
-      onKeyDown: (e2) => {
-        if (e2.key === "Enter") {
-          e2.preventDefault();
-          e2.currentTarget.blur();
-        } else if (e2.key === "Escape") {
-          cancelCommit.current = true;
-          e2.currentTarget.blur();
-        }
-      }
-    });
-  }
   function ChannelRow(props) {
-    const { visible, name: name2, contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorHex, colorTitle, busy, fitting, onColorClick } = props;
+    const { visible, contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorHex, colorAriaLabel, busy, fitting, onColorClick } = props;
     const showMask = isMask && maskVisualization;
     const showColor = !isMask && onColorClick;
     return jsxRuntimeExports.jsxs("div", {
       className: [
-        styles$y.channelRow,
-        props.look ? styles$y.lookInline : null,
-        props.look === "compact" ? styles$y.lookCompact : null,
+        styles$z.channelRow,
+        props.look ? styles$z.lookInline : null,
+        props.look === "compact" ? styles$z.lookCompact : null,
         fitting ? minervaTheme.busyOverlay : null
       ].filter(Boolean).join(" "),
       "aria-busy": fitting || void 0,
       title: fitting ? "Fitting contrast\u2026" : void 0,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: `${styles$y.channelRowMain}${showMask ? ` ${styles$y.channelRowMainMask}` : ""}`,
+          className: `${styles$z.channelRowMain}${showMask ? ` ${styles$z.channelRowMainMask}` : ""}`,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: `${styles$y.channelRowTitle}${props.label ? ` ${styles$y.labelSlot}` : ""}`,
+              className: `${styles$z.channelRowTitle}${props.label ? ` ${styles$z.labelSlot}` : ""}`,
               children: jsxRuntimeExports.jsx("div", {
-                className: styles$y.channelNameSlot,
-                children: props.label ?? jsxRuntimeExports.jsx(EditableChannelRowName, {
-                  ...name2
-                })
+                className: styles$z.channelNameSlot,
+                children: props.label
               })
             }),
             jsxRuntimeExports.jsxs("div", {
-              className: styles$y.channelRowMid,
+              className: styles$z.channelRowMid,
               children: [
                 contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
                   ...contrast,
@@ -95601,7 +95933,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }) : null,
                 showMask && onMaskVisualizationChange ? jsxRuntimeExports.jsx(MaskModeControls, {
                   value: maskVisualization,
-                  ariaLabel: maskAriaLabel ?? name2.name,
+                  ariaLabel: maskAriaLabel ?? "Mask display",
                   classColors: maskFooter != null,
                   onChange: onMaskVisualizationChange
                 }) : null
@@ -95611,75 +95943,73 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               hex: colorHex,
               busy,
               filled: visible,
-              title: colorTitle ?? `Pick color`,
-              ariaLabel: colorTitle ?? `Pick color`,
+              title: "Change color",
+              ariaLabel: colorAriaLabel ?? "Change color",
               onClick: onColorClick
             }) : null,
             jsxRuntimeExports.jsx("div", {
-              className: styles$y.channelRowTrailing,
+              className: styles$z.channelRowTrailing,
               children: trailing2
             }),
             showMask ? maskAction : null
           ]
         }),
         showMask && maskFooter ? jsxRuntimeExports.jsx("div", {
-          className: styles$y.maskControlsPanel,
+          className: styles$z.maskControlsPanel,
           children: maskFooter
         }) : null
       ]
     });
   }
-  const stack = "_stack_o1lku_1";
-  const panelDock = "_panelDock_o1lku_11";
-  const panelDockSplit = "_panelDockSplit_o1lku_24";
-  const splitArea = "_splitArea_o1lku_30";
-  const splitTop = "_splitTop_o1lku_37";
-  const splitGrow = "_splitGrow_o1lku_47";
-  const splitFixed = "_splitFixed_o1lku_55";
-  const addStrip = "_addStrip_o1lku_65";
-  const addStripRow = "_addStripRow_o1lku_76";
-  const dropZone = "_dropZone_o1lku_90";
-  const dropZoneTitle = "_dropZoneTitle_o1lku_100";
-  const orDivider = "_orDivider_o1lku_106";
-  const urlRow = "_urlRow_o1lku_117";
-  const urlField = "_urlField_o1lku_126";
-  const urlInput = "_urlInput_o1lku_132";
-  const urlAdd = "_urlAdd_o1lku_140";
-  const windowDrop = "_windowDrop_o1lku_174";
-  const importError = "_importError_o1lku_233";
-  const fieldLabel = "_fieldLabel_o1lku_246";
-  const typeOverlay = "_typeOverlay_o1lku_260";
-  const typeOverlayBackdrop = "_typeOverlayBackdrop_o1lku_272";
-  const typeOverlayCard = "_typeOverlayCard_o1lku_278";
-  const typeOverlayFields = "_typeOverlayFields_o1lku_292";
-  const typeOverlayFile = "_typeOverlayFile_o1lku_302";
-  const typeRow = "_typeRow_o1lku_311";
-  const typeChipActive = "_typeChipActive_o1lku_319";
-  const typeChipSuggested = "_typeChipSuggested_o1lku_323";
-  const typeChipMuted = "_typeChipMuted_o1lku_328";
-  const typeFooter = "_typeFooter_o1lku_342";
-  const typeImport = "_typeImport_o1lku_351";
-  const typeSection = "_typeSection_o1lku_358";
-  const imageCard = "_imageCard_o1lku_366";
-  const fileAccessOverlay = "_fileAccessOverlay_o1lku_378";
-  const fileAccessName = "_fileAccessName_o1lku_397";
-  const fileAccessAction = "_fileAccessAction_o1lku_405";
-  const pointBackdrop = "_pointBackdrop_o1lku_413";
-  const pointPopup = "_pointPopup_o1lku_424";
-  const imageCardHeader = "_imageCardHeader_o1lku_432";
-  const imageCardText = "_imageCardText_o1lku_440";
-  const imageCardTitle = "_imageCardTitle_o1lku_448";
-  const imageCardMeta = "_imageCardMeta_o1lku_456";
-  const imageCardActions = "_imageCardActions_o1lku_462";
-  const imageCardTextCompact = "_imageCardTextCompact_o1lku_471";
-  const imageCardTitleCompact = "_imageCardTitleCompact_o1lku_480";
-  const stackLines = "_stackLines_o1lku_488";
-  const imageCardRow = "_imageCardRow_o1lku_499";
-  const imageCardRename = "_imageCardRename_o1lku_560";
-  const styles$u = {
+  const stack = "_stack_19jmf_1";
+  const addDock = "_addDock_19jmf_12";
+  const splitArea = "_splitArea_19jmf_21";
+  const splitTop = "_splitTop_19jmf_28";
+  const splitGrow = "_splitGrow_19jmf_38";
+  const splitFixed = "_splitFixed_19jmf_46";
+  const addStrip = "_addStrip_19jmf_56";
+  const addStripRow = "_addStripRow_19jmf_67";
+  const dropZone = "_dropZone_19jmf_81";
+  const dropZoneTitle = "_dropZoneTitle_19jmf_91";
+  const orDivider = "_orDivider_19jmf_97";
+  const urlRow = "_urlRow_19jmf_108";
+  const urlField = "_urlField_19jmf_117";
+  const urlInput = "_urlInput_19jmf_123";
+  const urlAdd = "_urlAdd_19jmf_131";
+  const windowDrop = "_windowDrop_19jmf_165";
+  const importError = "_importError_19jmf_224";
+  const fieldLabel = "_fieldLabel_19jmf_237";
+  const typeOverlay = "_typeOverlay_19jmf_251";
+  const typeOverlayBackdrop = "_typeOverlayBackdrop_19jmf_263";
+  const typeOverlayCard = "_typeOverlayCard_19jmf_269";
+  const typeOverlayFields = "_typeOverlayFields_19jmf_283";
+  const typeOverlayFile = "_typeOverlayFile_19jmf_293";
+  const typeRow = "_typeRow_19jmf_302";
+  const typeChipActive = "_typeChipActive_19jmf_310";
+  const typeChipSuggested = "_typeChipSuggested_19jmf_314";
+  const typeChipMuted = "_typeChipMuted_19jmf_319";
+  const typeFooter = "_typeFooter_19jmf_333";
+  const typeImport = "_typeImport_19jmf_342";
+  const typeSection = "_typeSection_19jmf_349";
+  const imageCard = "_imageCard_19jmf_357";
+  const fileAccessRow = "_fileAccessRow_19jmf_371";
+  const fileAccessName = "_fileAccessName_19jmf_387";
+  const fileAccessAction = "_fileAccessAction_19jmf_397";
+  const pointBackdrop = "_pointBackdrop_19jmf_405";
+  const pointPopup = "_pointPopup_19jmf_416";
+  const imageCardHeader = "_imageCardHeader_19jmf_424";
+  const imageCardText = "_imageCardText_19jmf_432";
+  const imageCardTitle = "_imageCardTitle_19jmf_440";
+  const imageCardMeta = "_imageCardMeta_19jmf_448";
+  const imageCardActions = "_imageCardActions_19jmf_454";
+  const imageCardTextCompact = "_imageCardTextCompact_19jmf_463";
+  const imageCardTitleCompact = "_imageCardTitleCompact_19jmf_474";
+  const stackLines = "_stackLines_19jmf_480";
+  const imageCardRow = "_imageCardRow_19jmf_491";
+  const imageCardRename = "_imageCardRename_19jmf_519";
+  const styles$t = {
     stack,
-    panelDock,
-    panelDockSplit,
+    addDock,
     splitArea,
     splitTop,
     splitGrow,
@@ -95709,7 +96039,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     typeImport,
     typeSection,
     imageCard,
-    fileAccessOverlay,
+    fileAccessRow,
     fileAccessName,
     fileAccessAction,
     pointBackdrop,
@@ -95728,37 +96058,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function ImportOverlay(props) {
     const busy = props.busy === true;
     return reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-      className: styles$u.typeOverlay,
+      className: styles$t.typeOverlay,
       role: "dialog",
       "aria-modal": "true",
       "aria-busy": busy,
       "aria-labelledby": props.titleId,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$u.typeOverlayBackdrop,
+          className: styles$t.typeOverlayBackdrop,
           "aria-hidden": "true"
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: `${minervaTheme.surface} ${styles$u.typeOverlayCard}`,
+          className: `${minervaTheme.surface} ${styles$t.typeOverlayCard}`,
           children: [
             jsxRuntimeExports.jsx("div", {
               id: props.titleId,
-              className: styles$u.typeOverlayFile,
+              className: styles$t.typeOverlayFile,
               title: props.title,
               children: props.title
             }),
             props.children != null ? jsxRuntimeExports.jsx("fieldset", {
               disabled: props.importDisabled,
-              className: styles$u.typeOverlayFields,
+              className: styles$t.typeOverlayFields,
               children: props.children
             }) : null,
             props.error ? jsxRuntimeExports.jsx("div", {
-              className: styles$u.importError,
+              className: styles$t.importError,
               role: "alert",
               children: props.error
             }) : null,
             jsxRuntimeExports.jsxs("div", {
-              className: styles$u.typeFooter,
+              className: styles$t.typeFooter,
               children: [
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
@@ -95768,7 +96098,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
-                  className: styles$u.typeImport,
+                  className: styles$t.typeImport,
                   disabled: props.importDisabled,
                   onClick: props.onImport,
                   children: busy ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
@@ -95849,7 +96179,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-D49gK7gt.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-DI4N0bC-.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -96410,7 +96740,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       console.error("[featureTable] ingest failed", e2);
       return {
         ok: false,
-        error: e2 instanceof Error ? e2.message : "Could not index feature table CSV"
+        error: e2 instanceof Error && e2.message ? `Couldn't read the feature table: ${e2.message.replace(/\.$/, "")}.` : "Couldn't read the feature table."
       };
     }
   }
@@ -96608,11 +96938,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const scroller = "_scroller_1qjry_149";
   const accessPrompt = "_accessPrompt_1qjry_157";
   const loading = "_loading_1qjry_167";
-  const row$1 = "_row_1qjry_181";
+  const row = "_row_1qjry_181";
   const swatch$1 = "_swatch_1qjry_193";
   const swatchPending = "_swatchPending_1qjry_208";
-  const name$4 = "_name_1qjry_213";
-  const styles$t = {
+  const name$3 = "_name_1qjry_213";
+  const styles$s = {
     attach,
     attachBtn,
     attachLabel,
@@ -96627,10 +96957,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     scroller,
     accessPrompt,
     loading,
-    row: row$1,
+    row,
     swatch: swatch$1,
     swatchPending,
-    name: name$4
+    name: name$3
   };
   const ROW_H = 22;
   const WINDOW = 80;
@@ -96663,11 +96993,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       width: 12,
       height: 12,
       viewBox: "0 0 12 12",
-      "aria-hidden": true,
+      "aria-hidden": "true",
       children: [
-        jsxRuntimeExports.jsx("title", {
-          children: "Class Table"
-        }),
         jsxRuntimeExports.jsx("rect", {
           x: "1",
           y: "1",
@@ -96695,7 +97022,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function TableLoading() {
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$t.loading,
+      className: styles$s.loading,
       children: [
         jsxRuntimeExports.jsx("div", {
           className: minervaTheme.spinnerSm,
@@ -96834,12 +97161,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
   }
   function FeatureCsvColumnPick(props) {
-    const select = (label2, value2, onChange) => jsxRuntimeExports.jsxs("label", {
+    const select = (label2, value, onChange) => jsxRuntimeExports.jsxs("label", {
       children: [
         label2,
         jsxRuntimeExports.jsx("select", {
-          className: styles$t.field,
-          value: value2,
+          className: styles$s.field,
+          value,
           "aria-label": `${label2} column`,
           onChange: (e2) => onChange(e2.target.value),
           children: props.headers.map((h2) => jsxRuntimeExports.jsx("option", {
@@ -96850,7 +97177,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$t.colPick,
+      className: styles$s.colPick,
       children: [
         props.id != null && props.onId ? select("ID", props.id, props.onId) : null,
         select("Name", props.name, props.onName)
@@ -96874,11 +97201,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function FeatureTableGlyph(props) {
     const { wait: wait2, folder, title: title7, ariaLabel, onClick } = props;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$t.attach,
+      className: styles$s.attach,
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: `${minervaTheme.focusRing} ${styles$t.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
+          className: `${minervaTheme.focusRing} ${styles$s.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
           disabled: wait2 || onClick == null,
           title: title7,
           "aria-label": ariaLabel,
@@ -96891,8 +97218,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }) : jsxRuntimeExports.jsx(TableIcon, {})
         }),
         jsxRuntimeExports.jsx("span", {
-          className: styles$t.attachLabel,
-          children: "Class Table"
+          className: styles$s.attachLabel,
+          children: "Class table"
         })
       ]
     });
@@ -96906,8 +97233,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsx(FeatureTableGlyph, {
       wait: true,
       folder: true,
-      title: "Loading feature table",
-      ariaLabel: "Loading feature table"
+      title: "Loading feature table\u2026",
+      ariaLabel: "Loading feature table\u2026"
     });
   }
   function FeatureTableAttach(props) {
@@ -96919,7 +97246,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         jsxRuntimeExports.jsx(FeatureTableGlyph, {
           wait: wait2,
           title: "Attach feature table",
-          ariaLabel: wait2 ? "Loading feature table" : "Attach feature table",
+          ariaLabel: wait2 ? "Loading feature table\u2026" : "Attach feature table",
           onClick: () => void pickFeatureCsv().then((f2) => f2 && setFile(f2))
         }),
         file ? jsxRuntimeExports.jsx(FeatureCsvAttachDialog, {
@@ -96976,12 +97303,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onImport: () => void attach2(),
       children: [
         masks.length > 1 ? jsxRuntimeExports.jsx("div", {
-          className: styles$t.colPick,
+          className: styles$s.colPick,
           children: jsxRuntimeExports.jsxs("label", {
             children: [
               "Mask",
               jsxRuntimeExports.jsx("select", {
-                className: styles$t.field,
+                className: styles$s.field,
                 value: maskId,
                 "aria-label": "Mask",
                 onChange: (e2) => setMaskId(e2.target.value),
@@ -97059,13 +97386,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$t.toolbar,
+          className: styles$s.toolbar,
           children: [
             jsxRuntimeExports.jsx("input", {
-              className: styles$t.field,
+              className: styles$s.field,
               type: "text",
               value: list2.filter,
-              placeholder: "Filter classes\u2026",
+              placeholder: "Filter classes",
               "aria-label": "Filter classes by name",
               onChange: (e2) => {
                 var _a2;
@@ -97075,7 +97402,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$t.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, true);
@@ -97084,7 +97411,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$t.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, false);
@@ -97096,7 +97423,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         jsxRuntimeExports.jsxs("div", {
           ref: scrollerRef,
-          className: `${styles$t.scroller} ${panel$2.thinScrollbar}`,
+          className: `${styles$s.scroller} ${panel$2.thinScrollbar}`,
           onScroll: () => {
             const el2 = scrollerRef.current;
             if (!el2) return;
@@ -97104,7 +97431,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           children: [
             overlay ? jsxRuntimeExports.jsx("div", {
-              className: styles$t.accessPrompt,
+              className: styles$s.accessPrompt,
               children: overlay
             }) : null,
             showBusy && !overlay ? jsxRuntimeExports.jsx(TableLoading, {}) : null,
@@ -97114,7 +97441,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 position: "relative"
               },
               children: list2.rows.map((row2, i2) => jsxRuntimeExports.jsxs("div", {
-                className: styles$t.row,
+                className: styles$s.row,
                 style: {
                   top: (list2.loadedOffset + i2) * ROW_H
                 },
@@ -97122,17 +97449,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
                     visible: row2.visible,
                     title: row2.visible ? `Hide ${row2.name}` : `Show ${row2.name}`,
-                    ariaLabel: `Toggle visibility for ${row2.name}`,
+                    ariaLabel: `${row2.visible ? "Hide" : "Show"} ${row2.name}`,
                     disabled: readOnly2,
                     onClick: () => toggle2(row2.name)
                   }),
                   row2.color ? jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$t.swatch}`,
+                    className: `${minervaTheme.focusRing} ${styles$s.swatch}`,
                     style: {
                       backgroundColor: `#${rgbToHex$1(row2.color)}`
                     },
-                    "aria-label": `Color for ${row2.name}`,
+                    "aria-label": `Change color of ${row2.name}`,
                     disabled: fadeColors || readOnly2,
                     onClick: (e2) => {
                       const color2 = row2.color;
@@ -97146,13 +97473,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     }
                   }) : jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${styles$t.swatch} ${styles$t.swatchPending} ${minervaTheme.busyOverlay}`,
-                    "aria-label": `Assigning color for ${row2.name}`,
+                    className: `${styles$s.swatch} ${styles$s.swatchPending} ${minervaTheme.busyOverlay}`,
+                    "aria-label": `Assigning color for ${row2.name}\u2026`,
                     disabled: true
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$t.name}`,
+                    className: `${minervaTheme.focusRing} ${styles$s.name}`,
                     title: row2.visible ? `Hide ${row2.name}` : `Show ${row2.name}`,
                     "aria-pressed": row2.visible,
                     disabled: readOnly2,
@@ -97211,7 +97538,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$t.textBtn}`,
+      className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
       disabled: !hasView,
       onClick: () => resetClassView(waypoint.id, featureTableId),
       children: "Reset"
@@ -97238,14 +97565,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     if (!hasIngestedFeatureTable(featureTableId) && !needsReselect) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$t.root,
+      className: styles$s.root,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$t.toolbar,
+          className: styles$s.toolbar,
           children: waypoint ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
             children: [
               jsxRuntimeExports.jsx("span", {
-                className: styles$t.viewTitle,
+                className: styles$s.viewTitle,
                 title: waypoint.title,
                 children: waypoint.title.trim() || "Untitled waypoint"
               }),
@@ -97255,8 +97582,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             ]
           }) : jsxRuntimeExports.jsx("span", {
-            className: styles$t.readOnlyNote,
-            children: waypointCount === 0 ? "Add a waypoint to customize classes" : "Select a waypoint to customize classes"
+            className: styles$s.readOnlyNote,
+            children: waypointCount === 0 ? "Add a waypoint to customize classes." : "Select a waypoint to customize classes."
           })
         }),
         jsxRuntimeExports.jsx(ClassViewList, {
@@ -97270,13 +97597,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               if (sourceChannelId) void detachFeatureTable(sourceChannelId);
             },
             children: jsxRuntimeExports.jsx(TrashIcon, {
-              title: "Delete table",
               size: 14
             })
           }),
           overlay: needsReselect ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$t.textBtn}`,
+            className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
             onClick: () => void restoreFile(),
             children: "Choose file again"
           }) : null
@@ -97296,18 +97622,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     if (featureTables.length === 0) return null;
     return jsxRuntimeExports.jsx("div", {
-      className: styles$t.waypointClasses,
+      className: styles$s.waypointClasses,
       children: featureTables.map((featureTable) => {
         const label2 = maskNames.get(featureTable.sourceChannelId) ?? "Mask";
         const loaded = hasIngestedFeatureTable(featureTable.id);
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$t.root,
+          className: styles$s.root,
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$t.toolbar,
+              className: styles$s.toolbar,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$t.viewTitle,
+                  className: styles$s.viewTitle,
                   title: label2,
                   children: label2
                 }),
@@ -97322,7 +97648,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               waypoint,
               readOnly: readOnly2
             }) : jsxRuntimeExports.jsx("span", {
-              className: styles$t.readOnlyNote,
+              className: styles$s.readOnlyNote,
               children: "Table not loaded. Choose the file again in the channel panel."
             })
           ]
@@ -97728,20 +98054,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         ]);
       }
     }
-    for (const [c2, one2] of waits) {
-      const dist2 = await one2;
+    const dists = await Promise.all(waits.map(([, one2]) => one2));
+    waits.forEach(([c2], i2) => {
+      const dist2 = dists[i2];
       if (dist2) result.set(c2, dist2);
-    }
+    });
     return result;
   }
   function commitChannelColorTarget(target) {
     var _a2;
-    if (!target) return;
+    if (!target) return false;
+    let picked = false;
     const live2 = useAppStore.getState().channelRendering;
     const doc = useDocumentStore.getState();
     if (target.scope === "source") {
       const colorLive = renderingForSource(live2, target.sourceId, "color");
       if (colorLive) {
+        picked = true;
         doc.setImages(patchSourceChannelOnImages(doc.images, target.sourceId, {
           color: {
             r: colorLive.r,
@@ -97754,6 +98083,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const groupRow = (_a2 = doc.channelGroups.find((g2) => g2.id === target.groupId)) == null ? void 0 : _a2.channels.find((gc2) => gc2.id === target.rowId);
       const colorLive = groupRow ? renderingForSource(live2, groupRow.channelId, "color") : null;
       if (colorLive) {
+        picked = true;
         doc.setChannelGroups(doc.channelGroups.map((g2) => g2.id !== target.groupId ? g2 : {
           ...g2,
           channels: g2.channels.map((gc2) => gc2.id === target.rowId ? {
@@ -97768,6 +98098,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
     useAppStore.getState().clearChannelRendering();
+    return picked;
   }
   function hexForColorTarget(target, channelRendering, sourceChannels2, channelGroups) {
     if (target.scope === "source") {
@@ -97810,6 +98141,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function ChannelColorPicker(props) {
     const { target, position: position2, onDismiss } = props;
+    const commitRef = reactExports.useRef(props.commit);
+    commitRef.current = props.commit;
     const images = useDocumentStore((s2) => s2.images);
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const channelRendering = useAppStore((s2) => s2.channelRendering);
@@ -97820,10 +98153,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     const hex = target ? hexForColorTarget(target, channelRendering, sourceChannels2, channelGroups) : null;
     reactExports.useEffect(() => () => {
-      commitChannelColorTarget(targetRef.current);
+      commitRef.current(targetRef.current);
     }, []);
     const close = () => {
-      commitChannelColorTarget(target);
+      props.commit(target);
       targetRef.current = null;
       onDismiss();
     };
@@ -97845,7 +98178,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const images = useDocumentStore((s2) => s2.images);
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const featureTables = useDocumentStore((s2) => s2.featureTables);
-    const setImages = useDocumentStore((s2) => s2.setImages);
     const setImagesAndChannelGroups = useDocumentStore((s2) => s2.setImagesAndChannelGroups);
     const channelRendering = useAppStore((s2) => s2.channelRendering);
     const palettePendingIds = reactExports.useSyncExternalStore(subscribeStackPalettePending, getStackPalettePendingIds, getStackPalettePendingIds);
@@ -97886,7 +98218,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     if (!sc2) return null;
     const rgbDisplay = isRgbDisplayChannel(sc2, sourceChannels2);
-    const visible = chip.visible;
     const color2 = effectiveDisplayColor(sc2, sourceChannels2, gc2);
     const hex = assignedDisplayHex(sc2, sourceChannels2, gc2, channelRendering);
     const palettePending = palettePendingIds.includes(sc2.id);
@@ -97898,13 +98229,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     } : {
       scope: "source",
       sourceId: sc2.id
-    };
-    const rename2 = (value2) => {
-      const trimmed = value2.trim();
-      if (!trimmed || trimmed === sc2.name) return;
-      setImages(patchSourceChannelOnImages(images, sc2.id, {
-        name: trimmed
-      }));
     };
     const syncMask = (viz) => {
       const nextImages = patchSourceChannelOnImages(images, sc2.id, {
@@ -97927,8 +98251,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }));
       setImagesAndChannelGroups(nextImages, nextGroups);
     };
+    const commitColor = (target) => {
+      var _a3;
+      if (commitChannelColorTarget(target) && (target == null ? void 0 : target.scope) === "group") {
+        (_a3 = props.onGroupColorPicked) == null ? void 0 : _a3.call(props, target.groupId, target.rowId);
+      }
+    };
     const openColor = (el2) => {
-      commitChannelColorTarget(colorTarget);
+      commitColor(colorTarget);
       setColorTarget(colorTargetForRow);
       setColorPos(colorPickerAnchorPosition(el2.getBoundingClientRect()));
     };
@@ -97942,16 +98272,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(ChannelRow, {
-          visible,
+          visible: chip.visible,
           fitting: gmmPendingIds.includes(sc2.id),
           look: props.look,
           label: props.label,
           trailing: props.actions,
-          name: {
-            name: sc2.name,
-            meta: `Index ${sc2.index}`,
-            onBlur: rename2
-          },
           contrast,
           ...!rgbDisplay && isMaskChannel(sc2) ? {
             isMask: true,
@@ -97962,7 +98287,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           } : !rgbDisplay ? {
             busy: palettePending,
             colorHex: hex,
-            colorTitle: `Pick color for ${sc2.name}`,
+            colorAriaLabel: `Change color of ${sc2.name}`,
             onColorClick: (e2) => {
               e2.stopPropagation();
               openColor(e2.currentTarget);
@@ -97972,6 +98297,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         colorTarget && colorPos ? jsxRuntimeExports.jsx(ChannelColorPicker, {
           target: colorTarget,
           position: colorPos,
+          commit: commitColor,
           onDismiss: () => {
             setColorTarget(null);
             setColorPos(null);
@@ -97980,131 +98306,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const SvgLock = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
-  }));
-  const SvgLockOpen = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
-  }));
-  const SvgPencil = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
-  }));
-  const bare = "_bare_86pyy_1";
-  const head$1 = "_head_86pyy_20";
-  const fold = "_fold_86pyy_32";
-  const count$2 = "_count_86pyy_43";
-  const groups = "_groups_86pyy_50";
-  const list$4 = "_list_86pyy_62";
-  const group$2 = "_group_86pyy_50";
-  const active = "_active_86pyy_85";
-  const over = "_over_86pyy_94";
-  const addingBar = "_addingBar_86pyy_100";
-  const done = "_done_86pyy_119";
-  const disclose = "_disclose_86pyy_131";
-  const name$3 = "_name_86pyy_141";
-  const rename = "_rename_86pyy_157";
-  const acts = "_acts_86pyy_171";
-  const idle = "_idle_86pyy_179";
-  const held = "_held_86pyy_179";
-  const moreWrap = "_moreWrap_86pyy_183";
-  const groupMenu = "_groupMenu_86pyy_187";
-  const chLines = "_chLines_86pyy_195";
-  const chLine = "_chLine_86pyy_195";
-  const chLabel = "_chLabel_86pyy_214";
-  const renameHost = "_renameHost_86pyy_219";
-  const pencil = "_pencil_86pyy_223";
-  const chipRename = "_chipRename_86pyy_248";
-  const imageLines = "_imageLines_86pyy_271";
-  const chEmpty = "_chEmpty_86pyy_275";
-  const chImage = "_chImage_86pyy_282";
-  const openTools = "_openTools_86pyy_297";
-  const line = "_line_86pyy_307";
-  const imageBody = "_imageBody_86pyy_308";
-  const unused = "_unused_86pyy_313";
-  const sepRule = "_sepRule_86pyy_318";
-  const add$2 = "_add_86pyy_100";
-  const imagesHead = "_imagesHead_86pyy_346";
-  const imageEyeCell = "_imageEyeCell_86pyy_357";
-  const tiles = "_tiles_86pyy_371";
-  const noMatch = "_noMatch_86pyy_379";
-  const imageSearchCell = "_imageSearchCell_86pyy_387";
-  const imageBodyInline = "_imageBodyInline_86pyy_395";
-  const textAction = "_textAction_86pyy_402";
-  const lock = "_lock_86pyy_412";
-  const styles$s = {
-    bare,
-    head: head$1,
-    fold,
-    count: count$2,
-    groups,
-    list: list$4,
-    group: group$2,
-    active,
-    over,
-    addingBar,
-    done,
-    disclose,
-    name: name$3,
-    rename,
-    acts,
-    idle,
-    held,
-    moreWrap,
-    groupMenu,
-    chLines,
-    chLine,
-    chLabel,
-    renameHost,
-    pencil,
-    chipRename,
-    imageLines,
-    chEmpty,
-    chImage,
-    openTools,
-    line,
-    imageBody,
-    unused,
-    sepRule,
-    add: add$2,
-    imagesHead,
-    imageEyeCell,
-    tiles,
-    noMatch,
-    imageSearchCell,
-    imageBodyInline,
-    textAction,
-    lock
-  };
   function SectionHead(props) {
     return jsxRuntimeExports.jsxs("div", {
-      className: cx(styles$s.head, props.className),
+      className: cx(styles$x.head, props.className),
       children: [
         jsxRuntimeExports.jsx("h2", {
-          className: channelChipStyles.label,
+          className: styles$x.sectionLabel,
           children: jsxRuntimeExports.jsxs("button", {
             type: "button",
-            className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.fold),
+            className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.fold),
             "aria-expanded": !props.folded,
             onClick: props.onToggle,
             children: [
@@ -98113,7 +98323,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               }),
               props.label,
               props.folded ? jsxRuntimeExports.jsx("span", {
-                className: styles$s.count,
+                className: styles$x.count,
                 children: props.count
               }) : null
             ]
@@ -98136,11 +98346,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       renaming
     ]);
     const rename2 = props.onRename;
-    const [box, setBox] = reactExports.useState(null);
+    const [box2, setBox] = reactExports.useState(null);
     reactExports.useLayoutEffect(() => {
       const el2 = ref.current;
       if (!renaming || !el2) return setBox(null);
-      const scope2 = el2.closest(`.${styles$s.chLines}, .${styles$s.line}, .${styles$s.imageBody}`);
+      const scope2 = el2.closest(`.${styles$x.chLines}, .${styles$x.line}, .${styles$x.imageBody}`);
       const chip = el2.getBoundingClientRect();
       const line2 = (scope2 == null ? void 0 : scope2.getBoundingClientRect()) ?? chip;
       const width = Math.max(chip.width, Math.min(192, line2.width));
@@ -98155,7 +98365,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ref,
       ...dragSource(props.id, props.fromGroupId),
       draggable: !renaming,
-      className: cx(props.className, rename2 && styles$s.renameHost),
+      className: cx(props.className, rename2 && styles$x.renameHost),
       children: [
         jsxRuntimeExports.jsx(ChannelChip, {
           name: props.name,
@@ -98163,8 +98373,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           tone: props.tone,
           pressed: props.pressed,
           ariaLabel: props.ariaLabel,
-          title: props.title,
           blocked: props.blocked,
+          mark: props.mark,
           onClick: props.onClick,
           onKeyDown: (e2) => {
             if (e2.key === "F2" && rename2 && !renaming) {
@@ -98172,21 +98382,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               setRenaming(true);
             }
           },
-          trailing: rename2 && !renaming ? jsxRuntimeExports.jsx("button", {
-            type: "button",
-            className: cx(minervaTheme.focusRing, channelChipStyles.trailing, styles$s.pencil),
-            title: `Rename ${props.name}`,
-            "aria-label": `Rename ${props.name}`,
-            onClick: () => setRenaming(true),
-            children: jsxRuntimeExports.jsx(SvgPencil, {
-              "aria-hidden": true
-            })
+          trailing: rename2 && !renaming ? jsxRuntimeExports.jsx(RenamePencil, {
+            name: props.name,
+            title: "Rename (F2)",
+            onClick: () => setRenaming(true)
           }) : null
         }),
         renaming && rename2 ? jsxRuntimeExports.jsx("input", {
           autoFocus: true,
-          className: styles$s.chipRename,
-          style: box ?? void 0,
+          className: styles$x.chipRename,
+          style: box2 ?? void 0,
           defaultValue: props.name,
           "aria-label": `Rename ${props.name}`,
           onFocus: (e2) => e2.currentTarget.select(),
@@ -98197,10 +98402,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           onKeyDown: (e2) => {
             e2.stopPropagation();
-            if (e2.key === "Escape") {
-              e2.preventDefault();
-              e2.currentTarget.value = props.name;
-            }
+            if (e2.key === "Escape") e2.currentTarget.value = props.name;
             if (e2.key === "Enter" || e2.key === "Escape") {
               e2.preventDefault();
               refocus.current = true;
@@ -98218,39 +98420,29 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         chip: props.chip,
         look: "compact",
         actions: props.actions,
-        label: props.label
+        label: props.label,
+        onGroupColorPicked: lockRow
       }, props.chip.key)
     });
   }
   function EditorActions(props) {
-    const { chip } = props;
+    const { chip, state } = props;
     const nav = useAuthorChannelNav();
-    const busy = useFitting(chip.sourceId);
-    const fit = (nav == null ? void 0 : nav.contrastEditable) !== false && canFitContrast(chip.sourceId, props.state.sourceChannels);
-    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-      children: [
-        fit ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.textAction),
-          title: "Fit contrast to this channel's histogram",
-          "aria-busy": busy || void 0,
-          disabled: busy,
-          onClick: () => void fitContrast(chip.sourceId, chip.groupRowId),
-          children: busy ? "Fitting\u2026" : "Fit"
-        }) : null,
-        props.lock ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.lock),
-          title: props.lock.locked ? "Color locked: Optimize colors keeps it" : "Lock color: Optimize colors keeps it",
-          "aria-label": props.lock.locked ? "Unlock color" : "Lock color",
-          "aria-pressed": props.lock.locked,
-          onClick: props.lock.onToggle,
-          children: props.lock.locked ? jsxRuntimeExports.jsx(SvgLock, {
-            "aria-hidden": true
-          }) : jsxRuntimeExports.jsx(SvgLockOpen, {
-            "aria-hidden": true
-          })
-        }) : null
+    const sc2 = findChannel(state, chip.sourceId);
+    if ((nav == null ? void 0 : nav.contrastEditable) === false || !sc2 || !isGmmEligible(sc2, state.sourceChannels)) {
+      return null;
+    }
+    const { groupId, groupRowId: rowId } = chip;
+    return jsxRuntimeExports.jsx(MoreMenu, {
+      name: sc2.name,
+      items: [
+        {
+          label: "Reset to auto limits",
+          onSelect: () => void resetContrastToAuto(sc2.id, groupId && rowId ? {
+            groupId,
+            rowId
+          } : void 0)
+        }
       ]
     });
   }
@@ -98264,7 +98456,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setRenaming
     };
     return jsxRuntimeExports.jsxs("section", {
-      className: styles$s.groups,
+      className: styles$x.groups,
       "aria-label": "Channel groups",
       children: [
         jsxRuntimeExports.jsx(SectionHead, {
@@ -98284,7 +98476,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         folded ? null : jsxRuntimeExports.jsx("ul", {
-          className: cx(styles$s.list, panel$2.thinScrollbar),
+          className: cx(styles$x.list, panel$2.thinScrollbar),
           children: state.groups.map((group2) => jsxRuntimeExports.jsx(Group, {
             ...board,
             group: group2
@@ -98296,18 +98488,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function Group(props) {
     const { group: group2, state } = props;
     const open2 = state.activeGroupId === group2.id;
-    const expand = () => channelActions.showGroup(group2.id);
-    const collapse = () => channelActions.clearGroup(group2.id);
+    const [wrapped, setWrapped] = reactExports.useState(false);
+    const expand = () => {
+      setWrapped(false);
+      channelActions.showGroup(group2.id);
+    };
+    const collapse = () => channelActions.clearGroup();
     const { over: over2, dropProps } = useGroupDrop(group2.id);
     const ref = reactExports.useRef(null);
-    const deselect = reactExports.useRef(null);
-    reactExports.useEffect(() => () => {
-      if (deselect.current) clearTimeout(deselect.current);
-    }, []);
-    const tools2 = useColorTools();
-    const optimizing = tools2.optimizing.has(group2.id);
-    const optimizable = isGroupEligibleForPsudoOptimize(group2, state.sourceChannels);
-    const locked = lockedRows(group2);
+    const optimizable = canOptimize(group2, state.sourceChannels);
     const shown = isGroupShown(state, group2);
     const adding = props.adding === group2.id;
     const members = groupMembers(state, group2);
@@ -98339,7 +98528,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         tone: toneOf(hex, visible && isChannelPainted(state, m2.id)),
         pressed: visible,
         ariaLabel: `${visible ? "Hide" : "Show"} ${m2.name}`,
-        title: `${m2.name} \xB7 ${state.imageLabels.get(m2.imageId) ?? ""}`,
         blocked: !visible && !canShowChannel(state, m2.id),
         onClick: () => {
           if (channelActions.toggleRowShown(group2.id, m2.id) && !m2.rgb) {
@@ -98349,43 +98537,57 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         onRename: m2.rgb ? void 0 : (name2) => channelActions.renameChannel(m2.id, name2)
       }, m2.key);
     };
+    const lineActs2 = (m2, more2) => jsxRuntimeExports.jsxs("span", {
+      className: styles$x.lineActs,
+      children: [
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          variant: "row",
+          title: "Remove from group",
+          "aria-label": `Remove ${m2.name} from ${group2.name}`,
+          onClick: () => channelActions.removeFromGroup(group2.id, m2.id),
+          children: jsxRuntimeExports.jsx(TrashIcon, {
+            size: 14
+          })
+        }),
+        jsxRuntimeExports.jsx("span", {
+          className: styles$x.moreSlot,
+          children: more2
+        })
+      ]
+    });
     const channelLine = (m2) => {
       const editing = m2.rgb ? null : editorChip(state, m2.id, group2.id);
       if (!editing) {
-        return jsxRuntimeExports.jsx("div", {
-          className: styles$s.chLine,
-          children: jsxRuntimeExports.jsx("div", {
-            className: styles$s.chLabel,
-            children: chip(m2)
-          })
+        return jsxRuntimeExports.jsxs("div", {
+          className: styles$x.chLine,
+          children: [
+            jsxRuntimeExports.jsx("div", {
+              className: styles$x.chLabel,
+              children: chip(m2)
+            }),
+            lineActs2(m2, null)
+          ]
         }, m2.key);
       }
-      const rowId = editing.groupRowId;
-      const sc2 = findChannel(state, m2.id);
-      const lockable = Boolean(rowId && sc2 && isImageChannel(sc2));
       return jsxRuntimeExports.jsx(InlineEditor, {
         chip: editing,
-        className: styles$s.chLine,
+        className: styles$x.chLine,
         label: chip(m2),
-        actions: jsxRuntimeExports.jsx(EditorActions, {
+        actions: lineActs2(m2, jsxRuntimeExports.jsx(EditorActions, {
           chip: editing,
-          state,
-          lock: rowId && lockable ? {
-            locked: locked.has(rowId),
-            onToggle: () => toggleLock(group2.id, rowId)
-          } : void 0
-        })
+          state
+        }))
       }, m2.key);
     };
     return jsxRuntimeExports.jsxs("li", {
       ref,
-      className: cx(styles$s.group, open2 && styles$s.active, over2 && styles$s.over),
+      className: cx(styles$x.group, open2 && styles$x.active, over2 && styles$x.over, props.adding && (adding ? styles$x.addingFrame : styles$x.addingDim)),
       ...dropProps,
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.disclose),
-          title: open2 ? "Collapse (deselects it)" : "Expand: select it, every channel with its histogram",
+          className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.disclose),
+          title: open2 ? "Collapse" : "Expand",
           "aria-label": `${open2 ? "Collapse" : "Expand"} ${group2.name}`,
           "aria-expanded": open2,
           onClick: open2 ? collapse : expand,
@@ -98395,7 +98597,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         props.renaming === group2.id ? jsxRuntimeExports.jsx("input", {
           autoFocus: true,
-          className: styles$s.rename,
+          className: styles$x.rename,
           defaultValue: group2.name,
           "aria-label": "Group name",
           onFocus: (e2) => e2.currentTarget.select(),
@@ -98404,62 +98606,43 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             props.setRenaming(null);
           },
           onKeyDown: (e2) => {
-            if (e2.key === "Escape") e2.currentTarget.value = group2.name;
+            if (e2.key === "Escape") {
+              e2.preventDefault();
+              e2.currentTarget.value = group2.name;
+            }
             if (e2.key === "Enter" || e2.key === "Escape") {
               e2.currentTarget.blur();
             }
           }
-        }) : jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.name),
-          title: open2 ? "Click to deselect \xB7 double-click or F2 to rename" : `Show ${group2.name}`,
-          onClick: (e2) => {
-            if (!open2) {
-              channelActions.showGroup(group2.id);
-              return;
-            }
-            if (e2.detail > 1) return;
-            deselect.current = setTimeout(() => {
-              deselect.current = null;
-              channelActions.clearGroup(group2.id);
-            }, 250);
-          },
-          onDoubleClick: () => {
-            if (deselect.current) clearTimeout(deselect.current);
-            deselect.current = null;
-            props.setRenaming(group2.id);
-          },
-          onKeyDown: (e2) => {
-            if (e2.key === "F2") {
-              e2.preventDefault();
-              props.setRenaming(group2.id);
-            }
-          },
-          children: group2.name
-        }),
-        open2 ? jsxRuntimeExports.jsx("div", {
-          className: styles$s.openTools,
-          children: jsxRuntimeExports.jsx("button", {
+        }) : jsxRuntimeExports.jsx(ScrollName, {
+          name: group2.name,
+          className: styles$x.nameBox,
+          renameTitle: "Rename (F2)",
+          onRename: () => props.setRenaming(group2.id),
+          children: (text2) => jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.add),
-            title: adding ? "Done adding channels" : "Add channels: pick them in the image lists below",
-            "aria-label": `Add channels to ${group2.name}`,
-            "aria-pressed": adding,
-            onClick: () => props.setAdding(adding ? null : group2.id),
-            children: jsxRuntimeExports.jsx(PlusIcon, {
-              size: 12
-            })
+            className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.name),
+            onClick: open2 ? collapse : expand,
+            onKeyDown: (e2) => {
+              if (e2.key === "F2") {
+                e2.preventDefault();
+                props.setRenaming(group2.id);
+              }
+            },
+            children: text2
           })
-        }) : jsxRuntimeExports.jsx(ClampedChips, {
+        }),
+        open2 ? null : jsxRuntimeExports.jsx(ClampedChips, {
           rows: 1,
-          className: styles$s.line,
-          open: false,
-          onOpen: expand,
+          className: styles$x.line,
+          open: wrapped,
+          onOpen: () => setWrapped(true),
+          onClose: () => setWrapped(false),
           sig: members.map((m2) => m2.key).join(),
           children: byImage.flatMap(({ id: id2, ms }, i2) => [
             i2 > 0 ? jsxRuntimeExports.jsx("div", {
               "data-sep": "",
-              className: styles$s.sepRule,
+              className: styles$x.sepRule,
               title: state.imageLabels.get(id2),
               "aria-hidden": true
             }, `sep:${id2}`) : null,
@@ -98467,365 +98650,106 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ])
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$s.acts,
+          className: styles$x.acts,
           children: [
             jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
               visible: shown,
-              title: shown ? `Hide all of ${group2.name}` : `Show all of ${group2.name}`,
+              title: shown ? "Hide all" : "Show all",
               ariaLabel: `${shown ? "Hide" : "Show"} all of ${group2.name}`,
               blocked: !canShowGroup(state, group2),
               disabled: group2.channels.length === 0,
               onClick: () => channelActions.setGroupShown(group2.id, !shown)
             }),
-            jsxRuntimeExports.jsx(GroupMenu, {
+            jsxRuntimeExports.jsx(MoreMenu, {
               name: group2.name,
-              optimizable,
-              optimizing,
-              onOptimize: () => void optimizeGroupColors(group2.id),
-              onRename: () => props.setRenaming(group2.id)
-            }),
-            jsxRuntimeExports.jsx(PanelIconButton, {
-              variant: "row",
-              className: styles$s.idle,
-              title: "Delete group",
-              "aria-label": `Delete ${group2.name}`,
-              onClick: () => channelActions.deleteGroup(group2.id),
-              children: jsxRuntimeExports.jsx(TrashIcon, {
-                size: 14
-              })
+              className: styles$x.idle,
+              items: [
+                ...open2 ? [
+                  {
+                    label: "Optimize colors",
+                    disabled: !optimizable,
+                    title: optimizable ? void 0 : OPTIMIZE_NEEDS,
+                    panel: {
+                      label: `Optimize colors for ${group2.name}`,
+                      render: (done) => jsxRuntimeExports.jsx(OptimizePanel, {
+                        group: group2,
+                        state,
+                        onDone: done
+                      })
+                    }
+                  }
+                ] : [],
+                {
+                  label: "Delete group",
+                  onSelect: () => channelActions.deleteGroup(group2.id)
+                }
+              ]
             })
           ]
         }),
         open2 ? jsxRuntimeExports.jsxs("div", {
-          className: styles$s.chLines,
+          className: styles$x.chLines,
           children: [
-            members.length === 0 ? jsxRuntimeExports.jsx("div", {
-              className: styles$s.chEmpty,
-              children: "No channels yet: press + and pick them below, or drag them here"
-            }) : null,
             byImage.flatMap(({ id: id2, ms }) => [
               byImage.length > 1 ? jsxRuntimeExports.jsx("div", {
-                className: styles$s.chImage,
+                className: styles$x.chImage,
                 children: state.imageLabels.get(id2)
               }, `sep:${id2}`) : null,
               ...ms.map(channelLine)
-            ])
+            ]),
+            adding ? null : jsxRuntimeExports.jsx("div", {
+              className: styles$x.chLine,
+              children: jsxRuntimeExports.jsx("button", {
+                type: "button",
+                className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.addChip),
+                title: "Add channels",
+                "aria-label": `Add channels to ${group2.name}`,
+                onClick: () => props.setAdding(group2.id),
+                children: jsxRuntimeExports.jsx(PlusIcon, {
+                  size: 12
+                })
+              })
+            })
           ]
         }) : null
       ]
     });
   }
-  function GroupMenu(props) {
-    const [open2, setOpen] = reactExports.useState(false);
-    const [at, setAt] = reactExports.useState(null);
-    const buttonRef = reactExports.useRef(null);
-    const menuRef = reactExports.useRef(null);
-    const close = (refocus = false) => {
-      var _a2, _b2;
-      setOpen(false);
-      setAt(null);
-      if (refocus) (_b2 = (_a2 = buttonRef.current) == null ? void 0 : _a2.querySelector("button")) == null ? void 0 : _b2.focus();
-    };
-    useClickOutside(open2, () => close(), [
-      buttonRef,
-      menuRef
-    ]);
-    reactExports.useLayoutEffect(() => {
-      if (!open2 || !buttonRef.current || !menuRef.current) return;
-      setAt(anchoredMenuPosition(buttonRef.current.getBoundingClientRect(), menuRef.current.getBoundingClientRect(), {
-        align: "end"
-      }));
-    }, [
-      open2
-    ]);
-    const placed = at !== null;
-    reactExports.useEffect(() => {
-      var _a2, _b2;
-      if (placed) {
-        (_b2 = (_a2 = menuRef.current) == null ? void 0 : _a2.querySelector("button:not(:disabled)")) == null ? void 0 : _b2.focus();
-      }
-    }, [
-      placed
-    ]);
-    reactExports.useEffect(() => {
-      if (!open2) return;
-      const menu2 = menuRef.current;
-      const onScroll = (e2) => {
-        if (e2.target instanceof Node && (menu2 == null ? void 0 : menu2.contains(e2.target))) return;
-        setOpen(false);
-        setAt(null);
-      };
-      addEventListener("scroll", onScroll, true);
-      addEventListener("resize", onScroll);
-      return () => {
-        removeEventListener("scroll", onScroll, true);
-        removeEventListener("resize", onScroll);
-      };
-    }, [
-      open2
-    ]);
-    const pick = (run) => () => {
-      close();
-      run();
-    };
-    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-      children: [
-        jsxRuntimeExports.jsx("span", {
-          ref: buttonRef,
-          className: styles$s.moreWrap,
-          children: jsxRuntimeExports.jsx(PanelIconButton, {
-            variant: "row",
-            className: cx(styles$s.idle, open2 && styles$s.held),
-            title: "More",
-            "aria-label": `More for ${props.name}`,
-            "aria-haspopup": "menu",
-            "aria-expanded": open2,
-            onClick: () => open2 ? close() : setOpen(true),
-            children: jsxRuntimeExports.jsx(SvgMore, {
-              "aria-hidden": true
-            })
-          })
-        }),
-        open2 ? reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-          ref: menuRef,
-          role: "menu",
-          "aria-label": `${props.name} actions`,
-          className: cx(minervaTheme.menuFixed, styles$s.groupMenu),
-          style: at ? {
-            top: at.top,
-            left: at.left
-          } : {
-            top: 0,
-            left: 0,
-            visibility: "hidden"
-          },
-          onKeyDown: (e2) => {
-            var _a2, _b2;
-            if (e2.key === "Escape") {
-              e2.preventDefault();
-              e2.stopPropagation();
-              close(true);
-            } else if (e2.key === "ArrowDown" || e2.key === "ArrowUp") {
-              e2.preventDefault();
-              const items = [
-                ...((_a2 = menuRef.current) == null ? void 0 : _a2.querySelectorAll("button:not(:disabled)")) ?? []
-              ];
-              const i2 = items.indexOf(document.activeElement);
-              const step = e2.key === "ArrowDown" ? 1 : -1;
-              (_b2 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _b2.focus();
-            }
-          },
-          children: [
-            jsxRuntimeExports.jsx("button", {
-              type: "button",
-              role: "menuitem",
-              className: minervaTheme.menuItem,
-              disabled: !props.optimizable || props.optimizing,
-              title: props.optimizable ? "Recolor the channels to tell them apart; locked colors stay" : "Needs at least two image channels",
-              onClick: pick(props.onOptimize),
-              children: props.optimizing ? "Optimizing colors\u2026" : "Optimize colors"
-            }),
-            jsxRuntimeExports.jsx("button", {
-              type: "button",
-              role: "menuitem",
-              className: minervaTheme.menuItem,
-              onClick: pick(props.onRename),
-              children: "Rename"
-            })
-          ]
-        }), document.body) : null
-      ]
-    });
-  }
-  const eye = "_eye_1kipi_1";
-  const off = "_off_1kipi_21";
-  const pct = "_pct_1kipi_25";
-  const pop = "_pop_1kipi_31";
-  const row = "_row_1kipi_43";
-  const value = "_value_1kipi_51";
-  const slider = "_slider_1kipi_57";
+  const eye = "_eye_16wgf_1";
+  const off = "_off_16wgf_20";
+  const pct = "_pct_16wgf_24";
   const styles$r = {
     eye,
     off,
-    pct,
-    pop,
-    row,
-    value,
-    slider
+    pct
   };
-  function clearOpacityPreview(imageId) {
-    var _a2;
-    const app = useAppStore.getState();
-    if (((_a2 = app.imageOpacityPreview) == null ? void 0 : _a2.imageId) === imageId) {
-      app.setImageOpacityPreview(null);
-    }
-  }
-  function useImageOpacity(image2) {
-    const committed = Math.round(clampImageOpacity(image2.opacity) * 100);
-    const [pct2, setPct] = reactExports.useState(committed);
-    const pctRef = reactExports.useRef(committed);
-    const last2 = reactExports.useRef(committed);
-    reactExports.useEffect(() => {
-      pctRef.current = committed;
-      last2.current = committed;
-      setPct(committed);
-    }, [
-      committed
-    ]);
-    reactExports.useEffect(() => () => clearOpacityPreview(image2.id), [
-      image2.id
-    ]);
-    const show = (next2) => {
-      pctRef.current = next2;
-      setPct(next2);
-      useAppStore.getState().setImageOpacityPreview({
-        imageId: image2.id,
-        opacity: next2 / 100
-      });
-    };
-    const commit = () => {
-      const next2 = pctRef.current;
-      if (next2 !== last2.current) {
-        last2.current = next2;
-        const doc = useDocumentStore.getState();
-        doc.setImages(setImageOpacity(doc.images, image2.id, next2 / 100));
-      }
-      clearOpacityPreview(image2.id);
-    };
-    const cancel = () => {
-      pctRef.current = last2.current;
-      setPct(last2.current);
-      clearOpacityPreview(image2.id);
-    };
-    return {
-      pct: pct2,
-      show,
-      commit,
-      cancel
-    };
-  }
-  const POP_W = 200;
-  const POP_H = 64;
   function ImageEye(props) {
     const { image: image2, label: label2 } = props;
-    const { pct: pct2, show, commit, cancel } = useImageOpacity(image2);
-    const [at, setAt] = reactExports.useState(null);
-    const btn = reactExports.useRef(null);
-    const pop2 = reactExports.useRef(null);
-    reactExports.useEffect(() => {
-      if (!at) return;
-      const inside = (t2) => {
-        var _a2, _b2;
-        return t2 instanceof Node && (((_a2 = pop2.current) == null ? void 0 : _a2.contains(t2)) || ((_b2 = btn.current) == null ? void 0 : _b2.contains(t2)));
-      };
-      const onDown = (e2) => {
-        if (!inside(e2.target)) setAt(null);
-      };
-      const onKey = (e2) => {
-        var _a2;
-        if (e2.key !== "Escape") return;
-        setAt(null);
-        (_a2 = btn.current) == null ? void 0 : _a2.focus();
-      };
-      const onScroll = (e2) => {
-        if (!inside(e2.target)) setAt(null);
-      };
-      const onResize = () => setAt(null);
-      document.addEventListener("pointerdown", onDown, true);
-      document.addEventListener("keydown", onKey);
-      window.addEventListener("scroll", onScroll, true);
-      window.addEventListener("resize", onResize);
-      return () => {
-        document.removeEventListener("pointerdown", onDown, true);
-        document.removeEventListener("keydown", onKey);
-        window.removeEventListener("scroll", onScroll, true);
-        window.removeEventListener("resize", onResize);
-      };
-    }, [
-      at
-    ]);
-    const toggle2 = () => {
-      var _a2;
-      if (at) {
-        setAt(null);
-        return;
-      }
-      const r2 = (_a2 = btn.current) == null ? void 0 : _a2.getBoundingClientRect();
-      if (!r2) return;
-      const below = r2.bottom + 4;
-      setAt({
-        top: below + POP_H > window.innerHeight ? Math.max(8, r2.top - 4 - POP_H) : below,
-        left: Math.max(8, r2.right - POP_W)
-      });
-    };
-    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+    const pct2 = Math.round(clampImageOpacity(image2.opacity) * 100);
+    const shown = pct2 > 0;
+    return jsxRuntimeExports.jsxs("button", {
+      type: "button",
+      className: cx(minervaTheme.focusRing, styles$r.eye, !props.drawn && styles$r.off),
+      title: shown ? "Hide image" : "Show image",
+      "aria-label": `${shown ? "Hide" : "Show"} ${label2}`,
+      onClick: () => {
+        const doc = useDocumentStore.getState();
+        doc.setImages(setImageOpacity(doc.images, image2.id, shown ? 0 : 1));
+      },
       children: [
-        jsxRuntimeExports.jsxs("button", {
-          ref: btn,
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$r.eye, !props.visible && styles$r.off),
-          title: `${props.visible ? "On screen" : "Not on screen"} \xB7 click for opacity`,
-          "aria-label": `${label2} opacity, ${pct2}%`,
-          "aria-expanded": Boolean(at),
-          "aria-haspopup": "dialog",
-          onClick: toggle2,
+        shown && pct2 < 100 ? jsxRuntimeExports.jsxs("span", {
+          className: styles$r.pct,
           children: [
-            pct2 < 100 ? jsxRuntimeExports.jsxs("span", {
-              className: styles$r.pct,
-              children: [
-                pct2,
-                "%"
-              ]
-            }) : null,
-            props.visible ? jsxRuntimeExports.jsx(EyeIcon, {}) : jsxRuntimeExports.jsx(EyeOffIcon, {})
+            pct2,
+            "%"
           ]
-        }),
-        at ? reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
-          ref: pop2,
-          role: "dialog",
-          "aria-label": `${label2} opacity`,
-          className: styles$r.pop,
-          style: {
-            top: at.top,
-            left: at.left,
-            width: POP_W,
-            "--pct": `${pct2}%`
-          },
-          children: jsxRuntimeExports.jsxs("label", {
-            className: styles$r.row,
-            children: [
-              jsxRuntimeExports.jsx("span", {
-                children: "Opacity"
-              }),
-              jsxRuntimeExports.jsxs("span", {
-                className: styles$r.value,
-                children: [
-                  pct2,
-                  "%"
-                ]
-              }),
-              jsxRuntimeExports.jsx("input", {
-                autoFocus: true,
-                type: "range",
-                min: 0,
-                max: 100,
-                step: 1,
-                value: pct2,
-                className: styles$r.slider,
-                onChange: (e2) => show(Number(e2.target.value)),
-                onPointerUp: commit,
-                onPointerCancel: cancel,
-                onKeyUp: commit,
-                onBlur: commit
-              })
-            ]
-          })
-        }), document.body) : null
+        }) : null,
+        shown ? jsxRuntimeExports.jsx(EyeIcon, {}) : jsxRuntimeExports.jsx(EyeOffIcon, {})
       ]
     });
   }
-  function isImageDrawn(state, units, image2) {
-    return clampImageOpacity(image2.opacity) > 0 && units.some((u2) => isChannelPainted(state, u2.id));
+  function isImageDrawn(state, units) {
+    return units.some((u2) => isChannelPainted(state, u2.id));
   }
   function ImagesTab(props) {
     const state = useChannelState();
@@ -98870,7 +98794,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       adding,
       setAdding
     };
-    const hasGroups = state.images.length > 0 || state.groups.length > 0;
+    const showGroups = state.images.length > 0 || state.groups.length > 0;
     const label2 = (image2) => state.imageLabels.get(image2.id) ?? "Image";
     const units = new Map(state.images.map((im) => [
       im.id,
@@ -98882,35 +98806,43 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         dock: !groupsFolded,
         body: !imagesFolded
       },
-      dockAfter: hasGroups ? jsxRuntimeExports.jsx(Groups, {
+      picking: Boolean(addingGroup),
+      bodyClassName: addingGroup ? styles$x.addingFrame : void 0,
+      dockAfter: showGroups ? jsxRuntimeExports.jsx(Groups, {
         ...shared,
         folded: groupsFolded,
         onFold: setGroupsFolded
       }) : null,
-      bodyBefore: state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      bodyBefore: (addImage) => state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
         children: [
           jsxRuntimeExports.jsx(SectionHead, {
-            className: styles$s.imagesHead,
+            className: styles$x.imagesHead,
             label: "Images",
             folded: imagesFolded,
             count: state.images.length,
-            onToggle: () => setImagesFolded(!imagesFolded)
+            onToggle: () => setImagesFolded(!imagesFolded),
+            children: jsxRuntimeExports.jsx(PanelIconButton, {
+              variant: "row",
+              title: "Add image",
+              "aria-label": "Add image",
+              "aria-haspopup": "dialog",
+              onClick: (e2) => addImage(e2.currentTarget),
+              children: jsxRuntimeExports.jsx(PlusIcon, {})
+            })
           }),
-          addingGroup ? jsxRuntimeExports.jsxs("output", {
-            className: styles$s.addingBar,
+          addingGroup ? jsxRuntimeExports.jsxs("div", {
+            className: styles$x.addingBar,
             children: [
-              jsxRuntimeExports.jsxs("span", {
+              jsxRuntimeExports.jsxs("output", {
+                className: styles$x.addingText,
                 children: [
                   "Adding to ",
                   jsxRuntimeExports.jsx("b", {
                     children: addingGroup.name
-                  }),
-                  ": click channels to add or remove"
+                  })
                 ]
               }),
-              jsxRuntimeExports.jsx("button", {
-                type: "button",
-                className: cx(minervaTheme.focusRing, styles$s.bare, styles$s.done),
+              jsxRuntimeExports.jsx(PanelActionButton, {
                 onClick: () => setAdding(null),
                 children: "Done"
               })
@@ -98923,7 +98855,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             unitsOf(image2).length > 1 ? jsxRuntimeExports.jsx("span", {
-              className: styles$s.imageSearchCell,
+              className: styles$x.imageSearchCell,
               children: jsxRuntimeExports.jsx(ChannelSearch, {
                 inputRef: image2.id === ((_a2 = state.images[0]) == null ? void 0 : _a2.id) ? firstSearch : void 0,
                 label: `Search ${label2(image2)} channels`,
@@ -98933,11 +98865,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             }) : null,
             jsxRuntimeExports.jsx("span", {
-              className: styles$s.imageEyeCell,
-              children: jsxRuntimeExports.jsx(ImageEye, {
+              className: styles$x.imageEyeCell,
+              children: addingGroup ? null : jsxRuntimeExports.jsx(ImageEye, {
                 image: image2,
                 label: label2(image2),
-                visible: isImageDrawn(state, unitsOf(image2), image2)
+                drawn: isImageDrawn(state, unitsOf(image2))
               })
             })
           ]
@@ -98965,17 +98897,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const target = state.activeGroup;
     return units.map((u2) => {
       const row2 = rowInGroup(target, u2.id);
-      const groups2 = groupsUsing(state, u2).map((g2) => g2.name);
+      const inNoGroup = groupsUsing(state, u2).length === 0;
       const viaRow = isShownViaRow(state, u2.id);
       const on2 = viaRow || isDrawnOwnStyle(state, u2.id);
       const hex = u2.rgb ? RGB_UNIT_CHIP_HEX : !viaRow ? displayHex(state, u2.id) : row2 && isRowVisible(state, row2.id) ? displayHex(state, u2.id, row2) : shownHex(state, u2.id);
-      const tone = !on2 ? "neutral" : !isChannelPainted(state, u2.id) ? "outlined" : !hex ? "unassigned" : viaRow ? "faded" : "on";
+      const tone = !on2 ? row2 ? "outlined" : "neutral" : !isChannelPainted(state, u2.id) ? "outlined" : !hex ? "unassigned" : viaRow ? "faded" : "on";
       return {
         ...u2,
-        groups: groups2,
-        hex: on2 ? hex : "",
+        hex: on2 ? hex : row2 && !u2.rgb ? displayHex(state, u2.id, row2) : "",
         tone,
-        unused: Boolean(target) && !row2 && groups2.length === 0,
+        unused: Boolean(target) && !row2 && inNoGroup,
         pressed: on2,
         label: `${on2 ? "Hide" : "Show"} ${u2.name}`,
         blocked: !on2 && !canShowChannel(state, u2.id)
@@ -98985,27 +98916,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function addLooks(state, units, group2) {
     return units.map((u2) => {
       const row2 = rowInGroup(group2, u2.id);
-      const groups2 = groupsUsing(state, u2).map((g2) => g2.name);
+      const inNoGroup = groupsUsing(state, u2).length === 0;
       const hex = !row2 ? "" : u2.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, u2.id, row2);
       const tone = !row2 ? "neutral" : hex ? "on" : "unassigned";
       return {
         ...u2,
-        groups: groups2,
         hex,
         tone,
-        unused: groups2.length === 0,
+        unused: inNoGroup,
         pressed: Boolean(row2),
-        label: row2 ? `Remove ${u2.name} from ${group2.name}` : `Add ${u2.name} to ${group2.name}`,
-        blocked: false
+        label: row2 ? `${u2.name} \xB7 in ${group2.name}` : `Add ${u2.name} to ${group2.name}`,
+        blocked: false,
+        mark: row2 ? "added" : "addable"
       };
     });
   }
   function clickUnit({ onWarm }, u2, addTo) {
     if (addTo) {
-      channelActions.toggleMembership(addTo.id, u2.id);
+      channelActions.addToGroup(addTo.id, u2.id);
       return false;
     }
-    const shown = channelActions.toggleChannelShown(u2.id);
+    const shown = channelActions.toggleFromImage(u2.id);
     if (shown && !u2.rgb) onWarm(u2.id);
     return shown;
   }
@@ -99037,11 +98968,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       tone: u2.tone,
       pressed: u2.pressed,
       ariaLabel: u2.label,
-      title: [
-        u2.name,
-        ...u2.groups
-      ].join(" \xB7 "),
       blocked: u2.blocked,
+      mark: u2.mark,
       onClick: () => {
         if (clickUnit(props, u2, addTo)) setShownNow(u2.id);
       },
@@ -99055,24 +98983,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onOpen: props.onOpen,
           onClose: q2 || addTo ? void 0 : props.onClose,
           sig: looks.map((u2) => u2.key).join(),
-          className: cx(styles$s.imageBody, inline ? styles$s.imageBodyInline : styles$s.tiles),
+          className: cx(styles$x.imageBody, inline ? styles$x.imageBodyInline : styles$x.tiles),
           children: [
             q2 && looks.length === 0 ? jsxRuntimeExports.jsx("div", {
               "data-aux": "",
-              className: styles$s.noMatch,
-              children: "No match"
+              className: styles$x.noMatch,
+              children: "No matches."
             }) : null,
-            looks.map((u2) => chip(u2, cx(u2.unused && styles$s.unused)))
+            looks.map((u2) => chip(u2, cx(u2.unused && styles$x.unused)))
           ]
         }),
         own2.length > 0 ? jsxRuntimeExports.jsx("div", {
           ref: linesRef,
-          className: cx(styles$s.chLines, styles$s.imageLines),
+          className: cx(styles$x.chLines, styles$x.imageLines),
           children: own2.map((u2) => {
             const editing = editorChip(state, u2.id);
             return editing ? jsxRuntimeExports.jsx(InlineEditor, {
               chip: editing,
-              className: styles$s.chLine,
+              className: styles$x.chLine,
               label: chip(u2),
               actions: jsxRuntimeExports.jsx(EditorActions, {
                 chip: editing,
@@ -99198,7 +99126,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const canRedo = useCanDocumentRedo();
     return jsxRuntimeExports.jsxs("fieldset", {
       className: styles$q.clusterFieldset,
-      "aria-label": "Document undo and redo",
+      "aria-label": "Undo and redo",
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: () => documentUndo(),
@@ -99296,7 +99224,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 close();
                 onReturnToLibrary();
               },
-              children: "Return to Library"
+              children: "Back to library"
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
@@ -99309,7 +99237,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 if (!waypointsOk) return;
                 setExportChoice((v2) => !v2);
               },
-              children: "Export Story"
+              children: "Export story"
             }),
             exportChoice2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
               children: [
@@ -99322,7 +99250,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     close();
                     onExport();
                   },
-                  children: "Full Export"
+                  children: "Full export"
                 }),
                 jsxRuntimeExports.jsx("button", {
                   type: "button",
@@ -99333,7 +99261,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     close();
                     downloadStoryJsonExport(useDocumentStore.getState().toDocumentData());
                   },
-                  children: "Save Config JSON"
+                  children: "Save config JSON"
                 })
               ]
             }) : null
@@ -99446,7 +99374,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               className: `${minervaTheme.field} ${styles$n.titleInput}`,
               type: "text",
               value: draftTitle,
-              placeholder: "Untitled story",
+              placeholder: UNTITLED_STORY,
               "aria-label": "Story title",
               onChange: (e2) => setDraftTitle(e2.target.value),
               onBlur: (e2) => {
@@ -99476,7 +99404,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               },
               children: titleText.trim() ? titleText : jsxRuntimeExports.jsx("span", {
                 className: styles$n.titlePlaceholder,
-                children: "Untitled story"
+                children: UNTITLED_STORY
               })
             })
           ]
@@ -99485,8 +99413,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           className: styles$n.play,
           onClick: onEnterPlaybackPreview,
           disabled: playbackPreviewDisabled,
-          title: playbackPreviewDisabled ? "Add a waypoint to preview" : "Preview playback",
-          "aria-label": playbackPreviewDisabled ? "Add a waypoint to preview" : "Preview playback",
+          title: "Preview story",
+          "aria-label": "Preview story",
           children: jsxRuntimeExports.jsx(SvgPlay, {
             "aria-hidden": true
           })
@@ -99872,17 +99800,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
     return Constructor;
   }
-  function _defineProperty(obj, key2, value2) {
+  function _defineProperty(obj, key2, value) {
     key2 = _toPropertyKey(key2);
     if (key2 in obj) {
       Object.defineProperty(obj, key2, {
-        value: value2,
+        value,
         enumerable: true,
         configurable: true,
         writable: true
       });
     } else {
-      obj[key2] = value2;
+      obj[key2] = value;
     }
     return obj;
   }
@@ -100205,14 +100133,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     s2.pending_buf[s2.pending++] = w2 & 255;
     s2.pending_buf[s2.pending++] = w2 >>> 8 & 255;
   };
-  const send_bits = (s2, value2, length2) => {
+  const send_bits = (s2, value, length2) => {
     if (s2.bi_valid > Buf_size - length2) {
-      s2.bi_buf |= value2 << s2.bi_valid & 65535;
+      s2.bi_buf |= value << s2.bi_valid & 65535;
       put_short(s2, s2.bi_buf);
-      s2.bi_buf = value2 >> Buf_size - s2.bi_valid;
+      s2.bi_buf = value >> Buf_size - s2.bi_valid;
       s2.bi_valid += length2 - Buf_size;
     } else {
-      s2.bi_buf |= value2 << s2.bi_valid & 65535;
+      s2.bi_buf |= value << s2.bi_valid & 65535;
       s2.bi_valid += length2;
     }
   };
@@ -104203,16 +104131,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeUint8",
-        value: function writeUint8(value2) {
+        value: function writeUint8(value) {
           this.checkSize(1);
-          this.view.setUint8(this.offset, toInt(value2));
+          this.view.setUint8(this.offset, toInt(value));
           return this.increment(1);
         }
       },
       {
         key: "writeUint8Repeat",
-        value: function writeUint8Repeat(value2, count2) {
-          var v2 = toInt(value2);
+        value: function writeUint8Repeat(value, count2) {
+          var v2 = toInt(value);
           this.checkSize(count2);
           for (var i2 = 0; i2 < count2; i2++) {
             this.view.setUint8(this.offset + i2, v2);
@@ -104222,26 +104150,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeInt8",
-        value: function writeInt8(value2) {
+        value: function writeInt8(value) {
           this.checkSize(1);
-          this.view.setInt8(this.offset, toInt(value2));
+          this.view.setInt8(this.offset, toInt(value));
           return this.increment(1);
         }
       },
       {
         key: "writeUint16",
-        value: function writeUint16(value2) {
+        value: function writeUint16(value) {
           this.checkSize(2);
-          this.view.setUint16(this.offset, toInt(value2), this.isLittleEndian);
+          this.view.setUint16(this.offset, toInt(value), this.isLittleEndian);
           return this.increment(2);
         }
       },
       {
         key: "writeTwoUint16s",
-        value: function writeTwoUint16s(value2) {
+        value: function writeTwoUint16s(value) {
           this.checkSize(4);
-          var first = value2 >> 16;
-          var second = value2 & 65535;
+          var first = value >> 16;
+          var second = value & 65535;
           this.view.setUint16(this.offset, toInt(first), this.isLittleEndian);
           this.view.setUint16(this.offset + 2, toInt(second), this.isLittleEndian);
           return this.increment(4);
@@ -104249,48 +104177,48 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeInt16",
-        value: function writeInt16(value2) {
+        value: function writeInt16(value) {
           this.checkSize(2);
-          this.view.setInt16(this.offset, toInt(value2), this.isLittleEndian);
+          this.view.setInt16(this.offset, toInt(value), this.isLittleEndian);
           return this.increment(2);
         }
       },
       {
         key: "writeUint32",
-        value: function writeUint32(value2) {
+        value: function writeUint32(value) {
           this.checkSize(4);
-          this.view.setUint32(this.offset, toInt(value2), this.isLittleEndian);
+          this.view.setUint32(this.offset, toInt(value), this.isLittleEndian);
           return this.increment(4);
         }
       },
       {
         key: "writeInt32",
-        value: function writeInt32(value2) {
+        value: function writeInt32(value) {
           this.checkSize(4);
-          this.view.setInt32(this.offset, toInt(value2), this.isLittleEndian);
+          this.view.setInt32(this.offset, toInt(value), this.isLittleEndian);
           return this.increment(4);
         }
       },
       {
         key: "writeFloat",
-        value: function writeFloat(value2) {
+        value: function writeFloat(value) {
           this.checkSize(4);
-          this.view.setFloat32(this.offset, toFloat(value2), this.isLittleEndian);
+          this.view.setFloat32(this.offset, toFloat(value), this.isLittleEndian);
           return this.increment(4);
         }
       },
       {
         key: "writeDouble",
-        value: function writeDouble(value2) {
+        value: function writeDouble(value) {
           this.checkSize(8);
-          this.view.setFloat64(this.offset, toFloat(value2), this.isLittleEndian);
+          this.view.setFloat64(this.offset, toFloat(value), this.isLittleEndian);
           return this.increment(8);
         }
       },
       {
         key: "writeUTF8String",
-        value: function writeUTF8String(value2) {
-          var encodedString = this.encoder.encode(value2);
+        value: function writeUTF8String(value) {
+          var encodedString = this.encoder.encode(value);
           this.checkSize(encodedString.byteLength);
           new Uint8Array(this.buffer).set(encodedString, this.offset);
           return this.increment(encodedString.byteLength);
@@ -104298,13 +104226,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeAsciiString",
-        value: function writeAsciiString(value2) {
-          value2 = value2 || "";
-          var len2 = value2.length;
+        value: function writeAsciiString(value) {
+          value = value || "";
+          var len2 = value.length;
           this.checkSize(len2);
           var startOffset = this.offset;
           for (var i2 = 0; i2 < len2; i2++) {
-            var charcode = value2.charCodeAt(i2);
+            var charcode = value.charCodeAt(i2);
             this.view.setUint8(startOffset + i2, charcode);
           }
           return this.increment(len2);
@@ -104588,74 +104516,74 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeUint8",
-        value: function writeUint8(value2) {
-          throw new Error(value2, "writeUint8 not implemented");
+        value: function writeUint8(value) {
+          throw new Error(value, "writeUint8 not implemented");
         }
       },
       {
         key: "writeUint8Repeat",
-        value: function writeUint8Repeat(value2, count2) {
-          throw new Error("writeUint8Repeat not implemented (value: ".concat(value2, ", count: ").concat(count2, ")"));
+        value: function writeUint8Repeat(value, count2) {
+          throw new Error("writeUint8Repeat not implemented (value: ".concat(value, ", count: ").concat(count2, ")"));
         }
       },
       {
         key: "writeInt8",
-        value: function writeInt8(value2) {
-          throw new Error(value2, "writeInt8 not implemented");
+        value: function writeInt8(value) {
+          throw new Error(value, "writeInt8 not implemented");
         }
       },
       {
         key: "writeUint16",
-        value: function writeUint16(value2) {
-          throw new Error(value2, "writeUint16 not implemented");
+        value: function writeUint16(value) {
+          throw new Error(value, "writeUint16 not implemented");
         }
       },
       {
         key: "writeTwoUint16s",
-        value: function writeTwoUint16s(value2) {
-          throw new Error(value2, "writeTwoUint16s not implemented");
+        value: function writeTwoUint16s(value) {
+          throw new Error(value, "writeTwoUint16s not implemented");
         }
       },
       {
         key: "writeInt16",
-        value: function writeInt16(value2) {
-          throw new Error(value2, "writeInt16 not implemented");
+        value: function writeInt16(value) {
+          throw new Error(value, "writeInt16 not implemented");
         }
       },
       {
         key: "writeUint32",
-        value: function writeUint32(value2) {
-          throw new Error(value2, "writeUint32 not implemented");
+        value: function writeUint32(value) {
+          throw new Error(value, "writeUint32 not implemented");
         }
       },
       {
         key: "writeInt32",
-        value: function writeInt32(value2) {
-          throw new Error(value2, "writeInt32 not implemented");
+        value: function writeInt32(value) {
+          throw new Error(value, "writeInt32 not implemented");
         }
       },
       {
         key: "writeFloat",
-        value: function writeFloat(value2) {
-          throw new Error(value2, "writeFloat not implemented");
+        value: function writeFloat(value) {
+          throw new Error(value, "writeFloat not implemented");
         }
       },
       {
         key: "writeDouble",
-        value: function writeDouble(value2) {
-          throw new Error(value2, "writeDouble not implemented");
+        value: function writeDouble(value) {
+          throw new Error(value, "writeDouble not implemented");
         }
       },
       {
         key: "writeAsciiString",
-        value: function writeAsciiString(value2) {
-          throw new Error(value2, "writeAsciiString not implemented");
+        value: function writeAsciiString(value) {
+          throw new Error(value, "writeAsciiString not implemented");
         }
       },
       {
         key: "writeUTF8String",
-        value: function writeUTF8String(value2) {
-          throw new Error(value2, "writeUTF8String not implemented");
+        value: function writeUTF8String(value) {
+          throw new Error(value, "writeUTF8String not implemented");
         }
       },
       {
@@ -160740,13 +160668,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (prop in target) return target[prop];
       return target[0][prop];
     },
-    set: function set2(obj, prop, value2) {
+    set: function set2(obj, prop, value) {
       if (typeof prop === "number") {
-        obj[prop] = value2;
+        obj[prop] = value;
       } else if (prop in obj) {
-        obj[prop] = value2;
+        obj[prop] = value;
       } else {
-        obj[0][prop] = value2;
+        obj[0][prop] = value;
       }
       return true;
     }
@@ -160929,10 +160857,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       {
         key: "denaturalizeValue",
         value: function denaturalizeValue(naturalValue) {
-          var value2 = naturalValue;
-          if (!Array.isArray(value2)) {
-            value2 = [
-              value2
+          var value = naturalValue;
+          if (!Array.isArray(value)) {
+            value = [
+              value
             ];
           } else {
             var thereIsUndefinedValues = naturalValue.some(function(item2) {
@@ -160942,10 +160870,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               throw new Error("There are undefined values at the array naturalValue in DicomMetaDictionary.denaturalizeValue");
             }
           }
-          value2 = value2.map(function(entry) {
+          value = value.map(function(entry) {
             return entry.constructor.name == "Number" ? String(entry) : entry;
           });
-          return value2;
+          return value;
         }
       },
       {
@@ -160985,16 +160913,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   dataItem.Value = unnaturalValues;
                 }
                 if (!_vr.isBinary() && _vr.maxLength) {
-                  dataItem.Value = dataItem.Value.map(function(value2) {
+                  dataItem.Value = dataItem.Value.map(function(value) {
                     var maxLength = _vr.maxLength;
                     if (_vr.rangeMatchingMaxLength) {
                       maxLength = _vr.rangeMatchingMaxLength;
                     }
-                    if (value2.length > maxLength) {
-                      log$2.warn("Truncating value ".concat(value2, " of ").concat(naturalName, " because it is longer than ").concat(maxLength));
-                      return value2.slice(0, maxLength);
+                    if (value.length > maxLength) {
+                      log$2.warn("Truncating value ".concat(value, " of ").concat(naturalName, " because it is longer than ").concat(maxLength));
+                      return value.slice(0, maxLength);
                     } else {
-                      return value2;
+                      return value;
                     }
                   });
                 }
@@ -161117,13 +161045,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   DicomMetaDictionary.dictionary = dictionary;
   DicomMetaDictionary._generateNameMap();
   DicomMetaDictionary._generateUIDMap();
-  function pnStringToObject(value2) {
+  function pnStringToObject(value) {
     var multiple = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : true;
-    if (value2 == void 0) {
+    if (value == void 0) {
       return multiple ? [] : void 0;
     }
-    if (typeof value2 === "string" || value2 instanceof String) {
-      var values = value2.split(String.fromCharCode(VM_DELIMITER)).filter(Boolean);
+    if (typeof value === "string" || value instanceof String) {
+      var values = value.split(String.fromCharCode(VM_DELIMITER)).filter(Boolean);
       var pnObj = values.map(function(v2) {
         var components = v2.split(String.fromCharCode(PN_COMPONENT_DELIMITER));
         return _objectSpread2(_objectSpread2(_objectSpread2({}, components[0] ? {
@@ -161136,25 +161064,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
       return multiple ? pnObj : pnObj[0];
     } else {
-      if (!Array.isArray(value2) && multiple) {
+      if (!Array.isArray(value) && multiple) {
         return [
-          Object.assign({}, value2)
+          Object.assign({}, value)
         ];
       }
-      return value2;
+      return value;
     }
   }
-  function pnObjectToString(value2) {
-    if (typeof value2 === "string" || value2 instanceof String) {
-      return value2;
+  function pnObjectToString(value) {
+    if (typeof value === "string" || value instanceof String) {
+      return value;
     }
     var pnDelim = String.fromCharCode(PN_COMPONENT_DELIMITER);
-    if (!Array.isArray(value2)) {
-      value2 = [
-        value2
+    if (!Array.isArray(value)) {
+      value = [
+        value
       ];
     }
-    return value2.filter(Boolean).map(function(v2) {
+    return value.filter(Boolean).map(function(v2) {
       var _v$Alphabetic, _v$Ideographic, _v$Phonetic;
       if (v2 === void 0 || typeof v2 === "string" || v2 instanceof String) {
         return v2;
@@ -161172,7 +161100,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         value: true
       });
       Object.defineProperty(_value, "toJSON", {
-        value: function value2() {
+        value: function value() {
           if (Array.isArray(this)) {
             return this.filter(Boolean).map(function(x2) {
               return pnStringToObject(x2, false);
@@ -161183,7 +161111,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       });
       Object.defineProperty(_value, "toString", {
-        value: function value2() {
+        value: function value() {
           return pnObjectToString(_value);
         }
       });
@@ -161196,7 +161124,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     pnAddValueAccessors
   };
   var tagProxyHandler = {
-    set: function set2(target, prop, value2) {
+    set: function set2(target, prop, value) {
       var vrType;
       if ([
         "values",
@@ -161206,10 +161134,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       } else if (prop in DicomMetaDictionary.nameMap && ValueRepresentation.hasValueAccessors(DicomMetaDictionary.nameMap[prop].vr)) {
         vrType = ValueRepresentation.createByTypeString(DicomMetaDictionary.nameMap[prop].vr);
       } else {
-        target[prop] = value2;
+        target[prop] = value;
         return true;
       }
-      target[prop] = vrType.addValueAccessors(value2);
+      target[prop] = vrType.addValueAccessors(value);
       return true;
     }
   };
@@ -161286,8 +161214,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "addValueAccessors",
-        value: function addValueAccessors(value2) {
-          return value2;
+        value: function addValueAccessors(value) {
+          return value;
         }
       },
       {
@@ -161323,20 +161251,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             if (this.maxLength != length2) log$2.error("Invalid length for fixed length tag, vr " + this.type + ", length " + this.maxLength + " != " + length2);
           }
           var rawValue = this.readBytes(stream, length2, syntax);
-          var value2 = this.applyFormatting(rawValue);
+          var value = this.applyFormatting(rawValue);
           if (!this.storeRaw() && !readOptions.forceStoreRaw) {
             rawValue = void 0;
           }
           return {
             rawValue,
-            value: value2
+            value
           };
         }
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return value2;
+        value: function applyFormatting(value) {
+          return value;
         }
       },
       {
@@ -161405,13 +161333,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, lengths) {
+        value: function writeBytes(stream, value, lengths) {
           var writeOptions = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : {
             allowInvalidVRLength: false
           };
           var allowInvalidVRLength = writeOptions.allowInvalidVRLength;
-          var valid2 = true, valarr = Array.isArray(value2) ? value2 : [
-            value2
+          var valid2 = true, valarr = Array.isArray(value) ? value : [
+            value
           ], total = 0;
           for (var i2 = 0; i2 < valarr.length; i2++) {
             var checkValue = valarr[i2], checklen = lengths[i2], isString = false, displaylen = checklen;
@@ -161525,9 +161453,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          var written = _get(_getPrototypeOf(AsciiStringRepresentation2.prototype), "write", this).call(this, stream, "AsciiString", value2);
-          return _get(_getPrototypeOf(AsciiStringRepresentation2.prototype), "writeBytes", this).call(this, stream, value2, written, writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          var written = _get(_getPrototypeOf(AsciiStringRepresentation2.prototype), "write", this).call(this, stream, "AsciiString", value);
+          return _get(_getPrototypeOf(AsciiStringRepresentation2.prototype), "writeBytes", this).call(this, stream, value, written, writeOptions);
         }
       }
     ]);
@@ -161550,9 +161478,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          var written = _get(_getPrototypeOf(EncodedStringRepresentation2.prototype), "write", this).call(this, stream, "UTF8String", value2);
-          return _get(_getPrototypeOf(EncodedStringRepresentation2.prototype), "writeBytes", this).call(this, stream, value2, written, writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          var written = _get(_getPrototypeOf(EncodedStringRepresentation2.prototype), "write", this).call(this, stream, "UTF8String", value);
+          return _get(_getPrototypeOf(EncodedStringRepresentation2.prototype), "writeBytes", this).call(this, stream, value, written, writeOptions);
         }
       }
     ]);
@@ -161572,29 +161500,29 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     _createClass(BinaryRepresentation2, [
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, syntax, isEncapsulated) {
+        value: function writeBytes(stream, value, syntax, isEncapsulated) {
           var writeOptions = arguments.length > 4 && arguments[4] !== void 0 ? arguments[4] : {};
           var i2;
           var binaryStream;
           var _writeOptions$fragmen = writeOptions.fragmentMultiframe, fragmentMultiframe = _writeOptions$fragmen === void 0 ? true : _writeOptions$fragmen;
-          value2 = value2 === null || value2 === void 0 ? [] : value2;
+          value = value === null || value === void 0 ? [] : value;
           if (isEncapsulated) {
-            var fragmentSize = 1024 * 20, frames = value2.length, startOffset = [];
+            var fragmentSize = 1024 * 20, frames = value.length, startOffset = [];
             var bufferLength = 0;
             for (i2 = 0; i2 < frames; i2++) {
-              var needsPadding = Boolean(value2[i2].byteLength & 1);
-              bufferLength += value2[i2].byteLength + (needsPadding ? 1 : 0);
+              var needsPadding = Boolean(value[i2].byteLength & 1);
+              bufferLength += value[i2].byteLength + (needsPadding ? 1 : 0);
               var _fragmentsLength = 1;
               if (fragmentMultiframe) {
-                _fragmentsLength = Math.ceil(value2[i2].byteLength / fragmentSize);
+                _fragmentsLength = Math.ceil(value[i2].byteLength / fragmentSize);
               }
               bufferLength += _fragmentsLength * 8;
             }
             binaryStream = new WriteBufferStream(bufferLength, stream.isLittleEndian);
             for (i2 = 0; i2 < frames; i2++) {
-              var _needsPadding = Boolean(value2[i2].byteLength & 1);
+              var _needsPadding = Boolean(value[i2].byteLength & 1);
               startOffset.push(binaryStream.size);
-              var frameBuffer = value2[i2], frameStream = new ReadBufferStream(frameBuffer);
+              var frameBuffer = value[i2], frameStream = new ReadBufferStream(frameBuffer);
               var fragmentsLength = 1;
               if (fragmentMultiframe) {
                 fragmentsLength = Math.ceil(frameStream.size / fragmentSize);
@@ -161632,7 +161560,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             stream.writeUint32(0);
             return 4294967295;
           } else {
-            var binaryData = value2[0];
+            var binaryData = value[0];
             binaryStream = new ReadBufferStream(binaryData);
             stream.concat(binaryStream);
             return _get(_getPrototypeOf(BinaryRepresentation2.prototype), "writeBytes", this).call(this, stream, binaryData, [
@@ -161759,8 +161687,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return value2.trim();
+        value: function applyFormatting(value) {
+          return value.trim();
         }
       }
     ]);
@@ -161788,16 +161716,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
+        value: function applyFormatting(value) {
           var trim2 = function trim3(str2) {
             return str2.trim();
           };
-          if (Array.isArray(value2)) {
-            return value2.map(function(str2) {
+          if (Array.isArray(value)) {
+            return value.map(function(str2) {
               return trim2(str2);
             });
           }
-          return trim2(value2);
+          return trim2(value);
         }
       }
     ]);
@@ -161842,8 +161770,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(AttributeTag2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(AttributeTag2.prototype), "write", this).call(this, stream, "TwoUint16s", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(AttributeTag2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(AttributeTag2.prototype), "write", this).call(this, stream, "TwoUint16s", value), writeOptions);
         }
       }
     ]);
@@ -161851,12 +161779,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }(ValueRepresentation);
   var DateValue = function(_AsciiStringRepresent4) {
     _inherits(DateValue2, _AsciiStringRepresent4);
-    function DateValue2(value2) {
+    function DateValue2(value) {
       var _this6;
       _classCallCheck(this, DateValue2);
       _this6 = _callSuper(this, DateValue2, [
         "DA",
-        value2
+        value
       ]);
       _this6.maxLength = 8;
       _this6.rangeMatchingMaxLength = 18;
@@ -161867,10 +161795,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     _createClass(DateValue2, [
       {
         key: "checkLength",
-        value: function checkLength(value2) {
-          if (typeof value2 === "string" || value2 instanceof String) {
-            var isRangeQuery = value2.includes("-");
-            return value2.length <= (isRangeQuery ? this.rangeMatchingMaxLength : this.maxLength);
+        value: function checkLength(value) {
+          if (typeof value === "string" || value instanceof String) {
+            var isRangeQuery = value.includes("-");
+            return value.length <= (isRangeQuery ? this.rangeMatchingMaxLength : this.maxLength);
           }
           return true;
         }
@@ -161911,35 +161839,35 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     _createClass(DecimalString2, [
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
+        value: function applyFormatting(value) {
           var formatNumber2 = function formatNumber3(numberStr) {
             var returnVal = numberStr.trim().replace(/[^0-9.\\\-+e]/gi, "");
             return returnVal === "" ? null : Number(returnVal);
           };
-          if (Array.isArray(value2)) {
-            return value2.map(formatNumber2);
+          if (Array.isArray(value)) {
+            return value.map(formatNumber2);
           }
-          return formatNumber2(value2);
+          return formatNumber2(value);
         }
       },
       {
         key: "convertToString",
-        value: function convertToString(value2) {
-          if (value2 === null) return "";
-          if (typeof value2 === "string") return value2;
-          var str2 = String(value2);
+        value: function convertToString(value) {
+          if (value === null) return "";
+          if (typeof value === "string") return value;
+          var str2 = String(value);
           if (str2.length > this.maxLength) {
-            var sign_chars = value2 < 0 ? 1 : 0;
-            var logval = Math.log10(Math.abs(value2));
+            var sign_chars = value < 0 ? 1 : 0;
+            var logval = Math.log10(Math.abs(value));
             var use_scientific = logval < -4 || logval >= 14 - sign_chars;
             if (use_scientific) {
-              var trunc_str = value2.toExponential(16 - sign_chars);
+              var trunc_str = value.toExponential(16 - sign_chars);
               if (trunc_str.length <= 16) return trunc_str;
-              return value2.toExponential(16 - (trunc_str.length - 16) - sign_chars);
+              return value.toExponential(16 - (trunc_str.length - 16) - sign_chars);
             } else {
-              var _trunc_str = value2.toFixed(16 - sign_chars);
+              var _trunc_str = value.toFixed(16 - sign_chars);
               if (_trunc_str.length <= 16) return _trunc_str;
-              return value2.toFixed(16 - sign_chars - (_trunc_str.length - 16));
+              return value.toFixed(16 - sign_chars - (_trunc_str.length - 16));
             }
           }
           return str2;
@@ -161947,12 +161875,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
+        value: function writeBytes(stream, value, writeOptions) {
           var _this8 = this;
-          var val = Array.isArray(value2) ? value2.map(function(ds) {
+          var val = Array.isArray(value) ? value.map(function(ds) {
             return _this8.convertToString(ds);
           }) : [
-            this.convertToString(value2)
+            this.convertToString(value)
           ];
           return _get(_getPrototypeOf(DecimalString2.prototype), "writeBytes", this).call(this, stream, val, writeOptions);
         }
@@ -161976,10 +161904,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     _createClass(DateTime2, [
       {
         key: "checkLength",
-        value: function checkLength(value2) {
-          if (typeof value2 === "string" || value2 instanceof String) {
-            var isRangeQuery = value2.includes("-");
-            return value2.length <= (isRangeQuery ? this.rangeMatchingMaxLength : this.maxLength);
+        value: function checkLength(value) {
+          if (typeof value === "string" || value instanceof String) {
+            var isRangeQuery = value.includes("-");
+            return value.length <= (isRangeQuery ? this.rangeMatchingMaxLength : this.maxLength);
           }
           return true;
         }
@@ -162010,14 +161938,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return Number(value2);
+        value: function applyFormatting(value) {
+          return Number(value);
         }
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(FloatingPointSingle2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(FloatingPointSingle2.prototype), "write", this).call(this, stream, "Float", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(FloatingPointSingle2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(FloatingPointSingle2.prototype), "write", this).call(this, stream, "Float", value), writeOptions);
         }
       }
     ]);
@@ -162046,14 +161974,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return Number(value2);
+        value: function applyFormatting(value) {
+          return Number(value);
         }
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(FloatingPointDouble2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(FloatingPointDouble2.prototype), "write", this).call(this, stream, "Double", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(FloatingPointDouble2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(FloatingPointDouble2.prototype), "write", this).call(this, stream, "Double", value), writeOptions);
         }
       }
     ]);
@@ -162074,32 +162002,32 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     _createClass(IntegerString2, [
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
+        value: function applyFormatting(value) {
           var formatNumber2 = function formatNumber3(numberStr) {
             var returnVal = numberStr.trim().replace(/[^0-9.\\\-+e]/gi, "");
             return returnVal === "" ? null : Number(returnVal);
           };
-          if (Array.isArray(value2)) {
-            return value2.map(formatNumber2);
+          if (Array.isArray(value)) {
+            return value.map(formatNumber2);
           }
-          return formatNumber2(value2);
+          return formatNumber2(value);
         }
       },
       {
         key: "convertToString",
-        value: function convertToString(value2) {
-          if (typeof value2 === "string") return value2;
-          return value2 === null ? "" : String(value2);
+        value: function convertToString(value) {
+          if (typeof value === "string") return value;
+          return value === null ? "" : String(value);
         }
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
+        value: function writeBytes(stream, value, writeOptions) {
           var _this13 = this;
-          var val = Array.isArray(value2) ? value2.map(function(is2) {
+          var val = Array.isArray(value) ? value.map(function(is2) {
             return _this13.convertToString(is2);
           }) : [
-            this.convertToString(value2)
+            this.convertToString(value)
           ];
           return _get(_getPrototypeOf(IntegerString2.prototype), "writeBytes", this).call(this, stream, val, writeOptions);
         }
@@ -162128,8 +162056,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return value2.trim();
+        value: function applyFormatting(value) {
+          return value.trim();
         }
       }
     ]);
@@ -162156,8 +162084,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return rtrim(value2);
+        value: function applyFormatting(value) {
+          return rtrim(value);
         }
       }
     ]);
@@ -162178,30 +162106,30 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     _createClass(PersonName2, [
       {
         key: "addValueAccessors",
-        value: function addValueAccessors(value2) {
-          if (typeof value2 === "string") {
-            value2 = new String(value2);
+        value: function addValueAccessors(value) {
+          if (typeof value === "string") {
+            value = new String(value);
           }
-          if (value2 != void 0) {
-            if (_typeof(value2) === "object") {
-              return dicomJson.pnAddValueAccessors(value2);
+          if (value != void 0) {
+            if (_typeof(value) === "object") {
+              return dicomJson.pnAddValueAccessors(value);
             } else {
               throw new Error("Cannot add accessors to non-string primitives");
             }
           }
-          return value2;
+          return value;
         }
       },
       {
         key: "checkLength",
-        value: function checkLength(value2) {
-          if (Array.isArray(value2)) {
-            var _iterator = _createForOfIteratorHelper(value2), _step;
+        value: function checkLength(value) {
+          if (Array.isArray(value)) {
+            var _iterator = _createForOfIteratorHelper(value), _step;
             try {
               for (_iterator.s(); !(_step = _iterator.n()).done; ) {
                 var pnValue = _step.value;
                 var components = Object.keys(pnValue).forEach(function(key2) {
-                  return value2[key2];
+                  return value[key2];
                 });
                 if (!PersonName2.checkComponentLengths(components)) return false;
               }
@@ -162210,8 +162138,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             } finally {
               _iterator.f();
             }
-          } else if (typeof value2 === "string" || value2 instanceof String) {
-            var values = value2.split(String.fromCharCode(VM_DELIMITER));
+          } else if (typeof value === "string" || value instanceof String) {
+            var values = value.split(String.fromCharCode(VM_DELIMITER));
             var _iterator2 = _createForOfIteratorHelper(values), _step2;
             try {
               for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
@@ -162236,22 +162164,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
+        value: function applyFormatting(value) {
           var parsePersonName = function parsePersonName2(valueStr) {
             return dicomJson.pnConvertToJsonObject(valueStr);
           };
-          if (Array.isArray(value2)) {
-            return value2.map(function(valueStr) {
+          if (Array.isArray(value)) {
+            return value.map(function(valueStr) {
               return parsePersonName(valueStr);
             });
           }
-          return parsePersonName(value2);
+          return parsePersonName(value);
         }
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(PersonName2.prototype), "writeBytes", this).call(this, stream, dicomJson.pnObjectToString(value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(PersonName2.prototype), "writeBytes", this).call(this, stream, dicomJson.pnObjectToString(value), writeOptions);
         }
       }
     ], [
@@ -162289,8 +162217,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return value2.trim();
+        value: function applyFormatting(value) {
+          return value.trim();
         }
       }
     ]);
@@ -162319,8 +162247,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(SignedLong2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(SignedLong2.prototype), "write", this).call(this, stream, "Int32", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(SignedLong2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(SignedLong2.prototype), "write", this).call(this, stream, "Int32", value), writeOptions);
         }
       }
     ]);
@@ -162416,11 +162344,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, syntax, writeOptions) {
+        value: function writeBytes(stream, value, syntax, writeOptions) {
           var written = 0;
-          if (value2) {
-            for (var i2 = 0; i2 < value2.length; i2++) {
-              var item2 = value2[i2];
+          if (value) {
+            for (var i2 = 0; i2 < value.length; i2++) {
+              var item2 = value[i2];
               _get(_getPrototypeOf(SequenceOfItems2.prototype), "write", this).call(this, stream, "Uint16", 65534);
               _get(_getPrototypeOf(SequenceOfItems2.prototype), "write", this).call(this, stream, "Uint16", 57344);
               _get(_getPrototypeOf(SequenceOfItems2.prototype), "write", this).call(this, stream, "Uint32", 4294967295);
@@ -162435,7 +162363,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           _get(_getPrototypeOf(SequenceOfItems2.prototype), "write", this).call(this, stream, "Uint16", 57565);
           _get(_getPrototypeOf(SequenceOfItems2.prototype), "write", this).call(this, stream, "Uint32", 0);
           written += 8;
-          return _get(_getPrototypeOf(SequenceOfItems2.prototype), "writeBytes", this).call(this, stream, value2, [
+          return _get(_getPrototypeOf(SequenceOfItems2.prototype), "writeBytes", this).call(this, stream, value, [
             written
           ], writeOptions);
         }
@@ -162467,8 +162395,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(SignedShort2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(SignedShort2.prototype), "write", this).call(this, stream, "Int16", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(SignedShort2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(SignedShort2.prototype), "write", this).call(this, stream, "Int16", value), writeOptions);
         }
       }
     ]);
@@ -162495,8 +162423,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return rtrim(value2);
+        value: function applyFormatting(value) {
+          return rtrim(value);
         }
       }
     ]);
@@ -162524,16 +162452,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return rtrim(value2);
+        value: function applyFormatting(value) {
+          return rtrim(value);
         }
       },
       {
         key: "checkLength",
-        value: function checkLength(value2) {
-          if (typeof value2 === "string" || value2 instanceof String) {
-            var isRangeQuery = value2.includes("-");
-            return value2.length <= (isRangeQuery ? this.rangeMatchingMaxLength : this.maxLength);
+        value: function checkLength(value) {
+          if (typeof value === "string" || value instanceof String) {
+            var isRangeQuery = value.includes("-");
+            return value.length <= (isRangeQuery ? this.rangeMatchingMaxLength : this.maxLength);
           }
           return true;
         }
@@ -162563,8 +162491,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return rtrim(value2);
+        value: function applyFormatting(value) {
+          return rtrim(value);
         }
       }
     ]);
@@ -162591,8 +162519,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
-          return rtrim(value2);
+        value: function applyFormatting(value) {
+          return rtrim(value);
         }
       }
     ]);
@@ -162621,8 +162549,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(UnsignedShort2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(UnsignedShort2.prototype), "write", this).call(this, stream, "Uint16", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(UnsignedShort2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(UnsignedShort2.prototype), "write", this).call(this, stream, "Uint16", value), writeOptions);
         }
       }
     ]);
@@ -162651,8 +162579,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "writeBytes",
-        value: function writeBytes(stream, value2, writeOptions) {
-          return _get(_getPrototypeOf(UnsignedLong2.prototype), "writeBytes", this).call(this, stream, value2, _get(_getPrototypeOf(UnsignedLong2.prototype), "write", this).call(this, stream, "Uint32", value2), writeOptions);
+        value: function writeBytes(stream, value, writeOptions) {
+          return _get(_getPrototypeOf(UnsignedLong2.prototype), "writeBytes", this).call(this, stream, value, _get(_getPrototypeOf(UnsignedLong2.prototype), "write", this).call(this, stream, "Uint32", value), writeOptions);
         }
       }
     ]);
@@ -162685,14 +162613,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       {
         key: "applyFormatting",
-        value: function applyFormatting(value2) {
+        value: function applyFormatting(value) {
           var removeInvalidUidChars = function removeInvalidUidChars2(uidStr) {
             return uidStr.replace(/[^0-9.]/g, "");
           };
-          if (Array.isArray(value2)) {
-            return value2.map(removeInvalidUidChars);
+          if (Array.isArray(value)) {
+            return value.map(removeInvalidUidChars);
           }
-          return removeInvalidUidChars(value2);
+          return removeInvalidUidChars(value);
         }
       }
     ]);
@@ -162764,9 +162692,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             var rawValues = [];
             var times = length2 / vr.maxLength, i2 = 0;
             while (i2++ < times) {
-              var _vr$read = vr.read(streamFromBuffer, vr.maxLength, syntax, readOptions), rawValue = _vr$read.rawValue, value2 = _vr$read.value;
+              var _vr$read = vr.read(streamFromBuffer, vr.maxLength, syntax, readOptions), rawValue = _vr$read.rawValue, value = _vr$read.value;
               rawValues.push(rawValue);
-              values.push(value2);
+              values.push(value);
             }
             return {
               rawValue: rawValues,
@@ -162936,9 +162864,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   var DicomMessage$1;
   var Tag = function() {
-    function Tag2(value2) {
+    function Tag2(value) {
       _classCallCheck(this, Tag2);
-      this.value = value2;
+      this.value = value;
     }
     _createClass(Tag2, [
       {
@@ -163394,9 +163322,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           if (vr.isBinary() && length2 > vr.maxLength && !vr.noMultiple) {
             var times = length2 / vr.maxLength, i2 = 0;
             while (i2++ < times) {
-              var _vr$read = vr.read(stream, vr.maxLength, syntax, options), rawValue = _vr$read.rawValue, value2 = _vr$read.value;
+              var _vr$read = vr.read(stream, vr.maxLength, syntax, options), rawValue = _vr$read.rawValue, value = _vr$read.value;
               rawValues.push(rawValue);
-              values.push(value2);
+              values.push(value);
             }
           } else {
             var _ref = vr.read(stream, length2, syntax, options) || {}, _rawValue = _ref.rawValue, _value = _ref.value;
@@ -165896,8 +165824,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       map2.set(pair[0], pair[1]);
       return map2;
     }
-    function addSetEntry(set2, value2) {
-      set2.add(value2);
+    function addSetEntry(set2, value) {
+      set2.add(value);
       return set2;
     }
     function arrayEach(array, iteratee) {
@@ -165933,11 +165861,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     function getValue2(object, key2) {
       return object == null ? void 0 : object[key2];
     }
-    function isHostObject(value2) {
+    function isHostObject(value) {
       var result = false;
-      if (value2 != null && typeof value2.toString != "function") {
+      if (value != null && typeof value.toString != "function") {
         try {
-          result = !!(value2 + "");
+          result = !!(value + "");
         } catch (e2) {
         }
       }
@@ -165945,10 +165873,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     function mapToArray(map2) {
       var index2 = -1, result = Array(map2.size);
-      map2.forEach(function(value2, key2) {
+      map2.forEach(function(value, key2) {
         result[++index2] = [
           key2,
-          value2
+          value
         ];
       });
       return result;
@@ -165960,8 +165888,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     function setToArray(set2) {
       var index2 = -1, result = Array(set2.size);
-      set2.forEach(function(value2) {
-        result[++index2] = value2;
+      set2.forEach(function(value) {
+        result[++index2] = value;
       });
       return result;
     }
@@ -166006,9 +165934,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       var data2 = this.__data__;
       return nativeCreate ? data2[key2] !== void 0 : hasOwnProperty2.call(data2, key2);
     }
-    function hashSet(key2, value2) {
+    function hashSet(key2, value) {
       var data2 = this.__data__;
-      data2[key2] = nativeCreate && value2 === void 0 ? HASH_UNDEFINED : value2;
+      data2[key2] = nativeCreate && value === void 0 ? HASH_UNDEFINED : value;
       return this;
     }
     Hash.prototype.clear = hashClear;
@@ -166047,15 +165975,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     function listCacheHas(key2) {
       return assocIndexOf(this.__data__, key2) > -1;
     }
-    function listCacheSet(key2, value2) {
+    function listCacheSet(key2, value) {
       var data2 = this.__data__, index2 = assocIndexOf(data2, key2);
       if (index2 < 0) {
         data2.push([
           key2,
-          value2
+          value
         ]);
       } else {
-        data2[index2][1] = value2;
+        data2[index2][1] = value;
       }
       return this;
     }
@@ -166088,8 +166016,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     function mapCacheHas(key2) {
       return getMapData(this, key2).has(key2);
     }
-    function mapCacheSet(key2, value2) {
-      getMapData(this, key2).set(key2, value2);
+    function mapCacheSet(key2, value) {
+      getMapData(this, key2).set(key2, value);
       return this;
     }
     MapCache.prototype.clear = mapCacheClear;
@@ -166112,20 +166040,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     function stackHas(key2) {
       return this.__data__.has(key2);
     }
-    function stackSet(key2, value2) {
+    function stackSet(key2, value) {
       var cache2 = this.__data__;
       if (cache2 instanceof ListCache) {
         var pairs = cache2.__data__;
         if (!Map2 || pairs.length < LARGE_ARRAY_SIZE - 1) {
           pairs.push([
             key2,
-            value2
+            value
           ]);
           return this;
         }
         cache2 = this.__data__ = new MapCache(pairs);
       }
-      cache2.set(key2, value2);
+      cache2.set(key2, value);
       return this;
     }
     Stack.prototype.clear = stackClear;
@@ -166133,20 +166061,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     Stack.prototype.get = stackGet;
     Stack.prototype.has = stackHas;
     Stack.prototype.set = stackSet;
-    function arrayLikeKeys(value2, inherited) {
-      var result = isArray2(value2) || isArguments(value2) ? baseTimes(value2.length, String) : [];
+    function arrayLikeKeys(value, inherited) {
+      var result = isArray2(value) || isArguments(value) ? baseTimes(value.length, String) : [];
       var length2 = result.length, skipIndexes = !!length2;
-      for (var key2 in value2) {
-        if (hasOwnProperty2.call(value2, key2) && !(skipIndexes && (key2 == "length" || isIndex2(key2, length2)))) {
+      for (var key2 in value) {
+        if (hasOwnProperty2.call(value, key2) && !(skipIndexes && (key2 == "length" || isIndex2(key2, length2)))) {
           result.push(key2);
         }
       }
       return result;
     }
-    function assignValue(object, key2, value2) {
+    function assignValue(object, key2, value) {
       var objValue = object[key2];
-      if (!(hasOwnProperty2.call(object, key2) && eq(objValue, value2)) || value2 === void 0 && !(key2 in object)) {
-        object[key2] = value2;
+      if (!(hasOwnProperty2.call(object, key2) && eq(objValue, value)) || value === void 0 && !(key2 in object)) {
+        object[key2] = value;
       }
     }
     function assocIndexOf(array, key2) {
@@ -166161,58 +166089,58 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     function baseAssign(object, source2) {
       return object && copyObject(source2, keys2(source2), object);
     }
-    function baseClone(value2, isDeep, isFull, customizer, key2, object, stack2) {
+    function baseClone(value, isDeep, isFull, customizer, key2, object, stack2) {
       var result;
       if (customizer) {
-        result = object ? customizer(value2, key2, object, stack2) : customizer(value2);
+        result = object ? customizer(value, key2, object, stack2) : customizer(value);
       }
       if (result !== void 0) {
         return result;
       }
-      if (!isObject2(value2)) {
-        return value2;
+      if (!isObject2(value)) {
+        return value;
       }
-      var isArr = isArray2(value2);
+      var isArr = isArray2(value);
       if (isArr) {
-        result = initCloneArray(value2);
+        result = initCloneArray(value);
         if (!isDeep) {
-          return copyArray(value2, result);
+          return copyArray(value, result);
         }
       } else {
-        var tag = getTag(value2), isFunc = tag == funcTag || tag == genTag;
-        if (isBuffer2(value2)) {
-          return cloneBuffer(value2, isDeep);
+        var tag = getTag(value), isFunc = tag == funcTag || tag == genTag;
+        if (isBuffer2(value)) {
+          return cloneBuffer(value, isDeep);
         }
         if (tag == objectTag || tag == argsTag || isFunc && !object) {
-          if (isHostObject(value2)) {
-            return object ? value2 : {};
+          if (isHostObject(value)) {
+            return object ? value : {};
           }
-          result = initCloneObject(isFunc ? {} : value2);
+          result = initCloneObject(isFunc ? {} : value);
           if (!isDeep) {
-            return copySymbols(value2, baseAssign(result, value2));
+            return copySymbols(value, baseAssign(result, value));
           }
         } else {
           if (!cloneableTags[tag]) {
-            return object ? value2 : {};
+            return object ? value : {};
           }
-          result = initCloneByTag(value2, tag, baseClone, isDeep);
+          result = initCloneByTag(value, tag, baseClone, isDeep);
         }
       }
       stack2 || (stack2 = new Stack());
-      var stacked = stack2.get(value2);
+      var stacked = stack2.get(value);
       if (stacked) {
         return stacked;
       }
-      stack2.set(value2, result);
+      stack2.set(value, result);
       if (!isArr) {
-        var props = isFull ? getAllKeys(value2) : keys2(value2);
+        var props = isFull ? getAllKeys(value) : keys2(value);
       }
-      arrayEach(props || value2, function(subValue, key3) {
+      arrayEach(props || value, function(subValue, key3) {
         if (props) {
           key3 = subValue;
-          subValue = value2[key3];
+          subValue = value[key3];
         }
-        assignValue(result, key3, baseClone(subValue, isDeep, isFull, customizer, key3, value2, stack2));
+        assignValue(result, key3, baseClone(subValue, isDeep, isFull, customizer, key3, value, stack2));
       });
       return result;
     }
@@ -166223,15 +166151,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       var result = keysFunc(object);
       return isArray2(object) ? result : arrayPush(result, symbolsFunc(object));
     }
-    function baseGetTag(value2) {
-      return objectToString.call(value2);
+    function baseGetTag(value) {
+      return objectToString.call(value);
     }
-    function baseIsNative(value2) {
-      if (!isObject2(value2) || isMasked(value2)) {
+    function baseIsNative(value) {
+      if (!isObject2(value) || isMasked(value)) {
         return false;
       }
-      var pattern = isFunction2(value2) || isHostObject(value2) ? reIsNative : reIsHostCtor;
-      return pattern.test(toSource(value2));
+      var pattern = isFunction2(value) || isHostObject(value) ? reIsNative : reIsHostCtor;
+      return pattern.test(toSource(value));
     }
     function baseKeys(object) {
       if (!isPrototype(object)) {
@@ -166311,14 +166239,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return isKeyable(key2) ? data2[typeof key2 == "string" ? "string" : "hash"] : data2.map;
     }
     function getNative(object, key2) {
-      var value2 = getValue2(object, key2);
-      return baseIsNative(value2) ? value2 : void 0;
+      var value = getValue2(object, key2);
+      return baseIsNative(value) ? value : void 0;
     }
     var getSymbols = nativeGetSymbols ? overArg(nativeGetSymbols, Object) : stubArray;
     var getTag = baseGetTag;
     if (DataView2 && getTag(new DataView2(new ArrayBuffer(1))) != dataViewTag || Map2 && getTag(new Map2()) != mapTag || Promise2 && getTag(Promise2.resolve()) != promiseTag || Set2 && getTag(new Set2()) != setTag || WeakMap2 && getTag(new WeakMap2()) != weakMapTag) {
-      getTag = function(value2) {
-        var result = objectToString.call(value2), Ctor = result == objectTag ? value2.constructor : void 0, ctorString = Ctor ? toSource(Ctor) : void 0;
+      getTag = function(value) {
+        var result = objectToString.call(value), Ctor = result == objectTag ? value.constructor : void 0, ctorString = Ctor ? toSource(Ctor) : void 0;
         if (ctorString) {
           switch (ctorString) {
             case dataViewCtorString:
@@ -166380,20 +166308,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           return cloneSymbol(object);
       }
     }
-    function isIndex2(value2, length2) {
+    function isIndex2(value, length2) {
       length2 = length2 == null ? MAX_SAFE_INTEGER : length2;
-      return !!length2 && (typeof value2 == "number" || reIsUint.test(value2)) && (value2 > -1 && value2 % 1 == 0 && value2 < length2);
+      return !!length2 && (typeof value == "number" || reIsUint.test(value)) && (value > -1 && value % 1 == 0 && value < length2);
     }
-    function isKeyable(value2) {
-      var type = typeof value2;
-      return type == "string" || type == "number" || type == "symbol" || type == "boolean" ? value2 !== "__proto__" : value2 === null;
+    function isKeyable(value) {
+      var type = typeof value;
+      return type == "string" || type == "number" || type == "symbol" || type == "boolean" ? value !== "__proto__" : value === null;
     }
     function isMasked(func) {
       return !!maskSrcKey && maskSrcKey in func;
     }
-    function isPrototype(value2) {
-      var Ctor = value2 && value2.constructor, proto2 = typeof Ctor == "function" && Ctor.prototype || objectProto;
-      return value2 === proto2;
+    function isPrototype(value) {
+      var Ctor = value && value.constructor, proto2 = typeof Ctor == "function" && Ctor.prototype || objectProto;
+      return value === proto2;
     }
     function toSource(func) {
       if (func != null) {
@@ -166408,36 +166336,36 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return "";
     }
-    function cloneDeep(value2) {
-      return baseClone(value2, true, true);
+    function cloneDeep(value) {
+      return baseClone(value, true, true);
     }
-    function eq(value2, other) {
-      return value2 === other || value2 !== value2 && other !== other;
+    function eq(value, other) {
+      return value === other || value !== value && other !== other;
     }
-    function isArguments(value2) {
-      return isArrayLikeObject(value2) && hasOwnProperty2.call(value2, "callee") && (!propertyIsEnumerable.call(value2, "callee") || objectToString.call(value2) == argsTag);
+    function isArguments(value) {
+      return isArrayLikeObject(value) && hasOwnProperty2.call(value, "callee") && (!propertyIsEnumerable.call(value, "callee") || objectToString.call(value) == argsTag);
     }
     var isArray2 = Array.isArray;
-    function isArrayLike(value2) {
-      return value2 != null && isLength(value2.length) && !isFunction2(value2);
+    function isArrayLike(value) {
+      return value != null && isLength(value.length) && !isFunction2(value);
     }
-    function isArrayLikeObject(value2) {
-      return isObjectLike(value2) && isArrayLike(value2);
+    function isArrayLikeObject(value) {
+      return isObjectLike(value) && isArrayLike(value);
     }
     var isBuffer2 = nativeIsBuffer || stubFalse;
-    function isFunction2(value2) {
-      var tag = isObject2(value2) ? objectToString.call(value2) : "";
+    function isFunction2(value) {
+      var tag = isObject2(value) ? objectToString.call(value) : "";
       return tag == funcTag || tag == genTag;
     }
-    function isLength(value2) {
-      return typeof value2 == "number" && value2 > -1 && value2 % 1 == 0 && value2 <= MAX_SAFE_INTEGER;
+    function isLength(value) {
+      return typeof value == "number" && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;
     }
-    function isObject2(value2) {
-      var type = typeof value2;
-      return !!value2 && (type == "object" || type == "function");
+    function isObject2(value) {
+      var type = typeof value;
+      return !!value && (type == "object" || type == "function");
     }
-    function isObjectLike(value2) {
-      return !!value2 && typeof value2 == "object";
+    function isObjectLike(value) {
+      return !!value && typeof value == "object";
     }
     function keys2(object) {
       return isArrayLike(object) ? arrayLikeKeys(object) : baseKeys(object);
@@ -169384,11 +169312,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ];
     }));
   }
-  function dicomStringTag(value2) {
-    if (value2 == null) return "";
-    if (typeof value2 === "string") return value2.trim();
-    if (Array.isArray(value2) && typeof value2[0] === "string") {
-      return value2[0].trim();
+  function dicomStringTag(value) {
+    if (value == null) return "";
+    if (typeof value === "string") return value.trim();
+    if (Array.isArray(value) && typeof value[0] === "string") {
+      return value[0].trim();
     }
     return "";
   }
@@ -170932,11 +170860,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     try {
       root2 = JSON.parse(json2);
     } catch {
-      throw new Error("The file is not valid JSON.");
+      throw new Error("Couldn't read the file as JSON.");
     }
     const list2 = features(root2);
     if (list2.length === 0) {
-      throw new Error("The file has no GeoJSON features.");
+      throw new Error("Couldn't find any GeoJSON features in the file.");
     }
     const rois = [];
     list2.forEach((feature, i2) => {
@@ -171232,13 +171160,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function parseOmeXmlStringToRois(xml2) {
     var _a2;
     if (typeof DOMParser === "undefined") {
-      throw new Error("XML parsing is not available in this environment.");
+      throw new Error("Couldn't parse XML in this browser.");
     }
     const parser2 = new DOMParser();
     const doc = parser2.parseFromString(xml2, "application/xml");
     const perr = doc.getElementsByTagName("parsererror")[0];
     if ((_a2 = perr == null ? void 0 : perr.textContent) == null ? void 0 : _a2.trim()) {
-      throw new Error("The file is not well-formed XML.");
+      throw new Error("Couldn't read the file as XML.");
     }
     const roiEls = collectRoiElements(doc);
     const rois = [];
@@ -171793,7 +171721,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (rois.length === 0) {
       return {
         success: false,
-        error: "No ROIs with drawable shapes were found in the XML.",
+        error: "Couldn't find any drawable ROIs in the XML.",
         shapeCount: 0
       };
     }
@@ -171842,7 +171770,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (rois.length === 0) {
       return {
         success: false,
-        error: "No features with drawable geometry were found in the GeoJSON.",
+        error: "Couldn't find any drawable features in the GeoJSON.",
         shapeCount: 0
       };
     }
@@ -171854,7 +171782,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (storyShapes.length === 0) {
       return {
         success: false,
-        error: `No valid annotations could be built from the ${format}.`,
+        error: `Couldn't build any annotations from the ${format}.`,
         shapeCount: 0
       };
     }
@@ -171862,7 +171790,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (added === 0 || waypointId === null) {
       return {
         success: false,
-        error: "All annotations from this file are already present (duplicate import skipped).",
+        error: "All annotations in this file were already imported.",
         shapeCount: 0
       };
     }
@@ -171872,22 +171800,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       waypointId
     };
   }
-  function BrowseIcon({ title: title7, size = 14 }) {
-    const label2 = title7 ?? "Browse for image";
-    return jsxRuntimeExports.jsxs("svg", {
-      "aria-hidden": title7 ? void 0 : true,
-      width: size,
-      height: size,
+  function BrowseIcon() {
+    return jsxRuntimeExports.jsx("svg", {
+      "aria-hidden": "true",
+      width: 14,
+      height: 14,
       viewBox: "0 0 24 24",
       fill: "currentColor",
-      children: [
-        jsxRuntimeExports.jsx("title", {
-          children: label2
-        }),
-        jsxRuntimeExports.jsx("path", {
-          d: "M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
-        })
-      ]
+      children: jsxRuntimeExports.jsx("path", {
+        d: "M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+      })
     });
   }
   const FORMAT_OPTIONS = [
@@ -171905,9 +171827,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       type: "button",
       "aria-pressed": selected,
       className: [
-        selected ? styles$u.typeChipActive : null,
-        suggested ? styles$u.typeChipSuggested : null,
-        muted ? styles$u.typeChipMuted : null
+        selected ? styles$t.typeChipActive : null,
+        suggested ? styles$t.typeChipSuggested : null,
+        muted ? styles$t.typeChipMuted : null
       ].filter(Boolean).join(" "),
       onClick,
       children: label2
@@ -171951,16 +171873,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return `Image ${index2 + 1}`;
   }
-  const roleBadgeLabel = (role) => {
-    switch (role) {
-      case "segmentation":
-        return "Mask";
-      case "mixed":
-        return "Mixed roles";
-      default:
-        return null;
-    }
-  };
   function resolveImportRole(selected, pathOrName) {
     const leaf = (pathOrName.split(/[\\/]/).pop() ?? pathOrName).toLowerCase();
     if (/(?:^|[^a-z0-9])(?:masks?|labels?|labelmap|segmentation|segs?)(?:[^a-z0-9]|$)/.test(leaf)) {
@@ -171985,6 +171897,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       maxHeight: window.innerHeight - top2 - 8
     };
   }
+  function besidePanel(el2, panelEl) {
+    const at = pointPopupPosition(el2);
+    if (!panelEl) return at;
+    const right = panelEl.getBoundingClientRect().right;
+    return {
+      ...at,
+      left: Math.max(8, right - 328)
+    };
+  }
   const IDLE_STRIP = {
     draft: "",
     dropError: null,
@@ -171994,9 +171915,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const { onAllow, onImportStory, importRevision = 0, imageLoaded = false, loadedSource, fileName = "", lastOmeTiffUrl = null, onImportOme, onImportDicomWeb, needsFileAccess = false, onRequestFileAccess, missingHandleKeys = [], loadedImageIds, onLocateImage, needsStoryRootReconnect = false, onReconnectStoryRoot, onRemoveImage, onReplaceImage, row: row2 = false, disabled: disabled2 = false, renderImageBody, renderImageHeaderExtra, dockAfter, bodyBefore, split = {
       dock: true,
       body: true
-    } } = props;
+    }, picking: picking2 = false, bodyClassName } = props;
     const [pointTarget, setPointTarget] = reactExports.useState(null);
+    const [addAt, setAddAt] = reactExports.useState(null);
+    const toggleAdd = (el2) => {
+      setPointTarget(null);
+      setAddAt(addAt ? null : besidePanel(el2, el2.closest(`.${panel$2.authorPanel}`)));
+      setUrlDraft("");
+      setImportError(null);
+    };
     const togglePoint = (imageId, mode, el2) => {
+      setAddAt(null);
       setPointTarget((pointTarget == null ? void 0 : pointTarget.imageId) === imageId && pointTarget.mode === mode ? null : {
         imageId,
         mode,
@@ -172007,9 +171936,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const images = useDocumentStore((s2) => s2.images);
     const [renamingImageId, setRenamingImageId] = reactExports.useState(null);
-    const renameImage = (imageId, value2, shown) => {
+    const renameImage = (imageId, value, shown) => {
       const doc = useDocumentStore.getState();
-      const label2 = value2.trim();
+      const label2 = value.trim();
       const im = doc.images.find((i2) => i2.id === imageId);
       if (!im || (im.label ?? "") === label2) return;
       if (!im.label && label2 === shown) return;
@@ -172019,25 +171948,33 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       } : i2));
     };
     reactExports.useEffect(() => {
-      if (!pointTarget) return;
-      if (!images.some((im) => im.id === pointTarget.imageId)) {
+      if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
         setPointTarget(null);
         return;
       }
+      if (!pointTarget && !addAt) return;
       const onKey = (e2) => {
-        if (e2.key === "Escape") setPointTarget(null);
+        if (e2.key !== "Escape") return;
+        setPointTarget(null);
+        setAddAt(null);
       };
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
     }, [
       images,
-      pointTarget
+      pointTarget,
+      addAt
     ]);
     const arrangeImageId = useAppStore((s2) => s2.arrangeImageId);
     const setArrangeImageId = useAppStore((s2) => s2.setArrangeImageId);
     const hasImages = images.length > 0 || !!imageLoaded && loadedSource != null;
     const [urlDraft, setUrlDraft] = reactExports.useState("");
     const [pending2, setPending] = reactExports.useState(null);
+    reactExports.useEffect(() => {
+      if (pending2) setAddAt(null);
+    }, [
+      pending2
+    ]);
     const [overlayRole, setOverlayRole] = reactExports.useState("intensity");
     const [overlayFormat, setOverlayFormat] = reactExports.useState("ome-tiff");
     const [detectedRole, setDetectedRole] = reactExports.useState("intensity");
@@ -172349,14 +172286,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (!await findFile({
         handle: handle2
       })) {
-        failDrop("Could not read the selected file.");
+        failDrop("Couldn't read the selected file.");
         return;
       }
       if (kind !== "image") {
         try {
           await importOtherFile(kind, await handle2.getFile());
         } catch (e2) {
-          failDrop(e2 instanceof Error ? e2.message : "Could not read the selected file.");
+          failDrop(e2 instanceof Error ? e2.message : "Couldn't read the selected file.");
         }
         return;
       }
@@ -172421,7 +172358,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       const handle2 = await fileHandleFromDataTransferItem(items[0]);
       if (!handle2) {
-        failDrop("Could not read the dropped file.");
+        failDrop("Couldn't read the dropped file.");
         return;
       }
       await acceptLocalHandle(handle2);
@@ -172511,14 +172448,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const renderImageCard = (im, index2) => {
       var _a2, _b2, _c2, _d, _e, _f, _g2;
       const title7 = imageDisplayLabel(im, index2, labelOpts);
-      const role = roleBadgeLabel(resolveImageContentRole({
-        contentRole: im.contentRole,
-        channels: im.channels ?? []
-      }));
-      const metaParts = [
-        role,
-        formatDims(im.sizeX, im.sizeY, im.sizeC ?? im.channels.length)
-      ].filter(Boolean);
       const localKey = ((_a2 = im.source) == null ? void 0 : _a2.kind) === "local" ? im.source.handleKey : void 0;
       const needsReselect = !!localKey && missingHandleKeys.includes(localKey) && !!onLocateImage;
       const unloaded = !(loadedImageIds == null ? void 0 : loadedImageIds.has(im.id));
@@ -172526,126 +172455,125 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const needsPermission = needsFileAccess && !!onRequestFileAccess && (((_c2 = im.source) == null ? void 0 : _c2.kind) === "local" ? !needsReselect && unloaded : relativeUnloaded);
       const needsLocateFile = !!onLocateImage && relativeUnloaded && !needsPermission;
       const needsStoryDir = needsStoryRootReconnect && !!onReconnectStoryRoot && ((_d = im.source) == null ? void 0 : _d.kind) === "jpeg" && jpegSourceNeedsLocalRoot(im.source.url);
-      const showAccessOverlay = needsReselect || needsLocateFile || needsPermission || needsStoryDir;
-      const fileReference = showAccessOverlay ? sourceFileReference(im) : null;
+      const showAccessRow = needsReselect || needsLocateFile || needsPermission || needsStoryDir;
+      const fileReference = showAccessRow ? sourceFileReference(im) : null;
       const pointing = (pointTarget == null ? void 0 : pointTarget.imageId) === im.id ? pointTarget.mode : null;
-      return jsxRuntimeExports.jsxs("article", {
-        className: `${styles$u.imageCard} ${styles$u.imageCardRow}`,
-        children: [
-          jsxRuntimeExports.jsxs("div", {
-            className: styles$u.imageCardHeader,
-            children: [
-              jsxRuntimeExports.jsx("div", {
-                className: styles$u.imageCardTextCompact,
-                title: [
-                  title7,
-                  ...metaParts,
-                  "Double-click to rename"
-                ].join(" \xB7 "),
-                children: renamingImageId === im.id ? jsxRuntimeExports.jsx("input", {
-                  autoFocus: true,
-                  className: styles$u.imageCardRename,
-                  defaultValue: ((_e = im.label) == null ? void 0 : _e.trim()) || title7,
-                  "aria-label": "Image name",
-                  onFocus: (e2) => e2.currentTarget.select(),
-                  onBlur: (e2) => {
-                    renameImage(im.id, e2.currentTarget.value, title7);
-                    setRenamingImageId(null);
-                  },
-                  onKeyDown: (e2) => {
-                    var _a3;
-                    if (e2.key === "Escape") {
-                      e2.currentTarget.value = ((_a3 = im.label) == null ? void 0 : _a3.trim()) || title7;
+      const removeImage = () => {
+        if (!window.confirm(`Delete \u201C${title7}\u201D? Its channels are also removed from any channel groups.`)) return;
+        void (onRemoveImage == null ? void 0 : onRemoveImage(im.id));
+      };
+      const deleteButton = (className2) => onRemoveImage ? jsxRuntimeExports.jsx(PanelIconButton, {
+        className: className2,
+        title: `Delete ${title7}`,
+        "aria-label": `Delete ${title7}`,
+        onClick: removeImage,
+        children: jsxRuntimeExports.jsx(TrashIcon, {
+          size: 14
+        })
+      }) : null;
+      return jsxRuntimeExports.jsx("article", {
+        className: `${styles$t.imageCard} ${styles$t.imageCardRow}`,
+        children: showAccessRow ? jsxRuntimeExports.jsxs("div", {
+          className: styles$t.fileAccessRow,
+          children: [
+            fileReference ? jsxRuntimeExports.jsx("div", {
+              className: styles$t.fileAccessName,
+              title: fileReference,
+              children: fileReference
+            }) : null,
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              type: "button",
+              className: styles$t.fileAccessAction,
+              active: pointing === "locate",
+              "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
+              onClick: (e2) => {
+                if (needsStoryDir) void (onReconnectStoryRoot == null ? void 0 : onReconnectStoryRoot());
+                else if (needsReselect || needsLocateFile) {
+                  togglePoint(im.id, "locate", e2.currentTarget);
+                } else void (onRequestFileAccess == null ? void 0 : onRequestFileAccess());
+              },
+              children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
+            }),
+            deleteButton(styles$t.fileAccessAction)
+          ]
+        }) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+          children: [
+            jsxRuntimeExports.jsxs("div", {
+              className: styles$t.imageCardHeader,
+              children: [
+                jsxRuntimeExports.jsx("div", {
+                  className: styles$t.imageCardTextCompact,
+                  children: renamingImageId === im.id ? jsxRuntimeExports.jsx("input", {
+                    autoFocus: true,
+                    className: styles$t.imageCardRename,
+                    defaultValue: ((_e = im.label) == null ? void 0 : _e.trim()) || title7,
+                    "aria-label": "Image name",
+                    onFocus: (e2) => e2.currentTarget.select(),
+                    onBlur: (e2) => {
+                      renameImage(im.id, e2.currentTarget.value, title7);
+                      setRenamingImageId(null);
+                    },
+                    onKeyDown: (e2) => {
+                      var _a3;
+                      if (e2.key === "Escape") {
+                        e2.currentTarget.value = ((_a3 = im.label) == null ? void 0 : _a3.trim()) || title7;
+                      }
+                      if (e2.key === "Enter" || e2.key === "Escape") {
+                        e2.currentTarget.blur();
+                      }
                     }
-                    if (e2.key === "Enter" || e2.key === "Escape") {
-                      e2.currentTarget.blur();
-                    }
-                  }
-                }) : jsxRuntimeExports.jsx("span", {
-                  className: styles$u.imageCardTitleCompact,
-                  onDoubleClick: () => setRenamingImageId(im.id),
-                  children: title7
+                  }) : jsxRuntimeExports.jsx(ScrollName, {
+                    name: title7,
+                    className: styles$t.imageCardTitleCompact,
+                    onRename: picking2 ? void 0 : () => setRenamingImageId(im.id)
+                  })
+                }),
+                renderImageHeaderExtra == null ? void 0 : renderImageHeaderExtra(im),
+                picking2 ? null : jsxRuntimeExports.jsxs("div", {
+                  className: styles$t.imageCardActions,
+                  children: [
+                    jsxRuntimeExports.jsx(PanelIconButton, {
+                      title: "Arrange",
+                      "aria-label": `Arrange ${title7}`,
+                      "aria-pressed": arrangeImageId === im.id,
+                      active: arrangeImageId === im.id,
+                      onClick: () => setArrangeImageId(arrangeImageId === im.id ? null : im.id),
+                      children: jsxRuntimeExports.jsx(SvgMove, {
+                        "aria-hidden": true
+                      })
+                    }),
+                    onReplaceImage && ((_f = im.source) == null ? void 0 : _f.kind) !== "jpeg" && ((_g2 = im.source) == null ? void 0 : _g2.kind) !== "dicomWeb" ? jsxRuntimeExports.jsx(PanelIconButton, {
+                      title: "Replace image",
+                      "aria-label": `Replace ${title7}`,
+                      "aria-pressed": pointing === "replace",
+                      active: pointing === "replace",
+                      onClick: (e2) => togglePoint(im.id, "replace", e2.currentTarget),
+                      children: jsxRuntimeExports.jsx(BrowseIcon, {})
+                    }) : null,
+                    deleteButton()
+                  ]
                 })
-              }),
-              renderImageHeaderExtra == null ? void 0 : renderImageHeaderExtra(im),
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$u.imageCardActions,
-                children: [
-                  jsxRuntimeExports.jsx(PanelIconButton, {
-                    title: "Arrange",
-                    "aria-label": `Arrange ${title7}`,
-                    "aria-pressed": arrangeImageId === im.id,
-                    active: arrangeImageId === im.id,
-                    onClick: () => setArrangeImageId(arrangeImageId === im.id ? null : im.id),
-                    children: jsxRuntimeExports.jsx(SvgMove, {
-                      "aria-hidden": true
-                    })
-                  }),
-                  onReplaceImage && ((_f = im.source) == null ? void 0 : _f.kind) !== "jpeg" && ((_g2 = im.source) == null ? void 0 : _g2.kind) !== "dicomWeb" ? jsxRuntimeExports.jsx(PanelIconButton, {
-                    title: `Browse for an image to replace ${title7}`,
-                    "aria-label": `Browse for an image to replace ${title7}`,
-                    "aria-pressed": pointing === "replace",
-                    active: pointing === "replace",
-                    onClick: (e2) => togglePoint(im.id, "replace", e2.currentTarget),
-                    children: jsxRuntimeExports.jsx(BrowseIcon, {
-                      title: "Browse for image",
-                      size: 14
-                    })
-                  }) : null,
-                  onRemoveImage ? jsxRuntimeExports.jsx(PanelIconButton, {
-                    title: `Delete ${title7}`,
-                    "aria-label": `Delete ${title7}`,
-                    onClick: () => void onRemoveImage(im.id),
-                    children: jsxRuntimeExports.jsx(TrashIcon, {
-                      title: "Delete",
-                      size: 14
-                    })
-                  }) : null
-                ]
-              })
-            ]
-          }),
-          renderImageBody == null ? void 0 : renderImageBody(im),
-          showAccessOverlay ? jsxRuntimeExports.jsxs("div", {
-            className: styles$u.fileAccessOverlay,
-            children: [
-              fileReference ? jsxRuntimeExports.jsx("div", {
-                className: styles$u.fileAccessName,
-                title: fileReference,
-                children: fileReference
-              }) : null,
-              jsxRuntimeExports.jsx(PanelActionButton, {
-                type: "button",
-                className: styles$u.fileAccessAction,
-                active: pointing === "locate",
-                "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
-                onClick: (e2) => {
-                  if (needsStoryDir) void (onReconnectStoryRoot == null ? void 0 : onReconnectStoryRoot());
-                  else if (needsReselect || needsLocateFile) {
-                    togglePoint(im.id, "locate", e2.currentTarget);
-                  } else void (onRequestFileAccess == null ? void 0 : onRequestFileAccess());
-                },
-                children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
-              })
-            ]
-          }) : null
-        ]
+              ]
+            }),
+            renderImageBody == null ? void 0 : renderImageBody(im)
+          ]
+        })
       }, im.id);
     };
     const imageCards = images.length > 0 ? images.map((im, i2) => renderImageCard(im, i2)) : imageLoaded && loadedSource ? [
       jsxRuntimeExports.jsx("article", {
-        className: styles$u.imageCard,
+        className: styles$t.imageCard,
         children: jsxRuntimeExports.jsx("div", {
-          className: styles$u.imageCardHeader,
+          className: styles$t.imageCardHeader,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$u.imageCardText,
+            className: styles$t.imageCardText,
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$u.imageCardTitle,
+                className: styles$t.imageCardTitle,
                 children: loadedSource.label
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$u.imageCardMeta,
+                className: styles$t.imageCardMeta,
                 children: formatDims(loadedSource.width, loadedSource.height, loadedSource.channelCount) ?? "Loading dimensions\u2026"
               })
             ]
@@ -172662,39 +172590,39 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const renderAddStrip = (popup) => {
       const strip2 = popup || !pointTarget ? liveStrip : IDLE_STRIP;
       return jsxRuntimeExports.jsxs("div", {
-        className: popup ? styles$u.addStrip : `${styles$u.addStrip} ${styles$u.addStripRow}`,
+        className: popup ? styles$t.addStrip : `${styles$t.addStrip} ${styles$t.addStripRow}`,
         children: [
           jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$u.dropZone,
+            className: styles$t.dropZone,
             disabled: disabled2,
             "aria-invalid": strip2.dropError ? true : void 0,
             onClick: () => void browseLocal(),
             children: jsxRuntimeExports.jsx("span", {
               className: [
-                styles$u.dropZoneTitle,
-                strip2.dropError ? styles$u.importError : ""
+                styles$t.dropZoneTitle,
+                strip2.dropError ? styles$t.importError : ""
               ].filter(Boolean).join(" "),
               role: strip2.dropError ? "alert" : notice ? "status" : void 0,
-              children: strip2.dropError ?? (popup ? "Drop or Browse Image File" : notice ?? "Drop or Browse File")
+              children: strip2.dropError ?? (popup && pointTarget ? "Drop or browse image file" : notice ?? "Drop or browse file")
             })
           }),
           jsxRuntimeExports.jsx("div", {
-            className: styles$u.orDivider,
+            className: styles$t.orDivider,
             children: jsxRuntimeExports.jsx("span", {
               children: "or"
             })
           }),
           jsxRuntimeExports.jsxs("div", {
-            className: styles$u.urlRow,
+            className: styles$t.urlRow,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$u.urlField,
+                className: styles$t.urlField,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     id: popup ? void 0 : "upload-add-url",
                     type: "url",
-                    className: `${minervaTheme.input} ${styles$u.urlInput}`,
+                    className: `${minervaTheme.input} ${styles$t.urlInput}`,
                     placeholder: "Image URL",
                     "aria-label": "Image URL",
                     "aria-invalid": strip2.urlError ? true : void 0,
@@ -172713,7 +172641,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   strip2.draft.trim() ? jsxRuntimeExports.jsx(PanelActionButton, {
                     type: "button",
-                    className: styles$u.urlAdd,
+                    className: styles$t.urlAdd,
                     disabled: disabled2 || !urlReady,
                     onClick: acceptUrlDraft,
                     children: "Add"
@@ -172721,7 +172649,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               strip2.urlError ? jsxRuntimeExports.jsx("div", {
-                className: styles$u.importError,
+                className: styles$t.importError,
                 role: "alert",
                 children: strip2.urlError
               }) : null
@@ -172736,64 +172664,67 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       overlayBusyLabel = "Loading feature table\u2026";
     }
     const addStrip2 = renderAddStrip(false);
+    const popupAt = pointTarget ?? addAt;
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         dragging ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$u.windowDrop,
+          className: styles$t.windowDrop,
           children: pointTarget ? "Drop image file" : "Drop file"
         }), document.body) : null,
-        pointTarget ? reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+        popupAt ? reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: styles$u.pointBackdrop,
+              className: styles$t.pointBackdrop,
               "aria-label": "Close",
-              onClick: () => setPointTarget(null)
+              onClick: () => {
+                setPointTarget(null);
+                setAddAt(null);
+              }
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$u.pointPopup,
+              className: styles$t.pointPopup,
               style: {
-                top: pointTarget.top,
-                left: pointTarget.left,
-                maxHeight: pointTarget.maxHeight
+                top: popupAt.top,
+                left: popupAt.left,
+                maxHeight: popupAt.maxHeight
               },
               role: "dialog",
-              "aria-label": pointTarget.mode === "locate" ? "Locate image file or URL" : "Replace image with a file or URL",
+              "aria-label": !pointTarget ? "Add image" : pointTarget.mode === "locate" ? "Locate image file or URL" : "Replace image with a file or URL",
               children: renderAddStrip(true)
             })
           ]
         }), document.body) : null,
-        row2 ? addStrip2 : jsxRuntimeExports.jsxs("div", {
+        row2 ? addStrip2 : jsxRuntimeExports.jsx("div", {
           className: panel$2.authorPanel,
-          children: [
-            jsxRuntimeExports.jsx("div", {
-              className: `${styles$u.panelDock} ${styles$u.panelDockSplit}`,
-              children: addStrip2
-            }),
-            jsxRuntimeExports.jsxs("div", {
-              className: styles$u.splitArea,
-              children: [
-                dockAfter != null ? jsxRuntimeExports.jsx("div", {
-                  className: `${styles$u.splitTop} ${split.dock ? styles$u.splitGrow : styles$u.splitFixed}`,
-                  children: dockAfter
-                }) : null,
-                jsxRuntimeExports.jsxs("div", {
-                  className: [
-                    panel$2.authorPanelBody,
-                    panel$2.thinScrollbar,
-                    split.body ? styles$u.splitGrow : styles$u.splitFixed
-                  ].join(" "),
-                  children: [
-                    bodyBefore,
-                    split.body && imageCards.length > 0 ? jsxRuntimeExports.jsx("div", {
-                      className: `${styles$u.stack} ${styles$u.stackLines}`,
-                      children: imageCards
-                    }) : null
-                  ]
-                })
-              ]
-            })
-          ]
+          children: jsxRuntimeExports.jsxs("div", {
+            className: styles$t.splitArea,
+            children: [
+              dockAfter != null ? jsxRuntimeExports.jsx("div", {
+                className: `${styles$t.splitTop} ${split.dock ? styles$t.splitGrow : styles$t.splitFixed}`,
+                children: dockAfter
+              }) : null,
+              jsxRuntimeExports.jsxs("div", {
+                className: [
+                  panel$2.authorPanelBody,
+                  panel$2.thinScrollbar,
+                  split.body ? styles$t.splitGrow : styles$t.splitFixed,
+                  bodyClassName
+                ].join(" "),
+                children: [
+                  bodyBefore == null ? void 0 : bodyBefore(toggleAdd),
+                  split.body && imageCards.length > 0 ? jsxRuntimeExports.jsx("div", {
+                    className: `${styles$t.stack} ${styles$t.stackLines}`,
+                    children: imageCards
+                  }) : null,
+                  imageCards.length === 0 ? jsxRuntimeExports.jsx("div", {
+                    className: styles$t.addDock,
+                    children: addStrip2
+                  }) : null
+                ]
+              })
+            ]
+          })
         }),
         pending2 ? jsxRuntimeExports.jsxs(ImportOverlay, {
           title: pendingLabel(pending2),
@@ -172807,11 +172738,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onImport: () => void runImport(),
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$u.typeRow,
+              className: styles$t.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$u.fieldLabel,
-                  children: "Image Type"
+                  className: styles$t.fieldLabel,
+                  children: "Image type"
                 }),
                 jsxRuntimeExports.jsx(FormatChip, {
                   label: "Fluorescence",
@@ -172838,7 +172769,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }
                 }) : null,
                 jsxRuntimeExports.jsx(FormatChip, {
-                  label: "Segmentation Mask",
+                  label: "Segmentation mask",
                   selected: overlayRole === "segmentation",
                   suggested: overlayRole === "segmentation",
                   onClick: () => {
@@ -172851,12 +172782,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             dicomAllowed ? jsxRuntimeExports.jsx("div", {
-              className: styles$u.typeSection,
+              className: styles$t.typeSection,
               children: jsxRuntimeExports.jsxs("div", {
-                className: styles$u.typeRow,
+                className: styles$t.typeRow,
                 children: [
                   jsxRuntimeExports.jsx("span", {
-                    className: styles$u.fieldLabel,
+                    className: styles$t.fieldLabel,
                     children: "Format"
                   }),
                   FORMAT_OPTIONS.map(({ format, label: label2 }) => jsxRuntimeExports.jsx(FormatChip, {
@@ -172873,10 +172804,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             }) : null,
             overlayRole === "segmentation" || overlayRole === "intensity" && !overlayRgbDisplay ? jsxRuntimeExports.jsxs("div", {
-              className: styles$u.typeRow,
+              className: styles$t.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$u.fieldLabel,
+                  className: styles$t.fieldLabel,
                   children: overlayRole === "segmentation" ? "Feature table" : "Markers"
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
@@ -172888,7 +172819,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       setFeatureCsvFile(file);
                     })();
                   },
-                  children: featureCsvFile ? featureCsvFile.name : "Optional CSV\u2026"
+                  children: featureCsvFile ? featureCsvFile.name : "Optional CSV"
                 })
               ]
             }) : null,
@@ -172952,10 +172883,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (dtype === "Uint8" || dtype === "Uint16" || dtype === "Uint32" || dtype === "Int8" || dtype === "Int16" || dtype === "Int32") {
       return dtype;
     }
-    throw new Error(`Mask OME-TIFF export requires integer pixels (got ${dtype})`);
+    throw new Error(`Masks need integer pixel values (got ${dtype}).`);
   }
-  function escapeXmlAttr(value2) {
-    return value2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function escapeXmlAttr(value) {
+    return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function omeColorInt(color2) {
     const view = new DataView(new ArrayBuffer(4));
@@ -172965,13 +172896,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     view.setUint8(3, 255);
     return view.getInt32(0, false);
   }
-  function optionalNumberAttr(name2, value2) {
-    if (typeof value2 !== "number" || !Number.isFinite(value2)) return "";
-    return ` ${name2}="${value2}"`;
+  function optionalNumberAttr(name2, value) {
+    if (typeof value !== "number" || !Number.isFinite(value)) return "";
+    return ` ${name2}="${value}"`;
   }
-  function optionalStringAttr(name2, value2) {
-    if (typeof value2 !== "string" || !value2.trim()) return "";
-    return ` ${name2}="${escapeXmlAttr(value2)}"`;
+  function optionalStringAttr(name2, value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    return ` ${name2}="${escapeXmlAttr(value)}"`;
   }
   function buildOmeTiffXml(opts) {
     const { imageName, channels: channels2, width, height, fileName, pixelType, significantBits, pixels, samplesPerPixel = 1 } = opts;
@@ -173300,7 +173231,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           sourceImageId: im.id
         };
       } catch (e2) {
-        loaderErrors.push(e2 instanceof Error ? e2.message : `Could not load ${im.basename}`);
+        loaderErrors.push(e2 instanceof Error ? e2.message : `Couldn't load \u201C${im.basename}\u201D.`);
       }
       settle(index2, entry);
     };
@@ -173404,7 +173335,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function fetchStoryDocument(documentUrl) {
     const res = await fetch(documentUrl);
     if (!res.ok) {
-      throw new Error(`Failed to load ${documentUrl} (${res.status})`);
+      throw new Error(`Couldn't load ${documentUrl} (${res.status}).`);
     }
     return validateDocumentData(await res.json());
   }
@@ -173583,6 +173514,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       };
     }
   }
+  const LINKED_EXPORT_NEEDS_URLS = "Couldn't export with linked images. Every image needs to come from a URL, not a local file.";
   function canExportWithRemoteUrls(images) {
     const withSource = images.filter((im) => im.source);
     if (withSource.length === 0) return false;
@@ -173633,7 +173565,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function storyIndexHtml(title7, version$12 = version) {
     const { js, css: css2 } = playerAssetUrls();
-    const safeTitle = ((title7 == null ? void 0 : title7.trim()) || "Minerva Story").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const safeTitle = ((title7 == null ? void 0 : title7.trim()) || "Minerva story").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -173707,15 +173639,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!base2) return;
     const manifestRes = await fetch(`${base2}/manifest.json`);
     if (!manifestRes.ok) {
-      throw new Error(`Story player manifest missing at ${base2}/manifest.json (${manifestRes.status})`);
+      throw new Error(`Couldn't find the story player manifest at ${base2}/manifest.json (${manifestRes.status}).`);
     }
     const listed = await manifestRes.json();
     if (!Array.isArray(listed)) {
-      throw new Error("Story player manifest is invalid");
+      throw new Error("The story player manifest is invalid.");
     }
     const files = listed.filter((name2) => typeof name2 === "string");
     if (files.length === 0) {
-      throw new Error("Story player manifest is empty");
+      throw new Error("The story player manifest is empty.");
     }
     const playerDir = await directory.getDirectoryHandle(LOCAL_PLAYER_DIR, {
       create: true
@@ -173723,7 +173655,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     for (const relativePath of files) {
       const fileRes = await fetch(`${base2}/${relativePath}`);
       if (!fileRes.ok) {
-        throw new Error(`Failed to copy story player file ${relativePath} (${fileRes.status})`);
+        throw new Error(`Couldn't copy story player file ${relativePath} (${fileRes.status}).`);
       }
       await writeDirectoryFile(playerDir, relativePath, await fileRes.arrayBuffer());
     }
@@ -173731,7 +173663,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function writeStoryBundleSidecars(directory, data2, opts) {
     const mode = (opts == null ? void 0 : opts.mode) ?? "jpeg-pyramid";
     if (mode === "remote-url" && !canExportWithRemoteUrls(data2.images)) {
-      throw new Error("Remote URL export requires all images to use OME-TIFF URLs (no local files).");
+      throw new Error(LINKED_EXPORT_NEEDS_URLS);
     }
     const { featureTables, skipped } = await writeFeatureTableSidecars(directory, data2);
     const exported = toExportedStoryDocument({
@@ -173745,6 +173677,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       skippedFeatureTables: skipped
     };
   }
+  const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
   const STORY_ROOT_HANDLE_SUFFIX = ":storyRoot";
   function storyRootHandleKey(storyId) {
     return `story:${storyId}${STORY_ROOT_HANDLE_SUFFIX}`;
@@ -173838,7 +173771,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...needed
     ].filter((name2) => !existing.has(name2));
     if (missing.length > 0) {
-      throw new Error("Missing JPEG pyramid folders. Pick the folder created by Export (document.json plus channel directories).");
+      throw new Error("Couldn't find the story's image folders. Choose the folder the story was exported to.");
     }
   }
   async function readDocumentJson(root2) {
@@ -173847,14 +173780,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       fh2 = await root2.getFileHandle("document.json");
     } catch (e2) {
       if (e2 instanceof DOMException && e2.name === "NotFoundError") {
-        throw new Error("Pick the export folder that contains document.json.");
+        throw new Error("Couldn't find document.json. Choose the folder the story was exported to.");
       }
       throw e2;
     }
     const file = await fh2.getFile();
     const raw2 = JSON.parse(await file.text());
     if (!looksLikeStoryJson(raw2)) {
-      throw new Error("document.json is not a Minerva story.");
+      throw new Error("Couldn't import story. This document.json isn't a Minerva story.");
     }
     return validateDocumentData(raw2);
   }
@@ -173867,7 +173800,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function persistImportedStory(data2, titleFallback, root2) {
     var _a2, _b2;
-    const title7 = ((_a2 = data2.metadata.title) == null ? void 0 : _a2.trim()) || titleFallback || "Imported Story";
+    const title7 = ((_a2 = data2.metadata.title) == null ? void 0 : _a2.trim()) || titleFallback || "Imported story";
     const hasLocalSources = data2.images.some((im) => {
       var _a3;
       return ((_a3 = im.source) == null ? void 0 : _a3.kind) === "local";
@@ -173962,26 +173895,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "groups",
     "channels"
   ];
-  function isPlainObject$2(value2) {
-    return value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
+  function isPlainObject$2(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
   }
   function looksLikeStoryJson(raw2) {
     if (!isPlainObject$2(raw2)) return false;
     if (raw2.version === "1" || raw2.version === "2") return true;
     if (isPlainObject$2(raw2.metadata)) return true;
     return STORY_JSON_KEYS.some((key2) => {
-      const value2 = raw2[key2];
-      return Array.isArray(value2) && value2.some(isPlainObject$2);
+      const value = raw2[key2];
+      return Array.isArray(value) && value.some(isPlainObject$2);
     });
   }
   async function importStoryJsonFile(file) {
     const raw2 = JSON.parse(await file.text());
     if (!looksLikeStoryJson(raw2)) {
-      throw new Error(`${file.name} is not a Minerva story.`);
+      throw new Error(`Couldn't import story. \u201C${file.name}\u201D isn't a Minerva story.`);
     }
     const data2 = validateDocumentData(raw2);
     const base2 = file.name.replace(/\.json$/i, "").trim();
-    const fallback = /^(document|story)$/i.test(base2) ? "Imported Story" : base2;
+    const fallback = /^(document|story)$/i.test(base2) ? "Imported story" : base2;
     return persistImportedStory(data2, fallback);
   }
   function withHostedSources(data2, documentUrl) {
@@ -174031,7 +173964,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function importStoryFolderFromPicker() {
     if (!hasDirectoryPickerAccess()) {
-      throw new Error("Importing a story folder needs the File System Access API (Chrome or Edge).");
+      throw new Error(NO_FOLDER_ACCESS);
     }
     const root2 = await window.showDirectoryPicker({
       id: "minerva-story-import",
@@ -174043,7 +173976,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function reconnectStoryRootFromPicker(storyId) {
     if (!hasDirectoryPickerAccess()) {
-      throw new Error("Reconnecting a story folder needs the File System Access API (Chrome or Edge).");
+      throw new Error(NO_FOLDER_ACCESS);
     }
     const root2 = await window.showDirectoryPicker({
       id: "minerva-story-import",
@@ -174065,8 +173998,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-11-24T17:16:07.663Z";
-    const sha = "35a2e5ec2c9dffc861fb0e256600f120a6ed08c3";
+    const iso = "2026-11-30T14:46:05.688Z";
+    const sha = "730f2925e20c879d30fd98a564ef84860962fb72";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -174363,7 +174296,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setError(null);
       void listStorySummaries().then(setSummaries).catch((e2) => {
         setSummaries([]);
-        setError(e2 instanceof Error ? e2.message : "Failed to load stories");
+        setError(e2 instanceof Error ? e2.message : "Couldn't load stories.");
       });
     }, []);
     const storyOpen = useDocumentStore((s2) => s2.activeStoryId !== null);
@@ -174374,7 +174307,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       refresh
     ]);
     reactExports.useEffect(() => {
-      document.title = `${APP_TAB_TITLE_PREFIX$1} | Minerva Library`;
+      document.title = `${APP_TAB_TITLE_PREFIX$1} | Library`;
     }, []);
     useClickOutside(addOpen, () => setAddOpen(false), [
       addRef
@@ -174404,7 +174337,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         await switchStory(id2);
         goToStory(id2);
       } catch (e2) {
-        setError(e2 instanceof Error ? e2.message : "Could not open story");
+        setError(e2 instanceof Error ? e2.message : "Couldn't open story.");
       } finally {
         setBusyId(null);
       }
@@ -174425,7 +174358,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       try {
         goToStory(await openNewStory());
       } catch (e2) {
-        setError(e2 instanceof Error ? e2.message : "Could not create story");
+        setError(e2 instanceof Error ? e2.message : "Couldn't create story.");
       } finally {
         setShelfBusy(false);
       }
@@ -174443,7 +174376,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ok: true
         };
       } catch (e2) {
-        const error22 = e2 instanceof Error ? e2.message : "Could not create story";
+        const error22 = e2 instanceof Error ? e2.message : "Couldn't create story.";
         setError(error22);
         return {
           ok: false,
@@ -174463,7 +174396,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         goToStory(await importStory());
       } catch (e2) {
         if (!(e2 instanceof DOMException && e2.name === "AbortError")) {
-          setError(e2 instanceof Error ? e2.message : "Could not import story");
+          setError(e2 instanceof Error ? e2.message : "Couldn't import story.");
         }
       } finally {
         setShelfBusy(false);
@@ -174486,7 +174419,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             useAppStore.getState().resetStoryViewerSession();
             goToStory(await importStoryFromUrl(launch.url), launchUrl);
           } catch (e2) {
-            setError(e2 instanceof Error ? e2.message : "Could not open config.json");
+            setError(e2 instanceof Error ? e2.message : "Couldn't open story.");
           }
         })();
         return;
@@ -174508,7 +174441,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       startStoryWithPendingImport
     ]);
     const handleDelete2 = reactExports.useCallback((id2, title7) => {
-      if (!window.confirm(`Remove \u201C${title7}\u201D from the shelf?`)) return;
+      if (!window.confirm(`Delete \u201C${title7}\u201D?`)) return;
       setBusyId(id2);
       setError(null);
       void (async () => {
@@ -174516,7 +174449,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           await deleteStory(id2);
           refresh();
         } catch (e2) {
-          setError(e2 instanceof Error ? e2.message : "Could not delete");
+          setError(e2 instanceof Error ? e2.message : "Couldn't delete story.");
         } finally {
           setBusyId(null);
         }
@@ -174588,8 +174521,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                               type: "button",
                               className: `${minervaTheme.focusRing} ${styles$m.addTrigger}`,
                               disabled: shelfBusy,
-                              "aria-label": "Add story",
-                              title: "New or import story",
+                              "aria-label": "New story",
+                              title: "New story",
                               "aria-expanded": addOpen,
                               "aria-haspopup": "menu",
                               onClick: () => setAddOpen((v2) => !v2),
@@ -174661,7 +174594,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                         }) : null,
                         bay.kind === "loading" ? jsxRuntimeExports.jsx("p", {
                           className: styles$m.whisper,
-                          children: "Opening the stacks\u2026"
+                          children: "Loading stories\u2026"
                         }) : null,
                         bay.kind === "story" ? jsxRuntimeExports.jsxs("div", {
                           className: styles$m.storyRow,
@@ -174702,7 +174635,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                               type: "button",
                               className: `${minervaTheme.focusRing} ${styles$m.scrap}`,
                               disabled: busyId === bay.story.id,
-                              "aria-label": `Remove ${bay.story.title}`,
+                              "aria-label": `Delete ${bay.story.title}`,
+                              title: "Delete story",
                               onClick: (e2) => {
                                 e2.stopPropagation();
                                 handleDelete2(bay.story.id, bay.story.title);
@@ -174777,14 +174711,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const SidebarStripSlotContext = reactExports.createContext(null);
   function SidebarStripSlotProvider({ children }) {
     const [node2, setNode] = reactExports.useState(null);
-    const value2 = reactExports.useMemo(() => ({
+    const value = reactExports.useMemo(() => ({
       node: node2,
       setNode
     }), [
       node2
     ]);
     return jsxRuntimeExports.jsx(SidebarStripSlotContext.Provider, {
-      value: value2,
+      value,
       children
     });
   }
@@ -174960,23 +174894,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onToggleVisibility(item2.id);
         },
         title: item2.isHidden ? "Show" : "Hide",
-        children: jsxRuntimeExports.jsxs("svg", {
-          "aria-labelledby": "show-title",
+        children: jsxRuntimeExports.jsx("svg", {
+          "aria-hidden": "true",
           width: "14",
           height: "14",
           viewBox: "0 0 24 24",
           fill: "currentColor",
-          children: [
-            jsxRuntimeExports.jsx("title", {
-              id: "show-title",
-              children: "show"
-            }),
-            item2.isHidden ? jsxRuntimeExports.jsx("path", {
-              d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"
-            }) : jsxRuntimeExports.jsx("path", {
-              d: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
-            })
-          ]
+          children: item2.isHidden ? jsxRuntimeExports.jsx("path", {
+            d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"
+          }) : jsxRuntimeExports.jsx("path", {
+            d: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+          })
         })
       });
     };
@@ -175066,7 +174994,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 },
                 title: "Delete",
                 children: jsxRuntimeExports.jsx(TrashIcon, {
-                  title: "Delete",
                   size: 14
                 })
               })
@@ -175233,15 +175160,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     fill: "currentColor",
     stroke: "none"
   }));
-  const panel = "_panel_ex885_1";
-  const title = "_title_ex885_12";
-  const field$1 = "_field_ex885_19";
-  const label = "_label_ex885_23";
-  const numberInput = "_numberInput_ex885_30";
-  const textarea = "_textarea_ex885_35";
-  const textInput = "_textInput_ex885_42";
-  const actions = "_actions_ex885_48";
-  const hint = "_hint_ex885_55";
+  const panel = "_panel_zzj06_1";
+  const title = "_title_zzj06_12";
+  const field$1 = "_field_zzj06_19";
+  const label = "_label_zzj06_23";
+  const numberInput = "_numberInput_zzj06_30";
+  const textarea = "_textarea_zzj06_35";
+  const textInput = "_textInput_zzj06_42";
+  const actions = "_actions_zzj06_48";
   const styles$i = {
     panel,
     title,
@@ -175250,10 +175176,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     numberInput,
     textarea,
     textInput,
-    actions,
-    hint
+    actions
   };
-  const TextEditPanel = ({ title: title7, textValue, fontSize = 14, onTextChange, onFontSizeChange, onSubmit, onCancel, submitButtonText, allowEmpty = false, showFontSize = true, singleLine = false, placeholder = "Enter your text here..." }) => {
+  const TextEditPanel = ({ title: title7, textValue, fontSize = 14, onTextChange, onFontSizeChange, onSubmit, onCancel, submitButtonText, allowEmpty = false, showFontSize = true, singleLine = false, placeholder = "Enter text" }) => {
     const canSubmit = allowEmpty || !!(textValue == null ? void 0 : textValue.trim());
     return jsxRuntimeExports.jsxs("div", {
       className: `${minervaTheme.surface} ${styles$i.panel}`,
@@ -175268,10 +175193,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             jsxRuntimeExports.jsx("label", {
               htmlFor: "fontSizeInput",
               className: styles$i.label,
-              children: "Font Size:"
+              children: "Font size"
             }),
             jsxRuntimeExports.jsx("input", {
-              "aria-label": "Font Size",
+              "aria-label": "Font size",
               id: "fontSizeInput",
               type: "number",
               value: fontSize,
@@ -175321,13 +175246,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               onClick: onSubmit,
               disabled: !canSubmit,
               active: canSubmit,
+              title: singleLine ? void 0 : `${submitButtonText} (Ctrl+Enter)`,
               children: submitButtonText
             })
           ]
-        }),
-        jsxRuntimeExports.jsx("div", {
-          className: styles$i.hint,
-          children: singleLine ? "Press Enter to submit, Escape to cancel" : "Press Ctrl+Enter to submit, Escape to cancel"
         })
       ]
     });
@@ -175528,7 +175450,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return baseLabel;
       }
       if (annotation.text) {
-        const textPreview = annotation.text.length > 20 ? `${annotation.text.substring(0, 20)}...` : annotation.text;
+        const textPreview = annotation.text.length > 20 ? `${annotation.text.substring(0, 20)}\u2026` : annotation.text;
         return `${baseLabel}: ${textPreview}`;
       }
       return baseLabel;
@@ -175599,7 +175521,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return {
         id: group2.id,
         title: group2.name,
-        subtitle: `${groupAnnotations.length} shapes`,
+        subtitle: `${groupAnnotations.length} ${groupAnnotations.length === 1 ? "annotation" : "annotations"}`,
         isHidden: groupIsHidden,
         isExpanded: group2.isExpanded,
         isActive: selectedGroupId === group2.id,
@@ -175847,7 +175769,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   startBrushEdit(annotation.id, "add");
                 }
               },
-              title: "Brush add to polygon",
+              title: "Add with brush",
               children: jsxRuntimeExports.jsx(SvgAddBrush, {
                 className: styles$k.brushEditIcon
               })
@@ -175866,7 +175788,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   startBrushEdit(annotation.id, "subtract");
                 }
               },
-              title: "Brush subtract from polygon",
+              title: "Erase with brush",
               children: jsxRuntimeExports.jsx(SvgEraser, {
                 className: styles$k.brushEditIcon
               })
@@ -175886,26 +175808,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: () => createGroup(),
-          title: "Add",
-          "aria-label": "Add group",
+          title: "Add annotation group",
+          "aria-label": "Add annotation group",
           children: jsxRuntimeExports.jsx(SvgFolder, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderEditTextClick,
           disabled: headerEditTextDisabled,
-          title: headerEditTextDisabled ? "Select an annotation to edit text" : "Edit text \u2014 selected annotation",
+          title: "Edit text",
           children: jsxRuntimeExports.jsx(SvgCursor, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderColorClick,
           disabled: headerColorDisabled,
-          title: layerColorLocked ? "Color is fixed for arrows and text shapes" : headerColorDisabled ? "Select a layer or group to change color" : shapes.some((a2) => a2.id === selectedLayerId) ? "Color \u2014 selected annotation" : "Color \u2014 global (group selected)",
+          title: layerColorLocked ? "Color locked" : headerColorDisabled || shapes.some((a2) => a2.id === selectedLayerId) ? "Color" : "New annotation color",
           children: jsxRuntimeExports.jsx(SvgAnnotationColor, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderDeleteClick,
           disabled: !selectedGroupId && selectedShapeIds.length === 0,
-          title: selectedGroupId || selectedShapeIds.length > 0 ? selectedShapeIds.length > 1 ? "Delete selected shapes" : "Delete selected layer or group" : "Select a layer or group to delete",
+          title: selectedGroupId ? "Delete annotation group" : selectedShapeIds.length > 1 ? "Delete annotations" : "Delete annotation",
           children: jsxRuntimeExports.jsx(TrashIcon, {})
         }),
         waypointClipboardActions
@@ -175935,9 +175857,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             className: className2,
             variant: itemListVariant,
             items: allItems,
-            title: "Layers",
+            title: "Annotations",
             noHeader: hasUnifiedToolbar,
-            emptyMessage: "No layers yet",
+            emptyMessage: "No annotations yet",
             onItemClick: handleItemClick,
             onToggleVisibility: handleToggleVisibility,
             onItemDoubleClick: handleItemDoubleClick,
@@ -175961,18 +175883,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         editingTextId && jsxRuntimeExports.jsx(TextEditPanel, {
-          title: editingIsShape ? "Edit Shape Label" : "Edit Text Shape",
+          title: editingIsShape ? "Edit label" : "Edit text",
           textValue: editTextValue,
           fontSize: editFontSize,
           onTextChange: setEditTextValue,
           onFontSizeChange: setEditFontSize,
           onSubmit: handleSubmitTextEdit,
           onCancel: handleCancelTextEdit,
-          submitButtonText: editingIsShape ? "Update Label" : "Update Text",
+          submitButtonText: editingIsShape ? "Update label" : "Update text",
           allowEmpty: editingIsShape
         }),
         editingLabelId && jsxRuntimeExports.jsx(TextEditPanel, {
-          title: "Rename Shape",
+          title: "Rename annotation",
           textValue: editLabelValue,
           onTextChange: setEditLabelValue,
           onSubmit: handleSubmitLabelEdit,
@@ -175980,7 +175902,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           submitButtonText: "Save",
           showFontSize: false,
           singleLine: true,
-          placeholder: "Enter layer name"
+          placeholder: "Name"
         })
       ]
     });
@@ -176039,25 +175961,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             jsxRuntimeExports.jsx("span", {
               className: styles$h.chevron,
               "aria-hidden": true,
-              children: jsxRuntimeExports.jsxs("svg", {
+              children: jsxRuntimeExports.jsx("svg", {
                 width: "8",
                 height: "8",
                 viewBox: "0 0 8 8",
                 fill: "currentColor",
-                "aria-hidden": true,
-                children: [
-                  jsxRuntimeExports.jsx("title", {
-                    children: "Submenu"
-                  }),
-                  jsxRuntimeExports.jsx("path", {
-                    d: "M1 3L4 6L7 3",
-                    stroke: "currentColor",
-                    strokeWidth: "1.5",
-                    strokeLinecap: "round",
-                    strokeLinejoin: "round",
-                    fill: "none"
-                  })
-                ]
+                "aria-hidden": "true",
+                children: jsxRuntimeExports.jsx("path", {
+                  d: "M1 3L4 6L7 3",
+                  stroke: "currentColor",
+                  strokeWidth: "1.5",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  fill: "none"
+                })
               })
             })
           ]
@@ -176072,7 +175989,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           children: items.map((item2) => jsxRuntimeExports.jsxs("button", {
             type: "button",
             className: `${minervaTheme.menuItem} ${styles$h.menuItem} ${activeTool === item2.id ? minervaTheme.selectLeft : ""}`,
-            title: item2.title,
             onClick: () => handleSelect(item2.id),
             children: [
               item2.icon,
@@ -176665,7 +176581,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Clc5RZYk.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-4j8laVv7.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -176711,11 +176627,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       };
       const onError = (e2) => {
         var _a2;
-        setError(e2.message || "Worker error");
+        setError(e2.message || "Couldn't run the magic wand.");
         setIsLoading(false);
         setIsProcessing(false);
         useAppStore.getState().setSam2Processing(false);
-        const err2 = new Error(e2.message || "Worker error");
+        const err2 = new Error(e2.message || "Couldn't run the magic wand.");
         (_a2 = encodeWaiterRef.current) == null ? void 0 : _a2.reject(err2);
         encodeWaiterRef.current = null;
         resolveDecodeRef.current = null;
@@ -176738,12 +176654,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return new Promise((resolve, reject) => {
         const worker2 = workerRef.current;
         if (!worker2) {
-          reject(new Error("Worker not ready"));
+          reject(new Error("Couldn't start the magic wand."));
           return;
         }
         const timeout = setTimeout(() => {
           worker2.removeEventListener("message", handler2);
-          reject(new Error("SAM2 load timeout (2 min)"));
+          reject(new Error("Couldn't load the magic wand model within 2 minutes."));
         }, 12e4);
         const handler2 = (e2) => {
           if (e2.data.type === "pong" && e2.data.success) {
@@ -176769,7 +176685,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return new Promise((res, rej) => {
         const t2 = setTimeout(() => {
           encodeWaiterRef.current = null;
-          rej(new Error("Encode timeout"));
+          rej(new Error("Couldn't analyze the image in time."));
         }, 6e4);
         encodeWaiterRef.current = {
           resolve: () => {
@@ -176792,7 +176708,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       try {
         await ensureReady();
       } catch (e2) {
-        setError(e2 instanceof Error ? e2.message : "SAM2 load failed");
+        setError(e2 instanceof Error ? e2.message : "Couldn't load the magic wand model.");
       } finally {
         setIsLoading(false);
         useAppStore.getState().setSam2Processing(false);
@@ -176821,7 +176737,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         setTimeout(() => {
           if (resolveDecodeRef.current) {
             resolveDecodeRef.current = null;
-            rej(new Error("Decode timeout"));
+            rej(new Error("Couldn't find an object in time."));
           }
         }, 3e4);
       });
@@ -176829,7 +176745,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const decodeMask = reactExports.useCallback(async (points, samTransform, previousMask) => {
       var _a2;
       const worker2 = workerRef.current;
-      if (!worker2) throw new Error("Worker not ready");
+      if (!worker2) throw new Error("Couldn't start the magic wand.");
       const samPoints = points.map((p2) => {
         const [sx, sy] = samTransform.imageToSam([
           p2.x,
@@ -176869,12 +176785,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     const startSession = reactExports.useCallback(async (clickX, clickY) => {
       if (!sam2ImageFetcher || !workerRef.current) {
-        setError("No image loaded or worker not ready");
+        setError("Couldn't start the magic wand. Check that an image is loaded.");
         return false;
       }
       const { sam2ViewState, sam2ViewportSize } = useAppStore.getState();
       if (!sam2ViewState || !sam2ViewportSize) {
-        setError("Viewer state not available");
+        setError("Couldn't read the current view.");
         return false;
       }
       setError(null);
@@ -176898,7 +176814,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         try {
           await ensureReady();
         } catch (e2) {
-          setError(e2 instanceof Error ? e2.message : "SAM2 load failed");
+          setError(e2 instanceof Error ? e2.message : "Couldn't load the magic wand model.");
           return false;
         }
         workerRef.current.postMessage({
@@ -176918,14 +176834,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         const MIN_IOU = 0.5;
         if (iou < MIN_IOU) {
           console.log(`[SAM2] Rejected initial mask: IoU ${iou.toFixed(3)} < ${MIN_IOU}`);
-          setError("No clear object detected at click location");
+          setError("No clear object found at that point.");
           return false;
         }
         const MAX_AREA = 0.7;
         const area2 = countForegroundRatio(mask256, samTransform);
         if (area2 > MAX_AREA) {
           console.log(`[SAM2] Rejected initial mask: area ${area2.toFixed(3)} > ${MAX_AREA}`);
-          setError("No clear object detected at click location");
+          setError("No clear object found at that point.");
           return false;
         }
         setSession({
@@ -178842,14 +178758,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ]
         }),
         showTextInput && textInputPosition && jsxRuntimeExports.jsx(TextEditPanel, {
-          title: "Add Text Shape",
+          title: "Add text",
           textValue: textInputValue,
           fontSize: textFontSize,
           onTextChange: setTextInputValue,
           onFontSizeChange: setTextFontSize,
           onSubmit: handleTextSubmit,
           onCancel: handleTextCancel,
-          submitButtonText: "Add Text"
+          submitButtonText: "Add text"
         })
       ]
     });
@@ -179067,12 +178983,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           disabled: layersPanelSelectedShapeIds.length === 0,
-          title: "Copy selected shapes to the clipboard",
+          title: "Copy annotations",
           onClick: () => void copySelectedWaypointShapes(),
           children: jsxRuntimeExports.jsx(SvgCopyAnnotations, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
-          title: "Paste shapes from the clipboard",
+          title: "Paste annotations",
           onClick: () => void pasteWaypointShapesFromClipboard(),
           children: jsxRuntimeExports.jsx(SvgPasteAnnotations, {})
         })
@@ -179085,7 +179001,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.MOVE,
-          title: "Move Tool",
+          title: "Move",
           onClick: () => handleToolChangeLocal(TOOLS.MOVE),
           children: jsxRuntimeExports.jsx(SvgMove, {})
         }),
@@ -179104,7 +179020,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             {
               id: TOOLS.LASSO,
               icon: jsxRuntimeExports.jsx(SvgPolygon, {}),
-              title: "Lasso Polygon"
+              title: "Lasso"
             }
           ],
           activeTool,
@@ -179143,19 +179059,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.TEXT,
-          title: "Text Tool",
+          title: "Text",
           onClick: () => handleToolChangeLocal(TOOLS.TEXT),
           children: jsxRuntimeExports.jsx(SvgText, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.POINT,
-          title: "Point Tool",
+          title: "Point",
           onClick: () => handleToolChangeLocal(TOOLS.POINT),
           children: jsxRuntimeExports.jsx(SvgPoint, {})
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           active: activeTool === TOOLS.MAGIC_WAND,
-          title: "Magic Wand",
+          title: "Magic wand",
           onClick: () => handleToolChangeLocal(TOOLS.MAGIC_WAND),
           children: jsxRuntimeExports.jsx(SvgMagicWand, {})
         })
@@ -179259,15 +179175,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function castFactory$1(testFunction) {
     return check;
-    function check(value2, index2, parent2) {
-      return Boolean(looksLikeANode(value2) && testFunction.call(this, value2, typeof index2 === "number" ? index2 : void 0, parent2 || void 0));
+    function check(value, index2, parent2) {
+      return Boolean(looksLikeANode(value) && testFunction.call(this, value, typeof index2 === "number" ? index2 : void 0, parent2 || void 0));
     }
   }
   function ok$1() {
     return true;
   }
-  function looksLikeANode(value2) {
-    return value2 !== null && typeof value2 === "object" && "type" in value2;
+  function looksLikeANode(value) {
+    return value !== null && typeof value === "object" && "type" in value;
   }
   function color(d2) {
     return d2;
@@ -179288,9 +179204,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const step = reverse ? -1 : 1;
     factory2(tree, void 0, [])();
     function factory2(node2, index2, parents) {
-      const value2 = node2 && typeof node2 === "object" ? node2 : {};
-      if (typeof value2.type === "string") {
-        const name2 = typeof value2.tagName === "string" ? value2.tagName : typeof value2.name === "string" ? value2.name : void 0;
+      const value = node2 && typeof node2 === "object" ? node2 : {};
+      if (typeof value.type === "string") {
+        const name2 = typeof value.tagName === "string" ? value.tagName : typeof value.name === "string" ? value.name : void 0;
         Object.defineProperty(visit2, "name", {
           value: "node (" + color(node2.type + (name2 ? "<" + name2 + ">" : "")) + ")"
         });
@@ -179326,18 +179242,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
   }
-  function toResult(value2) {
-    if (Array.isArray(value2)) {
-      return value2;
+  function toResult(value) {
+    if (Array.isArray(value)) {
+      return value;
     }
-    if (typeof value2 === "number") {
+    if (typeof value === "number") {
       return [
         CONTINUE,
-        value2
+        value
       ];
     }
-    return value2 === null || value2 === void 0 ? empty$3 : [
-      value2
+    return value === null || value === void 0 ? empty$3 : [
+      value
     ];
   }
   function visit$1(tree, testOrVisitor, visitorOrReverse, maybeReverse) {
@@ -181131,12 +181047,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return /[^\s\x00-\x08\x0e-\x1f,[\]{}\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]/.source;
       });
       var string2 = /"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*'/.source;
-      function createValuePattern(value2, flags) {
+      function createValuePattern(value, flags) {
         flags = (flags || "").replace(/m/g, "") + "m";
         var pattern = /([:\-,[{]\s*(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source.replace(/<<prop>>/g, function() {
           return properties2;
         }).replace(/<<value>>/g, function() {
-          return value2;
+          return value;
         });
         return RegExp(pattern, flags);
       }
@@ -182809,8 +182725,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return new Schema$1(property, normal, space2);
   }
-  function normalize$2(value2) {
-    return value2.toLowerCase();
+  function normalize$2(value) {
+    return value.toLowerCase();
   }
   let Info$1 = class Info {
     constructor(property, attribute2) {
@@ -182866,9 +182782,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
   };
   DefinedInfo$1.prototype.defined = true;
-  function mark$1(values, key2, value2) {
-    if (value2) {
-      values[key2] = value2;
+  function mark$1(values, key2, value) {
+    if (value) {
+      values[key2] = value;
     }
   }
   const own$d = {}.hasOwnProperty;
@@ -182878,8 +182794,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let prop;
     for (prop in definition2.properties) {
       if (own$d.call(definition2.properties, prop)) {
-        const value2 = definition2.properties[prop];
-        const info = new DefinedInfo$1(prop, definition2.transform(definition2.attributes || {}, prop), value2, definition2.space);
+        const value = definition2.properties[prop];
+        const info = new DefinedInfo$1(prop, definition2.transform(definition2.attributes || {}, prop), value, definition2.space);
         if (definition2.mustUseProperty && definition2.mustUseProperty.includes(prop)) {
           info.mustUseProperty = true;
         }
@@ -183858,30 +183774,30 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const valid$1 = /^data[-\w.:]+$/i;
   const dash$1 = /-[a-z]/g;
   const cap$2 = /[A-Z]/g;
-  function find$1(schema, value2) {
-    const normal = normalize$2(value2);
-    let prop = value2;
+  function find$1(schema, value) {
+    const normal = normalize$2(value);
+    let prop = value;
     let Type = Info$1;
     if (normal in schema.normal) {
       return schema.property[schema.normal[normal]];
     }
-    if (normal.length > 4 && normal.slice(0, 4) === "data" && valid$1.test(value2)) {
-      if (value2.charAt(4) === "-") {
-        const rest2 = value2.slice(5).replace(dash$1, camelcase$2);
+    if (normal.length > 4 && normal.slice(0, 4) === "data" && valid$1.test(value)) {
+      if (value.charAt(4) === "-") {
+        const rest2 = value.slice(5).replace(dash$1, camelcase$2);
         prop = "data" + rest2.charAt(0).toUpperCase() + rest2.slice(1);
       } else {
-        const rest2 = value2.slice(4);
+        const rest2 = value.slice(4);
         if (!dash$1.test(rest2)) {
           let dashes = rest2.replace(cap$2, kebab$1);
           if (dashes.charAt(0) !== "-") {
             dashes = "-" + dashes;
           }
-          value2 = "data" + dashes;
+          value = "data" + dashes;
         }
       }
       Type = DefinedInfo$1;
     }
-    return new Type(prop, value2);
+    return new Type(prop, value);
   }
   function kebab$1($0) {
     return "-" + $0.toLowerCase();
@@ -183905,15 +183821,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   ], "svg");
   const search$2 = /[#.]/g;
   function parseSelector$1(selector, defaultTagName) {
-    const value2 = selector || "";
+    const value = selector || "";
     const props = {};
     let start = 0;
     let previous2;
     let tagName;
-    while (start < value2.length) {
+    while (start < value.length) {
       search$2.lastIndex = start;
-      const match = search$2.exec(value2);
-      const subvalue = value2.slice(start, match ? match.index : value2.length);
+      const match = search$2.exec(value);
+      const subvalue = value.slice(start, match ? match.index : value.length);
       if (subvalue) {
         if (!previous2) {
           tagName = subvalue;
@@ -183940,16 +183856,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: []
     };
   }
-  function parse$5(value2) {
-    const input2 = String(value2 || "").trim();
+  function parse$5(value) {
+    const input2 = String(value || "").trim();
     return input2 ? input2.split(/[ \t\n\r\f]+/g) : [];
   }
   function stringify$3(values) {
     return values.join(" ").trim();
   }
-  function parse$4(value2) {
+  function parse$4(value) {
     const tokens = [];
-    const input2 = String(value2 || "");
+    const input2 = String(value || "");
     let index2 = input2.indexOf(",");
     let start = 0;
     let end = false;
@@ -184020,45 +183936,45 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     return h2;
   }
-  function isProperties(value2, name2) {
-    if (value2 === null || value2 === void 0 || typeof value2 !== "object" || Array.isArray(value2)) {
+  function isProperties(value, name2) {
+    if (value === null || value === void 0 || typeof value !== "object" || Array.isArray(value)) {
       return false;
     }
-    if (name2 === "input" || !value2.type || typeof value2.type !== "string") {
+    if (name2 === "input" || !value.type || typeof value.type !== "string") {
       return true;
     }
-    if ("children" in value2 && Array.isArray(value2.children)) {
+    if ("children" in value && Array.isArray(value.children)) {
       return false;
     }
     if (name2 === "button") {
-      return buttonTypes.has(value2.type.toLowerCase());
+      return buttonTypes.has(value.type.toLowerCase());
     }
-    return !("value" in value2);
+    return !("value" in value);
   }
-  function addProperty$1(schema, properties2, key2, value2) {
+  function addProperty$1(schema, properties2, key2, value) {
     const info = find$1(schema, key2);
     let index2 = -1;
     let result;
-    if (value2 === void 0 || value2 === null) return;
-    if (typeof value2 === "number") {
-      if (Number.isNaN(value2)) return;
-      result = value2;
-    } else if (typeof value2 === "boolean") {
-      result = value2;
-    } else if (typeof value2 === "string") {
+    if (value === void 0 || value === null) return;
+    if (typeof value === "number") {
+      if (Number.isNaN(value)) return;
+      result = value;
+    } else if (typeof value === "boolean") {
+      result = value;
+    } else if (typeof value === "string") {
       if (info.spaceSeparated) {
-        result = parse$5(value2);
+        result = parse$5(value);
       } else if (info.commaSeparated) {
-        result = parse$4(value2);
+        result = parse$4(value);
       } else if (info.commaOrSpaceSeparated) {
-        result = parse$5(parse$4(value2).join(" "));
+        result = parse$5(parse$4(value).join(" "));
       } else {
-        result = parsePrimitive$1(info, info.property, value2);
+        result = parsePrimitive$1(info, info.property, value);
       }
-    } else if (Array.isArray(value2)) {
-      result = value2.concat();
+    } else if (Array.isArray(value)) {
+      result = value.concat();
     } else {
-      result = info.property === "style" ? style$1(value2) : String(value2);
+      result = info.property === "style" ? style$1(value) : String(value);
     }
     if (Array.isArray(result)) {
       const finalResult = [];
@@ -184072,47 +183988,47 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     properties2[info.property] = result;
   }
-  function addChild$1(nodes, value2) {
+  function addChild$1(nodes, value) {
     let index2 = -1;
-    if (value2 === void 0 || value2 === null) ;
-    else if (typeof value2 === "string" || typeof value2 === "number") {
+    if (value === void 0 || value === null) ;
+    else if (typeof value === "string" || typeof value === "number") {
       nodes.push({
         type: "text",
-        value: String(value2)
+        value: String(value)
       });
-    } else if (Array.isArray(value2)) {
-      while (++index2 < value2.length) {
-        addChild$1(nodes, value2[index2]);
+    } else if (Array.isArray(value)) {
+      while (++index2 < value.length) {
+        addChild$1(nodes, value[index2]);
       }
-    } else if (typeof value2 === "object" && "type" in value2) {
-      if (value2.type === "root") {
-        addChild$1(nodes, value2.children);
+    } else if (typeof value === "object" && "type" in value) {
+      if (value.type === "root") {
+        addChild$1(nodes, value.children);
       } else {
-        nodes.push(value2);
+        nodes.push(value);
       }
     } else {
-      throw new Error("Expected node, nodes, or string, got `" + value2 + "`");
+      throw new Error("Expected node, nodes, or string, got `" + value + "`");
     }
   }
-  function parsePrimitive$1(info, name2, value2) {
-    if (typeof value2 === "string") {
-      if (info.number && value2 && !Number.isNaN(Number(value2))) {
-        return Number(value2);
+  function parsePrimitive$1(info, name2, value) {
+    if (typeof value === "string") {
+      if (info.number && value && !Number.isNaN(Number(value))) {
+        return Number(value);
       }
-      if ((info.boolean || info.overloadedBoolean) && (value2 === "" || normalize$2(value2) === normalize$2(name2))) {
+      if ((info.boolean || info.overloadedBoolean) && (value === "" || normalize$2(value) === normalize$2(name2))) {
         return true;
       }
     }
-    return value2;
+    return value;
   }
-  function style$1(value2) {
+  function style$1(value) {
     const result = [];
     let key2;
-    for (key2 in value2) {
-      if (own$c.call(value2, key2)) {
+    for (key2 in value) {
+      if (own$c.call(value, key2)) {
         result.push([
           key2,
-          value2[key2]
+          value[key2]
         ].join(": "));
       }
     }
@@ -184273,11 +184189,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return isAlphabetical(character) || isDecimal(character);
   }
   const element$6 = document.createElement("i");
-  function decodeNamedCharacterReference(value2) {
-    const characterReference2 = "&" + value2 + ";";
+  function decodeNamedCharacterReference(value) {
+    const characterReference2 = "&" + value + ";";
     element$6.innerHTML = characterReference2;
     const character = element$6.textContent;
-    if (character.charCodeAt(character.length - 1) === 59 && value2 !== "semi") {
+    if (character.charCodeAt(character.length - 1) === 59 && value !== "semi") {
       return false;
     }
     return character === characterReference2 ? false : character;
@@ -184292,7 +184208,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "Numeric character references cannot be disallowed",
     "Numeric character references cannot be outside the permissible Unicode range"
   ];
-  function parseEntities(value2, options) {
+  function parseEntities(value, options) {
     const settings = {};
     const additional = typeof settings.additional === "string" ? settings.additional.charCodeAt(0) : settings.additional;
     const result = [];
@@ -184314,13 +184230,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let previous2 = now();
     let character;
     index2--;
-    while (++index2 <= value2.length) {
+    while (++index2 <= value.length) {
       if (character === 10) {
         column = (indent2 ? indent2[lines] : 0) || 1;
       }
-      character = value2.charCodeAt(index2);
+      character = value.charCodeAt(index2);
       if (character === 38) {
-        const following = value2.charCodeAt(index2 + 1);
+        const following = value.charCodeAt(index2 + 1);
         if (following === 9 || following === 10 || following === 12 || following === 32 || following === 38 || following === 60 || Number.isNaN(following) || additional && following === additional) {
           queue2 += String.fromCharCode(character);
           column++;
@@ -184332,7 +184248,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         let type;
         if (following === 35) {
           end = ++begin;
-          const following2 = value2.charCodeAt(end);
+          const following2 = value.charCodeAt(end);
           if (following2 === 88 || following2 === 120) {
             type = "hexadecimal";
             end = ++begin;
@@ -184347,8 +184263,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         let characters2 = "";
         const test2 = type === "named" ? isAlphanumerical : type === "decimal" ? isDecimal : isHexadecimal;
         end--;
-        while (++end <= value2.length) {
-          const following2 = value2.charCodeAt(end);
+        while (++end <= value.length) {
+          const following2 = value.charCodeAt(end);
           if (!test2(following2)) {
             break;
           }
@@ -184358,7 +184274,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             characterReference2 = decodeNamedCharacterReference(characters2);
           }
         }
-        let terminated = value2.charCodeAt(end) === 59;
+        let terminated = value.charCodeAt(end) === 59;
         if (terminated) {
           end++;
           const namedReference = type === "named" ? decodeNamedCharacterReference(characters2) : false;
@@ -184386,7 +184302,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             if (!terminated) {
               const reason2 = characterReferenceCharacters ? 1 : 3;
               if (settings.attribute) {
-                const following2 = value2.charCodeAt(end);
+                const following2 = value.charCodeAt(end);
                 if (following2 === 61) {
                   warning(reason2, diff2);
                   characterReference2 = "";
@@ -184437,11 +184353,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             settings.reference.call(settings.referenceContext || void 0, reference, {
               start: previous2,
               end: next2
-            }, value2.slice(start - 1, end));
+            }, value.slice(start - 1, end));
           }
           previous2 = next2;
         } else {
-          characters2 = value2.slice(start - 1, end);
+          characters2 = value.slice(start - 1, end);
           queue2 += characters2;
           column += characters2.length;
           index2 = end - 1;
@@ -184577,8 +184493,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         var old = root2[inside];
         root2[inside] = ret;
-        _$1.languages.DFS(_$1.languages, function(key2, value2) {
-          if (value2 === old && key2 != inside) {
+        _$1.languages.DFS(_$1.languages, function(key2, value) {
+          if (value === old && key2 != inside) {
             this[key2] = ret;
           }
         });
@@ -184782,10 +184698,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     this.tail = tail;
     this.length = 0;
   }
-  function addAfter$1(list2, node2, value2) {
+  function addAfter$1(list2, node2, value) {
     var next2 = node2.next;
     var newNode = {
-      value: value2,
+      value,
       prev: node2,
       next: next2
     };
@@ -184825,9 +184741,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   refractor$1.listLanguages = listLanguages$1;
   refractor$1.util.encode = encode$2;
   refractor$1.Token.stringify = stringify$1;
-  function highlight$1(value2, language) {
-    if (typeof value2 !== "string") {
-      throw new TypeError("Expected `string` for `value`, got `" + value2 + "`");
+  function highlight$1(value, language) {
+    if (typeof value !== "string") {
+      throw new TypeError("Expected `string` for `value`, got `" + value + "`");
     }
     let grammar;
     let name2;
@@ -184846,7 +184762,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return {
       type: "root",
-      children: Prism$1.highlight.call(refractor$1, value2, grammar, name2)
+      children: Prism$1.highlight.call(refractor$1, value, grammar, name2)
     };
   }
   function register$1(syntax) {
@@ -184870,10 +184786,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let key2;
     for (key2 in map2) {
       if (own$b.call(map2, key2)) {
-        const value2 = map2[key2];
-        const list2 = typeof value2 === "string" ? [
-          value2
-        ] : value2;
+        const value = map2[key2];
+        const list2 = typeof value === "string" ? [
+          value
+        ] : value;
         let index2 = -1;
         while (++index2 < list2.length) {
           languages[list2[index2]] = languages[key2];
@@ -184898,19 +184814,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return list2;
   }
-  function stringify$1(value2, language) {
-    if (typeof value2 === "string") {
+  function stringify$1(value, language) {
+    if (typeof value === "string") {
       return {
         type: "text",
-        value: value2
+        value
       };
     }
-    if (Array.isArray(value2)) {
+    if (Array.isArray(value)) {
       const result = [];
       let index2 = -1;
-      while (++index2 < value2.length) {
-        if (value2[index2] !== null && value2[index2] !== void 0 && value2[index2] !== "") {
-          result.push(stringify$1(value2[index2], language));
+      while (++index2 < value.length) {
+        if (value[index2] !== null && value[index2] !== void 0 && value[index2] !== "") {
+          result.push(stringify$1(value[index2], language));
         }
       }
       return result;
@@ -184919,17 +184835,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       attributes: {},
       classes: [
         "token",
-        value2.type
+        value.type
       ],
-      content: stringify$1(value2.content, language),
+      content: stringify$1(value.content, language),
       language,
       tag: "span",
-      type: value2.type
+      type: value.type
     };
-    if (value2.alias) {
-      env2.classes.push(...typeof value2.alias === "string" ? [
-        value2.alias
-      ] : value2.alias);
+    if (value.alias) {
+      env2.classes.push(...typeof value.alias === "string" ? [
+        value.alias
+      ] : value.alias);
     }
     refractor$1.hooks.run("wrap", env2);
     return h$1(env2.tag + "." + env2.classes.join("."), attributes$1(env2.attributes), env2.content);
@@ -187236,7 +187152,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   csp$1.aliases = [];
   function csp$1(Prism2) {
     (function(Prism3) {
-      function value2(source2) {
+      function value(source2) {
         return RegExp(/([ \t])/.source + "(?:" + source2 + ")" + /(?=[\s;]|$)/.source, "i");
       }
       Prism3.languages.csp = {
@@ -187246,26 +187162,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           alias: "property"
         },
         scheme: {
-          pattern: value2(/[a-z][a-z0-9.+-]*:/.source),
+          pattern: value(/[a-z][a-z0-9.+-]*:/.source),
           lookbehind: true
         },
         none: {
-          pattern: value2(/'none'/.source),
+          pattern: value(/'none'/.source),
           lookbehind: true,
           alias: "keyword"
         },
         nonce: {
-          pattern: value2(/'nonce-[-+/\w=]+'/.source),
+          pattern: value(/'nonce-[-+/\w=]+'/.source),
           lookbehind: true,
           alias: "number"
         },
         hash: {
-          pattern: value2(/'sha(?:256|384|512)-[-+/\w=]+'/.source),
+          pattern: value(/'sha(?:256|384|512)-[-+/\w=]+'/.source),
           lookbehind: true,
           alias: "number"
         },
         host: {
-          pattern: value2(/[a-z][a-z0-9.+-]*:\/\/[^\s;,']*/.source + "|" + /\*[^\s;,']*/.source + "|" + /[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::[\d*]+)?(?:\/[^\s;,']*)?/.source),
+          pattern: value(/[a-z][a-z0-9.+-]*:\/\/[^\s;,']*/.source + "|" + /\*[^\s;,']*/.source + "|" + /[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::[\d*]+)?(?:\/[^\s;,']*)?/.source),
           lookbehind: true,
           alias: "url",
           inside: {
@@ -187274,12 +187190,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         },
         keyword: [
           {
-            pattern: value2(/'unsafe-[a-z-]+'/.source),
+            pattern: value(/'unsafe-[a-z-]+'/.source),
             lookbehind: true,
             alias: "unsafe"
           },
           {
-            pattern: value2(/'[a-z-]+'/.source),
+            pattern: value(/'[a-z-]+'/.source),
             lookbehind: true,
             alias: "safe"
           }
@@ -192336,13 +192252,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         findTemplateStrings(env2.tokens);
       });
-      function stringContent(value2) {
-        if (typeof value2 === "string") {
-          return value2;
-        } else if (Array.isArray(value2)) {
-          return value2.map(stringContent).join("");
+      function stringContent(value) {
+        if (typeof value === "string") {
+          return value;
+        } else if (Array.isArray(value)) {
+          return value.map(stringContent).join("");
         } else {
-          return stringContent(value2.content);
+          return stringContent(value.content);
         }
       }
     })(Prism2);
@@ -192552,14 +192468,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ];
       for (var i2 = 0; i2 < maybeClassNameTokens.length; i2++) {
         var token = maybeClassNameTokens[i2];
-        var value2 = Prism3.languages.javascript[token];
-        if (Prism3.util.type(value2) === "RegExp") {
-          value2 = Prism3.languages.javascript[token] = {
-            pattern: value2
+        var value = Prism3.languages.javascript[token];
+        if (Prism3.util.type(value) === "RegExp") {
+          value = Prism3.languages.javascript[token] = {
+            pattern: value
           };
         }
-        var inside = value2.inside || {};
-        value2.inside = inside;
+        var inside = value.inside || {};
+        value.inside = inside;
         inside["maybe-class-name"] = /^[A-Z][\s\S]*/;
       }
     })(Prism2);
@@ -201203,8 +201119,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return new Schema(property, normal, space2);
   }
-  function normalize$1(value2) {
-    return value2.toLowerCase();
+  function normalize$1(value) {
+    return value.toLowerCase();
   }
   class Info {
     constructor(property, attribute2) {
@@ -201262,16 +201178,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
   }
   DefinedInfo.prototype.defined = true;
-  function mark(values, key2, value2) {
-    if (value2) {
-      values[key2] = value2;
+  function mark(values, key2, value) {
+    if (value) {
+      values[key2] = value;
     }
   }
   function create$1(definition2) {
     const properties2 = {};
     const normals = {};
-    for (const [property, value2] of Object.entries(definition2.properties)) {
-      const info = new DefinedInfo(property, definition2.transform(definition2.attributes || {}, property), value2, definition2.space);
+    for (const [property, value] of Object.entries(definition2.properties)) {
+      const info = new DefinedInfo(property, definition2.transform(definition2.attributes || {}, property), value, definition2.space);
       if (definition2.mustUseProperty && definition2.mustUseProperty.includes(property)) {
         info.mustUseProperty = true;
       }
@@ -202268,30 +202184,30 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const cap$1 = /[A-Z]/g;
   const dash = /-[a-z]/g;
   const valid = /^data[-\w.:]+$/i;
-  function find(schema, value2) {
-    const normal = normalize$1(value2);
-    let property = value2;
+  function find(schema, value) {
+    const normal = normalize$1(value);
+    let property = value;
     let Type = Info;
     if (normal in schema.normal) {
       return schema.property[schema.normal[normal]];
     }
-    if (normal.length > 4 && normal.slice(0, 4) === "data" && valid.test(value2)) {
-      if (value2.charAt(4) === "-") {
-        const rest2 = value2.slice(5).replace(dash, camelcase$1);
+    if (normal.length > 4 && normal.slice(0, 4) === "data" && valid.test(value)) {
+      if (value.charAt(4) === "-") {
+        const rest2 = value.slice(5).replace(dash, camelcase$1);
         property = "data" + rest2.charAt(0).toUpperCase() + rest2.slice(1);
       } else {
-        const rest2 = value2.slice(4);
+        const rest2 = value.slice(4);
         if (!dash.test(rest2)) {
           let dashes = rest2.replace(cap$1, kebab);
           if (dashes.charAt(0) !== "-") {
             dashes = "-" + dashes;
           }
-          value2 = "data" + dashes;
+          value = "data" + dashes;
         }
       }
       Type = DefinedInfo;
     }
-    return new Type(property, value2);
+    return new Type(property, value);
   }
   function kebab($0) {
     return "-" + $0.toLowerCase();
@@ -202471,12 +202387,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       var result = __assign({}, base2);
       for (var _i2 = 0, _a2 = Object.entries(extension2); _i2 < _a2.length; _i2++) {
-        var _b2 = _a2[_i2], key2 = _b2[0], value2 = _b2[1];
+        var _b2 = _a2[_i2], key2 = _b2[0], value = _b2[1];
         if (key2 === "latest") {
           continue;
         }
         var mergeSchema = values[key2];
-        result[key2] = mergeSchema(base2[key2], value2);
+        result[key2] = mergeSchema(base2[key2], value);
       }
       return result;
     };
@@ -202505,17 +202421,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     var result = __assign({}, base2);
     for (var _i2 = 0, _a2 = Object.entries(extension2); _i2 < _a2.length; _i2++) {
-      var _b2 = _a2[_i2], key2 = _b2[0], value2 = _b2[1];
-      if (!value2) {
+      var _b2 = _a2[_i2], key2 = _b2[0], value = _b2[1];
+      if (!value) {
         delete result[key2];
         continue;
       }
       var baseValue = base2[key2];
       if (!baseValue) {
-        result[key2] = value2;
+        result[key2] = value;
         continue;
       }
-      result[key2] = baseValue.concat(value2);
+      result[key2] = baseValue.concat(value);
     }
     return result;
   }
@@ -203389,11 +203305,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             name: name_4
           };
         } else {
-          var value2 = parseIdentifier();
-          assert2(value2, "Expected attribute value.");
+          var value = parseIdentifier();
+          assert2(value, "Expected attribute value.");
           attr2.value = {
             type: "String",
-            value: value2
+            value
           };
         }
         skipWhitespace();
@@ -203786,8 +203702,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const ltrRange = "A-Za-z\xC0-\xD6\xD8-\xF6\xF8-\u02B8\u0300-\u0590\u0800-\u1FFF\u200E\u2C00-\uFB1C\uFE00-\uFE6F\uFEFD-\uFFFF";
   const rtl = new RegExp("^[^" + ltrRange + "]*[" + rtlRange + "]");
   const ltr = new RegExp("^[^" + rtlRange + "]*[" + ltrRange + "]");
-  function direction(value2) {
-    const source2 = String(value2 || "");
+  function direction(value) {
+    const source2 = String(value || "");
     return rtl.test(source2) ? "rtl" : ltr.test(source2) ? "ltr" : "neutral";
   }
   function enterState(state, node2) {
@@ -203847,13 +203763,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
   }
-  function directionBidi(value2) {
-    const result = direction(value2);
+  function directionBidi(value) {
+    const result = direction(value);
     return result === "neutral" ? void 0 : result;
   }
   function directionProperty(node2) {
-    const value2 = node2.type === "element" && typeof node2.properties.dir === "string" ? node2.properties.dir.toLowerCase() : void 0;
-    return value2 === "auto" || value2 === "ltr" || value2 === "rtl" ? value2 : void 0;
+    const value = node2.type === "element" && typeof node2.properties.dir === "string" ? node2.properties.dir.toLowerCase() : void 0;
+    return value === "auto" || value === "ltr" || value === "rtl" ? value : void 0;
   }
   function ok() {
   }
@@ -203862,60 +203778,60 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function attribute(query, element2, schema) {
     const info = find(schema, query.name);
     const propertyValue = element2.properties[info.property];
-    let value2 = normalizeValue(propertyValue, info);
+    let value = normalizeValue(propertyValue, info);
     if (!query.value) {
-      return value2 !== void 0;
+      return value !== void 0;
     }
     ok(query.value.type === "String");
     let key2 = query.value.value;
     if (query.caseSensitivityModifier === "i") {
       key2 = key2.toLowerCase();
-      if (value2) {
-        value2 = value2.toLowerCase();
+      if (value) {
+        value = value.toLowerCase();
       }
     }
-    if (value2 !== void 0) {
+    if (value !== void 0) {
       switch (query.operator) {
         case "=": {
-          return key2 === value2;
+          return key2 === value;
         }
         case "$=": {
-          return key2 === value2.slice(-key2.length);
+          return key2 === value.slice(-key2.length);
         }
         case "*=": {
-          return value2.includes(key2);
+          return value.includes(key2);
         }
         case "^=": {
-          return key2 === value2.slice(0, key2.length);
+          return key2 === value.slice(0, key2.length);
         }
         case "|=": {
-          return key2 === value2 || key2 === value2.slice(0, key2.length) && value2.charAt(key2.length) === "-";
+          return key2 === value || key2 === value.slice(0, key2.length) && value.charAt(key2.length) === "-";
         }
         case "~=": {
-          return key2 === value2 || parse$5(value2).includes(key2);
+          return key2 === value || parse$5(value).includes(key2);
         }
       }
     }
     return false;
   }
-  function normalizeValue(value2, info) {
-    if (value2 === null || value2 === void 0) ;
-    else if (typeof value2 === "boolean") {
-      if (value2) {
+  function normalizeValue(value, info) {
+    if (value === null || value === void 0) ;
+    else if (typeof value === "boolean") {
+      if (value) {
         return info.attribute;
       }
-    } else if (Array.isArray(value2)) {
-      if (value2.length > 0) {
-        return (info.commaSeparated ? stringify$2 : stringify$3)(value2);
+    } else if (Array.isArray(value)) {
+      if (value.length > 0) {
+        return (info.commaSeparated ? stringify$2 : stringify$3)(value);
       }
     } else {
-      return String(value2);
+      return String(value);
     }
   }
   const emptyClassNames = [];
   function className(query, element2) {
-    const value2 = element2.properties.className || emptyClassNames;
-    return value2.includes(query.name);
+    const value = element2.properties.className || emptyClassNames;
+    return value.includes(query.name);
   }
   function id$1(query, element2) {
     return element2.properties.id === query.name;
@@ -203976,25 +203892,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return true;
   }, true);
   function cast(values, name2) {
-    const value2 = values && typeof values === "string" ? [
+    const value = values && typeof values === "string" ? [
       values
     ] : values;
-    if (!value2 || typeof value2 !== "object" || !("length" in value2)) {
-      throw new Error("Invalid " + name2 + " `" + value2 + "`, expected non-empty string");
+    if (!value || typeof value !== "object" || !("length" in value)) {
+      throw new Error("Invalid " + name2 + " `" + value + "`, expected non-empty string");
     }
-    return value2;
+    return value;
   }
   const own$a = {}.hasOwnProperty;
   function hasProperty(node2, name2) {
-    const value2 = node2.type === "element" && own$a.call(node2.properties, name2) && node2.properties[name2];
-    return value2 !== null && value2 !== void 0 && value2 !== false;
+    const value = node2.type === "element" && own$a.call(node2.properties, name2) && node2.properties[name2];
+    return value !== null && value !== void 0 && value !== false;
   }
   const re = /[ \t\n\f\r]/g;
   function whitespace$1(thing) {
     return typeof thing === "object" ? thing.type === "text" ? empty$2(thing.value) : false : empty$2(thing);
   }
-  function empty$2(value2) {
-    return value2.replace(re, "") === "";
+  function empty$2(value) {
+    return value.replace(re, "") === "";
   }
   const whitespace = /* @__PURE__ */ new Set([
     9,
@@ -204053,12 +203969,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     function readNumber() {
       const start = idx;
-      let value2 = 0;
+      let value = 0;
       while (idx < formula.length && formula.charCodeAt(idx) >= ZERO && formula.charCodeAt(idx) <= NINE) {
-        value2 = value2 * 10 + (formula.charCodeAt(idx) - ZERO);
+        value = value * 10 + (formula.charCodeAt(idx) - ZERO);
         idx++;
       }
-      return idx === start ? null : value2;
+      return idx === start ? null : value;
     }
     function skipWhitespace() {
       while (idx < formula.length && whitespace.has(formula.charCodeAt(idx))) {
@@ -204092,15 +204008,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const own$9 = {}.hasOwnProperty;
   function zwitch(key2, options) {
     const settings = options || {};
-    function one2(value2, ...parameters) {
+    function one2(value, ...parameters) {
       let fn = one2.invalid;
       const handlers2 = one2.handlers;
-      if (value2 && own$9.call(value2, key2)) {
-        const id2 = String(value2[key2]);
+      if (value && own$9.call(value, key2)) {
+        const id2 = String(value[key2]);
         fn = own$9.call(handlers2, id2) ? handlers2[id2] : one2.unknown;
       }
       if (fn) {
-        return fn.call(this, value2, ...parameters);
+        return fn.call(this, value, ...parameters);
       }
     }
     one2.handlers = settings.handlers || {};
@@ -204193,11 +204109,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function getCachedNthCheck(query) {
     let cachedFunction = query._cachedFn;
     if (!cachedFunction) {
-      const value2 = query.argument;
-      if (value2.type !== "Formula") {
+      const value = query.argument;
+      if (value.type !== "Formula") {
         throw new Error("Expected `nth` formula, such as `even` or `2n+1` (`of` is not yet supported)");
       }
-      cachedFunction = nthCheck(value2.a + "n+" + value2.b);
+      cachedFunction = nthCheck(value.a + "n+" + value.b);
       query._cachedFn = cachedFunction;
     }
     return cachedFunction;
@@ -204551,8 +204467,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return;
   };
-  const getCommentObject = ({ value: value2 = "" }) => {
-    const param = getURLParameters(value2.replace(/^<!--(.*?)-->/, "$1").replace(/^rehype:/, ""));
+  const getCommentObject = ({ value = "" }) => {
+    const param = getURLParameters(value.replace(/^<!--(.*?)-->/, "$1").replace(/^rehype:/, ""));
     Object.keys(param).forEach((keyName) => {
       if (param[keyName] === "true") {
         param[keyName] = true;
@@ -204641,53 +204557,53 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const unpair = (index2) => {
       if ($2.has(index2)) return $2.get(index2);
-      const [type, value2] = _2[index2];
+      const [type, value] = _2[index2];
       switch (type) {
         case PRIMITIVE:
         case VOID:
-          return as(value2, index2);
+          return as(value, index2);
         case ARRAY: {
           const arr = as([], index2);
-          for (const index3 of value2) arr.push(unpair(index3));
+          for (const index3 of value) arr.push(unpair(index3));
           return arr;
         }
         case OBJECT: {
           const object = as({}, index2);
-          for (const [key2, index3] of value2) object[unpair(key2)] = unpair(index3);
+          for (const [key2, index3] of value) object[unpair(key2)] = unpair(index3);
           return object;
         }
         case DATE:
-          return as(new Date(value2), index2);
+          return as(new Date(value), index2);
         case REGEXP: {
-          const { source: source2, flags } = value2;
+          const { source: source2, flags } = value;
           return as(new RegExp(source2, flags), index2);
         }
         case MAP: {
           const map2 = as(/* @__PURE__ */ new Map(), index2);
-          for (const [key2, index3] of value2) map2.set(unpair(key2), unpair(index3));
+          for (const [key2, index3] of value) map2.set(unpair(key2), unpair(index3));
           return map2;
         }
         case SET: {
           const set2 = as(/* @__PURE__ */ new Set(), index2);
-          for (const index3 of value2) set2.add(unpair(index3));
+          for (const index3 of value) set2.add(unpair(index3));
           return set2;
         }
         case ERROR: {
-          const { name: name2, message: message2 } = value2;
+          const { name: name2, message: message2 } = value;
           return as(new env[name2](message2), index2);
         }
         case BIGINT:
-          return as(BigInt(value2), index2);
+          return as(BigInt(value), index2);
         case "BigInt":
-          return as(Object(BigInt(value2)), index2);
+          return as(Object(BigInt(value)), index2);
         case "ArrayBuffer":
-          return as(new Uint8Array(value2).buffer, value2);
+          return as(new Uint8Array(value).buffer, value);
         case "DataView": {
-          const { buffer: buffer2 } = new Uint8Array(value2);
-          return as(new DataView(buffer2), value2);
+          const { buffer: buffer2 } = new Uint8Array(value);
+          return as(new DataView(buffer2), value);
         }
       }
-      return as(new env[type](value2), index2);
+      return as(new env[type](value), index2);
     };
     return unpair;
   };
@@ -204695,13 +204611,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const EMPTY = "";
   const { toString: toString$1 } = {};
   const { keys } = Object;
-  const typeOf = (value2) => {
-    const type = typeof value2;
-    if (type !== "object" || !value2) return [
+  const typeOf = (value) => {
+    const type = typeof value;
+    if (type !== "object" || !value) return [
       PRIMITIVE,
       type
     ];
-    const asString = toString$1.call(value2).slice(8, -1);
+    const asString = toString$1.call(value).slice(8, -1);
     switch (asString) {
       case "Array":
         return [
@@ -204754,21 +204670,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   const shouldSkip = ([TYPE2, type]) => TYPE2 === PRIMITIVE && (type === "function" || type === "symbol");
   const serializer = (strict, json2, $2, _2) => {
-    const as = (out, value2) => {
+    const as = (out, value) => {
       const index2 = _2.push(out) - 1;
-      $2.set(value2, index2);
+      $2.set(value, index2);
       return index2;
     };
-    const pair = (value2) => {
-      if ($2.has(value2)) return $2.get(value2);
-      let [TYPE2, type] = typeOf(value2);
+    const pair = (value) => {
+      if ($2.has(value)) return $2.get(value);
+      let [TYPE2, type] = typeOf(value);
       switch (TYPE2) {
         case PRIMITIVE: {
-          let entry = value2;
+          let entry = value;
           switch (type) {
             case "bigint":
               TYPE2 = BIGINT;
-              entry = value2.toString();
+              entry = value.toString();
               break;
             case "function":
             case "symbol":
@@ -204778,34 +204694,34 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             case "undefined":
               return as([
                 VOID
-              ], value2);
+              ], value);
           }
           return as([
             TYPE2,
             entry
-          ], value2);
+          ], value);
         }
         case ARRAY: {
           if (type) {
-            let spread = value2;
+            let spread = value;
             if (type === "DataView") {
-              spread = new Uint8Array(value2.buffer);
+              spread = new Uint8Array(value.buffer);
             } else if (type === "ArrayBuffer") {
-              spread = new Uint8Array(value2);
+              spread = new Uint8Array(value);
             }
             return as([
               type,
               [
                 ...spread
               ]
-            ], value2);
+            ], value);
           }
           const arr = [];
           const index2 = as([
             TYPE2,
             arr
-          ], value2);
-          for (const entry of value2) arr.push(pair(entry));
+          ], value);
+          for (const entry of value) arr.push(pair(entry));
           return index2;
         }
         case OBJECT: {
@@ -204814,27 +204730,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               case "BigInt":
                 return as([
                   type,
-                  value2.toString()
-                ], value2);
+                  value.toString()
+                ], value);
               case "Boolean":
               case "Number":
               case "String":
                 return as([
                   type,
-                  value2.valueOf()
-                ], value2);
+                  value.valueOf()
+                ], value);
             }
           }
-          if (json2 && "toJSON" in value2) return pair(value2.toJSON());
+          if (json2 && "toJSON" in value) return pair(value.toJSON());
           const entries = [];
           const index2 = as([
             TYPE2,
             entries
-          ], value2);
-          for (const key2 of keys(value2)) {
-            if (strict || !shouldSkip(typeOf(value2[key2]))) entries.push([
+          ], value);
+          for (const key2 of keys(value)) {
+            if (strict || !shouldSkip(typeOf(value[key2]))) entries.push([
               pair(key2),
-              pair(value2[key2])
+              pair(value[key2])
             ]);
           }
           return index2;
@@ -204842,25 +204758,25 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         case DATE:
           return as([
             TYPE2,
-            value2.toISOString()
-          ], value2);
+            value.toISOString()
+          ], value);
         case REGEXP: {
-          const { source: source2, flags } = value2;
+          const { source: source2, flags } = value;
           return as([
             TYPE2,
             {
               source: source2,
               flags
             }
-          ], value2);
+          ], value);
         }
         case MAP: {
           const entries = [];
           const index2 = as([
             TYPE2,
             entries
-          ], value2);
-          for (const [key2, entry] of value2) {
+          ], value);
+          for (const [key2, entry] of value) {
             if (strict || !(shouldSkip(typeOf(key2)) || shouldSkip(typeOf(entry)))) entries.push([
               pair(key2),
               pair(entry)
@@ -204873,40 +204789,40 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           const index2 = as([
             TYPE2,
             entries
-          ], value2);
-          for (const entry of value2) {
+          ], value);
+          for (const entry of value) {
             if (strict || !shouldSkip(typeOf(entry))) entries.push(pair(entry));
           }
           return index2;
         }
       }
-      const { message: message2 } = value2;
+      const { message: message2 } = value;
       return as([
         TYPE2,
         {
           name: type,
           message: message2
         }
-      ], value2);
+      ], value);
     };
     return pair;
   };
-  const serialize$1 = (value2, { json: json2, lossy } = {}) => {
+  const serialize$1 = (value, { json: json2, lossy } = {}) => {
     const _2 = [];
-    return serializer(!(json2 || lossy), !!json2, /* @__PURE__ */ new Map(), _2)(value2), _2;
+    return serializer(!(json2 || lossy), !!json2, /* @__PURE__ */ new Map(), _2)(value), _2;
   };
   const structuredClone$1 = typeof structuredClone === "function" ? (any, options) => options && ("json" in options || "lossy" in options) ? deserialize(serialize$1(any, options)) : structuredClone(any) : (any, options) => deserialize(serialize$1(any, options));
   const search$1 = /[#.]/g;
   function parseSelector(selector, defaultTagName) {
-    const value2 = selector || "";
+    const value = selector || "";
     const props = {};
     let start = 0;
     let previous2;
     let tagName;
-    while (start < value2.length) {
+    while (start < value.length) {
       search$1.lastIndex = start;
-      const match = search$1.exec(value2);
-      const subvalue = value2.slice(start, match ? match.index : value2.length);
+      const match = search$1.exec(value);
+      const subvalue = value.slice(start, match ? match.index : value.length);
       if (subvalue) {
         if (!previous2) {
           tagName = subvalue;
@@ -204952,8 +204868,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         if (isChild(properties2)) {
           children.unshift(properties2);
         } else {
-          for (const [key2, value2] of Object.entries(properties2)) {
-            addProperty(schema, node2.properties, key2, value2);
+          for (const [key2, value] of Object.entries(properties2)) {
+            addProperty(schema, node2.properties, key2, value);
           }
         }
       }
@@ -204971,18 +204887,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return h2;
   }
-  function isChild(value2) {
-    if (value2 === null || typeof value2 !== "object" || Array.isArray(value2)) {
+  function isChild(value) {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) {
       return true;
     }
-    if (typeof value2.type !== "string") return false;
-    const record = value2;
-    const keys2 = Object.keys(value2);
+    if (typeof value.type !== "string") return false;
+    const record = value;
+    const keys2 = Object.keys(value);
     for (const key2 of keys2) {
-      const value3 = record[key2];
-      if (value3 && typeof value3 === "object") {
-        if (!Array.isArray(value3)) return true;
-        const list2 = value3;
+      const value2 = record[key2];
+      if (value2 && typeof value2 === "object") {
+        if (!Array.isArray(value2)) return true;
+        const list2 = value2;
         for (const item2 of list2) {
           if (typeof item2 !== "number" && typeof item2 !== "string") {
             return true;
@@ -204990,36 +204906,36 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       }
     }
-    if ("children" in value2 && Array.isArray(value2.children)) {
+    if ("children" in value && Array.isArray(value.children)) {
       return true;
     }
     return false;
   }
-  function addProperty(schema, properties2, key2, value2) {
+  function addProperty(schema, properties2, key2, value) {
     const info = find(schema, key2);
     let result;
-    if (value2 === null || value2 === void 0) return;
-    if (typeof value2 === "number") {
-      if (Number.isNaN(value2)) return;
-      result = value2;
-    } else if (typeof value2 === "boolean") {
-      result = value2;
-    } else if (typeof value2 === "string") {
+    if (value === null || value === void 0) return;
+    if (typeof value === "number") {
+      if (Number.isNaN(value)) return;
+      result = value;
+    } else if (typeof value === "boolean") {
+      result = value;
+    } else if (typeof value === "string") {
       if (info.spaceSeparated) {
-        result = parse$5(value2);
+        result = parse$5(value);
       } else if (info.commaSeparated) {
-        result = parse$4(value2);
+        result = parse$4(value);
       } else if (info.commaOrSpaceSeparated) {
-        result = parse$5(parse$4(value2).join(" "));
+        result = parse$5(parse$4(value).join(" "));
       } else {
-        result = parsePrimitive(info, info.property, value2);
+        result = parsePrimitive(info, info.property, value);
       }
-    } else if (Array.isArray(value2)) {
+    } else if (Array.isArray(value)) {
       result = [
-        ...value2
+        ...value
       ];
     } else {
-      result = info.property === "style" ? style(value2) : String(value2);
+      result = info.property === "style" ? style(value) : String(value);
     }
     if (Array.isArray(result)) {
       const finalResult = [];
@@ -205033,52 +204949,52 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     properties2[info.property] = result;
   }
-  function addChild(nodes, value2) {
-    if (value2 === null || value2 === void 0) ;
-    else if (typeof value2 === "number" || typeof value2 === "string") {
+  function addChild(nodes, value) {
+    if (value === null || value === void 0) ;
+    else if (typeof value === "number" || typeof value === "string") {
       nodes.push({
         type: "text",
-        value: String(value2)
+        value: String(value)
       });
-    } else if (Array.isArray(value2)) {
-      for (const child of value2) {
+    } else if (Array.isArray(value)) {
+      for (const child of value) {
         addChild(nodes, child);
       }
-    } else if (typeof value2 === "object" && "type" in value2) {
-      if (value2.type === "root") {
-        addChild(nodes, value2.children);
+    } else if (typeof value === "object" && "type" in value) {
+      if (value.type === "root") {
+        addChild(nodes, value.children);
       } else {
-        nodes.push(value2);
+        nodes.push(value);
       }
     } else {
-      throw new Error("Expected node, nodes, or string, got `" + value2 + "`");
+      throw new Error("Expected node, nodes, or string, got `" + value + "`");
     }
   }
-  function parsePrimitive(info, name2, value2) {
-    if (typeof value2 === "string") {
-      if (info.number && value2 && !Number.isNaN(Number(value2))) {
-        return Number(value2);
+  function parsePrimitive(info, name2, value) {
+    if (typeof value === "string") {
+      if (info.number && value && !Number.isNaN(Number(value))) {
+        return Number(value);
       }
-      if ((info.boolean || info.overloadedBoolean) && (value2 === "" || normalize$1(value2) === normalize$1(name2))) {
+      if ((info.boolean || info.overloadedBoolean) && (value === "" || normalize$1(value) === normalize$1(name2))) {
         return true;
       }
     }
-    return value2;
+    return value;
   }
   function style(styles2) {
     const result = [];
-    for (const [key2, value2] of Object.entries(styles2)) {
+    for (const [key2, value] of Object.entries(styles2)) {
       result.push([
         key2,
-        value2
+        value
       ].join(": "));
     }
     return result.join("; ");
   }
   function createAdjustMap(values) {
     const result = /* @__PURE__ */ new Map();
-    for (const value2 of values) {
-      result.set(value2.toLowerCase(), value2);
+    for (const value of values) {
+      result.set(value.toLowerCase(), value);
     }
     return result;
   }
@@ -205126,20 +205042,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const h = createH(html$4, "div");
   const s$1 = createH(svg, "g", svgCaseSensitiveTagNames);
   function location$1(file) {
-    const value2 = String(file);
+    const value = String(file);
     const indices = [];
     return {
       toOffset,
       toPoint
     };
     function toPoint(offset) {
-      if (typeof offset === "number" && offset > -1 && offset <= value2.length) {
+      if (typeof offset === "number" && offset > -1 && offset <= value.length) {
         let index2 = 0;
         while (true) {
           let end = indices[index2];
           if (end === void 0) {
-            const eol = next(value2, indices[index2 - 1]);
-            end = eol === -1 ? value2.length + 1 : eol + 1;
+            const eol = next(value, indices[index2 - 1]);
+            end = eol === -1 ? value.length + 1 : eol + 1;
             indices[index2] = end;
           }
           if (end > offset) {
@@ -205157,8 +205073,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (point2 && typeof point2.line === "number" && typeof point2.column === "number" && !Number.isNaN(point2.line) && !Number.isNaN(point2.column)) {
         while (indices.length < point2.line) {
           const from = indices[indices.length - 1];
-          const eol = next(value2, from);
-          const end = eol === -1 ? value2.length + 1 : eol + 1;
+          const eol = next(value, from);
+          const end = eol === -1 ? value.length + 1 : eol + 1;
           if (from === end) break;
           indices.push(end);
         }
@@ -205167,9 +205083,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
   }
-  function next(value2, from) {
-    const cr = value2.indexOf("\r", from);
-    const lf2 = value2.indexOf("\n", from);
+  function next(value, from) {
+    const cr = value.indexOf("\r", from);
+    const lf2 = value.indexOf("\n", from);
     if (lf2 === -1) return cr;
     if (cr === -1 || cr + 1 === lf2) return lf2;
     return cr < lf2 ? cr : lf2;
@@ -205451,17 +205367,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return result;
   }
-  function createProperty$1(schema, prop, value2) {
+  function createProperty$1(schema, prop, value) {
     const info = find(schema, prop);
-    if (value2 === false || value2 === null || value2 === void 0 || typeof value2 === "number" && Number.isNaN(value2) || !value2 && info.boolean) {
+    if (value === false || value === null || value === void 0 || typeof value === "number" && Number.isNaN(value) || !value && info.boolean) {
       return;
     }
-    if (Array.isArray(value2)) {
-      value2 = info.commaSeparated ? stringify$2(value2) : stringify$3(value2);
+    if (Array.isArray(value)) {
+      value = info.commaSeparated ? stringify$2(value) : stringify$3(value);
     }
     const attribute2 = {
       name: info.attribute,
-      value: value2 === true ? "" : String(value2)
+      value: value === true ? "" : String(value)
     };
     if (info.space && info.space !== "html" && info.space !== "svg") {
       const index2 = attribute2.name.indexOf(":");
@@ -206214,8 +206130,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return jumpOffset !== 0 && char === jumpOffset ? nodeIndex : -1;
     }
     if (jumpOffset) {
-      const value2 = char - jumpOffset;
-      return value2 < 0 || value2 >= branchCount ? -1 : decodeTree[nodeIndex + value2] - 1;
+      const value = char - jumpOffset;
+      return value < 0 || value >= branchCount ? -1 : decodeTree[nodeIndex + value] - 1;
     }
     let lo = nodeIndex;
     let hi2 = lo + branchCount - 1;
@@ -210050,10 +209966,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         parentNode: null
       };
     },
-    createTextNode(value2) {
+    createTextNode(value) {
       return {
         nodeName: "#text",
-        value: value2,
+        value,
         parentNode: null
       };
     },
@@ -210587,8 +210503,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (ns === NS.MATHML && tn === TAG_ID.ANNOTATION_XML) {
       for (let i2 = 0; i2 < attrs.length; i2++) {
         if (attrs[i2].name === ATTRS.ENCODING) {
-          const value2 = attrs[i2].value.toLowerCase();
-          return value2 === MIME_TYPES.TEXT_HTML || value2 === MIME_TYPES.APPLICATION_XML;
+          const value = attrs[i2].value.toLowerCase();
+          return value === MIME_TYPES.TEXT_HTML || value === MIME_TYPES.APPLICATION_XML;
         }
       }
     }
@@ -214061,12 +213977,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (declaration.type !== "declaration") {
         return;
       }
-      const { property, value: value2 } = declaration;
+      const { property, value } = declaration;
       if (hasIterator) {
-        iterator(property, value2, declaration);
-      } else if (value2) {
+        iterator(property, value, declaration);
+      } else if (value) {
         styleObject = styleObject || {};
-        styleObject[property] = value2;
+        styleObject[property] = value;
       }
     });
     return styleObject;
@@ -214118,9 +214034,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!style2 || typeof style2 !== "string") {
       return output;
     }
-    (0, style_to_object_1.default)(style2, function(property, value2) {
-      if (property && value2) {
-        output[(0, utilities_1.camelCase)(property, options)] = value2;
+    (0, style_to_object_1.default)(style2, function(property, value) {
+      if (property && value) {
+        output[(0, utilities_1.camelCase)(property, options)] = value;
       }
     });
     return output;
@@ -214128,18 +214044,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   StyleToJS.default = StyleToJS;
   var cjs = StyleToJS;
   const styleToJs = getDefaultExportFromCjs$1(cjs);
-  function stringifyPosition(value2) {
-    if (!value2 || typeof value2 !== "object") {
+  function stringifyPosition(value) {
+    if (!value || typeof value !== "object") {
       return "";
     }
-    if ("position" in value2 || "type" in value2) {
-      return position(value2.position);
+    if ("position" in value || "type" in value) {
+      return position(value.position);
     }
-    if ("start" in value2 || "end" in value2) {
-      return position(value2);
+    if ("start" in value || "end" in value) {
+      return position(value);
     }
-    if ("line" in value2 || "column" in value2) {
-      return point$1(value2);
+    if ("line" in value || "column" in value) {
+      return point$1(value);
     }
     return "";
   }
@@ -214149,8 +214065,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function position(pos) {
     return point$1(pos && pos.start) + "-" + point$1(pos && pos.end);
   }
-  function index(value2) {
-    return value2 && typeof value2 === "number" ? value2 : 1;
+  function index(value) {
+    return value && typeof value === "number" ? value : 1;
   }
   class VFileMessage extends Error {
     constructor(causeOrReason, optionsOrParentOrPlace, origin) {
@@ -214386,9 +214302,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function addChildren(props, children) {
     if (children.length > 0) {
-      const value2 = children.length > 1 ? children : children[0];
-      if (value2) {
-        props.children = value2;
+      const value = children.length > 1 ? children : children[0];
+      if (value) {
+        props.children = value;
       }
     }
   }
@@ -214420,11 +214336,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (prop !== "children" && own$6.call(node2.properties, prop)) {
         const result = createProperty(state, prop, node2.properties[prop]);
         if (result) {
-          const [key2, value2] = result;
-          if (state.tableCellAlignToStyle && key2 === "align" && typeof value2 === "string" && tableCellElement.has(node2.tagName)) {
-            alignValue = value2;
+          const [key2, value] = result;
+          if (state.tableCellAlignToStyle && key2 === "align" && typeof value === "string" && tableCellElement.has(node2.tagName)) {
+            alignValue = value;
           } else {
-            props[key2] = value2;
+            props[key2] = value;
           }
         }
       }
@@ -214453,20 +214369,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       } else {
         const name2 = attribute2.name;
-        let value2;
+        let value;
         if (attribute2.value && typeof attribute2.value === "object") {
           if (attribute2.value.data && attribute2.value.data.estree && state.evaluater) {
             const program = attribute2.value.data.estree;
             const expression = program.body[0];
             ok(expression.type === "ExpressionStatement");
-            value2 = state.evaluater.evaluateExpression(expression.expression);
+            value = state.evaluater.evaluateExpression(expression.expression);
           } else {
             crashEstree(state, node2.position);
           }
         } else {
-          value2 = attribute2.value === null ? true : attribute2.value;
+          value = attribute2.value === null ? true : attribute2.value;
         }
-        props[name2] = value2;
+        props[name2] = value;
       }
     }
     return props;
@@ -214491,16 +214407,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return children;
   }
-  function createProperty(state, prop, value2) {
+  function createProperty(state, prop, value) {
     const info = find(state.schema, prop);
-    if (value2 === null || value2 === void 0 || typeof value2 === "number" && Number.isNaN(value2)) {
+    if (value === null || value === void 0 || typeof value === "number" && Number.isNaN(value)) {
       return;
     }
-    if (Array.isArray(value2)) {
-      value2 = info.commaSeparated ? stringify$2(value2) : stringify$3(value2);
+    if (Array.isArray(value)) {
+      value = info.commaSeparated ? stringify$2(value) : stringify$3(value);
     }
     if (info.property === "style") {
-      let styleObject = typeof value2 === "object" ? value2 : parseStyle(state, String(value2));
+      let styleObject = typeof value === "object" ? value : parseStyle(state, String(value));
       if (state.stylePropertyNameCase === "css") {
         styleObject = transformStylesToCssCasing(styleObject);
       }
@@ -214511,12 +214427,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return [
       state.elementAttributeNameCase === "react" && info.space ? hastToReact[info.property] || info.property : info.attribute,
-      value2
+      value
     ];
   }
-  function parseStyle(state, value2) {
+  function parseStyle(state, value) {
     try {
-      return styleToJs(value2, {
+      return styleToJs(value, {
         reactCompat: true
       });
     } catch (error2) {
@@ -214660,26 +214576,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]
   };
   const emptyOptions$6 = {};
-  function toString(value2, options) {
+  function toString(value, options) {
     const settings = emptyOptions$6;
     const includeImageAlt = typeof settings.includeImageAlt === "boolean" ? settings.includeImageAlt : true;
     const includeHtml = typeof settings.includeHtml === "boolean" ? settings.includeHtml : true;
-    return one$1(value2, includeImageAlt, includeHtml);
+    return one$1(value, includeImageAlt, includeHtml);
   }
-  function one$1(value2, includeImageAlt, includeHtml) {
-    if (node(value2)) {
-      if ("value" in value2) {
-        return value2.type === "html" && !includeHtml ? "" : value2.value;
+  function one$1(value, includeImageAlt, includeHtml) {
+    if (node(value)) {
+      if ("value" in value) {
+        return value.type === "html" && !includeHtml ? "" : value.value;
       }
-      if (includeImageAlt && "alt" in value2 && value2.alt) {
-        return value2.alt;
+      if (includeImageAlt && "alt" in value && value.alt) {
+        return value.alt;
       }
-      if ("children" in value2) {
-        return all$1(value2.children, includeImageAlt, includeHtml);
+      if ("children" in value) {
+        return all$1(value.children, includeImageAlt, includeHtml);
       }
     }
-    if (Array.isArray(value2)) {
-      return all$1(value2, includeImageAlt, includeHtml);
+    if (Array.isArray(value)) {
+      return all$1(value, includeImageAlt, includeHtml);
     }
     return "";
   }
@@ -214691,8 +214607,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return result.join("");
   }
-  function node(value2) {
-    return Boolean(value2 && typeof value2 === "object");
+  function node(value) {
+    return Boolean(value && typeof value === "object");
   }
   function splice(list2, start, remove2, items) {
     const end = list2.length;
@@ -214745,9 +214661,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (right) {
         for (code2 in right) {
           if (!hasOwnProperty.call(left, code2)) left[code2] = [];
-          const value2 = right[code2];
-          constructs(left[code2], Array.isArray(value2) ? value2 : value2 ? [
-            value2
+          const value = right[code2];
+          constructs(left[code2], Array.isArray(value) ? value : value ? [
+            value
           ] : []);
         }
       }
@@ -214761,15 +214677,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     splice(existing, 0, 0, before);
   }
-  function decodeNumericCharacterReference(value2, base2) {
-    const code2 = Number.parseInt(value2, base2);
+  function decodeNumericCharacterReference(value, base2) {
+    const code2 = Number.parseInt(value, base2);
     if (code2 < 9 || code2 === 11 || code2 > 13 && code2 < 32 || code2 > 126 && code2 < 160 || code2 > 55295 && code2 < 57344 || code2 > 64975 && code2 < 65008 || (code2 & 65535) === 65535 || (code2 & 65535) === 65534 || code2 > 1114111) {
       return "\uFFFD";
     }
     return String.fromCodePoint(code2);
   }
-  function normalizeIdentifier(value2) {
-    return value2.replace(/[\t\n\r ]+/g, " ").replace(/^ | $/g, "").toLowerCase().toUpperCase();
+  function normalizeIdentifier(value) {
+    return value.replace(/[\t\n\r ]+/g, " ").replace(/^ | $/g, "").toLowerCase().toUpperCase();
   }
   const asciiAlpha = regexCheck(/[A-Za-z]/);
   const asciiAlphanumeric = regexCheck(/[\dA-Za-z]/);
@@ -214797,22 +214713,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return code2 !== null && code2 > -1 && regex2.test(String.fromCharCode(code2));
     }
   }
-  function normalizeUri(value2) {
+  function normalizeUri(value) {
     const result = [];
     let index2 = -1;
     let start = 0;
     let skip = 0;
-    while (++index2 < value2.length) {
-      const code2 = value2.charCodeAt(index2);
+    while (++index2 < value.length) {
+      const code2 = value.charCodeAt(index2);
       let replace2 = "";
-      if (code2 === 37 && asciiAlphanumeric(value2.charCodeAt(index2 + 1)) && asciiAlphanumeric(value2.charCodeAt(index2 + 2))) {
+      if (code2 === 37 && asciiAlphanumeric(value.charCodeAt(index2 + 1)) && asciiAlphanumeric(value.charCodeAt(index2 + 2))) {
         skip = 2;
       } else if (code2 < 128) {
         if (!/[!#$&-;=?-Z_a-z~]/.test(String.fromCharCode(code2))) {
           replace2 = String.fromCharCode(code2);
         }
       } else if (code2 > 55295 && code2 < 57344) {
-        const next2 = value2.charCodeAt(index2 + 1);
+        const next2 = value.charCodeAt(index2 + 1);
         if (code2 < 56320 && next2 > 56319 && next2 < 57344) {
           replace2 = String.fromCharCode(code2, next2);
           skip = 1;
@@ -214823,7 +214739,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         replace2 = String.fromCharCode(code2);
       }
       if (replace2) {
-        result.push(value2.slice(start, index2), encodeURIComponent(replace2));
+        result.push(value.slice(start, index2), encodeURIComponent(replace2));
         start = index2 + skip + 1;
         replace2 = "";
       }
@@ -214832,7 +214748,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         skip = 0;
       }
     }
-    return result.join("") + value2.slice(start);
+    return result.join("") + value.slice(start);
   }
   function factorySpace(effects, ok2, type, max2) {
     const limit = max2 ? max2 - 1 : Number.POSITIVE_INFINITY;
@@ -215513,7 +215429,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       effects.enter("characterReferenceValue");
       max2 = 31;
       test2 = asciiAlphanumeric;
-      return value2(code2);
+      return value(code2);
     }
     function numeric(code2) {
       if (code2 === 88 || code2 === 120) {
@@ -215523,14 +215439,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         effects.enter("characterReferenceValue");
         max2 = 6;
         test2 = asciiHexDigit;
-        return value2;
+        return value;
       }
       effects.enter("characterReferenceValue");
       max2 = 7;
       test2 = asciiDigit;
-      return value2(code2);
+      return value(code2);
     }
-    function value2(code2) {
+    function value(code2) {
       if (code2 === 59 && size) {
         const token = effects.exit("characterReferenceValue");
         if (test2 === asciiAlphanumeric && !decodeNamedCharacterReference(self2.sliceSerialize(token))) {
@@ -215544,7 +215460,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       if (test2(code2) && size++ < max2) {
         effects.consume(code2);
-        return value2;
+        return value;
       }
       return nok(code2);
     }
@@ -216785,10 +216701,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return nok(code2);
     }
     function cdataOpenInside(code2) {
-      const value2 = "CDATA[";
-      if (code2 === value2.charCodeAt(index2++)) {
+      const value = "CDATA[";
+      if (code2 === value.charCodeAt(index2++)) {
         effects.consume(code2);
-        if (index2 === value2.length) {
+        if (index2 === value.length) {
           return self2.interrupt ? ok2 : continuation;
         }
         return cdataOpenInside;
@@ -217152,10 +217068,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return code2 === 62 ? end(code2) : code2 === 45 ? commentClose(code2) : comment2(code2);
     }
     function cdataOpenInside(code2) {
-      const value2 = "CDATA[";
-      if (code2 === value2.charCodeAt(index2++)) {
+      const value = "CDATA[";
+      if (code2 === value.charCodeAt(index2++)) {
         effects.consume(code2);
-        return index2 === value2.length ? cdata : cdataOpenInside;
+        return index2 === value.length ? cdata : cdataOpenInside;
       }
       return nok(code2);
     }
@@ -218286,8 +218202,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         offset
       };
     }
-    function defineSkip(value2) {
-      columnStart[value2.line] = value2.column;
+    function defineSkip(value) {
+      columnStart[value.line] = value.column;
       accountForPotentialSkip();
     }
     function main2() {
@@ -218489,37 +218405,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let atTab;
     while (++index2 < chunks.length) {
       const chunk = chunks[index2];
-      let value2;
+      let value;
       if (typeof chunk === "string") {
-        value2 = chunk;
+        value = chunk;
       } else switch (chunk) {
         case -5: {
-          value2 = "\r";
+          value = "\r";
           break;
         }
         case -4: {
-          value2 = "\n";
+          value = "\n";
           break;
         }
         case -3: {
-          value2 = "\r\n";
+          value = "\r\n";
           break;
         }
         case -2: {
-          value2 = expandTabs ? " " : "	";
+          value = expandTabs ? " " : "	";
           break;
         }
         case -1: {
           if (!expandTabs && atTab) continue;
-          value2 = " ";
+          value = " ";
           break;
         }
         default: {
-          value2 = String.fromCharCode(chunk);
+          value = String.fromCharCode(chunk);
         }
       }
       atTab = chunk === -2;
-      result.push(value2);
+      result.push(value);
     }
     return result.join("");
   }
@@ -218559,29 +218475,29 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let start = true;
     let atCarriageReturn;
     return preprocessor;
-    function preprocessor(value2, encoding, end) {
+    function preprocessor(value, encoding, end) {
       const chunks = [];
       let match;
       let next2;
       let startPosition;
       let endPosition;
       let code2;
-      value2 = buffer2 + (typeof value2 === "string" ? value2.toString() : new TextDecoder(encoding || void 0).decode(value2));
+      value = buffer2 + (typeof value === "string" ? value.toString() : new TextDecoder(encoding || void 0).decode(value));
       startPosition = 0;
       buffer2 = "";
       if (start) {
-        if (value2.charCodeAt(0) === 65279) {
+        if (value.charCodeAt(0) === 65279) {
           startPosition++;
         }
         start = void 0;
       }
-      while (startPosition < value2.length) {
+      while (startPosition < value.length) {
         search.lastIndex = startPosition;
-        match = search.exec(value2);
-        endPosition = match && match.index !== void 0 ? match.index : value2.length;
-        code2 = value2.charCodeAt(endPosition);
+        match = search.exec(value);
+        endPosition = match && match.index !== void 0 ? match.index : value.length;
+        code2 = value.charCodeAt(endPosition);
         if (!match) {
-          buffer2 = value2.slice(startPosition);
+          buffer2 = value.slice(startPosition);
           break;
         }
         if (code2 === 10 && startPosition === endPosition && atCarriageReturn) {
@@ -218593,7 +218509,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             atCarriageReturn = void 0;
           }
           if (startPosition < endPosition) {
-            chunks.push(value2.slice(startPosition, endPosition));
+            chunks.push(value.slice(startPosition, endPosition));
             column += endPosition - startPosition;
           }
           switch (code2) {
@@ -218630,8 +218546,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
   }
   const characterEscapeOrReference = /\\([!-/:-@[-`{-~])|&(#(?:\d{1,7}|x[\da-f]{1,6})|[\da-z]{1,31});/gi;
-  function decodeString(value2) {
-    return value2.replace(characterEscapeOrReference, decode);
+  function decodeString(value) {
+    return value.replace(characterEscapeOrReference, decode);
   }
   function decode($0, $1, $2) {
     if ($1) {
@@ -218646,12 +218562,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return decodeNamedCharacterReference($2) || $0;
   }
   const own$5 = {}.hasOwnProperty;
-  function fromMarkdown(value2, encoding, options) {
+  function fromMarkdown(value, encoding, options) {
     if (typeof encoding !== "string") {
       options = encoding;
       encoding = void 0;
     }
-    return compiler(options)(postprocess(parse(options).document().write(preprocess()(value2, encoding, true))));
+    return compiler(options)(postprocess(parse(options).document().write(preprocess()(value, encoding, true))));
   }
   function compiler(options) {
     const config2 = {
@@ -219128,14 +219044,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     function onexitlabel() {
       const fragment2 = this.stack[this.stack.length - 1];
-      const value2 = this.resume();
+      const value = this.resume();
       const node2 = this.stack[this.stack.length - 1];
       this.data.inReference = true;
       if (node2.type === "link") {
         const children = fragment2.children;
         node2.children = children;
       } else {
-        node2.alt = value2;
+        node2.alt = value;
       }
     }
     function onexitresourcedestinationstring() {
@@ -219167,16 +219083,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     function onexitcharacterreferencevalue(token) {
       const data3 = this.sliceSerialize(token);
       const type = this.data.characterReferenceType;
-      let value2;
+      let value;
       if (type) {
-        value2 = decodeNumericCharacterReference(data3, type === "characterReferenceMarkerNumeric" ? 10 : 16);
+        value = decodeNumericCharacterReference(data3, type === "characterReferenceMarkerNumeric" ? 10 : 16);
         this.data.characterReferenceType = void 0;
       } else {
         const result = decodeNamedCharacterReference(data3);
-        value2 = result;
+        value = result;
       }
       const tail = this.stack[this.stack.length - 1];
-      tail.value += value2;
+      tail.value += value;
     }
     function onexitcharacterreference(token) {
       const tail = this.stack.pop();
@@ -219312,11 +219228,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function configure(combined, extensions) {
     let index2 = -1;
     while (++index2 < extensions.length) {
-      const value2 = extensions[index2];
-      if (Array.isArray(value2)) {
-        configure(combined, value2);
+      const value = extensions[index2];
+      if (Array.isArray(value)) {
+        configure(combined, value);
       } else {
-        extension(combined, value2);
+        extension(combined, value);
       }
     }
   }
@@ -219406,7 +219322,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ];
   }
   function code$3(state, node2) {
-    const value2 = node2.value ? node2.value + "\n" : "";
+    const value = node2.value ? node2.value + "\n" : "";
     const properties2 = {};
     const language = node2.lang ? node2.lang.split(/\s+/) : [];
     if (language.length > 0) {
@@ -219421,7 +219337,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         {
           type: "text",
-          value: value2
+          value
         }
       ]
     };
@@ -219890,8 +219806,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   const tab = 9;
   const space = 32;
-  function trimLines(value2) {
-    const source2 = String(value2);
+  function trimLines(value) {
+    const source2 = String(value);
     const search2 = /\r?\n|\r/g;
     let match = search2.exec(source2);
     let last2 = 0;
@@ -219904,24 +219820,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     lines.push(trimLine(source2.slice(last2), last2 > 0, false));
     return lines.join("");
   }
-  function trimLine(value2, start, end) {
+  function trimLine(value, start, end) {
     let startIndex = 0;
-    let endIndex = value2.length;
+    let endIndex = value.length;
     if (start) {
-      let code2 = value2.codePointAt(startIndex);
+      let code2 = value.codePointAt(startIndex);
       while (code2 === tab || code2 === space) {
         startIndex++;
-        code2 = value2.codePointAt(startIndex);
+        code2 = value.codePointAt(startIndex);
       }
     }
     if (end) {
-      let code2 = value2.codePointAt(endIndex - 1);
+      let code2 = value.codePointAt(endIndex - 1);
       while (code2 === tab || code2 === space) {
         endIndex--;
-        code2 = value2.codePointAt(endIndex - 1);
+        code2 = value.codePointAt(endIndex - 1);
       }
     }
-    return endIndex > startIndex ? value2.slice(startIndex, endIndex) : "";
+    return endIndex > startIndex ? value.slice(startIndex, endIndex) : "";
   }
   function text$3(state, node2) {
     const result = {
@@ -220275,14 +220191,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return result;
   }
-  function trimMarkdownSpaceStart(value2) {
+  function trimMarkdownSpaceStart(value) {
     let index2 = 0;
-    let code2 = value2.charCodeAt(index2);
+    let code2 = value.charCodeAt(index2);
     while (code2 === 9 || code2 === 32) {
       index2++;
-      code2 = value2.charCodeAt(index2);
+      code2 = value.charCodeAt(index2);
     }
-    return value2.slice(index2);
+    return value.slice(index2);
   }
   function toHast(tree, options) {
     const state = createState(tree, options);
@@ -220416,12 +220332,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return target;
   };
   const extend$1 = getDefaultExportFromCjs$1(extend);
-  function isPlainObject(value2) {
-    if (typeof value2 !== "object" || value2 === null) {
+  function isPlainObject(value) {
+    if (typeof value !== "object" || value === null) {
       return false;
     }
-    const prototype = Object.getPrototypeOf(value2);
-    return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value2) && !(Symbol.iterator in value2);
+    const prototype = Object.getPrototypeOf(value);
+    return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);
   }
   function trough() {
     const fns = [];
@@ -220472,7 +220388,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const fnExpectsCallback = middleware.length > parameters.length;
       let result;
       if (fnExpectsCallback) {
-        parameters.push(done2);
+        parameters.push(done);
       }
       try {
         result = middleware.apply(this, parameters);
@@ -220481,26 +220397,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         if (fnExpectsCallback && called) {
           throw exception;
         }
-        return done2(exception);
+        return done(exception);
       }
       if (!fnExpectsCallback) {
         if (result && result.then && typeof result.then === "function") {
-          result.then(then, done2);
+          result.then(then, done);
         } else if (result instanceof Error) {
-          done2(result);
+          done(result);
         } else {
           then(result);
         }
       }
     }
-    function done2(error2, ...output) {
+    function done(error2, ...output) {
       if (!called) {
         called = true;
         callback(error2, ...output);
       }
     }
-    function then(value2) {
-      done2(null, value2);
+    function then(value) {
+      done(null, value);
     }
   }
   const minpath = {
@@ -220638,14 +220554,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function normalize(path2) {
     assertPath$1(path2);
     const absolute = path2.codePointAt(0) === 47;
-    let value2 = normalizeString(path2, !absolute);
-    if (value2.length === 0 && !absolute) {
-      value2 = ".";
+    let value = normalizeString(path2, !absolute);
+    if (value.length === 0 && !absolute) {
+      value = ".";
     }
-    if (value2.length > 0 && path2.codePointAt(path2.length - 1) === 47) {
-      value2 += "/";
+    if (value.length > 0 && path2.codePointAt(path2.length - 1) === 47) {
+      value += "/";
     }
-    return absolute ? "/" + value2 : value2;
+    return absolute ? "/" + value : value;
   }
   function normalizeString(path2, allowAboveRoot) {
     let result = "";
@@ -220769,20 +220685,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "dirname"
   ];
   class VFile {
-    constructor(value2) {
+    constructor(value) {
       let options;
-      if (!value2) {
+      if (!value) {
         options = {};
-      } else if (isUrl(value2)) {
+      } else if (isUrl(value)) {
         options = {
-          path: value2
+          path: value
         };
-      } else if (typeof value2 === "string" || isUint8Array$1(value2)) {
+      } else if (typeof value === "string" || isUint8Array$1(value)) {
         options = {
-          value: value2
+          value
         };
       } else {
-        options = value2;
+        options = value;
       }
       this.cwd = "cwd" in options ? "" : minproc.cwd();
       this.data = {};
@@ -220905,16 +220821,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       throw new Error("Setting `" + name2 + "` requires `path` to be set too");
     }
   }
-  function isUint8Array$1(value2) {
-    return Boolean(value2 && typeof value2 === "object" && "byteLength" in value2 && "byteOffset" in value2);
+  function isUint8Array$1(value) {
+    return Boolean(value && typeof value === "object" && "byteLength" in value && "byteOffset" in value);
   }
   const CallableInstance = function(property) {
     const self2 = this;
     const constr = self2.constructor;
     const proto2 = constr.prototype;
-    const value2 = proto2[property];
+    const value = proto2[property];
     const apply = function() {
-      return value2.apply(apply, arguments);
+      return value.apply(apply, arguments);
     };
     Object.setPrototypeOf(apply, proto2);
     return apply;
@@ -220943,11 +220859,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       destination.data(extend$1(true, {}, this.namespace));
       return destination;
     }
-    data(key2, value2) {
+    data(key2, value) {
       if (typeof key2 === "string") {
         if (arguments.length === 2) {
           assertUnfrozen("data", this.frozen);
-          this.namespace[key2] = value2;
+          this.namespace[key2] = value;
           return this;
         }
         return own$3.call(this.namespace, key2) && this.namespace[key2] || void 0;
@@ -220988,12 +220904,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       assertParser("parse", parser2);
       return parser2(String(realFile), realFile);
     }
-    process(file, done2) {
+    process(file, done) {
       const self2 = this;
       this.freeze();
       assertParser("process", this.parser || this.Parser);
       assertCompiler("process", this.compiler || this.Compiler);
-      return done2 ? executor(void 0, done2) : new Promise(executor);
+      return done ? executor(void 0, done) : new Promise(executor);
       function executor(resolve, reject) {
         const realFile = vfile(file);
         const parseTree = self2.parse(realFile);
@@ -221016,7 +220932,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           } else if (resolve) {
             resolve(file2);
           } else {
-            done2(void 0, file2);
+            done(void 0, file2);
           }
         }
       }
@@ -221036,15 +220952,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         result = file2;
       }
     }
-    run(tree, file, done2) {
+    run(tree, file, done) {
       assertNode(tree);
       this.freeze();
       const transformers = this.transformers;
-      if (!done2 && typeof file === "function") {
-        done2 = file;
+      if (!done && typeof file === "function") {
+        done = file;
         file = void 0;
       }
-      return done2 ? executor(void 0, done2) : new Promise(executor);
+      return done ? executor(void 0, done) : new Promise(executor);
       function executor(resolve, reject) {
         const realFile = vfile(file);
         transformers.run(tree, realFile, realDone);
@@ -221055,7 +220971,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           } else if (resolve) {
             resolve(resultingTree);
           } else {
-            done2(void 0, resultingTree, file2);
+            done(void 0, resultingTree, file2);
           }
         }
       }
@@ -221080,35 +220996,35 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       assertNode(tree);
       return compiler2(tree, realFile);
     }
-    use(value2, ...parameters) {
+    use(value, ...parameters) {
       const attachers = this.attachers;
       const namespace = this.namespace;
       assertUnfrozen("use", this.frozen);
-      if (value2 === null || value2 === void 0) ;
-      else if (typeof value2 === "function") {
-        addPlugin(value2, parameters);
-      } else if (typeof value2 === "object") {
-        if (Array.isArray(value2)) {
-          addList(value2);
+      if (value === null || value === void 0) ;
+      else if (typeof value === "function") {
+        addPlugin(value, parameters);
+      } else if (typeof value === "object") {
+        if (Array.isArray(value)) {
+          addList(value);
         } else {
-          addPreset(value2);
+          addPreset(value);
         }
       } else {
-        throw new TypeError("Expected usable value, not `" + value2 + "`");
+        throw new TypeError("Expected usable value, not `" + value + "`");
       }
       return this;
-      function add2(value3) {
-        if (typeof value3 === "function") {
-          addPlugin(value3, []);
-        } else if (typeof value3 === "object") {
-          if (Array.isArray(value3)) {
-            const [plugin, ...parameters2] = value3;
+      function add2(value2) {
+        if (typeof value2 === "function") {
+          addPlugin(value2, []);
+        } else if (typeof value2 === "object") {
+          if (Array.isArray(value2)) {
+            const [plugin, ...parameters2] = value2;
             addPlugin(plugin, parameters2);
           } else {
-            addPreset(value3);
+            addPreset(value2);
           }
         } else {
-          throw new TypeError("Expected usable value, not `" + value3 + "`");
+          throw new TypeError("Expected usable value, not `" + value2 + "`");
         }
       }
       function addPreset(result) {
@@ -221162,13 +221078,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
   }
   const unified = new Processor().freeze();
-  function assertParser(name2, value2) {
-    if (typeof value2 !== "function") {
+  function assertParser(name2, value) {
+    if (typeof value !== "function") {
       throw new TypeError("Cannot `" + name2 + "` without `parser`");
     }
   }
-  function assertCompiler(name2, value2) {
-    if (typeof value2 !== "function") {
+  function assertCompiler(name2, value) {
+    if (typeof value !== "function") {
       throw new TypeError("Cannot `" + name2 + "` without `compiler`");
     }
   }
@@ -221187,17 +221103,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       throw new Error("`" + name2 + "` finished async. Use `" + asyncName + "` instead");
     }
   }
-  function vfile(value2) {
-    return looksLikeAVFile(value2) ? value2 : new VFile(value2);
+  function vfile(value) {
+    return looksLikeAVFile(value) ? value : new VFile(value);
   }
-  function looksLikeAVFile(value2) {
-    return Boolean(value2 && typeof value2 === "object" && "message" in value2 && "messages" in value2);
+  function looksLikeAVFile(value) {
+    return Boolean(value && typeof value === "object" && "message" in value && "messages" in value);
   }
-  function looksLikeAValue(value2) {
-    return typeof value2 === "string" || isUint8Array(value2);
+  function looksLikeAValue(value) {
+    return typeof value === "string" || isUint8Array(value);
   }
-  function isUint8Array(value2) {
-    return Boolean(value2 && typeof value2 === "object" && "byteLength" in value2 && "byteOffset" in value2);
+  function isUint8Array(value) {
+    return Boolean(value && typeof value === "object" && "byteLength" in value && "byteOffset" in value);
   }
   const changelog$1 = "https://github.com/remarkjs/react-markdown/blob/main/changelog.md";
   const emptyPlugins$1 = [];
@@ -221345,10 +221261,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         let key2;
         for (key2 in urlAttributes) {
           if (Object.hasOwn(urlAttributes, key2) && Object.hasOwn(node2.properties, key2)) {
-            const value2 = node2.properties[key2];
+            const value = node2.properties[key2];
             const test2 = urlAttributes[key2];
             if (test2 === null || test2.includes(node2.tagName)) {
-              node2.properties[key2] = urlTransform(String(value2 || ""), key2, node2);
+              node2.properties[key2] = urlTransform(String(value || ""), key2, node2);
             }
           }
         }
@@ -221369,18 +221285,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
   }
-  function defaultUrlTransform$2(value2) {
-    const colon = value2.indexOf(":");
-    const questionMark = value2.indexOf("?");
-    const numberSign = value2.indexOf("#");
-    const slash = value2.indexOf("/");
-    if (colon === -1 || slash !== -1 && colon > slash || questionMark !== -1 && colon > questionMark || numberSign !== -1 && colon > numberSign || safeProtocol$1.test(value2.slice(0, colon))) {
-      return value2;
+  function defaultUrlTransform$2(value) {
+    const colon = value.indexOf(":");
+    const questionMark = value.indexOf("?");
+    const numberSign = value.indexOf("#");
+    const slash = value.indexOf("/");
+    if (colon === -1 || slash !== -1 && colon > slash || questionMark !== -1 && colon > questionMark || numberSign !== -1 && colon > numberSign || safeProtocol$1.test(value.slice(0, colon))) {
+      return value;
     }
     return "";
   }
-  function ccount(value2, character) {
-    const source2 = String(value2);
+  function ccount(value, character) {
+    const source2 = String(value);
     if (typeof character !== "string") {
       throw new TypeError("Expected character");
     }
@@ -221442,14 +221358,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             node2
           ]
         };
-        let value2 = replace2(...match, matchObject);
-        if (typeof value2 === "string") {
-          value2 = value2.length > 0 ? {
+        let value = replace2(...match, matchObject);
+        if (typeof value === "string") {
+          value = value.length > 0 ? {
             type: "text",
-            value: value2
+            value
           } : void 0;
         }
-        if (value2 === false) {
+        if (value === false) {
           find2.lastIndex = position2 + 1;
         } else {
           if (start !== position2) {
@@ -221458,10 +221374,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               value: node2.value.slice(start, position2)
             });
           }
-          if (Array.isArray(value2)) {
-            nodes.push(...value2);
-          } else if (value2) {
-            nodes.push(value2);
+          if (Array.isArray(value)) {
+            nodes.push(...value);
+          } else if (value) {
+            nodes.push(value);
           }
           start = position2 + match[0].length;
           change = true;
@@ -221744,17 +221660,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function footnoteReference(node2, _2, state, info) {
     const tracker = state.createTracker(info);
-    let value2 = tracker.move("[^");
+    let value = tracker.move("[^");
     const exit2 = state.enter("footnoteReference");
     const subexit = state.enter("reference");
-    value2 += tracker.move(state.safe(state.associationId(node2), {
+    value += tracker.move(state.safe(state.associationId(node2), {
       after: "]",
-      before: value2
+      before: value
     }));
     subexit();
     exit2();
-    value2 += tracker.move("]");
-    return value2;
+    value += tracker.move("]");
+    return value;
   }
   function gfmFootnoteFromMarkdown() {
     return {
@@ -221795,21 +221711,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     function footnoteDefinition(node2, _2, state, info) {
       const tracker = state.createTracker(info);
-      let value2 = tracker.move("[^");
+      let value = tracker.move("[^");
       const exit2 = state.enter("footnoteDefinition");
       const subexit = state.enter("label");
-      value2 += tracker.move(state.safe(state.associationId(node2), {
-        before: value2,
+      value += tracker.move(state.safe(state.associationId(node2), {
+        before: value,
         after: "]"
       }));
       subexit();
-      value2 += tracker.move("]:");
+      value += tracker.move("]:");
       if (node2.children && node2.children.length > 0) {
         tracker.shift(4);
-        value2 += tracker.move((firstLineBlank ? "\n" : " ") + state.indentLines(state.containerFlow(node2, tracker.current()), firstLineBlank ? mapAll : mapExceptFirst));
+        value += tracker.move((firstLineBlank ? "\n" : " ") + state.indentLines(state.containerFlow(node2, tracker.current()), firstLineBlank ? mapAll : mapExceptFirst));
       }
       exit2();
-      return value2;
+      return value;
     }
   }
   function mapExceptFirst(line2, index2, blank2) {
@@ -221866,21 +221782,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function handleDelete(node2, _2, state, info) {
     const tracker = state.createTracker(info);
     const exit2 = state.enter("strikethrough");
-    let value2 = tracker.move("~~");
-    value2 += state.containerPhrasing(node2, {
+    let value = tracker.move("~~");
+    value += state.containerPhrasing(node2, {
       ...tracker.current(),
-      before: value2,
+      before: value,
       after: "~"
     });
-    value2 += tracker.move("~~");
+    value += tracker.move("~~");
     exit2();
-    return value2;
+    return value;
   }
   function peekDelete() {
     return "~";
   }
-  function defaultStringLength(value2) {
-    return value2.length;
+  function defaultStringLength(value) {
+    return value.length;
   }
   function markdownTable(table2, options) {
     const settings = options || {};
@@ -222004,11 +221920,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return lines.join("\n");
   }
-  function serialize(value2) {
-    return value2 === null || value2 === void 0 ? "" : String(value2);
+  function serialize(value) {
+    return value === null || value === void 0 ? "" : String(value);
   }
-  function toAlignment(value2) {
-    const code2 = typeof value2 === "string" ? value2.codePointAt(0) : 0;
+  function toAlignment(value) {
+    const code2 = typeof value === "string" ? value.codePointAt(0) : 0;
     return code2 === 67 || code2 === 99 ? 99 : code2 === 76 || code2 === 108 ? 108 : code2 === 82 || code2 === 114 ? 114 : 0;
   }
   function blockquote(node2, _2, state, info) {
@@ -222016,9 +221932,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const tracker = state.createTracker(info);
     tracker.move("> ");
     tracker.shift(2);
-    const value2 = state.indentLines(state.containerFlow(node2, tracker.current()), map$1);
+    const value = state.indentLines(state.containerFlow(node2, tracker.current()), map$1);
     exit2();
-    return value2;
+    return value;
   }
   function map$1(line2, _2, blank2) {
     return ">" + (blank2 ? "" : " ") + line2;
@@ -222052,8 +221968,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return "\\\n";
   }
-  function longestStreak(value2, substring) {
-    const source2 = String(value2);
+  function longestStreak(value, substring) {
+    const source2 = String(value);
     let index2 = source2.indexOf(substring);
     let expected = index2;
     let count2 = 0;
@@ -222090,18 +222006,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const suffix = marker === "`" ? "GraveAccent" : "Tilde";
     if (formatCodeAsIndented(node2, state)) {
       const exit3 = state.enter("codeIndented");
-      const value3 = state.indentLines(raw2, map);
+      const value2 = state.indentLines(raw2, map);
       exit3();
-      return value3;
+      return value2;
     }
     const tracker = state.createTracker(info);
     const sequence = marker.repeat(Math.max(longestStreak(raw2, marker) + 1, 3));
     const exit2 = state.enter("codeFenced");
-    let value2 = tracker.move(sequence);
+    let value = tracker.move(sequence);
     if (node2.lang) {
       const subexit = state.enter(`codeFencedLang${suffix}`);
-      value2 += tracker.move(state.safe(node2.lang, {
-        before: value2,
+      value += tracker.move(state.safe(node2.lang, {
+        before: value,
         after: " ",
         encode: [
           "`"
@@ -222112,9 +222028,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     if (node2.lang && node2.meta) {
       const subexit = state.enter(`codeFencedMeta${suffix}`);
-      value2 += tracker.move(" ");
-      value2 += tracker.move(state.safe(node2.meta, {
-        before: value2,
+      value += tracker.move(" ");
+      value += tracker.move(state.safe(node2.meta, {
+        before: value,
         after: "\n",
         encode: [
           "`"
@@ -222123,13 +222039,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }));
       subexit();
     }
-    value2 += tracker.move("\n");
+    value += tracker.move("\n");
     if (raw2) {
-      value2 += tracker.move(raw2 + "\n");
+      value += tracker.move(raw2 + "\n");
     }
-    value2 += tracker.move(sequence);
+    value += tracker.move(sequence);
     exit2();
-    return value2;
+    return value;
   }
   function map(line2, _2, blank2) {
     return (blank2 ? "" : "    ") + line2;
@@ -222147,27 +222063,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const exit2 = state.enter("definition");
     let subexit = state.enter("label");
     const tracker = state.createTracker(info);
-    let value2 = tracker.move("[");
-    value2 += tracker.move(state.safe(state.associationId(node2), {
-      before: value2,
+    let value = tracker.move("[");
+    value += tracker.move(state.safe(state.associationId(node2), {
+      before: value,
       after: "]",
       ...tracker.current()
     }));
-    value2 += tracker.move("]: ");
+    value += tracker.move("]: ");
     subexit();
     if (!node2.url || /[\0- \u007F]/.test(node2.url)) {
       subexit = state.enter("destinationLiteral");
-      value2 += tracker.move("<");
-      value2 += tracker.move(state.safe(node2.url, {
-        before: value2,
+      value += tracker.move("<");
+      value += tracker.move(state.safe(node2.url, {
+        before: value,
         after: ">",
         ...tracker.current()
       }));
-      value2 += tracker.move(">");
+      value += tracker.move(">");
     } else {
       subexit = state.enter("destinationRaw");
-      value2 += tracker.move(state.safe(node2.url, {
-        before: value2,
+      value += tracker.move(state.safe(node2.url, {
+        before: value,
         after: node2.title ? " " : "\n",
         ...tracker.current()
       }));
@@ -222175,17 +222091,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     subexit();
     if (node2.title) {
       subexit = state.enter(`title${suffix}`);
-      value2 += tracker.move(" " + quote2);
-      value2 += tracker.move(state.safe(node2.title, {
-        before: value2,
+      value += tracker.move(" " + quote2);
+      value += tracker.move(state.safe(node2.title, {
+        before: value,
         after: quote2,
         ...tracker.current()
       }));
-      value2 += tracker.move(quote2);
+      value += tracker.move(quote2);
       subexit();
     }
     exit2();
-    return value2;
+    return value;
   }
   function checkEmphasis(state) {
     const marker = state.options.emphasis || "*";
@@ -222286,34 +222202,34 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (formatHeadingAsSetext(node2, state)) {
       const exit3 = state.enter("headingSetext");
       const subexit2 = state.enter("phrasing");
-      const value3 = state.containerPhrasing(node2, {
+      const value2 = state.containerPhrasing(node2, {
         ...tracker.current(),
         before: "\n",
         after: "\n"
       });
       subexit2();
       exit3();
-      return value3 + "\n" + (rank2 === 1 ? "=" : "-").repeat(value3.length - (Math.max(value3.lastIndexOf("\r"), value3.lastIndexOf("\n")) + 1));
+      return value2 + "\n" + (rank2 === 1 ? "=" : "-").repeat(value2.length - (Math.max(value2.lastIndexOf("\r"), value2.lastIndexOf("\n")) + 1));
     }
     const sequence = "#".repeat(rank2);
     const exit2 = state.enter("headingAtx");
     const subexit = state.enter("phrasing");
     tracker.move(sequence + " ");
-    let value2 = state.containerPhrasing(node2, {
+    let value = state.containerPhrasing(node2, {
       before: "# ",
       after: "\n",
       ...tracker.current()
     });
-    if (/^[\t ]/.test(value2)) {
-      value2 = encodeCharacterReference(value2.charCodeAt(0)) + value2.slice(1);
+    if (/^[\t ]/.test(value)) {
+      value = encodeCharacterReference(value.charCodeAt(0)) + value.slice(1);
     }
-    value2 = value2 ? sequence + " " + value2 : sequence;
+    value = value ? sequence + " " + value : sequence;
     if (state.options.closeAtx) {
-      value2 += " " + sequence;
+      value += " " + sequence;
     }
     subexit();
     exit2();
-    return value2;
+    return value;
   }
   html$2.peek = htmlPeek;
   function html$2(node2) {
@@ -222329,27 +222245,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const exit2 = state.enter("image");
     let subexit = state.enter("label");
     const tracker = state.createTracker(info);
-    let value2 = tracker.move("![");
-    value2 += tracker.move(state.safe(node2.alt, {
-      before: value2,
+    let value = tracker.move("![");
+    value += tracker.move(state.safe(node2.alt, {
+      before: value,
       after: "]",
       ...tracker.current()
     }));
-    value2 += tracker.move("](");
+    value += tracker.move("](");
     subexit();
     if (!node2.url && node2.title || /[\0- \u007F]/.test(node2.url)) {
       subexit = state.enter("destinationLiteral");
-      value2 += tracker.move("<");
-      value2 += tracker.move(state.safe(node2.url, {
-        before: value2,
+      value += tracker.move("<");
+      value += tracker.move(state.safe(node2.url, {
+        before: value,
         after: ">",
         ...tracker.current()
       }));
-      value2 += tracker.move(">");
+      value += tracker.move(">");
     } else {
       subexit = state.enter("destinationRaw");
-      value2 += tracker.move(state.safe(node2.url, {
-        before: value2,
+      value += tracker.move(state.safe(node2.url, {
+        before: value,
         after: node2.title ? " " : ")",
         ...tracker.current()
       }));
@@ -222357,18 +222273,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     subexit();
     if (node2.title) {
       subexit = state.enter(`title${suffix}`);
-      value2 += tracker.move(" " + quote2);
-      value2 += tracker.move(state.safe(node2.title, {
-        before: value2,
+      value += tracker.move(" " + quote2);
+      value += tracker.move(state.safe(node2.title, {
+        before: value,
         after: quote2,
         ...tracker.current()
       }));
-      value2 += tracker.move(quote2);
+      value += tracker.move(quote2);
       subexit();
     }
-    value2 += tracker.move(")");
+    value += tracker.move(")");
     exit2();
-    return value2;
+    return value;
   }
   function imagePeek() {
     return "!";
@@ -222379,19 +222295,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const exit2 = state.enter("imageReference");
     let subexit = state.enter("label");
     const tracker = state.createTracker(info);
-    let value2 = tracker.move("![");
+    let value = tracker.move("![");
     const alt = state.safe(node2.alt, {
-      before: value2,
+      before: value,
       after: "]",
       ...tracker.current()
     });
-    value2 += tracker.move(alt + "][");
+    value += tracker.move(alt + "][");
     subexit();
     const stack2 = state.stack;
     state.stack = [];
     subexit = state.enter("reference");
     const reference = state.safe(state.associationId(node2), {
-      before: value2,
+      before: value,
       after: "]",
       ...tracker.current()
     });
@@ -222399,42 +222315,42 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     state.stack = stack2;
     exit2();
     if (type === "full" || !alt || alt !== reference) {
-      value2 += tracker.move(reference + "]");
+      value += tracker.move(reference + "]");
     } else if (type === "shortcut") {
-      value2 = value2.slice(0, -1);
+      value = value.slice(0, -1);
     } else {
-      value2 += tracker.move("]");
+      value += tracker.move("]");
     }
-    return value2;
+    return value;
   }
   function imageReferencePeek() {
     return "!";
   }
   inlineCode.peek = inlineCodePeek;
   function inlineCode(node2, _2, state) {
-    let value2 = node2.value || "";
+    let value = node2.value || "";
     let sequence = "`";
     let index2 = -1;
-    while (new RegExp("(^|[^`])" + sequence + "([^`]|$)").test(value2)) {
+    while (new RegExp("(^|[^`])" + sequence + "([^`]|$)").test(value)) {
       sequence += "`";
     }
-    if (/[^ \r\n]/.test(value2) && (/^[ \r\n]/.test(value2) && /[ \r\n]$/.test(value2) || /^`|`$/.test(value2))) {
-      value2 = " " + value2 + " ";
+    if (/[^ \r\n]/.test(value) && (/^[ \r\n]/.test(value) && /[ \r\n]$/.test(value) || /^`|`$/.test(value))) {
+      value = " " + value + " ";
     }
     while (++index2 < state.unsafe.length) {
       const pattern = state.unsafe[index2];
       const expression = state.compilePattern(pattern);
       let match;
       if (!pattern.atBreak) continue;
-      while (match = expression.exec(value2)) {
+      while (match = expression.exec(value)) {
         let position2 = match.index;
-        if (value2.charCodeAt(position2) === 10 && value2.charCodeAt(position2 - 1) === 13) {
+        if (value.charCodeAt(position2) === 10 && value.charCodeAt(position2 - 1) === 13) {
           position2--;
         }
-        value2 = value2.slice(0, position2) + " " + value2.slice(match.index + 1);
+        value = value.slice(0, position2) + " " + value.slice(match.index + 1);
       }
     }
-    return sequence + value2 + sequence;
+    return sequence + value + sequence;
   }
   function inlineCodePeek() {
     return "`";
@@ -222454,40 +222370,40 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const stack2 = state.stack;
       state.stack = [];
       exit2 = state.enter("autolink");
-      let value3 = tracker.move("<");
-      value3 += tracker.move(state.containerPhrasing(node2, {
-        before: value3,
-        after: ">",
-        ...tracker.current()
-      }));
-      value3 += tracker.move(">");
-      exit2();
-      state.stack = stack2;
-      return value3;
-    }
-    exit2 = state.enter("link");
-    subexit = state.enter("label");
-    let value2 = tracker.move("[");
-    value2 += tracker.move(state.containerPhrasing(node2, {
-      before: value2,
-      after: "](",
-      ...tracker.current()
-    }));
-    value2 += tracker.move("](");
-    subexit();
-    if (!node2.url && node2.title || /[\0- \u007F]/.test(node2.url)) {
-      subexit = state.enter("destinationLiteral");
-      value2 += tracker.move("<");
-      value2 += tracker.move(state.safe(node2.url, {
+      let value2 = tracker.move("<");
+      value2 += tracker.move(state.containerPhrasing(node2, {
         before: value2,
         after: ">",
         ...tracker.current()
       }));
       value2 += tracker.move(">");
+      exit2();
+      state.stack = stack2;
+      return value2;
+    }
+    exit2 = state.enter("link");
+    subexit = state.enter("label");
+    let value = tracker.move("[");
+    value += tracker.move(state.containerPhrasing(node2, {
+      before: value,
+      after: "](",
+      ...tracker.current()
+    }));
+    value += tracker.move("](");
+    subexit();
+    if (!node2.url && node2.title || /[\0- \u007F]/.test(node2.url)) {
+      subexit = state.enter("destinationLiteral");
+      value += tracker.move("<");
+      value += tracker.move(state.safe(node2.url, {
+        before: value,
+        after: ">",
+        ...tracker.current()
+      }));
+      value += tracker.move(">");
     } else {
       subexit = state.enter("destinationRaw");
-      value2 += tracker.move(state.safe(node2.url, {
-        before: value2,
+      value += tracker.move(state.safe(node2.url, {
+        before: value,
         after: node2.title ? " " : ")",
         ...tracker.current()
       }));
@@ -222495,18 +222411,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     subexit();
     if (node2.title) {
       subexit = state.enter(`title${suffix}`);
-      value2 += tracker.move(" " + quote2);
-      value2 += tracker.move(state.safe(node2.title, {
-        before: value2,
+      value += tracker.move(" " + quote2);
+      value += tracker.move(state.safe(node2.title, {
+        before: value,
         after: quote2,
         ...tracker.current()
       }));
-      value2 += tracker.move(quote2);
+      value += tracker.move(quote2);
       subexit();
     }
-    value2 += tracker.move(")");
+    value += tracker.move(")");
     exit2();
-    return value2;
+    return value;
   }
   function linkPeek(node2, _2, state) {
     return formatLinkAsAutolink(node2, state) ? "<" : "[";
@@ -222517,19 +222433,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const exit2 = state.enter("linkReference");
     let subexit = state.enter("label");
     const tracker = state.createTracker(info);
-    let value2 = tracker.move("[");
+    let value = tracker.move("[");
     const text2 = state.containerPhrasing(node2, {
-      before: value2,
+      before: value,
       after: "]",
       ...tracker.current()
     });
-    value2 += tracker.move(text2 + "][");
+    value += tracker.move(text2 + "][");
     subexit();
     const stack2 = state.stack;
     state.stack = [];
     subexit = state.enter("reference");
     const reference = state.safe(state.associationId(node2), {
-      before: value2,
+      before: value,
       after: "]",
       ...tracker.current()
     });
@@ -222537,13 +222453,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     state.stack = stack2;
     exit2();
     if (type === "full" || !text2 || text2 !== reference) {
-      value2 += tracker.move(reference + "]");
+      value += tracker.move(reference + "]");
     } else if (type === "shortcut") {
-      value2 = value2.slice(0, -1);
+      value = value.slice(0, -1);
     } else {
-      value2 += tracker.move("]");
+      value += tracker.move("]");
     }
-    return value2;
+    return value;
   }
   function linkReferencePeek() {
     return "[";
@@ -222609,11 +222525,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       bullet = bulletOther;
     }
     state.bulletCurrent = bullet;
-    const value2 = state.containerFlow(node2, info);
+    const value = state.containerFlow(node2, info);
     state.bulletLastUsed = bullet;
     state.bulletCurrent = bulletCurrent;
     exit2();
-    return value2;
+    return value;
   }
   function checkListItemIndent(state) {
     const style2 = state.options.listItemIndent || "one";
@@ -222636,9 +222552,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     tracker.move(bullet + " ".repeat(size - bullet.length));
     tracker.shift(size);
     const exit2 = state.enter("listItem");
-    const value2 = state.indentLines(state.containerFlow(node2, tracker.current()), map2);
+    const value = state.indentLines(state.containerFlow(node2, tracker.current()), map2);
     exit2();
-    return value2;
+    return value;
     function map2(line2, index2, blank2) {
       if (index2) {
         return (blank2 ? "" : " ".repeat(size)) + line2;
@@ -222649,10 +222565,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function paragraph(node2, _2, state, info) {
     const exit2 = state.enter("paragraph");
     const subexit = state.enter("phrasing");
-    const value2 = state.containerPhrasing(node2, info);
+    const value = state.containerPhrasing(node2, info);
     subexit();
     exit2();
-    return value2;
+    return value;
   }
   const phrasing = convert([
     "break",
@@ -222729,8 +222645,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return repetition;
   }
   function thematicBreak(_2, _1, state) {
-    const value2 = (checkRule(state) + (state.options.ruleSpaces ? " " : "")).repeat(checkRuleRepetition(state));
-    return state.options.ruleSpaces ? value2.slice(0, -1) : value2;
+    const value = (checkRule(state) + (state.options.ruleSpaces ? " " : "")).repeat(checkRuleRepetition(state));
+    return state.options.ruleSpaces ? value.slice(0, -1) : value;
   }
   const handle$2 = {
     blockquote,
@@ -222802,13 +222718,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }, token);
   }
   function exitCodeText(token) {
-    let value2 = this.resume();
+    let value = this.resume();
     if (this.data.inTable) {
-      value2 = value2.replace(/\\([\\|])/g, replace);
+      value = value.replace(/\\([\\|])/g, replace);
     }
     const node2 = this.stack[this.stack.length - 1];
     ok(node2.type === "inlineCode");
-    node2.value = value2;
+    node2.value = value;
     this.exit(token);
   }
   function replace($0, $1) {
@@ -222862,22 +222778,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     function handleTableRow(node2, _2, state, info) {
       const row2 = handleTableRowAsData(node2, state, info);
-      const value2 = serializeData([
+      const value = serializeData([
         row2
       ]);
-      return value2.slice(0, value2.indexOf("\n"));
+      return value.slice(0, value.indexOf("\n"));
     }
     function handleTableCell(node2, _2, state, info) {
       const exit2 = state.enter("tableCell");
       const subexit = state.enter("phrasing");
-      const value2 = state.containerPhrasing(node2, {
+      const value = state.containerPhrasing(node2, {
         ...info,
         before: around,
         after: around
       });
       subexit();
       exit2();
-      return value2;
+      return value;
     }
     function serializeData(matrix, align) {
       return markdownTable(matrix, {
@@ -222910,11 +222826,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       return result;
     }
     function inlineCodeWithTable(node2, parent2, state) {
-      let value2 = handle$2.inlineCode(node2, parent2, state);
+      let value = handle$2.inlineCode(node2, parent2, state);
       if (state.stack.includes("tableCell")) {
-        value2 = value2.replace(/\|/g, "\\$&");
+        value = value.replace(/\|/g, "\\$&");
       }
-      return value2;
+      return value;
     }
   }
   function gfmTaskListItemFromMarkdown() {
@@ -222984,14 +222900,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (checkable) {
       tracker.move(checkbox);
     }
-    let value2 = handle$2.listItem(node2, parent2, state, {
+    let value = handle$2.listItem(node2, parent2, state, {
       ...info,
       ...tracker.current()
     });
     if (checkable) {
-      value2 = value2.replace(/^(?:[*+-]|\d+\.)([\r\n]| {1,3})/, check);
+      value = value.replace(/^(?:[*+-]|\d+\.)([\r\n]| {1,3})/, check);
     }
-    return value2;
+    return value;
     function check($0) {
       return $0 + checkbox;
     }
@@ -224677,9 +224593,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       this.occurrences;
       this.reset();
     }
-    slug(value2, maintainCase) {
+    slug(value, maintainCase) {
       const self2 = this;
-      let result = slug(value2, maintainCase === true);
+      let result = slug(value, maintainCase === true);
       const originalSlug = result;
       while (own$2.call(self2.occurrences, result)) {
         self2.occurrences[originalSlug]++;
@@ -224692,10 +224608,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       this.occurrences = /* @__PURE__ */ Object.create(null);
     }
   }
-  function slug(value2, maintainCase) {
-    if (typeof value2 !== "string") return "";
-    if (!maintainCase) value2 = value2.toLowerCase();
-    return value2.replace(regex$1, "").replace(/ /g, "-");
+  function slug(value, maintainCase) {
+    if (typeof value !== "string") return "";
+    if (!maintainCase) value = value.toLowerCase();
+    return value.replace(regex$1, "").replace(/ /g, "-");
   }
   function headingRank(node2) {
     const name2 = node2.type === "element" ? node2.tagName.toLowerCase() : "";
@@ -224754,15 +224670,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function castFactory(testFunction) {
     return check;
-    function check(value2, index2, parent2) {
-      return Boolean(looksLikeAnElement(value2) && testFunction.call(this, value2, typeof index2 === "number" ? index2 : void 0, parent2 || void 0));
+    function check(value, index2, parent2) {
+      return Boolean(looksLikeAnElement(value) && testFunction.call(this, value, typeof index2 === "number" ? index2 : void 0, parent2 || void 0));
     }
   }
   function element$1(element2) {
     return Boolean(element2 && typeof element2 === "object" && "type" in element2 && element2.type === "element" && "tagName" in element2 && typeof element2.tagName === "string");
   }
-  function looksLikeAnElement(value2) {
-    return value2 !== null && typeof value2 === "object" && "type" in value2 && "tagName" in value2;
+  function looksLikeAnElement(value) {
+    return value !== null && typeof value === "object" && "type" in value && "tagName" in value;
   }
   const contentDefaults = {
     type: "element",
@@ -224876,19 +224792,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children
     };
   }
-  function toChildren(value2, node2) {
-    const result = toNode(value2, node2);
+  function toChildren(value, node2) {
+    const result = toNode(value, node2);
     return Array.isArray(result) ? result : [
       result
     ];
   }
-  function toNode(value2, node2) {
-    if (typeof value2 === "function") return value2(node2);
-    return clone(value2);
+  function toNode(value, node2) {
+    if (typeof value === "function") return value(node2);
+    return clone(value);
   }
-  function toProperties(value2, node2) {
-    if (typeof value2 === "function") return value2(node2);
-    return value2 ? clone(value2) : {};
+  function toProperties(value, node2) {
+    if (typeof value === "function") return value(node2);
+    return value ? clone(value) : {};
   }
   const rehypeIgnore = (options = {}) => {
     const { openDelimiter = "rehype:ignore:start", closeDelimiter = "rehype:ignore:end" } = options;
@@ -225544,10 +225460,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     0: null
   };
   const emptyOptions$1 = {};
-  function fromHtml(value2, options) {
+  function fromHtml(value, options) {
     const settings = options || emptyOptions$1;
     const onerror = settings.onerror;
-    const file = value2 instanceof VFile ? value2 : new VFile(value2);
+    const file = value instanceof VFile ? value : new VFile(value);
     const parseFunction = settings.fragment ? parseFragment : parse$1;
     const document2 = String(file);
     const p5Document = parseFunction(document2, {
@@ -225593,8 +225509,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         message2.url = info.url === false ? void 0 : base + code2;
         onerror(message2);
       }
-      function format(value3) {
-        return value3.replace(formatCRe, formatC).replace(formatXRe, formatX);
+      function format(value2) {
+        return value2.replace(formatCRe, formatC).replace(formatXRe, formatX);
         function formatC(_2, $1, $2) {
           const offset = ($2 ? Number.parseInt($2, 10) : 0) * ($1 === "-" ? -1 : 1);
           const char = document2.charAt(error2.startOffset + offset);
@@ -225606,8 +225522,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
   }
-  function camelcase(value2) {
-    return value2.replace(dashToCamelRe, dashToCamel);
+  function camelcase(value) {
+    return value.replace(dashToCamelRe, dashToCamel);
   }
   function dashToCamel($0) {
     return $0.charAt(1).toUpperCase();
@@ -225643,12 +225559,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const controlCharactersRegex = /[\x01-\t\v\f\x0E-\x1F\x7F\x81\x8D\x8F\x90\x9D\xA0-\uFFFF]/g;
   const regexEscapeRegex = /[|\\{}()[\]^$+*?.]/g;
   const subsetToRegexCache = /* @__PURE__ */ new WeakMap();
-  function core$1(value2, options) {
-    value2 = value2.replace(options.subset ? charactersToExpressionCached(options.subset) : defaultSubsetRegex, basic2);
+  function core$1(value, options) {
+    value = value.replace(options.subset ? charactersToExpressionCached(options.subset) : defaultSubsetRegex, basic2);
     if (options.subset || options.escapeOnly) {
-      return value2;
+      return value;
     }
-    return value2.replace(surrogatePairsRegex, surrogate).replace(controlCharactersRegex, basic2);
+    return value.replace(surrogatePairsRegex, surrogate).replace(controlCharactersRegex, basic2);
     function surrogate(pair, index2, all2) {
       return options.format((pair.charCodeAt(0) - 55296) * 1024 + pair.charCodeAt(1) - 56320 + 65536, all2.charCodeAt(index2 + 2), options);
     }
@@ -225674,13 +225590,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   const hexadecimalRegex = /[\dA-Fa-f]/;
   function toHexadecimal(code2, next2, omit) {
-    const value2 = "&#x" + code2.toString(16).toUpperCase();
-    return omit && next2 && !hexadecimalRegex.test(String.fromCharCode(next2)) ? value2 : value2 + ";";
+    const value = "&#x" + code2.toString(16).toUpperCase();
+    return omit && next2 && !hexadecimalRegex.test(String.fromCharCode(next2)) ? value : value + ";";
   }
   const decimalRegex = /\d/;
   function toDecimal(code2, next2, omit) {
-    const value2 = "&#" + String(code2);
-    return omit && next2 && !decimalRegex.test(String.fromCharCode(next2)) ? value2 : value2 + ";";
+    const value = "&#" + String(code2);
+    return omit && next2 && !decimalRegex.test(String.fromCharCode(next2)) ? value : value + ";";
   }
   const characterEntitiesHtml4 = {
     nbsp: "\xA0",
@@ -225959,11 +225875,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const character = String.fromCharCode(code2);
     if (own$1.call(characters, character)) {
       const name2 = characters[character];
-      const value2 = "&" + name2;
+      const value = "&" + name2;
       if (omit && characterEntitiesLegacy.includes(name2) && !dangerous.includes(name2) && (!attribute2 || next2 && next2 !== 61 && notAlphanumericRegex.test(String.fromCharCode(next2)))) {
-        return value2;
+        return value;
       }
-      return value2 + ";";
+      return value + ";";
     }
     return "";
   }
@@ -225981,8 +225897,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return named && (!options.useShortestReferences || named.length < numeric.length) ? named : numeric;
   }
-  function stringifyEntities(value2, options) {
-    return core$1(value2, Object.assign({
+  function stringifyEntities(value, options) {
+    return core$1(value, Object.assign({
       format: formatSmart
     }, options));
   }
@@ -226234,8 +226150,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (properties2) {
       for (key2 in properties2) {
         if (properties2[key2] !== null && properties2[key2] !== void 0) {
-          const value2 = serializeAttribute(state, key2, properties2[key2]);
-          if (value2) values.push(value2);
+          const value = serializeAttribute(state, key2, properties2[key2]);
+          if (value) values.push(value);
         }
       }
     }
@@ -226247,39 +226163,39 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return values.join("");
   }
-  function serializeAttribute(state, key2, value2) {
+  function serializeAttribute(state, key2, value) {
     const info = find(state.schema, key2);
     const x2 = state.settings.allowParseErrors && state.schema.space === "html" ? 0 : 1;
     const y2 = state.settings.allowDangerousCharacters ? 0 : 1;
     let quote2 = state.quote;
     let result;
-    if (info.overloadedBoolean && (value2 === info.attribute || value2 === "")) {
-      value2 = true;
-    } else if ((info.boolean || info.overloadedBoolean) && (typeof value2 !== "string" || value2 === info.attribute || value2 === "")) {
-      value2 = Boolean(value2);
+    if (info.overloadedBoolean && (value === info.attribute || value === "")) {
+      value = true;
+    } else if ((info.boolean || info.overloadedBoolean) && (typeof value !== "string" || value === info.attribute || value === "")) {
+      value = Boolean(value);
     }
-    if (value2 === null || value2 === void 0 || value2 === false || typeof value2 === "number" && Number.isNaN(value2)) {
+    if (value === null || value === void 0 || value === false || typeof value === "number" && Number.isNaN(value)) {
       return "";
     }
     const name2 = stringifyEntities(info.attribute, Object.assign({}, state.settings.characterReferences, {
       subset: constants.name[x2][y2]
     }));
-    if (value2 === true) return name2;
-    value2 = Array.isArray(value2) ? (info.commaSeparated ? stringify$2 : stringify$3)(value2, {
+    if (value === true) return name2;
+    value = Array.isArray(value) ? (info.commaSeparated ? stringify$2 : stringify$3)(value, {
       padLeft: !state.settings.tightCommaSeparatedLists
-    }) : String(value2);
-    if (state.settings.collapseEmptyAttributes && !value2) return name2;
+    }) : String(value);
+    if (state.settings.collapseEmptyAttributes && !value) return name2;
     if (state.settings.preferUnquoted) {
-      result = stringifyEntities(value2, Object.assign({}, state.settings.characterReferences, {
+      result = stringifyEntities(value, Object.assign({}, state.settings.characterReferences, {
         attribute: true,
         subset: constants.unquoted[x2][y2]
       }));
     }
-    if (result !== value2) {
-      if (state.settings.quoteSmart && ccount(value2, quote2) > ccount(value2, state.alternative)) {
+    if (result !== value) {
+      if (state.settings.quoteSmart && ccount(value, quote2) > ccount(value, state.alternative)) {
         quote2 = state.alternative;
       }
-      result = quote2 + stringifyEntities(value2, Object.assign({}, state.settings.characterReferences, {
+      result = quote2 + stringifyEntities(value, Object.assign({}, state.settings.characterReferences, {
         subset: (quote2 === "'" ? constants.single : constants.double)[x2][y2],
         attribute: true
       })) + quote2;
@@ -228090,12 +228006,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return /[^\s\x00-\x08\x0e-\x1f,[\]{}\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]/.source;
       });
       var string2 = /"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*'/.source;
-      function createValuePattern(value2, flags) {
+      function createValuePattern(value, flags) {
         flags = (flags || "").replace(/m/g, "") + "m";
         var pattern = /([:\-,[{]\s*(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source.replace(/<<prop>>/g, function() {
           return properties2;
         }).replace(/<<value>>/g, function() {
-          return value2;
+          return value;
         });
         return RegExp(pattern, flags);
       }
@@ -229827,8 +229743,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         var old = root2[inside];
         root2[inside] = ret;
-        _.languages.DFS(_.languages, function(key2, value2) {
-          if (value2 === old && key2 != inside) {
+        _.languages.DFS(_.languages, function(key2, value) {
+          if (value === old && key2 != inside) {
             this[key2] = ret;
           }
         });
@@ -230032,10 +229948,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     this.tail = tail;
     this.length = 0;
   }
-  function addAfter(list2, node2, value2) {
+  function addAfter(list2, node2, value) {
     var next2 = node2.next;
     var newNode = {
-      value: value2,
+      value,
       prev: node2,
       next: next2
     };
@@ -230074,9 +229990,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   refractor.listLanguages = listLanguages;
   refractor.util.encode = encode$1;
   refractor.Token.stringify = stringify;
-  function highlight(value2, language) {
-    if (typeof value2 !== "string") {
-      throw new TypeError("Expected `string` for `value`, got `" + value2 + "`");
+  function highlight(value, language) {
+    if (typeof value !== "string") {
+      throw new TypeError("Expected `string` for `value`, got `" + value + "`");
     }
     let grammar;
     let name2;
@@ -230095,7 +230011,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return {
       type: "root",
-      children: Prism.highlight.call(refractor, value2, grammar, name2)
+      children: Prism.highlight.call(refractor, value, grammar, name2)
     };
   }
   function register(syntax) {
@@ -230119,10 +230035,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let key2;
     for (key2 in map2) {
       if (Object.hasOwn(map2, key2)) {
-        const value2 = map2[key2];
-        const list2 = typeof value2 === "string" ? [
-          value2
-        ] : value2;
+        const value = map2[key2];
+        const list2 = typeof value === "string" ? [
+          value
+        ] : value;
         let index2 = -1;
         while (++index2 < list2.length) {
           languages[list2[index2]] = languages[key2];
@@ -230147,19 +230063,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return list2;
   }
-  function stringify(value2, language) {
-    if (typeof value2 === "string") {
+  function stringify(value, language) {
+    if (typeof value === "string") {
       return {
         type: "text",
-        value: value2
+        value
       };
     }
-    if (Array.isArray(value2)) {
+    if (Array.isArray(value)) {
       const result = [];
       let index2 = -1;
-      while (++index2 < value2.length) {
-        if (value2[index2] !== null && value2[index2] !== void 0 && value2[index2] !== "") {
-          result.push(stringify(value2[index2], language));
+      while (++index2 < value.length) {
+        if (value[index2] !== null && value[index2] !== void 0 && value[index2] !== "") {
+          result.push(stringify(value[index2], language));
         }
       }
       return result;
@@ -230168,17 +230084,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       attributes: {},
       classes: [
         "token",
-        value2.type
+        value.type
       ],
-      content: stringify(value2.content, language),
+      content: stringify(value.content, language),
       language,
       tag: "span",
-      type: value2.type
+      type: value.type
     };
-    if (value2.alias) {
-      env2.classes.push(...typeof value2.alias === "string" ? [
-        value2.alias
-      ] : value2.alias);
+    if (value.alias) {
+      env2.classes.push(...typeof value.alias === "string" ? [
+        value.alias
+      ] : value.alias);
     }
     refractor.hooks.run("wrap", env2);
     return h(env2.tag + "." + env2.classes.join("."), attributes(env2.attributes), env2.content);
@@ -232485,7 +232401,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   csp.aliases = [];
   function csp(Prism2) {
     (function(Prism3) {
-      function value2(source2) {
+      function value(source2) {
         return RegExp(/([ \t])/.source + "(?:" + source2 + ")" + /(?=[\s;]|$)/.source, "i");
       }
       Prism3.languages.csp = {
@@ -232495,26 +232411,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           alias: "property"
         },
         scheme: {
-          pattern: value2(/[a-z][a-z0-9.+-]*:/.source),
+          pattern: value(/[a-z][a-z0-9.+-]*:/.source),
           lookbehind: true
         },
         none: {
-          pattern: value2(/'none'/.source),
+          pattern: value(/'none'/.source),
           lookbehind: true,
           alias: "keyword"
         },
         nonce: {
-          pattern: value2(/'nonce-[-+/\w=]+'/.source),
+          pattern: value(/'nonce-[-+/\w=]+'/.source),
           lookbehind: true,
           alias: "number"
         },
         hash: {
-          pattern: value2(/'sha(?:256|384|512)-[-+/\w=]+'/.source),
+          pattern: value(/'sha(?:256|384|512)-[-+/\w=]+'/.source),
           lookbehind: true,
           alias: "number"
         },
         host: {
-          pattern: value2(/[a-z][a-z0-9.+-]*:\/\/[^\s;,']*/.source + "|" + /\*[^\s;,']*/.source + "|" + /[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::[\d*]+)?(?:\/[^\s;,']*)?/.source),
+          pattern: value(/[a-z][a-z0-9.+-]*:\/\/[^\s;,']*/.source + "|" + /\*[^\s;,']*/.source + "|" + /[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::[\d*]+)?(?:\/[^\s;,']*)?/.source),
           lookbehind: true,
           alias: "url",
           inside: {
@@ -232523,12 +232439,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         },
         keyword: [
           {
-            pattern: value2(/'unsafe-[a-z-]+'/.source),
+            pattern: value(/'unsafe-[a-z-]+'/.source),
             lookbehind: true,
             alias: "unsafe"
           },
           {
-            pattern: value2(/'[a-z-]+'/.source),
+            pattern: value(/'[a-z-]+'/.source),
             lookbehind: true,
             alias: "safe"
           }
@@ -237585,13 +237501,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         findTemplateStrings(env2.tokens);
       });
-      function stringContent(value2) {
-        if (typeof value2 === "string") {
-          return value2;
-        } else if (Array.isArray(value2)) {
-          return value2.map(stringContent).join("");
+      function stringContent(value) {
+        if (typeof value === "string") {
+          return value;
+        } else if (Array.isArray(value)) {
+          return value.map(stringContent).join("");
         } else {
-          return stringContent(value2.content);
+          return stringContent(value.content);
         }
       }
     })(Prism2);
@@ -237801,14 +237717,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ];
       for (var i2 = 0; i2 < maybeClassNameTokens.length; i2++) {
         var token = maybeClassNameTokens[i2];
-        var value2 = Prism3.languages.javascript[token];
-        if (Prism3.util.type(value2) === "RegExp") {
-          value2 = Prism3.languages.javascript[token] = {
-            pattern: value2
+        var value = Prism3.languages.javascript[token];
+        if (Prism3.util.type(value) === "RegExp") {
+          value = Prism3.languages.javascript[token] = {
+            pattern: value
           };
         }
-        var inside = value2.inside || {};
-        value2.inside = inside;
+        var inside = value.inside || {};
+        value.inside = inside;
         inside["maybe-class-name"] = /^[A-Z][\s\S]*/;
       }
     })(Prism2);
@@ -246540,8 +246456,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         if (canManipulateViaTextNodes(input2) && range2.commonAncestorContainer.nodeName === "#text") {
           range2.insertNode(textNode);
         } else {
-          var value2 = input2.value;
-          input2.value = value2.slice(0, start) + text2 + value2.slice(end);
+          var value = input2.value;
+          input2.value = value.slice(0, start) + text2 + value.slice(end);
         }
       }
       input2.setSelectionRange(start + text2.length, start + text2.length);
@@ -248468,9 +248384,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const updateStory = useAppStore((state) => state.updateStory);
     const mdRef = reactExports.useRef(null);
     const [previewMode, setPreviewMode] = reactExports.useState("edit");
-    const handleChange = (value2) => {
+    const handleChange = (value) => {
       updateStory(storyIndex, {
-        Content: value2 ?? ""
+        Content: value ?? ""
       });
     };
     reactExports.useEffect(() => {
@@ -248630,7 +248546,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     var _a2;
     return ((_a2 = story.shapeIds) == null ? void 0 : _a2.length) ?? 0;
   };
-  const annotationCountLabel = (count2) => `${count2} ${count2 === 1 ? "shape" : "shapes"}`;
+  const annotationCountLabel = (count2) => `${count2} ${count2 === 1 ? "annotation" : "annotations"}`;
   function channelNamesForGroup(group2, sourceChannels2) {
     return (group2.channels ?? []).map((gc2) => findSourceChannel(sourceChannels2, gc2.channelId)).filter((sc2) => sc2 != null).map((sc2) => sc2.name);
   }
@@ -249034,7 +248950,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const listHeader = jsxRuntimeExports.jsx(CompactHeader, {
       actions: canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
         onClick: handleAddWaypoint,
-        title: "Add",
+        title: "Add waypoint",
         "aria-label": "Add waypoint",
         children: jsxRuntimeExports.jsx(PlusIcon, {})
       }) : void 0
@@ -249077,8 +248993,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   type: "button",
                   className: styles$e.dragHandle,
                   draggable: true,
-                  title: `Drag ${story.title}`,
-                  "aria-label": `Drag ${story.title}`,
+                  title: "Reorder",
+                  "aria-label": `Reorder ${story.title}`,
                   onDragStart: (e2) => handleDragStart(storyId, e2),
                   onDragEnd: handleDragEnd,
                   children: "\u22EE\u22EE"
@@ -249086,7 +249002,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
                   variant: "row",
                   className: styles$e.rowOpenDetailButton,
-                  title: "Open waypoint details",
+                  title: "Edit waypoint",
                   onClick: () => openDetailForStoryId(storyId),
                   children: jsxRuntimeExports.jsx(ChevronIcon, {
                     direction: "right"
@@ -249098,7 +249014,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 jsxRuntimeExports.jsxs("button", {
                   type: "button",
                   className: `${minervaTheme.focusRing} ${styles$e.rowMainHit}`,
-                  "aria-label": `Select waypoint: ${story.title}`,
+                  "aria-label": `Select ${story.title}`,
                   onClick: () => activateStoryIndex(index2, true),
                   onDoubleClick: () => openDetailForStoryId(storyId),
                   children: [
@@ -249160,16 +249076,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
                       variant: "row",
                       title: "Delete waypoint",
-                      "aria-label": `Delete waypoint: ${story.title}`,
+                      "aria-label": `Delete ${story.title}`,
                       onClick: () => removeStory(index2),
                       children: jsxRuntimeExports.jsx(TrashIcon, {
-                        title: "Delete",
                         size: 14
                       })
                     }) : null,
                     jsxRuntimeExports.jsxs(PanelIconButton, {
                       variant: "row",
-                      title: "Jump to waypoint view",
                       onClick: () => activateStoryIndex(index2),
                       children: [
                         jsxRuntimeExports.jsx(SvgJumpToView, {
@@ -249185,7 +249099,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     }),
                     jsxRuntimeExports.jsxs(PanelIconButton, {
                       variant: "row",
-                      title: "Update viewport",
                       onClick: (event) => handleOverwriteView(index2, event),
                       children: [
                         jsxRuntimeExports.jsx(SvgOverwriteView, {
@@ -249210,7 +249123,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const renderDetail = () => {
       if (!detailStory) return renderList();
       const detailAnnotationCount = countWaypointAnnotations(detailStory);
-      const detailAnnotationText = annotationCountLabel(detailAnnotationCount);
       const handleDetailTitleBlur = (event) => {
         if (!canEdit) return;
         const raw2 = event.target.value;
@@ -249255,7 +249167,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 type: "button",
                 className: `${minervaTheme.focusRing} ${styles$e.backButton}`,
                 onClick: () => setDetailStoryId(null),
-                title: "Back to waypoint list",
                 children: [
                   jsxRuntimeExports.jsx(ChevronIcon, {
                     direction: "left"
@@ -249473,7 +249384,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       type: "button",
                       className: `${minervaTheme.focusRing} ${styles$e.detailCollapsibleHeader}`,
                       "aria-expanded": detailAnnotationsExpanded,
-                      title: detailAnnotationText,
                       onClick: () => setDetailAnnotationsExpanded((prev) => !prev),
                       children: [
                         jsxRuntimeExports.jsx(ChevronIcon, {
@@ -249518,7 +249428,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   };
   function TabBar(props) {
-    const { tabs, value: value2, onChange, className: className2, "aria-label": ariaLabel } = props;
+    const { tabs, value, onChange, className: className2, "aria-label": ariaLabel } = props;
     return jsxRuntimeExports.jsx("div", {
       role: "tablist",
       "aria-label": ariaLabel,
@@ -249527,7 +249437,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         className2
       ].filter(Boolean).join(" "),
       children: tabs.map((tab2) => {
-        const active2 = tab2.id === value2;
+        const active2 = tab2.id === value;
         return jsxRuntimeExports.jsx("button", {
           type: "button",
           role: "tab",
@@ -249820,15 +249730,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function align8(n2) {
     return n2 + 7n & ~7n;
   }
-  function assertPositiveSafeInt(name2, value2) {
-    if (!Number.isSafeInteger(value2) || value2 <= 0) {
-      throw new TiffWriterError("INVALID_DIMENSION", `${name2} must be a positive safe integer (got ${value2})`);
+  function assertPositiveSafeInt(name2, value) {
+    if (!Number.isSafeInteger(value) || value <= 0) {
+      throw new TiffWriterError("INVALID_DIMENSION", `${name2} must be a positive safe integer (got ${value})`);
     }
   }
-  function assertUint32Dimension(name2, value2) {
-    assertPositiveSafeInt(name2, value2);
-    if (value2 > 4294967295) {
-      throw new TiffWriterError("INVALID_DIMENSION", `${name2} must fit in a 32-bit TIFF LONG (got ${value2})`);
+  function assertUint32Dimension(name2, value) {
+    assertPositiveSafeInt(name2, value);
+    if (value > 4294967295) {
+      throw new TiffWriterError("INVALID_DIMENSION", `${name2} must fit in a 32-bit TIFF LONG (got ${value})`);
     }
   }
   const HEADER_SIZE$1 = 16;
@@ -249888,8 +249798,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return bytes;
     },
-    writeIfdPointer(view, offset, value2, le2) {
-      view.setBigUint64(offset, value2, le2);
+    writeIfdPointer(view, offset, value, le2) {
+      view.setBigUint64(offset, value, le2);
     },
     validateOffset() {
     },
@@ -249904,17 +249814,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const NEXT_IFD_SIZE = 4;
   const MAX_U32 = 0xffffffffn;
   const MAX_U16 = 65535;
-  function assertU32(value2, label2) {
-    if (value2 < 0n || value2 > MAX_U32) {
-      throw new ClassicTiffOverflowError(`Classic TIFF ${label2} ${value2} does not fit in 32 bits.`);
+  function assertU32(value, label2) {
+    if (value < 0n || value > MAX_U32) {
+      throw new ClassicTiffOverflowError(`Classic TIFF ${label2} ${value} does not fit in 32 bits.`);
     }
-    return Number(value2);
+    return Number(value);
   }
-  function assertU16(value2, label2) {
-    if (!Number.isInteger(value2) || value2 < 0 || value2 > MAX_U16) {
-      throw new ClassicTiffOverflowError(`Classic TIFF ${label2} ${value2} does not fit in 16 bits.`);
+  function assertU16(value, label2) {
+    if (!Number.isInteger(value) || value < 0 || value > MAX_U16) {
+      throw new ClassicTiffOverflowError(`Classic TIFF ${label2} ${value} does not fit in 16 bits.`);
     }
-    return value2;
+    return value;
   }
   const classicTiffDialect = {
     format: "classic",
@@ -249965,14 +249875,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return bytes;
     },
-    writeIfdPointer(view, offset, value2, le2) {
-      view.setUint32(offset, assertU32(value2, "SubIFD offset"), le2);
+    writeIfdPointer(view, offset, value, le2) {
+      view.setUint32(offset, assertU32(value, "SubIFD offset"), le2);
     },
-    validateOffset(value2, label2) {
-      assertU32(value2, label2);
+    validateOffset(value, label2) {
+      assertU32(value, label2);
     },
-    validateCount(value2, label2) {
-      assertU16(value2, label2);
+    validateCount(value, label2) {
+      assertU16(value, label2);
     }
   };
   function tagIsOutOfLine(tag, inlineValueSize) {
@@ -250050,62 +249960,62 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return TIFF_TAG_IDS[idOrName];
   }
-  function tiffTag(idOrName, type, value2) {
+  function tiffTag(idOrName, type, value) {
     return {
       id: resolveTagId(idOrName),
       type,
-      value: value2
+      value
     };
   }
-  function assertIntegerInRange(value2, min2, max2, label2) {
-    if (!Number.isInteger(value2) || value2 < min2 || value2 > max2) {
-      throw new TiffWriterError("INVALID_TAG_VALUE", `${label2} must be an integer in ${min2}..${max2} (got ${value2})`);
+  function assertIntegerInRange(value, min2, max2, label2) {
+    if (!Number.isInteger(value) || value < min2 || value > max2) {
+      throw new TiffWriterError("INVALID_TAG_VALUE", `${label2} must be an integer in ${min2}..${max2} (got ${value})`);
     }
-    return value2;
+    return value;
   }
-  function numberFromTagNumberOrBigInt(value2) {
-    if (typeof value2 === "number") return value2;
-    if (value2 < BigInt(Number.MIN_SAFE_INTEGER) || value2 > BigInt(Number.MAX_SAFE_INTEGER)) {
-      throw new TiffWriterError("INVALID_TAG_VALUE", `Tag numeric value ${value2} exceeds Number.MAX_SAFE_INTEGER; use a 64-bit tag type`);
+  function numberFromTagNumberOrBigInt(value) {
+    if (typeof value === "number") return value;
+    if (value < BigInt(Number.MIN_SAFE_INTEGER) || value > BigInt(Number.MAX_SAFE_INTEGER)) {
+      throw new TiffWriterError("INVALID_TAG_VALUE", `Tag numeric value ${value} exceeds Number.MAX_SAFE_INTEGER; use a 64-bit tag type`);
     }
-    return Number(value2);
+    return Number(value);
   }
-  function asNumberArray(value2) {
-    if (typeof value2 === "number" || typeof value2 === "bigint") {
+  function asNumberArray(value) {
+    if (typeof value === "number" || typeof value === "bigint") {
       return [
-        numberFromTagNumberOrBigInt(value2)
+        numberFromTagNumberOrBigInt(value)
       ];
     }
-    if (Array.isArray(value2)) {
-      return value2.map((v2) => {
+    if (Array.isArray(value)) {
+      return value.map((v2) => {
         if (typeof v2 === "number" || typeof v2 === "bigint") {
           return numberFromTagNumberOrBigInt(v2);
         }
         throw new TiffWriterError("INVALID_TAG_VALUE", `Expected number array element, got ${typeof v2}`);
       });
     }
-    throw new TiffWriterError("INVALID_TAG_VALUE", `Expected number or number[], got ${typeof value2}`);
+    throw new TiffWriterError("INVALID_TAG_VALUE", `Expected number or number[], got ${typeof value}`);
   }
-  function asBigIntArray(value2) {
-    if (typeof value2 === "bigint") return [
-      value2
+  function asBigIntArray(value) {
+    if (typeof value === "bigint") return [
+      value
     ];
-    if (typeof value2 === "number") {
-      if (!Number.isInteger(value2)) {
-        throw new TiffWriterError("INVALID_TAG_VALUE", `Expected integer for 64-bit tag, got ${value2}`);
+    if (typeof value === "number") {
+      if (!Number.isInteger(value)) {
+        throw new TiffWriterError("INVALID_TAG_VALUE", `Expected integer for 64-bit tag, got ${value}`);
       }
       return [
-        BigInt(value2)
+        BigInt(value)
       ];
     }
-    if (Array.isArray(value2)) {
-      return value2.map((v2) => {
+    if (Array.isArray(value)) {
+      return value.map((v2) => {
         if (typeof v2 === "bigint") return v2;
         if (typeof v2 === "number" && Number.isInteger(v2)) return BigInt(v2);
         throw new TiffWriterError("INVALID_TAG_VALUE", `Expected bigint/integer array element, got ${typeof v2}`);
       });
     }
-    throw new TiffWriterError("INVALID_TAG_VALUE", `Expected bigint/number or array, got ${typeof value2}`);
+    throw new TiffWriterError("INVALID_TAG_VALUE", `Expected bigint/number or array, got ${typeof value}`);
   }
   function encodeAscii(text2) {
     const encoded = new TextEncoder().encode(text2);
@@ -250113,20 +250023,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     out.set(encoded);
     return out;
   }
-  function parseRationalPairs(value2) {
-    if (Array.isArray(value2) && value2.length === 2 && typeof value2[0] === "number" && typeof value2[1] === "number") {
+  function parseRationalPairs(value) {
+    if (Array.isArray(value) && value.length === 2 && typeof value[0] === "number" && typeof value[1] === "number") {
       return [
         [
-          value2[0],
-          value2[1]
+          value[0],
+          value[1]
         ]
       ];
     }
-    if (!Array.isArray(value2)) {
+    if (!Array.isArray(value)) {
       throw new TiffWriterError("INVALID_TAG_VALUE", "RATIONAL tags require [num, den] or an array of pairs");
     }
     const pairs = [];
-    for (const item2 of value2) {
+    for (const item2 of value) {
       if (!Array.isArray(item2) || item2.length !== 2 || typeof item2[0] !== "number" || typeof item2[1] !== "number") {
         throw new TiffWriterError("INVALID_TAG_VALUE", "RATIONAL tags require [num, den] or an array of pairs");
       }
@@ -250303,8 +250213,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       valueBytes: new Uint8Array(count2 * TIFF_TYPE_SIZE[type])
     };
   }
-  function encodeUint32Tag(id2, value2, byteOrder) {
-    const clamped = assertIntegerInRange(value2, 0, 4294967295, `Tag ${id2}`);
+  function encodeUint32Tag(id2, value, byteOrder) {
+    const clamped = assertIntegerInRange(value, 0, 4294967295, `Tag ${id2}`);
     const valueBytes = new Uint8Array(4);
     new DataView(valueBytes.buffer).setUint32(0, clamped, isLittleEndian(byteOrder));
     return {
@@ -250739,8 +250649,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
     return () => external.removeEventListener("abort", onAbort);
   }
-  function toError(value2) {
-    return value2 instanceof Error ? value2 : new Error(String(value2));
+  function toError(value) {
+    return value instanceof Error ? value : new Error(String(value));
   }
   async function abortOwnedSink(sink, error2) {
     try {
@@ -251426,7 +251336,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const workSignal = localAbort.signal;
     const failExport = (e2) => {
       if (!exportFailed) {
-        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Mask OME-TIFF export failed"));
+        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Couldn't export masks."));
       }
       localAbort.abort();
     };
@@ -252100,8 +252010,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
           return emval_handles[handle2];
         },
-        toHandle: (value2) => {
-          switch (value2) {
+        toHandle: (value) => {
+          switch (value) {
             case void 0:
               return 2;
             case null:
@@ -252112,7 +252022,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               return 8;
             default: {
               const handle2 = emval_freelist.pop() || emval_handles.length;
-              emval_handles[handle2] = value2;
+              emval_handles[handle2] = value;
               emval_handles[handle2 + 1] = 1;
               return handle2;
             }
@@ -252126,7 +252036,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           __emval_decref(handle2);
           return rv;
         },
-        "toWireType": (destructors, value2) => Emval.toHandle(value2),
+        "toWireType": (destructors, value) => Emval.toHandle(value),
         "argPackAdvance": GenericWireTypeSize,
         "readValueFromPointer": readPointer,
         destructorFunction: null
@@ -252150,8 +252060,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         name2 = readLatin1String(name2);
         registerType(rawType, {
           name: name2,
-          "fromWireType": (value2) => value2,
-          "toWireType": (destructors, value2) => value2,
+          "fromWireType": (value) => value,
+          "toWireType": (destructors, value) => value,
           "argPackAdvance": GenericWireTypeSize,
           "readValueFromPointer": floatReadValueFromPointer(name2, size),
           destructorFunction: null
@@ -252225,7 +252135,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           proto2[methodName].overloadTable[prevFunc.argCount] = prevFunc;
         }
       };
-      var exposePublicSymbol = (name2, value2, numArguments) => {
+      var exposePublicSymbol = (name2, value, numArguments) => {
         if (Module2.hasOwnProperty(name2)) {
           if (void 0 === numArguments || void 0 !== Module2[name2].overloadTable && void 0 !== Module2[name2].overloadTable[numArguments]) {
             throwBindingError(`Cannot register public name '${name2}' twice`);
@@ -252234,9 +252144,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           if (Module2.hasOwnProperty(numArguments)) {
             throwBindingError(`Cannot register multiple overloads of a function with the same number of arguments (${numArguments})!`);
           }
-          Module2[name2].overloadTable[numArguments] = value2;
+          Module2[name2].overloadTable[numArguments] = value;
         } else {
-          Module2[name2] = value2;
+          Module2[name2] = value;
           if (void 0 !== numArguments) {
             Module2[name2].numArguments = numArguments;
           }
@@ -252249,14 +252159,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         return array;
       };
-      var replacePublicSymbol = (name2, value2, numArguments) => {
+      var replacePublicSymbol = (name2, value, numArguments) => {
         if (!Module2.hasOwnProperty(name2)) {
           throwInternalError("Replacing nonexistent public symbol");
         }
         if (void 0 !== Module2[name2].overloadTable && void 0 !== numArguments) {
-          Module2[name2].overloadTable[numArguments] = value2;
+          Module2[name2].overloadTable[numArguments] = value;
         } else {
-          Module2[name2] = value2;
+          Module2[name2] = value;
           Module2[name2].argCount = numArguments;
         }
       };
@@ -252386,24 +252296,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       };
       var __embind_register_integer = (primitiveType, name2, size, minRange, maxRange) => {
         name2 = readLatin1String(name2);
-        var fromWireType = (value2) => value2;
+        var fromWireType = (value) => value;
         if (minRange === 0) {
           var bitshift = 32 - 8 * size;
-          fromWireType = (value2) => value2 << bitshift >>> bitshift;
+          fromWireType = (value) => value << bitshift >>> bitshift;
         }
         var isUnsignedType = name2.includes("unsigned");
-        var checkAssertions = (value2, toTypeName) => {
+        var checkAssertions = (value, toTypeName) => {
         };
         var toWireType;
         if (isUnsignedType) {
-          toWireType = function(destructors, value2) {
-            checkAssertions(value2, this.name);
-            return value2 >>> 0;
+          toWireType = function(destructors, value) {
+            checkAssertions(value, this.name);
+            return value >>> 0;
           };
         } else {
-          toWireType = function(destructors, value2) {
-            checkAssertions(value2, this.name);
-            return value2;
+          toWireType = function(destructors, value) {
+            checkAssertions(value, this.name);
+            return value;
           };
         }
         registerType(primitiveType, {
@@ -252529,9 +252439,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         var stdStringIsUTF8 = name2 === "std::string";
         registerType(rawType, {
           name: name2,
-          "fromWireType"(value2) {
-            var length2 = HEAPU32[value2 >> 2];
-            var payload = value2 + 4;
+          "fromWireType"(value) {
+            var length2 = HEAPU32[value >> 2];
+            var payload = value + 4;
             var str2;
             if (stdStringIsUTF8) {
               var decodeStartPtr = payload;
@@ -252556,32 +252466,32 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               }
               str2 = a2.join("");
             }
-            _free(value2);
+            _free(value);
             return str2;
           },
-          "toWireType"(destructors, value2) {
-            if (value2 instanceof ArrayBuffer) {
-              value2 = new Uint8Array(value2);
+          "toWireType"(destructors, value) {
+            if (value instanceof ArrayBuffer) {
+              value = new Uint8Array(value);
             }
             var length2;
-            var valueIsOfTypeString = typeof value2 == "string";
-            if (!(valueIsOfTypeString || value2 instanceof Uint8Array || value2 instanceof Uint8ClampedArray || value2 instanceof Int8Array)) {
+            var valueIsOfTypeString = typeof value == "string";
+            if (!(valueIsOfTypeString || value instanceof Uint8Array || value instanceof Uint8ClampedArray || value instanceof Int8Array)) {
               throwBindingError("Cannot pass non-string to std::string");
             }
             if (stdStringIsUTF8 && valueIsOfTypeString) {
-              length2 = lengthBytesUTF8(value2);
+              length2 = lengthBytesUTF8(value);
             } else {
-              length2 = value2.length;
+              length2 = value.length;
             }
             var base2 = _malloc(4 + length2 + 1);
             var ptr = base2 + 4;
             HEAPU32[base2 >> 2] = length2;
             if (stdStringIsUTF8 && valueIsOfTypeString) {
-              stringToUTF8(value2, ptr, length2 + 1);
+              stringToUTF8(value, ptr, length2 + 1);
             } else {
               if (valueIsOfTypeString) {
                 for (var i2 = 0; i2 < length2; ++i2) {
-                  var charCode = value2.charCodeAt(i2);
+                  var charCode = value.charCodeAt(i2);
                   if (charCode > 255) {
                     _free(ptr);
                     throwBindingError("String has UTF-16 code units that do not fit in 8 bits");
@@ -252590,7 +252500,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }
               } else {
                 for (var i2 = 0; i2 < length2; ++i2) {
-                  HEAPU8[ptr + i2] = value2[i2];
+                  HEAPU8[ptr + i2] = value[i2];
                 }
               }
             }
@@ -252689,12 +252599,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
         registerType(rawType, {
           name: name2,
-          "fromWireType": (value2) => {
-            var length2 = HEAPU32[value2 >> 2];
+          "fromWireType": (value) => {
+            var length2 = HEAPU32[value >> 2];
             var str2;
-            var decodeStartPtr = value2 + 4;
+            var decodeStartPtr = value + 4;
             for (var i2 = 0; i2 <= length2; ++i2) {
-              var currentBytePtr = value2 + 4 + i2 * charSize;
+              var currentBytePtr = value + 4 + i2 * charSize;
               if (i2 == length2 || readCharAt(currentBytePtr) == 0) {
                 var maxReadBytes = currentBytePtr - decodeStartPtr;
                 var stringSegment = decodeString2(decodeStartPtr, maxReadBytes);
@@ -252707,17 +252617,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 decodeStartPtr = currentBytePtr + charSize;
               }
             }
-            _free(value2);
+            _free(value);
             return str2;
           },
-          "toWireType": (destructors, value2) => {
-            if (!(typeof value2 == "string")) {
+          "toWireType": (destructors, value) => {
+            if (!(typeof value == "string")) {
               throwBindingError(`Cannot pass non-string to C++ string type ${name2}`);
             }
-            var length2 = lengthBytesUTF(value2);
+            var length2 = lengthBytesUTF(value);
             var ptr = _malloc(4 + length2 + charSize);
             HEAPU32[ptr >> 2] = length2 / charSize;
-            encodeString(value2, ptr + 4, length2 + charSize);
+            encodeString(value, ptr + 4, length2 + charSize);
             if (destructors !== null) {
               destructors.push(_free, ptr);
             }
@@ -253191,8 +253101,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   async function encodeGrayscaleJpeg(width, height, pixels, lowerLimit, upperLimit, quality = JPEG_EXPORT_QUALITY, transfer = "contrast", padTileSize) {
     const encode2 = () => encodeGrayscalePixels(width, height, pixels, lowerLimit, upperLimit, quality, transfer, padTileSize);
-    const value2 = constantPixel(pixels);
-    if (value2 === null) return encode2();
+    const value = constantPixel(pixels);
+    if (value === null) return encode2();
     const key2 = [
       transfer,
       lowerLimit,
@@ -253201,7 +253111,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       width,
       height,
       padTileSize,
-      value2
+      value
     ].join();
     let jpeg = constantTileJpegs.get(key2);
     if (!jpeg) {
@@ -253597,7 +253507,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const { directory, layoutPlanes, image: image2, channelSources, channelGroups, fileName, transfer, signal, onProgress, rgb, pixels, sourceCubeRoot = false } = opts;
     const channels2 = channelSources.map((s2) => s2.channel);
     if (channels2.length === 0) {
-      throw new Error(`No intensity channels to export for ${image2.basename || image2.id}`);
+      throw new Error(`No channels to export for ${image2.basename || image2.id}.`);
     }
     if (!layoutPlanes.length) {
       throw new Error(`Loader has no pyramid levels for ${image2.basename || image2.id}`);
@@ -253663,7 +253573,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const workSignal = localAbort.signal;
     const failExport = (e2) => {
       if (!exportFailed) {
-        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "OME-TIFF export failed"));
+        exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Couldn't export images."));
       }
       localAbort.abort();
     };
@@ -253791,7 +253701,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     var _a2;
     const { directory, omeLoaderEntries, images, channelGroups, transfer, signal, onProgress } = opts;
     if (omeLoaderEntries.length === 0) {
-      throw new Error("OME-TIFF export needs an OME or DICOM source image loaded.");
+      throw new Error("Load the original OME-TIFF or DICOM images first.");
     }
     const perImage = [];
     for (const entry of omeLoaderEntries) {
@@ -253818,7 +253728,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const intensityItems = perImage.filter((w2) => w2.intensity.length > 0).sort(byDoc);
     const maskItems = perImage.filter((w2) => w2.masks.length > 0).sort(byDoc);
     if (intensityItems.length === 0 && maskItems.length === 0) {
-      throw new Error("No channels available for OME-TIFF export.");
+      throw new Error("No channels to export.");
     }
     const decisions = [];
     let totalTiles = 0;
@@ -253909,14 +253819,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }))
     };
   }
-  const imageExporter = "_imageExporter_s6bvo_1";
-  const exportStatus = "_exportStatus_s6bvo_13";
-  const dismissButton = "_dismissButton_s6bvo_19";
-  const progressBar = "_progressBar_s6bvo_33";
-  const etaLine = "_etaLine_s6bvo_60";
-  const exportMessage = "_exportMessage_s6bvo_67";
-  const exportHint = "_exportHint_s6bvo_75";
-  const confirmActions = "_confirmActions_s6bvo_91";
+  const imageExporter = "_imageExporter_1fvem_1";
+  const exportStatus = "_exportStatus_1fvem_13";
+  const dismissButton = "_dismissButton_1fvem_19";
+  const progressBar = "_progressBar_1fvem_33";
+  const etaLine = "_etaLine_1fvem_60";
+  const exportMessage = "_exportMessage_1fvem_67";
+  const confirmActions = "_confirmActions_1fvem_75";
   const styles$c = {
     imageExporter,
     exportStatus,
@@ -253924,7 +253833,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     progressBar,
     etaLine,
     exportMessage,
-    exportHint,
     confirmActions
   };
   const PROGRESS_INTERVAL_MS = 250;
@@ -254010,8 +253918,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const resolved = await Promise.all(pending2);
     return resolved.filter((v2) => v2 !== null);
   };
-  function toTileScale(zoom, value2) {
-    return value2 * 2 ** Math.abs(zoom);
+  function toTileScale(zoom, value) {
+    return value * 2 ** Math.abs(zoom);
   }
   const toTilePlane = (zoom, loaders) => {
     return loaders[Math.max(0, Math.abs(zoom))];
@@ -254180,7 +254088,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }).catch((e2) => {
         if (cancelled) return;
         console.error("[minerva] jpeg export setup failed", e2);
-        setExportError(e2 instanceof Error ? e2.message : "Failed to prepare JPEG export");
+        setExportError(e2 instanceof Error ? e2.message : "Couldn't prepare export.");
       });
       return () => {
         cancelled = true;
@@ -254238,7 +254146,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         } catch (e2) {
           if (cancelled) return;
           console.error("[minerva] failed to write story bundle sidecars", e2);
-          setExportError(e2 instanceof Error ? e2.message : "Failed to write document.json / index.html");
+          setExportError(e2 instanceof Error ? e2.message : "Couldn't save story.");
         }
       })();
       return () => {
@@ -254330,7 +254238,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         } catch (e2) {
           if (cancelled || abort.signal.aborted) return;
           console.error("[minerva] jpeg-ome-tiff export failed", e2);
-          setExportError(e2 instanceof Error ? e2.message : "Failed to export OME-TIFF");
+          setExportError(e2 instanceof Error ? e2.message : "Couldn't export images.");
         }
       })();
       return () => {
@@ -254372,7 +254280,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         const concurrency = Math.min(jpegExportConcurrency(), total2);
         const failExport = (e2) => {
           if (exportFailed || cancelled) return;
-          exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "JPEG export failed"));
+          exportFailed = e2 instanceof Error ? e2 : new Error(String(e2 ?? "Couldn't export images."));
           abort.abort();
         };
         const workerLoop = async () => {
@@ -254432,7 +254340,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           });
         } catch (e2) {
           console.error("[minerva] failed to write story bundle sidecars", e2);
-          setExportError(e2 instanceof Error ? e2.message : "Failed to write document.json / index.html");
+          setExportError(e2 instanceof Error ? e2.message : "Couldn't save story.");
           return;
         }
         setProgress({
@@ -254444,7 +254352,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       void run().catch((e2) => {
         if (cancelled) return;
         console.error("[minerva] jpeg-export failed", e2);
-        setExportError(e2 instanceof Error ? e2.message : "JPEG export failed");
+        setExportError(e2 instanceof Error ? e2.message : "Couldn't export images.");
       });
       return () => {
         cancelled = true;
@@ -254458,11 +254366,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       mode,
       exportArmed
     ]);
-    const { completed, total, done: done2 } = progress;
+    const { completed, total, done } = progress;
     reactExports.useEffect(() => {
       var _a2;
       const samples = rateSamplesRef.current;
-      if (done2 || completed <= 0) {
+      if (done || completed <= 0) {
         samples.length = 0;
         setRemainingMs(null);
         return;
@@ -254484,19 +254392,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }, [
       completed,
       total,
-      done2
+      done
     ]);
-    let ratio = done2 ? 1 : 0;
-    if (!done2 && total > 1) {
+    let ratio = done ? 1 : 0;
+    if (!done && total > 1) {
       ratio = completed / total;
-    } else if (!done2 && total === 1 && completed === 1) {
+    } else if (!done && total === 1 && completed === 1) {
       ratio = 1;
-    } else if (!done2 && total === 1) {
+    } else if (!done && total === 1) {
       ratio = 0;
     }
-    const percentLabel = `${(ratio * 100).toFixed(3)}%`;
+    const percentLabel = `${Math.floor(ratio * 100)}%`;
     let etaLabel = "";
-    if (done2) {
+    if (done) {
       etaLabel = "Done";
     } else if (remainingMs !== null) {
       etaLabel = formatMinutesLeft(remainingMs);
@@ -254504,11 +254412,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       etaLabel = "Estimating\u2026";
     }
     const clampedRatio = Math.min(1, Math.max(0, ratio));
-    const skippedNote = done2 && skippedTables.length > 0 ? jsxRuntimeExports.jsxs("div", {
+    const skippedNote = done && skippedTables.length > 0 ? jsxRuntimeExports.jsxs("div", {
       className: styles$c.exportMessage,
       children: [
-        "Feature tables not loaded, left out: ",
-        skippedTables.join(", ")
+        "Some feature tables weren't loaded and were left out:",
+        " ",
+        skippedTables.join(", "),
+        "."
       ]
     }) : null;
     return jsxRuntimeExports.jsx("div", {
@@ -254519,7 +254429,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           jsxRuntimeExports.jsxs("div", {
             className: styles$c.exportMessage,
             children: [
-              "Export failed: ",
+              "Couldn't export. ",
               exportError
             ]
           }),
@@ -254535,10 +254445,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         children: [
           jsxRuntimeExports.jsx("div", {
             className: styles$c.exportMessage,
-            children: done2 ? "Exported document.json + index.html (remote URLs)" : "Writing document.json + index.html\u2026"
+            children: done ? "Story saved." : "Saving story\u2026"
           }),
           skippedNote,
-          done2 ? jsxRuntimeExports.jsx("button", {
+          done ? jsxRuntimeExports.jsx("button", {
             type: "button",
             className: styles$c.dismissButton,
             onClick: stopExport,
@@ -254548,17 +254458,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }) : !exportArmed ? jsxRuntimeExports.jsxs("div", {
         className: styles$c.exportStatus,
         children: [
-          jsxRuntimeExports.jsxs("div", {
+          jsxRuntimeExports.jsx("div", {
             className: styles$c.exportMessage,
-            children: [
-              jsxRuntimeExports.jsx("div", {
-                children: "Export JPEG OME-TIFF"
-              }),
-              jsxRuntimeExports.jsx("div", {
-                className: styles$c.exportHint,
-                children: "Brightfield: RGB. Fluorescence: cube-root."
-              })
-            ]
+            children: "Export images"
           }),
           jsxRuntimeExports.jsxs("div", {
             className: styles$c.confirmActions,
@@ -254576,10 +254478,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   var _a2;
                   void ((_a2 = props.onDocumentOnlyUpdate) == null ? void 0 : _a2.call(props).catch((e2) => {
                     console.error("[minerva] failed to write story bundle sidecars", e2);
-                    setExportError(e2 instanceof Error ? e2.message : "Failed to write document.json / index.html");
+                    setExportError(e2 instanceof Error ? e2.message : "Couldn't save story.");
                   }));
                 },
-                children: "Update document.json only"
+                children: "Update story only"
               }) : null,
               jsxRuntimeExports.jsx("button", {
                 type: "button",
@@ -254596,7 +254498,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           jsxRuntimeExports.jsxs("div", {
             className: [
               styles$c.progressBar,
-              done2 ? styles$c.progressBarDone : null
+              done ? styles$c.progressBarDone : null
             ].filter(Boolean).join(" "),
             style: {
               "--progress-ratio": clampedRatio
@@ -254619,7 +254521,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             children: etaLabel
           }) : null,
           skippedNote,
-          done2 ? jsxRuntimeExports.jsx("button", {
+          done ? jsxRuntimeExports.jsx("button", {
             type: "button",
             className: styles$c.dismissButton,
             onClick: stopExport,
@@ -254885,10 +254787,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         let key2;
         for (key2 in urlAttributes) {
           if (Object.hasOwn(urlAttributes, key2) && Object.hasOwn(node2.properties, key2)) {
-            const value2 = node2.properties[key2];
+            const value = node2.properties[key2];
             const test2 = urlAttributes[key2];
             if (test2 === null || test2.includes(node2.tagName)) {
-              node2.properties[key2] = urlTransform(String(value2 || ""), key2, node2);
+              node2.properties[key2] = urlTransform(String(value || ""), key2, node2);
             }
           }
         }
@@ -254909,13 +254811,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }
   }
-  function defaultUrlTransform(value2) {
-    const colon = value2.indexOf(":");
-    const questionMark = value2.indexOf("?");
-    const numberSign = value2.indexOf("#");
-    const slash = value2.indexOf("/");
-    if (colon === -1 || slash !== -1 && colon > slash || questionMark !== -1 && colon > questionMark || numberSign !== -1 && colon > numberSign || safeProtocol.test(value2.slice(0, colon))) {
-      return value2;
+  function defaultUrlTransform(value) {
+    const colon = value.indexOf(":");
+    const questionMark = value.indexOf("?");
+    const numberSign = value.indexOf("#");
+    const slash = value.indexOf("/");
+    if (colon === -1 || slash !== -1 && colon > slash || questionMark !== -1 && colon > questionMark || numberSign !== -1 && colon > numberSign || safeProtocol.test(value.slice(0, colon))) {
+      return value;
     }
     return "";
   }
@@ -254979,7 +254881,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function PresentationRibbon(props) {
     const documentTitle = useDocumentStore((s2) => s2.metadata.title ?? "");
-    const ribbonDocTitle = documentTitle.trim() || "Untitled story";
+    const ribbonDocTitle = documentTitle.trim() || UNTITLED_STORY;
     const flushTitle = !props.exitPlaybackPreview;
     return jsxRuntimeExports.jsxs("div", {
       className: `${minervaTheme.bar} ${styles$a.previewRibbon}`,
@@ -255150,7 +255052,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const toc_button = jsxRuntimeExports.jsx("button", {
       type: "button",
       className: styles$a.tocButton,
-      title: "View table of contents",
+      title: "Table of contents",
       onMouseDown: (e2) => {
         e2.preventDefault();
         storyFirst();
@@ -255200,7 +255102,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           styles$a.navLeft,
           props2.active ? null : styles$a.navInactive
         ].filter(Boolean).join(" "),
-        title: "View previous waypoint",
+        title: "Previous waypoint",
         onMouseDown: handleMouseDown,
         children: jsxRuntimeExports.jsx(NavChevron, {
           dir: "left",
@@ -255235,7 +255137,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           styles$a.navRight,
           props2.active ? null : styles$a.navInactive
         ].filter(Boolean).join(" "),
-        title: "View next waypoint",
+        title: "Next waypoint",
         onMouseDown: handleMouseDown,
         children: jsxRuntimeExports.jsx(NavChevron, {
           dir: "right",
@@ -255245,7 +255147,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const story_next = jsxRuntimeExports.jsx("p", {
       className: styles$a.nextLink,
-      title: "View next waypoint",
       onMouseDown: (e2) => {
         e2.preventDefault();
         storyRight();
@@ -255259,7 +255160,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         children: [
           jsxRuntimeExports.jsx("h2", {
             className: styles$a.heading,
-            children: "Table of Contents"
+            children: "Table of contents"
           }),
           jsxRuntimeExports.jsx("ol", {
             children: tocWaypoints.map((wp, i2) => {
@@ -255708,7 +255609,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       cache: /* @__PURE__ */ new Map(),
       uuid
     };
-    const swatchLabel = colorPending ? `Optimizing color of ${channelName2}` : `Change color of ${channelName2}`;
+    const swatchLabel = colorPending ? `Optimizing color of ${channelName2}\u2026` : `Change color of ${channelName2}`;
     const coreUI = jsxRuntimeExports.jsxs("div", {
       className: styles$6.rowClickArea,
       style: {
@@ -256269,7 +256170,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const toggleChannel = (c2) => {
       const stackVisibilities = Object.keys(channelVisibilities).length > 0 ? channelVisibilities : applyStackVisibilities(sourceChannels2, {}, {
         kind: "fresh"
-      });
+      }, docChannelGroups.length > 0);
       const sc2 = findSourceChannel(sourceChannels2, c2.source_uuid);
       if (sc2 && isRgbDisplayChannel(sc2, sourceChannels2)) {
         const nextVisible2 = c2.group_uuid && c2.channel_uuid ? !(channelGroupRowVisibilities[c2.channel_uuid] ?? true) : !isStackVisible(stackVisibilities, c2.source_uuid);
@@ -256443,7 +256344,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
                     onClick: sourcePrompt.onSaveOmeTiff,
-                    children: "Save OME-TIFF copy"
+                    children: "Save a copy"
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
@@ -256489,7 +256390,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
                     onClick: folderPrompt2.onChooseDifferent,
-                    children: "Choose different folder\u2026"
+                    children: "Choose different folder"
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
@@ -256732,12 +256633,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }), reactExports.createElement("path", {
     d: "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
   }));
-  const toolbar = "_toolbar_1nh7k_1";
-  const group = "_group_1nh7k_20";
-  const field = "_field_1nh7k_33";
-  const prefix = "_prefix_1nh7k_44";
-  const input = "_input_1nh7k_51";
-  const inputWide = "_inputWide_1nh7k_63";
+  const toolbar = "_toolbar_17nwv_1";
+  const group = "_group_17nwv_20";
+  const field = "_field_17nwv_33";
+  const prefix = "_prefix_17nwv_44";
+  const input = "_input_17nwv_49";
+  const inputWide = "_inputWide_17nwv_61";
   const styles$3 = {
     toolbar,
     group,
@@ -256762,12 +256663,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return String(Math.round(n2 * 1e6) / 1e6);
   }
   function NumberField(props) {
-    const { label: label2, prefix: prefix2, unit, value: value2, wide, onCommit } = props;
+    const { label: label2, prefix: prefix2, unit, value, wide, onCommit } = props;
     const [draft, setDraft] = reactExports.useState(null);
     const cancel = reactExports.useRef(false);
     const finish = (raw2) => {
       setDraft(null);
-      const skip = cancel.current || raw2 === value2;
+      const skip = cancel.current || raw2 === value;
       cancel.current = false;
       const n2 = Number.parseFloat(raw2);
       if (!skip && Number.isFinite(n2)) onCommit(n2);
@@ -256784,7 +256685,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           className: `${minervaTheme.input} ${styles$3.input} ${wide ? styles$3.inputWide : ""}`,
           type: "text",
           inputMode: "decimal",
-          value: draft ?? value2,
+          value: draft ?? value,
           "aria-label": label2,
           onFocus: (e2) => {
             setDraft(e2.currentTarget.value);
@@ -257240,7 +257141,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const LoadingWidget = reactExports.forwardRef(({ placement = "top-left", label: label2 = "Loading layer data" }, ref) => {
+  const LoadingWidget = reactExports.forwardRef(({ placement = "top-left", label: label2 = "Loading\u2026" }, ref) => {
     const [loading2, setLoading] = reactExports.useState(false);
     const onRedraw = reactExports.useCallback(({ layers }) => {
       const isLoading = layers.some((layer2) => !layer2.isLoaded);
@@ -259244,8 +259145,8 @@ uniform classStyleUniforms {
     return findLocalDuplicate(candidates, pending2.handle);
   }
   function duplicateImportError(existing) {
-    const label2 = existing.basename.trim() || "an existing image";
-    return `This source is already imported as "${label2}".`;
+    const label2 = existing.basename.trim();
+    return label2 ? `Couldn't import this source: it's already imported as \u201C${label2}\u201D.` : "Couldn't import this source: it's already imported.";
   }
   function prepareImportedSourceChannels(sourceChannels2, role, basename2, existingImages) {
     if (role !== "segmentation") return sourceChannels2;
@@ -259311,7 +259212,7 @@ uniform classStyleUniforms {
     if (role === "intensity" && channelNames && channelNames.size > 0) {
       const renamed = renameChannelsFromMarkers(sourceChannels2, channelNames);
       if (renamed.applied === 0) {
-        throw new Error("Markers CSV did not match any channel.");
+        throw new Error("Couldn't match the markers CSV to any channel.");
       }
       sourceChannels2 = renamed.channels;
     }
@@ -259381,7 +259282,7 @@ uniform classStyleUniforms {
       return {
         ok: false,
         reason: "error",
-        error: "Replacement image was not created."
+        error: "Couldn't create the replacement image."
       };
     }
     const rebound = rebindReplacementImageChannels(oldImage, incoming);
@@ -260055,7 +259956,6 @@ uniform classStyleUniforms {
       channelGroups,
       stackVisibilities: visibility.channelVisibilities,
       groupRowVisibilities: visibility.channelGroupRowVisibilities,
-      hasVisibilityMap: true,
       requireColor: false
     });
     return new Set(layers.filter((l2) => isGmmEligible(l2.sc, channels2) && (l2.gc == null || isGroupRowAwaitingFit(l2.gc.id))).map((l2) => l2.sc.id));
@@ -260084,7 +259984,7 @@ uniform classStyleUniforms {
     ]);
     const storyTitleForTab = useDocumentStore((s2) => s2.metadata.title ?? "");
     reactExports.useEffect(() => {
-      const label2 = storyTitleForTab.trim() ? storyTitleForTab.trim() : "Untitled story";
+      const label2 = storyTitleForTab.trim() || UNTITLED_STORY;
       document.title = `${APP_TAB_TITLE_PREFIX} | ${label2}`;
     }, [
       storyTitleForTab
@@ -260247,17 +260147,17 @@ uniform classStyleUniforms {
     };
     const startExport = async (mode = "jpeg-ome-tiff") => {
       if (!hasDirectoryPickerAccess()) {
-        window.alert("Export to a folder needs the File System Access API (directory picker). Try Chrome or Edge, or use \u201COME-TIFF URL\u201D workflows in other browsers.");
+        window.alert("This browser can't export to a folder. Try Chrome or Edge.");
         return;
       }
       const doc = useDocumentStore.getState();
       if (mode === "remote-url" && !canExportWithRemoteUrls(doc.images)) {
-        window.alert("Remote URL export needs every image to use an OME-TIFF URL (no local files).");
+        window.alert(LINKED_EXPORT_NEEDS_URLS);
         return;
       }
       if (mode === "jpeg-ome-tiff") {
         if (omeLoaderEntries.length === 0 && dicomIndexList.length === 0) {
-          window.alert("OME-TIFF export needs the original OME-TIFF or DICOM image loaded (not a JPEG-only story).");
+          window.alert("Couldn't export images. Load the original OME-TIFF or DICOM images first.");
           return;
         }
       }
@@ -260387,8 +260287,7 @@ uniform classStyleUniforms {
     ]);
     const clearRemovedImageState = reactExports.useCallback((removed) => {
       if (removed.length === 0) return;
-      const app = useAppStore.getState();
-      app.clearChannelRendering();
+      useAppStore.getState().clearChannelRendering();
       const keys2 = removed.flatMap((im) => {
         var _a2;
         return ((_a2 = im.source) == null ? void 0 : _a2.kind) === "local" ? [
@@ -260531,7 +260430,7 @@ uniform classStyleUniforms {
       } catch (e2) {
         if (!(e2 instanceof DOMException && e2.name === "AbortError")) {
           console.error("[minerva] onReplaceImage failed", e2);
-          window.alert(e2 instanceof Error ? e2.message : "Could not replace image");
+          window.alert(e2 instanceof Error ? e2.message : "Couldn't replace image.");
         }
       } finally {
         endImageLoading(loadEpoch);
@@ -260813,7 +260712,7 @@ uniform classStyleUniforms {
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
         return {
           ok: false,
-          error: "Import was superseded by a newer request."
+          error: "A newer import replaced this one."
         };
       }
       const basename2 = url.split("/").pop() || "remote.ome.tif";
@@ -260858,7 +260757,7 @@ uniform classStyleUniforms {
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
         return {
           ok: false,
-          error: "Import was superseded by a newer request."
+          error: "A newer import replaced this one."
         };
       }
       skipLoaderHydrateRef.current = true;
@@ -260880,7 +260779,7 @@ uniform classStyleUniforms {
         if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
           return {
             ok: false,
-            error: "Import was superseded by a newer request."
+            error: "A newer import replaced this one."
           };
         }
         applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
@@ -260939,7 +260838,7 @@ uniform classStyleUniforms {
       } catch (e2) {
         if (!(e2 instanceof DOMException && e2.name === "AbortError")) {
           console.error("[minerva] reconnectStoryRoot failed", e2);
-          window.alert(e2 instanceof Error ? e2.message : "Could not open story folder");
+          window.alert(e2 instanceof Error ? e2.message : "Couldn't open story folder.");
         }
       } finally {
         endImageLoading(loadEpoch);
@@ -261006,7 +260905,7 @@ uniform classStyleUniforms {
             documentUrl: window.location.href
           });
           if (result2.omeLoaderEntries.length === 0) {
-            window.alert(result2.loaderErrors.join("\n") || "Could not load image URL");
+            window.alert(result2.loaderErrors.join("\n") || "Couldn't load image from URL.");
             return;
           }
           const current = useDocumentStore.getState();
@@ -261048,7 +260947,7 @@ uniform classStyleUniforms {
         }
       } catch (e2) {
         console.error("[minerva] locateImage failed", e2);
-        window.alert(e2 instanceof Error ? e2.message : "Could not load image");
+        window.alert(e2 instanceof Error ? e2.message : "Couldn't load image.");
       } finally {
         endImageLoading(loadEpoch);
         (_a2 = document.getElementById("global-loader")) == null ? void 0 : _a2.remove();
@@ -261358,14 +261257,14 @@ uniform classStyleUniforms {
       onDocumentOnlyUpdate: exportAllowDocumentOnly ? async () => {
         const handle2 = directory_handle;
         if (!handle2) {
-          throw new Error("No export folder selected");
+          throw new Error("No export folder selected.");
         }
         const written = await writeStoryBundleSidecars(handle2, useDocumentStore.getState().toDocumentData(), {
           mode: "jpeg-ome-tiff"
         });
         stopExport();
         if (written.skippedFeatureTables.length > 0) {
-          window.alert(`document.json updated. Feature tables not loaded, left out: ${written.skippedFeatureTables.join(", ")}`);
+          window.alert(`Story updated. Some feature tables weren't loaded and were left out: ${written.skippedFeatureTables.join(", ")}.`);
         }
       } : void 0,
       presenting,
@@ -261607,7 +261506,7 @@ uniform classStyleUniforms {
           } catch (e2) {
             return {
               ok: false,
-              error: e2 instanceof Error ? e2.message : "Could not load the image file."
+              error: e2 instanceof Error ? e2.message : "Couldn't load the image file."
             };
           }
         };
@@ -261642,7 +261541,7 @@ uniform classStyleUniforms {
           } catch (e2) {
             return {
               ok: false,
-              error: e2 instanceof Error ? e2.message : "Could not load the DICOMweb series."
+              error: e2 instanceof Error ? e2.message : "Couldn't load the DICOMweb series."
             };
           }
         };
