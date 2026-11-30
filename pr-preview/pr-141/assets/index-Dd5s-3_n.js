@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Dm7BBe9s.js","./pako.esm-KbdoS3Oq.js","./lerc-DZupDax9.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-9lmYoE7Q.js","./pako.esm-KbdoS3Oq.js","./lerc-DatLrzH5.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -18313,7 +18313,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "730f2925e20c879d30fd98a564ef84860962fb72",
+    "VITE_APP_GIT_SHA": "ec6b43ec6010f8270283fa02e746a8607db8a9da",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -78387,26 +78387,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-D1lHa348.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-BYo0axsT.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-CnJw39Tf.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-BUxJpC8h.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-C4fG4mwf.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-BA7-nHFi.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-Dm7BBe9s.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-JK4z6cOU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DZupDax9.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-9lmYoE7Q.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DxQDsNtW.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DatLrzH5.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B5r20pce.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B9U0VBa4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-uvOKp0m5.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-C3tygOFg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -93886,55 +93886,55 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }), document.body);
   }
-  const bare = "_bare_1okan_1";
-  const head$1 = "_head_1okan_20";
-  const sectionLabel$1 = "_sectionLabel_1okan_28";
-  const fold = "_fold_1okan_41";
-  const count$2 = "_count_1okan_52";
-  const groups = "_groups_1okan_59";
-  const list$4 = "_list_1okan_71";
-  const group$2 = "_group_1okan_59";
-  const active = "_active_1okan_94";
-  const over = "_over_1okan_103";
-  const addingBar = "_addingBar_1okan_109";
-  const addingText = "_addingText_1okan_129";
-  const addingFrame = "_addingFrame_1okan_139";
-  const addingDim = "_addingDim_1okan_145";
-  const disclose = "_disclose_1okan_153";
-  const nameBox = "_nameBox_1okan_164";
-  const name$4 = "_name_1okan_164";
-  const rename = "_rename_1okan_183";
-  const acts = "_acts_1okan_197";
-  const idle = "_idle_1okan_207";
-  const moreWrap = "_moreWrap_1okan_211";
-  const moreMenu = "_moreMenu_1okan_215";
-  const chLines = "_chLines_1okan_223";
-  const chLine = "_chLine_1okan_223";
-  const chLabel = "_chLabel_1okan_243";
-  const lineActs = "_lineActs_1okan_248";
-  const moreSlot = "_moreSlot_1okan_264";
-  const renameHost = "_renameHost_1okan_272";
-  const chipRename = "_chipRename_1okan_277";
-  const imageLines = "_imageLines_1okan_296";
-  const chImage = "_chImage_1okan_300";
-  const line = "_line_1okan_248";
-  const imageBody = "_imageBody_1okan_315";
-  const unused = "_unused_1okan_320";
-  const sepRule = "_sepRule_1okan_325";
-  const addChip = "_addChip_1okan_334";
-  const imagesHead = "_imagesHead_1okan_347";
-  const imageEyeCell = "_imageEyeCell_1okan_358";
-  const tiles = "_tiles_1okan_372";
-  const noMatch = "_noMatch_1okan_380";
-  const imageSearchCell = "_imageSearchCell_1okan_388";
-  const imageBodyInline = "_imageBodyInline_1okan_396";
-  const optPanel = "_optPanel_1okan_402";
-  const optHead = "_optHead_1okan_407";
-  const optHint = "_optHint_1okan_412";
-  const optRows = "_optRows_1okan_419";
-  const optRow = "_optRow_1okan_419";
-  const optLock = "_optLock_1okan_445";
-  const optFoot = "_optFoot_1okan_451";
+  const bare = "_bare_1k795_1";
+  const head$1 = "_head_1k795_20";
+  const sectionLabel$1 = "_sectionLabel_1k795_28";
+  const fold = "_fold_1k795_41";
+  const count$2 = "_count_1k795_52";
+  const groups = "_groups_1k795_59";
+  const list$4 = "_list_1k795_71";
+  const group$2 = "_group_1k795_59";
+  const active = "_active_1k795_94";
+  const over = "_over_1k795_103";
+  const addingBar = "_addingBar_1k795_109";
+  const addingText = "_addingText_1k795_129";
+  const addingFrame = "_addingFrame_1k795_139";
+  const addingDim = "_addingDim_1k795_145";
+  const disclose = "_disclose_1k795_153";
+  const nameBox = "_nameBox_1k795_164";
+  const name$4 = "_name_1k795_164";
+  const rename = "_rename_1k795_183";
+  const acts = "_acts_1k795_197";
+  const groupTrash = "_groupTrash_1k795_208";
+  const chLines = "_chLines_1k795_209";
+  const moreWrap = "_moreWrap_1k795_214";
+  const moreMenu = "_moreMenu_1k795_218";
+  const chLine = "_chLine_1k795_209";
+  const chLabel = "_chLabel_1k795_246";
+  const lineActs = "_lineActs_1k795_251";
+  const moreSlot = "_moreSlot_1k795_267";
+  const renameHost = "_renameHost_1k795_275";
+  const chipRename = "_chipRename_1k795_280";
+  const imageLines = "_imageLines_1k795_299";
+  const chImage = "_chImage_1k795_303";
+  const line = "_line_1k795_251";
+  const imageBody = "_imageBody_1k795_318";
+  const unused = "_unused_1k795_323";
+  const sepRule = "_sepRule_1k795_328";
+  const addChip = "_addChip_1k795_337";
+  const imagesHead = "_imagesHead_1k795_350";
+  const imageEyeCell = "_imageEyeCell_1k795_361";
+  const tiles = "_tiles_1k795_375";
+  const noMatch = "_noMatch_1k795_383";
+  const imageSearchCell = "_imageSearchCell_1k795_391";
+  const imageBodyInline = "_imageBodyInline_1k795_399";
+  const optPanel = "_optPanel_1k795_405";
+  const optHead = "_optHead_1k795_410";
+  const optHint = "_optHint_1k795_415";
+  const optRows = "_optRows_1k795_422";
+  const optRow = "_optRow_1k795_422";
+  const optLock = "_optLock_1k795_448";
+  const optFoot = "_optFoot_1k795_454";
   const styles$x = {
     bare,
     head: head$1,
@@ -93955,10 +93955,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     name: name$4,
     rename,
     acts,
-    idle,
+    groupTrash,
+    chLines,
     moreWrap,
     moreMenu,
-    chLines,
     chLine,
     chLabel,
     lineActs,
@@ -94020,7 +94020,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           className: styles$x.moreWrap,
           children: jsxRuntimeExports.jsx(PanelIconButton, {
             variant: "row",
-            className: props.className,
             title: "More",
             "aria-label": `More for ${props.name}`,
             "aria-haspopup": panel2 ? "dialog" : "menu",
@@ -95222,24 +95221,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
-  const wrap$2 = "_wrap_f3mqv_1";
-  const histogramHost = "_histogramHost_f3mqv_13";
-  const histogramPlot = "_histogramPlot_f3mqv_22";
-  const histogramPlotTrimmed = "_histogramPlotTrimmed_f3mqv_30";
-  const histogramLoading = "_histogramLoading_f3mqv_35";
-  const histogramLoadingVisible = "_histogramLoadingVisible_f3mqv_47";
-  const histogramSvg = "_histogramSvg_f3mqv_51";
-  const axisBreak = "_axisBreak_f3mqv_59";
-  const histogramFill = "_histogramFill_f3mqv_84";
-  const histogramLine = "_histogramLine_f3mqv_89";
-  const histogramOutOfRange = "_histogramOutOfRange_f3mqv_96";
-  const sliderRow = "_sliderRow_f3mqv_100";
-  const rangeInput = "_rangeInput_f3mqv_113";
-  const rangeInputMin = "_rangeInputMin_f3mqv_138";
-  const rangeInputMax = "_rangeInputMax_f3mqv_145";
-  const limitInput = "_limitInput_f3mqv_183";
-  const wrapInline = "_wrapInline_f3mqv_202";
-  const wrapCompact = "_wrapCompact_f3mqv_231";
+  const wrap$2 = "_wrap_1l99m_1";
+  const histogramHost = "_histogramHost_1l99m_13";
+  const histogramPlot = "_histogramPlot_1l99m_22";
+  const histogramPlotTrimmed = "_histogramPlotTrimmed_1l99m_30";
+  const histogramLoading = "_histogramLoading_1l99m_35";
+  const histogramLoadingVisible = "_histogramLoadingVisible_1l99m_47";
+  const sliderRow = "_sliderRow_1l99m_52";
+  const histogramSvg = "_histogramSvg_1l99m_56";
+  const axisBreak = "_axisBreak_1l99m_64";
+  const histogramFill = "_histogramFill_1l99m_89";
+  const histogramLine = "_histogramLine_1l99m_94";
+  const histogramOutOfRange = "_histogramOutOfRange_1l99m_101";
+  const rangeInput = "_rangeInput_1l99m_118";
+  const rangeInputMin = "_rangeInputMin_1l99m_143";
+  const rangeInputMax = "_rangeInputMax_1l99m_150";
+  const limitInput = "_limitInput_1l99m_188";
+  const wrapInline = "_wrapInline_1l99m_207";
+  const wrapCompact = "_wrapCompact_1l99m_236";
   const styles$u = {
     wrap: wrap$2,
     histogramHost,
@@ -95247,12 +95246,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     histogramPlotTrimmed,
     histogramLoading,
     histogramLoadingVisible,
+    sliderRow,
     histogramSvg,
     axisBreak,
     histogramFill,
     histogramLine,
     histogramOutOfRange,
-    sliderRow,
     rangeInput,
     rangeInputMin,
     rangeInputMax,
@@ -98184,7 +98183,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const gmmPendingIds = reactExports.useSyncExternalStore(subscribeGmmFit, getGmmPendingIds, getGmmPendingIds);
     const [colorTarget, setColorTarget] = reactExports.useState(null);
     const [colorPos, setColorPos] = reactExports.useState(null);
-    const [histogramLoading2, setHistogramLoading] = reactExports.useState(false);
     const sourceChannels2 = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images), [
       images
     ]);
@@ -98192,7 +98190,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const gc2 = chip.groupId && chip.groupRowId ? ((_a2 = channelGroups.find((g2) => g2.id === chip.groupId)) == null ? void 0 : _a2.channels.find((ch2) => ch2.id === chip.groupRowId)) ?? null : null;
     const distLen = sc2 ? sourceDistributionYValuesLength(sc2) : 0;
     const contrastEditable = (nav == null ? void 0 : nav.contrastEditable) !== false;
-    const loadable = Boolean(sc2 && isImageChannel(sc2) && !isRgbDisplayChannel(sc2, sourceChannels2));
+    const loadable = Boolean((nav == null ? void 0 : nav.ensureChannelHistograms) && sc2 && isImageChannel(sc2) && !isRgbDisplayChannel(sc2, sourceChannels2));
+    const [histogramLoading2, setHistogramLoading] = reactExports.useState(() => contrastEditable && loadable && distLen === 0);
     reactExports.useEffect(() => {
       var _a3;
       if (!contrastEditable || !chip.sourceId || !loadable || distLen > 0) {
@@ -98540,6 +98539,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const lineActs2 = (m2, more2) => jsxRuntimeExports.jsxs("span", {
       className: styles$x.lineActs,
       children: [
+        jsxRuntimeExports.jsx("span", {
+          className: styles$x.moreSlot,
+          children: more2
+        }),
         jsxRuntimeExports.jsx(PanelIconButton, {
           variant: "row",
           title: "Remove from group",
@@ -98548,10 +98551,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           children: jsxRuntimeExports.jsx(TrashIcon, {
             size: 14
           })
-        }),
-        jsxRuntimeExports.jsx("span", {
-          className: styles$x.moreSlot,
-          children: more2
         })
       ]
     });
@@ -98660,29 +98659,40 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               disabled: group2.channels.length === 0,
               onClick: () => channelActions.setGroupShown(group2.id, !shown)
             }),
-            jsxRuntimeExports.jsx(MoreMenu, {
-              name: group2.name,
-              className: styles$x.idle,
-              items: [
-                ...open2 ? [
-                  {
-                    label: "Optimize colors",
-                    disabled: !optimizable,
-                    title: optimizable ? void 0 : OPTIMIZE_NEEDS,
-                    panel: {
-                      label: `Optimize colors for ${group2.name}`,
-                      render: (done) => jsxRuntimeExports.jsx(OptimizePanel, {
-                        group: group2,
-                        state,
-                        onDone: done
-                      })
-                    }
-                  }
-                ] : [],
-                {
-                  label: "Delete group",
-                  onSelect: () => channelActions.deleteGroup(group2.id)
-                }
+            jsxRuntimeExports.jsxs("span", {
+              className: styles$x.lineActs,
+              children: [
+                jsxRuntimeExports.jsx("span", {
+                  className: styles$x.moreSlot,
+                  children: open2 ? jsxRuntimeExports.jsx(MoreMenu, {
+                    name: group2.name,
+                    items: [
+                      {
+                        label: "Optimize colors",
+                        disabled: !optimizable,
+                        title: optimizable ? void 0 : OPTIMIZE_NEEDS,
+                        panel: {
+                          label: `Optimize colors for ${group2.name}`,
+                          render: (done) => jsxRuntimeExports.jsx(OptimizePanel, {
+                            group: group2,
+                            state,
+                            onDone: done
+                          })
+                        }
+                      }
+                    ]
+                  }) : null
+                }),
+                jsxRuntimeExports.jsx(PanelIconButton, {
+                  variant: "row",
+                  className: styles$x.groupTrash,
+                  title: "Delete group",
+                  "aria-label": `Delete ${group2.name}`,
+                  onClick: () => channelActions.deleteGroup(group2.id),
+                  children: jsxRuntimeExports.jsx(TrashIcon, {
+                    size: 14
+                  })
+                })
               ]
             })
           ]
@@ -173998,8 +174008,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-11-30T14:46:05.688Z";
-    const sha = "730f2925e20c879d30fd98a564ef84860962fb72";
+    const iso = "2026-11-30T15:39:12.522Z";
+    const sha = "ec6b43ec6010f8270283fa02e746a8607db8a9da";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -175824,13 +175834,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           title: layerColorLocked ? "Color locked" : headerColorDisabled || shapes.some((a2) => a2.id === selectedLayerId) ? "Color" : "New annotation color",
           children: jsxRuntimeExports.jsx(SvgAnnotationColor, {})
         }),
+        waypointClipboardActions,
         jsxRuntimeExports.jsx(PanelIconButton, {
           onClick: handleHeaderDeleteClick,
           disabled: !selectedGroupId && selectedShapeIds.length === 0,
           title: selectedGroupId ? "Delete annotation group" : selectedShapeIds.length > 1 ? "Delete annotations" : "Delete annotation",
           children: jsxRuntimeExports.jsx(TrashIcon, {})
-        }),
-        waypointClipboardActions
+        })
       ]
     });
     const hasUnifiedToolbar = !!toolbarSlot2;
@@ -249073,15 +249083,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 jsxRuntimeExports.jsxs("div", {
                   className: styles$e.rowViewportActions,
                   children: [
-                    canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
-                      variant: "row",
-                      title: "Delete waypoint",
-                      "aria-label": `Delete ${story.title}`,
-                      onClick: () => removeStory(index2),
-                      children: jsxRuntimeExports.jsx(TrashIcon, {
-                        size: 14
-                      })
-                    }) : null,
                     jsxRuntimeExports.jsxs(PanelIconButton, {
                       variant: "row",
                       onClick: () => activateStoryIndex(index2),
@@ -249111,7 +249112,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                           children: "Update viewport"
                         })
                       ]
-                    })
+                    }),
+                    canEdit ? jsxRuntimeExports.jsx(PanelIconButton, {
+                      variant: "row",
+                      title: "Delete waypoint",
+                      "aria-label": `Delete ${story.title}`,
+                      onClick: () => removeStory(index2),
+                      children: jsxRuntimeExports.jsx(TrashIcon, {
+                        size: 14
+                      })
+                    }) : null
                   ]
                 })
               ]
