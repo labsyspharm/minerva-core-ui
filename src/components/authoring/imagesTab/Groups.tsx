@@ -8,7 +8,11 @@ import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
 import { ScrollName } from "@/components/shared/ScrollName";
-import { canOptimize, OPTIMIZE_NEEDS } from "@/lib/imaging/channelColorTools";
+import {
+  canOptimize,
+  colorAwaitingRows,
+  OPTIMIZE_NEEDS,
+} from "@/lib/imaging/channelColorTools";
 import {
   canShowChannel,
   canShowGroup,
@@ -110,6 +114,10 @@ function Group(props: Board & { group: ChannelGroup }) {
   };
   const collapse = () => channelActions.clearGroup();
   const { over, dropProps } = useGroupDrop(group.id);
+  // Rows still waiting for a color (a reload mid-recolor) get one.
+  useEffect(() => {
+    colorAwaitingRows(group.id);
+  }, [group.id]);
   const ref = useRef<HTMLLIElement>(null);
   const optimizable = canOptimize(group, state.sourceChannels);
   const shown = isGroupShown(state, group);

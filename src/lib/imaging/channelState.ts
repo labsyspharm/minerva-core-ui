@@ -303,7 +303,7 @@ export function displayHex(
   row?: ChannelGroupChannel | null,
 ): string {
   const sc = findChannel(state, sourceId);
-  if (!sc || (row && isAwaitingColor(row.color))) return "";
+  if (!sc || (row && isAwaitingColor(row))) return "";
   return (
     assignedDisplayHex(
       sc,
@@ -763,7 +763,10 @@ export const channelActions = {
     adoptHomeStyle(state, newRows, recolor);
     if (optimize) {
       for (const row of newRows) {
-        if (recolor.has(row.id)) row.color = { ...AWAITING_COLOR };
+        if (recolor.has(row.id)) {
+          row.color = { ...AWAITING_COLOR };
+          row.awaitingColor = true;
+        }
       }
     }
     awaitGroupRowFits(newRows);

@@ -8,7 +8,6 @@ import { useSyncExternalStore } from "react";
 import { isImageChannel, isRgbDisplayChannel } from "@/lib/imaging/channelKind";
 import { ensureGmm } from "@/lib/imaging/gmmScheduler";
 import {
-  applyOptimizedColorsToChannelGroup,
   optimizeChannelGroupWithLocks,
   seedRgbForGroupChannelIndex,
   setStackPalettePendingMany,
@@ -138,14 +137,17 @@ function pendingIds(
 }
 
 /**
- * A row's color while it waits for an optimized one: black, which adds
- * nothing to the image, shown as no color. Stored, so it survives undo and
- * reload; the next recolor of its group fills it in.
+ * A row's color while it waits for an optimized one (marked `awaitingColor`):
+ * black, which adds nothing to the image, shown as no color. Stored, so it
+ * survives undo and reload; the next recolor of its group fills it in. Any
+ * other color written to it ends the wait; a row set to black by hand is just
+ * black.
  */
 export const AWAITING_COLOR = { r: 0, g: 0, b: 0 };
 
-export function isAwaitingColor(color: { r?: number; g?: number; b?: number }) {
-  return !color.r && !color.g && !color.b;
+export function isAwaitingColor(row: ChannelGroupChannel) {
+  const { r, g, b } = row.color;
+  return row.awaitingColor === true && !r && !g && !b;
 }
 
 /**
@@ -166,7 +168,7 @@ function setGroupsInLastStep(groups: ChannelGroup[]) {
 function seedAwaitingRows(groupId: string) {
   const groups = useDocumentStore.getState().channelGroups;
   const group = groups.find((g) => g.id === groupId);
-  if (!group?.channels.some((gc) => isAwaitingColor(gc.color))) return;
+  if (!group?.channels.some(isAwaitingColor)) return;
   setGroupsInLastStep(
     groups.map((g) =>
       g !== group
@@ -174,8 +176,12 @@ function seedAwaitingRows(groupId: string) {
         : {
             ...g,
             channels: g.channels.map((gc, i) =>
-              isAwaitingColor(gc.color)
-                ? { ...gc, color: seedRgbForGroupChannelIndex(i) }
+              isAwaitingColor(gc)
+                ? {
+                    ...gc,
+                    color: seedRgbForGroupChannelIndex(i),
+                    awaitingColor: undefined,
+                  }
                 : gc,
             ),
           },
@@ -210,15 +216,28 @@ export async function optimizeGroupColors(
   useAppStore.getState().clearChannelRendering();
   try {
     const colors = await optimizeChannelGroupWithLocks(group, keep);
-    const next = applyOptimizedColorsToChannelGroup(
-      useDocumentStore.getState().channelGroups,
-      groupId,
-      colors,
-      { lockedChannelRowIds: keep },
+    // By row id: rows may have come or gone while it ran.
+    const byRow = new Map(group.channels.map((gc, i) => [gc.id, colors[i]]));
+    const next = useDocumentStore.getState().channelGroups.map((g) =>
+      g.id !== groupId
+        ? g
+        : {
+            ...g,
+            channels: g.channels.map((gc) => {
+              const c = byRow.get(gc.id);
+              return !c || keep.has(gc.id)
+                ? gc
+                : {
+                    ...gc,
+                    color: { r: c.r, g: c.g, b: c.b },
+                    awaitingColor: undefined,
+                  };
+            }),
+          },
     );
     // Filling in rows just added completes their add; otherwise a recolor
     // is its own undo step.
-    if (group.channels.some((gc) => isAwaitingColor(gc.color))) {
+    if (group.channels.some(isAwaitingColor)) {
       setGroupsInLastStep(next);
     } else {
       useDocumentStore.getState().setChannelGroups(next);
@@ -240,10 +259,10 @@ export function colorAwaitingRows(groupId: string) {
   const group = useDocumentStore
     .getState()
     .channelGroups.find((g) => g.id === groupId);
-  if (!group?.channels.some((gc) => isAwaitingColor(gc.color))) return;
+  if (!group?.channels.some(isAwaitingColor)) return;
   const keep = new Set(lockedRows(group));
   for (const gc of group.channels) {
-    if (!isAwaitingColor(gc.color)) keep.add(gc.id);
+    if (!isAwaitingColor(gc)) keep.add(gc.id);
   }
   void optimizeGroupColors(groupId, keep);
 }

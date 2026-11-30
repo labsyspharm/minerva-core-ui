@@ -272,25 +272,6 @@ export async function optimizeChannelGroupWithLocks(
   return optimizePaletteSlots(slots, lockedChannelRowIds);
 }
 
-export function applyOptimizedColorsToChannelGroup(
-  channelGroups: ChannelGroup[],
-  groupId: string,
-  colors: RgbColor[],
-  options?: { lockedChannelRowIds?: ReadonlySet<string> },
-): ChannelGroup[] {
-  const locked = options?.lockedChannelRowIds;
-  return channelGroups.map((g) => {
-    if (g.id !== groupId) return g;
-    const channels = g.channels.map((gc, i) => {
-      if (locked?.has(gc.id)) return gc;
-      const c = colors[i];
-      if (!c) return gc;
-      return { ...gc, color: { r: c.r, g: c.g, b: c.b } };
-    });
-    return { ...g, channels };
-  });
-}
-
 function usesDefaultImportGrouping(channelGroups: ChannelGroup[]): boolean {
   if (channelGroups.length === 0) return false;
   return channelGroups.every(
@@ -757,24 +738,20 @@ function stillShownOwnStyle(sourceId: string): boolean {
 }
 
 /**
- * Give a channel just shown in its own style (from an image's channel list)
- * a color that stands apart from everything else on screen, as its own
- * color. One with no color yet gets a start color at once, so it draws.
- * psudo's pick then replaces the color, unless it changed meanwhile (an edit
- * or an undo) or the channel was hidden again. With nothing else on screen a colored channel keeps its color.
- * Runs on the stack palette chain, so the ungrouped reconcile that follows
- * sees the pick and leaves it.
- */
-/**
  * Color for a channel just shown in its own style: a seed at once if it has
  * none, then one psudo picks to stand apart from what's on screen (dropped if
- * the color changed or the channel was hidden meanwhile).
+ * the color changed or the channel was hidden meanwhile). A color of its own
+ * (picked by hand, or here before) stays.
  */
 export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
   const doc = useDocumentStore.getState();
   const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
   const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
-  if (!shown || !isImportPaletteSource(shown, sourceChannels)) {
+  if (
+    !shown ||
+    !isImportPaletteSource(shown, sourceChannels) ||
+    (shown.color && !isStackSeedColor(shown.color))
+  ) {
     return Promise.resolve();
   }
   const locked = slotsOnScreen(sourceChannels, shown.id);
