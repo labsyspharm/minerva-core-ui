@@ -14,8 +14,7 @@ import {
 import "@deck.gl/widgets/stylesheet.css";
 
 import type { Layer } from "@deck.gl/core";
-import { MaskExtension } from "@deck.gl/extensions";
-import { BitmapLayer, PolygonLayer } from "@deck.gl/layers";
+import { PolygonLayer } from "@deck.gl/layers";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
 import { LoadingWidget } from "@/components/shared/viewer/layers/LoadingWidget";
 import {
@@ -25,10 +24,7 @@ import {
 } from "@/lib/featureTable";
 import { useFeatureTableLutEpoch } from "@/lib/featureTable/hooks";
 import { isMaskSourceRendered } from "@/lib/imaging/channelCompositor";
-import {
-  DEFAULT_MASK_VISUALIZATION,
-  isMaskChannel,
-} from "@/lib/imaging/channelKind";
+import { isMaskChannel } from "@/lib/imaging/channelKind";
 import {
   contourSmoothingStepsFor,
   withContourLayers,
@@ -36,12 +32,6 @@ import {
 import { opacityForImage } from "@/lib/imaging/imageOpacity";
 import { orientationForImage } from "@/lib/imaging/imageOrientation";
 import type { LoaderList } from "@/lib/imaging/loaderEntries";
-import {
-  IMAGE_SELECTION_MASK_LAYER_ID,
-  SELECTION_MASK_CHANNEL_KEY,
-  selectionMaskBinaryImageData,
-  selectionMaskDisplayImageData,
-} from "@/lib/imaging/maskLayers";
 import { createMaskTileLayer } from "@/lib/imaging/maskTileLayer";
 import { effectiveMaskVisualizationForSource } from "@/lib/imaging/sourceChannelStyle";
 import type { Loader } from "@/lib/imaging/viv";
@@ -88,21 +78,6 @@ const easeInOutCubic = (t: number) =>
 
 // Fixed for the life of the page.
 const BUILD_STAMP = buildStamp();
-
-/**
- * Deck's BitmapLayer has no data rows, so `getBounds()` is null and the mask
- * effect draws it nowhere: an empty mask that clips the whole image away.
- */
-class SelectionMaskBitmapLayer extends BitmapLayer {
-  static layerName = "SelectionMaskBitmapLayer";
-  getBounds(): [number[], number[]] {
-    const [minX, minY, maxX, maxY] = this.props.bounds as number[];
-    return [
-      [minX, minY],
-      [maxX, maxY],
-    ];
-  }
-}
 
 function planeWidth(plane: Loader["data"][number]): number {
   const i = plane.labels.indexOf("x");
@@ -477,7 +452,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
     (s) => s.authoringWaypointEditorOpen,
   );
   // Live contrast/color preview is folded in `useViewerLayers`, not here.
-  const imageSelectionMask = useAppStore((s) => s.imageSelectionMask);
   const imageOrientationPreview = useAppStore((s) => s.imageOrientationPreview);
   const imageOpacityPreview = useAppStore((s) => s.imageOpacityPreview);
   const arrangeImageId = useAppStore((s) => s.arrangeImageId);
@@ -487,10 +461,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const activeWaypoint = useActiveWaypoint();
   const hiddenLegendClasses = useAppStore((s) => s.hiddenLegendClasses);
   const featureTableLutEpoch = useFeatureTableLutEpoch();
-  const selectionMaskActive =
-    imageSelectionMask != null &&
-    (channelVisibilities[SELECTION_MASK_CHANNEL_KEY] ?? true);
-  const maskExtension = useMemo(() => new MaskExtension(), []);
   const contourChannelIds = useAppStore((s) => s.contourChannelIds);
   const contourLevels = useAppStore((s) => s.contourLevels);
   const contourSmoothing = useAppStore((s) => s.contourSmoothing);
@@ -1042,46 +1012,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     });
   }, [frame]);
 
-  const selectionMaskDeckLayers = useMemo(() => {
-    if (!imageSelectionMask) return [] as Layer[];
-    const [minX, minY, maxX, maxY] = imageSelectionMask.bounds;
-    const bounds: [number, number, number, number] = [minX, minY, maxX, maxY];
-    const visualization =
-      imageSelectionMask.maskVisualization ?? DEFAULT_MASK_VISUALIZATION;
-    const layers: Layer[] = [
-      new SelectionMaskBitmapLayer({
-        id: IMAGE_SELECTION_MASK_LAYER_ID,
-        operation: "mask",
-        bounds,
-        image: selectionMaskBinaryImageData(imageSelectionMask),
-        pickable: false,
-      }),
-    ];
-    if (selectionMaskActive) {
-      layers.push(
-        new BitmapLayer({
-          id: "image-selection-display",
-          bounds,
-          image: selectionMaskDisplayImageData({
-            ...imageSelectionMask,
-            maskVisualization: visualization,
-          }),
-          opacity: visualization.opacity,
-          pickable: false,
-        }),
-      );
-    }
-    return layers;
-  }, [imageSelectionMask, selectionMaskActive]);
-
-  // MaskExtension registers Deck's mask effect only when a layer is created,
-  // not when a clone adds it to a live layer, so image layers always carry it;
-  // maskId turns the clip on.
-  const clippedImageLayerParts = useMemo(() => {
-    const mask = {
-      extension: maskExtension,
-      maskId: selectionMaskActive ? IMAGE_SELECTION_MASK_LAYER_ID : "",
-    };
+  const contourLayerParts = useMemo(() => {
     const bases: Layer[] = [];
     const lines: Layer[] = [];
     for (const layer of imageLayers) {
@@ -1089,7 +1020,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
         contourChannelIds,
         levels: contourLevels,
         smoothing: contourSmoothing,
-        mask,
       });
       bases.push(part.base);
       if (part.lines) lines.push(part.lines);
@@ -1098,23 +1028,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
     // list. They are a second pyramid: the fill clones are what image loading
     // follows, because a line layer's tiles do not share the fill's isLoaded.
     return { painted: [...bases, ...lines], load: bases };
-  }, [
-    imageLayers,
-    contourChannelIds,
-    contourLevels,
-    contourSmoothing,
-    selectionMaskActive,
-    maskExtension,
-  ]);
+  }, [imageLayers, contourChannelIds, contourLevels, contourSmoothing]);
 
-  const clippedImageLayers = clippedImageLayerParts.painted;
-  const imageLoadLayers = clippedImageLayerParts.load;
+  const contouredImageLayers = contourLayerParts.painted;
+  const imageLoadLayers = contourLayerParts.load;
 
   const allLayers = useMemo(() => {
     const layers: AnyLayer[] = [
       worldPickSurfaceLayer,
-      ...selectionMaskDeckLayers,
-      ...clippedImageLayers,
+      ...contouredImageLayers,
       ...maskDisplayLayers,
       ...overlayLayers,
     ];
@@ -1122,8 +1044,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     return layers;
   }, [
     worldPickSurfaceLayer,
-    selectionMaskDeckLayers,
-    clippedImageLayers,
+    contouredImageLayers,
     maskDisplayLayers,
     overlayLayers,
     scaleBarLayer,

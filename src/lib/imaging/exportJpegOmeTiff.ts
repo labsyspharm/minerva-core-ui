@@ -295,9 +295,7 @@ async function exportJpegOmeTiffImage(
   } = opts;
   const channels = channelSources.map((s) => s.channel);
   if (channels.length === 0) {
-    throw new Error(
-      `No intensity channels to export for ${image.basename || image.id}`,
-    );
+    throw new Error(`No channels to export for ${image.basename || image.id}.`);
   }
   if (!layoutPlanes.length) {
     throw new Error(
@@ -370,7 +368,7 @@ async function exportJpegOmeTiffImage(
       exportFailed =
         e instanceof Error
           ? e
-          : new Error(String(e ?? "OME-TIFF export failed"));
+          : new Error(String(e ?? "Couldn't export images."));
     }
     localAbort.abort();
   };
@@ -545,9 +543,7 @@ export async function exportJpegOmeTiffStory(
     onProgress,
   } = opts;
   if (omeLoaderEntries.length === 0) {
-    throw new Error(
-      "OME-TIFF export needs an OME or DICOM source image loaded.",
-    );
+    throw new Error("Load the original OME-TIFF or DICOM images first.");
   }
 
   type ImageWork = {
@@ -579,7 +575,7 @@ export async function exportJpegOmeTiffStory(
   const maskItems = perImage.filter((w) => w.masks.length > 0).sort(byDoc);
 
   if (intensityItems.length === 0 && maskItems.length === 0) {
-    throw new Error("No channels available for OME-TIFF export.");
+    throw new Error("No channels to export.");
   }
 
   const decisions: {

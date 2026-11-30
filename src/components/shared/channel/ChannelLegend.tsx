@@ -168,7 +168,7 @@ const LegendRow = (props: LegendRowProps) => {
   };
 
   const swatchLabel = colorPending
-    ? `Optimizing color of ${channelName}`
+    ? `Optimizing color of ${channelName}…`
     : `Change color of ${channelName}`;
   const coreUI = (
     <div

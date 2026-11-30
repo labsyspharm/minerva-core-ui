@@ -1,4 +1,4 @@
-import type { Layer, LayerExtension } from "@deck.gl/core";
+import type { Layer } from "@deck.gl/core";
 import {
   getImageSize,
   isInterleaved,
@@ -344,10 +344,7 @@ type ImageLayerProps = {
   contrastLimits?: unknown[];
   channelsVisible?: boolean[];
   sourceChannelIds?: readonly string[];
-  extensions: LayerExtension[];
 };
-
-type ContourMask = { extension: LayerExtension; maskId: string };
 
 /** Contoured channel flags parallel to the layer's channels, or null if none. */
 function contouredChannels(
@@ -363,10 +360,10 @@ function contouredChannels(
 }
 
 /**
- * The layer with `mask` attached; an empty `maskId` leaves it unclipped. With
- * contoured channels it becomes two layers: the fill with those channels
- * hidden (still fetched, so toggling does not reload it) and their isolines.
- * The caller paints `lines` after every image so they stay visible on H&E.
+ * The layer as is, or with contoured channels two layers: the fill with those
+ * channels hidden (still fetched, so toggling does not reload it) and their
+ * isolines. The caller paints `lines` after every image so they stay visible
+ * on H&E.
  */
 export function withContourLayers(
   layer: Layer,
@@ -374,28 +371,17 @@ export function withContourLayers(
     contourChannelIds: Record<string, boolean>;
     levels: number;
     smoothing: number;
-    mask: ContourMask;
   },
 ): { base: Layer; lines?: Layer } {
-  const { mask } = opts;
   const props = layer.props as ImageLayerProps;
-  // Added to, not in place of, the layer's extensions: Viv colors tiles in its
-  // default `ColorPaletteExtension`.
-  const clip = (extensions: readonly LayerExtension[]) => ({
-    extensions: [...extensions, mask.extension],
-    maskId: mask.maskId,
-  });
   const contoured =
     layer instanceof MultiscaleImageLayer
       ? contouredChannels(props, opts.contourChannelIds)
       : null;
-  if (!contoured) {
-    return { base: layer.clone(clip(props.extensions) as never) };
-  }
+  if (!contoured) return { base: layer };
   const keep = <T>(values: readonly T[] | undefined) =>
     (values ?? []).filter((_, i) => contoured[i]);
   const base = layer.clone({
-    ...clip(props.extensions),
     channelsVisible: contoured.map(
       (on, i) => !on && (props.channelsVisible?.[i] ?? true),
     ),
@@ -413,7 +399,7 @@ export function withContourLayers(
     pickable: false,
     refinementStrategy: "no-overlap",
     parameters: PREMULTIPLIED_OVER_PARAMETERS,
-    ...clip([contourExtension]),
+    extensions: [contourExtension],
   } as never);
   return { base, lines };
 }

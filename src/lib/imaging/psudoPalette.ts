@@ -1,6 +1,8 @@
+import { isRowLocked } from "@/lib/imaging/channelColorTools";
 import {
   applyVisibilityTransition,
   buildCompositedIntensityLayers,
+  isOwnStyleShown,
   isStackVisible,
   sourceChannelInAnyGroup,
 } from "@/lib/imaging/channelCompositor";
@@ -356,6 +358,7 @@ function groupDrawModes(group: ChannelGroup, sourceChannels: Channel[]) {
   };
 }
 
+/** Optimize colors has two colors of one draw mode to tell apart. */
 export function isGroupEligibleForPsudoOptimize(
   group: ChannelGroup,
   sourceChannels: Channel[],
@@ -380,9 +383,11 @@ function currentGroupColors(group: ChannelGroup): RgbColor[] {
 
 export async function optimizeChannelGroupWithLocks(
   group: ChannelGroup,
-  sourceChannels: Channel[],
   lockedChannelRowIds: ReadonlySet<string> = new Set(),
 ): Promise<RgbColor[]> {
+  const sourceChannels = flattenImageChannelsInDocumentOrder(
+    useDocumentStore.getState().images,
+  );
   const modes = groupDrawModes(group, sourceChannels);
   const anyUnlocked = (slots: PaletteSlot[]) =>
     slots.some((slot) => !lockedChannelRowIds.has(slot.id));
@@ -755,41 +760,6 @@ export function getStackPalettePendingIds(): readonly string[] {
   return stackPalettePendingSnapshot;
 }
 
-export function assignUngroupedStackSeedColor(
-  sourceChannelId: string,
-): boolean {
-  const doc = useDocumentStore.getState();
-  if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
-  const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
-  const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
-  if (
-    !shown ||
-    shown.color ||
-    !isImageChannel(shown) ||
-    shown.samples === 3 ||
-    isRgbDisplayChannel(shown, sourceChannels)
-  ) {
-    return false;
-  }
-  const locked: RgbColor[] = [];
-  for (const sc of sourceChannels) {
-    if (sc.color) locked.push(asRgbColor(sc.color));
-  }
-  for (const group of doc.channelGroups) {
-    for (const gc of group.channels) locked.push(asRgbColor(gc.color));
-  }
-  const color = startingColorAwayFromLocked(locked);
-  doc.setImages(
-    applySourceChannelsToImages(
-      doc.images,
-      sourceChannels.map((sc) =>
-        sc.id === sourceChannelId ? { ...sc, color } : sc,
-      ),
-    ),
-  );
-  return true;
-}
-
 function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
   const doc = useDocumentStore.getState();
   if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return false;
@@ -808,9 +778,7 @@ function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
   return true;
 }
 
-export function optimizeUngroupedStackChannel(
-  sourceChannelId: string,
-): Promise<void> {
+function optimizeUngroupedStackChannel(sourceChannelId: string): Promise<void> {
   const pending = markStackPalettePendingIfNeeded(sourceChannelId);
   const enqueue = () => {
     const run = stackPaletteChain.then(async () => {
@@ -880,7 +848,6 @@ function shownIntensityLayers(
     channelGroups: groups,
     stackVisibilities: visibility.channelVisibilities,
     groupRowVisibilities: visibility.channelGroupRowVisibilities,
-    hasVisibilityMap: true,
   });
 }
 
@@ -893,6 +860,25 @@ async function shownPaletteContext(
   layers: ReturnType<typeof shownIntensityLayers>,
   sourceChannels: Channel[],
 ): Promise<PaletteSlot[]> {
+  const slots = slotsOnScreen(shown, layers, sourceChannels);
+  if (!isStainChannel(shown)) return slots;
+  const he = heUnder(
+    sourceChannels,
+    layers.map((layer) => layer.sc),
+  );
+  slots.push(...(await heContextSlots(he)));
+  return slots.length > 0 ? slots : [GLASS_SLOT];
+}
+
+/**
+ * The colors `layers` draw of `shown`'s draw mode (glowing or stain), one per
+ * channel, except `shown`'s own and H&E planes.
+ */
+function slotsOnScreen(
+  shown: Channel,
+  layers: ReturnType<typeof shownIntensityLayers>,
+  sourceChannels: Channel[],
+): PaletteSlot[] {
   const stain = isStainChannel(shown);
   const slots: PaletteSlot[] = [];
   const seen = new Set<string>([shown.id]);
@@ -904,13 +890,7 @@ async function shownPaletteContext(
     const color = gc?.color ?? sc.color;
     if (color) slots.push({ id: sc.id, color: asRgbColor(color) });
   }
-  if (!stain) return slots;
-  const he = heUnder(
-    sourceChannels,
-    layers.map((layer) => layer.sc),
-  );
-  slots.push(...(await heContextSlots(he)));
-  return slots.length > 0 ? slots : [GLASS_SLOT];
+  return slots;
 }
 
 /** Where a channel's drawn color lives: a group row, else its source channel. */
@@ -1003,10 +983,7 @@ async function recolorAsStain(
   if (!shown || !isStainChannel(shown)) return;
   const layers = shownIntensityLayers(doc.channelGroups, sourceChannels);
   const target = colorTarget(shown.id, rowId, layers);
-  const locked = () =>
-    Boolean(
-      target.rowId && useAppStore.getState().colorLockedRowIds[target.rowId],
-    );
+  const locked = () => Boolean(target.rowId && isRowLocked(target.rowId));
   if (locked()) return;
   const current = colorAt(target, doc);
   setStackPalettePendingMany([shown.id], true);
@@ -1136,4 +1113,89 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
   });
   if (!changed) return;
   docNow.setImages(applySourceChannelsToImages(docNow.images, next));
+}
+
+/** Shown in its own style now (hidden again, e.g. by a double-click, it isn't). */
+function stillShownOwnStyle(sourceId: string): boolean {
+  const stack = useAppStore.getState().channelVisibilities;
+  return sourceChannelInAnyGroup(
+    useDocumentStore.getState().channelGroups,
+    sourceId,
+  )
+    ? isOwnStyleShown(stack, sourceId)
+    : isStackVisible(stack, sourceId);
+}
+
+/**
+ * Give a channel just shown in its own style (from an image's channel list)
+ * a color that stands apart from everything else on screen, as its own
+ * color. One with no color yet gets a start color at once, so it draws.
+ * psudo's pick then replaces the color, unless it changed meanwhile (an edit
+ * or an undo) or the channel was hidden again. With nothing else on screen a colored channel keeps its color.
+ * Runs on the stack palette chain, so the ungrouped reconcile that follows
+ * sees the pick and leaves it.
+ */
+/**
+ * Color for a channel just shown in its own style: a seed at once if it has
+ * none, then one psudo picks to stand apart from what's on screen (dropped if
+ * the color changed or the channel was hidden meanwhile).
+ */
+export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
+  const doc = useDocumentStore.getState();
+  const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
+  const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
+  if (!shown || !isImportPaletteSource(shown, sourceChannels)) {
+    return Promise.resolve();
+  }
+  // A stain is colored apart from the other stains and the H&E under it
+  // (glass when there's neither), so it always gets a pick.
+  const stain = isStainChannel(shown);
+  const layers = shownIntensityLayers(doc.channelGroups, sourceChannels);
+  const locked = slotsOnScreen(shown, layers, sourceChannels);
+  const start = startingColorAwayFromLocked(locked.map((slot) => slot.color));
+  const write = (color: RgbColor) => {
+    const now = useDocumentStore.getState();
+    now.setImages(
+      patchSourceChannelOnImages(now.images, shown.id, {
+        color: { r: color.r, g: color.g, b: color.b },
+      }),
+    );
+  };
+  if (!shown.color) write(start);
+  if (locked.length === 0 && !stain) return Promise.resolve();
+  const before = shown.color ?? start;
+  const colorNow = () =>
+    findSourceChannel(
+      flattenImageChannelsInDocumentOrder(useDocumentStore.getState().images),
+      shown.id,
+    )?.color;
+  setStackPalettePendingMany([shown.id], true);
+  const run = stackPaletteChain.then(async () => {
+    try {
+      const context = stain
+        ? await shownPaletteContext(shown, layers, sourceChannels)
+        : locked;
+      const colors = await optimizePaletteSlots(
+        [...context, { id: shown.id, color: start }],
+        new Set(context.map((slot) => slot.id)),
+        stain ? STAIN_OVERRIDES : undefined,
+      );
+      const picked = colors[context.length];
+      const now = colorNow();
+      const unchanged =
+        now?.r === before.r && now?.g === before.g && now?.b === before.b;
+      if (picked && unchanged && stillShownOwnStyle(shown.id)) write(picked);
+    } catch (e) {
+      if (import.meta.env.DEV) {
+        console.warn("[psudo] own-style color failed", e);
+      }
+    } finally {
+      setStackPalettePendingMany([shown.id], false);
+    }
+  });
+  stackPaletteChain = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
 }

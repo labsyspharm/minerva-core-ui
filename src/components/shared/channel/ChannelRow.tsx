@@ -1,20 +1,8 @@
-import {
-  type CSSProperties,
-  type MouseEventHandler,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 import {
   ChannelContrastEditor,
   type ChannelContrastEditorProps,
 } from "@/components/shared/channel/ChannelContrastEditor";
-import {
-  type ChannelRowMore,
-  ChannelRowMoreMenu,
-} from "@/components/shared/channel/ChannelRowMoreMenu";
-import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import type { MaskVisualization } from "@/lib/imaging/channelKind";
 import { withReseededRandomColors } from "@/lib/imaging/channelKind";
@@ -49,8 +37,8 @@ function ChannelColorSwatchButton(props: {
             ? ({ "--swatch-color": `#${hex}` } as CSSProperties)
             : undefined
       }
-      title={busy ? "Optimizing color" : title}
-      aria-label={busy ? "Optimizing color" : ariaLabel}
+      title={busy ? "Optimizing color…" : title}
+      aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
       onClick={onClick}
     />
@@ -89,82 +77,6 @@ function MaskVizButton(props: {
   );
 }
 
-/** 0–100% slider over a `0…1` opacity; previews while dragging, commits on release. */
-export function OpacitySlider(props: {
-  value: number;
-  onCommit: (opacity: number) => void;
-  onPreview?: (opacity: number | null) => void;
-  ariaLabel: string;
-  className?: string;
-}) {
-  const { value, onCommit, onPreview, ariaLabel, className } = props;
-  const committedPct = Math.round(value * 100);
-  const [pct, setPct] = useState(committedPct);
-  // Release can land in the same render as the last change; commit from the ref.
-  const pctRef = useRef(committedPct);
-  const lastCommittedPct = useRef(committedPct);
-
-  const onPreviewRef = useRef(onPreview);
-  onPreviewRef.current = onPreview;
-
-  useEffect(() => {
-    pctRef.current = committedPct;
-    setPct(committedPct);
-    lastCommittedPct.current = committedPct;
-  }, [committedPct]);
-
-  useEffect(() => () => onPreviewRef.current?.(null), []);
-
-  const show = (nextPct: number) => {
-    pctRef.current = nextPct;
-    setPct(nextPct);
-  };
-  const commit = () => {
-    const nextPct = pctRef.current;
-    if (nextPct !== lastCommittedPct.current) {
-      lastCommittedPct.current = nextPct;
-      onCommit(nextPct / 100);
-    }
-    onPreview?.(null);
-  };
-
-  return (
-    <label
-      className={[styles.maskOpacityControl, className]
-        .filter(Boolean)
-        .join(" ")}
-      title={`Opacity ${pct}%`}
-      style={{ ["--mask-opacity-pct" as string]: `${pct}%` }}
-    >
-      <span className={styles.maskOpacityInputRow}>
-        <input
-          type="range"
-          className={styles.maskOpacitySlider}
-          min={0}
-          max={100}
-          step={1}
-          value={pct}
-          aria-label={`${ariaLabel} opacity`}
-          onChange={(e) => {
-            const nextPct = Number(e.target.value);
-            show(nextPct);
-            onPreview?.(nextPct / 100);
-          }}
-          onPointerUp={commit}
-          onPointerCancel={() => {
-            show(committedPct);
-            onPreview?.(null);
-          }}
-          onKeyUp={commit}
-          onBlur={commit}
-        />
-        <span className={styles.maskOpacityValue}>{pct}%</span>
-      </span>
-      <span className={styles.maskOpacityLabel}>Opacity</span>
-    </label>
-  );
-}
-
 function MaskModeControls(props: {
   value: MaskVisualization;
   onChange: (viz: MaskVisualization) => void;
@@ -174,14 +86,8 @@ function MaskModeControls(props: {
   const { value, onChange, ariaLabel, classColors } = props;
   const colored = value.color === "random";
   let colorLabel = "Random colors";
-  let colorTitle = "Random colors";
-  if (classColors) {
-    colorLabel = "Colored";
-    colorTitle = "Class colors";
-  } else if (colored) {
-    colorLabel = "Random colors, re-seed";
-    colorTitle = "Random colors (click to re-seed)";
-  }
+  if (classColors) colorLabel = "Class colors";
+  else if (colored) colorLabel = "Shuffle colors";
   return (
     <div className={styles.maskModeControls}>
       <div className={styles.maskModeGroup}>
@@ -218,7 +124,6 @@ function MaskModeControls(props: {
           <MaskVizButton
             active={colored}
             label={colorLabel}
-            title={colorTitle}
             iconClass={styles.maskVizSwatchRandom}
             onClick={() =>
               onChange(
@@ -386,129 +291,60 @@ function HeStainControls(props: {
   );
 }
 
-type ChannelRowNameProps =
-  | {
-      mode: "label";
-      name: string;
-      title?: string;
-      className: string;
-    }
-  | {
-      mode: "editable";
-      name: string;
-      meta: string;
-      onBlur: (value: string) => void;
-    };
-
 type ChannelRowProps = {
+  /** Fills the color swatch (the row has no eye: its chip is that). */
   visible: boolean;
-  visibilityTitle: string;
-  visibilityAriaLabel: string;
-  onToggleVisibility: MouseEventHandler<HTMLButtonElement>;
-  name: ChannelRowNameProps;
-  imageSubtitle?: string | null;
   contrast?: ChannelContrastEditorProps;
   trailing?: ReactNode;
-  locked?: boolean;
   isMask?: boolean;
   maskVisualization?: MaskVisualization;
   onMaskVisualizationChange?: (viz: MaskVisualization) => void;
   maskFooter?: ReactNode;
   maskAction?: ReactNode;
   maskAriaLabel?: string;
-  /** Non-interactive swatch when the row has no color picker (e.g. selection mask). */
-  fixedColorHex?: string;
   colorHex?: string;
+  /** The swatch's tooltip; "Change color" by default. */
   colorTitle?: string;
+  colorAriaLabel?: string;
+  /** A swatch that shows a color but can't change it (brightfield stains). */
+  fixedColorHex?: string;
   busy?: boolean;
   fitting?: boolean;
-  visibilityBlocked?: boolean;
+  /**
+   * `inline`: a narrow label slot, a larger swatch, quiet limits, a taller
+   * plot and `trailing` at the end.
+   * `compact`: the same, no taller than a chip (a group's channel lines).
+   */
+  look?: "inline" | "compact";
+  /** The row's name slot (e.g. the channel's chip). */
+  label?: ReactNode;
   onColorClick?: MouseEventHandler<HTMLButtonElement>;
-  more?: ChannelRowMore;
-  /** Packed RGB (H&E) row: its stains recombined or separated. */
+  /** Packed RGB (H&E): stains merged or separated, and how separated ones draw. */
   heSplit?: boolean;
   onHeSplitChange?: (split: boolean) => void;
-  /** How separated stains draw, while they are. */
   heMode?: HeSplitMode;
   onHeModeChange?: (mode: HeSplitMode) => void;
 };
 
-function EditableChannelRowName(
-  props: Extract<ChannelRowNameProps, { mode: "editable" }>,
-) {
-  const [draft, setDraft] = useState(props.name);
-  const cancelCommit = useRef(false);
-
-  useEffect(() => {
-    setDraft(props.name);
-  }, [props.name]);
-
-  const commit = () => {
-    if (cancelCommit.current) {
-      cancelCommit.current = false;
-      setDraft(props.name);
-      return;
-    }
-    const trimmed = draft.trim();
-    if (!trimmed || trimmed === props.name) {
-      setDraft(props.name);
-      return;
-    }
-    setDraft(trimmed);
-    props.onBlur(trimmed);
-  };
-
-  return (
-    <input
-      className={`${minervaTheme.field} ${styles.channelNameInput}`}
-      type="text"
-      value={draft}
-      title={props.name}
-      maxLength={200}
-      autoComplete="off"
-      spellCheck={false}
-      aria-label={`Channel name (${props.meta})`}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          e.currentTarget.blur();
-        } else if (e.key === "Escape") {
-          cancelCommit.current = true;
-          e.currentTarget.blur();
-        }
-      }}
-    />
-  );
-}
-
-/** One-row channel editor: visibility, name, histogram, swatch, optional action. */
+/** One-row channel editor: the chip, histogram, swatch, optional action. */
 export function ChannelRow(props: ChannelRowProps) {
   const {
     visible,
-    visibilityTitle,
-    visibilityAriaLabel,
-    onToggleVisibility,
-    name,
-    imageSubtitle,
     contrast,
     trailing,
-    locked,
     isMask,
     maskVisualization,
     onMaskVisualizationChange,
     maskFooter,
     maskAction,
     maskAriaLabel,
-    fixedColorHex,
     colorHex,
     colorTitle,
+    colorAriaLabel,
+    fixedColorHex,
     busy,
     fitting,
-    visibilityBlocked,
     onColorClick,
-    more,
     heSplit,
     onHeSplitChange,
     heMode,
@@ -524,7 +360,8 @@ export function ChannelRow(props: ChannelRowProps) {
     <div
       className={[
         styles.channelRow,
-        locked ? styles.detailChannelRowLocked : null,
+        props.look ? styles.lookInline : null,
+        props.look === "compact" ? styles.lookCompact : null,
         fitting ? minervaTheme.busyOverlay : null,
       ]
         .filter(Boolean)
@@ -537,38 +374,21 @@ export function ChannelRow(props: ChannelRowProps) {
           toggles ? ` ${styles.channelRowMainToggles}` : ""
         }`}
       >
-        <ChannelVisibilitySwatch
-          visible={visible}
-          title={visibilityTitle}
-          ariaLabel={visibilityAriaLabel}
-          blocked={visibilityBlocked}
-          onClick={onToggleVisibility}
-        />
-        <div className={styles.channelRowTitle}>
-          <div className={styles.channelNameSlot}>
-            {name.mode === "label" ? (
-              <span className={name.className} title={name.title ?? name.name}>
-                {name.name}
-              </span>
-            ) : (
-              <EditableChannelRowName {...name} />
-            )}
-          </div>
-          {imageSubtitle ? (
-            <span
-              className={styles.channelImageSubtitle}
-              title={`From ${imageSubtitle}`}
-            >
-              {imageSubtitle}
-            </span>
-          ) : null}
+        <div
+          className={`${styles.channelRowTitle}${
+            props.label ? ` ${styles.labelSlot}` : ""
+          }`}
+        >
+          <div className={styles.channelNameSlot}>{props.label}</div>
         </div>
         <div className={styles.channelRowMid}>
-          {contrast ? <ChannelContrastEditor {...contrast} /> : null}
+          {contrast ? (
+            <ChannelContrastEditor {...contrast} look={props.look} />
+          ) : null}
           {showMask && onMaskVisualizationChange ? (
             <MaskModeControls
               value={maskVisualization}
-              ariaLabel={maskAriaLabel ?? name.name}
+              ariaLabel={maskAriaLabel ?? "Mask display"}
               classColors={maskFooter != null}
               onChange={onMaskVisualizationChange}
             />
@@ -594,25 +414,12 @@ export function ChannelRow(props: ChannelRowProps) {
             hex={colorHex}
             busy={busy}
             filled={visible}
-            title={colorTitle ?? `Pick color`}
-            ariaLabel={colorTitle ?? `Pick color`}
+            title={colorTitle ?? "Change color"}
+            ariaLabel={colorAriaLabel ?? "Change color"}
             onClick={onColorClick}
           />
         ) : null}
-        <div className={styles.channelRowTrailing}>
-          {trailing}
-          {/* Draw modes are offered wherever a channel's contrast editor is
-              shown; an H&E stain row is part of its RGB channel instead. */}
-          {more || (contrast && !contrast.heComponent) ? (
-            <ChannelRowMoreMenu
-              channelName={name.name}
-              fitBusy={fitting}
-              drawChannelId={contrast?.sourceChannelId}
-              drawRowId={contrast?.groupId ? contrast.channelId : undefined}
-              {...more}
-            />
-          ) : null}
-        </div>
+        <div className={styles.channelRowTrailing}>{trailing}</div>
         {showMask ? maskAction : null}
       </div>
       {showMask && maskFooter ? (

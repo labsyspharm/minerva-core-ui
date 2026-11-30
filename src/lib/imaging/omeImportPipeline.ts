@@ -109,7 +109,7 @@ export function buildOmeImportSlice(args: {
   if (role === "intensity" && channelNames && channelNames.size > 0) {
     const renamed = renameChannelsFromMarkers(sourceChannels, channelNames);
     if (renamed.applied === 0) {
-      throw new Error("Markers CSV did not match any channel.");
+      throw new Error("Couldn't match the markers CSV to any channel.");
     }
     sourceChannels = renamed.channels;
   }
@@ -228,7 +228,7 @@ export async function replaceOmeImageInDocument(args: {
     return {
       ok: false,
       reason: "error",
-      error: "Replacement image was not created.",
+      error: "Couldn't create the replacement image.",
     };
   }
 

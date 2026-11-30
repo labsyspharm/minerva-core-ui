@@ -41,7 +41,7 @@ async function fetchWithCache(
     }
   }
   const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  if (!res.ok) throw new Error(`Couldn't download ${url} (${res.status}).`);
   const buffer = await res.arrayBuffer();
   if (opfsRoot) {
     try {
@@ -94,7 +94,7 @@ export class SAM2 {
         console.warn(`[SAM2] Session create failed for ${ep}:`, e);
       }
     }
-    throw new Error("[SAM2] Could not create session with webgpu or cpu");
+    throw new Error("Couldn't start the magic wand model on WebGPU or CPU.");
   }
 
   async load(

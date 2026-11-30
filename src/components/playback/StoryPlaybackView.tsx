@@ -84,7 +84,7 @@ function EditStoryButton(props: { onEdit: () => Promise<void> }) {
         props.onEdit().catch((e: unknown) => {
           console.error("[minerva] could not open the editor", e);
           window.alert(
-            e instanceof Error ? e.message : "Could not open the editor",
+            e instanceof Error ? e.message : "Couldn't open the editor.",
           );
           setOpening(false);
         });

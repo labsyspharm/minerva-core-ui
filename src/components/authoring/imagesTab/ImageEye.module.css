@@ -1,0 +1,28 @@
+.eye {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.eye:hover {
+  background: var(--minerva-wash);
+}
+
+.off {
+  color: var(--minerva-quiet);
+}
+
+.pct {
+  color: var(--minerva-quiet);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}

@@ -76,9 +76,8 @@ const ToolSubmenu: React.FC<ToolSubmenuProps> = ({
             height="8"
             viewBox="0 0 8 8"
             fill="currentColor"
-            aria-hidden
+            aria-hidden="true"
           >
-            <title>Submenu</title>
             <path
               d="M1 3L4 6L7 3"
               stroke="currentColor"
@@ -102,7 +101,6 @@ const ToolSubmenu: React.FC<ToolSubmenuProps> = ({
                 key={item.id}
                 type="button"
                 className={`${minervaTheme.menuItem} ${styles.menuItem} ${activeTool === item.id ? minervaTheme.selectLeft : ""}`}
-                title={item.title}
                 onClick={() => handleSelect(item.id)}
               >
                 {item.icon}
