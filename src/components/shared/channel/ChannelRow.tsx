@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactNode } from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 import {
   ChannelContrastEditor,
   type ChannelContrastEditorProps,
@@ -11,15 +11,34 @@ import { withReseededRandomColors } from "@/lib/imaging/channelKind";
 import styles from "./ChannelRow.module.css";
 
 function ChannelColorButton(props: {
+  hex?: string;
+  /** Solid icon when the channel is shown; an outline of the same color when hidden. */
+  filled: boolean;
   ariaLabel: string;
   busy?: boolean;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
-  const { ariaLabel, busy, onClick } = props;
+  const { hex, filled, ariaLabel, busy, onClick } = props;
+  const paint = Boolean(hex) && filled;
   return (
     <PanelIconButton
       variant="row"
-      className={busy ? minervaTheme.busyOverlay : undefined}
+      className={
+        [
+          hex && !filled ? styles.channelColorUnfilled : null,
+          busy ? minervaTheme.busyOverlay : null,
+        ]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
+      style={
+        hex
+          ? ({
+              color: paint ? `#${hex}` : "transparent",
+              "--swatch-color": `#${hex}`,
+            } as CSSProperties)
+          : undefined
+      }
       title={busy ? "Optimizing color…" : "Change color"}
       aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
@@ -116,6 +135,8 @@ function MaskModeControls(props: {
 }
 
 type ChannelRowProps = {
+  /** Fills the color icon. The eye lives on the chip this row opens from. */
+  visible: boolean;
   contrast?: ChannelContrastEditorProps;
   trailing?: ReactNode;
   isMask?: boolean;
@@ -124,6 +145,8 @@ type ChannelRowProps = {
   maskFooter?: ReactNode;
   maskAction?: ReactNode;
   maskAriaLabel?: string;
+  /** Hex without `#`. Empty when the channel has no color yet. */
+  colorHex?: string;
   colorAriaLabel?: string;
   busy?: boolean;
   fitting?: boolean;
@@ -149,10 +172,12 @@ export function ChannelRow(props: ChannelRowProps) {
     maskFooter,
     maskAction,
     maskAriaLabel,
+    colorHex,
     colorAriaLabel,
     busy,
     fitting,
     onColorClick,
+    visible,
   } = props;
 
   const showMask = isMask && maskVisualization;
@@ -198,6 +223,8 @@ export function ChannelRow(props: ChannelRowProps) {
         </div>
         {showColor ? (
           <ChannelColorButton
+            hex={colorHex}
+            filled={visible}
             busy={busy}
             ariaLabel={colorAriaLabel ?? "Change color"}
             onClick={onColorClick}

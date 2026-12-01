@@ -465,11 +465,17 @@
   margin-top: 8px;
 }
 
-/* A group's chip dragged out: a drop here would remove it from the group. */
-.groups [data-leaving] {
-  opacity: 0.45;
+/* A group chip's copy under the cursor while dragged (dragDrop.ts). */
+.dragGhost {
+  position: fixed;
+  z-index: 10000;
+  /* The panel's ground under it, so an outlined chip reads over the image. */
+  background: var(--minerva-paper);
+  pointer-events: none;
 }
 
-.groups [data-leaving] button {
-  text-decoration: line-through;
+/* A group's chip dragged out: a drop here would remove it from the group. */
+.groups [data-leaving],
+.dragGhost[data-leaving] {
+  opacity: 0.45;
 }
