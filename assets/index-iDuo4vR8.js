@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-yjDj_R5a.js","./pako.esm-KbdoS3Oq.js","./lerc-k7pqZ8fR.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DvVFoKEK.js","./pako.esm-KbdoS3Oq.js","./lerc-COlezDU0.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -18315,7 +18315,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "50715aaf37fafc1ad32dc25a7ca5c2a581dc29e9"
+    "VITE_APP_GIT_SHA": "9a317f7d4d45b990420ee70ffbb8d5de0f7940de"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -78388,26 +78388,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CLy4oJEo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CYeeGBYa.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DyOqjuUq.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-b-E25QWB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DkKUlypB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-aUy9Svs5.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-yjDj_R5a.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BJSUsUYW.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-k7pqZ8fR.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DvVFoKEK.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-G2kkAuCH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-COlezDU0.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-fBuCwiUX.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-DUxuHDJ4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-BnFG4Gvi.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-p4Pt0tQF.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -95205,24 +95205,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
-  const wrap$2 = "_wrap_1l99m_1";
-  const histogramHost = "_histogramHost_1l99m_13";
-  const histogramPlot = "_histogramPlot_1l99m_22";
-  const histogramPlotTrimmed = "_histogramPlotTrimmed_1l99m_30";
-  const histogramLoading = "_histogramLoading_1l99m_35";
-  const histogramLoadingVisible = "_histogramLoadingVisible_1l99m_47";
-  const sliderRow = "_sliderRow_1l99m_52";
-  const histogramSvg = "_histogramSvg_1l99m_56";
-  const axisBreak = "_axisBreak_1l99m_64";
-  const histogramFill = "_histogramFill_1l99m_89";
-  const histogramLine = "_histogramLine_1l99m_94";
-  const histogramOutOfRange = "_histogramOutOfRange_1l99m_101";
-  const rangeInput = "_rangeInput_1l99m_118";
-  const rangeInputMin = "_rangeInputMin_1l99m_143";
-  const rangeInputMax = "_rangeInputMax_1l99m_150";
-  const limitInput = "_limitInput_1l99m_188";
-  const wrapInline = "_wrapInline_1l99m_207";
-  const wrapCompact = "_wrapCompact_1l99m_236";
+  const wrap$2 = "_wrap_zhktw_1";
+  const histogramHost = "_histogramHost_zhktw_13";
+  const histogramPlot = "_histogramPlot_zhktw_22";
+  const histogramPlotTrimmed = "_histogramPlotTrimmed_zhktw_30";
+  const histogramLoading = "_histogramLoading_zhktw_35";
+  const histogramLoadingVisible = "_histogramLoadingVisible_zhktw_47";
+  const sliderRow = "_sliderRow_zhktw_52";
+  const histogramSvg = "_histogramSvg_zhktw_56";
+  const axisBreak = "_axisBreak_zhktw_64";
+  const histogramFill = "_histogramFill_zhktw_89";
+  const histogramLine = "_histogramLine_zhktw_94";
+  const histogramOutOfRange = "_histogramOutOfRange_zhktw_101";
+  const rangeInput = "_rangeInput_zhktw_118";
+  const rangeInputMin = "_rangeInputMin_zhktw_143";
+  const rangeInputMax = "_rangeInputMax_zhktw_150";
+  const limitInput = "_limitInput_zhktw_188";
+  const wrapInline = "_wrapInline_zhktw_210";
+  const wrapCompact = "_wrapCompact_zhktw_239";
   const styles$u = {
     wrap: wrap$2,
     histogramHost,
@@ -173998,8 +173998,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-01T15:27:18.562Z";
-    const sha = "50715aaf37fafc1ad32dc25a7ca5c2a581dc29e9";
+    const iso = "2026-12-01T15:31:08.034Z";
+    const sha = "9a317f7d4d45b990420ee70ffbb8d5de0f7940de";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
