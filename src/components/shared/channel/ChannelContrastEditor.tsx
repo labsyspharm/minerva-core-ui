@@ -496,7 +496,8 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
         .join(" ")}
     >
       <input
-        type="number"
+        type="text"
+        inputMode="numeric"
         className={`${minervaTheme.input} ${styles.limitInput}`}
         value={minInput}
         aria-label={`${props.channelLabel} contrast minimum value`}
@@ -631,7 +632,8 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
         </div>
       </div>
       <input
-        type="number"
+        type="text"
+        inputMode="numeric"
         className={`${minervaTheme.input} ${styles.limitInput}`}
         value={maxInput}
         aria-label={`${props.channelLabel} contrast maximum value`}
