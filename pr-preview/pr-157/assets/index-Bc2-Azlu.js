@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-rn-TQcM6.js","./pako.esm-KbdoS3Oq.js","./lerc-CTS_sT4q.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CvaiAS_C.js","./pako.esm-KbdoS3Oq.js","./lerc-Bh4KO-JW.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -13222,32 +13222,4471 @@ let __tla = (async () => {
     createRoot = m$2.createRoot;
     m$2.hydrateRoot;
   }
+  function useCombinedRefs() {
+    for (var _len = arguments.length, refs = new Array(_len), _key = 0; _key < _len; _key++) {
+      refs[_key] = arguments[_key];
+    }
+    return reactExports.useMemo(() => (node2) => {
+      refs.forEach((ref) => ref(node2));
+    }, refs);
+  }
+  const canUseDOM = typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined";
+  function isWindow(element2) {
+    const elementString = Object.prototype.toString.call(element2);
+    return elementString === "[object Window]" || elementString === "[object global]";
+  }
+  function isNode(node2) {
+    return "nodeType" in node2;
+  }
+  function getWindow(target) {
+    var _target$ownerDocument, _target$ownerDocument2;
+    if (!target) {
+      return window;
+    }
+    if (isWindow(target)) {
+      return target;
+    }
+    if (!isNode(target)) {
+      return window;
+    }
+    return (_target$ownerDocument = (_target$ownerDocument2 = target.ownerDocument) == null ? void 0 : _target$ownerDocument2.defaultView) != null ? _target$ownerDocument : window;
+  }
+  function isDocument(node2) {
+    const { Document } = getWindow(node2);
+    return node2 instanceof Document;
+  }
+  function isHTMLElement(node2) {
+    if (isWindow(node2)) {
+      return false;
+    }
+    return node2 instanceof getWindow(node2).HTMLElement;
+  }
+  function isSVGElement(node2) {
+    return node2 instanceof getWindow(node2).SVGElement;
+  }
+  function getOwnerDocument(target) {
+    if (!target) {
+      return document;
+    }
+    if (isWindow(target)) {
+      return target.document;
+    }
+    if (!isNode(target)) {
+      return document;
+    }
+    if (isDocument(target)) {
+      return target;
+    }
+    if (isHTMLElement(target) || isSVGElement(target)) {
+      return target.ownerDocument;
+    }
+    return document;
+  }
+  const useIsomorphicLayoutEffect$1 = canUseDOM ? reactExports.useLayoutEffect : reactExports.useEffect;
+  function useEvent(handler2) {
+    const handlerRef = reactExports.useRef(handler2);
+    useIsomorphicLayoutEffect$1(() => {
+      handlerRef.current = handler2;
+    });
+    return reactExports.useCallback(function() {
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      return handlerRef.current == null ? void 0 : handlerRef.current(...args);
+    }, []);
+  }
+  function useInterval() {
+    const intervalRef = reactExports.useRef(null);
+    const set2 = reactExports.useCallback((listener, duration) => {
+      intervalRef.current = setInterval(listener, duration);
+    }, []);
+    const clear = reactExports.useCallback(() => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    }, []);
+    return [
+      set2,
+      clear
+    ];
+  }
+  function useLatestValue(value, dependencies) {
+    if (dependencies === void 0) {
+      dependencies = [
+        value
+      ];
+    }
+    const valueRef = reactExports.useRef(value);
+    useIsomorphicLayoutEffect$1(() => {
+      if (valueRef.current !== value) {
+        valueRef.current = value;
+      }
+    }, dependencies);
+    return valueRef;
+  }
+  function useLazyMemo(callback, dependencies) {
+    const valueRef = reactExports.useRef();
+    return reactExports.useMemo(() => {
+      const newValue = callback(valueRef.current);
+      valueRef.current = newValue;
+      return newValue;
+    }, [
+      ...dependencies
+    ]);
+  }
+  function useNodeRef(onChange) {
+    const onChangeHandler = useEvent(onChange);
+    const node2 = reactExports.useRef(null);
+    const setNodeRef = reactExports.useCallback((element2) => {
+      if (element2 !== node2.current) {
+        onChangeHandler == null ? void 0 : onChangeHandler(element2, node2.current);
+      }
+      node2.current = element2;
+    }, []);
+    return [
+      node2,
+      setNodeRef
+    ];
+  }
+  function usePrevious(value) {
+    const ref = reactExports.useRef();
+    reactExports.useEffect(() => {
+      ref.current = value;
+    }, [
+      value
+    ]);
+    return ref.current;
+  }
+  let ids = {};
+  function useUniqueId(prefix2, value) {
+    return reactExports.useMemo(() => {
+      if (value) {
+        return value;
+      }
+      const id2 = ids[prefix2] == null ? 0 : ids[prefix2] + 1;
+      ids[prefix2] = id2;
+      return prefix2 + "-" + id2;
+    }, [
+      prefix2,
+      value
+    ]);
+  }
+  function createAdjustmentFn(modifier) {
+    return function(object) {
+      for (var _len = arguments.length, adjustments = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+        adjustments[_key - 1] = arguments[_key];
+      }
+      return adjustments.reduce((accumulator, adjustment) => {
+        const entries = Object.entries(adjustment);
+        for (const [key2, valueAdjustment] of entries) {
+          const value = accumulator[key2];
+          if (value != null) {
+            accumulator[key2] = value + modifier * valueAdjustment;
+          }
+        }
+        return accumulator;
+      }, {
+        ...object
+      });
+    };
+  }
+  const add$7 = createAdjustmentFn(1);
+  const subtract$3 = createAdjustmentFn(-1);
+  function hasViewportRelativeCoordinates(event) {
+    return "clientX" in event && "clientY" in event;
+  }
+  function isKeyboardEvent(event) {
+    if (!event) {
+      return false;
+    }
+    const { KeyboardEvent } = getWindow(event.target);
+    return KeyboardEvent && event instanceof KeyboardEvent;
+  }
+  function isTouchEvent(event) {
+    if (!event) {
+      return false;
+    }
+    const { TouchEvent } = getWindow(event.target);
+    return TouchEvent && event instanceof TouchEvent;
+  }
+  function getEventCoordinates(event) {
+    if (isTouchEvent(event)) {
+      if (event.touches && event.touches.length) {
+        const { clientX: x2, clientY: y2 } = event.touches[0];
+        return {
+          x: x2,
+          y: y2
+        };
+      } else if (event.changedTouches && event.changedTouches.length) {
+        const { clientX: x2, clientY: y2 } = event.changedTouches[0];
+        return {
+          x: x2,
+          y: y2
+        };
+      }
+    }
+    if (hasViewportRelativeCoordinates(event)) {
+      return {
+        x: event.clientX,
+        y: event.clientY
+      };
+    }
+    return null;
+  }
+  const CSS = Object.freeze({
+    Translate: {
+      toString(transform) {
+        if (!transform) {
+          return;
+        }
+        const { x: x2, y: y2 } = transform;
+        return "translate3d(" + (x2 ? Math.round(x2) : 0) + "px, " + (y2 ? Math.round(y2) : 0) + "px, 0)";
+      }
+    },
+    Scale: {
+      toString(transform) {
+        if (!transform) {
+          return;
+        }
+        const { scaleX: scaleX2, scaleY: scaleY2 } = transform;
+        return "scaleX(" + scaleX2 + ") scaleY(" + scaleY2 + ")";
+      }
+    },
+    Transform: {
+      toString(transform) {
+        if (!transform) {
+          return;
+        }
+        return [
+          CSS.Translate.toString(transform),
+          CSS.Scale.toString(transform)
+        ].join(" ");
+      }
+    },
+    Transition: {
+      toString(_ref) {
+        let { property, duration, easing } = _ref;
+        return property + " " + duration + "ms " + easing;
+      }
+    }
+  });
+  const SELECTOR = "a,frame,iframe,input:not([type=hidden]):not(:disabled),select:not(:disabled),textarea:not(:disabled),button:not(:disabled),*[tabindex]";
+  function findFirstFocusableNode(element2) {
+    if (element2.matches(SELECTOR)) {
+      return element2;
+    }
+    return element2.querySelector(SELECTOR);
+  }
+  const hiddenStyles = {
+    display: "none"
+  };
+  function HiddenText(_ref) {
+    let { id: id2, value } = _ref;
+    return React$2.createElement("div", {
+      id: id2,
+      style: hiddenStyles
+    }, value);
+  }
+  function LiveRegion(_ref) {
+    let { id: id2, announcement, ariaLiveType = "assertive" } = _ref;
+    const visuallyHidden2 = {
+      position: "fixed",
+      top: 0,
+      left: 0,
+      width: 1,
+      height: 1,
+      margin: -1,
+      border: 0,
+      padding: 0,
+      overflow: "hidden",
+      clip: "rect(0 0 0 0)",
+      clipPath: "inset(100%)",
+      whiteSpace: "nowrap"
+    };
+    return React$2.createElement("div", {
+      id: id2,
+      style: visuallyHidden2,
+      role: "status",
+      "aria-live": ariaLiveType,
+      "aria-atomic": true
+    }, announcement);
+  }
+  function useAnnouncement() {
+    const [announcement, setAnnouncement] = reactExports.useState("");
+    const announce = reactExports.useCallback((value) => {
+      if (value != null) {
+        setAnnouncement(value);
+      }
+    }, []);
+    return {
+      announce,
+      announcement
+    };
+  }
+  const DndMonitorContext = reactExports.createContext(null);
+  function useDndMonitor(listener) {
+    const registerListener = reactExports.useContext(DndMonitorContext);
+    reactExports.useEffect(() => {
+      if (!registerListener) {
+        throw new Error("useDndMonitor must be used within a children of <DndContext>");
+      }
+      const unsubscribe = registerListener(listener);
+      return unsubscribe;
+    }, [
+      listener,
+      registerListener
+    ]);
+  }
+  function useDndMonitorProvider() {
+    const [listeners2] = reactExports.useState(() => /* @__PURE__ */ new Set());
+    const registerListener = reactExports.useCallback((listener) => {
+      listeners2.add(listener);
+      return () => listeners2.delete(listener);
+    }, [
+      listeners2
+    ]);
+    const dispatch = reactExports.useCallback((_ref) => {
+      let { type, event } = _ref;
+      listeners2.forEach((listener) => {
+        var _listener$type;
+        return (_listener$type = listener[type]) == null ? void 0 : _listener$type.call(listener, event);
+      });
+    }, [
+      listeners2
+    ]);
+    return [
+      dispatch,
+      registerListener
+    ];
+  }
+  const defaultScreenReaderInstructions = {
+    draggable: "\n    To pick up a draggable item, press the space bar.\n    While dragging, use the arrow keys to move the item.\n    Press space again to drop the item in its new position, or press escape to cancel.\n  "
+  };
+  const defaultAnnouncements = {
+    onDragStart(_ref) {
+      let { active: active2 } = _ref;
+      return "Picked up draggable item " + active2.id + ".";
+    },
+    onDragOver(_ref2) {
+      let { active: active2, over: over2 } = _ref2;
+      if (over2) {
+        return "Draggable item " + active2.id + " was moved over droppable area " + over2.id + ".";
+      }
+      return "Draggable item " + active2.id + " is no longer over a droppable area.";
+    },
+    onDragEnd(_ref3) {
+      let { active: active2, over: over2 } = _ref3;
+      if (over2) {
+        return "Draggable item " + active2.id + " was dropped over droppable area " + over2.id;
+      }
+      return "Draggable item " + active2.id + " was dropped.";
+    },
+    onDragCancel(_ref4) {
+      let { active: active2 } = _ref4;
+      return "Dragging was cancelled. Draggable item " + active2.id + " was dropped.";
+    }
+  };
+  function Accessibility(_ref) {
+    let { announcements = defaultAnnouncements, container: container2, hiddenTextDescribedById, screenReaderInstructions = defaultScreenReaderInstructions } = _ref;
+    const { announce, announcement } = useAnnouncement();
+    const liveRegionId = useUniqueId("DndLiveRegion");
+    const [mounted, setMounted] = reactExports.useState(false);
+    reactExports.useEffect(() => {
+      setMounted(true);
+    }, []);
+    useDndMonitor(reactExports.useMemo(() => ({
+      onDragStart(_ref2) {
+        let { active: active2 } = _ref2;
+        announce(announcements.onDragStart({
+          active: active2
+        }));
+      },
+      onDragMove(_ref3) {
+        let { active: active2, over: over2 } = _ref3;
+        if (announcements.onDragMove) {
+          announce(announcements.onDragMove({
+            active: active2,
+            over: over2
+          }));
+        }
+      },
+      onDragOver(_ref4) {
+        let { active: active2, over: over2 } = _ref4;
+        announce(announcements.onDragOver({
+          active: active2,
+          over: over2
+        }));
+      },
+      onDragEnd(_ref5) {
+        let { active: active2, over: over2 } = _ref5;
+        announce(announcements.onDragEnd({
+          active: active2,
+          over: over2
+        }));
+      },
+      onDragCancel(_ref6) {
+        let { active: active2, over: over2 } = _ref6;
+        announce(announcements.onDragCancel({
+          active: active2,
+          over: over2
+        }));
+      }
+    }), [
+      announce,
+      announcements
+    ]));
+    if (!mounted) {
+      return null;
+    }
+    const markup2 = React$2.createElement(React$2.Fragment, null, React$2.createElement(HiddenText, {
+      id: hiddenTextDescribedById,
+      value: screenReaderInstructions.draggable
+    }), React$2.createElement(LiveRegion, {
+      id: liveRegionId,
+      announcement
+    }));
+    return container2 ? reactDomExports.createPortal(markup2, container2) : markup2;
+  }
+  var Action;
+  (function(Action2) {
+    Action2["DragStart"] = "dragStart";
+    Action2["DragMove"] = "dragMove";
+    Action2["DragEnd"] = "dragEnd";
+    Action2["DragCancel"] = "dragCancel";
+    Action2["DragOver"] = "dragOver";
+    Action2["RegisterDroppable"] = "registerDroppable";
+    Action2["SetDroppableDisabled"] = "setDroppableDisabled";
+    Action2["UnregisterDroppable"] = "unregisterDroppable";
+  })(Action || (Action = {}));
+  function noop$4() {
+  }
+  function useSensor(sensor, options) {
+    return reactExports.useMemo(() => ({
+      sensor,
+      options: options != null ? options : {}
+    }), [
+      sensor,
+      options
+    ]);
+  }
+  function useSensors() {
+    for (var _len = arguments.length, sensors = new Array(_len), _key = 0; _key < _len; _key++) {
+      sensors[_key] = arguments[_key];
+    }
+    return reactExports.useMemo(() => [
+      ...sensors
+    ].filter((sensor) => sensor != null), [
+      ...sensors
+    ]);
+  }
+  const defaultCoordinates = Object.freeze({
+    x: 0,
+    y: 0
+  });
+  function distanceBetween(p1, p2) {
+    return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
+  }
+  function getRelativeTransformOrigin(event, rect) {
+    const eventCoordinates = getEventCoordinates(event);
+    if (!eventCoordinates) {
+      return "0 0";
+    }
+    const transformOrigin = {
+      x: (eventCoordinates.x - rect.left) / rect.width * 100,
+      y: (eventCoordinates.y - rect.top) / rect.height * 100
+    };
+    return transformOrigin.x + "% " + transformOrigin.y + "%";
+  }
+  function sortCollisionsAsc(_ref, _ref2) {
+    let { data: { value: a2 } } = _ref;
+    let { data: { value: b2 } } = _ref2;
+    return a2 - b2;
+  }
+  function sortCollisionsDesc(_ref3, _ref4) {
+    let { data: { value: a2 } } = _ref3;
+    let { data: { value: b2 } } = _ref4;
+    return b2 - a2;
+  }
+  function cornersOfRectangle(_ref5) {
+    let { left, top: top2, height, width } = _ref5;
+    return [
+      {
+        x: left,
+        y: top2
+      },
+      {
+        x: left + width,
+        y: top2
+      },
+      {
+        x: left,
+        y: top2 + height
+      },
+      {
+        x: left + width,
+        y: top2 + height
+      }
+    ];
+  }
+  function getFirstCollision(collisions, property) {
+    if (!collisions || collisions.length === 0) {
+      return null;
+    }
+    const [firstCollision] = collisions;
+    return firstCollision[property];
+  }
+  function centerOfRectangle(rect, left, top2) {
+    if (left === void 0) {
+      left = rect.left;
+    }
+    if (top2 === void 0) {
+      top2 = rect.top;
+    }
+    return {
+      x: left + rect.width * 0.5,
+      y: top2 + rect.height * 0.5
+    };
+  }
+  const closestCenter = (_ref) => {
+    let { collisionRect, droppableRects, droppableContainers } = _ref;
+    const centerRect = centerOfRectangle(collisionRect, collisionRect.left, collisionRect.top);
+    const collisions = [];
+    for (const droppableContainer of droppableContainers) {
+      const { id: id2 } = droppableContainer;
+      const rect = droppableRects.get(id2);
+      if (rect) {
+        const distBetween = distanceBetween(centerOfRectangle(rect), centerRect);
+        collisions.push({
+          id: id2,
+          data: {
+            droppableContainer,
+            value: distBetween
+          }
+        });
+      }
+    }
+    return collisions.sort(sortCollisionsAsc);
+  };
+  const closestCorners = (_ref) => {
+    let { collisionRect, droppableRects, droppableContainers } = _ref;
+    const corners = cornersOfRectangle(collisionRect);
+    const collisions = [];
+    for (const droppableContainer of droppableContainers) {
+      const { id: id2 } = droppableContainer;
+      const rect = droppableRects.get(id2);
+      if (rect) {
+        const rectCorners = cornersOfRectangle(rect);
+        const distances = corners.reduce((accumulator, corner, index2) => {
+          return accumulator + distanceBetween(rectCorners[index2], corner);
+        }, 0);
+        const effectiveDistance = Number((distances / 4).toFixed(4));
+        collisions.push({
+          id: id2,
+          data: {
+            droppableContainer,
+            value: effectiveDistance
+          }
+        });
+      }
+    }
+    return collisions.sort(sortCollisionsAsc);
+  };
+  function getIntersectionRatio(entry, target) {
+    const top2 = Math.max(target.top, entry.top);
+    const left = Math.max(target.left, entry.left);
+    const right = Math.min(target.left + target.width, entry.left + entry.width);
+    const bottom = Math.min(target.top + target.height, entry.top + entry.height);
+    const width = right - left;
+    const height = bottom - top2;
+    if (left < right && top2 < bottom) {
+      const targetArea = target.width * target.height;
+      const entryArea = entry.width * entry.height;
+      const intersectionArea = width * height;
+      const intersectionRatio = intersectionArea / (targetArea + entryArea - intersectionArea);
+      return Number(intersectionRatio.toFixed(4));
+    }
+    return 0;
+  }
+  const rectIntersection = (_ref) => {
+    let { collisionRect, droppableRects, droppableContainers } = _ref;
+    const collisions = [];
+    for (const droppableContainer of droppableContainers) {
+      const { id: id2 } = droppableContainer;
+      const rect = droppableRects.get(id2);
+      if (rect) {
+        const intersectionRatio = getIntersectionRatio(rect, collisionRect);
+        if (intersectionRatio > 0) {
+          collisions.push({
+            id: id2,
+            data: {
+              droppableContainer,
+              value: intersectionRatio
+            }
+          });
+        }
+      }
+    }
+    return collisions.sort(sortCollisionsDesc);
+  };
+  function isPointWithinRect(point2, rect) {
+    const { top: top2, left, bottom, right } = rect;
+    return top2 <= point2.y && point2.y <= bottom && left <= point2.x && point2.x <= right;
+  }
+  const pointerWithin = (_ref) => {
+    let { droppableContainers, droppableRects, pointerCoordinates } = _ref;
+    if (!pointerCoordinates) {
+      return [];
+    }
+    const collisions = [];
+    for (const droppableContainer of droppableContainers) {
+      const { id: id2 } = droppableContainer;
+      const rect = droppableRects.get(id2);
+      if (rect && isPointWithinRect(pointerCoordinates, rect)) {
+        const corners = cornersOfRectangle(rect);
+        const distances = corners.reduce((accumulator, corner) => {
+          return accumulator + distanceBetween(pointerCoordinates, corner);
+        }, 0);
+        const effectiveDistance = Number((distances / 4).toFixed(4));
+        collisions.push({
+          id: id2,
+          data: {
+            droppableContainer,
+            value: effectiveDistance
+          }
+        });
+      }
+    }
+    return collisions.sort(sortCollisionsAsc);
+  };
+  function adjustScale(transform, rect1, rect2) {
+    return {
+      ...transform,
+      scaleX: rect1 && rect2 ? rect1.width / rect2.width : 1,
+      scaleY: rect1 && rect2 ? rect1.height / rect2.height : 1
+    };
+  }
+  function getRectDelta(rect1, rect2) {
+    return rect1 && rect2 ? {
+      x: rect1.left - rect2.left,
+      y: rect1.top - rect2.top
+    } : defaultCoordinates;
+  }
+  function createRectAdjustmentFn(modifier) {
+    return function adjustClientRect(rect) {
+      for (var _len = arguments.length, adjustments = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+        adjustments[_key - 1] = arguments[_key];
+      }
+      return adjustments.reduce((acc, adjustment) => ({
+        ...acc,
+        top: acc.top + modifier * adjustment.y,
+        bottom: acc.bottom + modifier * adjustment.y,
+        left: acc.left + modifier * adjustment.x,
+        right: acc.right + modifier * adjustment.x
+      }), {
+        ...rect
+      });
+    };
+  }
+  const getAdjustedRect = createRectAdjustmentFn(1);
+  function parseTransform$1(transform) {
+    if (transform.startsWith("matrix3d(")) {
+      const transformArray = transform.slice(9, -1).split(/, /);
+      return {
+        x: +transformArray[12],
+        y: +transformArray[13],
+        scaleX: +transformArray[0],
+        scaleY: +transformArray[5]
+      };
+    } else if (transform.startsWith("matrix(")) {
+      const transformArray = transform.slice(7, -1).split(/, /);
+      return {
+        x: +transformArray[4],
+        y: +transformArray[5],
+        scaleX: +transformArray[0],
+        scaleY: +transformArray[3]
+      };
+    }
+    return null;
+  }
+  function inverseTransform(rect, transform, transformOrigin) {
+    const parsedTransform = parseTransform$1(transform);
+    if (!parsedTransform) {
+      return rect;
+    }
+    const { scaleX: scaleX2, scaleY: scaleY2, x: translateX, y: translateY } = parsedTransform;
+    const x2 = rect.left - translateX - (1 - scaleX2) * parseFloat(transformOrigin);
+    const y2 = rect.top - translateY - (1 - scaleY2) * parseFloat(transformOrigin.slice(transformOrigin.indexOf(" ") + 1));
+    const w2 = scaleX2 ? rect.width / scaleX2 : rect.width;
+    const h2 = scaleY2 ? rect.height / scaleY2 : rect.height;
+    return {
+      width: w2,
+      height: h2,
+      top: y2,
+      right: x2 + w2,
+      bottom: y2 + h2,
+      left: x2
+    };
+  }
+  const defaultOptions$2 = {
+    ignoreTransform: false
+  };
+  function getClientRect(element2, options) {
+    if (options === void 0) {
+      options = defaultOptions$2;
+    }
+    let rect = element2.getBoundingClientRect();
+    if (options.ignoreTransform) {
+      const { transform, transformOrigin } = getWindow(element2).getComputedStyle(element2);
+      if (transform) {
+        rect = inverseTransform(rect, transform, transformOrigin);
+      }
+    }
+    const { top: top2, left, width, height, bottom, right } = rect;
+    return {
+      top: top2,
+      left,
+      width,
+      height,
+      bottom,
+      right
+    };
+  }
+  function getTransformAgnosticClientRect(element2) {
+    return getClientRect(element2, {
+      ignoreTransform: true
+    });
+  }
+  function getWindowClientRect(element2) {
+    const width = element2.innerWidth;
+    const height = element2.innerHeight;
+    return {
+      top: 0,
+      left: 0,
+      right: width,
+      bottom: height,
+      width,
+      height
+    };
+  }
+  function isFixed(node2, computedStyle) {
+    if (computedStyle === void 0) {
+      computedStyle = getWindow(node2).getComputedStyle(node2);
+    }
+    return computedStyle.position === "fixed";
+  }
+  function isScrollable(element2, computedStyle) {
+    if (computedStyle === void 0) {
+      computedStyle = getWindow(element2).getComputedStyle(element2);
+    }
+    const overflowRegex = /(auto|scroll|overlay)/;
+    const properties2 = [
+      "overflow",
+      "overflowX",
+      "overflowY"
+    ];
+    return properties2.some((property) => {
+      const value = computedStyle[property];
+      return typeof value === "string" ? overflowRegex.test(value) : false;
+    });
+  }
+  function getScrollableAncestors(element2, limit) {
+    const scrollParents = [];
+    function findScrollableAncestors(node2) {
+      if (limit != null && scrollParents.length >= limit) {
+        return scrollParents;
+      }
+      if (!node2) {
+        return scrollParents;
+      }
+      if (isDocument(node2) && node2.scrollingElement != null && !scrollParents.includes(node2.scrollingElement)) {
+        scrollParents.push(node2.scrollingElement);
+        return scrollParents;
+      }
+      if (!isHTMLElement(node2) || isSVGElement(node2)) {
+        return scrollParents;
+      }
+      if (scrollParents.includes(node2)) {
+        return scrollParents;
+      }
+      const computedStyle = getWindow(element2).getComputedStyle(node2);
+      if (node2 !== element2) {
+        if (isScrollable(node2, computedStyle)) {
+          scrollParents.push(node2);
+        }
+      }
+      if (isFixed(node2, computedStyle)) {
+        return scrollParents;
+      }
+      return findScrollableAncestors(node2.parentNode);
+    }
+    if (!element2) {
+      return scrollParents;
+    }
+    return findScrollableAncestors(element2);
+  }
+  function getFirstScrollableAncestor(node2) {
+    const [firstScrollableAncestor] = getScrollableAncestors(node2, 1);
+    return firstScrollableAncestor != null ? firstScrollableAncestor : null;
+  }
+  function getScrollableElement(element2) {
+    if (!canUseDOM || !element2) {
+      return null;
+    }
+    if (isWindow(element2)) {
+      return element2;
+    }
+    if (!isNode(element2)) {
+      return null;
+    }
+    if (isDocument(element2) || element2 === getOwnerDocument(element2).scrollingElement) {
+      return window;
+    }
+    if (isHTMLElement(element2)) {
+      return element2;
+    }
+    return null;
+  }
+  function getScrollXCoordinate(element2) {
+    if (isWindow(element2)) {
+      return element2.scrollX;
+    }
+    return element2.scrollLeft;
+  }
+  function getScrollYCoordinate(element2) {
+    if (isWindow(element2)) {
+      return element2.scrollY;
+    }
+    return element2.scrollTop;
+  }
+  function getScrollCoordinates(element2) {
+    return {
+      x: getScrollXCoordinate(element2),
+      y: getScrollYCoordinate(element2)
+    };
+  }
+  var Direction;
+  (function(Direction2) {
+    Direction2[Direction2["Forward"] = 1] = "Forward";
+    Direction2[Direction2["Backward"] = -1] = "Backward";
+  })(Direction || (Direction = {}));
+  function isDocumentScrollingElement(element2) {
+    if (!canUseDOM || !element2) {
+      return false;
+    }
+    return element2 === document.scrollingElement;
+  }
+  function getScrollPosition(scrollingContainer) {
+    const minScroll = {
+      x: 0,
+      y: 0
+    };
+    const dimensions = isDocumentScrollingElement(scrollingContainer) ? {
+      height: window.innerHeight,
+      width: window.innerWidth
+    } : {
+      height: scrollingContainer.clientHeight,
+      width: scrollingContainer.clientWidth
+    };
+    const maxScroll = {
+      x: scrollingContainer.scrollWidth - dimensions.width,
+      y: scrollingContainer.scrollHeight - dimensions.height
+    };
+    const isTop = scrollingContainer.scrollTop <= minScroll.y;
+    const isLeft = scrollingContainer.scrollLeft <= minScroll.x;
+    const isBottom = scrollingContainer.scrollTop >= maxScroll.y;
+    const isRight = scrollingContainer.scrollLeft >= maxScroll.x;
+    return {
+      isTop,
+      isLeft,
+      isBottom,
+      isRight,
+      maxScroll,
+      minScroll
+    };
+  }
+  const defaultThreshold = {
+    x: 0.2,
+    y: 0.2
+  };
+  function getScrollDirectionAndSpeed(scrollContainer, scrollContainerRect, _ref, acceleration, thresholdPercentage) {
+    let { top: top2, left, right, bottom } = _ref;
+    if (acceleration === void 0) {
+      acceleration = 10;
+    }
+    if (thresholdPercentage === void 0) {
+      thresholdPercentage = defaultThreshold;
+    }
+    const { isTop, isBottom, isLeft, isRight } = getScrollPosition(scrollContainer);
+    const direction2 = {
+      x: 0,
+      y: 0
+    };
+    const speed = {
+      x: 0,
+      y: 0
+    };
+    const threshold = {
+      height: scrollContainerRect.height * thresholdPercentage.y,
+      width: scrollContainerRect.width * thresholdPercentage.x
+    };
+    if (!isTop && top2 <= scrollContainerRect.top + threshold.height) {
+      direction2.y = Direction.Backward;
+      speed.y = acceleration * Math.abs((scrollContainerRect.top + threshold.height - top2) / threshold.height);
+    } else if (!isBottom && bottom >= scrollContainerRect.bottom - threshold.height) {
+      direction2.y = Direction.Forward;
+      speed.y = acceleration * Math.abs((scrollContainerRect.bottom - threshold.height - bottom) / threshold.height);
+    }
+    if (!isRight && right >= scrollContainerRect.right - threshold.width) {
+      direction2.x = Direction.Forward;
+      speed.x = acceleration * Math.abs((scrollContainerRect.right - threshold.width - right) / threshold.width);
+    } else if (!isLeft && left <= scrollContainerRect.left + threshold.width) {
+      direction2.x = Direction.Backward;
+      speed.x = acceleration * Math.abs((scrollContainerRect.left + threshold.width - left) / threshold.width);
+    }
+    return {
+      direction: direction2,
+      speed
+    };
+  }
+  function getScrollElementRect(element2) {
+    if (element2 === document.scrollingElement) {
+      const { innerWidth, innerHeight } = window;
+      return {
+        top: 0,
+        left: 0,
+        right: innerWidth,
+        bottom: innerHeight,
+        width: innerWidth,
+        height: innerHeight
+      };
+    }
+    const { top: top2, left, right, bottom } = element2.getBoundingClientRect();
+    return {
+      top: top2,
+      left,
+      right,
+      bottom,
+      width: element2.clientWidth,
+      height: element2.clientHeight
+    };
+  }
+  function getScrollOffsets(scrollableAncestors) {
+    return scrollableAncestors.reduce((acc, node2) => {
+      return add$7(acc, getScrollCoordinates(node2));
+    }, defaultCoordinates);
+  }
+  function getScrollXOffset(scrollableAncestors) {
+    return scrollableAncestors.reduce((acc, node2) => {
+      return acc + getScrollXCoordinate(node2);
+    }, 0);
+  }
+  function getScrollYOffset(scrollableAncestors) {
+    return scrollableAncestors.reduce((acc, node2) => {
+      return acc + getScrollYCoordinate(node2);
+    }, 0);
+  }
+  function scrollIntoViewIfNeeded(element2, measure) {
+    if (measure === void 0) {
+      measure = getClientRect;
+    }
+    if (!element2) {
+      return;
+    }
+    const { top: top2, left, bottom, right } = measure(element2);
+    const firstScrollableAncestor = getFirstScrollableAncestor(element2);
+    if (!firstScrollableAncestor) {
+      return;
+    }
+    if (bottom <= 0 || right <= 0 || top2 >= window.innerHeight || left >= window.innerWidth) {
+      element2.scrollIntoView({
+        block: "center",
+        inline: "center"
+      });
+    }
+  }
+  const properties$2 = [
+    [
+      "x",
+      [
+        "left",
+        "right"
+      ],
+      getScrollXOffset
+    ],
+    [
+      "y",
+      [
+        "top",
+        "bottom"
+      ],
+      getScrollYOffset
+    ]
+  ];
+  class Rect {
+    constructor(rect, element2) {
+      this.rect = void 0;
+      this.width = void 0;
+      this.height = void 0;
+      this.top = void 0;
+      this.bottom = void 0;
+      this.right = void 0;
+      this.left = void 0;
+      const scrollableAncestors = getScrollableAncestors(element2);
+      const scrollOffsets = getScrollOffsets(scrollableAncestors);
+      this.rect = {
+        ...rect
+      };
+      this.width = rect.width;
+      this.height = rect.height;
+      for (const [axis, keys2, getScrollOffset] of properties$2) {
+        for (const key2 of keys2) {
+          Object.defineProperty(this, key2, {
+            get: () => {
+              const currentOffsets = getScrollOffset(scrollableAncestors);
+              const scrollOffsetsDeltla = scrollOffsets[axis] - currentOffsets;
+              return this.rect[key2] + scrollOffsetsDeltla;
+            },
+            enumerable: true
+          });
+        }
+      }
+      Object.defineProperty(this, "rect", {
+        enumerable: false
+      });
+    }
+  }
+  class Listeners {
+    constructor(target) {
+      this.target = void 0;
+      this.listeners = [];
+      this.removeAll = () => {
+        this.listeners.forEach((listener) => {
+          var _this$target;
+          return (_this$target = this.target) == null ? void 0 : _this$target.removeEventListener(...listener);
+        });
+      };
+      this.target = target;
+    }
+    add(eventName, handler2, options) {
+      var _this$target2;
+      (_this$target2 = this.target) == null ? void 0 : _this$target2.addEventListener(eventName, handler2, options);
+      this.listeners.push([
+        eventName,
+        handler2,
+        options
+      ]);
+    }
+  }
+  function getEventListenerTarget(target) {
+    const { EventTarget } = getWindow(target);
+    return target instanceof EventTarget ? target : getOwnerDocument(target);
+  }
+  function hasExceededDistance(delta, measurement) {
+    const dx = Math.abs(delta.x);
+    const dy = Math.abs(delta.y);
+    if (typeof measurement === "number") {
+      return Math.sqrt(dx ** 2 + dy ** 2) > measurement;
+    }
+    if ("x" in measurement && "y" in measurement) {
+      return dx > measurement.x && dy > measurement.y;
+    }
+    if ("x" in measurement) {
+      return dx > measurement.x;
+    }
+    if ("y" in measurement) {
+      return dy > measurement.y;
+    }
+    return false;
+  }
+  var EventName;
+  (function(EventName2) {
+    EventName2["Click"] = "click";
+    EventName2["DragStart"] = "dragstart";
+    EventName2["Keydown"] = "keydown";
+    EventName2["ContextMenu"] = "contextmenu";
+    EventName2["Resize"] = "resize";
+    EventName2["SelectionChange"] = "selectionchange";
+    EventName2["VisibilityChange"] = "visibilitychange";
+  })(EventName || (EventName = {}));
+  function preventDefault(event) {
+    event.preventDefault();
+  }
+  function stopPropagation$1(event) {
+    event.stopPropagation();
+  }
+  var KeyboardCode;
+  (function(KeyboardCode2) {
+    KeyboardCode2["Space"] = "Space";
+    KeyboardCode2["Down"] = "ArrowDown";
+    KeyboardCode2["Right"] = "ArrowRight";
+    KeyboardCode2["Left"] = "ArrowLeft";
+    KeyboardCode2["Up"] = "ArrowUp";
+    KeyboardCode2["Esc"] = "Escape";
+    KeyboardCode2["Enter"] = "Enter";
+    KeyboardCode2["Tab"] = "Tab";
+  })(KeyboardCode || (KeyboardCode = {}));
+  const defaultKeyboardCodes = {
+    start: [
+      KeyboardCode.Space,
+      KeyboardCode.Enter
+    ],
+    cancel: [
+      KeyboardCode.Esc
+    ],
+    end: [
+      KeyboardCode.Space,
+      KeyboardCode.Enter,
+      KeyboardCode.Tab
+    ]
+  };
+  const defaultKeyboardCoordinateGetter = (event, _ref) => {
+    let { currentCoordinates } = _ref;
+    switch (event.code) {
+      case KeyboardCode.Right:
+        return {
+          ...currentCoordinates,
+          x: currentCoordinates.x + 25
+        };
+      case KeyboardCode.Left:
+        return {
+          ...currentCoordinates,
+          x: currentCoordinates.x - 25
+        };
+      case KeyboardCode.Down:
+        return {
+          ...currentCoordinates,
+          y: currentCoordinates.y + 25
+        };
+      case KeyboardCode.Up:
+        return {
+          ...currentCoordinates,
+          y: currentCoordinates.y - 25
+        };
+    }
+    return void 0;
+  };
+  class KeyboardSensor {
+    constructor(props) {
+      this.props = void 0;
+      this.autoScrollEnabled = false;
+      this.referenceCoordinates = void 0;
+      this.listeners = void 0;
+      this.windowListeners = void 0;
+      this.props = props;
+      const { event: { target } } = props;
+      this.props = props;
+      this.listeners = new Listeners(getOwnerDocument(target));
+      this.windowListeners = new Listeners(getWindow(target));
+      this.handleKeyDown = this.handleKeyDown.bind(this);
+      this.handleCancel = this.handleCancel.bind(this);
+      this.attach();
+    }
+    attach() {
+      this.handleStart();
+      this.windowListeners.add(EventName.Resize, this.handleCancel);
+      this.windowListeners.add(EventName.VisibilityChange, this.handleCancel);
+      setTimeout(() => this.listeners.add(EventName.Keydown, this.handleKeyDown));
+    }
+    handleStart() {
+      const { activeNode, onStart } = this.props;
+      const node2 = activeNode.node.current;
+      if (node2) {
+        scrollIntoViewIfNeeded(node2);
+      }
+      onStart(defaultCoordinates);
+    }
+    handleKeyDown(event) {
+      if (isKeyboardEvent(event)) {
+        const { active: active2, context, options } = this.props;
+        const { keyboardCodes = defaultKeyboardCodes, coordinateGetter = defaultKeyboardCoordinateGetter, scrollBehavior = "smooth" } = options;
+        const { code: code2 } = event;
+        if (keyboardCodes.end.includes(code2)) {
+          this.handleEnd(event);
+          return;
+        }
+        if (keyboardCodes.cancel.includes(code2)) {
+          this.handleCancel(event);
+          return;
+        }
+        const { collisionRect } = context.current;
+        const currentCoordinates = collisionRect ? {
+          x: collisionRect.left,
+          y: collisionRect.top
+        } : defaultCoordinates;
+        if (!this.referenceCoordinates) {
+          this.referenceCoordinates = currentCoordinates;
+        }
+        const newCoordinates = coordinateGetter(event, {
+          active: active2,
+          context: context.current,
+          currentCoordinates
+        });
+        if (newCoordinates) {
+          const coordinatesDelta = subtract$3(newCoordinates, currentCoordinates);
+          const scrollDelta = {
+            x: 0,
+            y: 0
+          };
+          const { scrollableAncestors } = context.current;
+          for (const scrollContainer of scrollableAncestors) {
+            const direction2 = event.code;
+            const { isTop, isRight, isLeft, isBottom, maxScroll, minScroll } = getScrollPosition(scrollContainer);
+            const scrollElementRect = getScrollElementRect(scrollContainer);
+            const clampedCoordinates = {
+              x: Math.min(direction2 === KeyboardCode.Right ? scrollElementRect.right - scrollElementRect.width / 2 : scrollElementRect.right, Math.max(direction2 === KeyboardCode.Right ? scrollElementRect.left : scrollElementRect.left + scrollElementRect.width / 2, newCoordinates.x)),
+              y: Math.min(direction2 === KeyboardCode.Down ? scrollElementRect.bottom - scrollElementRect.height / 2 : scrollElementRect.bottom, Math.max(direction2 === KeyboardCode.Down ? scrollElementRect.top : scrollElementRect.top + scrollElementRect.height / 2, newCoordinates.y))
+            };
+            const canScrollX = direction2 === KeyboardCode.Right && !isRight || direction2 === KeyboardCode.Left && !isLeft;
+            const canScrollY = direction2 === KeyboardCode.Down && !isBottom || direction2 === KeyboardCode.Up && !isTop;
+            if (canScrollX && clampedCoordinates.x !== newCoordinates.x) {
+              const newScrollCoordinates = scrollContainer.scrollLeft + coordinatesDelta.x;
+              const canScrollToNewCoordinates = direction2 === KeyboardCode.Right && newScrollCoordinates <= maxScroll.x || direction2 === KeyboardCode.Left && newScrollCoordinates >= minScroll.x;
+              if (canScrollToNewCoordinates && !coordinatesDelta.y) {
+                scrollContainer.scrollTo({
+                  left: newScrollCoordinates,
+                  behavior: scrollBehavior
+                });
+                return;
+              }
+              if (canScrollToNewCoordinates) {
+                scrollDelta.x = scrollContainer.scrollLeft - newScrollCoordinates;
+              } else {
+                scrollDelta.x = direction2 === KeyboardCode.Right ? scrollContainer.scrollLeft - maxScroll.x : scrollContainer.scrollLeft - minScroll.x;
+              }
+              if (scrollDelta.x) {
+                scrollContainer.scrollBy({
+                  left: -scrollDelta.x,
+                  behavior: scrollBehavior
+                });
+              }
+              break;
+            } else if (canScrollY && clampedCoordinates.y !== newCoordinates.y) {
+              const newScrollCoordinates = scrollContainer.scrollTop + coordinatesDelta.y;
+              const canScrollToNewCoordinates = direction2 === KeyboardCode.Down && newScrollCoordinates <= maxScroll.y || direction2 === KeyboardCode.Up && newScrollCoordinates >= minScroll.y;
+              if (canScrollToNewCoordinates && !coordinatesDelta.x) {
+                scrollContainer.scrollTo({
+                  top: newScrollCoordinates,
+                  behavior: scrollBehavior
+                });
+                return;
+              }
+              if (canScrollToNewCoordinates) {
+                scrollDelta.y = scrollContainer.scrollTop - newScrollCoordinates;
+              } else {
+                scrollDelta.y = direction2 === KeyboardCode.Down ? scrollContainer.scrollTop - maxScroll.y : scrollContainer.scrollTop - minScroll.y;
+              }
+              if (scrollDelta.y) {
+                scrollContainer.scrollBy({
+                  top: -scrollDelta.y,
+                  behavior: scrollBehavior
+                });
+              }
+              break;
+            }
+          }
+          this.handleMove(event, add$7(subtract$3(newCoordinates, this.referenceCoordinates), scrollDelta));
+        }
+      }
+    }
+    handleMove(event, coordinates) {
+      const { onMove } = this.props;
+      event.preventDefault();
+      onMove(coordinates);
+    }
+    handleEnd(event) {
+      const { onEnd } = this.props;
+      event.preventDefault();
+      this.detach();
+      onEnd();
+    }
+    handleCancel(event) {
+      const { onCancel } = this.props;
+      event.preventDefault();
+      this.detach();
+      onCancel();
+    }
+    detach() {
+      this.listeners.removeAll();
+      this.windowListeners.removeAll();
+    }
+  }
+  KeyboardSensor.activators = [
+    {
+      eventName: "onKeyDown",
+      handler: (event, _ref, _ref2) => {
+        let { keyboardCodes = defaultKeyboardCodes, onActivation } = _ref;
+        let { active: active2 } = _ref2;
+        const { code: code2 } = event.nativeEvent;
+        if (keyboardCodes.start.includes(code2)) {
+          const activator = active2.activatorNode.current;
+          if (activator && event.target !== activator) {
+            return false;
+          }
+          event.preventDefault();
+          onActivation == null ? void 0 : onActivation({
+            event: event.nativeEvent
+          });
+          return true;
+        }
+        return false;
+      }
+    }
+  ];
+  function isDistanceConstraint(constraint) {
+    return Boolean(constraint && "distance" in constraint);
+  }
+  function isDelayConstraint(constraint) {
+    return Boolean(constraint && "delay" in constraint);
+  }
+  class AbstractPointerSensor {
+    constructor(props, events2, listenerTarget) {
+      var _getEventCoordinates;
+      if (listenerTarget === void 0) {
+        listenerTarget = getEventListenerTarget(props.event.target);
+      }
+      this.props = void 0;
+      this.events = void 0;
+      this.autoScrollEnabled = true;
+      this.document = void 0;
+      this.activated = false;
+      this.initialCoordinates = void 0;
+      this.timeoutId = null;
+      this.listeners = void 0;
+      this.documentListeners = void 0;
+      this.windowListeners = void 0;
+      this.props = props;
+      this.events = events2;
+      const { event } = props;
+      const { target } = event;
+      this.props = props;
+      this.events = events2;
+      this.document = getOwnerDocument(target);
+      this.documentListeners = new Listeners(this.document);
+      this.listeners = new Listeners(listenerTarget);
+      this.windowListeners = new Listeners(getWindow(target));
+      this.initialCoordinates = (_getEventCoordinates = getEventCoordinates(event)) != null ? _getEventCoordinates : defaultCoordinates;
+      this.handleStart = this.handleStart.bind(this);
+      this.handleMove = this.handleMove.bind(this);
+      this.handleEnd = this.handleEnd.bind(this);
+      this.handleCancel = this.handleCancel.bind(this);
+      this.handleKeydown = this.handleKeydown.bind(this);
+      this.removeTextSelection = this.removeTextSelection.bind(this);
+      this.attach();
+    }
+    attach() {
+      const { events: events2, props: { options: { activationConstraint, bypassActivationConstraint } } } = this;
+      this.listeners.add(events2.move.name, this.handleMove, {
+        passive: false
+      });
+      this.listeners.add(events2.end.name, this.handleEnd);
+      if (events2.cancel) {
+        this.listeners.add(events2.cancel.name, this.handleCancel);
+      }
+      this.windowListeners.add(EventName.Resize, this.handleCancel);
+      this.windowListeners.add(EventName.DragStart, preventDefault);
+      this.windowListeners.add(EventName.VisibilityChange, this.handleCancel);
+      this.windowListeners.add(EventName.ContextMenu, preventDefault);
+      this.documentListeners.add(EventName.Keydown, this.handleKeydown);
+      if (activationConstraint) {
+        if (bypassActivationConstraint != null && bypassActivationConstraint({
+          event: this.props.event,
+          activeNode: this.props.activeNode,
+          options: this.props.options
+        })) {
+          return this.handleStart();
+        }
+        if (isDelayConstraint(activationConstraint)) {
+          this.timeoutId = setTimeout(this.handleStart, activationConstraint.delay);
+          this.handlePending(activationConstraint);
+          return;
+        }
+        if (isDistanceConstraint(activationConstraint)) {
+          this.handlePending(activationConstraint);
+          return;
+        }
+      }
+      this.handleStart();
+    }
+    detach() {
+      this.listeners.removeAll();
+      this.windowListeners.removeAll();
+      setTimeout(this.documentListeners.removeAll, 50);
+      if (this.timeoutId !== null) {
+        clearTimeout(this.timeoutId);
+        this.timeoutId = null;
+      }
+    }
+    handlePending(constraint, offset) {
+      const { active: active2, onPending } = this.props;
+      onPending(active2, constraint, this.initialCoordinates, offset);
+    }
+    handleStart() {
+      const { initialCoordinates } = this;
+      const { onStart } = this.props;
+      if (initialCoordinates) {
+        this.activated = true;
+        this.documentListeners.add(EventName.Click, stopPropagation$1, {
+          capture: true
+        });
+        this.removeTextSelection();
+        this.documentListeners.add(EventName.SelectionChange, this.removeTextSelection);
+        onStart(initialCoordinates);
+      }
+    }
+    handleMove(event) {
+      var _getEventCoordinates2;
+      const { activated, initialCoordinates, props } = this;
+      const { onMove, options: { activationConstraint } } = props;
+      if (!initialCoordinates) {
+        return;
+      }
+      const coordinates = (_getEventCoordinates2 = getEventCoordinates(event)) != null ? _getEventCoordinates2 : defaultCoordinates;
+      const delta = subtract$3(initialCoordinates, coordinates);
+      if (!activated && activationConstraint) {
+        if (isDistanceConstraint(activationConstraint)) {
+          if (activationConstraint.tolerance != null && hasExceededDistance(delta, activationConstraint.tolerance)) {
+            return this.handleCancel();
+          }
+          if (hasExceededDistance(delta, activationConstraint.distance)) {
+            return this.handleStart();
+          }
+        }
+        if (isDelayConstraint(activationConstraint)) {
+          if (hasExceededDistance(delta, activationConstraint.tolerance)) {
+            return this.handleCancel();
+          }
+        }
+        this.handlePending(activationConstraint, delta);
+        return;
+      }
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+      onMove(coordinates);
+    }
+    handleEnd() {
+      const { onAbort, onEnd } = this.props;
+      this.detach();
+      if (!this.activated) {
+        onAbort(this.props.active);
+      }
+      onEnd();
+    }
+    handleCancel() {
+      const { onAbort, onCancel } = this.props;
+      this.detach();
+      if (!this.activated) {
+        onAbort(this.props.active);
+      }
+      onCancel();
+    }
+    handleKeydown(event) {
+      if (event.code === KeyboardCode.Esc) {
+        this.handleCancel();
+      }
+    }
+    removeTextSelection() {
+      var _this$document$getSel;
+      (_this$document$getSel = this.document.getSelection()) == null ? void 0 : _this$document$getSel.removeAllRanges();
+    }
+  }
+  const events = {
+    cancel: {
+      name: "pointercancel"
+    },
+    move: {
+      name: "pointermove"
+    },
+    end: {
+      name: "pointerup"
+    }
+  };
+  class PointerSensor extends AbstractPointerSensor {
+    constructor(props) {
+      const { event } = props;
+      const listenerTarget = getOwnerDocument(event.target);
+      super(props, events, listenerTarget);
+    }
+  }
+  PointerSensor.activators = [
+    {
+      eventName: "onPointerDown",
+      handler: (_ref, _ref2) => {
+        let { nativeEvent: event } = _ref;
+        let { onActivation } = _ref2;
+        if (!event.isPrimary || event.button !== 0) {
+          return false;
+        }
+        onActivation == null ? void 0 : onActivation({
+          event
+        });
+        return true;
+      }
+    }
+  ];
+  const events$1 = {
+    move: {
+      name: "mousemove"
+    },
+    end: {
+      name: "mouseup"
+    }
+  };
+  var MouseButton;
+  (function(MouseButton2) {
+    MouseButton2[MouseButton2["RightClick"] = 2] = "RightClick";
+  })(MouseButton || (MouseButton = {}));
+  class MouseSensor extends AbstractPointerSensor {
+    constructor(props) {
+      super(props, events$1, getOwnerDocument(props.event.target));
+    }
+  }
+  MouseSensor.activators = [
+    {
+      eventName: "onMouseDown",
+      handler: (_ref, _ref2) => {
+        let { nativeEvent: event } = _ref;
+        let { onActivation } = _ref2;
+        if (event.button === MouseButton.RightClick) {
+          return false;
+        }
+        onActivation == null ? void 0 : onActivation({
+          event
+        });
+        return true;
+      }
+    }
+  ];
+  const events$2 = {
+    cancel: {
+      name: "touchcancel"
+    },
+    move: {
+      name: "touchmove"
+    },
+    end: {
+      name: "touchend"
+    }
+  };
+  class TouchSensor extends AbstractPointerSensor {
+    constructor(props) {
+      super(props, events$2);
+    }
+    static setup() {
+      window.addEventListener(events$2.move.name, noop2, {
+        capture: false,
+        passive: false
+      });
+      return function teardown() {
+        window.removeEventListener(events$2.move.name, noop2);
+      };
+      function noop2() {
+      }
+    }
+  }
+  TouchSensor.activators = [
+    {
+      eventName: "onTouchStart",
+      handler: (_ref, _ref2) => {
+        let { nativeEvent: event } = _ref;
+        let { onActivation } = _ref2;
+        const { touches } = event;
+        if (touches.length > 1) {
+          return false;
+        }
+        onActivation == null ? void 0 : onActivation({
+          event
+        });
+        return true;
+      }
+    }
+  ];
+  var AutoScrollActivator;
+  (function(AutoScrollActivator2) {
+    AutoScrollActivator2[AutoScrollActivator2["Pointer"] = 0] = "Pointer";
+    AutoScrollActivator2[AutoScrollActivator2["DraggableRect"] = 1] = "DraggableRect";
+  })(AutoScrollActivator || (AutoScrollActivator = {}));
+  var TraversalOrder;
+  (function(TraversalOrder2) {
+    TraversalOrder2[TraversalOrder2["TreeOrder"] = 0] = "TreeOrder";
+    TraversalOrder2[TraversalOrder2["ReversedTreeOrder"] = 1] = "ReversedTreeOrder";
+  })(TraversalOrder || (TraversalOrder = {}));
+  function useAutoScroller(_ref) {
+    let { acceleration, activator = AutoScrollActivator.Pointer, canScroll, draggingRect, enabled: enabled2, interval = 5, order: order2 = TraversalOrder.TreeOrder, pointerCoordinates, scrollableAncestors, scrollableAncestorRects, delta, threshold } = _ref;
+    const scrollIntent = useScrollIntent({
+      delta,
+      disabled: !enabled2
+    });
+    const [setAutoScrollInterval, clearAutoScrollInterval] = useInterval();
+    const scrollSpeed = reactExports.useRef({
+      x: 0,
+      y: 0
+    });
+    const scrollDirection = reactExports.useRef({
+      x: 0,
+      y: 0
+    });
+    const rect = reactExports.useMemo(() => {
+      switch (activator) {
+        case AutoScrollActivator.Pointer:
+          return pointerCoordinates ? {
+            top: pointerCoordinates.y,
+            bottom: pointerCoordinates.y,
+            left: pointerCoordinates.x,
+            right: pointerCoordinates.x
+          } : null;
+        case AutoScrollActivator.DraggableRect:
+          return draggingRect;
+      }
+    }, [
+      activator,
+      draggingRect,
+      pointerCoordinates
+    ]);
+    const scrollContainerRef = reactExports.useRef(null);
+    const autoScroll = reactExports.useCallback(() => {
+      const scrollContainer = scrollContainerRef.current;
+      if (!scrollContainer) {
+        return;
+      }
+      const scrollLeft = scrollSpeed.current.x * scrollDirection.current.x;
+      const scrollTop = scrollSpeed.current.y * scrollDirection.current.y;
+      scrollContainer.scrollBy(scrollLeft, scrollTop);
+    }, []);
+    const sortedScrollableAncestors = reactExports.useMemo(() => order2 === TraversalOrder.TreeOrder ? [
+      ...scrollableAncestors
+    ].reverse() : scrollableAncestors, [
+      order2,
+      scrollableAncestors
+    ]);
+    reactExports.useEffect(() => {
+      if (!enabled2 || !scrollableAncestors.length || !rect) {
+        clearAutoScrollInterval();
+        return;
+      }
+      for (const scrollContainer of sortedScrollableAncestors) {
+        if ((canScroll == null ? void 0 : canScroll(scrollContainer)) === false) {
+          continue;
+        }
+        const index2 = scrollableAncestors.indexOf(scrollContainer);
+        const scrollContainerRect = scrollableAncestorRects[index2];
+        if (!scrollContainerRect) {
+          continue;
+        }
+        const { direction: direction2, speed } = getScrollDirectionAndSpeed(scrollContainer, scrollContainerRect, rect, acceleration, threshold);
+        for (const axis of [
+          "x",
+          "y"
+        ]) {
+          if (!scrollIntent[axis][direction2[axis]]) {
+            speed[axis] = 0;
+            direction2[axis] = 0;
+          }
+        }
+        if (speed.x > 0 || speed.y > 0) {
+          clearAutoScrollInterval();
+          scrollContainerRef.current = scrollContainer;
+          setAutoScrollInterval(autoScroll, interval);
+          scrollSpeed.current = speed;
+          scrollDirection.current = direction2;
+          return;
+        }
+      }
+      scrollSpeed.current = {
+        x: 0,
+        y: 0
+      };
+      scrollDirection.current = {
+        x: 0,
+        y: 0
+      };
+      clearAutoScrollInterval();
+    }, [
+      acceleration,
+      autoScroll,
+      canScroll,
+      clearAutoScrollInterval,
+      enabled2,
+      interval,
+      JSON.stringify(rect),
+      JSON.stringify(scrollIntent),
+      setAutoScrollInterval,
+      scrollableAncestors,
+      sortedScrollableAncestors,
+      scrollableAncestorRects,
+      JSON.stringify(threshold)
+    ]);
+  }
+  const defaultScrollIntent = {
+    x: {
+      [Direction.Backward]: false,
+      [Direction.Forward]: false
+    },
+    y: {
+      [Direction.Backward]: false,
+      [Direction.Forward]: false
+    }
+  };
+  function useScrollIntent(_ref2) {
+    let { delta, disabled: disabled2 } = _ref2;
+    const previousDelta = usePrevious(delta);
+    return useLazyMemo((previousIntent) => {
+      if (disabled2 || !previousDelta || !previousIntent) {
+        return defaultScrollIntent;
+      }
+      const direction2 = {
+        x: Math.sign(delta.x - previousDelta.x),
+        y: Math.sign(delta.y - previousDelta.y)
+      };
+      return {
+        x: {
+          [Direction.Backward]: previousIntent.x[Direction.Backward] || direction2.x === -1,
+          [Direction.Forward]: previousIntent.x[Direction.Forward] || direction2.x === 1
+        },
+        y: {
+          [Direction.Backward]: previousIntent.y[Direction.Backward] || direction2.y === -1,
+          [Direction.Forward]: previousIntent.y[Direction.Forward] || direction2.y === 1
+        }
+      };
+    }, [
+      disabled2,
+      delta,
+      previousDelta
+    ]);
+  }
+  function useCachedNode(draggableNodes, id2) {
+    const draggableNode = id2 != null ? draggableNodes.get(id2) : void 0;
+    const node2 = draggableNode ? draggableNode.node.current : null;
+    return useLazyMemo((cachedNode) => {
+      var _ref;
+      if (id2 == null) {
+        return null;
+      }
+      return (_ref = node2 != null ? node2 : cachedNode) != null ? _ref : null;
+    }, [
+      node2,
+      id2
+    ]);
+  }
+  function useCombineActivators(sensors, getSyntheticHandler) {
+    return reactExports.useMemo(() => sensors.reduce((accumulator, sensor) => {
+      const { sensor: Sensor } = sensor;
+      const sensorActivators = Sensor.activators.map((activator) => ({
+        eventName: activator.eventName,
+        handler: getSyntheticHandler(activator.handler, sensor)
+      }));
+      return [
+        ...accumulator,
+        ...sensorActivators
+      ];
+    }, []), [
+      sensors,
+      getSyntheticHandler
+    ]);
+  }
+  var MeasuringStrategy;
+  (function(MeasuringStrategy2) {
+    MeasuringStrategy2[MeasuringStrategy2["Always"] = 0] = "Always";
+    MeasuringStrategy2[MeasuringStrategy2["BeforeDragging"] = 1] = "BeforeDragging";
+    MeasuringStrategy2[MeasuringStrategy2["WhileDragging"] = 2] = "WhileDragging";
+  })(MeasuringStrategy || (MeasuringStrategy = {}));
+  var MeasuringFrequency;
+  (function(MeasuringFrequency2) {
+    MeasuringFrequency2["Optimized"] = "optimized";
+  })(MeasuringFrequency || (MeasuringFrequency = {}));
+  const defaultValue = /* @__PURE__ */ new Map();
+  function useDroppableMeasuring(containers, _ref) {
+    let { dragging: dragging2, dependencies, config: config2 } = _ref;
+    const [queue2, setQueue] = reactExports.useState(null);
+    const { frequency, measure, strategy } = config2;
+    const containersRef = reactExports.useRef(containers);
+    const disabled2 = isDisabled();
+    const disabledRef = useLatestValue(disabled2);
+    const measureDroppableContainers = reactExports.useCallback(function(ids2) {
+      if (ids2 === void 0) {
+        ids2 = [];
+      }
+      if (disabledRef.current) {
+        return;
+      }
+      setQueue((value) => {
+        if (value === null) {
+          return ids2;
+        }
+        return value.concat(ids2.filter((id2) => !value.includes(id2)));
+      });
+    }, [
+      disabledRef
+    ]);
+    const timeoutId = reactExports.useRef(null);
+    const droppableRects = useLazyMemo((previousValue) => {
+      if (disabled2 && !dragging2) {
+        return defaultValue;
+      }
+      if (!previousValue || previousValue === defaultValue || containersRef.current !== containers || queue2 != null) {
+        const map2 = /* @__PURE__ */ new Map();
+        for (let container2 of containers) {
+          if (!container2) {
+            continue;
+          }
+          if (queue2 && queue2.length > 0 && !queue2.includes(container2.id) && container2.rect.current) {
+            map2.set(container2.id, container2.rect.current);
+            continue;
+          }
+          const node2 = container2.node.current;
+          const rect = node2 ? new Rect(measure(node2), node2) : null;
+          container2.rect.current = rect;
+          if (rect) {
+            map2.set(container2.id, rect);
+          }
+        }
+        return map2;
+      }
+      return previousValue;
+    }, [
+      containers,
+      queue2,
+      dragging2,
+      disabled2,
+      measure
+    ]);
+    reactExports.useEffect(() => {
+      containersRef.current = containers;
+    }, [
+      containers
+    ]);
+    reactExports.useEffect(() => {
+      if (disabled2) {
+        return;
+      }
+      measureDroppableContainers();
+    }, [
+      dragging2,
+      disabled2
+    ]);
+    reactExports.useEffect(() => {
+      if (queue2 && queue2.length > 0) {
+        setQueue(null);
+      }
+    }, [
+      JSON.stringify(queue2)
+    ]);
+    reactExports.useEffect(() => {
+      if (disabled2 || typeof frequency !== "number" || timeoutId.current !== null) {
+        return;
+      }
+      timeoutId.current = setTimeout(() => {
+        measureDroppableContainers();
+        timeoutId.current = null;
+      }, frequency);
+    }, [
+      frequency,
+      disabled2,
+      measureDroppableContainers,
+      ...dependencies
+    ]);
+    return {
+      droppableRects,
+      measureDroppableContainers,
+      measuringScheduled: queue2 != null
+    };
+    function isDisabled() {
+      switch (strategy) {
+        case MeasuringStrategy.Always:
+          return false;
+        case MeasuringStrategy.BeforeDragging:
+          return dragging2;
+        default:
+          return !dragging2;
+      }
+    }
+  }
+  function useInitialValue(value, computeFn) {
+    return useLazyMemo((previousValue) => {
+      if (!value) {
+        return null;
+      }
+      if (previousValue) {
+        return previousValue;
+      }
+      return typeof computeFn === "function" ? computeFn(value) : value;
+    }, [
+      computeFn,
+      value
+    ]);
+  }
+  function useInitialRect(node2, measure) {
+    return useInitialValue(node2, measure);
+  }
+  function useMutationObserver(_ref) {
+    let { callback, disabled: disabled2 } = _ref;
+    const handleMutations = useEvent(callback);
+    const mutationObserver = reactExports.useMemo(() => {
+      if (disabled2 || typeof window === "undefined" || typeof window.MutationObserver === "undefined") {
+        return void 0;
+      }
+      const { MutationObserver: MutationObserver2 } = window;
+      return new MutationObserver2(handleMutations);
+    }, [
+      handleMutations,
+      disabled2
+    ]);
+    reactExports.useEffect(() => {
+      return () => mutationObserver == null ? void 0 : mutationObserver.disconnect();
+    }, [
+      mutationObserver
+    ]);
+    return mutationObserver;
+  }
+  function useResizeObserver(_ref) {
+    let { callback, disabled: disabled2 } = _ref;
+    const handleResize = useEvent(callback);
+    const resizeObserver = reactExports.useMemo(() => {
+      if (disabled2 || typeof window === "undefined" || typeof window.ResizeObserver === "undefined") {
+        return void 0;
+      }
+      const { ResizeObserver: ResizeObserver2 } = window;
+      return new ResizeObserver2(handleResize);
+    }, [
+      disabled2
+    ]);
+    reactExports.useEffect(() => {
+      return () => resizeObserver == null ? void 0 : resizeObserver.disconnect();
+    }, [
+      resizeObserver
+    ]);
+    return resizeObserver;
+  }
+  function defaultMeasure(element2) {
+    return new Rect(getClientRect(element2), element2);
+  }
+  function useRect(element2, measure, fallbackRect) {
+    if (measure === void 0) {
+      measure = defaultMeasure;
+    }
+    const [rect, setRect] = reactExports.useState(null);
+    function measureRect() {
+      setRect((currentRect) => {
+        if (!element2) {
+          return null;
+        }
+        if (element2.isConnected === false) {
+          var _ref;
+          return (_ref = currentRect != null ? currentRect : fallbackRect) != null ? _ref : null;
+        }
+        const newRect = measure(element2);
+        if (JSON.stringify(currentRect) === JSON.stringify(newRect)) {
+          return currentRect;
+        }
+        return newRect;
+      });
+    }
+    const mutationObserver = useMutationObserver({
+      callback(records) {
+        if (!element2) {
+          return;
+        }
+        for (const record of records) {
+          const { type, target } = record;
+          if (type === "childList" && target instanceof HTMLElement && target.contains(element2)) {
+            measureRect();
+            break;
+          }
+        }
+      }
+    });
+    const resizeObserver = useResizeObserver({
+      callback: measureRect
+    });
+    useIsomorphicLayoutEffect$1(() => {
+      measureRect();
+      if (element2) {
+        resizeObserver == null ? void 0 : resizeObserver.observe(element2);
+        mutationObserver == null ? void 0 : mutationObserver.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      } else {
+        resizeObserver == null ? void 0 : resizeObserver.disconnect();
+        mutationObserver == null ? void 0 : mutationObserver.disconnect();
+      }
+    }, [
+      element2
+    ]);
+    return rect;
+  }
+  function useRectDelta(rect) {
+    const initialRect = useInitialValue(rect);
+    return getRectDelta(rect, initialRect);
+  }
+  const defaultValue$1 = [];
+  function useScrollableAncestors(node2) {
+    const previousNode = reactExports.useRef(node2);
+    const ancestors = useLazyMemo((previousValue) => {
+      if (!node2) {
+        return defaultValue$1;
+      }
+      if (previousValue && previousValue !== defaultValue$1 && node2 && previousNode.current && node2.parentNode === previousNode.current.parentNode) {
+        return previousValue;
+      }
+      return getScrollableAncestors(node2);
+    }, [
+      node2
+    ]);
+    reactExports.useEffect(() => {
+      previousNode.current = node2;
+    }, [
+      node2
+    ]);
+    return ancestors;
+  }
+  function useScrollOffsets(elements) {
+    const [scrollCoordinates, setScrollCoordinates] = reactExports.useState(null);
+    const prevElements = reactExports.useRef(elements);
+    const handleScroll = reactExports.useCallback((event) => {
+      const scrollingElement = getScrollableElement(event.target);
+      if (!scrollingElement) {
+        return;
+      }
+      setScrollCoordinates((scrollCoordinates2) => {
+        if (!scrollCoordinates2) {
+          return null;
+        }
+        scrollCoordinates2.set(scrollingElement, getScrollCoordinates(scrollingElement));
+        return new Map(scrollCoordinates2);
+      });
+    }, []);
+    reactExports.useEffect(() => {
+      const previousElements = prevElements.current;
+      if (elements !== previousElements) {
+        cleanup(previousElements);
+        const entries = elements.map((element2) => {
+          const scrollableElement = getScrollableElement(element2);
+          if (scrollableElement) {
+            scrollableElement.addEventListener("scroll", handleScroll, {
+              passive: true
+            });
+            return [
+              scrollableElement,
+              getScrollCoordinates(scrollableElement)
+            ];
+          }
+          return null;
+        }).filter((entry) => entry != null);
+        setScrollCoordinates(entries.length ? new Map(entries) : null);
+        prevElements.current = elements;
+      }
+      return () => {
+        cleanup(elements);
+        cleanup(previousElements);
+      };
+      function cleanup(elements2) {
+        elements2.forEach((element2) => {
+          const scrollableElement = getScrollableElement(element2);
+          scrollableElement == null ? void 0 : scrollableElement.removeEventListener("scroll", handleScroll);
+        });
+      }
+    }, [
+      handleScroll,
+      elements
+    ]);
+    return reactExports.useMemo(() => {
+      if (elements.length) {
+        return scrollCoordinates ? Array.from(scrollCoordinates.values()).reduce((acc, coordinates) => add$7(acc, coordinates), defaultCoordinates) : getScrollOffsets(elements);
+      }
+      return defaultCoordinates;
+    }, [
+      elements,
+      scrollCoordinates
+    ]);
+  }
+  function useScrollOffsetsDelta(scrollOffsets, dependencies) {
+    if (dependencies === void 0) {
+      dependencies = [];
+    }
+    const initialScrollOffsets = reactExports.useRef(null);
+    reactExports.useEffect(() => {
+      initialScrollOffsets.current = null;
+    }, dependencies);
+    reactExports.useEffect(() => {
+      const hasScrollOffsets = scrollOffsets !== defaultCoordinates;
+      if (hasScrollOffsets && !initialScrollOffsets.current) {
+        initialScrollOffsets.current = scrollOffsets;
+      }
+      if (!hasScrollOffsets && initialScrollOffsets.current) {
+        initialScrollOffsets.current = null;
+      }
+    }, [
+      scrollOffsets
+    ]);
+    return initialScrollOffsets.current ? subtract$3(scrollOffsets, initialScrollOffsets.current) : defaultCoordinates;
+  }
+  function useSensorSetup(sensors) {
+    reactExports.useEffect(() => {
+      if (!canUseDOM) {
+        return;
+      }
+      const teardownFns = sensors.map((_ref) => {
+        let { sensor } = _ref;
+        return sensor.setup == null ? void 0 : sensor.setup();
+      });
+      return () => {
+        for (const teardown of teardownFns) {
+          teardown == null ? void 0 : teardown();
+        }
+      };
+    }, sensors.map((_ref2) => {
+      let { sensor } = _ref2;
+      return sensor;
+    }));
+  }
+  function useSyntheticListeners(listeners2, id2) {
+    return reactExports.useMemo(() => {
+      return listeners2.reduce((acc, _ref) => {
+        let { eventName, handler: handler2 } = _ref;
+        acc[eventName] = (event) => {
+          handler2(event, id2);
+        };
+        return acc;
+      }, {});
+    }, [
+      listeners2,
+      id2
+    ]);
+  }
+  function useWindowRect(element2) {
+    return reactExports.useMemo(() => element2 ? getWindowClientRect(element2) : null, [
+      element2
+    ]);
+  }
+  const defaultValue$2 = [];
+  function useRects(elements, measure) {
+    if (measure === void 0) {
+      measure = getClientRect;
+    }
+    const [firstElement] = elements;
+    const windowRect = useWindowRect(firstElement ? getWindow(firstElement) : null);
+    const [rects, setRects] = reactExports.useState(defaultValue$2);
+    function measureRects() {
+      setRects(() => {
+        if (!elements.length) {
+          return defaultValue$2;
+        }
+        return elements.map((element2) => isDocumentScrollingElement(element2) ? windowRect : new Rect(measure(element2), element2));
+      });
+    }
+    const resizeObserver = useResizeObserver({
+      callback: measureRects
+    });
+    useIsomorphicLayoutEffect$1(() => {
+      resizeObserver == null ? void 0 : resizeObserver.disconnect();
+      measureRects();
+      elements.forEach((element2) => resizeObserver == null ? void 0 : resizeObserver.observe(element2));
+    }, [
+      elements
+    ]);
+    return rects;
+  }
+  function getMeasurableNode(node2) {
+    if (!node2) {
+      return null;
+    }
+    if (node2.children.length > 1) {
+      return node2;
+    }
+    const firstChild2 = node2.children[0];
+    return isHTMLElement(firstChild2) ? firstChild2 : node2;
+  }
+  function useDragOverlayMeasuring(_ref) {
+    let { measure } = _ref;
+    const [rect, setRect] = reactExports.useState(null);
+    const handleResize = reactExports.useCallback((entries) => {
+      for (const { target } of entries) {
+        if (isHTMLElement(target)) {
+          setRect((rect2) => {
+            const newRect = measure(target);
+            return rect2 ? {
+              ...rect2,
+              width: newRect.width,
+              height: newRect.height
+            } : newRect;
+          });
+          break;
+        }
+      }
+    }, [
+      measure
+    ]);
+    const resizeObserver = useResizeObserver({
+      callback: handleResize
+    });
+    const handleNodeChange = reactExports.useCallback((element2) => {
+      const node2 = getMeasurableNode(element2);
+      resizeObserver == null ? void 0 : resizeObserver.disconnect();
+      if (node2) {
+        resizeObserver == null ? void 0 : resizeObserver.observe(node2);
+      }
+      setRect(node2 ? measure(node2) : null);
+    }, [
+      measure,
+      resizeObserver
+    ]);
+    const [nodeRef, setRef] = useNodeRef(handleNodeChange);
+    return reactExports.useMemo(() => ({
+      nodeRef,
+      rect,
+      setRef
+    }), [
+      rect,
+      nodeRef,
+      setRef
+    ]);
+  }
+  const defaultSensors = [
+    {
+      sensor: PointerSensor,
+      options: {}
+    },
+    {
+      sensor: KeyboardSensor,
+      options: {}
+    }
+  ];
+  const defaultData = {
+    current: {}
+  };
+  const defaultMeasuringConfiguration = {
+    draggable: {
+      measure: getTransformAgnosticClientRect
+    },
+    droppable: {
+      measure: getTransformAgnosticClientRect,
+      strategy: MeasuringStrategy.WhileDragging,
+      frequency: MeasuringFrequency.Optimized
+    },
+    dragOverlay: {
+      measure: getClientRect
+    }
+  };
+  class DroppableContainersMap extends Map {
+    get(id2) {
+      var _super$get;
+      return id2 != null ? (_super$get = super.get(id2)) != null ? _super$get : void 0 : void 0;
+    }
+    toArray() {
+      return Array.from(this.values());
+    }
+    getEnabled() {
+      return this.toArray().filter((_ref) => {
+        let { disabled: disabled2 } = _ref;
+        return !disabled2;
+      });
+    }
+    getNodeFor(id2) {
+      var _this$get$node$curren, _this$get;
+      return (_this$get$node$curren = (_this$get = this.get(id2)) == null ? void 0 : _this$get.node.current) != null ? _this$get$node$curren : void 0;
+    }
+  }
+  const defaultPublicContext = {
+    activatorEvent: null,
+    active: null,
+    activeNode: null,
+    activeNodeRect: null,
+    collisions: null,
+    containerNodeRect: null,
+    draggableNodes: /* @__PURE__ */ new Map(),
+    droppableRects: /* @__PURE__ */ new Map(),
+    droppableContainers: new DroppableContainersMap(),
+    over: null,
+    dragOverlay: {
+      nodeRef: {
+        current: null
+      },
+      rect: null,
+      setRef: noop$4
+    },
+    scrollableAncestors: [],
+    scrollableAncestorRects: [],
+    measuringConfiguration: defaultMeasuringConfiguration,
+    measureDroppableContainers: noop$4,
+    windowRect: null,
+    measuringScheduled: false
+  };
+  const defaultInternalContext = {
+    activatorEvent: null,
+    activators: [],
+    active: null,
+    activeNodeRect: null,
+    ariaDescribedById: {
+      draggable: ""
+    },
+    dispatch: noop$4,
+    draggableNodes: /* @__PURE__ */ new Map(),
+    over: null,
+    measureDroppableContainers: noop$4
+  };
+  const InternalContext = reactExports.createContext(defaultInternalContext);
+  const PublicContext = reactExports.createContext(defaultPublicContext);
+  function getInitialState() {
+    return {
+      draggable: {
+        active: null,
+        initialCoordinates: {
+          x: 0,
+          y: 0
+        },
+        nodes: /* @__PURE__ */ new Map(),
+        translate: {
+          x: 0,
+          y: 0
+        }
+      },
+      droppable: {
+        containers: new DroppableContainersMap()
+      }
+    };
+  }
+  function reducer$1(state, action) {
+    switch (action.type) {
+      case Action.DragStart:
+        return {
+          ...state,
+          draggable: {
+            ...state.draggable,
+            initialCoordinates: action.initialCoordinates,
+            active: action.active
+          }
+        };
+      case Action.DragMove:
+        if (state.draggable.active == null) {
+          return state;
+        }
+        return {
+          ...state,
+          draggable: {
+            ...state.draggable,
+            translate: {
+              x: action.coordinates.x - state.draggable.initialCoordinates.x,
+              y: action.coordinates.y - state.draggable.initialCoordinates.y
+            }
+          }
+        };
+      case Action.DragEnd:
+      case Action.DragCancel:
+        return {
+          ...state,
+          draggable: {
+            ...state.draggable,
+            active: null,
+            initialCoordinates: {
+              x: 0,
+              y: 0
+            },
+            translate: {
+              x: 0,
+              y: 0
+            }
+          }
+        };
+      case Action.RegisterDroppable: {
+        const { element: element2 } = action;
+        const { id: id2 } = element2;
+        const containers = new DroppableContainersMap(state.droppable.containers);
+        containers.set(id2, element2);
+        return {
+          ...state,
+          droppable: {
+            ...state.droppable,
+            containers
+          }
+        };
+      }
+      case Action.SetDroppableDisabled: {
+        const { id: id2, key: key2, disabled: disabled2 } = action;
+        const element2 = state.droppable.containers.get(id2);
+        if (!element2 || key2 !== element2.key) {
+          return state;
+        }
+        const containers = new DroppableContainersMap(state.droppable.containers);
+        containers.set(id2, {
+          ...element2,
+          disabled: disabled2
+        });
+        return {
+          ...state,
+          droppable: {
+            ...state.droppable,
+            containers
+          }
+        };
+      }
+      case Action.UnregisterDroppable: {
+        const { id: id2, key: key2 } = action;
+        const element2 = state.droppable.containers.get(id2);
+        if (!element2 || key2 !== element2.key) {
+          return state;
+        }
+        const containers = new DroppableContainersMap(state.droppable.containers);
+        containers.delete(id2);
+        return {
+          ...state,
+          droppable: {
+            ...state.droppable,
+            containers
+          }
+        };
+      }
+      default: {
+        return state;
+      }
+    }
+  }
+  function RestoreFocus(_ref) {
+    let { disabled: disabled2 } = _ref;
+    const { active: active2, activatorEvent, draggableNodes } = reactExports.useContext(InternalContext);
+    const previousActivatorEvent = usePrevious(activatorEvent);
+    const previousActiveId = usePrevious(active2 == null ? void 0 : active2.id);
+    reactExports.useEffect(() => {
+      if (disabled2) {
+        return;
+      }
+      if (!activatorEvent && previousActivatorEvent && previousActiveId != null) {
+        if (!isKeyboardEvent(previousActivatorEvent)) {
+          return;
+        }
+        if (document.activeElement === previousActivatorEvent.target) {
+          return;
+        }
+        const draggableNode = draggableNodes.get(previousActiveId);
+        if (!draggableNode) {
+          return;
+        }
+        const { activatorNode, node: node2 } = draggableNode;
+        if (!activatorNode.current && !node2.current) {
+          return;
+        }
+        requestAnimationFrame(() => {
+          for (const element2 of [
+            activatorNode.current,
+            node2.current
+          ]) {
+            if (!element2) {
+              continue;
+            }
+            const focusableNode = findFirstFocusableNode(element2);
+            if (focusableNode) {
+              focusableNode.focus();
+              break;
+            }
+          }
+        });
+      }
+    }, [
+      activatorEvent,
+      disabled2,
+      draggableNodes,
+      previousActiveId,
+      previousActivatorEvent
+    ]);
+    return null;
+  }
+  function applyModifiers(modifiers, _ref) {
+    let { transform, ...args } = _ref;
+    return modifiers != null && modifiers.length ? modifiers.reduce((accumulator, modifier) => {
+      return modifier({
+        transform: accumulator,
+        ...args
+      });
+    }, transform) : transform;
+  }
+  function useMeasuringConfiguration(config2) {
+    return reactExports.useMemo(() => ({
+      draggable: {
+        ...defaultMeasuringConfiguration.draggable,
+        ...config2 == null ? void 0 : config2.draggable
+      },
+      droppable: {
+        ...defaultMeasuringConfiguration.droppable,
+        ...config2 == null ? void 0 : config2.droppable
+      },
+      dragOverlay: {
+        ...defaultMeasuringConfiguration.dragOverlay,
+        ...config2 == null ? void 0 : config2.dragOverlay
+      }
+    }), [
+      config2 == null ? void 0 : config2.draggable,
+      config2 == null ? void 0 : config2.droppable,
+      config2 == null ? void 0 : config2.dragOverlay
+    ]);
+  }
+  function useLayoutShiftScrollCompensation(_ref) {
+    let { activeNode, measure, initialRect, config: config2 = true } = _ref;
+    const initialized2 = reactExports.useRef(false);
+    const { x: x2, y: y2 } = typeof config2 === "boolean" ? {
+      x: config2,
+      y: config2
+    } : config2;
+    useIsomorphicLayoutEffect$1(() => {
+      const disabled2 = !x2 && !y2;
+      if (disabled2 || !activeNode) {
+        initialized2.current = false;
+        return;
+      }
+      if (initialized2.current || !initialRect) {
+        return;
+      }
+      const node2 = activeNode == null ? void 0 : activeNode.node.current;
+      if (!node2 || node2.isConnected === false) {
+        return;
+      }
+      const rect = measure(node2);
+      const rectDelta = getRectDelta(rect, initialRect);
+      if (!x2) {
+        rectDelta.x = 0;
+      }
+      if (!y2) {
+        rectDelta.y = 0;
+      }
+      initialized2.current = true;
+      if (Math.abs(rectDelta.x) > 0 || Math.abs(rectDelta.y) > 0) {
+        const firstScrollableAncestor = getFirstScrollableAncestor(node2);
+        if (firstScrollableAncestor) {
+          firstScrollableAncestor.scrollBy({
+            top: rectDelta.y,
+            left: rectDelta.x
+          });
+        }
+      }
+    }, [
+      activeNode,
+      x2,
+      y2,
+      initialRect,
+      measure
+    ]);
+  }
+  const ActiveDraggableContext = reactExports.createContext({
+    ...defaultCoordinates,
+    scaleX: 1,
+    scaleY: 1
+  });
+  var Status;
+  (function(Status2) {
+    Status2[Status2["Uninitialized"] = 0] = "Uninitialized";
+    Status2[Status2["Initializing"] = 1] = "Initializing";
+    Status2[Status2["Initialized"] = 2] = "Initialized";
+  })(Status || (Status = {}));
+  const DndContext = reactExports.memo(function DndContext2(_ref) {
+    var _sensorContext$curren, _dragOverlay$nodeRef$, _dragOverlay$rect, _over$rect;
+    let { id: id2, accessibility: accessibility2, autoScroll = true, children, sensors = defaultSensors, collisionDetection = rectIntersection, measuring, modifiers, ...props } = _ref;
+    const store = reactExports.useReducer(reducer$1, void 0, getInitialState);
+    const [state, dispatch] = store;
+    const [dispatchMonitorEvent, registerMonitorListener] = useDndMonitorProvider();
+    const [status, setStatus] = reactExports.useState(Status.Uninitialized);
+    const isInitialized = status === Status.Initialized;
+    const { draggable: { active: activeId, nodes: draggableNodes, translate: translate2 }, droppable: { containers: droppableContainers } } = state;
+    const node2 = activeId != null ? draggableNodes.get(activeId) : null;
+    const activeRects = reactExports.useRef({
+      initial: null,
+      translated: null
+    });
+    const active2 = reactExports.useMemo(() => {
+      var _node$data;
+      return activeId != null ? {
+        id: activeId,
+        data: (_node$data = node2 == null ? void 0 : node2.data) != null ? _node$data : defaultData,
+        rect: activeRects
+      } : null;
+    }, [
+      activeId,
+      node2
+    ]);
+    const activeRef = reactExports.useRef(null);
+    const [activeSensor, setActiveSensor] = reactExports.useState(null);
+    const [activatorEvent, setActivatorEvent] = reactExports.useState(null);
+    const latestProps = useLatestValue(props, Object.values(props));
+    const draggableDescribedById = useUniqueId("DndDescribedBy", id2);
+    const enabledDroppableContainers = reactExports.useMemo(() => droppableContainers.getEnabled(), [
+      droppableContainers
+    ]);
+    const measuringConfiguration = useMeasuringConfiguration(measuring);
+    const { droppableRects, measureDroppableContainers, measuringScheduled } = useDroppableMeasuring(enabledDroppableContainers, {
+      dragging: isInitialized,
+      dependencies: [
+        translate2.x,
+        translate2.y
+      ],
+      config: measuringConfiguration.droppable
+    });
+    const activeNode = useCachedNode(draggableNodes, activeId);
+    const activationCoordinates = reactExports.useMemo(() => activatorEvent ? getEventCoordinates(activatorEvent) : null, [
+      activatorEvent
+    ]);
+    const autoScrollOptions = getAutoScrollerOptions();
+    const initialActiveNodeRect = useInitialRect(activeNode, measuringConfiguration.draggable.measure);
+    useLayoutShiftScrollCompensation({
+      activeNode: activeId != null ? draggableNodes.get(activeId) : null,
+      config: autoScrollOptions.layoutShiftCompensation,
+      initialRect: initialActiveNodeRect,
+      measure: measuringConfiguration.draggable.measure
+    });
+    const activeNodeRect = useRect(activeNode, measuringConfiguration.draggable.measure, initialActiveNodeRect);
+    const containerNodeRect = useRect(activeNode ? activeNode.parentElement : null);
+    const sensorContext = reactExports.useRef({
+      activatorEvent: null,
+      active: null,
+      activeNode,
+      collisionRect: null,
+      collisions: null,
+      droppableRects,
+      draggableNodes,
+      draggingNode: null,
+      draggingNodeRect: null,
+      droppableContainers,
+      over: null,
+      scrollableAncestors: [],
+      scrollAdjustedTranslate: null
+    });
+    const overNode = droppableContainers.getNodeFor((_sensorContext$curren = sensorContext.current.over) == null ? void 0 : _sensorContext$curren.id);
+    const dragOverlay = useDragOverlayMeasuring({
+      measure: measuringConfiguration.dragOverlay.measure
+    });
+    const draggingNode = (_dragOverlay$nodeRef$ = dragOverlay.nodeRef.current) != null ? _dragOverlay$nodeRef$ : activeNode;
+    const draggingNodeRect = isInitialized ? (_dragOverlay$rect = dragOverlay.rect) != null ? _dragOverlay$rect : activeNodeRect : null;
+    const usesDragOverlay = Boolean(dragOverlay.nodeRef.current && dragOverlay.rect);
+    const nodeRectDelta = useRectDelta(usesDragOverlay ? null : activeNodeRect);
+    const windowRect = useWindowRect(draggingNode ? getWindow(draggingNode) : null);
+    const scrollableAncestors = useScrollableAncestors(isInitialized ? overNode != null ? overNode : activeNode : null);
+    const scrollableAncestorRects = useRects(scrollableAncestors);
+    const modifiedTranslate = applyModifiers(modifiers, {
+      transform: {
+        x: translate2.x - nodeRectDelta.x,
+        y: translate2.y - nodeRectDelta.y,
+        scaleX: 1,
+        scaleY: 1
+      },
+      activatorEvent,
+      active: active2,
+      activeNodeRect,
+      containerNodeRect,
+      draggingNodeRect,
+      over: sensorContext.current.over,
+      overlayNodeRect: dragOverlay.rect,
+      scrollableAncestors,
+      scrollableAncestorRects,
+      windowRect
+    });
+    const pointerCoordinates = activationCoordinates ? add$7(activationCoordinates, translate2) : null;
+    const scrollOffsets = useScrollOffsets(scrollableAncestors);
+    const scrollAdjustment = useScrollOffsetsDelta(scrollOffsets);
+    const activeNodeScrollDelta = useScrollOffsetsDelta(scrollOffsets, [
+      activeNodeRect
+    ]);
+    const scrollAdjustedTranslate = add$7(modifiedTranslate, scrollAdjustment);
+    const collisionRect = draggingNodeRect ? getAdjustedRect(draggingNodeRect, modifiedTranslate) : null;
+    const collisions = active2 && collisionRect ? collisionDetection({
+      active: active2,
+      collisionRect,
+      droppableRects,
+      droppableContainers: enabledDroppableContainers,
+      pointerCoordinates
+    }) : null;
+    const overId = getFirstCollision(collisions, "id");
+    const [over2, setOver] = reactExports.useState(null);
+    const appliedTranslate = usesDragOverlay ? modifiedTranslate : add$7(modifiedTranslate, activeNodeScrollDelta);
+    const transform = adjustScale(appliedTranslate, (_over$rect = over2 == null ? void 0 : over2.rect) != null ? _over$rect : null, activeNodeRect);
+    const activeSensorRef = reactExports.useRef(null);
+    const instantiateSensor = reactExports.useCallback((event, _ref2) => {
+      let { sensor: Sensor, options } = _ref2;
+      if (activeRef.current == null) {
+        return;
+      }
+      const activeNode2 = draggableNodes.get(activeRef.current);
+      if (!activeNode2) {
+        return;
+      }
+      const activatorEvent2 = event.nativeEvent;
+      const sensorInstance = new Sensor({
+        active: activeRef.current,
+        activeNode: activeNode2,
+        event: activatorEvent2,
+        options,
+        context: sensorContext,
+        onAbort(id3) {
+          const draggableNode = draggableNodes.get(id3);
+          if (!draggableNode) {
+            return;
+          }
+          const { onDragAbort } = latestProps.current;
+          const event2 = {
+            id: id3
+          };
+          onDragAbort == null ? void 0 : onDragAbort(event2);
+          dispatchMonitorEvent({
+            type: "onDragAbort",
+            event: event2
+          });
+        },
+        onPending(id3, constraint, initialCoordinates, offset) {
+          const draggableNode = draggableNodes.get(id3);
+          if (!draggableNode) {
+            return;
+          }
+          const { onDragPending } = latestProps.current;
+          const event2 = {
+            id: id3,
+            constraint,
+            initialCoordinates,
+            offset
+          };
+          onDragPending == null ? void 0 : onDragPending(event2);
+          dispatchMonitorEvent({
+            type: "onDragPending",
+            event: event2
+          });
+        },
+        onStart(initialCoordinates) {
+          const id3 = activeRef.current;
+          if (id3 == null) {
+            return;
+          }
+          const draggableNode = draggableNodes.get(id3);
+          if (!draggableNode) {
+            return;
+          }
+          const { onDragStart } = latestProps.current;
+          const event2 = {
+            activatorEvent: activatorEvent2,
+            active: {
+              id: id3,
+              data: draggableNode.data,
+              rect: activeRects
+            }
+          };
+          reactDomExports.unstable_batchedUpdates(() => {
+            onDragStart == null ? void 0 : onDragStart(event2);
+            setStatus(Status.Initializing);
+            dispatch({
+              type: Action.DragStart,
+              initialCoordinates,
+              active: id3
+            });
+            dispatchMonitorEvent({
+              type: "onDragStart",
+              event: event2
+            });
+            setActiveSensor(activeSensorRef.current);
+            setActivatorEvent(activatorEvent2);
+          });
+        },
+        onMove(coordinates) {
+          dispatch({
+            type: Action.DragMove,
+            coordinates
+          });
+        },
+        onEnd: createHandler(Action.DragEnd),
+        onCancel: createHandler(Action.DragCancel)
+      });
+      activeSensorRef.current = sensorInstance;
+      function createHandler(type) {
+        return async function handler2() {
+          const { active: active3, collisions: collisions2, over: over3, scrollAdjustedTranslate: scrollAdjustedTranslate2 } = sensorContext.current;
+          let event2 = null;
+          if (active3 && scrollAdjustedTranslate2) {
+            const { cancelDrop } = latestProps.current;
+            event2 = {
+              activatorEvent: activatorEvent2,
+              active: active3,
+              collisions: collisions2,
+              delta: scrollAdjustedTranslate2,
+              over: over3
+            };
+            if (type === Action.DragEnd && typeof cancelDrop === "function") {
+              const shouldCancel = await Promise.resolve(cancelDrop(event2));
+              if (shouldCancel) {
+                type = Action.DragCancel;
+              }
+            }
+          }
+          activeRef.current = null;
+          reactDomExports.unstable_batchedUpdates(() => {
+            dispatch({
+              type
+            });
+            setStatus(Status.Uninitialized);
+            setOver(null);
+            setActiveSensor(null);
+            setActivatorEvent(null);
+            activeSensorRef.current = null;
+            const eventName = type === Action.DragEnd ? "onDragEnd" : "onDragCancel";
+            if (event2) {
+              const handler3 = latestProps.current[eventName];
+              handler3 == null ? void 0 : handler3(event2);
+              dispatchMonitorEvent({
+                type: eventName,
+                event: event2
+              });
+            }
+          });
+        };
+      }
+    }, [
+      draggableNodes
+    ]);
+    const bindActivatorToSensorInstantiator = reactExports.useCallback((handler2, sensor) => {
+      return (event, active3) => {
+        const nativeEvent = event.nativeEvent;
+        const activeDraggableNode = draggableNodes.get(active3);
+        if (activeRef.current !== null || !activeDraggableNode || nativeEvent.dndKit || nativeEvent.defaultPrevented) {
+          return;
+        }
+        const activationContext = {
+          active: activeDraggableNode
+        };
+        const shouldActivate = handler2(event, sensor.options, activationContext);
+        if (shouldActivate === true) {
+          nativeEvent.dndKit = {
+            capturedBy: sensor.sensor
+          };
+          activeRef.current = active3;
+          instantiateSensor(event, sensor);
+        }
+      };
+    }, [
+      draggableNodes,
+      instantiateSensor
+    ]);
+    const activators = useCombineActivators(sensors, bindActivatorToSensorInstantiator);
+    useSensorSetup(sensors);
+    useIsomorphicLayoutEffect$1(() => {
+      if (activeNodeRect && status === Status.Initializing) {
+        setStatus(Status.Initialized);
+      }
+    }, [
+      activeNodeRect,
+      status
+    ]);
+    reactExports.useEffect(() => {
+      const { onDragMove } = latestProps.current;
+      const { active: active3, activatorEvent: activatorEvent2, collisions: collisions2, over: over3 } = sensorContext.current;
+      if (!active3 || !activatorEvent2) {
+        return;
+      }
+      const event = {
+        active: active3,
+        activatorEvent: activatorEvent2,
+        collisions: collisions2,
+        delta: {
+          x: scrollAdjustedTranslate.x,
+          y: scrollAdjustedTranslate.y
+        },
+        over: over3
+      };
+      reactDomExports.unstable_batchedUpdates(() => {
+        onDragMove == null ? void 0 : onDragMove(event);
+        dispatchMonitorEvent({
+          type: "onDragMove",
+          event
+        });
+      });
+    }, [
+      scrollAdjustedTranslate.x,
+      scrollAdjustedTranslate.y
+    ]);
+    reactExports.useEffect(() => {
+      const { active: active3, activatorEvent: activatorEvent2, collisions: collisions2, droppableContainers: droppableContainers2, scrollAdjustedTranslate: scrollAdjustedTranslate2 } = sensorContext.current;
+      if (!active3 || activeRef.current == null || !activatorEvent2 || !scrollAdjustedTranslate2) {
+        return;
+      }
+      const { onDragOver } = latestProps.current;
+      const overContainer = droppableContainers2.get(overId);
+      const over3 = overContainer && overContainer.rect.current ? {
+        id: overContainer.id,
+        rect: overContainer.rect.current,
+        data: overContainer.data,
+        disabled: overContainer.disabled
+      } : null;
+      const event = {
+        active: active3,
+        activatorEvent: activatorEvent2,
+        collisions: collisions2,
+        delta: {
+          x: scrollAdjustedTranslate2.x,
+          y: scrollAdjustedTranslate2.y
+        },
+        over: over3
+      };
+      reactDomExports.unstable_batchedUpdates(() => {
+        setOver(over3);
+        onDragOver == null ? void 0 : onDragOver(event);
+        dispatchMonitorEvent({
+          type: "onDragOver",
+          event
+        });
+      });
+    }, [
+      overId
+    ]);
+    useIsomorphicLayoutEffect$1(() => {
+      sensorContext.current = {
+        activatorEvent,
+        active: active2,
+        activeNode,
+        collisionRect,
+        collisions,
+        droppableRects,
+        draggableNodes,
+        draggingNode,
+        draggingNodeRect,
+        droppableContainers,
+        over: over2,
+        scrollableAncestors,
+        scrollAdjustedTranslate
+      };
+      activeRects.current = {
+        initial: draggingNodeRect,
+        translated: collisionRect
+      };
+    }, [
+      active2,
+      activeNode,
+      collisions,
+      collisionRect,
+      draggableNodes,
+      draggingNode,
+      draggingNodeRect,
+      droppableRects,
+      droppableContainers,
+      over2,
+      scrollableAncestors,
+      scrollAdjustedTranslate
+    ]);
+    useAutoScroller({
+      ...autoScrollOptions,
+      delta: translate2,
+      draggingRect: collisionRect,
+      pointerCoordinates,
+      scrollableAncestors,
+      scrollableAncestorRects
+    });
+    const publicContext = reactExports.useMemo(() => {
+      const context = {
+        active: active2,
+        activeNode,
+        activeNodeRect,
+        activatorEvent,
+        collisions,
+        containerNodeRect,
+        dragOverlay,
+        draggableNodes,
+        droppableContainers,
+        droppableRects,
+        over: over2,
+        measureDroppableContainers,
+        scrollableAncestors,
+        scrollableAncestorRects,
+        measuringConfiguration,
+        measuringScheduled,
+        windowRect
+      };
+      return context;
+    }, [
+      active2,
+      activeNode,
+      activeNodeRect,
+      activatorEvent,
+      collisions,
+      containerNodeRect,
+      dragOverlay,
+      draggableNodes,
+      droppableContainers,
+      droppableRects,
+      over2,
+      measureDroppableContainers,
+      scrollableAncestors,
+      scrollableAncestorRects,
+      measuringConfiguration,
+      measuringScheduled,
+      windowRect
+    ]);
+    const internalContext = reactExports.useMemo(() => {
+      const context = {
+        activatorEvent,
+        activators,
+        active: active2,
+        activeNodeRect,
+        ariaDescribedById: {
+          draggable: draggableDescribedById
+        },
+        dispatch,
+        draggableNodes,
+        over: over2,
+        measureDroppableContainers
+      };
+      return context;
+    }, [
+      activatorEvent,
+      activators,
+      active2,
+      activeNodeRect,
+      dispatch,
+      draggableDescribedById,
+      draggableNodes,
+      over2,
+      measureDroppableContainers
+    ]);
+    return React$2.createElement(DndMonitorContext.Provider, {
+      value: registerMonitorListener
+    }, React$2.createElement(InternalContext.Provider, {
+      value: internalContext
+    }, React$2.createElement(PublicContext.Provider, {
+      value: publicContext
+    }, React$2.createElement(ActiveDraggableContext.Provider, {
+      value: transform
+    }, children)), React$2.createElement(RestoreFocus, {
+      disabled: (accessibility2 == null ? void 0 : accessibility2.restoreFocus) === false
+    })), React$2.createElement(Accessibility, {
+      ...accessibility2,
+      hiddenTextDescribedById: draggableDescribedById
+    }));
+    function getAutoScrollerOptions() {
+      const activeSensorDisablesAutoscroll = (activeSensor == null ? void 0 : activeSensor.autoScrollEnabled) === false;
+      const autoScrollGloballyDisabled = typeof autoScroll === "object" ? autoScroll.enabled === false : autoScroll === false;
+      const enabled2 = isInitialized && !activeSensorDisablesAutoscroll && !autoScrollGloballyDisabled;
+      if (typeof autoScroll === "object") {
+        return {
+          ...autoScroll,
+          enabled: enabled2
+        };
+      }
+      return {
+        enabled: enabled2
+      };
+    }
+  });
+  const NullContext = reactExports.createContext(null);
+  const defaultRole = "button";
+  const ID_PREFIX$1 = "Draggable";
+  function useDraggable(_ref) {
+    let { id: id2, data: data2, disabled: disabled2 = false, attributes: attributes2 } = _ref;
+    const key2 = useUniqueId(ID_PREFIX$1);
+    const { activators, activatorEvent, active: active2, activeNodeRect, ariaDescribedById, draggableNodes, over: over2 } = reactExports.useContext(InternalContext);
+    const { role = defaultRole, roleDescription = "draggable", tabIndex = 0 } = attributes2 != null ? attributes2 : {};
+    const isDragging = (active2 == null ? void 0 : active2.id) === id2;
+    const transform = reactExports.useContext(isDragging ? ActiveDraggableContext : NullContext);
+    const [node2, setNodeRef] = useNodeRef();
+    const [activatorNode, setActivatorNodeRef] = useNodeRef();
+    const listeners2 = useSyntheticListeners(activators, id2);
+    const dataRef = useLatestValue(data2);
+    useIsomorphicLayoutEffect$1(() => {
+      draggableNodes.set(id2, {
+        id: id2,
+        key: key2,
+        node: node2,
+        activatorNode,
+        data: dataRef
+      });
+      return () => {
+        const node3 = draggableNodes.get(id2);
+        if (node3 && node3.key === key2) {
+          draggableNodes.delete(id2);
+        }
+      };
+    }, [
+      draggableNodes,
+      id2
+    ]);
+    const memoizedAttributes = reactExports.useMemo(() => ({
+      role,
+      tabIndex,
+      "aria-disabled": disabled2,
+      "aria-pressed": isDragging && role === defaultRole ? true : void 0,
+      "aria-roledescription": roleDescription,
+      "aria-describedby": ariaDescribedById.draggable
+    }), [
+      disabled2,
+      role,
+      tabIndex,
+      isDragging,
+      roleDescription,
+      ariaDescribedById.draggable
+    ]);
+    return {
+      active: active2,
+      activatorEvent,
+      activeNodeRect,
+      attributes: memoizedAttributes,
+      isDragging,
+      listeners: disabled2 ? void 0 : listeners2,
+      node: node2,
+      over: over2,
+      setNodeRef,
+      setActivatorNodeRef,
+      transform
+    };
+  }
+  function useDndContext() {
+    return reactExports.useContext(PublicContext);
+  }
+  const ID_PREFIX$1$1 = "Droppable";
+  const defaultResizeObserverConfig = {
+    timeout: 25
+  };
+  function useDroppable(_ref) {
+    let { data: data2, disabled: disabled2 = false, id: id2, resizeObserverConfig } = _ref;
+    const key2 = useUniqueId(ID_PREFIX$1$1);
+    const { active: active2, dispatch, over: over2, measureDroppableContainers } = reactExports.useContext(InternalContext);
+    const previous2 = reactExports.useRef({
+      disabled: disabled2
+    });
+    const resizeObserverConnected = reactExports.useRef(false);
+    const rect = reactExports.useRef(null);
+    const callbackId = reactExports.useRef(null);
+    const { disabled: resizeObserverDisabled, updateMeasurementsFor, timeout: resizeObserverTimeout } = {
+      ...defaultResizeObserverConfig,
+      ...resizeObserverConfig
+    };
+    const ids2 = useLatestValue(updateMeasurementsFor != null ? updateMeasurementsFor : id2);
+    const handleResize = reactExports.useCallback(() => {
+      if (!resizeObserverConnected.current) {
+        resizeObserverConnected.current = true;
+        return;
+      }
+      if (callbackId.current != null) {
+        clearTimeout(callbackId.current);
+      }
+      callbackId.current = setTimeout(() => {
+        measureDroppableContainers(Array.isArray(ids2.current) ? ids2.current : [
+          ids2.current
+        ]);
+        callbackId.current = null;
+      }, resizeObserverTimeout);
+    }, [
+      resizeObserverTimeout
+    ]);
+    const resizeObserver = useResizeObserver({
+      callback: handleResize,
+      disabled: resizeObserverDisabled || !active2
+    });
+    const handleNodeChange = reactExports.useCallback((newElement, previousElement) => {
+      if (!resizeObserver) {
+        return;
+      }
+      if (previousElement) {
+        resizeObserver.unobserve(previousElement);
+        resizeObserverConnected.current = false;
+      }
+      if (newElement) {
+        resizeObserver.observe(newElement);
+      }
+    }, [
+      resizeObserver
+    ]);
+    const [nodeRef, setNodeRef] = useNodeRef(handleNodeChange);
+    const dataRef = useLatestValue(data2);
+    reactExports.useEffect(() => {
+      if (!resizeObserver || !nodeRef.current) {
+        return;
+      }
+      resizeObserver.disconnect();
+      resizeObserverConnected.current = false;
+      resizeObserver.observe(nodeRef.current);
+    }, [
+      nodeRef,
+      resizeObserver
+    ]);
+    reactExports.useEffect(() => {
+      dispatch({
+        type: Action.RegisterDroppable,
+        element: {
+          id: id2,
+          key: key2,
+          disabled: disabled2,
+          node: nodeRef,
+          rect,
+          data: dataRef
+        }
+      });
+      return () => dispatch({
+        type: Action.UnregisterDroppable,
+        key: key2,
+        id: id2
+      });
+    }, [
+      id2
+    ]);
+    reactExports.useEffect(() => {
+      if (disabled2 !== previous2.current.disabled) {
+        dispatch({
+          type: Action.SetDroppableDisabled,
+          id: id2,
+          key: key2,
+          disabled: disabled2
+        });
+        previous2.current.disabled = disabled2;
+      }
+    }, [
+      id2,
+      key2,
+      disabled2,
+      dispatch
+    ]);
+    return {
+      active: active2,
+      rect,
+      isOver: (over2 == null ? void 0 : over2.id) === id2,
+      node: nodeRef,
+      over: over2,
+      setNodeRef
+    };
+  }
+  function AnimationManager(_ref) {
+    let { animation, children } = _ref;
+    const [clonedChildren, setClonedChildren] = reactExports.useState(null);
+    const [element2, setElement] = reactExports.useState(null);
+    const previousChildren = usePrevious(children);
+    if (!children && !clonedChildren && previousChildren) {
+      setClonedChildren(previousChildren);
+    }
+    useIsomorphicLayoutEffect$1(() => {
+      if (!element2) {
+        return;
+      }
+      const key2 = clonedChildren == null ? void 0 : clonedChildren.key;
+      const id2 = clonedChildren == null ? void 0 : clonedChildren.props.id;
+      if (key2 == null || id2 == null) {
+        setClonedChildren(null);
+        return;
+      }
+      Promise.resolve(animation(id2, element2)).then(() => {
+        setClonedChildren(null);
+      });
+    }, [
+      animation,
+      clonedChildren,
+      element2
+    ]);
+    return React$2.createElement(React$2.Fragment, null, children, clonedChildren ? reactExports.cloneElement(clonedChildren, {
+      ref: setElement
+    }) : null);
+  }
+  const defaultTransform = {
+    x: 0,
+    y: 0,
+    scaleX: 1,
+    scaleY: 1
+  };
+  function NullifiedContextProvider(_ref) {
+    let { children } = _ref;
+    return React$2.createElement(InternalContext.Provider, {
+      value: defaultInternalContext
+    }, React$2.createElement(ActiveDraggableContext.Provider, {
+      value: defaultTransform
+    }, children));
+  }
+  const baseStyles = {
+    position: "fixed",
+    touchAction: "none"
+  };
+  const defaultTransition$1 = (activatorEvent) => {
+    const isKeyboardActivator = isKeyboardEvent(activatorEvent);
+    return isKeyboardActivator ? "transform 250ms ease" : void 0;
+  };
+  const PositionedOverlay = reactExports.forwardRef((_ref, ref) => {
+    let { as, activatorEvent, adjustScale: adjustScale2, children, className: className2, rect, style: style2, transform, transition = defaultTransition$1 } = _ref;
+    if (!rect) {
+      return null;
+    }
+    const scaleAdjustedTransform = adjustScale2 ? transform : {
+      ...transform,
+      scaleX: 1,
+      scaleY: 1
+    };
+    const styles2 = {
+      ...baseStyles,
+      width: rect.width,
+      height: rect.height,
+      top: rect.top,
+      left: rect.left,
+      transform: CSS.Transform.toString(scaleAdjustedTransform),
+      transformOrigin: adjustScale2 && activatorEvent ? getRelativeTransformOrigin(activatorEvent, rect) : void 0,
+      transition: typeof transition === "function" ? transition(activatorEvent) : transition,
+      ...style2
+    };
+    return React$2.createElement(as, {
+      className: className2,
+      style: styles2,
+      ref
+    }, children);
+  });
+  const defaultDropAnimationSideEffects = (options) => (_ref) => {
+    let { active: active2, dragOverlay } = _ref;
+    const originalStyles = {};
+    const { styles: styles2, className: className2 } = options;
+    if (styles2 != null && styles2.active) {
+      for (const [key2, value] of Object.entries(styles2.active)) {
+        if (value === void 0) {
+          continue;
+        }
+        originalStyles[key2] = active2.node.style.getPropertyValue(key2);
+        active2.node.style.setProperty(key2, value);
+      }
+    }
+    if (styles2 != null && styles2.dragOverlay) {
+      for (const [key2, value] of Object.entries(styles2.dragOverlay)) {
+        if (value === void 0) {
+          continue;
+        }
+        dragOverlay.node.style.setProperty(key2, value);
+      }
+    }
+    if (className2 != null && className2.active) {
+      active2.node.classList.add(className2.active);
+    }
+    if (className2 != null && className2.dragOverlay) {
+      dragOverlay.node.classList.add(className2.dragOverlay);
+    }
+    return function cleanup() {
+      for (const [key2, value] of Object.entries(originalStyles)) {
+        active2.node.style.setProperty(key2, value);
+      }
+      if (className2 != null && className2.active) {
+        active2.node.classList.remove(className2.active);
+      }
+    };
+  };
+  const defaultKeyframeResolver = (_ref2) => {
+    let { transform: { initial, final } } = _ref2;
+    return [
+      {
+        transform: CSS.Transform.toString(initial)
+      },
+      {
+        transform: CSS.Transform.toString(final)
+      }
+    ];
+  };
+  const defaultDropAnimationConfiguration = {
+    duration: 250,
+    easing: "ease",
+    keyframes: defaultKeyframeResolver,
+    sideEffects: defaultDropAnimationSideEffects({
+      styles: {
+        active: {
+          opacity: "0"
+        }
+      }
+    })
+  };
+  function useDropAnimation(_ref3) {
+    let { config: config2, draggableNodes, droppableContainers, measuringConfiguration } = _ref3;
+    return useEvent((id2, node2) => {
+      if (config2 === null) {
+        return;
+      }
+      const activeDraggable = draggableNodes.get(id2);
+      if (!activeDraggable) {
+        return;
+      }
+      const activeNode = activeDraggable.node.current;
+      if (!activeNode) {
+        return;
+      }
+      const measurableNode = getMeasurableNode(node2);
+      if (!measurableNode) {
+        return;
+      }
+      const { transform } = getWindow(node2).getComputedStyle(node2);
+      const parsedTransform = parseTransform$1(transform);
+      if (!parsedTransform) {
+        return;
+      }
+      const animation = typeof config2 === "function" ? config2 : createDefaultDropAnimation(config2);
+      scrollIntoViewIfNeeded(activeNode, measuringConfiguration.draggable.measure);
+      return animation({
+        active: {
+          id: id2,
+          data: activeDraggable.data,
+          node: activeNode,
+          rect: measuringConfiguration.draggable.measure(activeNode)
+        },
+        draggableNodes,
+        dragOverlay: {
+          node: node2,
+          rect: measuringConfiguration.dragOverlay.measure(measurableNode)
+        },
+        droppableContainers,
+        measuringConfiguration,
+        transform: parsedTransform
+      });
+    });
+  }
+  function createDefaultDropAnimation(options) {
+    const { duration, easing, sideEffects, keyframes } = {
+      ...defaultDropAnimationConfiguration,
+      ...options
+    };
+    return (_ref4) => {
+      let { active: active2, dragOverlay, transform, ...rest2 } = _ref4;
+      if (!duration) {
+        return;
+      }
+      const delta = {
+        x: dragOverlay.rect.left - active2.rect.left,
+        y: dragOverlay.rect.top - active2.rect.top
+      };
+      const scale2 = {
+        scaleX: transform.scaleX !== 1 ? active2.rect.width * transform.scaleX / dragOverlay.rect.width : 1,
+        scaleY: transform.scaleY !== 1 ? active2.rect.height * transform.scaleY / dragOverlay.rect.height : 1
+      };
+      const finalTransform = {
+        x: transform.x - delta.x,
+        y: transform.y - delta.y,
+        ...scale2
+      };
+      const animationKeyframes = keyframes({
+        ...rest2,
+        active: active2,
+        dragOverlay,
+        transform: {
+          initial: transform,
+          final: finalTransform
+        }
+      });
+      const [firstKeyframe] = animationKeyframes;
+      const lastKeyframe = animationKeyframes[animationKeyframes.length - 1];
+      if (JSON.stringify(firstKeyframe) === JSON.stringify(lastKeyframe)) {
+        return;
+      }
+      const cleanup = sideEffects == null ? void 0 : sideEffects({
+        active: active2,
+        dragOverlay,
+        ...rest2
+      });
+      const animation = dragOverlay.node.animate(animationKeyframes, {
+        duration,
+        easing,
+        fill: "forwards"
+      });
+      return new Promise((resolve) => {
+        animation.onfinish = () => {
+          cleanup == null ? void 0 : cleanup();
+          resolve();
+        };
+      });
+    };
+  }
+  let key$1 = 0;
+  function useKey(id2) {
+    return reactExports.useMemo(() => {
+      if (id2 == null) {
+        return;
+      }
+      key$1++;
+      return key$1;
+    }, [
+      id2
+    ]);
+  }
+  const DragOverlay = React$2.memo((_ref) => {
+    let { adjustScale: adjustScale2 = false, children, dropAnimation: dropAnimationConfig, style: style2, transition, modifiers, wrapperElement = "div", className: className2, zIndex = 999 } = _ref;
+    const { activatorEvent, active: active2, activeNodeRect, containerNodeRect, draggableNodes, droppableContainers, dragOverlay, over: over2, measuringConfiguration, scrollableAncestors, scrollableAncestorRects, windowRect } = useDndContext();
+    const transform = reactExports.useContext(ActiveDraggableContext);
+    const key2 = useKey(active2 == null ? void 0 : active2.id);
+    const modifiedTransform = applyModifiers(modifiers, {
+      activatorEvent,
+      active: active2,
+      activeNodeRect,
+      containerNodeRect,
+      draggingNodeRect: dragOverlay.rect,
+      over: over2,
+      overlayNodeRect: dragOverlay.rect,
+      scrollableAncestors,
+      scrollableAncestorRects,
+      transform,
+      windowRect
+    });
+    const initialRect = useInitialValue(activeNodeRect);
+    const dropAnimation = useDropAnimation({
+      config: dropAnimationConfig,
+      draggableNodes,
+      droppableContainers,
+      measuringConfiguration
+    });
+    const ref = initialRect ? dragOverlay.setRef : void 0;
+    return React$2.createElement(NullifiedContextProvider, null, React$2.createElement(AnimationManager, {
+      animation: dropAnimation
+    }, active2 && key2 ? React$2.createElement(PositionedOverlay, {
+      key: key2,
+      id: active2.id,
+      ref,
+      as: wrapperElement,
+      activatorEvent,
+      adjustScale: adjustScale2,
+      className: className2,
+      transition,
+      rect: initialRect,
+      style: {
+        zIndex,
+        ...style2
+      },
+      transform: modifiedTransform
+    }, children) : null));
+  });
   const AuthorChannelNavContext = reactExports.createContext(null);
   const AuthorChannelNavProvider = AuthorChannelNavContext.Provider;
   function useAuthorChannelNav() {
     return reactExports.useContext(AuthorChannelNavContext);
   }
-  const SvgPlus = (props) => reactExports.createElement("svg", {
+  function _extends() {
+    return _extends = Object.assign ? Object.assign.bind() : function(n2) {
+      for (var e2 = 1; e2 < arguments.length; e2++) {
+        var t2 = arguments[e2];
+        for (var r2 in t2) ({}).hasOwnProperty.call(t2, r2) && (n2[r2] = t2[r2]);
+      }
+      return n2;
+    }, _extends.apply(null, arguments);
+  }
+  var RGB_MAX$1 = 255;
+  var SV_MAX$1 = 100;
+  var rgbaToHsva$1 = (_ref) => {
+    var r2 = _ref.r, g2 = _ref.g, b2 = _ref.b, a2 = _ref.a;
+    var max2 = Math.max(r2, g2, b2);
+    var delta = max2 - Math.min(r2, g2, b2);
+    var hh2 = delta ? max2 === r2 ? (g2 - b2) / delta : max2 === g2 ? 2 + (b2 - r2) / delta : 4 + (r2 - g2) / delta : 0;
+    return {
+      h: 60 * (hh2 < 0 ? hh2 + 6 : hh2),
+      s: max2 ? delta / max2 * SV_MAX$1 : 0,
+      v: max2 / RGB_MAX$1 * SV_MAX$1,
+      a: a2
+    };
+  };
+  var hsvaToHslaString = (hsva) => {
+    var _hsvaToHsla2 = hsvaToHsla(hsva), h2 = _hsvaToHsla2.h, s2 = _hsvaToHsla2.s, l2 = _hsvaToHsla2.l, a2 = _hsvaToHsla2.a;
+    return "hsla(" + h2 + ", " + s2 + "%, " + l2 + "%, " + a2 + ")";
+  };
+  var hsvaToHsla = (_ref5) => {
+    var h2 = _ref5.h, s2 = _ref5.s, v2 = _ref5.v, a2 = _ref5.a;
+    var hh2 = (200 - s2) * v2 / SV_MAX$1;
+    return {
+      h: h2,
+      s: hh2 > 0 && hh2 < 200 ? s2 * v2 / SV_MAX$1 / (hh2 <= SV_MAX$1 ? hh2 : 200 - hh2) * SV_MAX$1 : 0,
+      l: hh2 / 2,
+      a: a2
+    };
+  };
+  var rgbToHex$1 = (_ref7) => {
+    var r2 = _ref7.r, g2 = _ref7.g, b2 = _ref7.b;
+    var bin2 = r2 << 16 | g2 << 8 | b2;
+    return "#" + ((h2) => new Array(7 - h2.length).join("0") + h2)(bin2.toString(16));
+  };
+  var rgbaToHexa = (_ref8) => {
+    var r2 = _ref8.r, g2 = _ref8.g, b2 = _ref8.b, a2 = _ref8.a;
+    var alpha2 = typeof a2 === "number" && (a2 * 255 | 1 << 8).toString(16).slice(1);
+    return "" + rgbToHex$1({
+      r: r2,
+      g: g2,
+      b: b2
+    }) + (alpha2 ? alpha2 : "");
+  };
+  var hexToHsva = (hex) => rgbaToHsva$1(hexToRgba(hex));
+  var hexToRgba = (hex) => {
+    var htemp = hex.replace("#", "");
+    if (/^#?/.test(hex) && htemp.length === 3) {
+      hex = "#" + htemp.charAt(0) + htemp.charAt(0) + htemp.charAt(1) + htemp.charAt(1) + htemp.charAt(2) + htemp.charAt(2);
+    }
+    var reg = new RegExp("[A-Za-z0-9]{2}", "g");
+    var _map2 = hex.match(reg).map((v2) => parseInt(v2, 16)), r2 = _map2[0], g2 = _map2[1], _map2$ = _map2[2], b2 = _map2$ === void 0 ? 0 : _map2$, a2 = _map2[3];
+    return {
+      r: r2,
+      g: g2,
+      b: b2,
+      a: (a2 != null ? a2 : 255) / RGB_MAX$1
+    };
+  };
+  var hsvaToRgba = (_ref9) => {
+    var h2 = _ref9.h, s2 = _ref9.s, v2 = _ref9.v, a2 = _ref9.a;
+    var _h2 = h2 / 60, _s = s2 / SV_MAX$1, _v = v2 / SV_MAX$1, hi2 = Math.floor(_h2) % 6;
+    var f2 = _h2 - Math.floor(_h2), _p = RGB_MAX$1 * _v * (1 - _s), _q = RGB_MAX$1 * _v * (1 - _s * f2), _t = RGB_MAX$1 * _v * (1 - _s * (1 - f2));
+    _v *= RGB_MAX$1;
+    var rgba = {};
+    switch (hi2) {
+      case 0:
+        rgba.r = _v;
+        rgba.g = _t;
+        rgba.b = _p;
+        break;
+      case 1:
+        rgba.r = _q;
+        rgba.g = _v;
+        rgba.b = _p;
+        break;
+      case 2:
+        rgba.r = _p;
+        rgba.g = _v;
+        rgba.b = _t;
+        break;
+      case 3:
+        rgba.r = _p;
+        rgba.g = _q;
+        rgba.b = _v;
+        break;
+      case 4:
+        rgba.r = _t;
+        rgba.g = _p;
+        rgba.b = _v;
+        break;
+      case 5:
+        rgba.r = _v;
+        rgba.g = _p;
+        rgba.b = _q;
+        break;
+    }
+    rgba.r = Math.round(rgba.r);
+    rgba.g = Math.round(rgba.g);
+    rgba.b = Math.round(rgba.b);
+    return _extends({}, rgba, {
+      a: a2
+    });
+  };
+  var rgbaToRgb = (_ref0) => {
+    var r2 = _ref0.r, g2 = _ref0.g, b2 = _ref0.b;
+    return {
+      r: r2,
+      g: g2,
+      b: b2
+    };
+  };
+  var hslaToHsl = (_ref1) => {
+    var h2 = _ref1.h, s2 = _ref1.s, l2 = _ref1.l;
+    return {
+      h: h2,
+      s: s2,
+      l: l2
+    };
+  };
+  var hsvaToHex = (hsva) => rgbToHex$1(hsvaToRgba(hsva));
+  var hsvaToHsv = (_ref10) => {
+    var h2 = _ref10.h, s2 = _ref10.s, v2 = _ref10.v;
+    return {
+      h: h2,
+      s: s2,
+      v: v2
+    };
+  };
+  var rgbToXY = (_ref12) => {
+    var r2 = _ref12.r, g2 = _ref12.g, b2 = _ref12.b;
+    var translateColor = function translateColor2(color2) {
+      return color2 <= 0.04045 ? color2 / 12.92 : Math.pow((color2 + 0.055) / 1.055, 2.4);
+    };
+    var red = translateColor(r2 / 255);
+    var green = translateColor(g2 / 255);
+    var blue = translateColor(b2 / 255);
+    var xyz = {};
+    xyz.x = red * 0.4124 + green * 0.3576 + blue * 0.1805;
+    xyz.y = red * 0.2126 + green * 0.7152 + blue * 0.0722;
+    xyz.bri = red * 0.0193 + green * 0.1192 + blue * 0.9505;
+    return xyz;
+  };
+  var color$2 = (str2) => {
+    var rgb;
+    var hsl;
+    var hsv2;
+    var rgba;
+    var hsla;
+    var hsva;
+    var xy;
+    var hex;
+    var hexa;
+    if (typeof str2 === "string" && validHex(str2)) {
+      hsva = hexToHsva(str2);
+      hex = str2;
+    } else if (typeof str2 !== "string") {
+      hsva = str2;
+    }
+    if (hsva) {
+      hsv2 = hsvaToHsv(hsva);
+      hsla = hsvaToHsla(hsva);
+      rgba = hsvaToRgba(hsva);
+      hexa = rgbaToHexa(rgba);
+      hex = hsvaToHex(hsva);
+      hsl = hslaToHsl(hsla);
+      rgb = rgbaToRgb(rgba);
+      xy = rgbToXY(rgb);
+    }
+    return {
+      rgb,
+      hsl,
+      hsv: hsv2,
+      rgba,
+      hsla,
+      hsva,
+      hex,
+      hexa,
+      xy
+    };
+  };
+  var validHex = (hex) => /^#?([A-Fa-f0-9]{3,4}){1,2}$/.test(hex);
+  function _objectWithoutPropertiesLoose(r2, e2) {
+    if (null == r2) return {};
+    var t2 = {};
+    for (var n2 in r2) if ({}.hasOwnProperty.call(r2, n2)) {
+      if (-1 !== e2.indexOf(n2)) continue;
+      t2[n2] = r2[n2];
+    }
+    return t2;
+  }
+  function useEventCallback(handler2) {
+    var callbackRef = reactExports.useRef(handler2);
+    reactExports.useEffect(() => {
+      callbackRef.current = handler2;
+    });
+    return reactExports.useCallback((value, event) => callbackRef.current && callbackRef.current(value, event), []);
+  }
+  var isTouch = (event) => "touches" in event;
+  var preventDefaultMove = (event) => {
+    !isTouch(event) && event.preventDefault && event.preventDefault();
+  };
+  var clamp$3 = function clamp2(number2, min2, max2) {
+    if (min2 === void 0) {
+      min2 = 0;
+    }
+    if (max2 === void 0) {
+      max2 = 1;
+    }
+    return number2 > max2 ? max2 : number2 < min2 ? min2 : number2;
+  };
+  var getRelativePosition = (node2, event) => {
+    var rect = node2.getBoundingClientRect();
+    var pointer = isTouch(event) ? event.touches[0] : event;
+    return {
+      left: clamp$3((pointer.pageX - (rect.left + window.pageXOffset)) / rect.width),
+      top: clamp$3((pointer.pageY - (rect.top + window.pageYOffset)) / rect.height),
+      width: rect.width,
+      height: rect.height,
+      x: pointer.pageX - (rect.left + window.pageXOffset),
+      y: pointer.pageY - (rect.top + window.pageYOffset)
+    };
+  };
+  var _excluded$8 = [
+    "prefixCls",
+    "className",
+    "onMove",
+    "onDown"
+  ];
+  var Interactive = React$2.forwardRef((props, ref) => {
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-interactive" : _props$prefixCls, className2 = props.className, onMove = props.onMove, onDown = props.onDown, reset = _objectWithoutPropertiesLoose(props, _excluded$8);
+    var container2 = reactExports.useRef(null);
+    var hasTouched = reactExports.useRef(false);
+    var _useState = reactExports.useState(false), isDragging = _useState[0], setDragging = _useState[1];
+    var onMoveCallback = useEventCallback(onMove);
+    var onKeyCallback = useEventCallback(onDown);
+    var isValid2 = (event) => {
+      if (hasTouched.current && !isTouch(event)) return false;
+      hasTouched.current = isTouch(event);
+      return true;
+    };
+    var handleMove = reactExports.useCallback((event) => {
+      preventDefaultMove(event);
+      if (!container2.current) return;
+      var isDown = isTouch(event) ? event.touches.length > 0 : event.buttons > 0;
+      if (!isDown) {
+        setDragging(false);
+        return;
+      }
+      onMoveCallback == null || onMoveCallback(getRelativePosition(container2.current, event), event);
+    }, [
+      onMoveCallback
+    ]);
+    var handleMoveEnd = reactExports.useCallback(() => setDragging(false), []);
+    var toggleDocumentEvents = reactExports.useCallback((state) => {
+      if (state) {
+        window.addEventListener(hasTouched.current ? "touchmove" : "mousemove", handleMove);
+        window.addEventListener(hasTouched.current ? "touchend" : "mouseup", handleMoveEnd);
+      } else {
+        window.removeEventListener("mousemove", handleMove);
+        window.removeEventListener("mouseup", handleMoveEnd);
+        window.removeEventListener("touchmove", handleMove);
+        window.removeEventListener("touchend", handleMoveEnd);
+      }
+    }, [
+      handleMove,
+      handleMoveEnd
+    ]);
+    reactExports.useEffect(() => {
+      toggleDocumentEvents(isDragging);
+      return () => {
+        toggleDocumentEvents(false);
+      };
+    }, [
+      isDragging,
+      handleMove,
+      handleMoveEnd,
+      toggleDocumentEvents
+    ]);
+    var handleMoveStart = reactExports.useCallback((event) => {
+      var activeEl = document.activeElement;
+      activeEl == null || activeEl.blur();
+      preventDefaultMove(event.nativeEvent);
+      if (!isValid2(event.nativeEvent)) return;
+      if (!container2.current) return;
+      onKeyCallback == null || onKeyCallback(getRelativePosition(container2.current, event.nativeEvent), event.nativeEvent);
+      setDragging(true);
+    }, [
+      onKeyCallback
+    ]);
+    return jsxRuntimeExports.jsx("div", _extends({}, reset, {
+      className: [
+        prefixCls,
+        className2 || ""
+      ].filter(Boolean).join(" "),
+      style: _extends({}, reset.style, {
+        touchAction: "none"
+      }),
+      ref: container2,
+      tabIndex: 0,
+      onMouseDown: handleMoveStart,
+      onTouchStart: handleMoveStart
+    }));
+  });
+  Interactive.displayName = "Interactive";
+  var _excluded$7 = [
+    "className",
+    "prefixCls",
+    "left",
+    "top",
+    "style",
+    "fillProps"
+  ];
+  var Pointer$1 = (_ref) => {
+    var className2 = _ref.className, prefixCls = _ref.prefixCls, left = _ref.left, top2 = _ref.top, style2 = _ref.style, fillProps = _ref.fillProps, reset = _objectWithoutPropertiesLoose(_ref, _excluded$7);
+    var styleWrapper = _extends({}, style2, {
+      position: "absolute",
+      left,
+      top: top2
+    });
+    var stylePointer = _extends({
+      width: 18,
+      height: 18,
+      boxShadow: "var(--alpha-pointer-box-shadow)",
+      borderRadius: "50%",
+      backgroundColor: "var(--alpha-pointer-background-color)"
+    }, fillProps == null ? void 0 : fillProps.style, {
+      transform: left ? "translate(-9px, -1px)" : "translate(-1px, -9px)"
+    });
+    return jsxRuntimeExports.jsx("div", _extends({
+      className: prefixCls + "-pointer " + (className2 || ""),
+      style: styleWrapper
+    }, reset, {
+      children: jsxRuntimeExports.jsx("div", _extends({
+        className: prefixCls + "-fill"
+      }, fillProps, {
+        style: stylePointer
+      }))
+    }));
+  };
+  var _excluded$6 = [
+    "prefixCls",
+    "className",
+    "hsva",
+    "background",
+    "bgProps",
+    "innerProps",
+    "pointerProps",
+    "radius",
+    "width",
+    "height",
+    "direction",
+    "reverse",
+    "style",
+    "onChange",
+    "pointer"
+  ];
+  var BACKGROUND_IMG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==";
+  var Alpha = React$2.forwardRef((props, ref) => {
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-alpha" : _props$prefixCls, className2 = props.className, hsva = props.hsva, background = props.background, _props$bgProps = props.bgProps, bgProps = _props$bgProps === void 0 ? {} : _props$bgProps, _props$innerProps = props.innerProps, innerProps = _props$innerProps === void 0 ? {} : _props$innerProps, _props$pointerProps = props.pointerProps, pointerProps = _props$pointerProps === void 0 ? {} : _props$pointerProps, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, width = props.width, _props$height = props.height, height = _props$height === void 0 ? 16 : _props$height, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, style2 = props.style, onChange = props.onChange, pointer = props.pointer, other = _objectWithoutPropertiesLoose(props, _excluded$6);
+    var offsetToAlpha = reactExports.useCallback((offset) => {
+      var value = direction2 === "horizontal" ? offset.left : offset.top;
+      if (direction2 === "horizontal") {
+        return reverse ? 1 - value : value;
+      }
+      return reverse ? value : 1 - value;
+    }, [
+      direction2,
+      reverse
+    ]);
+    var alphaToOffset = reactExports.useCallback((alpha2) => {
+      if (direction2 === "horizontal") {
+        return reverse ? 1 - alpha2 : alpha2;
+      }
+      return reverse ? alpha2 : 1 - alpha2;
+    }, [
+      direction2,
+      reverse
+    ]);
+    var handleChange = (offset) => {
+      var alpha2 = offsetToAlpha(offset);
+      onChange && onChange(_extends({}, hsva, {
+        a: alpha2
+      }), offset);
+    };
+    var colorTo = hsvaToHslaString(Object.assign({}, hsva, {
+      a: 1
+    }));
+    var horizontalGradient = reverse ? "linear-gradient(to right, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)" : "linear-gradient(to right, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)";
+    var verticalGradient = reverse ? "linear-gradient(to bottom, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)" : "linear-gradient(to bottom, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)";
+    var innerBackground = direction2 === "horizontal" ? horizontalGradient : verticalGradient;
+    var comProps = {};
+    if (direction2 === "horizontal") {
+      comProps.left = alphaToOffset(hsva.a) * 100 + "%";
+    } else {
+      comProps.top = alphaToOffset(hsva.a) * 100 + "%";
+    }
+    var styleWrapper = _extends({
+      "--alpha-background-color": "#fff",
+      "--alpha-pointer-background-color": "rgb(248, 248, 248)",
+      "--alpha-pointer-box-shadow": "rgb(0 0 0 / 37%) 0px 1px 4px 0px",
+      borderRadius: radius,
+      background: "url(" + BACKGROUND_IMG + ") left center",
+      backgroundColor: "var(--alpha-background-color)"
+    }, {
+      width,
+      height
+    }, style2, {
+      position: "relative"
+    });
+    var handleKeyDown2 = reactExports.useCallback((event) => {
+      var step = 0.01;
+      var currentAlpha = hsva.a;
+      var newAlpha = currentAlpha;
+      switch (event.key) {
+        case "ArrowLeft":
+          if (direction2 === "horizontal") {
+            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
+            event.preventDefault();
+          }
+          break;
+        case "ArrowRight":
+          if (direction2 === "horizontal") {
+            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
+            event.preventDefault();
+          }
+          break;
+        case "ArrowUp":
+          if (direction2 === "vertical") {
+            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
+            event.preventDefault();
+          }
+          break;
+        case "ArrowDown":
+          if (direction2 === "vertical") {
+            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
+            event.preventDefault();
+          }
+          break;
+        default:
+          return;
+      }
+      if (newAlpha !== currentAlpha) {
+        var syntheticAxisOffset = alphaToOffset(newAlpha);
+        var syntheticOffset = {
+          left: direction2 === "horizontal" ? syntheticAxisOffset : hsva.a,
+          top: direction2 === "vertical" ? syntheticAxisOffset : hsva.a,
+          width: 0,
+          height: 0,
+          x: 0,
+          y: 0
+        };
+        onChange && onChange(_extends({}, hsva, {
+          a: newAlpha
+        }), syntheticOffset);
+      }
+    }, [
+      alphaToOffset,
+      hsva,
+      direction2,
+      onChange,
+      reverse
+    ]);
+    var handleClick = reactExports.useCallback((event) => {
+      event.target.focus();
+    }, []);
+    var pointerElement = pointer && typeof pointer === "function" ? pointer(_extends({
+      prefixCls
+    }, pointerProps, comProps)) : jsxRuntimeExports.jsx(Pointer$1, _extends({}, pointerProps, {
+      prefixCls
+    }, comProps));
+    return jsxRuntimeExports.jsxs("div", _extends({}, other, {
+      className: [
+        prefixCls,
+        prefixCls + "-" + direction2,
+        className2 || ""
+      ].filter(Boolean).join(" "),
+      style: styleWrapper,
+      ref,
+      children: [
+        jsxRuntimeExports.jsx("div", _extends({}, bgProps, {
+          style: _extends({
+            inset: 0,
+            position: "absolute",
+            background: background || innerBackground,
+            borderRadius: radius
+          }, bgProps.style)
+        })),
+        jsxRuntimeExports.jsx(Interactive, _extends({}, innerProps, {
+          style: _extends({}, innerProps.style, {
+            inset: 0,
+            zIndex: 1,
+            position: "absolute",
+            outline: "none"
+          }),
+          onMove: handleChange,
+          onDown: handleChange,
+          onClick: handleClick,
+          onKeyDown: handleKeyDown2,
+          children: pointerElement
+        }))
+      ]
+    }));
+  });
+  Alpha.displayName = "Alpha";
+  var _excluded$5 = [
+    "prefixCls",
+    "className",
+    "hue",
+    "onChange",
+    "direction",
+    "reverse"
+  ];
+  var NORMAL_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%";
+  var REVERSED_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 0, 255) 17%, rgb(0, 0, 255) 33%, rgb(0, 255, 255) 50%, rgb(0, 255, 0) 67%, rgb(255, 255, 0) 83%, rgb(255, 0, 0) 100%";
+  var Hue = React$2.forwardRef((props, ref) => {
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-hue" : _props$prefixCls, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, _onChange = props.onChange, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, other = _objectWithoutPropertiesLoose(props, _excluded$5);
+    var getGradientBackground = reactExports.useCallback(() => {
+      if (direction2 === "horizontal") {
+        var colors = reverse ? REVERSED_COLORS : NORMAL_COLORS;
+        var gradientDirection = "right";
+        return "linear-gradient(to " + gradientDirection + ", " + colors + ")";
+      } else {
+        var _colors = reverse ? NORMAL_COLORS : REVERSED_COLORS;
+        var _gradientDirection = "bottom";
+        return "linear-gradient(to " + _gradientDirection + ", " + _colors + ")";
+      }
+    }, [
+      direction2,
+      reverse
+    ]);
+    var getHueFromInteraction = reactExports.useCallback((interaction) => {
+      var value = direction2 === "horizontal" ? interaction.left : interaction.top;
+      var normalizedValue;
+      if (direction2 === "horizontal") {
+        normalizedValue = reverse ? 1 - value : value;
+      } else {
+        normalizedValue = reverse ? value : 1 - value;
+      }
+      return 360 * normalizedValue;
+    }, [
+      direction2,
+      reverse
+    ]);
+    var gradientBackground = reactExports.useMemo(() => getGradientBackground(), [
+      getGradientBackground
+    ]);
+    return jsxRuntimeExports.jsx(Alpha, _extends({
+      ref,
+      className: prefixCls + " " + (className2 || "")
+    }, other, {
+      direction: direction2,
+      reverse,
+      background: gradientBackground,
+      hsva: {
+        h: hue,
+        s: 100,
+        v: 100,
+        a: hue / 360
+      },
+      onChange: (_2, interaction) => {
+        _onChange && _onChange({
+          h: getHueFromInteraction(interaction)
+        });
+      }
+    }));
+  });
+  Hue.displayName = "Hue";
+  var Pointer = (_ref) => {
+    var className2 = _ref.className, color2 = _ref.color, left = _ref.left, top2 = _ref.top, prefixCls = _ref.prefixCls;
+    var style2 = {
+      position: "absolute",
+      top: top2,
+      left
+    };
+    var stylePointer = {
+      "--saturation-pointer-box-shadow": "rgb(255 255 255) 0px 0px 0px 1.5px, rgb(0 0 0 / 30%) 0px 0px 1px 1px inset, rgb(0 0 0 / 40%) 0px 0px 1px 2px",
+      width: 6,
+      height: 6,
+      transform: "translate(-3px, -3px)",
+      boxShadow: "var(--saturation-pointer-box-shadow)",
+      borderRadius: "50%",
+      backgroundColor: color2
+    };
+    return reactExports.useMemo(() => jsxRuntimeExports.jsx("div", {
+      className: prefixCls + "-pointer " + (className2 || ""),
+      style: style2,
+      children: jsxRuntimeExports.jsx("div", {
+        className: prefixCls + "-fill",
+        style: stylePointer
+      })
+    }), [
+      top2,
+      left,
+      color2,
+      className2,
+      prefixCls
+    ]);
+  };
+  var _excluded$4 = [
+    "prefixCls",
+    "radius",
+    "pointer",
+    "className",
+    "hue",
+    "style",
+    "hsva",
+    "onChange"
+  ];
+  var Saturation = React$2.forwardRef((props, ref) => {
+    var _hsva$h;
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-saturation" : _props$prefixCls, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, pointer = props.pointer, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, style2 = props.style, hsva = props.hsva, onChange = props.onChange, other = _objectWithoutPropertiesLoose(props, _excluded$4);
+    var containerStyle = _extends({
+      width: 200,
+      height: 200,
+      borderRadius: radius
+    }, style2, {
+      position: "relative"
+    });
+    var containerRef = reactExports.useRef(null);
+    var combinedRef = reactExports.useCallback((node2) => {
+      containerRef.current = node2;
+      if (typeof ref === "function") {
+        ref(node2);
+      } else if (ref && "current" in ref) {
+        ref.current = node2;
+      }
+    }, [
+      ref
+    ]);
+    var handleChange = reactExports.useCallback((interaction, event) => {
+      onChange && hsva && onChange({
+        h: hsva.h,
+        s: interaction.left * 100,
+        v: (1 - interaction.top) * 100,
+        a: hsva.a
+      });
+      var element2 = containerRef.current;
+      if (element2) {
+        element2.focus();
+      }
+    }, [
+      hsva,
+      onChange
+    ]);
+    var handleKeyDown2 = reactExports.useCallback((event) => {
+      if (!hsva || !onChange) return;
+      var step = 1;
+      var newS = hsva.s;
+      var newV = hsva.v;
+      var changed = false;
+      switch (event.key) {
+        case "ArrowLeft":
+          newS = Math.max(0, hsva.s - step);
+          changed = true;
+          event.preventDefault();
+          break;
+        case "ArrowRight":
+          newS = Math.min(100, hsva.s + step);
+          changed = true;
+          event.preventDefault();
+          break;
+        case "ArrowUp":
+          newV = Math.min(100, hsva.v + step);
+          changed = true;
+          event.preventDefault();
+          break;
+        case "ArrowDown":
+          newV = Math.max(0, hsva.v - step);
+          changed = true;
+          event.preventDefault();
+          break;
+        default:
+          return;
+      }
+      if (changed) {
+        onChange({
+          h: hsva.h,
+          s: newS,
+          v: newV,
+          a: hsva.a
+        });
+      }
+    }, [
+      hsva,
+      onChange
+    ]);
+    var pointerElement = reactExports.useMemo(() => {
+      if (!hsva) return null;
+      var comProps = {
+        top: 100 - hsva.v + "%",
+        left: hsva.s + "%",
+        color: hsvaToHslaString(hsva)
+      };
+      if (pointer && typeof pointer === "function") {
+        return pointer(_extends({
+          prefixCls
+        }, comProps));
+      }
+      return jsxRuntimeExports.jsx(Pointer, _extends({
+        prefixCls
+      }, comProps));
+    }, [
+      hsva,
+      pointer,
+      prefixCls
+    ]);
+    var handleClick = reactExports.useCallback((event) => {
+      event.target.focus();
+    }, []);
+    return jsxRuntimeExports.jsx(Interactive, _extends({
+      className: [
+        prefixCls,
+        className2 || ""
+      ].filter(Boolean).join(" ")
+    }, other, {
+      style: _extends({
+        position: "absolute",
+        inset: 0,
+        cursor: "crosshair",
+        backgroundImage: "linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, hsl(" + ((_hsva$h = hsva == null ? void 0 : hsva.h) != null ? _hsva$h : hue) + ", 100%, 50%))"
+      }, containerStyle, {
+        outline: "none"
+      }),
+      ref: combinedRef,
+      onMove: handleChange,
+      onDown: handleChange,
+      onKeyDown: handleKeyDown2,
+      onClick: handleClick,
+      children: pointerElement
+    }));
+  });
+  Saturation.displayName = "Saturation";
+  const SvgChevronDown = (props) => reactExports.createElement("svg", {
+    width: "1em",
+    height: "1em",
+    viewBox: "0 0 12 12",
+    fill: "currentColor",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M2 4L6 8L10 4",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    fill: "none"
+  }));
+  const chevronRight = "_chevronRight_m5cf6_1";
+  const chevronLeft = "_chevronLeft_m5cf6_2";
+  const chevronDown = "_chevronDown_m5cf6_3";
+  const chevronUp = "_chevronUp_m5cf6_4";
+  const styles$D = {
+    chevronRight,
+    chevronLeft,
+    chevronDown,
+    chevronUp
+  };
+  const DIRECTION_CLASS = {
+    right: styles$D.chevronRight,
+    left: styles$D.chevronLeft,
+    down: styles$D.chevronDown,
+    up: styles$D.chevronUp
+  };
+  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
+    return jsxRuntimeExports.jsx(SvgChevronDown, {
+      className: [
+        DIRECTION_CLASS[direction2],
+        className2
+      ].filter(Boolean).join(" "),
+      "aria-hidden": true
+    });
+  }
+  const SvgClose = (props) => reactExports.createElement("svg", {
+    style: {
+      width: 24,
+      height: 24
+    },
     viewBox: "0 0 24 24",
     xmlns: "http://www.w3.org/2000/svg",
     width: "1em",
     height: "1em",
     ...props
   }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
+    d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
   }));
-  function PlusIcon({ title: title7, size = 14 }) {
-    return jsxRuntimeExports.jsx(SvgPlus, {
-      "aria-hidden": title7 ? void 0 : true,
-      "aria-label": title7,
-      width: size,
-      height: size
-    });
+  const backdrop = "_backdrop_1v3n3_1";
+  const panel$2 = "_panel_1v3n3_12";
+  const colorGrid = "_colorGrid_1v3n3_21";
+  const colorGridExpanded = "_colorGridExpanded_1v3n3_25";
+  const hueRow = "_hueRow_1v3n3_29";
+  const iconButton = "_iconButton_1v3n3_36";
+  const whiteSwatch = "_whiteSwatch_1v3n3_49";
+  const closeIcon = "_closeIcon_1v3n3_54";
+  const saturation = "_saturation_1v3n3_77";
+  const saturationHidden = "_saturationHidden_1v3n3_83";
+  const styles$C = {
+    backdrop,
+    panel: panel$2,
+    colorGrid,
+    colorGridExpanded,
+    hueRow,
+    iconButton,
+    whiteSwatch,
+    closeIcon,
+    saturation,
+    saturationHidden
+  };
+  function colorPickerAnchorPosition(rect) {
+    return {
+      top: Math.min(rect.bottom + 4, window.innerHeight - 318),
+      left: Math.min(rect.left, window.innerWidth - 252)
+    };
   }
-  function cx(...names) {
-    return names.filter(Boolean).join(" ");
+  function ColorPickerPopover({ position: position2, onClose, ...pickerProps }) {
+    reactExports.useEffect(() => {
+      if (!position2) return;
+      const onKey = (e2) => {
+        if (e2.key === "Escape") onClose();
+      };
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }, [
+      position2,
+      onClose
+    ]);
+    const currentColor = color$2(pickerProps.color);
+    const [expanded, setExpanded] = reactExports.useState(false);
+    const { h: h2, s: s2, v: v2 } = currentColor.hsva;
+    const isWhite = s2 < 1 && v2 > 99;
+    const hue = reactExports.useRef(h2);
+    if (s2 >= 1) hue.current = h2;
+    const paint = (nextH, nextS, nextV) => {
+      hue.current = nextH;
+      pickerProps.onChange(color$2({
+        h: nextH,
+        s: nextS,
+        v: nextV,
+        a: 1
+      }));
+    };
+    const saturationProps = {
+      hsva: currentColor.hsva,
+      className: expanded ? styles$C.saturation : `${styles$C.saturation} ${styles$C.saturationHidden}`,
+      style: expanded ? void 0 : {
+        height: 0
+      },
+      onChange: ({ h: h22, v: v22, s: s22, a: a2 }) => {
+        pickerProps.onChange(color$2({
+          h: h22,
+          v: v22,
+          s: s22,
+          a: a2
+        }));
+      }
+    };
+    if (!position2 || typeof document === "undefined") return null;
+    return reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: styles$C.backdrop,
+          "aria-label": "Close color picker",
+          onClick: onClose
+        }),
+        jsxRuntimeExports.jsx("div", {
+          "data-minerva-color-picker": "",
+          className: styles$C.panel,
+          style: {
+            top: position2.top,
+            left: position2.left
+          },
+          children: jsxRuntimeExports.jsxs("div", {
+            className: expanded ? `${styles$C.colorGrid} ${styles$C.colorGridExpanded}` : styles$C.colorGrid,
+            children: [
+              jsxRuntimeExports.jsxs("div", {
+                className: styles$C.hueRow,
+                children: [
+                  jsxRuntimeExports.jsx("button", {
+                    type: "button",
+                    className: styles$C.iconButton,
+                    "aria-expanded": expanded,
+                    title: expanded ? "Fewer colors" : "More colors",
+                    onClick: () => setExpanded(!expanded),
+                    children: jsxRuntimeExports.jsx(ChevronIcon, {
+                      direction: expanded ? "down" : "right"
+                    })
+                  }),
+                  jsxRuntimeExports.jsx(Hue, {
+                    hue: hue.current,
+                    onChange: ({ h: nextH }) => {
+                      const vivid = !expanded && s2 < 1;
+                      paint(nextH, vivid ? 100 : s2, vivid ? 100 : v2);
+                    }
+                  }),
+                  jsxRuntimeExports.jsx("button", {
+                    type: "button",
+                    className: styles$C.whiteSwatch,
+                    "aria-pressed": isWhite,
+                    "aria-label": "White",
+                    title: "White",
+                    onClick: () => paint(hue.current, 0, 100)
+                  }),
+                  jsxRuntimeExports.jsx("button", {
+                    type: "button",
+                    title: "Close",
+                    "aria-label": "Close color picker",
+                    className: styles$C.iconButton,
+                    onClick: (e2) => {
+                      e2.stopPropagation();
+                      onClose();
+                    },
+                    children: jsxRuntimeExports.jsx(SvgClose, {
+                      "aria-hidden": true,
+                      className: styles$C.closeIcon
+                    })
+                  })
+                ]
+              }),
+              jsxRuntimeExports.jsx(Saturation, {
+                ...saturationProps
+              })
+            ]
+          })
+        })
+      ]
+    }), document.body);
   }
+  const SvgAxisBreak = (props) => reactExports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 180 50",
+    fill: "none",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M0 25H54M78 25H180M48 45L60 5M72 45L84 5",
+    stroke: "currentColor",
+    strokeWidth: 6,
+    strokeLinejoin: "miter"
+  }));
   const bar = "_bar_68zcf_7";
   const wordmark$1 = "_wordmark_68zcf_20";
   const wordmarkDisplay = "_wordmarkDisplay_68zcf_32";
@@ -13298,33 +17737,6 @@ let __tla = (async () => {
     spinnerSm,
     busyOverlay
   };
-  function PanelIconButton({ children, variant = "header", active: active2, className: className2, type = "button", ...rest2 }) {
-    const base2 = variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
-    return jsxRuntimeExports.jsx("button", {
-      type,
-      "data-icon-button": "",
-      className: [
-        base2,
-        active2 ? minervaTheme.controlActive : null,
-        className2
-      ].filter(Boolean).join(" "),
-      ...rest2,
-      children
-    });
-  }
-  function PanelActionButton({ children, active: active2, className: className2, type = "button", ...rest2 }) {
-    return jsxRuntimeExports.jsx("button", {
-      type,
-      className: [
-        minervaTheme.control,
-        minervaTheme.controlText,
-        active2 ? minervaTheme.controlActive : null,
-        className2
-      ].filter(Boolean).join(" "),
-      ...rest2,
-      children
-    });
-  }
   var util;
   (function(util2) {
     util2.assertEqual = (_2) => {
@@ -17746,6 +22158,71 @@ let __tla = (async () => {
     if (sawMask) return "segmentation";
     return "intensity";
   }
+  const scriptRel = "modulepreload";
+  const assetsURL = function(dep, importerUrl) {
+    return new URL(dep, importerUrl).href;
+  };
+  const seen = {};
+  const __vitePreload = function preload(baseModule, deps, importerUrl) {
+    let promise = Promise.resolve();
+    if (deps && deps.length > 0) {
+      const links = document.getElementsByTagName("link");
+      const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+      const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
+      promise = Promise.allSettled(deps.map((dep) => {
+        dep = assetsURL(dep, importerUrl);
+        if (dep in seen) return;
+        seen[dep] = true;
+        const isCss = dep.endsWith(".css");
+        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
+        const isBaseRelative = !!importerUrl;
+        if (isBaseRelative) {
+          for (let i2 = links.length - 1; i2 >= 0; i2--) {
+            const link22 = links[i2];
+            if (link22.href === dep && (!isCss || link22.rel === "stylesheet")) {
+              return;
+            }
+          }
+        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
+          return;
+        }
+        const link2 = document.createElement("link");
+        link2.rel = isCss ? "stylesheet" : scriptRel;
+        if (!isCss) {
+          link2.as = "script";
+        }
+        link2.crossOrigin = "";
+        link2.href = dep;
+        if (cspNonce) {
+          link2.setAttribute("nonce", cspNonce);
+        }
+        document.head.appendChild(link2);
+        if (isCss) {
+          return new Promise((res, rej) => {
+            link2.addEventListener("load", res);
+            link2.addEventListener("error", () => rej(new Error(`Unable to preload CSS for ${dep}`)));
+          });
+        }
+      }));
+    }
+    function handlePreloadError(err2) {
+      const e2 = new Event("vite:preloadError", {
+        cancelable: true
+      });
+      e2.payload = err2;
+      window.dispatchEvent(e2);
+      if (!e2.defaultPrevented) {
+        throw err2;
+      }
+    }
+    return promise.then((res) => {
+      for (const item2 of res || []) {
+        if (item2.status !== "rejected") continue;
+        handlePreloadError(item2.reason);
+      }
+      return baseModule().catch(handlePreloadError);
+    });
+  };
   function isStackVisible(stackVisibilities, sourceChannelId) {
     return stackVisibilities[sourceChannelId] !== false;
   }
@@ -18021,71 +22498,6 @@ let __tla = (async () => {
       channelGroupRowVisibilities: applyGroupRowVisibilities(channelGroups, groupRowVisibilities, transition, activeGroupId)
     };
   }
-  const scriptRel = "modulepreload";
-  const assetsURL = function(dep, importerUrl) {
-    return new URL(dep, importerUrl).href;
-  };
-  const seen = {};
-  const __vitePreload = function preload(baseModule, deps, importerUrl) {
-    let promise = Promise.resolve();
-    if (deps && deps.length > 0) {
-      const links = document.getElementsByTagName("link");
-      const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-      const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
-      promise = Promise.allSettled(deps.map((dep) => {
-        dep = assetsURL(dep, importerUrl);
-        if (dep in seen) return;
-        seen[dep] = true;
-        const isCss = dep.endsWith(".css");
-        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
-        const isBaseRelative = !!importerUrl;
-        if (isBaseRelative) {
-          for (let i2 = links.length - 1; i2 >= 0; i2--) {
-            const link22 = links[i2];
-            if (link22.href === dep && (!isCss || link22.rel === "stylesheet")) {
-              return;
-            }
-          }
-        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
-          return;
-        }
-        const link2 = document.createElement("link");
-        link2.rel = isCss ? "stylesheet" : scriptRel;
-        if (!isCss) {
-          link2.as = "script";
-        }
-        link2.crossOrigin = "";
-        link2.href = dep;
-        if (cspNonce) {
-          link2.setAttribute("nonce", cspNonce);
-        }
-        document.head.appendChild(link2);
-        if (isCss) {
-          return new Promise((res, rej) => {
-            link2.addEventListener("load", res);
-            link2.addEventListener("error", () => rej(new Error(`Unable to preload CSS for ${dep}`)));
-          });
-        }
-      }));
-    }
-    function handlePreloadError(err2) {
-      const e2 = new Event("vite:preloadError", {
-        cancelable: true
-      });
-      e2.payload = err2;
-      window.dispatchEvent(e2);
-      if (!e2.defaultPrevented) {
-        throw err2;
-      }
-    }
-    return promise.then((res) => {
-      for (const item2 of res || []) {
-        if (item2.status !== "rejected") continue;
-        handlePreloadError(item2.reason);
-      }
-      return baseModule().catch(handlePreloadError);
-    });
-  };
   const IMPORT_DEFAULT_SEED_HEX = [
     "0dabff",
     "c3ff00",
@@ -18121,7 +22533,7 @@ let __tla = (async () => {
       b: n2 & 255
     };
   }
-  function rgbToHex$1(color2) {
+  function rgbToHex(color2) {
     return [
       color2.r ?? 0,
       color2.g ?? 0,
@@ -18129,7 +22541,7 @@ let __tla = (async () => {
     ].map((value) => value.toString(16).padStart(2, "0")).join("");
   }
   function looksLikeImportDefaultSeedColor(color2) {
-    return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex$1(color2));
+    return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex(color2));
   }
   const UNASSIGNED_STACK_COLOR = {
     r: 160,
@@ -18156,12 +22568,12 @@ let __tla = (async () => {
   }
   function assignedDisplayHex(channel, allChannels, groupRow, rendering) {
     if ((rendering == null ? void 0 : rendering.kind) === "color" && rendering.sourceChannelId === channel.id) {
-      return rgbToHex$1(rendering);
+      return rgbToHex(rendering);
     }
     if (!channel.color && !(groupRow == null ? void 0 : groupRow.color) && !planarRgbDisplayColor(channel, allChannels)) {
       return void 0;
     }
-    return rgbToHex$1(effectiveDisplayColor(channel, allChannels, groupRow));
+    return rgbToHex(effectiveDisplayColor(channel, allChannels, groupRow));
   }
   function hasOwnLimits(channel) {
     const { lowerLimit: lo, upperLimit: hi2 } = channel;
@@ -18318,7 +22730,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "9bb8dd3810e0208bf0343f444bcddd1e8472a643",
+    "VITE_APP_GIT_SHA": "9580f56aabb79103c9f7e2efb060542c539c869f",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -18563,7 +22975,7 @@ let __tla = (async () => {
   function isArray$4(value) {
     return Array.isArray(value) || ArrayBuffer.isView(value) && !(value instanceof DataView);
   }
-  function clamp$3(value, min2, max2) {
+  function clamp$2(value, min2, max2) {
     return map$3(value, (value2) => Math.max(min2, Math.min(max2, value2)));
   }
   function lerp$6(a2, b2, t2) {
@@ -18947,12 +23359,12 @@ let __tla = (async () => {
     }
     return out;
   }
-  function add$7(out, a2, b2) {
+  function add$6(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     return out;
   }
-  function subtract$3(out, a2, b2) {
+  function subtract$2(out, a2, b2) {
     out[0] = a2[0] - b2[0];
     out[1] = a2[1] - b2[1];
     return out;
@@ -18983,7 +23395,7 @@ let __tla = (async () => {
     out[1] = m2[1] * x2 + m2[5] * y2 + m2[13];
     return out;
   }
-  const sub$2 = subtract$3;
+  const sub$2 = subtract$2;
   (function() {
     const vec2 = create$8();
     return function(a2, stride, offset, count2, fn, arg) {
@@ -19077,7 +23489,7 @@ let __tla = (async () => {
     out[2] = z2;
     return out;
   }
-  function subtract$2(out, a2, b2) {
+  function subtract(out, a2, b2) {
     out[0] = a2[0] - b2[0];
     out[1] = a2[1] - b2[1];
     out[2] = a2[2] - b2[2];
@@ -19231,7 +23643,7 @@ let __tla = (async () => {
     const cosine = mag && dot$5(a2, b2) / mag;
     return Math.acos(Math.min(Math.max(cosine, -1), 1));
   }
-  const sub$1 = subtract$2;
+  const sub$1 = subtract;
   const len$1 = length$4;
   const sqrLen$1 = squaredLength$3;
   (function() {
@@ -20559,7 +24971,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  function add$6(out, a2, b2) {
+  function add$5(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     out[2] = a2[2] + b2[2];
@@ -21339,7 +25751,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  const add$5 = add$6;
+  const add$4 = add$5;
   const scale$1 = scale$2;
   const dot$3 = dot$4;
   const lerp$2 = lerp$3;
@@ -21490,7 +25902,7 @@ let __tla = (async () => {
       return this.check();
     }
     add(a2) {
-      add$5(this, this, a2);
+      add$4(this, this, a2);
       return this.check();
     }
     calculateW() {
@@ -21748,7 +26160,7 @@ let __tla = (async () => {
       args
     }, opts.opts);
   }
-  const noop$4 = () => {
+  const noop$3 = () => {
   };
   class BaseLog {
     constructor({ level = 0 } = {}) {
@@ -21806,12 +26218,12 @@ let __tla = (async () => {
     }
     _createLogFunction(type, normalized, options) {
       if (!this._shouldLog(normalized.logLevel)) {
-        return noop$4;
+        return noop$3;
       }
       const tag = this._getOnceTag(options.tag ?? normalized.tag ?? normalized.message);
       if ((options.once || normalized.once) && tag !== void 0) {
         if (this._onceCache.has(tag)) {
-          return noop$4;
+          return noop$3;
         }
         this._onceCache.add(tag);
       }
@@ -22084,11 +26496,11 @@ let __tla = (async () => {
         return this._log("table", logLevel, table2, columns && [
           columns
         ] || [], {
-          method: console.table || noop$4,
+          method: console.table || noop$3,
           tag: getTableHeader(table2)
         });
       }
-      return noop$4;
+      return noop$3;
     }
     time(logLevel, message2) {
       return this._log("time", logLevel, message2, [], {
@@ -22102,7 +26514,7 @@ let __tla = (async () => {
     }
     timeStamp(logLevel, message2) {
       return this._log("time", logLevel, message2, [], {
-        method: console.timeStamp || noop$4
+        method: console.timeStamp || noop$3
       });
     }
     group(logLevel, message2, opts = {
@@ -22120,7 +26532,7 @@ let __tla = (async () => {
     }
     groupEnd(logLevel) {
       return this._log("groupEnd", logLevel, "", [], {
-        method: console.groupEnd || noop$4
+        method: console.groupEnd || noop$3
       });
     }
     withGroup(logLevel, message2, func) {
@@ -32724,7 +37136,7 @@ fn deckgl_premultiplied_alpha(fragColor: vec4<f32>) -> vec4<f32> {
     return vec4(fragColor.rgb * fragColor.a, fragColor.a); 
 };
 `;
-  const color$2 = {
+  const color$1 = {
     name: "color",
     dependencies: [],
     source: colorWGSL,
@@ -33189,7 +37601,7 @@ float smoothedge(float edge, float x) {
   }
   const STOP = 1;
   const FORCED_STOP = 2;
-  const defaultOptions$2 = {
+  const defaultOptions$1 = {
     touchAction: "compute",
     enable: true,
     inputTarget: null,
@@ -33203,10 +37615,10 @@ float smoothedge(float edge, float x) {
   class Manager {
     constructor(element2, options) {
       this.options = {
-        ...defaultOptions$2,
+        ...defaultOptions$1,
         ...options,
         cssProps: {
-          ...defaultOptions$2.cssProps,
+          ...defaultOptions$1.cssProps,
           ...options.cssProps
         },
         inputTarget: options.inputTarget || element2
@@ -35343,7 +39755,7 @@ vec4 project_position_to_clipspace(
     scale$2(result, result, 1 / result[3]);
     return result;
   }
-  function clamp$2(x2, min2, max2) {
+  function clamp$1(x2, min2, max2) {
     return x2 < min2 ? min2 : x2 > max2 ? max2 : x2;
   }
   function ieLog2(x2) {
@@ -35500,7 +39912,7 @@ vec4 project_position_to_clipspace(
       cameraToSeaLevelDistance += center[2] * scale2 / Math.cos(pitchRadians) / height;
     }
     const fovAboveCenter = fovRadians * (0.5 + (offset ? offset[1] : 0) / height);
-    const topHalfSurfaceDistance = Math.sin(fovAboveCenter) * cameraToSeaLevelDistance / Math.sin(clamp$2(Math.PI / 2 - pitchRadians - fovAboveCenter, 0.01, Math.PI - 0.01));
+    const topHalfSurfaceDistance = Math.sin(fovAboveCenter) * cameraToSeaLevelDistance / Math.sin(clamp$1(Math.PI / 2 - pitchRadians - fovAboveCenter, 0.01, Math.PI - 0.01));
     const furthestDistance = Math.sin(pitchRadians) * topHalfSurfaceDistance + cameraToSeaLevelDistance;
     const horizonDistance = cameraToSeaLevelDistance * 10;
     const farZ = Math.min(furthestDistance * farZMultiplier, horizonDistance);
@@ -35566,11 +39978,11 @@ vec4 project_position_to_clipspace(
     const padding = getPaddingObject(options.padding);
     const nw = lngLatToWorld$1([
       west,
-      clamp$2(north, -85.051129, MAX_LATITUDE)
+      clamp$1(north, -85.051129, MAX_LATITUDE)
     ]);
     const se2 = lngLatToWorld$1([
       east,
-      clamp$2(south, -85.051129, MAX_LATITUDE)
+      clamp$1(south, -85.051129, MAX_LATITUDE)
     ]);
     const size = [
       Math.max(Math.abs(se2[0] - nw[0]), minExtent),
@@ -36892,8 +41304,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     });
     if (padding) {
       const { left = 0, right = 0, top: top2 = 0, bottom = 0 } = padding;
-      const offsetX = clamp$3((left + width - right) / 2, 0, width) - width / 2;
-      const offsetY = clamp$3((top2 + height - bottom) / 2, 0, height) - height / 2;
+      const offsetX = clamp$2((left + width - right) / 2, 0, width) - width / 2;
+      const offsetY = clamp$2((top2 + height - bottom) / 2, 0, height) - height / 2;
       matrix[8] -= offsetX * 2 / width;
       matrix[9] += offsetY * 2 / height;
     }
@@ -37007,7 +41419,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     projectFlat(xyz) {
       if (this.isGeospatial) {
         const result = lngLatToWorld$1(xyz);
-        result[1] = clamp$3(result[1], -318, 830);
+        result[1] = clamp$2(result[1], -318, 830);
         return result;
       }
       return xyz;
@@ -37165,7 +41577,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           const { top: top2 = 0, bottom = 0 } = padding;
           offset = [
             0,
-            clamp$3((top2 + height - bottom) / 2, 0, height) - height / 2
+            clamp$2((top2 + height - bottom) / 2, 0, height) - height / 2
           ];
         }
         projectionParameters = getProjectionParameters({
@@ -37274,8 +41686,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     panByPosition(coords, pixel, startPixel) {
       const fromLocation = pixelsToWorld(pixel, this.pixelUnprojectionMatrix);
       const toLocation = this.projectFlat(coords);
-      const translate2 = add$7([], toLocation, negate$2([], fromLocation));
-      const newCenter = add$7([], this.center, translate2);
+      const translate2 = add$6([], toLocation, negate$2([], fromLocation));
+      const newCenter = add$6([], this.center, translate2);
       const [longitude, latitude] = this.unprojectFlat(newCenter);
       return {
         longitude,
@@ -41184,7 +45596,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     _onUpdate() {
     }
   }
-  const noop$3 = () => {
+  const noop$2 = () => {
   };
   const TRANSITION_EVENTS = {
     BREAK: 1,
@@ -41211,8 +45623,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       this.getControllerState = opts.getControllerState;
       this.propsInTransition = null;
       this.transition = new Transition(opts.timeline);
-      this.onViewStateChange = opts.onViewStateChange || noop$3;
-      this.onStateChange = opts.onStateChange || noop$3;
+      this.onViewStateChange = opts.onViewStateChange || noop$2;
+      this.onStateChange = opts.onStateChange || noop$2;
     }
     finalize() {
       this.transition.cancel();
@@ -42336,7 +46748,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       ]);
       return [
         x2,
-        clamp$3(y3, 0, WEB_MERCATOR_TILE_SIZE)
+        clamp$2(y3, 0, WEB_MERCATOR_TILE_SIZE)
       ];
     }
     const [, y2] = lngLatToWorld$1([
@@ -42345,7 +46757,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     ]);
     return [
       lng,
-      clamp$3(y2, 0, WEB_MERCATOR_TILE_SIZE)
+      clamp$2(y2, 0, WEB_MERCATOR_TILE_SIZE)
     ];
   }
   class MapState extends ViewState {
@@ -42555,7 +46967,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           props.bearing = mod(bearing + 180, 360) - 180;
         }
       }
-      props.pitch = clamp$3(pitch, minPitch, maxPitch);
+      props.pitch = clamp$2(pitch, minPitch, maxPitch);
       props.zoom = this._constrainZoom(props.zoom, props);
       if (maxBounds) {
         const bl2 = lngLatToWorld(maxBounds[0]);
@@ -42571,8 +46983,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           tr2[0] - halfWidth,
           tr2[1] - halfHeight
         ]);
-        props.longitude = clamp$3(props.longitude, minLng, maxLng);
-        props.latitude = clamp$3(props.latitude, minLat, maxLat);
+        props.longitude = clamp$2(props.longitude, minLng, maxLng);
+        props.latitude = clamp$2(props.latitude, minLat, maxLat);
       }
       return props;
     }
@@ -42594,7 +47006,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         }
         if (minZoom > maxZoom) minZoom = maxZoom;
       }
-      return clamp$3(zoom, minZoom, maxZoom);
+      return clamp$2(zoom, minZoom, maxZoom);
     }
     _zoomFromCenter(scale2) {
       const { width, height } = this.getViewportProps();
@@ -42654,7 +47066,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           deltaScaleY = 1 - centerY / startY;
         }
       }
-      deltaScaleY = clamp$3(deltaScaleY, -1, 1);
+      deltaScaleY = clamp$2(deltaScaleY, -1, 1);
       const { minPitch, maxPitch } = this.getViewportProps();
       const bearing = startBearing + 180 * deltaScaleX;
       let pitch = startPitch;
@@ -50627,7 +55039,7 @@ ${source2}`;
   }, Symbol.toStringTag, {
     value: "Module"
   }));
-  function noop$2() {
+  function noop$1() {
   }
   const getCursor = ({ isDragging }) => isDragging ? "grabbing" : "grab";
   const defaultProps$n = {
@@ -50659,14 +55071,14 @@ ${source2}`;
     _typedArrayManagerProps: {},
     _customRender: null,
     widgets: [],
-    onDeviceInitialized: noop$2,
-    onWebGLInitialized: noop$2,
-    onResize: noop$2,
-    onViewStateChange: noop$2,
-    onInteractionStateChange: noop$2,
-    onBeforeRender: noop$2,
-    onAfterRender: noop$2,
-    onLoad: noop$2,
+    onDeviceInitialized: noop$1,
+    onWebGLInitialized: noop$1,
+    onResize: noop$1,
+    onViewStateChange: noop$1,
+    onInteractionStateChange: noop$1,
+    onBeforeRender: noop$1,
+    onAfterRender: noop$1,
+    onLoad: noop$1,
     onError: (error2) => defaultLogger.error(error2.message, error2.cause)(),
     onHover: null,
     onClick: null,
@@ -52050,7 +56462,7 @@ ${source2}`;
       Infinity
     ]
   ];
-  function add$4(rangeList, range2) {
+  function add$3(rangeList, range2) {
     if (rangeList === FULL) {
       return rangeList;
     }
@@ -52171,7 +56583,7 @@ ${source2}`;
       this.setNeedsRedraw(reason2);
       if (dataRange) {
         const { startRow = 0, endRow = Infinity } = dataRange;
-        this.state.updateRanges = add$4(this.state.updateRanges, [
+        this.state.updateRanges = add$3(this.state.updateRanges, [
           startRow,
           endRow
         ]);
@@ -55563,8 +59975,8 @@ void main(void) {
     let top2 = height / 2;
     if (padding) {
       const { left: l2 = 0, right: r2 = 0, top: t2 = 0, bottom: b2 = 0 } = padding;
-      const offsetX = clamp$3((l2 + width - r2) / 2, 0, width) - width / 2;
-      const offsetY = clamp$3((t2 + height - b2) / 2, 0, height) - height / 2;
+      const offsetX = clamp$2((l2 + width - r2) / 2, 0, width) - width / 2;
+      const offsetY = clamp$2((t2 + height - b2) / 2, 0, height) - height / 2;
       left -= offsetX;
       right -= offsetX;
       bottom += offsetY;
@@ -55648,8 +60060,8 @@ void main(void) {
     panByPosition(coords, pixel, startPixel) {
       const fromLocation = pixelsToWorld(pixel, this.pixelUnprojectionMatrix);
       const toLocation = this.projectFlat(coords);
-      const translate2 = add$7([], toLocation, negate$2([], fromLocation));
-      const newCenter = add$7([], this.center, translate2);
+      const translate2 = add$6([], toLocation, negate$2([], fromLocation));
+      const newCenter = add$6([], this.center, translate2);
       return {
         target: this.unprojectFlat(newCenter)
       };
@@ -55883,8 +60295,8 @@ void main(void) {
         const maxX = maxBounds[1][0] - halfWidth;
         const minY = maxBounds[0][1] + halfHeight;
         const maxY = maxBounds[1][1] - halfHeight;
-        const x2 = clamp$3(target[0], minX, maxX);
-        const y2 = clamp$3(target[1], minY, maxY);
+        const x2 = clamp$2(target[0], minX, maxX);
+        const y2 = clamp$2(target[1], minY, maxY);
         if (x2 !== target[0] || y2 !== target[1]) {
           props.target = target.slice();
           props.target[0] = x2;
@@ -55914,10 +60326,10 @@ void main(void) {
       }
       switch (zoomAxis) {
         case "X":
-          zoomX = clamp$3(zoomX, minZoomX, maxZoomX);
+          zoomX = clamp$2(zoomX, minZoomX, maxZoomX);
           break;
         case "Y":
-          zoomY = clamp$3(zoomY, minZoomY, maxZoomY);
+          zoomY = clamp$2(zoomY, minZoomY, maxZoomY);
           break;
         default:
           let delta = Math.min(maxZoomX - zoomX, maxZoomY - zoomY, 0);
@@ -56924,7 +61336,7 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
 `;
   const DEFAULT_CANVAS_WIDTH = 1024;
   const DEFAULT_BUFFER$1 = 4;
-  const noop$1 = () => {
+  const noop = () => {
   };
   const DEFAULT_SAMPLER_PARAMETERS = {
     minFilter: "linear",
@@ -57069,7 +61481,7 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
     return icons;
   }
   class IconManager {
-    constructor(device, { onUpdate = noop$1, onError = noop$1 }) {
+    constructor(device, { onUpdate = noop, onError = noop }) {
       this._loadOptions = null;
       this._texture = null;
       this._externalTexture = null;
@@ -57290,7 +61702,7 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
         source: shaderWGSL$1,
         modules: [
           project32,
-          color$2,
+          color$1,
           picking,
           iconUniforms
         ]
@@ -57825,7 +62237,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         source: shaderWGSL,
         modules: [
           project32,
-          color$2,
+          color$1,
           picking,
           lineUniforms
         ]
@@ -58379,7 +62791,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
         source,
         modules: [
           project32,
-          color$2,
+          color$1,
           picking,
           scatterplotUniforms
         ]
@@ -74714,7 +79126,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   if (_Dexie.semVer !== Dexie.semVer) {
     throw new Error(`Two different versions of Dexie loaded in the same app: ${_Dexie.semVer} and ${Dexie.semVer}`);
   }
-  const { liveQuery, mergeRanges, rangesOverlap, RangeSet, cmp, Entity, PropModification, replacePrefix, add: add$3, remove, DexieYProvider } = Dexie;
+  const { liveQuery, mergeRanges, rangesOverlap, RangeSet, cmp, Entity, PropModification, replacePrefix, add: add$2, remove, DexieYProvider } = Dexie;
   class MinervaStoriesDB extends Dexie {
     constructor() {
       super("minerva-stories");
@@ -78392,26 +82804,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BKpCD2mz.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-9ouNthdf.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DU500m6A.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-D5mLXHl1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BCeFVvVy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Cnvn0jm7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-rn-TQcM6.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-5mK8gshV.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CTS_sT4q.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-CvaiAS_C.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BrxYxO9f.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-Bh4KO-JW.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BghkDlzV.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-OEF5SL4s.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DbvXAgNK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-vsAkSWEi.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -85014,7 +89426,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   VolumeLayer.layerName = "VolumeLayer";
   VolumeLayer.defaultProps = defaultProps;
-  const useIsomorphicLayoutEffect$1 = typeof window !== "undefined" ? reactExports.useLayoutEffect : reactExports.useEffect;
+  const useIsomorphicLayoutEffect = typeof window !== "undefined" ? reactExports.useLayoutEffect : reactExports.useEffect;
   function inheritsFrom(Type, ParentType) {
     while (Type) {
       if (Type === ParentType) {
@@ -85333,7 +89745,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return (_a2 = thisRef.deck) == null ? void 0 : _a2.finalize();
       };
     }, []);
-    useIsomorphicLayoutEffect$1(() => {
+    useIsomorphicLayoutEffect(() => {
       var _a2;
       redrawDeck(thisRef);
       const { viewStateUpdateRequested, interactionStateUpdateRequested } = thisRef;
@@ -85764,7 +90176,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...moduleOptionOverrides
     });
   }
-  const defaultOptions$1 = {
+  const defaultOptions = {
     quality: 75,
     baseline: false,
     arithmetic: false,
@@ -91323,9 +95735,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       b: 0
     }
   ];
-  const STACK_SEED_HEX = new Set(STACK_SEED_COLORS.map((c2) => rgbToHex$1(c2)));
+  const STACK_SEED_HEX = new Set(STACK_SEED_COLORS.map((c2) => rgbToHex(c2)));
   function isStackSeedColor(color2) {
-    return STACK_SEED_HEX.has(rgbToHex$1(color2));
+    return STACK_SEED_HEX.has(rgbToHex(color2));
   }
   function defaultContrastLimits(nChannels) {
     const out = new Uint16Array(nChannels * 2);
@@ -92430,20 +96842,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     snapshot = emptySnapshot;
     for (const listener of listeners$1) listener();
   }
-  function makeGroupChannelRow(sc2, slotIndex, sourceChannels2) {
-    const [srcLo, srcHi] = effectiveSourceLimits(sc2);
-    const seed = planarRgbDisplayColor(sc2, sourceChannels2) ?? seedRgbForGroupChannelIndex(slotIndex);
-    return {
-      id: crypto.randomUUID(),
-      lowerLimit: srcLo,
-      upperLimit: srcHi,
-      color: sc2.color ?? seed,
-      channelId: sc2.id,
-      ...isMaskChannel(sc2) ? {
-        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
-      } : {}
-    };
-  }
   const rerun = /* @__PURE__ */ new Set();
   let tools = {
     locks: /* @__PURE__ */ new Map(),
@@ -92630,6609 +97028,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     useAppStore.getState().clearChannelRendering();
   }
-  const RGB_UNIT_CHIP_HEX = "cc00ff";
-  function buildState(args) {
-    const sourceChannels2 = flattenImageChannelsInDocumentOrder(args.images);
-    const filled = applyVisibilityTransition(sourceChannels2, args.groups, args.stack, args.rows, {
-      kind: "sync"
-    });
-    const activeGroup = args.activeGroupId ? args.groups.find((g2) => g2.id === args.activeGroupId) : void 0;
-    const capVis = {
-      channels: sourceChannels2,
-      activeGroup,
-      channelGroups: args.groups,
-      stackVisibilities: filled.channelVisibilities,
-      groupRowVisibilities: filled.channelGroupRowVisibilities
-    };
-    const painted = /* @__PURE__ */ new Set();
-    for (const im of args.images) {
-      for (const layer2 of paintedIntensityLayers(im.id, capVis)) {
-        painted.add(layer2.sc.id);
-      }
-    }
-    for (const sc2 of sourceChannels2) {
-      if (isMaskChannel(sc2) && isMaskSourceRendered({
-        sc: sc2,
-        channelGroups: args.groups,
-        stackVisibilities: filled.channelVisibilities,
-        groupRowVisibilities: filled.channelGroupRowVisibilities
-      })) {
-        painted.add(sc2.id);
-      }
-    }
-    return {
-      images: args.images,
-      groups: args.groups,
-      sourceChannels: sourceChannels2,
-      activeGroupId: args.activeGroupId,
-      activeGroup,
-      stackVisibilities: filled.channelVisibilities,
-      groupRowVisibilities: filled.channelGroupRowVisibilities,
-      paintedIds: painted,
-      imageLabels: uniqueImageDisplayLabels(args.images),
-      channelRendering: args.channelRendering
-    };
-  }
-  function useChannelState() {
-    const images = useDocumentStore((s2) => s2.images);
-    const groups2 = useDocumentStore((s2) => s2.channelGroups);
-    const activeGroupId = useAppStore((s2) => s2.activeChannelGroupId);
-    const stack2 = useAppStore((s2) => s2.channelVisibilities);
-    const rows2 = useAppStore((s2) => s2.channelGroupRowVisibilities);
-    const channelRendering = useAppStore((s2) => {
-      var _a2;
-      return ((_a2 = s2.channelRendering) == null ? void 0 : _a2.kind) === "color" ? s2.channelRendering : null;
-    });
-    return reactExports.useMemo(() => buildState({
-      images,
-      groups: groups2,
-      activeGroupId,
-      stack: stack2,
-      rows: rows2,
-      channelRendering
-    }), [
-      images,
-      groups2,
-      activeGroupId,
-      stack2,
-      rows2,
-      channelRendering
-    ]);
-  }
-  function getChannelState() {
-    var _a2;
-    const doc = useDocumentStore.getState();
-    const app = useAppStore.getState();
-    return buildState({
-      images: doc.images,
-      groups: doc.channelGroups,
-      activeGroupId: app.activeChannelGroupId,
-      stack: app.channelVisibilities,
-      rows: app.channelGroupRowVisibilities,
-      channelRendering: ((_a2 = app.channelRendering) == null ? void 0 : _a2.kind) === "color" ? app.channelRendering : null
-    });
-  }
-  function findChannel(state, sourceId) {
-    return findSourceChannel(state.sourceChannels, sourceId);
-  }
-  function channelsOfImage(state, imageId) {
-    return state.sourceChannels.filter((sc2) => sc2.imageId === imageId);
-  }
-  function isRgbImage(state, imageId) {
-    return isRgbDisplaySource(channelsOfImage(state, imageId).filter(isImageChannel));
-  }
-  function membershipsOf(state, sourceId) {
-    const out = [];
-    for (const group2 of state.groups) {
-      const row2 = group2.channels.find((gc2) => gc2.channelId === sourceId);
-      if (row2) out.push({
-        group: group2,
-        row: row2
-      });
-    }
-    return out;
-  }
-  function rowInGroup(group2, sourceId) {
-    return group2 == null ? void 0 : group2.channels.find((gc2) => gc2.channelId === sourceId);
-  }
-  function isRowVisible(state, rowId) {
-    return isGroupRowVisible(state.groupRowVisibilities, rowId);
-  }
-  function homeMembership(state, sourceId) {
-    const all2 = membershipsOf(state, sourceId);
-    return all2.find((m2) => isRowVisible(state, m2.row.id)) ?? all2.find((m2) => m2.group.id === state.activeGroupId) ?? all2[0] ?? null;
-  }
-  function isChannelShown(state, sourceId) {
-    return isShownViaRow(state, sourceId) || isShownOwnStyle(state, sourceId);
-  }
-  function isShownViaRow(state, sourceId) {
-    return membershipsOf(state, sourceId).some((m2) => isRowVisible(state, m2.row.id));
-  }
-  function isShownOwnStyle(state, sourceId) {
-    return membershipsOf(state, sourceId).length > 0 ? isOwnStyleShown(state.stackVisibilities, sourceId) : isStackVisible(state.stackVisibilities, sourceId);
-  }
-  function isDrawnOwnStyle(state, sourceId) {
-    return !isShownViaRow(state, sourceId) && isShownOwnStyle(state, sourceId);
-  }
-  function withoutOwnStyle(stack2, ids2) {
-    const out = {
-      ...stack2
-    };
-    for (const id2 of ids2) delete out[ownStyleKey(id2)];
-    return out;
-  }
-  function isChannelPainted(state, sourceId) {
-    return state.paintedIds.has(sourceId);
-  }
-  function displayHex(state, sourceId, row2) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2 || row2 && isAwaitingColor(row2)) return "";
-    return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
-  }
-  function shownHex(state, sourceId) {
-    var _a2;
-    return displayHex(state, sourceId, (_a2 = homeMembership(state, sourceId)) == null ? void 0 : _a2.row);
-  }
-  function editorChip(state, sourceId, groupId) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2) return null;
-    const pick = groupId ? membershipsOf(state, sourceId).find((m2) => m2.group.id === groupId) : isShownViaRow(state, sourceId) ? homeMembership(state, sourceId) : null;
-    const visible = pick ? isRowVisible(state, pick.row.id) : isShownOwnStyle(state, sourceId);
-    return {
-      key: `editor:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
-      sourceId,
-      visible,
-      groupId: (pick == null ? void 0 : pick.group.id) ?? null,
-      groupRowId: pick == null ? void 0 : pick.row.id
-    };
-  }
-  function exceedsCap(state, imageId, next2) {
-    return vivIntensityCapExceeded(imageId, {
-      channels: state.sourceChannels,
-      activeGroup: state.activeGroup,
-      channelGroups: state.groups,
-      stackVisibilities: next2.stack,
-      groupRowVisibilities: next2.rows
-    });
-  }
-  function fitsCap(state, sourceIds, next2) {
-    const images = /* @__PURE__ */ new Set();
-    for (const id2 of sourceIds) {
-      const sc2 = findChannel(state, id2);
-      if (sc2 && isImageChannel(sc2)) images.add(sc2.imageId);
-    }
-    for (const imageId of images) {
-      if (exceedsCap(state, imageId, next2)) return false;
-    }
-    return true;
-  }
-  function commitVis(next2) {
-    const app = useAppStore.getState();
-    app.setChannelGroupRowVisibilities(next2.rows);
-    app.setChannelVisibilities(next2.stack);
-  }
-  function commitGroups(nextGroups) {
-    useDocumentStore.getState().setChannelGroups(nextGroups);
-    syncRowVisibilities(nextGroups);
-  }
-  function syncRowVisibilities(nextGroups) {
-    const app = useAppStore.getState();
-    app.setChannelGroupRowVisibilities(applyGroupRowVisibilities(nextGroups, app.channelGroupRowVisibilities, {
-      kind: "sync"
-    }, app.activeChannelGroupId));
-  }
-  function commitGroupsDroppingRows(before, nextGroups) {
-    const stillGrouped = new Set(nextGroups.flatMap((g2) => g2.channels.map((gc2) => gc2.channelId)));
-    const orphans = before.sourceChannels.filter((sc2) => !stillGrouped.has(sc2.id) && membershipsOf(before, sc2.id).length > 0);
-    const doc = useDocumentStore.getState();
-    let images = doc.images;
-    for (const sc2 of orphans) {
-      const home = homeMembership(before, sc2.id);
-      if (!sc2.color && home && isImageChannel(sc2)) {
-        images = patchSourceChannelOnImages(images, sc2.id, {
-          color: {
-            ...home.row.color
-          }
-        });
-      }
-    }
-    if (images !== doc.images) doc.setImagesAndChannelGroups(images, nextGroups);
-    else doc.setChannelGroups(nextGroups);
-    syncRowVisibilities(nextGroups);
-    if (orphans.length === 0) return;
-    const stack2 = {
-      ...useAppStore.getState().channelVisibilities
-    };
-    for (const sc2 of orphans) {
-      stack2[sc2.id] = isOwnStyleShown(before.stackVisibilities, sc2.id);
-      delete stack2[ownStyleKey(sc2.id)];
-    }
-    useAppStore.getState().setChannelVisibilities(stack2);
-  }
-  function adoptHomeStyle(state, rows2, recolor = /* @__PURE__ */ new Set()) {
-    for (const row2 of rows2) {
-      const home = homeMembership(state, row2.channelId);
-      if (!home || isDrawnOwnStyle(state, row2.channelId)) continue;
-      if (!recolor.has(row2.id)) row2.color = {
-        ...home.row.color
-      };
-      row2.lowerLimit = home.row.lowerLimit;
-      row2.upperLimit = home.row.upperLimit;
-      if (home.row.maskVisualization) {
-        row2.maskVisualization = home.row.maskVisualization;
-      }
-    }
-  }
-  function unitSourceIds(state, sourceId) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2) return [];
-    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
-      return channelsOfImage(state, sc2.imageId).filter(isImageChannel).map((c2) => c2.id);
-    }
-    return [
-      sc2.id
-    ];
-  }
-  function canShowChannel(state, sourceId) {
-    if (isChannelShown(state, sourceId)) return true;
-    const next2 = showChannelVis(state, sourceId);
-    return !next2 || fitsCap(state, unitSourceIds(state, sourceId), next2);
-  }
-  function showChannelVis(state, sourceId) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2) return null;
-    const { stackVisibilities: stack2, groupRowVisibilities: rows2 } = state;
-    if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc2)) {
-      const next2 = {
-        ...stack2
-      };
-      for (const id2 of unitSourceIds(state, sourceId)) {
-        next2[ownStyleKey(id2)] = true;
-      }
-      return {
-        stack: next2,
-        rows: rows2
-      };
-    }
-    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
-      const next2 = visibilitiesForRgbUnit({
-        rgbChannels: channelsOfImage(state, sc2.imageId),
-        channelGroups: state.groups,
-        groupRowVisibilities: rows2,
-        stackVisibilities: stack2,
-        visible: true
-      });
-      return {
-        stack: next2.channelVisibilities,
-        rows: next2.channelGroupRowVisibilities
-      };
-    }
-    const home = homeMembership(state, sourceId);
-    if (home) {
-      return {
-        stack: stack2,
-        rows: withGroupRowVisible(rows2, state.groups, home.row.id, true)
-      };
-    }
-    return {
-      stack: {
-        ...stack2,
-        [sourceId]: true
-      },
-      rows: rows2
-    };
-  }
-  function isGroupShown(state, group2) {
-    return group2.channels.some((gc2) => isRowVisible(state, gc2.id));
-  }
-  function groupShownVis(state, group2) {
-    const rows2 = {
-      ...state.groupRowVisibilities
-    };
-    for (const gc2 of group2.channels) rows2[gc2.id] = true;
-    return {
-      stack: withoutOwnStyle(state.stackVisibilities, group2.channels.map((gc2) => gc2.channelId)),
-      rows: rows2
-    };
-  }
-  function canShowGroup(state, group2) {
-    return isGroupShown(state, group2) || fitsCap(state, group2.channels.map((gc2) => gc2.channelId), groupShownVis(state, group2));
-  }
-  const channelActions = {
-    setChannelShown(sourceId, shown) {
-      const state = getChannelState();
-      const sc2 = findChannel(state, sourceId);
-      if (!sc2) return false;
-      if (shown) {
-        const next2 = showChannelVis(state, sourceId);
-        if (!next2 || !fitsCap(state, unitSourceIds(state, sourceId), next2)) {
-          return false;
-        }
-        commitVis(next2);
-        if (isImageChannel(sc2) && !isRgbImage(state, sc2.imageId)) {
-          void assignOwnStyleColor(sourceId);
-        }
-        return true;
-      }
-      const ids2 = unitSourceIds(state, sourceId);
-      if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
-        const next2 = visibilitiesForRgbUnit({
-          rgbChannels: channelsOfImage(state, sc2.imageId),
-          channelGroups: state.groups,
-          groupRowVisibilities: state.groupRowVisibilities,
-          stackVisibilities: state.stackVisibilities,
-          visible: false
-        });
-        commitVis({
-          stack: withoutOwnStyle(next2.channelVisibilities, ids2),
-          rows: next2.channelGroupRowVisibilities
-        });
-        return true;
-      }
-      const rows2 = {
-        ...state.groupRowVisibilities
-      };
-      for (const m2 of membershipsOf(state, sourceId)) rows2[m2.row.id] = false;
-      commitVis({
-        stack: {
-          ...withoutOwnStyle(state.stackVisibilities, ids2),
-          [sourceId]: false
-        },
-        rows: rows2
-      });
-      return true;
-    },
-    setRowShown(groupId, sourceId, shown) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return false;
-      const ids2 = unitSourceIds(state, sourceId);
-      let rows2 = {
-        ...state.groupRowVisibilities
-      };
-      for (const id2 of ids2) {
-        const row2 = rowInGroup(group2, id2);
-        if (!row2) continue;
-        rows2 = shown ? withGroupRowVisible(rows2, state.groups, row2.id, true) : {
-          ...rows2,
-          [row2.id]: false
-        };
-      }
-      const next2 = {
-        stack: shown ? withoutOwnStyle(state.stackVisibilities, ids2) : state.stackVisibilities,
-        rows: rows2
-      };
-      if (shown && !fitsCap(state, ids2, next2)) return false;
-      commitVis(next2);
-      return true;
-    },
-    setGroupShown(groupId, shown) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return false;
-      if (shown) {
-        const next2 = groupShownVis(state, group2);
-        const ids2 = group2.channels.map((gc2) => gc2.channelId);
-        if (!fitsCap(state, ids2, next2)) return false;
-        commitVis(next2);
-        return true;
-      }
-      const rows2 = {
-        ...state.groupRowVisibilities
-      };
-      for (const gc2 of group2.channels) rows2[gc2.id] = false;
-      commitVis({
-        stack: state.stackVisibilities,
-        rows: rows2
-      });
-      return true;
-    },
-    toggleRowShown(groupId, sourceId) {
-      const state = getChannelState();
-      const row2 = rowInGroup(state.groups.find((g2) => g2.id === groupId), sourceId);
-      if (!row2) return false;
-      const show = !isRowVisible(state, row2.id);
-      return channelActions.setRowShown(groupId, sourceId, show) && show;
-    },
-    toggleFromImage(sourceId) {
-      const state = getChannelState();
-      if (isChannelShown(state, sourceId)) {
-        channelActions.setChannelShown(sourceId, false);
-        return false;
-      }
-      const group2 = state.activeGroup;
-      return group2 && rowInGroup(group2, sourceId) ? channelActions.setRowShown(group2.id, sourceId, true) : channelActions.setChannelShown(sourceId, true);
-    },
-    renameChannel(sourceId, name2) {
-      const trimmed = name2.trim();
-      if (!trimmed) return;
-      const doc = useDocumentStore.getState();
-      doc.setImages(patchSourceChannelOnImages(doc.images, sourceId, {
-        name: trimmed
-      }));
-    },
-    showGroup(groupId) {
-      useAppStore.getState().showOnlyChannelGroup(groupId);
-    },
-    clearGroup() {
-      useAppStore.getState().clearActiveChannelGroup();
-    },
-    addToGroup(groupId, sourceId) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return;
-      const ids2 = unitSourceIds(state, sourceId).filter((id2) => !rowInGroup(group2, id2));
-      if (ids2.length === 0) return;
-      const wasShown = isChannelShown(state, sourceId);
-      const newRows = ids2.flatMap((id2, i2) => {
-        const sc2 = findChannel(state, id2);
-        return sc2 ? [
-          makeGroupChannelRow(sc2, group2.channels.length + i2, state.sourceChannels)
-        ] : [];
-      });
-      const nextGroup = {
-        ...group2,
-        channels: [
-          ...group2.channels,
-          ...newRows
-        ]
-      };
-      const recolorable = new Set(recolorableRows(nextGroup, state.sourceChannels).map((gc2) => gc2.id));
-      const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
-      const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
-      adoptHomeStyle(state, newRows, recolor);
-      if (optimize) {
-        for (const row2 of newRows) {
-          if (recolor.has(row2.id)) {
-            row2.color = {
-              ...AWAITING_COLOR
-            };
-            row2.awaitingColor = true;
-          }
-        }
-      }
-      awaitGroupRowFits(newRows);
-      const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
-      commitGroups(nextGroups);
-      const show = wasShown || state.activeGroupId === groupId;
-      const after = getChannelState();
-      let rows2 = {
-        ...after.groupRowVisibilities
-      };
-      for (const row2 of newRows) {
-        rows2 = show ? withGroupRowVisible(rows2, nextGroups, row2.id, true) : {
-          ...rows2,
-          [row2.id]: false
-        };
-      }
-      const next2 = {
-        stack: withoutOwnStyle(after.stackVisibilities, ids2),
-        rows: rows2
-      };
-      if (show && !fitsCap(after, ids2, next2)) {
-        for (const row2 of newRows) next2.rows[row2.id] = false;
-      }
-      commitVis(next2);
-      if (optimize) colorAwaitingRows(groupId);
-    },
-    removeFromGroup(groupId, sourceId) {
-      const state = getChannelState();
-      const ids2 = new Set(unitSourceIds(state, sourceId));
-      commitGroupsDroppingRows(state, state.groups.map((g2) => g2.id === groupId ? {
-        ...g2,
-        channels: g2.channels.filter((gc2) => !ids2.has(gc2.channelId))
-      } : g2));
-    },
-    createGroupFromView() {
-      const state = getChannelState();
-      const ids2 = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id) && !isShownViaRow(state, sc2.id)).map((sc2) => sc2.id);
-      const unique = [
-        ...new Set(ids2.flatMap((id2) => unitSourceIds(state, id2)))
-      ];
-      const rows2 = unique.flatMap((id2, i2) => {
-        const sc2 = findChannel(state, id2);
-        return sc2 ? [
-          makeGroupChannelRow(sc2, i2, state.sourceChannels)
-        ] : [];
-      });
-      adoptHomeStyle(state, rows2);
-      awaitGroupRowFits(rows2);
-      const group2 = {
-        id: crypto.randomUUID(),
-        name: `Group ${state.groups.length + 1}`,
-        channels: rows2
-      };
-      commitGroups([
-        ...state.groups,
-        group2
-      ]);
-      channelActions.showGroup(group2.id);
-      return group2.id;
-    },
-    renameGroup(groupId, name2) {
-      const trimmed = name2.trim();
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!trimmed || !group2 || group2.name === trimmed) return;
-      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
-        ...g2,
-        name: trimmed
-      } : g2));
-    },
-    deleteGroup(groupId) {
-      const state = getChannelState();
-      const next2 = state.groups.filter((g2) => g2.id !== groupId);
-      commitGroupsDroppingRows(state, next2);
-      if (state.activeGroupId === groupId) {
-        if (next2[0]) useAppStore.getState().showOnlyChannelGroup(next2[0].id);
-        else useAppStore.setState({
-          activeChannelGroupId: null
-        });
-      }
-    }
-  };
-  function toUnit(state, sc2) {
-    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
-      key: `rgb:${sc2.imageId}`,
-      id: sc2.id,
-      name: "H&E",
-      rgb: true,
-      imageId: sc2.imageId
-    } : {
-      key: sc2.id,
-      id: sc2.id,
-      name: sc2.name,
-      rgb: false,
-      imageId: sc2.imageId
-    };
-  }
-  const dedupe = (list2) => list2.filter((u2, i2) => list2.findIndex((v2) => v2.key === u2.key) === i2);
-  function imageUnits(state, imageId) {
-    return dedupe(channelsOfImage(state, imageId).map((sc2) => toUnit(state, sc2)));
-  }
-  function groupMembers(state, group2) {
-    return dedupe(group2.channels.flatMap((row2) => {
-      const sc2 = findChannel(state, row2.channelId);
-      return sc2 ? [
-        {
-          ...toUnit(state, sc2),
-          row: row2
-        }
-      ] : [];
-    }));
-  }
-  function groupsUsing(state, unit) {
-    return state.groups.filter((g2) => g2.channels.some((gc2) => gc2.channelId === unit.id));
-  }
-  function channelNameMatchesQuery(name2, query) {
-    const qRaw = query.trim().toLowerCase();
-    if (qRaw.length === 0) return true;
-    const nRaw = name2.toLowerCase();
-    if (nRaw.includes(qRaw)) return true;
-    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
-    if (q2.length === 0) return true;
-    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
-    if (n2.includes(q2)) return true;
-    let i2 = 0;
-    for (let k2 = 0; k2 < n2.length; k2++) {
-      if (n2[k2] === q2[i2]) {
-        i2 += 1;
-        if (i2 === q2.length) return true;
-      }
-    }
-    return false;
-  }
-  const search$3 = "_search_jypkg_2";
-  const styles$D = {
-    search: search$3
-  };
-  function ChannelSearch(props) {
-    return jsxRuntimeExports.jsx("input", {
-      ref: props.inputRef,
-      type: "search",
-      className: cx(minervaTheme.input, styles$D.search),
-      placeholder: "Search channels",
-      "aria-label": props.label,
-      value: props.value,
-      onChange: (e2) => props.onChange(e2.target.value),
-      onKeyDown: (e2) => {
-        var _a2;
-        if (e2.key === "Escape") {
-          e2.preventDefault();
-          if (props.value) props.onChange("");
-          else (_a2 = props.onEscapeEmpty) == null ? void 0 : _a2.call(props);
-        }
-      }
-    });
-  }
-  const SvgChevronDown = (props) => reactExports.createElement("svg", {
-    width: "1em",
-    height: "1em",
-    viewBox: "0 0 12 12",
-    fill: "currentColor",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M2 4L6 8L10 4",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    fill: "none"
-  }));
-  const chevronRight = "_chevronRight_m5cf6_1";
-  const chevronLeft = "_chevronLeft_m5cf6_2";
-  const chevronDown = "_chevronDown_m5cf6_3";
-  const chevronUp = "_chevronUp_m5cf6_4";
-  const styles$C = {
-    chevronRight,
-    chevronLeft,
-    chevronDown,
-    chevronUp
-  };
-  const DIRECTION_CLASS = {
-    right: styles$C.chevronRight,
-    left: styles$C.chevronLeft,
-    down: styles$C.chevronDown,
-    up: styles$C.chevronUp
-  };
-  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
-    return jsxRuntimeExports.jsx(SvgChevronDown, {
-      className: [
-        DIRECTION_CLASS[direction2],
-        className2
-      ].filter(Boolean).join(" "),
-      "aria-hidden": true
-    });
-  }
-  const clamp$1 = "_clamp_12u14_5";
-  const open = "_open_12u14_14";
-  const more = "_more_12u14_29";
-  const less$2 = "_less_12u14_30";
-  const styles$B = {
-    clamp: clamp$1,
-    open,
-    more,
-    less: less$2
-  };
-  const MORE_W = 30;
-  function ClampedChips(props) {
-    const { rows: rows2, open: open2, sig } = props;
-    const ref = reactExports.useRef(null);
-    const [fit, setFit] = reactExports.useState(null);
-    const focusNext = reactExports.useRef(null);
-    const firstHidden = reactExports.useRef(0);
-    const keepSpot = !open2 || Boolean(props.onClose);
-    reactExports.useLayoutEffect(() => {
-      const el2 = ref.current;
-      if (!el2) return;
-      const measure = () => {
-        const list2 = [
-          ...el2.querySelectorAll(":scope > div:not([data-aux])")
-        ];
-        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
-        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
-        const clamped = !open2;
-        for (const c2 of list2) {
-          c2.style.marginRight = "";
-          c2.style.gridColumnStart = "";
-        }
-        let n2 = list2.length;
-        const tops = [
-          ...new Set(list2.map((c2) => c2.offsetTop))
-        ].sort((a2, b2) => a2 - b2);
-        if (tops.length > rows2) {
-          const lastTop = tops[rows2 - 1];
-          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
-          const room = el2.clientWidth - MORE_W;
-          while (n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > room)) {
-            n2--;
-          }
-        }
-        for (const [i2, c2] of list2.entries()) {
-          c2.style.visibility = clamped && i2 >= n2 ? "hidden" : "";
-        }
-        const hidden = list2.slice(n2).filter((c2) => !isSep(c2)).length;
-        firstHidden.current = n2;
-        const last2 = list2[n2 - 1];
-        if (last2 && hidden && keepSpot) {
-          if (getComputedStyle(el2).display === "grid") {
-            list2[n2].style.gridColumnStart = "1";
-          } else {
-            last2.style.marginRight = `${MORE_W}px`;
-          }
-        }
-        const left = last2 ? end(last2) + 4 : 0;
-        const top2 = last2 ? last2.offsetTop : 0;
-        setFit((f2) => !hidden || !keepSpot ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
-          hidden,
-          left,
-          top: top2
-        });
-      };
-      measure();
-      const ro = new ResizeObserver(measure);
-      ro.observe(el2);
-      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
-      return () => ro.disconnect();
-    }, [
-      open2,
-      sig,
-      rows2,
-      keepSpot
-    ]);
-    reactExports.useEffect(() => {
-      var _a2;
-      const el2 = ref.current;
-      const target = focusNext.current;
-      if (!el2 || target === null) return;
-      const to = target === "more" ? el2.querySelector(`.${styles$B.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
-      if (!to) return;
-      focusNext.current = null;
-      to.focus();
-    });
-    return jsxRuntimeExports.jsxs("div", {
-      ref,
-      className: cx(styles$B.clamp, open2 && styles$B.open, props.className),
-      style: {
-        "--rows": rows2
-      },
-      children: [
-        props.children,
-        fit && open2 ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$B.less),
-          style: {
-            left: fit.left,
-            top: fit.top
-          },
-          title: "Show fewer",
-          "aria-label": "Show fewer",
-          onClick: () => {
-            var _a2;
-            focusNext.current = "more";
-            (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
-          },
-          children: jsxRuntimeExports.jsx(ChevronIcon, {
-            direction: "up"
-          })
-        }) : fit ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, styles$B.more),
-          style: {
-            left: fit.left,
-            top: fit.top
-          },
-          title: "Show all",
-          onClick: () => {
-            focusNext.current = firstHidden.current;
-            props.onOpen();
-          },
-          children: `+${fit.hidden}`
-        }) : null
-      ]
-    });
-  }
-  function useCombinedRefs() {
-    for (var _len = arguments.length, refs = new Array(_len), _key = 0; _key < _len; _key++) {
-      refs[_key] = arguments[_key];
-    }
-    return reactExports.useMemo(() => (node2) => {
-      refs.forEach((ref) => ref(node2));
-    }, refs);
-  }
-  const canUseDOM = typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined";
-  function isWindow(element2) {
-    const elementString = Object.prototype.toString.call(element2);
-    return elementString === "[object Window]" || elementString === "[object global]";
-  }
-  function isNode(node2) {
-    return "nodeType" in node2;
-  }
-  function getWindow(target) {
-    var _target$ownerDocument, _target$ownerDocument2;
-    if (!target) {
-      return window;
-    }
-    if (isWindow(target)) {
-      return target;
-    }
-    if (!isNode(target)) {
-      return window;
-    }
-    return (_target$ownerDocument = (_target$ownerDocument2 = target.ownerDocument) == null ? void 0 : _target$ownerDocument2.defaultView) != null ? _target$ownerDocument : window;
-  }
-  function isDocument(node2) {
-    const { Document } = getWindow(node2);
-    return node2 instanceof Document;
-  }
-  function isHTMLElement(node2) {
-    if (isWindow(node2)) {
-      return false;
-    }
-    return node2 instanceof getWindow(node2).HTMLElement;
-  }
-  function isSVGElement(node2) {
-    return node2 instanceof getWindow(node2).SVGElement;
-  }
-  function getOwnerDocument(target) {
-    if (!target) {
-      return document;
-    }
-    if (isWindow(target)) {
-      return target.document;
-    }
-    if (!isNode(target)) {
-      return document;
-    }
-    if (isDocument(target)) {
-      return target;
-    }
-    if (isHTMLElement(target) || isSVGElement(target)) {
-      return target.ownerDocument;
-    }
-    return document;
-  }
-  const useIsomorphicLayoutEffect = canUseDOM ? reactExports.useLayoutEffect : reactExports.useEffect;
-  function useEvent(handler2) {
-    const handlerRef = reactExports.useRef(handler2);
-    useIsomorphicLayoutEffect(() => {
-      handlerRef.current = handler2;
-    });
-    return reactExports.useCallback(function() {
-      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-        args[_key] = arguments[_key];
-      }
-      return handlerRef.current == null ? void 0 : handlerRef.current(...args);
-    }, []);
-  }
-  function useInterval() {
-    const intervalRef = reactExports.useRef(null);
-    const set2 = reactExports.useCallback((listener, duration) => {
-      intervalRef.current = setInterval(listener, duration);
-    }, []);
-    const clear = reactExports.useCallback(() => {
-      if (intervalRef.current !== null) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    }, []);
-    return [
-      set2,
-      clear
-    ];
-  }
-  function useLatestValue(value, dependencies) {
-    if (dependencies === void 0) {
-      dependencies = [
-        value
-      ];
-    }
-    const valueRef = reactExports.useRef(value);
-    useIsomorphicLayoutEffect(() => {
-      if (valueRef.current !== value) {
-        valueRef.current = value;
-      }
-    }, dependencies);
-    return valueRef;
-  }
-  function useLazyMemo(callback, dependencies) {
-    const valueRef = reactExports.useRef();
-    return reactExports.useMemo(() => {
-      const newValue = callback(valueRef.current);
-      valueRef.current = newValue;
-      return newValue;
-    }, [
-      ...dependencies
-    ]);
-  }
-  function useNodeRef(onChange) {
-    const onChangeHandler = useEvent(onChange);
-    const node2 = reactExports.useRef(null);
-    const setNodeRef = reactExports.useCallback((element2) => {
-      if (element2 !== node2.current) {
-        onChangeHandler == null ? void 0 : onChangeHandler(element2, node2.current);
-      }
-      node2.current = element2;
-    }, []);
-    return [
-      node2,
-      setNodeRef
-    ];
-  }
-  function usePrevious(value) {
-    const ref = reactExports.useRef();
-    reactExports.useEffect(() => {
-      ref.current = value;
-    }, [
-      value
-    ]);
-    return ref.current;
-  }
-  let ids = {};
-  function useUniqueId(prefix2, value) {
-    return reactExports.useMemo(() => {
-      if (value) {
-        return value;
-      }
-      const id2 = ids[prefix2] == null ? 0 : ids[prefix2] + 1;
-      ids[prefix2] = id2;
-      return prefix2 + "-" + id2;
-    }, [
-      prefix2,
-      value
-    ]);
-  }
-  function createAdjustmentFn(modifier) {
-    return function(object) {
-      for (var _len = arguments.length, adjustments = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-        adjustments[_key - 1] = arguments[_key];
-      }
-      return adjustments.reduce((accumulator, adjustment) => {
-        const entries = Object.entries(adjustment);
-        for (const [key2, valueAdjustment] of entries) {
-          const value = accumulator[key2];
-          if (value != null) {
-            accumulator[key2] = value + modifier * valueAdjustment;
-          }
-        }
-        return accumulator;
-      }, {
-        ...object
-      });
-    };
-  }
-  const add$2 = createAdjustmentFn(1);
-  const subtract = createAdjustmentFn(-1);
-  function hasViewportRelativeCoordinates(event) {
-    return "clientX" in event && "clientY" in event;
-  }
-  function isKeyboardEvent(event) {
-    if (!event) {
-      return false;
-    }
-    const { KeyboardEvent } = getWindow(event.target);
-    return KeyboardEvent && event instanceof KeyboardEvent;
-  }
-  function isTouchEvent(event) {
-    if (!event) {
-      return false;
-    }
-    const { TouchEvent } = getWindow(event.target);
-    return TouchEvent && event instanceof TouchEvent;
-  }
-  function getEventCoordinates(event) {
-    if (isTouchEvent(event)) {
-      if (event.touches && event.touches.length) {
-        const { clientX: x2, clientY: y2 } = event.touches[0];
-        return {
-          x: x2,
-          y: y2
-        };
-      } else if (event.changedTouches && event.changedTouches.length) {
-        const { clientX: x2, clientY: y2 } = event.changedTouches[0];
-        return {
-          x: x2,
-          y: y2
-        };
-      }
-    }
-    if (hasViewportRelativeCoordinates(event)) {
-      return {
-        x: event.clientX,
-        y: event.clientY
-      };
-    }
-    return null;
-  }
-  const CSS = Object.freeze({
-    Translate: {
-      toString(transform) {
-        if (!transform) {
-          return;
-        }
-        const { x: x2, y: y2 } = transform;
-        return "translate3d(" + (x2 ? Math.round(x2) : 0) + "px, " + (y2 ? Math.round(y2) : 0) + "px, 0)";
-      }
-    },
-    Scale: {
-      toString(transform) {
-        if (!transform) {
-          return;
-        }
-        const { scaleX: scaleX2, scaleY: scaleY2 } = transform;
-        return "scaleX(" + scaleX2 + ") scaleY(" + scaleY2 + ")";
-      }
-    },
-    Transform: {
-      toString(transform) {
-        if (!transform) {
-          return;
-        }
-        return [
-          CSS.Translate.toString(transform),
-          CSS.Scale.toString(transform)
-        ].join(" ");
-      }
-    },
-    Transition: {
-      toString(_ref) {
-        let { property, duration, easing } = _ref;
-        return property + " " + duration + "ms " + easing;
-      }
-    }
-  });
-  const SELECTOR = "a,frame,iframe,input:not([type=hidden]):not(:disabled),select:not(:disabled),textarea:not(:disabled),button:not(:disabled),*[tabindex]";
-  function findFirstFocusableNode(element2) {
-    if (element2.matches(SELECTOR)) {
-      return element2;
-    }
-    return element2.querySelector(SELECTOR);
-  }
-  const hiddenStyles = {
-    display: "none"
-  };
-  function HiddenText(_ref) {
-    let { id: id2, value } = _ref;
-    return React$2.createElement("div", {
-      id: id2,
-      style: hiddenStyles
-    }, value);
-  }
-  function LiveRegion(_ref) {
-    let { id: id2, announcement, ariaLiveType = "assertive" } = _ref;
-    const visuallyHidden2 = {
-      position: "fixed",
-      top: 0,
-      left: 0,
-      width: 1,
-      height: 1,
-      margin: -1,
-      border: 0,
-      padding: 0,
-      overflow: "hidden",
-      clip: "rect(0 0 0 0)",
-      clipPath: "inset(100%)",
-      whiteSpace: "nowrap"
-    };
-    return React$2.createElement("div", {
-      id: id2,
-      style: visuallyHidden2,
-      role: "status",
-      "aria-live": ariaLiveType,
-      "aria-atomic": true
-    }, announcement);
-  }
-  function useAnnouncement() {
-    const [announcement, setAnnouncement] = reactExports.useState("");
-    const announce = reactExports.useCallback((value) => {
-      if (value != null) {
-        setAnnouncement(value);
-      }
-    }, []);
-    return {
-      announce,
-      announcement
-    };
-  }
-  const DndMonitorContext = reactExports.createContext(null);
-  function useDndMonitor(listener) {
-    const registerListener = reactExports.useContext(DndMonitorContext);
-    reactExports.useEffect(() => {
-      if (!registerListener) {
-        throw new Error("useDndMonitor must be used within a children of <DndContext>");
-      }
-      const unsubscribe = registerListener(listener);
-      return unsubscribe;
-    }, [
-      listener,
-      registerListener
-    ]);
-  }
-  function useDndMonitorProvider() {
-    const [listeners2] = reactExports.useState(() => /* @__PURE__ */ new Set());
-    const registerListener = reactExports.useCallback((listener) => {
-      listeners2.add(listener);
-      return () => listeners2.delete(listener);
-    }, [
-      listeners2
-    ]);
-    const dispatch = reactExports.useCallback((_ref) => {
-      let { type, event } = _ref;
-      listeners2.forEach((listener) => {
-        var _listener$type;
-        return (_listener$type = listener[type]) == null ? void 0 : _listener$type.call(listener, event);
-      });
-    }, [
-      listeners2
-    ]);
-    return [
-      dispatch,
-      registerListener
-    ];
-  }
-  const defaultScreenReaderInstructions = {
-    draggable: "\n    To pick up a draggable item, press the space bar.\n    While dragging, use the arrow keys to move the item.\n    Press space again to drop the item in its new position, or press escape to cancel.\n  "
-  };
-  const defaultAnnouncements = {
-    onDragStart(_ref) {
-      let { active: active2 } = _ref;
-      return "Picked up draggable item " + active2.id + ".";
-    },
-    onDragOver(_ref2) {
-      let { active: active2, over: over2 } = _ref2;
-      if (over2) {
-        return "Draggable item " + active2.id + " was moved over droppable area " + over2.id + ".";
-      }
-      return "Draggable item " + active2.id + " is no longer over a droppable area.";
-    },
-    onDragEnd(_ref3) {
-      let { active: active2, over: over2 } = _ref3;
-      if (over2) {
-        return "Draggable item " + active2.id + " was dropped over droppable area " + over2.id;
-      }
-      return "Draggable item " + active2.id + " was dropped.";
-    },
-    onDragCancel(_ref4) {
-      let { active: active2 } = _ref4;
-      return "Dragging was cancelled. Draggable item " + active2.id + " was dropped.";
-    }
-  };
-  function Accessibility(_ref) {
-    let { announcements = defaultAnnouncements, container: container2, hiddenTextDescribedById, screenReaderInstructions = defaultScreenReaderInstructions } = _ref;
-    const { announce, announcement } = useAnnouncement();
-    const liveRegionId = useUniqueId("DndLiveRegion");
-    const [mounted, setMounted] = reactExports.useState(false);
-    reactExports.useEffect(() => {
-      setMounted(true);
-    }, []);
-    useDndMonitor(reactExports.useMemo(() => ({
-      onDragStart(_ref2) {
-        let { active: active2 } = _ref2;
-        announce(announcements.onDragStart({
-          active: active2
-        }));
-      },
-      onDragMove(_ref3) {
-        let { active: active2, over: over2 } = _ref3;
-        if (announcements.onDragMove) {
-          announce(announcements.onDragMove({
-            active: active2,
-            over: over2
-          }));
-        }
-      },
-      onDragOver(_ref4) {
-        let { active: active2, over: over2 } = _ref4;
-        announce(announcements.onDragOver({
-          active: active2,
-          over: over2
-        }));
-      },
-      onDragEnd(_ref5) {
-        let { active: active2, over: over2 } = _ref5;
-        announce(announcements.onDragEnd({
-          active: active2,
-          over: over2
-        }));
-      },
-      onDragCancel(_ref6) {
-        let { active: active2, over: over2 } = _ref6;
-        announce(announcements.onDragCancel({
-          active: active2,
-          over: over2
-        }));
-      }
-    }), [
-      announce,
-      announcements
-    ]));
-    if (!mounted) {
-      return null;
-    }
-    const markup2 = React$2.createElement(React$2.Fragment, null, React$2.createElement(HiddenText, {
-      id: hiddenTextDescribedById,
-      value: screenReaderInstructions.draggable
-    }), React$2.createElement(LiveRegion, {
-      id: liveRegionId,
-      announcement
-    }));
-    return container2 ? reactDomExports.createPortal(markup2, container2) : markup2;
-  }
-  var Action;
-  (function(Action2) {
-    Action2["DragStart"] = "dragStart";
-    Action2["DragMove"] = "dragMove";
-    Action2["DragEnd"] = "dragEnd";
-    Action2["DragCancel"] = "dragCancel";
-    Action2["DragOver"] = "dragOver";
-    Action2["RegisterDroppable"] = "registerDroppable";
-    Action2["SetDroppableDisabled"] = "setDroppableDisabled";
-    Action2["UnregisterDroppable"] = "unregisterDroppable";
-  })(Action || (Action = {}));
-  function noop() {
-  }
-  function useSensor(sensor, options) {
-    return reactExports.useMemo(() => ({
-      sensor,
-      options: options != null ? options : {}
-    }), [
-      sensor,
-      options
-    ]);
-  }
-  function useSensors() {
-    for (var _len = arguments.length, sensors = new Array(_len), _key = 0; _key < _len; _key++) {
-      sensors[_key] = arguments[_key];
-    }
-    return reactExports.useMemo(() => [
-      ...sensors
-    ].filter((sensor) => sensor != null), [
-      ...sensors
-    ]);
-  }
-  const defaultCoordinates = Object.freeze({
-    x: 0,
-    y: 0
-  });
-  function distanceBetween(p1, p2) {
-    return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
-  }
-  function getRelativeTransformOrigin(event, rect) {
-    const eventCoordinates = getEventCoordinates(event);
-    if (!eventCoordinates) {
-      return "0 0";
-    }
-    const transformOrigin = {
-      x: (eventCoordinates.x - rect.left) / rect.width * 100,
-      y: (eventCoordinates.y - rect.top) / rect.height * 100
-    };
-    return transformOrigin.x + "% " + transformOrigin.y + "%";
-  }
-  function sortCollisionsAsc(_ref, _ref2) {
-    let { data: { value: a2 } } = _ref;
-    let { data: { value: b2 } } = _ref2;
-    return a2 - b2;
-  }
-  function sortCollisionsDesc(_ref3, _ref4) {
-    let { data: { value: a2 } } = _ref3;
-    let { data: { value: b2 } } = _ref4;
-    return b2 - a2;
-  }
-  function cornersOfRectangle(_ref5) {
-    let { left, top: top2, height, width } = _ref5;
-    return [
-      {
-        x: left,
-        y: top2
-      },
-      {
-        x: left + width,
-        y: top2
-      },
-      {
-        x: left,
-        y: top2 + height
-      },
-      {
-        x: left + width,
-        y: top2 + height
-      }
-    ];
-  }
-  function getFirstCollision(collisions, property) {
-    if (!collisions || collisions.length === 0) {
-      return null;
-    }
-    const [firstCollision] = collisions;
-    return firstCollision[property];
-  }
-  function centerOfRectangle(rect, left, top2) {
-    if (left === void 0) {
-      left = rect.left;
-    }
-    if (top2 === void 0) {
-      top2 = rect.top;
-    }
-    return {
-      x: left + rect.width * 0.5,
-      y: top2 + rect.height * 0.5
-    };
-  }
-  const closestCenter = (_ref) => {
-    let { collisionRect, droppableRects, droppableContainers } = _ref;
-    const centerRect = centerOfRectangle(collisionRect, collisionRect.left, collisionRect.top);
-    const collisions = [];
-    for (const droppableContainer of droppableContainers) {
-      const { id: id2 } = droppableContainer;
-      const rect = droppableRects.get(id2);
-      if (rect) {
-        const distBetween = distanceBetween(centerOfRectangle(rect), centerRect);
-        collisions.push({
-          id: id2,
-          data: {
-            droppableContainer,
-            value: distBetween
-          }
-        });
-      }
-    }
-    return collisions.sort(sortCollisionsAsc);
-  };
-  const closestCorners = (_ref) => {
-    let { collisionRect, droppableRects, droppableContainers } = _ref;
-    const corners = cornersOfRectangle(collisionRect);
-    const collisions = [];
-    for (const droppableContainer of droppableContainers) {
-      const { id: id2 } = droppableContainer;
-      const rect = droppableRects.get(id2);
-      if (rect) {
-        const rectCorners = cornersOfRectangle(rect);
-        const distances = corners.reduce((accumulator, corner, index2) => {
-          return accumulator + distanceBetween(rectCorners[index2], corner);
-        }, 0);
-        const effectiveDistance = Number((distances / 4).toFixed(4));
-        collisions.push({
-          id: id2,
-          data: {
-            droppableContainer,
-            value: effectiveDistance
-          }
-        });
-      }
-    }
-    return collisions.sort(sortCollisionsAsc);
-  };
-  function getIntersectionRatio(entry, target) {
-    const top2 = Math.max(target.top, entry.top);
-    const left = Math.max(target.left, entry.left);
-    const right = Math.min(target.left + target.width, entry.left + entry.width);
-    const bottom = Math.min(target.top + target.height, entry.top + entry.height);
-    const width = right - left;
-    const height = bottom - top2;
-    if (left < right && top2 < bottom) {
-      const targetArea = target.width * target.height;
-      const entryArea = entry.width * entry.height;
-      const intersectionArea = width * height;
-      const intersectionRatio = intersectionArea / (targetArea + entryArea - intersectionArea);
-      return Number(intersectionRatio.toFixed(4));
-    }
-    return 0;
-  }
-  const rectIntersection = (_ref) => {
-    let { collisionRect, droppableRects, droppableContainers } = _ref;
-    const collisions = [];
-    for (const droppableContainer of droppableContainers) {
-      const { id: id2 } = droppableContainer;
-      const rect = droppableRects.get(id2);
-      if (rect) {
-        const intersectionRatio = getIntersectionRatio(rect, collisionRect);
-        if (intersectionRatio > 0) {
-          collisions.push({
-            id: id2,
-            data: {
-              droppableContainer,
-              value: intersectionRatio
-            }
-          });
-        }
-      }
-    }
-    return collisions.sort(sortCollisionsDesc);
-  };
-  function isPointWithinRect(point2, rect) {
-    const { top: top2, left, bottom, right } = rect;
-    return top2 <= point2.y && point2.y <= bottom && left <= point2.x && point2.x <= right;
-  }
-  const pointerWithin = (_ref) => {
-    let { droppableContainers, droppableRects, pointerCoordinates } = _ref;
-    if (!pointerCoordinates) {
-      return [];
-    }
-    const collisions = [];
-    for (const droppableContainer of droppableContainers) {
-      const { id: id2 } = droppableContainer;
-      const rect = droppableRects.get(id2);
-      if (rect && isPointWithinRect(pointerCoordinates, rect)) {
-        const corners = cornersOfRectangle(rect);
-        const distances = corners.reduce((accumulator, corner) => {
-          return accumulator + distanceBetween(pointerCoordinates, corner);
-        }, 0);
-        const effectiveDistance = Number((distances / 4).toFixed(4));
-        collisions.push({
-          id: id2,
-          data: {
-            droppableContainer,
-            value: effectiveDistance
-          }
-        });
-      }
-    }
-    return collisions.sort(sortCollisionsAsc);
-  };
-  function adjustScale(transform, rect1, rect2) {
-    return {
-      ...transform,
-      scaleX: rect1 && rect2 ? rect1.width / rect2.width : 1,
-      scaleY: rect1 && rect2 ? rect1.height / rect2.height : 1
-    };
-  }
-  function getRectDelta(rect1, rect2) {
-    return rect1 && rect2 ? {
-      x: rect1.left - rect2.left,
-      y: rect1.top - rect2.top
-    } : defaultCoordinates;
-  }
-  function createRectAdjustmentFn(modifier) {
-    return function adjustClientRect(rect) {
-      for (var _len = arguments.length, adjustments = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-        adjustments[_key - 1] = arguments[_key];
-      }
-      return adjustments.reduce((acc, adjustment) => ({
-        ...acc,
-        top: acc.top + modifier * adjustment.y,
-        bottom: acc.bottom + modifier * adjustment.y,
-        left: acc.left + modifier * adjustment.x,
-        right: acc.right + modifier * adjustment.x
-      }), {
-        ...rect
-      });
-    };
-  }
-  const getAdjustedRect = createRectAdjustmentFn(1);
-  function parseTransform$1(transform) {
-    if (transform.startsWith("matrix3d(")) {
-      const transformArray = transform.slice(9, -1).split(/, /);
-      return {
-        x: +transformArray[12],
-        y: +transformArray[13],
-        scaleX: +transformArray[0],
-        scaleY: +transformArray[5]
-      };
-    } else if (transform.startsWith("matrix(")) {
-      const transformArray = transform.slice(7, -1).split(/, /);
-      return {
-        x: +transformArray[4],
-        y: +transformArray[5],
-        scaleX: +transformArray[0],
-        scaleY: +transformArray[3]
-      };
-    }
-    return null;
-  }
-  function inverseTransform(rect, transform, transformOrigin) {
-    const parsedTransform = parseTransform$1(transform);
-    if (!parsedTransform) {
-      return rect;
-    }
-    const { scaleX: scaleX2, scaleY: scaleY2, x: translateX, y: translateY } = parsedTransform;
-    const x2 = rect.left - translateX - (1 - scaleX2) * parseFloat(transformOrigin);
-    const y2 = rect.top - translateY - (1 - scaleY2) * parseFloat(transformOrigin.slice(transformOrigin.indexOf(" ") + 1));
-    const w2 = scaleX2 ? rect.width / scaleX2 : rect.width;
-    const h2 = scaleY2 ? rect.height / scaleY2 : rect.height;
-    return {
-      width: w2,
-      height: h2,
-      top: y2,
-      right: x2 + w2,
-      bottom: y2 + h2,
-      left: x2
-    };
-  }
-  const defaultOptions = {
-    ignoreTransform: false
-  };
-  function getClientRect(element2, options) {
-    if (options === void 0) {
-      options = defaultOptions;
-    }
-    let rect = element2.getBoundingClientRect();
-    if (options.ignoreTransform) {
-      const { transform, transformOrigin } = getWindow(element2).getComputedStyle(element2);
-      if (transform) {
-        rect = inverseTransform(rect, transform, transformOrigin);
-      }
-    }
-    const { top: top2, left, width, height, bottom, right } = rect;
-    return {
-      top: top2,
-      left,
-      width,
-      height,
-      bottom,
-      right
-    };
-  }
-  function getTransformAgnosticClientRect(element2) {
-    return getClientRect(element2, {
-      ignoreTransform: true
-    });
-  }
-  function getWindowClientRect(element2) {
-    const width = element2.innerWidth;
-    const height = element2.innerHeight;
-    return {
-      top: 0,
-      left: 0,
-      right: width,
-      bottom: height,
-      width,
-      height
-    };
-  }
-  function isFixed(node2, computedStyle) {
-    if (computedStyle === void 0) {
-      computedStyle = getWindow(node2).getComputedStyle(node2);
-    }
-    return computedStyle.position === "fixed";
-  }
-  function isScrollable(element2, computedStyle) {
-    if (computedStyle === void 0) {
-      computedStyle = getWindow(element2).getComputedStyle(element2);
-    }
-    const overflowRegex = /(auto|scroll|overlay)/;
-    const properties2 = [
-      "overflow",
-      "overflowX",
-      "overflowY"
-    ];
-    return properties2.some((property) => {
-      const value = computedStyle[property];
-      return typeof value === "string" ? overflowRegex.test(value) : false;
-    });
-  }
-  function getScrollableAncestors(element2, limit) {
-    const scrollParents = [];
-    function findScrollableAncestors(node2) {
-      if (limit != null && scrollParents.length >= limit) {
-        return scrollParents;
-      }
-      if (!node2) {
-        return scrollParents;
-      }
-      if (isDocument(node2) && node2.scrollingElement != null && !scrollParents.includes(node2.scrollingElement)) {
-        scrollParents.push(node2.scrollingElement);
-        return scrollParents;
-      }
-      if (!isHTMLElement(node2) || isSVGElement(node2)) {
-        return scrollParents;
-      }
-      if (scrollParents.includes(node2)) {
-        return scrollParents;
-      }
-      const computedStyle = getWindow(element2).getComputedStyle(node2);
-      if (node2 !== element2) {
-        if (isScrollable(node2, computedStyle)) {
-          scrollParents.push(node2);
-        }
-      }
-      if (isFixed(node2, computedStyle)) {
-        return scrollParents;
-      }
-      return findScrollableAncestors(node2.parentNode);
-    }
-    if (!element2) {
-      return scrollParents;
-    }
-    return findScrollableAncestors(element2);
-  }
-  function getFirstScrollableAncestor(node2) {
-    const [firstScrollableAncestor] = getScrollableAncestors(node2, 1);
-    return firstScrollableAncestor != null ? firstScrollableAncestor : null;
-  }
-  function getScrollableElement(element2) {
-    if (!canUseDOM || !element2) {
-      return null;
-    }
-    if (isWindow(element2)) {
-      return element2;
-    }
-    if (!isNode(element2)) {
-      return null;
-    }
-    if (isDocument(element2) || element2 === getOwnerDocument(element2).scrollingElement) {
-      return window;
-    }
-    if (isHTMLElement(element2)) {
-      return element2;
-    }
-    return null;
-  }
-  function getScrollXCoordinate(element2) {
-    if (isWindow(element2)) {
-      return element2.scrollX;
-    }
-    return element2.scrollLeft;
-  }
-  function getScrollYCoordinate(element2) {
-    if (isWindow(element2)) {
-      return element2.scrollY;
-    }
-    return element2.scrollTop;
-  }
-  function getScrollCoordinates(element2) {
-    return {
-      x: getScrollXCoordinate(element2),
-      y: getScrollYCoordinate(element2)
-    };
-  }
-  var Direction;
-  (function(Direction2) {
-    Direction2[Direction2["Forward"] = 1] = "Forward";
-    Direction2[Direction2["Backward"] = -1] = "Backward";
-  })(Direction || (Direction = {}));
-  function isDocumentScrollingElement(element2) {
-    if (!canUseDOM || !element2) {
-      return false;
-    }
-    return element2 === document.scrollingElement;
-  }
-  function getScrollPosition(scrollingContainer) {
-    const minScroll = {
-      x: 0,
-      y: 0
-    };
-    const dimensions = isDocumentScrollingElement(scrollingContainer) ? {
-      height: window.innerHeight,
-      width: window.innerWidth
-    } : {
-      height: scrollingContainer.clientHeight,
-      width: scrollingContainer.clientWidth
-    };
-    const maxScroll = {
-      x: scrollingContainer.scrollWidth - dimensions.width,
-      y: scrollingContainer.scrollHeight - dimensions.height
-    };
-    const isTop = scrollingContainer.scrollTop <= minScroll.y;
-    const isLeft = scrollingContainer.scrollLeft <= minScroll.x;
-    const isBottom = scrollingContainer.scrollTop >= maxScroll.y;
-    const isRight = scrollingContainer.scrollLeft >= maxScroll.x;
-    return {
-      isTop,
-      isLeft,
-      isBottom,
-      isRight,
-      maxScroll,
-      minScroll
-    };
-  }
-  const defaultThreshold = {
-    x: 0.2,
-    y: 0.2
-  };
-  function getScrollDirectionAndSpeed(scrollContainer, scrollContainerRect, _ref, acceleration, thresholdPercentage) {
-    let { top: top2, left, right, bottom } = _ref;
-    if (acceleration === void 0) {
-      acceleration = 10;
-    }
-    if (thresholdPercentage === void 0) {
-      thresholdPercentage = defaultThreshold;
-    }
-    const { isTop, isBottom, isLeft, isRight } = getScrollPosition(scrollContainer);
-    const direction2 = {
-      x: 0,
-      y: 0
-    };
-    const speed = {
-      x: 0,
-      y: 0
-    };
-    const threshold = {
-      height: scrollContainerRect.height * thresholdPercentage.y,
-      width: scrollContainerRect.width * thresholdPercentage.x
-    };
-    if (!isTop && top2 <= scrollContainerRect.top + threshold.height) {
-      direction2.y = Direction.Backward;
-      speed.y = acceleration * Math.abs((scrollContainerRect.top + threshold.height - top2) / threshold.height);
-    } else if (!isBottom && bottom >= scrollContainerRect.bottom - threshold.height) {
-      direction2.y = Direction.Forward;
-      speed.y = acceleration * Math.abs((scrollContainerRect.bottom - threshold.height - bottom) / threshold.height);
-    }
-    if (!isRight && right >= scrollContainerRect.right - threshold.width) {
-      direction2.x = Direction.Forward;
-      speed.x = acceleration * Math.abs((scrollContainerRect.right - threshold.width - right) / threshold.width);
-    } else if (!isLeft && left <= scrollContainerRect.left + threshold.width) {
-      direction2.x = Direction.Backward;
-      speed.x = acceleration * Math.abs((scrollContainerRect.left + threshold.width - left) / threshold.width);
-    }
-    return {
-      direction: direction2,
-      speed
-    };
-  }
-  function getScrollElementRect(element2) {
-    if (element2 === document.scrollingElement) {
-      const { innerWidth, innerHeight } = window;
-      return {
-        top: 0,
-        left: 0,
-        right: innerWidth,
-        bottom: innerHeight,
-        width: innerWidth,
-        height: innerHeight
-      };
-    }
-    const { top: top2, left, right, bottom } = element2.getBoundingClientRect();
-    return {
-      top: top2,
-      left,
-      right,
-      bottom,
-      width: element2.clientWidth,
-      height: element2.clientHeight
-    };
-  }
-  function getScrollOffsets(scrollableAncestors) {
-    return scrollableAncestors.reduce((acc, node2) => {
-      return add$2(acc, getScrollCoordinates(node2));
-    }, defaultCoordinates);
-  }
-  function getScrollXOffset(scrollableAncestors) {
-    return scrollableAncestors.reduce((acc, node2) => {
-      return acc + getScrollXCoordinate(node2);
-    }, 0);
-  }
-  function getScrollYOffset(scrollableAncestors) {
-    return scrollableAncestors.reduce((acc, node2) => {
-      return acc + getScrollYCoordinate(node2);
-    }, 0);
-  }
-  function scrollIntoViewIfNeeded(element2, measure) {
-    if (measure === void 0) {
-      measure = getClientRect;
-    }
-    if (!element2) {
-      return;
-    }
-    const { top: top2, left, bottom, right } = measure(element2);
-    const firstScrollableAncestor = getFirstScrollableAncestor(element2);
-    if (!firstScrollableAncestor) {
-      return;
-    }
-    if (bottom <= 0 || right <= 0 || top2 >= window.innerHeight || left >= window.innerWidth) {
-      element2.scrollIntoView({
-        block: "center",
-        inline: "center"
-      });
-    }
-  }
-  const properties$2 = [
-    [
-      "x",
-      [
-        "left",
-        "right"
-      ],
-      getScrollXOffset
-    ],
-    [
-      "y",
-      [
-        "top",
-        "bottom"
-      ],
-      getScrollYOffset
-    ]
-  ];
-  class Rect {
-    constructor(rect, element2) {
-      this.rect = void 0;
-      this.width = void 0;
-      this.height = void 0;
-      this.top = void 0;
-      this.bottom = void 0;
-      this.right = void 0;
-      this.left = void 0;
-      const scrollableAncestors = getScrollableAncestors(element2);
-      const scrollOffsets = getScrollOffsets(scrollableAncestors);
-      this.rect = {
-        ...rect
-      };
-      this.width = rect.width;
-      this.height = rect.height;
-      for (const [axis, keys2, getScrollOffset] of properties$2) {
-        for (const key2 of keys2) {
-          Object.defineProperty(this, key2, {
-            get: () => {
-              const currentOffsets = getScrollOffset(scrollableAncestors);
-              const scrollOffsetsDeltla = scrollOffsets[axis] - currentOffsets;
-              return this.rect[key2] + scrollOffsetsDeltla;
-            },
-            enumerable: true
-          });
-        }
-      }
-      Object.defineProperty(this, "rect", {
-        enumerable: false
-      });
-    }
-  }
-  class Listeners {
-    constructor(target) {
-      this.target = void 0;
-      this.listeners = [];
-      this.removeAll = () => {
-        this.listeners.forEach((listener) => {
-          var _this$target;
-          return (_this$target = this.target) == null ? void 0 : _this$target.removeEventListener(...listener);
-        });
-      };
-      this.target = target;
-    }
-    add(eventName, handler2, options) {
-      var _this$target2;
-      (_this$target2 = this.target) == null ? void 0 : _this$target2.addEventListener(eventName, handler2, options);
-      this.listeners.push([
-        eventName,
-        handler2,
-        options
-      ]);
-    }
-  }
-  function getEventListenerTarget(target) {
-    const { EventTarget } = getWindow(target);
-    return target instanceof EventTarget ? target : getOwnerDocument(target);
-  }
-  function hasExceededDistance(delta, measurement) {
-    const dx = Math.abs(delta.x);
-    const dy = Math.abs(delta.y);
-    if (typeof measurement === "number") {
-      return Math.sqrt(dx ** 2 + dy ** 2) > measurement;
-    }
-    if ("x" in measurement && "y" in measurement) {
-      return dx > measurement.x && dy > measurement.y;
-    }
-    if ("x" in measurement) {
-      return dx > measurement.x;
-    }
-    if ("y" in measurement) {
-      return dy > measurement.y;
-    }
-    return false;
-  }
-  var EventName;
-  (function(EventName2) {
-    EventName2["Click"] = "click";
-    EventName2["DragStart"] = "dragstart";
-    EventName2["Keydown"] = "keydown";
-    EventName2["ContextMenu"] = "contextmenu";
-    EventName2["Resize"] = "resize";
-    EventName2["SelectionChange"] = "selectionchange";
-    EventName2["VisibilityChange"] = "visibilitychange";
-  })(EventName || (EventName = {}));
-  function preventDefault(event) {
-    event.preventDefault();
-  }
-  function stopPropagation$1(event) {
-    event.stopPropagation();
-  }
-  var KeyboardCode;
-  (function(KeyboardCode2) {
-    KeyboardCode2["Space"] = "Space";
-    KeyboardCode2["Down"] = "ArrowDown";
-    KeyboardCode2["Right"] = "ArrowRight";
-    KeyboardCode2["Left"] = "ArrowLeft";
-    KeyboardCode2["Up"] = "ArrowUp";
-    KeyboardCode2["Esc"] = "Escape";
-    KeyboardCode2["Enter"] = "Enter";
-    KeyboardCode2["Tab"] = "Tab";
-  })(KeyboardCode || (KeyboardCode = {}));
-  const defaultKeyboardCodes = {
-    start: [
-      KeyboardCode.Space,
-      KeyboardCode.Enter
-    ],
-    cancel: [
-      KeyboardCode.Esc
-    ],
-    end: [
-      KeyboardCode.Space,
-      KeyboardCode.Enter,
-      KeyboardCode.Tab
-    ]
-  };
-  const defaultKeyboardCoordinateGetter = (event, _ref) => {
-    let { currentCoordinates } = _ref;
-    switch (event.code) {
-      case KeyboardCode.Right:
-        return {
-          ...currentCoordinates,
-          x: currentCoordinates.x + 25
-        };
-      case KeyboardCode.Left:
-        return {
-          ...currentCoordinates,
-          x: currentCoordinates.x - 25
-        };
-      case KeyboardCode.Down:
-        return {
-          ...currentCoordinates,
-          y: currentCoordinates.y + 25
-        };
-      case KeyboardCode.Up:
-        return {
-          ...currentCoordinates,
-          y: currentCoordinates.y - 25
-        };
-    }
-    return void 0;
-  };
-  class KeyboardSensor {
-    constructor(props) {
-      this.props = void 0;
-      this.autoScrollEnabled = false;
-      this.referenceCoordinates = void 0;
-      this.listeners = void 0;
-      this.windowListeners = void 0;
-      this.props = props;
-      const { event: { target } } = props;
-      this.props = props;
-      this.listeners = new Listeners(getOwnerDocument(target));
-      this.windowListeners = new Listeners(getWindow(target));
-      this.handleKeyDown = this.handleKeyDown.bind(this);
-      this.handleCancel = this.handleCancel.bind(this);
-      this.attach();
-    }
-    attach() {
-      this.handleStart();
-      this.windowListeners.add(EventName.Resize, this.handleCancel);
-      this.windowListeners.add(EventName.VisibilityChange, this.handleCancel);
-      setTimeout(() => this.listeners.add(EventName.Keydown, this.handleKeyDown));
-    }
-    handleStart() {
-      const { activeNode, onStart } = this.props;
-      const node2 = activeNode.node.current;
-      if (node2) {
-        scrollIntoViewIfNeeded(node2);
-      }
-      onStart(defaultCoordinates);
-    }
-    handleKeyDown(event) {
-      if (isKeyboardEvent(event)) {
-        const { active: active2, context, options } = this.props;
-        const { keyboardCodes = defaultKeyboardCodes, coordinateGetter = defaultKeyboardCoordinateGetter, scrollBehavior = "smooth" } = options;
-        const { code: code2 } = event;
-        if (keyboardCodes.end.includes(code2)) {
-          this.handleEnd(event);
-          return;
-        }
-        if (keyboardCodes.cancel.includes(code2)) {
-          this.handleCancel(event);
-          return;
-        }
-        const { collisionRect } = context.current;
-        const currentCoordinates = collisionRect ? {
-          x: collisionRect.left,
-          y: collisionRect.top
-        } : defaultCoordinates;
-        if (!this.referenceCoordinates) {
-          this.referenceCoordinates = currentCoordinates;
-        }
-        const newCoordinates = coordinateGetter(event, {
-          active: active2,
-          context: context.current,
-          currentCoordinates
-        });
-        if (newCoordinates) {
-          const coordinatesDelta = subtract(newCoordinates, currentCoordinates);
-          const scrollDelta = {
-            x: 0,
-            y: 0
-          };
-          const { scrollableAncestors } = context.current;
-          for (const scrollContainer of scrollableAncestors) {
-            const direction2 = event.code;
-            const { isTop, isRight, isLeft, isBottom, maxScroll, minScroll } = getScrollPosition(scrollContainer);
-            const scrollElementRect = getScrollElementRect(scrollContainer);
-            const clampedCoordinates = {
-              x: Math.min(direction2 === KeyboardCode.Right ? scrollElementRect.right - scrollElementRect.width / 2 : scrollElementRect.right, Math.max(direction2 === KeyboardCode.Right ? scrollElementRect.left : scrollElementRect.left + scrollElementRect.width / 2, newCoordinates.x)),
-              y: Math.min(direction2 === KeyboardCode.Down ? scrollElementRect.bottom - scrollElementRect.height / 2 : scrollElementRect.bottom, Math.max(direction2 === KeyboardCode.Down ? scrollElementRect.top : scrollElementRect.top + scrollElementRect.height / 2, newCoordinates.y))
-            };
-            const canScrollX = direction2 === KeyboardCode.Right && !isRight || direction2 === KeyboardCode.Left && !isLeft;
-            const canScrollY = direction2 === KeyboardCode.Down && !isBottom || direction2 === KeyboardCode.Up && !isTop;
-            if (canScrollX && clampedCoordinates.x !== newCoordinates.x) {
-              const newScrollCoordinates = scrollContainer.scrollLeft + coordinatesDelta.x;
-              const canScrollToNewCoordinates = direction2 === KeyboardCode.Right && newScrollCoordinates <= maxScroll.x || direction2 === KeyboardCode.Left && newScrollCoordinates >= minScroll.x;
-              if (canScrollToNewCoordinates && !coordinatesDelta.y) {
-                scrollContainer.scrollTo({
-                  left: newScrollCoordinates,
-                  behavior: scrollBehavior
-                });
-                return;
-              }
-              if (canScrollToNewCoordinates) {
-                scrollDelta.x = scrollContainer.scrollLeft - newScrollCoordinates;
-              } else {
-                scrollDelta.x = direction2 === KeyboardCode.Right ? scrollContainer.scrollLeft - maxScroll.x : scrollContainer.scrollLeft - minScroll.x;
-              }
-              if (scrollDelta.x) {
-                scrollContainer.scrollBy({
-                  left: -scrollDelta.x,
-                  behavior: scrollBehavior
-                });
-              }
-              break;
-            } else if (canScrollY && clampedCoordinates.y !== newCoordinates.y) {
-              const newScrollCoordinates = scrollContainer.scrollTop + coordinatesDelta.y;
-              const canScrollToNewCoordinates = direction2 === KeyboardCode.Down && newScrollCoordinates <= maxScroll.y || direction2 === KeyboardCode.Up && newScrollCoordinates >= minScroll.y;
-              if (canScrollToNewCoordinates && !coordinatesDelta.x) {
-                scrollContainer.scrollTo({
-                  top: newScrollCoordinates,
-                  behavior: scrollBehavior
-                });
-                return;
-              }
-              if (canScrollToNewCoordinates) {
-                scrollDelta.y = scrollContainer.scrollTop - newScrollCoordinates;
-              } else {
-                scrollDelta.y = direction2 === KeyboardCode.Down ? scrollContainer.scrollTop - maxScroll.y : scrollContainer.scrollTop - minScroll.y;
-              }
-              if (scrollDelta.y) {
-                scrollContainer.scrollBy({
-                  top: -scrollDelta.y,
-                  behavior: scrollBehavior
-                });
-              }
-              break;
-            }
-          }
-          this.handleMove(event, add$2(subtract(newCoordinates, this.referenceCoordinates), scrollDelta));
-        }
-      }
-    }
-    handleMove(event, coordinates) {
-      const { onMove } = this.props;
-      event.preventDefault();
-      onMove(coordinates);
-    }
-    handleEnd(event) {
-      const { onEnd } = this.props;
-      event.preventDefault();
-      this.detach();
-      onEnd();
-    }
-    handleCancel(event) {
-      const { onCancel } = this.props;
-      event.preventDefault();
-      this.detach();
-      onCancel();
-    }
-    detach() {
-      this.listeners.removeAll();
-      this.windowListeners.removeAll();
-    }
-  }
-  KeyboardSensor.activators = [
-    {
-      eventName: "onKeyDown",
-      handler: (event, _ref, _ref2) => {
-        let { keyboardCodes = defaultKeyboardCodes, onActivation } = _ref;
-        let { active: active2 } = _ref2;
-        const { code: code2 } = event.nativeEvent;
-        if (keyboardCodes.start.includes(code2)) {
-          const activator = active2.activatorNode.current;
-          if (activator && event.target !== activator) {
-            return false;
-          }
-          event.preventDefault();
-          onActivation == null ? void 0 : onActivation({
-            event: event.nativeEvent
-          });
-          return true;
-        }
-        return false;
-      }
-    }
-  ];
-  function isDistanceConstraint(constraint) {
-    return Boolean(constraint && "distance" in constraint);
-  }
-  function isDelayConstraint(constraint) {
-    return Boolean(constraint && "delay" in constraint);
-  }
-  class AbstractPointerSensor {
-    constructor(props, events2, listenerTarget) {
-      var _getEventCoordinates;
-      if (listenerTarget === void 0) {
-        listenerTarget = getEventListenerTarget(props.event.target);
-      }
-      this.props = void 0;
-      this.events = void 0;
-      this.autoScrollEnabled = true;
-      this.document = void 0;
-      this.activated = false;
-      this.initialCoordinates = void 0;
-      this.timeoutId = null;
-      this.listeners = void 0;
-      this.documentListeners = void 0;
-      this.windowListeners = void 0;
-      this.props = props;
-      this.events = events2;
-      const { event } = props;
-      const { target } = event;
-      this.props = props;
-      this.events = events2;
-      this.document = getOwnerDocument(target);
-      this.documentListeners = new Listeners(this.document);
-      this.listeners = new Listeners(listenerTarget);
-      this.windowListeners = new Listeners(getWindow(target));
-      this.initialCoordinates = (_getEventCoordinates = getEventCoordinates(event)) != null ? _getEventCoordinates : defaultCoordinates;
-      this.handleStart = this.handleStart.bind(this);
-      this.handleMove = this.handleMove.bind(this);
-      this.handleEnd = this.handleEnd.bind(this);
-      this.handleCancel = this.handleCancel.bind(this);
-      this.handleKeydown = this.handleKeydown.bind(this);
-      this.removeTextSelection = this.removeTextSelection.bind(this);
-      this.attach();
-    }
-    attach() {
-      const { events: events2, props: { options: { activationConstraint, bypassActivationConstraint } } } = this;
-      this.listeners.add(events2.move.name, this.handleMove, {
-        passive: false
-      });
-      this.listeners.add(events2.end.name, this.handleEnd);
-      if (events2.cancel) {
-        this.listeners.add(events2.cancel.name, this.handleCancel);
-      }
-      this.windowListeners.add(EventName.Resize, this.handleCancel);
-      this.windowListeners.add(EventName.DragStart, preventDefault);
-      this.windowListeners.add(EventName.VisibilityChange, this.handleCancel);
-      this.windowListeners.add(EventName.ContextMenu, preventDefault);
-      this.documentListeners.add(EventName.Keydown, this.handleKeydown);
-      if (activationConstraint) {
-        if (bypassActivationConstraint != null && bypassActivationConstraint({
-          event: this.props.event,
-          activeNode: this.props.activeNode,
-          options: this.props.options
-        })) {
-          return this.handleStart();
-        }
-        if (isDelayConstraint(activationConstraint)) {
-          this.timeoutId = setTimeout(this.handleStart, activationConstraint.delay);
-          this.handlePending(activationConstraint);
-          return;
-        }
-        if (isDistanceConstraint(activationConstraint)) {
-          this.handlePending(activationConstraint);
-          return;
-        }
-      }
-      this.handleStart();
-    }
-    detach() {
-      this.listeners.removeAll();
-      this.windowListeners.removeAll();
-      setTimeout(this.documentListeners.removeAll, 50);
-      if (this.timeoutId !== null) {
-        clearTimeout(this.timeoutId);
-        this.timeoutId = null;
-      }
-    }
-    handlePending(constraint, offset) {
-      const { active: active2, onPending } = this.props;
-      onPending(active2, constraint, this.initialCoordinates, offset);
-    }
-    handleStart() {
-      const { initialCoordinates } = this;
-      const { onStart } = this.props;
-      if (initialCoordinates) {
-        this.activated = true;
-        this.documentListeners.add(EventName.Click, stopPropagation$1, {
-          capture: true
-        });
-        this.removeTextSelection();
-        this.documentListeners.add(EventName.SelectionChange, this.removeTextSelection);
-        onStart(initialCoordinates);
-      }
-    }
-    handleMove(event) {
-      var _getEventCoordinates2;
-      const { activated, initialCoordinates, props } = this;
-      const { onMove, options: { activationConstraint } } = props;
-      if (!initialCoordinates) {
-        return;
-      }
-      const coordinates = (_getEventCoordinates2 = getEventCoordinates(event)) != null ? _getEventCoordinates2 : defaultCoordinates;
-      const delta = subtract(initialCoordinates, coordinates);
-      if (!activated && activationConstraint) {
-        if (isDistanceConstraint(activationConstraint)) {
-          if (activationConstraint.tolerance != null && hasExceededDistance(delta, activationConstraint.tolerance)) {
-            return this.handleCancel();
-          }
-          if (hasExceededDistance(delta, activationConstraint.distance)) {
-            return this.handleStart();
-          }
-        }
-        if (isDelayConstraint(activationConstraint)) {
-          if (hasExceededDistance(delta, activationConstraint.tolerance)) {
-            return this.handleCancel();
-          }
-        }
-        this.handlePending(activationConstraint, delta);
-        return;
-      }
-      if (event.cancelable) {
-        event.preventDefault();
-      }
-      onMove(coordinates);
-    }
-    handleEnd() {
-      const { onAbort, onEnd } = this.props;
-      this.detach();
-      if (!this.activated) {
-        onAbort(this.props.active);
-      }
-      onEnd();
-    }
-    handleCancel() {
-      const { onAbort, onCancel } = this.props;
-      this.detach();
-      if (!this.activated) {
-        onAbort(this.props.active);
-      }
-      onCancel();
-    }
-    handleKeydown(event) {
-      if (event.code === KeyboardCode.Esc) {
-        this.handleCancel();
-      }
-    }
-    removeTextSelection() {
-      var _this$document$getSel;
-      (_this$document$getSel = this.document.getSelection()) == null ? void 0 : _this$document$getSel.removeAllRanges();
-    }
-  }
-  const events = {
-    cancel: {
-      name: "pointercancel"
-    },
-    move: {
-      name: "pointermove"
-    },
-    end: {
-      name: "pointerup"
-    }
-  };
-  class PointerSensor extends AbstractPointerSensor {
-    constructor(props) {
-      const { event } = props;
-      const listenerTarget = getOwnerDocument(event.target);
-      super(props, events, listenerTarget);
-    }
-  }
-  PointerSensor.activators = [
-    {
-      eventName: "onPointerDown",
-      handler: (_ref, _ref2) => {
-        let { nativeEvent: event } = _ref;
-        let { onActivation } = _ref2;
-        if (!event.isPrimary || event.button !== 0) {
-          return false;
-        }
-        onActivation == null ? void 0 : onActivation({
-          event
-        });
-        return true;
-      }
-    }
-  ];
-  const events$1 = {
-    move: {
-      name: "mousemove"
-    },
-    end: {
-      name: "mouseup"
-    }
-  };
-  var MouseButton;
-  (function(MouseButton2) {
-    MouseButton2[MouseButton2["RightClick"] = 2] = "RightClick";
-  })(MouseButton || (MouseButton = {}));
-  class MouseSensor extends AbstractPointerSensor {
-    constructor(props) {
-      super(props, events$1, getOwnerDocument(props.event.target));
-    }
-  }
-  MouseSensor.activators = [
-    {
-      eventName: "onMouseDown",
-      handler: (_ref, _ref2) => {
-        let { nativeEvent: event } = _ref;
-        let { onActivation } = _ref2;
-        if (event.button === MouseButton.RightClick) {
-          return false;
-        }
-        onActivation == null ? void 0 : onActivation({
-          event
-        });
-        return true;
-      }
-    }
-  ];
-  const events$2 = {
-    cancel: {
-      name: "touchcancel"
-    },
-    move: {
-      name: "touchmove"
-    },
-    end: {
-      name: "touchend"
-    }
-  };
-  class TouchSensor extends AbstractPointerSensor {
-    constructor(props) {
-      super(props, events$2);
-    }
-    static setup() {
-      window.addEventListener(events$2.move.name, noop2, {
-        capture: false,
-        passive: false
-      });
-      return function teardown() {
-        window.removeEventListener(events$2.move.name, noop2);
-      };
-      function noop2() {
-      }
-    }
-  }
-  TouchSensor.activators = [
-    {
-      eventName: "onTouchStart",
-      handler: (_ref, _ref2) => {
-        let { nativeEvent: event } = _ref;
-        let { onActivation } = _ref2;
-        const { touches } = event;
-        if (touches.length > 1) {
-          return false;
-        }
-        onActivation == null ? void 0 : onActivation({
-          event
-        });
-        return true;
-      }
-    }
-  ];
-  var AutoScrollActivator;
-  (function(AutoScrollActivator2) {
-    AutoScrollActivator2[AutoScrollActivator2["Pointer"] = 0] = "Pointer";
-    AutoScrollActivator2[AutoScrollActivator2["DraggableRect"] = 1] = "DraggableRect";
-  })(AutoScrollActivator || (AutoScrollActivator = {}));
-  var TraversalOrder;
-  (function(TraversalOrder2) {
-    TraversalOrder2[TraversalOrder2["TreeOrder"] = 0] = "TreeOrder";
-    TraversalOrder2[TraversalOrder2["ReversedTreeOrder"] = 1] = "ReversedTreeOrder";
-  })(TraversalOrder || (TraversalOrder = {}));
-  function useAutoScroller(_ref) {
-    let { acceleration, activator = AutoScrollActivator.Pointer, canScroll, draggingRect, enabled: enabled2, interval = 5, order: order2 = TraversalOrder.TreeOrder, pointerCoordinates, scrollableAncestors, scrollableAncestorRects, delta, threshold } = _ref;
-    const scrollIntent = useScrollIntent({
-      delta,
-      disabled: !enabled2
-    });
-    const [setAutoScrollInterval, clearAutoScrollInterval] = useInterval();
-    const scrollSpeed = reactExports.useRef({
-      x: 0,
-      y: 0
-    });
-    const scrollDirection = reactExports.useRef({
-      x: 0,
-      y: 0
-    });
-    const rect = reactExports.useMemo(() => {
-      switch (activator) {
-        case AutoScrollActivator.Pointer:
-          return pointerCoordinates ? {
-            top: pointerCoordinates.y,
-            bottom: pointerCoordinates.y,
-            left: pointerCoordinates.x,
-            right: pointerCoordinates.x
-          } : null;
-        case AutoScrollActivator.DraggableRect:
-          return draggingRect;
-      }
-    }, [
-      activator,
-      draggingRect,
-      pointerCoordinates
-    ]);
-    const scrollContainerRef = reactExports.useRef(null);
-    const autoScroll = reactExports.useCallback(() => {
-      const scrollContainer = scrollContainerRef.current;
-      if (!scrollContainer) {
-        return;
-      }
-      const scrollLeft = scrollSpeed.current.x * scrollDirection.current.x;
-      const scrollTop = scrollSpeed.current.y * scrollDirection.current.y;
-      scrollContainer.scrollBy(scrollLeft, scrollTop);
-    }, []);
-    const sortedScrollableAncestors = reactExports.useMemo(() => order2 === TraversalOrder.TreeOrder ? [
-      ...scrollableAncestors
-    ].reverse() : scrollableAncestors, [
-      order2,
-      scrollableAncestors
-    ]);
-    reactExports.useEffect(() => {
-      if (!enabled2 || !scrollableAncestors.length || !rect) {
-        clearAutoScrollInterval();
-        return;
-      }
-      for (const scrollContainer of sortedScrollableAncestors) {
-        if ((canScroll == null ? void 0 : canScroll(scrollContainer)) === false) {
-          continue;
-        }
-        const index2 = scrollableAncestors.indexOf(scrollContainer);
-        const scrollContainerRect = scrollableAncestorRects[index2];
-        if (!scrollContainerRect) {
-          continue;
-        }
-        const { direction: direction2, speed } = getScrollDirectionAndSpeed(scrollContainer, scrollContainerRect, rect, acceleration, threshold);
-        for (const axis of [
-          "x",
-          "y"
-        ]) {
-          if (!scrollIntent[axis][direction2[axis]]) {
-            speed[axis] = 0;
-            direction2[axis] = 0;
-          }
-        }
-        if (speed.x > 0 || speed.y > 0) {
-          clearAutoScrollInterval();
-          scrollContainerRef.current = scrollContainer;
-          setAutoScrollInterval(autoScroll, interval);
-          scrollSpeed.current = speed;
-          scrollDirection.current = direction2;
-          return;
-        }
-      }
-      scrollSpeed.current = {
-        x: 0,
-        y: 0
-      };
-      scrollDirection.current = {
-        x: 0,
-        y: 0
-      };
-      clearAutoScrollInterval();
-    }, [
-      acceleration,
-      autoScroll,
-      canScroll,
-      clearAutoScrollInterval,
-      enabled2,
-      interval,
-      JSON.stringify(rect),
-      JSON.stringify(scrollIntent),
-      setAutoScrollInterval,
-      scrollableAncestors,
-      sortedScrollableAncestors,
-      scrollableAncestorRects,
-      JSON.stringify(threshold)
-    ]);
-  }
-  const defaultScrollIntent = {
-    x: {
-      [Direction.Backward]: false,
-      [Direction.Forward]: false
-    },
-    y: {
-      [Direction.Backward]: false,
-      [Direction.Forward]: false
-    }
-  };
-  function useScrollIntent(_ref2) {
-    let { delta, disabled: disabled2 } = _ref2;
-    const previousDelta = usePrevious(delta);
-    return useLazyMemo((previousIntent) => {
-      if (disabled2 || !previousDelta || !previousIntent) {
-        return defaultScrollIntent;
-      }
-      const direction2 = {
-        x: Math.sign(delta.x - previousDelta.x),
-        y: Math.sign(delta.y - previousDelta.y)
-      };
-      return {
-        x: {
-          [Direction.Backward]: previousIntent.x[Direction.Backward] || direction2.x === -1,
-          [Direction.Forward]: previousIntent.x[Direction.Forward] || direction2.x === 1
-        },
-        y: {
-          [Direction.Backward]: previousIntent.y[Direction.Backward] || direction2.y === -1,
-          [Direction.Forward]: previousIntent.y[Direction.Forward] || direction2.y === 1
-        }
-      };
-    }, [
-      disabled2,
-      delta,
-      previousDelta
-    ]);
-  }
-  function useCachedNode(draggableNodes, id2) {
-    const draggableNode = id2 != null ? draggableNodes.get(id2) : void 0;
-    const node2 = draggableNode ? draggableNode.node.current : null;
-    return useLazyMemo((cachedNode) => {
-      var _ref;
-      if (id2 == null) {
-        return null;
-      }
-      return (_ref = node2 != null ? node2 : cachedNode) != null ? _ref : null;
-    }, [
-      node2,
-      id2
-    ]);
-  }
-  function useCombineActivators(sensors, getSyntheticHandler) {
-    return reactExports.useMemo(() => sensors.reduce((accumulator, sensor) => {
-      const { sensor: Sensor } = sensor;
-      const sensorActivators = Sensor.activators.map((activator) => ({
-        eventName: activator.eventName,
-        handler: getSyntheticHandler(activator.handler, sensor)
-      }));
-      return [
-        ...accumulator,
-        ...sensorActivators
-      ];
-    }, []), [
-      sensors,
-      getSyntheticHandler
-    ]);
-  }
-  var MeasuringStrategy;
-  (function(MeasuringStrategy2) {
-    MeasuringStrategy2[MeasuringStrategy2["Always"] = 0] = "Always";
-    MeasuringStrategy2[MeasuringStrategy2["BeforeDragging"] = 1] = "BeforeDragging";
-    MeasuringStrategy2[MeasuringStrategy2["WhileDragging"] = 2] = "WhileDragging";
-  })(MeasuringStrategy || (MeasuringStrategy = {}));
-  var MeasuringFrequency;
-  (function(MeasuringFrequency2) {
-    MeasuringFrequency2["Optimized"] = "optimized";
-  })(MeasuringFrequency || (MeasuringFrequency = {}));
-  const defaultValue = /* @__PURE__ */ new Map();
-  function useDroppableMeasuring(containers, _ref) {
-    let { dragging: dragging2, dependencies, config: config2 } = _ref;
-    const [queue2, setQueue] = reactExports.useState(null);
-    const { frequency, measure, strategy } = config2;
-    const containersRef = reactExports.useRef(containers);
-    const disabled2 = isDisabled();
-    const disabledRef = useLatestValue(disabled2);
-    const measureDroppableContainers = reactExports.useCallback(function(ids2) {
-      if (ids2 === void 0) {
-        ids2 = [];
-      }
-      if (disabledRef.current) {
-        return;
-      }
-      setQueue((value) => {
-        if (value === null) {
-          return ids2;
-        }
-        return value.concat(ids2.filter((id2) => !value.includes(id2)));
-      });
-    }, [
-      disabledRef
-    ]);
-    const timeoutId = reactExports.useRef(null);
-    const droppableRects = useLazyMemo((previousValue) => {
-      if (disabled2 && !dragging2) {
-        return defaultValue;
-      }
-      if (!previousValue || previousValue === defaultValue || containersRef.current !== containers || queue2 != null) {
-        const map2 = /* @__PURE__ */ new Map();
-        for (let container2 of containers) {
-          if (!container2) {
-            continue;
-          }
-          if (queue2 && queue2.length > 0 && !queue2.includes(container2.id) && container2.rect.current) {
-            map2.set(container2.id, container2.rect.current);
-            continue;
-          }
-          const node2 = container2.node.current;
-          const rect = node2 ? new Rect(measure(node2), node2) : null;
-          container2.rect.current = rect;
-          if (rect) {
-            map2.set(container2.id, rect);
-          }
-        }
-        return map2;
-      }
-      return previousValue;
-    }, [
-      containers,
-      queue2,
-      dragging2,
-      disabled2,
-      measure
-    ]);
-    reactExports.useEffect(() => {
-      containersRef.current = containers;
-    }, [
-      containers
-    ]);
-    reactExports.useEffect(() => {
-      if (disabled2) {
-        return;
-      }
-      measureDroppableContainers();
-    }, [
-      dragging2,
-      disabled2
-    ]);
-    reactExports.useEffect(() => {
-      if (queue2 && queue2.length > 0) {
-        setQueue(null);
-      }
-    }, [
-      JSON.stringify(queue2)
-    ]);
-    reactExports.useEffect(() => {
-      if (disabled2 || typeof frequency !== "number" || timeoutId.current !== null) {
-        return;
-      }
-      timeoutId.current = setTimeout(() => {
-        measureDroppableContainers();
-        timeoutId.current = null;
-      }, frequency);
-    }, [
-      frequency,
-      disabled2,
-      measureDroppableContainers,
-      ...dependencies
-    ]);
-    return {
-      droppableRects,
-      measureDroppableContainers,
-      measuringScheduled: queue2 != null
-    };
-    function isDisabled() {
-      switch (strategy) {
-        case MeasuringStrategy.Always:
-          return false;
-        case MeasuringStrategy.BeforeDragging:
-          return dragging2;
-        default:
-          return !dragging2;
-      }
-    }
-  }
-  function useInitialValue(value, computeFn) {
-    return useLazyMemo((previousValue) => {
-      if (!value) {
-        return null;
-      }
-      if (previousValue) {
-        return previousValue;
-      }
-      return typeof computeFn === "function" ? computeFn(value) : value;
-    }, [
-      computeFn,
-      value
-    ]);
-  }
-  function useInitialRect(node2, measure) {
-    return useInitialValue(node2, measure);
-  }
-  function useMutationObserver(_ref) {
-    let { callback, disabled: disabled2 } = _ref;
-    const handleMutations = useEvent(callback);
-    const mutationObserver = reactExports.useMemo(() => {
-      if (disabled2 || typeof window === "undefined" || typeof window.MutationObserver === "undefined") {
-        return void 0;
-      }
-      const { MutationObserver: MutationObserver2 } = window;
-      return new MutationObserver2(handleMutations);
-    }, [
-      handleMutations,
-      disabled2
-    ]);
-    reactExports.useEffect(() => {
-      return () => mutationObserver == null ? void 0 : mutationObserver.disconnect();
-    }, [
-      mutationObserver
-    ]);
-    return mutationObserver;
-  }
-  function useResizeObserver(_ref) {
-    let { callback, disabled: disabled2 } = _ref;
-    const handleResize = useEvent(callback);
-    const resizeObserver = reactExports.useMemo(() => {
-      if (disabled2 || typeof window === "undefined" || typeof window.ResizeObserver === "undefined") {
-        return void 0;
-      }
-      const { ResizeObserver: ResizeObserver2 } = window;
-      return new ResizeObserver2(handleResize);
-    }, [
-      disabled2
-    ]);
-    reactExports.useEffect(() => {
-      return () => resizeObserver == null ? void 0 : resizeObserver.disconnect();
-    }, [
-      resizeObserver
-    ]);
-    return resizeObserver;
-  }
-  function defaultMeasure(element2) {
-    return new Rect(getClientRect(element2), element2);
-  }
-  function useRect(element2, measure, fallbackRect) {
-    if (measure === void 0) {
-      measure = defaultMeasure;
-    }
-    const [rect, setRect] = reactExports.useState(null);
-    function measureRect() {
-      setRect((currentRect) => {
-        if (!element2) {
-          return null;
-        }
-        if (element2.isConnected === false) {
-          var _ref;
-          return (_ref = currentRect != null ? currentRect : fallbackRect) != null ? _ref : null;
-        }
-        const newRect = measure(element2);
-        if (JSON.stringify(currentRect) === JSON.stringify(newRect)) {
-          return currentRect;
-        }
-        return newRect;
-      });
-    }
-    const mutationObserver = useMutationObserver({
-      callback(records) {
-        if (!element2) {
-          return;
-        }
-        for (const record of records) {
-          const { type, target } = record;
-          if (type === "childList" && target instanceof HTMLElement && target.contains(element2)) {
-            measureRect();
-            break;
-          }
-        }
-      }
-    });
-    const resizeObserver = useResizeObserver({
-      callback: measureRect
-    });
-    useIsomorphicLayoutEffect(() => {
-      measureRect();
-      if (element2) {
-        resizeObserver == null ? void 0 : resizeObserver.observe(element2);
-        mutationObserver == null ? void 0 : mutationObserver.observe(document.body, {
-          childList: true,
-          subtree: true
-        });
-      } else {
-        resizeObserver == null ? void 0 : resizeObserver.disconnect();
-        mutationObserver == null ? void 0 : mutationObserver.disconnect();
-      }
-    }, [
-      element2
-    ]);
-    return rect;
-  }
-  function useRectDelta(rect) {
-    const initialRect = useInitialValue(rect);
-    return getRectDelta(rect, initialRect);
-  }
-  const defaultValue$1 = [];
-  function useScrollableAncestors(node2) {
-    const previousNode = reactExports.useRef(node2);
-    const ancestors = useLazyMemo((previousValue) => {
-      if (!node2) {
-        return defaultValue$1;
-      }
-      if (previousValue && previousValue !== defaultValue$1 && node2 && previousNode.current && node2.parentNode === previousNode.current.parentNode) {
-        return previousValue;
-      }
-      return getScrollableAncestors(node2);
-    }, [
-      node2
-    ]);
-    reactExports.useEffect(() => {
-      previousNode.current = node2;
-    }, [
-      node2
-    ]);
-    return ancestors;
-  }
-  function useScrollOffsets(elements) {
-    const [scrollCoordinates, setScrollCoordinates] = reactExports.useState(null);
-    const prevElements = reactExports.useRef(elements);
-    const handleScroll = reactExports.useCallback((event) => {
-      const scrollingElement = getScrollableElement(event.target);
-      if (!scrollingElement) {
-        return;
-      }
-      setScrollCoordinates((scrollCoordinates2) => {
-        if (!scrollCoordinates2) {
-          return null;
-        }
-        scrollCoordinates2.set(scrollingElement, getScrollCoordinates(scrollingElement));
-        return new Map(scrollCoordinates2);
-      });
-    }, []);
-    reactExports.useEffect(() => {
-      const previousElements = prevElements.current;
-      if (elements !== previousElements) {
-        cleanup(previousElements);
-        const entries = elements.map((element2) => {
-          const scrollableElement = getScrollableElement(element2);
-          if (scrollableElement) {
-            scrollableElement.addEventListener("scroll", handleScroll, {
-              passive: true
-            });
-            return [
-              scrollableElement,
-              getScrollCoordinates(scrollableElement)
-            ];
-          }
-          return null;
-        }).filter((entry) => entry != null);
-        setScrollCoordinates(entries.length ? new Map(entries) : null);
-        prevElements.current = elements;
-      }
-      return () => {
-        cleanup(elements);
-        cleanup(previousElements);
-      };
-      function cleanup(elements2) {
-        elements2.forEach((element2) => {
-          const scrollableElement = getScrollableElement(element2);
-          scrollableElement == null ? void 0 : scrollableElement.removeEventListener("scroll", handleScroll);
-        });
-      }
-    }, [
-      handleScroll,
-      elements
-    ]);
-    return reactExports.useMemo(() => {
-      if (elements.length) {
-        return scrollCoordinates ? Array.from(scrollCoordinates.values()).reduce((acc, coordinates) => add$2(acc, coordinates), defaultCoordinates) : getScrollOffsets(elements);
-      }
-      return defaultCoordinates;
-    }, [
-      elements,
-      scrollCoordinates
-    ]);
-  }
-  function useScrollOffsetsDelta(scrollOffsets, dependencies) {
-    if (dependencies === void 0) {
-      dependencies = [];
-    }
-    const initialScrollOffsets = reactExports.useRef(null);
-    reactExports.useEffect(() => {
-      initialScrollOffsets.current = null;
-    }, dependencies);
-    reactExports.useEffect(() => {
-      const hasScrollOffsets = scrollOffsets !== defaultCoordinates;
-      if (hasScrollOffsets && !initialScrollOffsets.current) {
-        initialScrollOffsets.current = scrollOffsets;
-      }
-      if (!hasScrollOffsets && initialScrollOffsets.current) {
-        initialScrollOffsets.current = null;
-      }
-    }, [
-      scrollOffsets
-    ]);
-    return initialScrollOffsets.current ? subtract(scrollOffsets, initialScrollOffsets.current) : defaultCoordinates;
-  }
-  function useSensorSetup(sensors) {
-    reactExports.useEffect(() => {
-      if (!canUseDOM) {
-        return;
-      }
-      const teardownFns = sensors.map((_ref) => {
-        let { sensor } = _ref;
-        return sensor.setup == null ? void 0 : sensor.setup();
-      });
-      return () => {
-        for (const teardown of teardownFns) {
-          teardown == null ? void 0 : teardown();
-        }
-      };
-    }, sensors.map((_ref2) => {
-      let { sensor } = _ref2;
-      return sensor;
-    }));
-  }
-  function useSyntheticListeners(listeners2, id2) {
-    return reactExports.useMemo(() => {
-      return listeners2.reduce((acc, _ref) => {
-        let { eventName, handler: handler2 } = _ref;
-        acc[eventName] = (event) => {
-          handler2(event, id2);
-        };
-        return acc;
-      }, {});
-    }, [
-      listeners2,
-      id2
-    ]);
-  }
-  function useWindowRect(element2) {
-    return reactExports.useMemo(() => element2 ? getWindowClientRect(element2) : null, [
-      element2
-    ]);
-  }
-  const defaultValue$2 = [];
-  function useRects(elements, measure) {
-    if (measure === void 0) {
-      measure = getClientRect;
-    }
-    const [firstElement] = elements;
-    const windowRect = useWindowRect(firstElement ? getWindow(firstElement) : null);
-    const [rects, setRects] = reactExports.useState(defaultValue$2);
-    function measureRects() {
-      setRects(() => {
-        if (!elements.length) {
-          return defaultValue$2;
-        }
-        return elements.map((element2) => isDocumentScrollingElement(element2) ? windowRect : new Rect(measure(element2), element2));
-      });
-    }
-    const resizeObserver = useResizeObserver({
-      callback: measureRects
-    });
-    useIsomorphicLayoutEffect(() => {
-      resizeObserver == null ? void 0 : resizeObserver.disconnect();
-      measureRects();
-      elements.forEach((element2) => resizeObserver == null ? void 0 : resizeObserver.observe(element2));
-    }, [
-      elements
-    ]);
-    return rects;
-  }
-  function getMeasurableNode(node2) {
-    if (!node2) {
-      return null;
-    }
-    if (node2.children.length > 1) {
-      return node2;
-    }
-    const firstChild2 = node2.children[0];
-    return isHTMLElement(firstChild2) ? firstChild2 : node2;
-  }
-  function useDragOverlayMeasuring(_ref) {
-    let { measure } = _ref;
-    const [rect, setRect] = reactExports.useState(null);
-    const handleResize = reactExports.useCallback((entries) => {
-      for (const { target } of entries) {
-        if (isHTMLElement(target)) {
-          setRect((rect2) => {
-            const newRect = measure(target);
-            return rect2 ? {
-              ...rect2,
-              width: newRect.width,
-              height: newRect.height
-            } : newRect;
-          });
-          break;
-        }
-      }
-    }, [
-      measure
-    ]);
-    const resizeObserver = useResizeObserver({
-      callback: handleResize
-    });
-    const handleNodeChange = reactExports.useCallback((element2) => {
-      const node2 = getMeasurableNode(element2);
-      resizeObserver == null ? void 0 : resizeObserver.disconnect();
-      if (node2) {
-        resizeObserver == null ? void 0 : resizeObserver.observe(node2);
-      }
-      setRect(node2 ? measure(node2) : null);
-    }, [
-      measure,
-      resizeObserver
-    ]);
-    const [nodeRef, setRef] = useNodeRef(handleNodeChange);
-    return reactExports.useMemo(() => ({
-      nodeRef,
-      rect,
-      setRef
-    }), [
-      rect,
-      nodeRef,
-      setRef
-    ]);
-  }
-  const defaultSensors = [
-    {
-      sensor: PointerSensor,
-      options: {}
-    },
-    {
-      sensor: KeyboardSensor,
-      options: {}
-    }
-  ];
-  const defaultData = {
-    current: {}
-  };
-  const defaultMeasuringConfiguration = {
-    draggable: {
-      measure: getTransformAgnosticClientRect
-    },
-    droppable: {
-      measure: getTransformAgnosticClientRect,
-      strategy: MeasuringStrategy.WhileDragging,
-      frequency: MeasuringFrequency.Optimized
-    },
-    dragOverlay: {
-      measure: getClientRect
-    }
-  };
-  class DroppableContainersMap extends Map {
-    get(id2) {
-      var _super$get;
-      return id2 != null ? (_super$get = super.get(id2)) != null ? _super$get : void 0 : void 0;
-    }
-    toArray() {
-      return Array.from(this.values());
-    }
-    getEnabled() {
-      return this.toArray().filter((_ref) => {
-        let { disabled: disabled2 } = _ref;
-        return !disabled2;
-      });
-    }
-    getNodeFor(id2) {
-      var _this$get$node$curren, _this$get;
-      return (_this$get$node$curren = (_this$get = this.get(id2)) == null ? void 0 : _this$get.node.current) != null ? _this$get$node$curren : void 0;
-    }
-  }
-  const defaultPublicContext = {
-    activatorEvent: null,
-    active: null,
-    activeNode: null,
-    activeNodeRect: null,
-    collisions: null,
-    containerNodeRect: null,
-    draggableNodes: /* @__PURE__ */ new Map(),
-    droppableRects: /* @__PURE__ */ new Map(),
-    droppableContainers: new DroppableContainersMap(),
-    over: null,
-    dragOverlay: {
-      nodeRef: {
-        current: null
-      },
-      rect: null,
-      setRef: noop
-    },
-    scrollableAncestors: [],
-    scrollableAncestorRects: [],
-    measuringConfiguration: defaultMeasuringConfiguration,
-    measureDroppableContainers: noop,
-    windowRect: null,
-    measuringScheduled: false
-  };
-  const defaultInternalContext = {
-    activatorEvent: null,
-    activators: [],
-    active: null,
-    activeNodeRect: null,
-    ariaDescribedById: {
-      draggable: ""
-    },
-    dispatch: noop,
-    draggableNodes: /* @__PURE__ */ new Map(),
-    over: null,
-    measureDroppableContainers: noop
-  };
-  const InternalContext = reactExports.createContext(defaultInternalContext);
-  const PublicContext = reactExports.createContext(defaultPublicContext);
-  function getInitialState() {
-    return {
-      draggable: {
-        active: null,
-        initialCoordinates: {
-          x: 0,
-          y: 0
-        },
-        nodes: /* @__PURE__ */ new Map(),
-        translate: {
-          x: 0,
-          y: 0
-        }
-      },
-      droppable: {
-        containers: new DroppableContainersMap()
-      }
-    };
-  }
-  function reducer$1(state, action) {
-    switch (action.type) {
-      case Action.DragStart:
-        return {
-          ...state,
-          draggable: {
-            ...state.draggable,
-            initialCoordinates: action.initialCoordinates,
-            active: action.active
-          }
-        };
-      case Action.DragMove:
-        if (state.draggable.active == null) {
-          return state;
-        }
-        return {
-          ...state,
-          draggable: {
-            ...state.draggable,
-            translate: {
-              x: action.coordinates.x - state.draggable.initialCoordinates.x,
-              y: action.coordinates.y - state.draggable.initialCoordinates.y
-            }
-          }
-        };
-      case Action.DragEnd:
-      case Action.DragCancel:
-        return {
-          ...state,
-          draggable: {
-            ...state.draggable,
-            active: null,
-            initialCoordinates: {
-              x: 0,
-              y: 0
-            },
-            translate: {
-              x: 0,
-              y: 0
-            }
-          }
-        };
-      case Action.RegisterDroppable: {
-        const { element: element2 } = action;
-        const { id: id2 } = element2;
-        const containers = new DroppableContainersMap(state.droppable.containers);
-        containers.set(id2, element2);
-        return {
-          ...state,
-          droppable: {
-            ...state.droppable,
-            containers
-          }
-        };
-      }
-      case Action.SetDroppableDisabled: {
-        const { id: id2, key: key2, disabled: disabled2 } = action;
-        const element2 = state.droppable.containers.get(id2);
-        if (!element2 || key2 !== element2.key) {
-          return state;
-        }
-        const containers = new DroppableContainersMap(state.droppable.containers);
-        containers.set(id2, {
-          ...element2,
-          disabled: disabled2
-        });
-        return {
-          ...state,
-          droppable: {
-            ...state.droppable,
-            containers
-          }
-        };
-      }
-      case Action.UnregisterDroppable: {
-        const { id: id2, key: key2 } = action;
-        const element2 = state.droppable.containers.get(id2);
-        if (!element2 || key2 !== element2.key) {
-          return state;
-        }
-        const containers = new DroppableContainersMap(state.droppable.containers);
-        containers.delete(id2);
-        return {
-          ...state,
-          droppable: {
-            ...state.droppable,
-            containers
-          }
-        };
-      }
-      default: {
-        return state;
-      }
-    }
-  }
-  function RestoreFocus(_ref) {
-    let { disabled: disabled2 } = _ref;
-    const { active: active2, activatorEvent, draggableNodes } = reactExports.useContext(InternalContext);
-    const previousActivatorEvent = usePrevious(activatorEvent);
-    const previousActiveId = usePrevious(active2 == null ? void 0 : active2.id);
-    reactExports.useEffect(() => {
-      if (disabled2) {
-        return;
-      }
-      if (!activatorEvent && previousActivatorEvent && previousActiveId != null) {
-        if (!isKeyboardEvent(previousActivatorEvent)) {
-          return;
-        }
-        if (document.activeElement === previousActivatorEvent.target) {
-          return;
-        }
-        const draggableNode = draggableNodes.get(previousActiveId);
-        if (!draggableNode) {
-          return;
-        }
-        const { activatorNode, node: node2 } = draggableNode;
-        if (!activatorNode.current && !node2.current) {
-          return;
-        }
-        requestAnimationFrame(() => {
-          for (const element2 of [
-            activatorNode.current,
-            node2.current
-          ]) {
-            if (!element2) {
-              continue;
-            }
-            const focusableNode = findFirstFocusableNode(element2);
-            if (focusableNode) {
-              focusableNode.focus();
-              break;
-            }
-          }
-        });
-      }
-    }, [
-      activatorEvent,
-      disabled2,
-      draggableNodes,
-      previousActiveId,
-      previousActivatorEvent
-    ]);
-    return null;
-  }
-  function applyModifiers(modifiers, _ref) {
-    let { transform, ...args } = _ref;
-    return modifiers != null && modifiers.length ? modifiers.reduce((accumulator, modifier) => {
-      return modifier({
-        transform: accumulator,
-        ...args
-      });
-    }, transform) : transform;
-  }
-  function useMeasuringConfiguration(config2) {
-    return reactExports.useMemo(() => ({
-      draggable: {
-        ...defaultMeasuringConfiguration.draggable,
-        ...config2 == null ? void 0 : config2.draggable
-      },
-      droppable: {
-        ...defaultMeasuringConfiguration.droppable,
-        ...config2 == null ? void 0 : config2.droppable
-      },
-      dragOverlay: {
-        ...defaultMeasuringConfiguration.dragOverlay,
-        ...config2 == null ? void 0 : config2.dragOverlay
-      }
-    }), [
-      config2 == null ? void 0 : config2.draggable,
-      config2 == null ? void 0 : config2.droppable,
-      config2 == null ? void 0 : config2.dragOverlay
-    ]);
-  }
-  function useLayoutShiftScrollCompensation(_ref) {
-    let { activeNode, measure, initialRect, config: config2 = true } = _ref;
-    const initialized2 = reactExports.useRef(false);
-    const { x: x2, y: y2 } = typeof config2 === "boolean" ? {
-      x: config2,
-      y: config2
-    } : config2;
-    useIsomorphicLayoutEffect(() => {
-      const disabled2 = !x2 && !y2;
-      if (disabled2 || !activeNode) {
-        initialized2.current = false;
-        return;
-      }
-      if (initialized2.current || !initialRect) {
-        return;
-      }
-      const node2 = activeNode == null ? void 0 : activeNode.node.current;
-      if (!node2 || node2.isConnected === false) {
-        return;
-      }
-      const rect = measure(node2);
-      const rectDelta = getRectDelta(rect, initialRect);
-      if (!x2) {
-        rectDelta.x = 0;
-      }
-      if (!y2) {
-        rectDelta.y = 0;
-      }
-      initialized2.current = true;
-      if (Math.abs(rectDelta.x) > 0 || Math.abs(rectDelta.y) > 0) {
-        const firstScrollableAncestor = getFirstScrollableAncestor(node2);
-        if (firstScrollableAncestor) {
-          firstScrollableAncestor.scrollBy({
-            top: rectDelta.y,
-            left: rectDelta.x
-          });
-        }
-      }
-    }, [
-      activeNode,
-      x2,
-      y2,
-      initialRect,
-      measure
-    ]);
-  }
-  const ActiveDraggableContext = reactExports.createContext({
-    ...defaultCoordinates,
-    scaleX: 1,
-    scaleY: 1
-  });
-  var Status;
-  (function(Status2) {
-    Status2[Status2["Uninitialized"] = 0] = "Uninitialized";
-    Status2[Status2["Initializing"] = 1] = "Initializing";
-    Status2[Status2["Initialized"] = 2] = "Initialized";
-  })(Status || (Status = {}));
-  const DndContext = reactExports.memo(function DndContext2(_ref) {
-    var _sensorContext$curren, _dragOverlay$nodeRef$, _dragOverlay$rect, _over$rect;
-    let { id: id2, accessibility: accessibility2, autoScroll = true, children, sensors = defaultSensors, collisionDetection = rectIntersection, measuring, modifiers, ...props } = _ref;
-    const store = reactExports.useReducer(reducer$1, void 0, getInitialState);
-    const [state, dispatch] = store;
-    const [dispatchMonitorEvent, registerMonitorListener] = useDndMonitorProvider();
-    const [status, setStatus] = reactExports.useState(Status.Uninitialized);
-    const isInitialized = status === Status.Initialized;
-    const { draggable: { active: activeId, nodes: draggableNodes, translate: translate2 }, droppable: { containers: droppableContainers } } = state;
-    const node2 = activeId != null ? draggableNodes.get(activeId) : null;
-    const activeRects = reactExports.useRef({
-      initial: null,
-      translated: null
-    });
-    const active2 = reactExports.useMemo(() => {
-      var _node$data;
-      return activeId != null ? {
-        id: activeId,
-        data: (_node$data = node2 == null ? void 0 : node2.data) != null ? _node$data : defaultData,
-        rect: activeRects
-      } : null;
-    }, [
-      activeId,
-      node2
-    ]);
-    const activeRef = reactExports.useRef(null);
-    const [activeSensor, setActiveSensor] = reactExports.useState(null);
-    const [activatorEvent, setActivatorEvent] = reactExports.useState(null);
-    const latestProps = useLatestValue(props, Object.values(props));
-    const draggableDescribedById = useUniqueId("DndDescribedBy", id2);
-    const enabledDroppableContainers = reactExports.useMemo(() => droppableContainers.getEnabled(), [
-      droppableContainers
-    ]);
-    const measuringConfiguration = useMeasuringConfiguration(measuring);
-    const { droppableRects, measureDroppableContainers, measuringScheduled } = useDroppableMeasuring(enabledDroppableContainers, {
-      dragging: isInitialized,
-      dependencies: [
-        translate2.x,
-        translate2.y
-      ],
-      config: measuringConfiguration.droppable
-    });
-    const activeNode = useCachedNode(draggableNodes, activeId);
-    const activationCoordinates = reactExports.useMemo(() => activatorEvent ? getEventCoordinates(activatorEvent) : null, [
-      activatorEvent
-    ]);
-    const autoScrollOptions = getAutoScrollerOptions();
-    const initialActiveNodeRect = useInitialRect(activeNode, measuringConfiguration.draggable.measure);
-    useLayoutShiftScrollCompensation({
-      activeNode: activeId != null ? draggableNodes.get(activeId) : null,
-      config: autoScrollOptions.layoutShiftCompensation,
-      initialRect: initialActiveNodeRect,
-      measure: measuringConfiguration.draggable.measure
-    });
-    const activeNodeRect = useRect(activeNode, measuringConfiguration.draggable.measure, initialActiveNodeRect);
-    const containerNodeRect = useRect(activeNode ? activeNode.parentElement : null);
-    const sensorContext = reactExports.useRef({
-      activatorEvent: null,
-      active: null,
-      activeNode,
-      collisionRect: null,
-      collisions: null,
-      droppableRects,
-      draggableNodes,
-      draggingNode: null,
-      draggingNodeRect: null,
-      droppableContainers,
-      over: null,
-      scrollableAncestors: [],
-      scrollAdjustedTranslate: null
-    });
-    const overNode = droppableContainers.getNodeFor((_sensorContext$curren = sensorContext.current.over) == null ? void 0 : _sensorContext$curren.id);
-    const dragOverlay = useDragOverlayMeasuring({
-      measure: measuringConfiguration.dragOverlay.measure
-    });
-    const draggingNode = (_dragOverlay$nodeRef$ = dragOverlay.nodeRef.current) != null ? _dragOverlay$nodeRef$ : activeNode;
-    const draggingNodeRect = isInitialized ? (_dragOverlay$rect = dragOverlay.rect) != null ? _dragOverlay$rect : activeNodeRect : null;
-    const usesDragOverlay = Boolean(dragOverlay.nodeRef.current && dragOverlay.rect);
-    const nodeRectDelta = useRectDelta(usesDragOverlay ? null : activeNodeRect);
-    const windowRect = useWindowRect(draggingNode ? getWindow(draggingNode) : null);
-    const scrollableAncestors = useScrollableAncestors(isInitialized ? overNode != null ? overNode : activeNode : null);
-    const scrollableAncestorRects = useRects(scrollableAncestors);
-    const modifiedTranslate = applyModifiers(modifiers, {
-      transform: {
-        x: translate2.x - nodeRectDelta.x,
-        y: translate2.y - nodeRectDelta.y,
-        scaleX: 1,
-        scaleY: 1
-      },
-      activatorEvent,
-      active: active2,
-      activeNodeRect,
-      containerNodeRect,
-      draggingNodeRect,
-      over: sensorContext.current.over,
-      overlayNodeRect: dragOverlay.rect,
-      scrollableAncestors,
-      scrollableAncestorRects,
-      windowRect
-    });
-    const pointerCoordinates = activationCoordinates ? add$2(activationCoordinates, translate2) : null;
-    const scrollOffsets = useScrollOffsets(scrollableAncestors);
-    const scrollAdjustment = useScrollOffsetsDelta(scrollOffsets);
-    const activeNodeScrollDelta = useScrollOffsetsDelta(scrollOffsets, [
-      activeNodeRect
-    ]);
-    const scrollAdjustedTranslate = add$2(modifiedTranslate, scrollAdjustment);
-    const collisionRect = draggingNodeRect ? getAdjustedRect(draggingNodeRect, modifiedTranslate) : null;
-    const collisions = active2 && collisionRect ? collisionDetection({
-      active: active2,
-      collisionRect,
-      droppableRects,
-      droppableContainers: enabledDroppableContainers,
-      pointerCoordinates
-    }) : null;
-    const overId = getFirstCollision(collisions, "id");
-    const [over2, setOver] = reactExports.useState(null);
-    const appliedTranslate = usesDragOverlay ? modifiedTranslate : add$2(modifiedTranslate, activeNodeScrollDelta);
-    const transform = adjustScale(appliedTranslate, (_over$rect = over2 == null ? void 0 : over2.rect) != null ? _over$rect : null, activeNodeRect);
-    const activeSensorRef = reactExports.useRef(null);
-    const instantiateSensor = reactExports.useCallback((event, _ref2) => {
-      let { sensor: Sensor, options } = _ref2;
-      if (activeRef.current == null) {
-        return;
-      }
-      const activeNode2 = draggableNodes.get(activeRef.current);
-      if (!activeNode2) {
-        return;
-      }
-      const activatorEvent2 = event.nativeEvent;
-      const sensorInstance = new Sensor({
-        active: activeRef.current,
-        activeNode: activeNode2,
-        event: activatorEvent2,
-        options,
-        context: sensorContext,
-        onAbort(id3) {
-          const draggableNode = draggableNodes.get(id3);
-          if (!draggableNode) {
-            return;
-          }
-          const { onDragAbort } = latestProps.current;
-          const event2 = {
-            id: id3
-          };
-          onDragAbort == null ? void 0 : onDragAbort(event2);
-          dispatchMonitorEvent({
-            type: "onDragAbort",
-            event: event2
-          });
-        },
-        onPending(id3, constraint, initialCoordinates, offset) {
-          const draggableNode = draggableNodes.get(id3);
-          if (!draggableNode) {
-            return;
-          }
-          const { onDragPending } = latestProps.current;
-          const event2 = {
-            id: id3,
-            constraint,
-            initialCoordinates,
-            offset
-          };
-          onDragPending == null ? void 0 : onDragPending(event2);
-          dispatchMonitorEvent({
-            type: "onDragPending",
-            event: event2
-          });
-        },
-        onStart(initialCoordinates) {
-          const id3 = activeRef.current;
-          if (id3 == null) {
-            return;
-          }
-          const draggableNode = draggableNodes.get(id3);
-          if (!draggableNode) {
-            return;
-          }
-          const { onDragStart } = latestProps.current;
-          const event2 = {
-            activatorEvent: activatorEvent2,
-            active: {
-              id: id3,
-              data: draggableNode.data,
-              rect: activeRects
-            }
-          };
-          reactDomExports.unstable_batchedUpdates(() => {
-            onDragStart == null ? void 0 : onDragStart(event2);
-            setStatus(Status.Initializing);
-            dispatch({
-              type: Action.DragStart,
-              initialCoordinates,
-              active: id3
-            });
-            dispatchMonitorEvent({
-              type: "onDragStart",
-              event: event2
-            });
-            setActiveSensor(activeSensorRef.current);
-            setActivatorEvent(activatorEvent2);
-          });
-        },
-        onMove(coordinates) {
-          dispatch({
-            type: Action.DragMove,
-            coordinates
-          });
-        },
-        onEnd: createHandler(Action.DragEnd),
-        onCancel: createHandler(Action.DragCancel)
-      });
-      activeSensorRef.current = sensorInstance;
-      function createHandler(type) {
-        return async function handler2() {
-          const { active: active3, collisions: collisions2, over: over3, scrollAdjustedTranslate: scrollAdjustedTranslate2 } = sensorContext.current;
-          let event2 = null;
-          if (active3 && scrollAdjustedTranslate2) {
-            const { cancelDrop } = latestProps.current;
-            event2 = {
-              activatorEvent: activatorEvent2,
-              active: active3,
-              collisions: collisions2,
-              delta: scrollAdjustedTranslate2,
-              over: over3
-            };
-            if (type === Action.DragEnd && typeof cancelDrop === "function") {
-              const shouldCancel = await Promise.resolve(cancelDrop(event2));
-              if (shouldCancel) {
-                type = Action.DragCancel;
-              }
-            }
-          }
-          activeRef.current = null;
-          reactDomExports.unstable_batchedUpdates(() => {
-            dispatch({
-              type
-            });
-            setStatus(Status.Uninitialized);
-            setOver(null);
-            setActiveSensor(null);
-            setActivatorEvent(null);
-            activeSensorRef.current = null;
-            const eventName = type === Action.DragEnd ? "onDragEnd" : "onDragCancel";
-            if (event2) {
-              const handler3 = latestProps.current[eventName];
-              handler3 == null ? void 0 : handler3(event2);
-              dispatchMonitorEvent({
-                type: eventName,
-                event: event2
-              });
-            }
-          });
-        };
-      }
-    }, [
-      draggableNodes
-    ]);
-    const bindActivatorToSensorInstantiator = reactExports.useCallback((handler2, sensor) => {
-      return (event, active3) => {
-        const nativeEvent = event.nativeEvent;
-        const activeDraggableNode = draggableNodes.get(active3);
-        if (activeRef.current !== null || !activeDraggableNode || nativeEvent.dndKit || nativeEvent.defaultPrevented) {
-          return;
-        }
-        const activationContext = {
-          active: activeDraggableNode
-        };
-        const shouldActivate = handler2(event, sensor.options, activationContext);
-        if (shouldActivate === true) {
-          nativeEvent.dndKit = {
-            capturedBy: sensor.sensor
-          };
-          activeRef.current = active3;
-          instantiateSensor(event, sensor);
-        }
-      };
-    }, [
-      draggableNodes,
-      instantiateSensor
-    ]);
-    const activators = useCombineActivators(sensors, bindActivatorToSensorInstantiator);
-    useSensorSetup(sensors);
-    useIsomorphicLayoutEffect(() => {
-      if (activeNodeRect && status === Status.Initializing) {
-        setStatus(Status.Initialized);
-      }
-    }, [
-      activeNodeRect,
-      status
-    ]);
-    reactExports.useEffect(() => {
-      const { onDragMove } = latestProps.current;
-      const { active: active3, activatorEvent: activatorEvent2, collisions: collisions2, over: over3 } = sensorContext.current;
-      if (!active3 || !activatorEvent2) {
-        return;
-      }
-      const event = {
-        active: active3,
-        activatorEvent: activatorEvent2,
-        collisions: collisions2,
-        delta: {
-          x: scrollAdjustedTranslate.x,
-          y: scrollAdjustedTranslate.y
-        },
-        over: over3
-      };
-      reactDomExports.unstable_batchedUpdates(() => {
-        onDragMove == null ? void 0 : onDragMove(event);
-        dispatchMonitorEvent({
-          type: "onDragMove",
-          event
-        });
-      });
-    }, [
-      scrollAdjustedTranslate.x,
-      scrollAdjustedTranslate.y
-    ]);
-    reactExports.useEffect(() => {
-      const { active: active3, activatorEvent: activatorEvent2, collisions: collisions2, droppableContainers: droppableContainers2, scrollAdjustedTranslate: scrollAdjustedTranslate2 } = sensorContext.current;
-      if (!active3 || activeRef.current == null || !activatorEvent2 || !scrollAdjustedTranslate2) {
-        return;
-      }
-      const { onDragOver } = latestProps.current;
-      const overContainer = droppableContainers2.get(overId);
-      const over3 = overContainer && overContainer.rect.current ? {
-        id: overContainer.id,
-        rect: overContainer.rect.current,
-        data: overContainer.data,
-        disabled: overContainer.disabled
-      } : null;
-      const event = {
-        active: active3,
-        activatorEvent: activatorEvent2,
-        collisions: collisions2,
-        delta: {
-          x: scrollAdjustedTranslate2.x,
-          y: scrollAdjustedTranslate2.y
-        },
-        over: over3
-      };
-      reactDomExports.unstable_batchedUpdates(() => {
-        setOver(over3);
-        onDragOver == null ? void 0 : onDragOver(event);
-        dispatchMonitorEvent({
-          type: "onDragOver",
-          event
-        });
-      });
-    }, [
-      overId
-    ]);
-    useIsomorphicLayoutEffect(() => {
-      sensorContext.current = {
-        activatorEvent,
-        active: active2,
-        activeNode,
-        collisionRect,
-        collisions,
-        droppableRects,
-        draggableNodes,
-        draggingNode,
-        draggingNodeRect,
-        droppableContainers,
-        over: over2,
-        scrollableAncestors,
-        scrollAdjustedTranslate
-      };
-      activeRects.current = {
-        initial: draggingNodeRect,
-        translated: collisionRect
-      };
-    }, [
-      active2,
-      activeNode,
-      collisions,
-      collisionRect,
-      draggableNodes,
-      draggingNode,
-      draggingNodeRect,
-      droppableRects,
-      droppableContainers,
-      over2,
-      scrollableAncestors,
-      scrollAdjustedTranslate
-    ]);
-    useAutoScroller({
-      ...autoScrollOptions,
-      delta: translate2,
-      draggingRect: collisionRect,
-      pointerCoordinates,
-      scrollableAncestors,
-      scrollableAncestorRects
-    });
-    const publicContext = reactExports.useMemo(() => {
-      const context = {
-        active: active2,
-        activeNode,
-        activeNodeRect,
-        activatorEvent,
-        collisions,
-        containerNodeRect,
-        dragOverlay,
-        draggableNodes,
-        droppableContainers,
-        droppableRects,
-        over: over2,
-        measureDroppableContainers,
-        scrollableAncestors,
-        scrollableAncestorRects,
-        measuringConfiguration,
-        measuringScheduled,
-        windowRect
-      };
-      return context;
-    }, [
-      active2,
-      activeNode,
-      activeNodeRect,
-      activatorEvent,
-      collisions,
-      containerNodeRect,
-      dragOverlay,
-      draggableNodes,
-      droppableContainers,
-      droppableRects,
-      over2,
-      measureDroppableContainers,
-      scrollableAncestors,
-      scrollableAncestorRects,
-      measuringConfiguration,
-      measuringScheduled,
-      windowRect
-    ]);
-    const internalContext = reactExports.useMemo(() => {
-      const context = {
-        activatorEvent,
-        activators,
-        active: active2,
-        activeNodeRect,
-        ariaDescribedById: {
-          draggable: draggableDescribedById
-        },
-        dispatch,
-        draggableNodes,
-        over: over2,
-        measureDroppableContainers
-      };
-      return context;
-    }, [
-      activatorEvent,
-      activators,
-      active2,
-      activeNodeRect,
-      dispatch,
-      draggableDescribedById,
-      draggableNodes,
-      over2,
-      measureDroppableContainers
-    ]);
-    return React$2.createElement(DndMonitorContext.Provider, {
-      value: registerMonitorListener
-    }, React$2.createElement(InternalContext.Provider, {
-      value: internalContext
-    }, React$2.createElement(PublicContext.Provider, {
-      value: publicContext
-    }, React$2.createElement(ActiveDraggableContext.Provider, {
-      value: transform
-    }, children)), React$2.createElement(RestoreFocus, {
-      disabled: (accessibility2 == null ? void 0 : accessibility2.restoreFocus) === false
-    })), React$2.createElement(Accessibility, {
-      ...accessibility2,
-      hiddenTextDescribedById: draggableDescribedById
-    }));
-    function getAutoScrollerOptions() {
-      const activeSensorDisablesAutoscroll = (activeSensor == null ? void 0 : activeSensor.autoScrollEnabled) === false;
-      const autoScrollGloballyDisabled = typeof autoScroll === "object" ? autoScroll.enabled === false : autoScroll === false;
-      const enabled2 = isInitialized && !activeSensorDisablesAutoscroll && !autoScrollGloballyDisabled;
-      if (typeof autoScroll === "object") {
-        return {
-          ...autoScroll,
-          enabled: enabled2
-        };
-      }
-      return {
-        enabled: enabled2
-      };
-    }
-  });
-  const NullContext = reactExports.createContext(null);
-  const defaultRole = "button";
-  const ID_PREFIX$1 = "Draggable";
-  function useDraggable(_ref) {
-    let { id: id2, data: data2, disabled: disabled2 = false, attributes: attributes2 } = _ref;
-    const key2 = useUniqueId(ID_PREFIX$1);
-    const { activators, activatorEvent, active: active2, activeNodeRect, ariaDescribedById, draggableNodes, over: over2 } = reactExports.useContext(InternalContext);
-    const { role = defaultRole, roleDescription = "draggable", tabIndex = 0 } = attributes2 != null ? attributes2 : {};
-    const isDragging = (active2 == null ? void 0 : active2.id) === id2;
-    const transform = reactExports.useContext(isDragging ? ActiveDraggableContext : NullContext);
-    const [node2, setNodeRef] = useNodeRef();
-    const [activatorNode, setActivatorNodeRef] = useNodeRef();
-    const listeners2 = useSyntheticListeners(activators, id2);
-    const dataRef = useLatestValue(data2);
-    useIsomorphicLayoutEffect(() => {
-      draggableNodes.set(id2, {
-        id: id2,
-        key: key2,
-        node: node2,
-        activatorNode,
-        data: dataRef
-      });
-      return () => {
-        const node3 = draggableNodes.get(id2);
-        if (node3 && node3.key === key2) {
-          draggableNodes.delete(id2);
-        }
-      };
-    }, [
-      draggableNodes,
-      id2
-    ]);
-    const memoizedAttributes = reactExports.useMemo(() => ({
-      role,
-      tabIndex,
-      "aria-disabled": disabled2,
-      "aria-pressed": isDragging && role === defaultRole ? true : void 0,
-      "aria-roledescription": roleDescription,
-      "aria-describedby": ariaDescribedById.draggable
-    }), [
-      disabled2,
-      role,
-      tabIndex,
-      isDragging,
-      roleDescription,
-      ariaDescribedById.draggable
-    ]);
-    return {
-      active: active2,
-      activatorEvent,
-      activeNodeRect,
-      attributes: memoizedAttributes,
-      isDragging,
-      listeners: disabled2 ? void 0 : listeners2,
-      node: node2,
-      over: over2,
-      setNodeRef,
-      setActivatorNodeRef,
-      transform
-    };
-  }
-  function useDndContext() {
-    return reactExports.useContext(PublicContext);
-  }
-  const ID_PREFIX$1$1 = "Droppable";
-  const defaultResizeObserverConfig = {
-    timeout: 25
-  };
-  function useDroppable(_ref) {
-    let { data: data2, disabled: disabled2 = false, id: id2, resizeObserverConfig } = _ref;
-    const key2 = useUniqueId(ID_PREFIX$1$1);
-    const { active: active2, dispatch, over: over2, measureDroppableContainers } = reactExports.useContext(InternalContext);
-    const previous2 = reactExports.useRef({
-      disabled: disabled2
-    });
-    const resizeObserverConnected = reactExports.useRef(false);
-    const rect = reactExports.useRef(null);
-    const callbackId = reactExports.useRef(null);
-    const { disabled: resizeObserverDisabled, updateMeasurementsFor, timeout: resizeObserverTimeout } = {
-      ...defaultResizeObserverConfig,
-      ...resizeObserverConfig
-    };
-    const ids2 = useLatestValue(updateMeasurementsFor != null ? updateMeasurementsFor : id2);
-    const handleResize = reactExports.useCallback(() => {
-      if (!resizeObserverConnected.current) {
-        resizeObserverConnected.current = true;
-        return;
-      }
-      if (callbackId.current != null) {
-        clearTimeout(callbackId.current);
-      }
-      callbackId.current = setTimeout(() => {
-        measureDroppableContainers(Array.isArray(ids2.current) ? ids2.current : [
-          ids2.current
-        ]);
-        callbackId.current = null;
-      }, resizeObserverTimeout);
-    }, [
-      resizeObserverTimeout
-    ]);
-    const resizeObserver = useResizeObserver({
-      callback: handleResize,
-      disabled: resizeObserverDisabled || !active2
-    });
-    const handleNodeChange = reactExports.useCallback((newElement, previousElement) => {
-      if (!resizeObserver) {
-        return;
-      }
-      if (previousElement) {
-        resizeObserver.unobserve(previousElement);
-        resizeObserverConnected.current = false;
-      }
-      if (newElement) {
-        resizeObserver.observe(newElement);
-      }
-    }, [
-      resizeObserver
-    ]);
-    const [nodeRef, setNodeRef] = useNodeRef(handleNodeChange);
-    const dataRef = useLatestValue(data2);
-    reactExports.useEffect(() => {
-      if (!resizeObserver || !nodeRef.current) {
-        return;
-      }
-      resizeObserver.disconnect();
-      resizeObserverConnected.current = false;
-      resizeObserver.observe(nodeRef.current);
-    }, [
-      nodeRef,
-      resizeObserver
-    ]);
-    reactExports.useEffect(() => {
-      dispatch({
-        type: Action.RegisterDroppable,
-        element: {
-          id: id2,
-          key: key2,
-          disabled: disabled2,
-          node: nodeRef,
-          rect,
-          data: dataRef
-        }
-      });
-      return () => dispatch({
-        type: Action.UnregisterDroppable,
-        key: key2,
-        id: id2
-      });
-    }, [
-      id2
-    ]);
-    reactExports.useEffect(() => {
-      if (disabled2 !== previous2.current.disabled) {
-        dispatch({
-          type: Action.SetDroppableDisabled,
-          id: id2,
-          key: key2,
-          disabled: disabled2
-        });
-        previous2.current.disabled = disabled2;
-      }
-    }, [
-      id2,
-      key2,
-      disabled2,
-      dispatch
-    ]);
-    return {
-      active: active2,
-      rect,
-      isOver: (over2 == null ? void 0 : over2.id) === id2,
-      node: nodeRef,
-      over: over2,
-      setNodeRef
-    };
-  }
-  function AnimationManager(_ref) {
-    let { animation, children } = _ref;
-    const [clonedChildren, setClonedChildren] = reactExports.useState(null);
-    const [element2, setElement] = reactExports.useState(null);
-    const previousChildren = usePrevious(children);
-    if (!children && !clonedChildren && previousChildren) {
-      setClonedChildren(previousChildren);
-    }
-    useIsomorphicLayoutEffect(() => {
-      if (!element2) {
-        return;
-      }
-      const key2 = clonedChildren == null ? void 0 : clonedChildren.key;
-      const id2 = clonedChildren == null ? void 0 : clonedChildren.props.id;
-      if (key2 == null || id2 == null) {
-        setClonedChildren(null);
-        return;
-      }
-      Promise.resolve(animation(id2, element2)).then(() => {
-        setClonedChildren(null);
-      });
-    }, [
-      animation,
-      clonedChildren,
-      element2
-    ]);
-    return React$2.createElement(React$2.Fragment, null, children, clonedChildren ? reactExports.cloneElement(clonedChildren, {
-      ref: setElement
-    }) : null);
-  }
-  const defaultTransform = {
-    x: 0,
-    y: 0,
-    scaleX: 1,
-    scaleY: 1
-  };
-  function NullifiedContextProvider(_ref) {
-    let { children } = _ref;
-    return React$2.createElement(InternalContext.Provider, {
-      value: defaultInternalContext
-    }, React$2.createElement(ActiveDraggableContext.Provider, {
-      value: defaultTransform
-    }, children));
-  }
-  const baseStyles = {
-    position: "fixed",
-    touchAction: "none"
-  };
-  const defaultTransition$1 = (activatorEvent) => {
-    const isKeyboardActivator = isKeyboardEvent(activatorEvent);
-    return isKeyboardActivator ? "transform 250ms ease" : void 0;
-  };
-  const PositionedOverlay = reactExports.forwardRef((_ref, ref) => {
-    let { as, activatorEvent, adjustScale: adjustScale2, children, className: className2, rect, style: style2, transform, transition = defaultTransition$1 } = _ref;
-    if (!rect) {
-      return null;
-    }
-    const scaleAdjustedTransform = adjustScale2 ? transform : {
-      ...transform,
-      scaleX: 1,
-      scaleY: 1
-    };
-    const styles2 = {
-      ...baseStyles,
-      width: rect.width,
-      height: rect.height,
-      top: rect.top,
-      left: rect.left,
-      transform: CSS.Transform.toString(scaleAdjustedTransform),
-      transformOrigin: adjustScale2 && activatorEvent ? getRelativeTransformOrigin(activatorEvent, rect) : void 0,
-      transition: typeof transition === "function" ? transition(activatorEvent) : transition,
-      ...style2
-    };
-    return React$2.createElement(as, {
-      className: className2,
-      style: styles2,
-      ref
-    }, children);
-  });
-  const defaultDropAnimationSideEffects = (options) => (_ref) => {
-    let { active: active2, dragOverlay } = _ref;
-    const originalStyles = {};
-    const { styles: styles2, className: className2 } = options;
-    if (styles2 != null && styles2.active) {
-      for (const [key2, value] of Object.entries(styles2.active)) {
-        if (value === void 0) {
-          continue;
-        }
-        originalStyles[key2] = active2.node.style.getPropertyValue(key2);
-        active2.node.style.setProperty(key2, value);
-      }
-    }
-    if (styles2 != null && styles2.dragOverlay) {
-      for (const [key2, value] of Object.entries(styles2.dragOverlay)) {
-        if (value === void 0) {
-          continue;
-        }
-        dragOverlay.node.style.setProperty(key2, value);
-      }
-    }
-    if (className2 != null && className2.active) {
-      active2.node.classList.add(className2.active);
-    }
-    if (className2 != null && className2.dragOverlay) {
-      dragOverlay.node.classList.add(className2.dragOverlay);
-    }
-    return function cleanup() {
-      for (const [key2, value] of Object.entries(originalStyles)) {
-        active2.node.style.setProperty(key2, value);
-      }
-      if (className2 != null && className2.active) {
-        active2.node.classList.remove(className2.active);
-      }
-    };
-  };
-  const defaultKeyframeResolver = (_ref2) => {
-    let { transform: { initial, final } } = _ref2;
-    return [
-      {
-        transform: CSS.Transform.toString(initial)
-      },
-      {
-        transform: CSS.Transform.toString(final)
-      }
-    ];
-  };
-  const defaultDropAnimationConfiguration = {
-    duration: 250,
-    easing: "ease",
-    keyframes: defaultKeyframeResolver,
-    sideEffects: defaultDropAnimationSideEffects({
-      styles: {
-        active: {
-          opacity: "0"
-        }
-      }
-    })
-  };
-  function useDropAnimation(_ref3) {
-    let { config: config2, draggableNodes, droppableContainers, measuringConfiguration } = _ref3;
-    return useEvent((id2, node2) => {
-      if (config2 === null) {
-        return;
-      }
-      const activeDraggable = draggableNodes.get(id2);
-      if (!activeDraggable) {
-        return;
-      }
-      const activeNode = activeDraggable.node.current;
-      if (!activeNode) {
-        return;
-      }
-      const measurableNode = getMeasurableNode(node2);
-      if (!measurableNode) {
-        return;
-      }
-      const { transform } = getWindow(node2).getComputedStyle(node2);
-      const parsedTransform = parseTransform$1(transform);
-      if (!parsedTransform) {
-        return;
-      }
-      const animation = typeof config2 === "function" ? config2 : createDefaultDropAnimation(config2);
-      scrollIntoViewIfNeeded(activeNode, measuringConfiguration.draggable.measure);
-      return animation({
-        active: {
-          id: id2,
-          data: activeDraggable.data,
-          node: activeNode,
-          rect: measuringConfiguration.draggable.measure(activeNode)
-        },
-        draggableNodes,
-        dragOverlay: {
-          node: node2,
-          rect: measuringConfiguration.dragOverlay.measure(measurableNode)
-        },
-        droppableContainers,
-        measuringConfiguration,
-        transform: parsedTransform
-      });
-    });
-  }
-  function createDefaultDropAnimation(options) {
-    const { duration, easing, sideEffects, keyframes } = {
-      ...defaultDropAnimationConfiguration,
-      ...options
-    };
-    return (_ref4) => {
-      let { active: active2, dragOverlay, transform, ...rest2 } = _ref4;
-      if (!duration) {
-        return;
-      }
-      const delta = {
-        x: dragOverlay.rect.left - active2.rect.left,
-        y: dragOverlay.rect.top - active2.rect.top
-      };
-      const scale2 = {
-        scaleX: transform.scaleX !== 1 ? active2.rect.width * transform.scaleX / dragOverlay.rect.width : 1,
-        scaleY: transform.scaleY !== 1 ? active2.rect.height * transform.scaleY / dragOverlay.rect.height : 1
-      };
-      const finalTransform = {
-        x: transform.x - delta.x,
-        y: transform.y - delta.y,
-        ...scale2
-      };
-      const animationKeyframes = keyframes({
-        ...rest2,
-        active: active2,
-        dragOverlay,
-        transform: {
-          initial: transform,
-          final: finalTransform
-        }
-      });
-      const [firstKeyframe] = animationKeyframes;
-      const lastKeyframe = animationKeyframes[animationKeyframes.length - 1];
-      if (JSON.stringify(firstKeyframe) === JSON.stringify(lastKeyframe)) {
-        return;
-      }
-      const cleanup = sideEffects == null ? void 0 : sideEffects({
-        active: active2,
-        dragOverlay,
-        ...rest2
-      });
-      const animation = dragOverlay.node.animate(animationKeyframes, {
-        duration,
-        easing,
-        fill: "forwards"
-      });
-      return new Promise((resolve) => {
-        animation.onfinish = () => {
-          cleanup == null ? void 0 : cleanup();
-          resolve();
-        };
-      });
-    };
-  }
-  let key$1 = 0;
-  function useKey(id2) {
-    return reactExports.useMemo(() => {
-      if (id2 == null) {
-        return;
-      }
-      key$1++;
-      return key$1;
-    }, [
-      id2
-    ]);
-  }
-  const DragOverlay = React$2.memo((_ref) => {
-    let { adjustScale: adjustScale2 = false, children, dropAnimation: dropAnimationConfig, style: style2, transition, modifiers, wrapperElement = "div", className: className2, zIndex = 999 } = _ref;
-    const { activatorEvent, active: active2, activeNodeRect, containerNodeRect, draggableNodes, droppableContainers, dragOverlay, over: over2, measuringConfiguration, scrollableAncestors, scrollableAncestorRects, windowRect } = useDndContext();
-    const transform = reactExports.useContext(ActiveDraggableContext);
-    const key2 = useKey(active2 == null ? void 0 : active2.id);
-    const modifiedTransform = applyModifiers(modifiers, {
-      activatorEvent,
-      active: active2,
-      activeNodeRect,
-      containerNodeRect,
-      draggingNodeRect: dragOverlay.rect,
-      over: over2,
-      overlayNodeRect: dragOverlay.rect,
-      scrollableAncestors,
-      scrollableAncestorRects,
-      transform,
-      windowRect
-    });
-    const initialRect = useInitialValue(activeNodeRect);
-    const dropAnimation = useDropAnimation({
-      config: dropAnimationConfig,
-      draggableNodes,
-      droppableContainers,
-      measuringConfiguration
-    });
-    const ref = initialRect ? dragOverlay.setRef : void 0;
-    return React$2.createElement(NullifiedContextProvider, null, React$2.createElement(AnimationManager, {
-      animation: dropAnimation
-    }, active2 && key2 ? React$2.createElement(PositionedOverlay, {
-      key: key2,
-      id: active2.id,
-      ref,
-      as: wrapperElement,
-      activatorEvent,
-      adjustScale: adjustScale2,
-      className: className2,
-      transition,
-      rect: initialRect,
-      style: {
-        zIndex,
-        ...style2
-      },
-      transform: modifiedTransform
-    }, children) : null));
-  });
-  const channelRowMain = "_channelRowMain_1rnhu_3";
-  const channelRowTitle = "_channelRowTitle_1rnhu_10";
-  const channelRowMid = "_channelRowMid_1rnhu_20";
-  const channelRowMainMask = "_channelRowMainMask_1rnhu_28";
-  const channelNameSlot = "_channelNameSlot_1rnhu_37";
-  const channelRowTrailing = "_channelRowTrailing_1rnhu_52";
-  const maskModeControls = "_maskModeControls_1rnhu_68";
-  const maskModeGroup = "_maskModeGroup_1rnhu_77";
-  const maskModeGroupLabel = "_maskModeGroupLabel_1rnhu_86";
-  const maskControlsPanel = "_maskControlsPanel_1rnhu_94";
-  const maskVizToggle = "_maskVizToggle_1rnhu_99";
-  const cursorHintHost = "_cursorHintHost_1rnhu_111";
-  const cursorHint = "_cursorHint_1rnhu_111";
-  const channelVisibilityButton = "_channelVisibilityButton_1rnhu_138";
-  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_1rnhu_162";
-  const maskVizOption = "_maskVizOption_1rnhu_167";
-  const maskVizOptionActive = "_maskVizOptionActive_1rnhu_192";
-  const maskVizIconOutline = "_maskVizIconOutline_1rnhu_197";
-  const maskVizIconFull = "_maskVizIconFull_1rnhu_198";
-  const maskVizSwatchWhite = "_maskVizSwatchWhite_1rnhu_199";
-  const maskVizSwatchRandom = "_maskVizSwatchRandom_1rnhu_200";
-  const channelRow = "_channelRow_1rnhu_3";
-  const lookInline = "_lookInline_1rnhu_243";
-  const lookCompact = "_lookCompact_1rnhu_274";
-  const labelSlot = "_labelSlot_1rnhu_295";
-  const styles$A = {
-    channelRowMain,
-    channelRowTitle,
-    channelRowMid,
-    channelRowMainMask,
-    channelNameSlot,
-    channelRowTrailing,
-    maskModeControls,
-    maskModeGroup,
-    maskModeGroupLabel,
-    maskControlsPanel,
-    maskVizToggle,
-    cursorHintHost,
-    cursorHint,
-    channelVisibilityButton,
-    channelVisibilityButtonHidden,
-    maskVizOption,
-    maskVizOptionActive,
-    maskVizIconOutline,
-    maskVizIconFull,
-    maskVizSwatchWhite,
-    maskVizSwatchRandom,
-    channelRow,
-    lookInline,
-    lookCompact,
-    labelSlot
-  };
-  const EyeIcon = () => jsxRuntimeExports.jsxs("svg", {
-    "aria-hidden": "true",
-    width: "14",
-    height: "14",
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "2",
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    children: [
-      jsxRuntimeExports.jsx("path", {
-        d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-      }),
-      jsxRuntimeExports.jsx("circle", {
-        cx: "12",
-        cy: "12",
-        r: "3"
-      })
-    ]
-  });
-  const EyeOffIcon = () => jsxRuntimeExports.jsxs("svg", {
-    "aria-hidden": "true",
-    width: "14",
-    height: "14",
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "2",
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    children: [
-      jsxRuntimeExports.jsx("path", {
-        d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
-      }),
-      jsxRuntimeExports.jsx("path", {
-        d: "M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
-      }),
-      jsxRuntimeExports.jsx("path", {
-        d: "M14.12 14.12a3 3 0 1 1-4.24-4.24"
-      }),
-      jsxRuntimeExports.jsx("line", {
-        x1: "1",
-        y1: "1",
-        x2: "23",
-        y2: "23"
-      })
-    ]
-  });
-  function CursorHint(props) {
-    const [pos, setPos] = reactExports.useState(null);
-    const track = (e2) => {
-      if (props.enabled) setPos({
-        x: e2.clientX,
-        y: e2.clientY
-      });
-    };
-    return jsxRuntimeExports.jsxs("span", {
-      className: [
-        styles$A.cursorHintHost,
-        props.className
-      ].filter(Boolean).join(" "),
-      onPointerEnter: track,
-      onPointerMove: track,
-      onPointerLeave: () => setPos(null),
-      children: [
-        props.children,
-        props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$A.cursorHint,
-          style: {
-            "--hint-x": `${pos.x}px`,
-            "--hint-y": `${pos.y}px`
-          },
-          children: props.label
-        }), document.body) : null
-      ]
-    });
-  }
-  function ChannelVisibilitySwatch(props) {
-    const { visible, title: title7, ariaLabel, blocked, disabled: disabled2, onClick } = props;
-    return jsxRuntimeExports.jsx(CursorHint, {
-      enabled: Boolean(blocked),
-      label: VIEWER_INTENSITY_LIMIT_HINT,
-      children: jsxRuntimeExports.jsx("button", {
-        type: "button",
-        className: [
-          minervaTheme.focusRing,
-          styles$A.channelVisibilityButton,
-          visible ? "" : styles$A.channelVisibilityButtonHidden
-        ].filter(Boolean).join(" "),
-        title: blocked ? void 0 : title7,
-        "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : ariaLabel,
-        "aria-pressed": visible,
-        "aria-disabled": blocked || void 0,
-        disabled: disabled2,
-        onClick: (e2) => {
-          if (blocked) return;
-          onClick(e2);
-        },
-        children: visible ? jsxRuntimeExports.jsx(EyeIcon, {}) : jsxRuntimeExports.jsx(EyeOffIcon, {})
-      })
-    });
-  }
-  const SvgCheck = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
-  }));
-  const SvgPencil = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
-  }));
-  const host = "_host_15iwo_4";
-  const box = "_box_15iwo_5";
-  const clip = "_clip_15iwo_16";
-  const text$a = "_text_15iwo_23";
-  const trailing$1 = "_trailing_15iwo_3";
-  const pencil = "_pencil_15iwo_51";
-  const styles$z = {
-    host,
-    box,
-    clip,
-    text: text$a,
-    trailing: trailing$1,
-    pencil
-  };
-  const scrollNameStyles = styles$z;
-  function revealName(host2, text2) {
-    requestAnimationFrame(() => {
-      const box2 = text2 == null ? void 0 : text2.parentElement;
-      if (!text2 || !box2) return;
-      const cs = getComputedStyle(box2);
-      const room = box2.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight);
-      const shift = Math.max(0, Math.ceil(text2.scrollWidth - room));
-      host2.style.setProperty("--shift", `${shift}px`);
-      host2.style.setProperty("--slide", `${Math.max(300, shift * 30)}ms`);
-    });
-  }
-  function RenamePencil(props) {
-    return jsxRuntimeExports.jsx("button", {
-      type: "button",
-      className: `${minervaTheme.focusRing} ${styles$z.pencil}`,
-      title: props.title ?? "Rename",
-      "aria-label": `Rename ${props.name}`,
-      onClick: props.onClick,
-      children: jsxRuntimeExports.jsx(SvgPencil, {
-        "aria-hidden": true
-      })
-    });
-  }
-  function ScrollName(props) {
-    const textRef = reactExports.useRef(null);
-    const text2 = jsxRuntimeExports.jsx("span", {
-      ref: textRef,
-      className: styles$z.text,
-      children: props.name
-    });
-    return jsxRuntimeExports.jsxs("span", {
-      className: `${styles$z.host} ${styles$z.box} ${props.className ?? ""}`,
-      onPointerEnter: (e2) => revealName(e2.currentTarget, textRef.current),
-      onFocus: (e2) => revealName(e2.currentTarget, textRef.current),
-      children: [
-        props.children ? props.children(text2) : jsxRuntimeExports.jsx("span", {
-          className: styles$z.clip,
-          children: text2
-        }),
-        props.onRename ? jsxRuntimeExports.jsx("span", {
-          className: styles$z.trailing,
-          children: jsxRuntimeExports.jsx(RenamePencil, {
-            name: props.name,
-            title: props.renameTitle,
-            onClick: props.onRename
-          })
-        }) : null
-      ]
-    });
-  }
-  const cell = "_cell_1rysa_4";
-  const on = "_on_1rysa_17";
-  const faded = "_faded_1rysa_23";
-  const outlined = "_outlined_1rysa_29";
-  const unassigned = "_unassigned_1rysa_34";
-  const neutral = "_neutral_1rysa_39";
-  const hint = "_hint_1rysa_44";
-  const button$1 = "_button_1rysa_50";
-  const scrolls = "_scrolls_1rysa_74";
-  const trailing = "_trailing_1rysa_78";
-  const marked = "_marked_1rysa_90";
-  const markText = "_markText_1rysa_102";
-  const mark$2 = "_mark_1rysa_90";
-  const styles$y = {
-    cell,
-    on,
-    faded,
-    outlined,
-    unassigned,
-    neutral,
-    hint,
-    button: button$1,
-    scrolls,
-    trailing,
-    marked,
-    markText,
-    mark: mark$2
-  };
-  function inkOnHex(hex) {
-    const n2 = Number.parseInt(hex.slice(0, 6), 16);
-    if (Number.isNaN(n2)) return "#000";
-    const r2 = n2 >> 16 & 255;
-    const g2 = n2 >> 8 & 255;
-    const b2 = n2 & 255;
-    return 0.2126 * r2 + 0.7152 * g2 + 0.0722 * b2 > 110 ? "#000" : "#fff";
-  }
-  function chipColorStyle(hex) {
-    return hex ? {
-      "--ch": `#${hex}`,
-      "--ch-ink": inkOnHex(hex)
-    } : void 0;
-  }
-  function ChannelChip(props) {
-    const { hex, tone, blocked, mark: mark2, trailing: trailing2 } = props;
-    const added = mark2 === "added";
-    const textRef = reactExports.useRef(null);
-    const reveal = (e2) => revealName(e2.currentTarget, textRef.current);
-    return jsxRuntimeExports.jsxs("div", {
-      className: [
-        styles$y.cell,
-        styles$y[tone],
-        trailing2 ? `${styles$y.scrolls} ${scrollNameStyles.host}` : "",
-        mark2 ? styles$y.marked : ""
-      ].join(" "),
-      style: chipColorStyle(hex),
-      onPointerEnter: trailing2 ? reveal : void 0,
-      onFocus: trailing2 ? reveal : void 0,
-      children: [
-        jsxRuntimeExports.jsx(CursorHint, {
-          enabled: Boolean(blocked),
-          label: VIEWER_INTENSITY_LIMIT_HINT,
-          className: styles$y.hint,
-          children: jsxRuntimeExports.jsx("button", {
-            type: "button",
-            className: `${minervaTheme.focusRing} ${styles$y.button}`,
-            "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
-            "aria-pressed": props.pressed,
-            "aria-disabled": blocked || added || void 0,
-            onKeyDown: props.onKeyDown,
-            onClick: () => {
-              var _a2;
-              if (blocked || added) return;
-              (_a2 = props.onClick) == null ? void 0 : _a2.call(props);
-            },
-            children: trailing2 ? jsxRuntimeExports.jsx("span", {
-              ref: textRef,
-              className: scrollNameStyles.text,
-              children: props.name
-            }) : mark2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-              children: [
-                jsxRuntimeExports.jsx("span", {
-                  className: styles$y.markText,
-                  children: props.name
-                }),
-                jsxRuntimeExports.jsx("span", {
-                  className: styles$y.mark,
-                  "aria-hidden": "true",
-                  children: added ? jsxRuntimeExports.jsx(SvgCheck, {}) : jsxRuntimeExports.jsx(PlusIcon, {})
-                })
-              ]
-            }) : props.name
-          })
-        }),
-        trailing2 ? jsxRuntimeExports.jsx("span", {
-          className: `${scrollNameStyles.trailing} ${styles$y.trailing}`,
-          children: trailing2
-        }) : null
-      ]
-    });
-  }
-  function ChipFace(props) {
-    return jsxRuntimeExports.jsx("span", {
-      className: `${styles$y.cell} ${styles$y[props.tone]}`,
-      style: chipColorStyle(props.hex),
-      children: jsxRuntimeExports.jsx("span", {
-        className: styles$y.button,
-        children: props.name
-      })
-    });
-  }
-  function arrayMove(array, from, to) {
-    const newArray = array.slice();
-    newArray.splice(to < 0 ? newArray.length + to : to, 0, newArray.splice(from, 1)[0]);
-    return newArray;
-  }
-  function getSortedRects(items, rects) {
-    return items.reduce((accumulator, id2, index2) => {
-      const rect = rects.get(id2);
-      if (rect) {
-        accumulator[index2] = rect;
-      }
-      return accumulator;
-    }, Array(items.length));
-  }
-  function isValidIndex(index2) {
-    return index2 !== null && index2 >= 0;
-  }
-  function itemsEqual(a2, b2) {
-    if (a2 === b2) {
-      return true;
-    }
-    if (a2.length !== b2.length) {
-      return false;
-    }
-    for (let i2 = 0; i2 < a2.length; i2++) {
-      if (a2[i2] !== b2[i2]) {
-        return false;
-      }
-    }
-    return true;
-  }
-  function normalizeDisabled(disabled2) {
-    if (typeof disabled2 === "boolean") {
-      return {
-        draggable: disabled2,
-        droppable: disabled2
-      };
-    }
-    return disabled2;
-  }
-  const rectSortingStrategy = (_ref) => {
-    let { rects, activeIndex, overIndex, index: index2 } = _ref;
-    const newRects = arrayMove(rects, overIndex, activeIndex);
-    const oldRect = rects[index2];
-    const newRect = newRects[index2];
-    if (!newRect || !oldRect) {
-      return null;
-    }
-    return {
-      x: newRect.left - oldRect.left,
-      y: newRect.top - oldRect.top,
-      scaleX: newRect.width / oldRect.width,
-      scaleY: newRect.height / oldRect.height
-    };
-  };
-  const defaultScale$1 = {
-    scaleX: 1,
-    scaleY: 1
-  };
-  const verticalListSortingStrategy = (_ref) => {
-    var _rects$activeIndex;
-    let { activeIndex, activeNodeRect: fallbackActiveRect, index: index2, rects, overIndex } = _ref;
-    const activeNodeRect = (_rects$activeIndex = rects[activeIndex]) != null ? _rects$activeIndex : fallbackActiveRect;
-    if (!activeNodeRect) {
-      return null;
-    }
-    if (index2 === activeIndex) {
-      const overIndexRect = rects[overIndex];
-      if (!overIndexRect) {
-        return null;
-      }
-      return {
-        x: 0,
-        y: activeIndex < overIndex ? overIndexRect.top + overIndexRect.height - (activeNodeRect.top + activeNodeRect.height) : overIndexRect.top - activeNodeRect.top,
-        ...defaultScale$1
-      };
-    }
-    const itemGap = getItemGap$1(rects, index2, activeIndex);
-    if (index2 > activeIndex && index2 <= overIndex) {
-      return {
-        x: 0,
-        y: -activeNodeRect.height - itemGap,
-        ...defaultScale$1
-      };
-    }
-    if (index2 < activeIndex && index2 >= overIndex) {
-      return {
-        x: 0,
-        y: activeNodeRect.height + itemGap,
-        ...defaultScale$1
-      };
-    }
-    return {
-      x: 0,
-      y: 0,
-      ...defaultScale$1
-    };
-  };
-  function getItemGap$1(clientRects, index2, activeIndex) {
-    const currentRect = clientRects[index2];
-    const previousRect = clientRects[index2 - 1];
-    const nextRect = clientRects[index2 + 1];
-    if (!currentRect) {
-      return 0;
-    }
-    if (activeIndex < index2) {
-      return previousRect ? currentRect.top - (previousRect.top + previousRect.height) : nextRect ? nextRect.top - (currentRect.top + currentRect.height) : 0;
-    }
-    return nextRect ? nextRect.top - (currentRect.top + currentRect.height) : previousRect ? currentRect.top - (previousRect.top + previousRect.height) : 0;
-  }
-  const ID_PREFIX = "Sortable";
-  const Context = React$2.createContext({
-    activeIndex: -1,
-    containerId: ID_PREFIX,
-    disableTransforms: false,
-    items: [],
-    overIndex: -1,
-    useDragOverlay: false,
-    sortedRects: [],
-    strategy: rectSortingStrategy,
-    disabled: {
-      draggable: false,
-      droppable: false
-    }
-  });
-  function SortableContext(_ref) {
-    let { children, id: id2, items: userDefinedItems, strategy = rectSortingStrategy, disabled: disabledProp = false } = _ref;
-    const { active: active2, dragOverlay, droppableRects, over: over2, measureDroppableContainers } = useDndContext();
-    const containerId = useUniqueId(ID_PREFIX, id2);
-    const useDragOverlay = Boolean(dragOverlay.rect !== null);
-    const items = reactExports.useMemo(() => userDefinedItems.map((item2) => typeof item2 === "object" && "id" in item2 ? item2.id : item2), [
-      userDefinedItems
-    ]);
-    const isDragging = active2 != null;
-    const activeIndex = active2 ? items.indexOf(active2.id) : -1;
-    const overIndex = over2 ? items.indexOf(over2.id) : -1;
-    const previousItemsRef = reactExports.useRef(items);
-    const itemsHaveChanged = !itemsEqual(items, previousItemsRef.current);
-    const disableTransforms = overIndex !== -1 && activeIndex === -1 || itemsHaveChanged;
-    const disabled2 = normalizeDisabled(disabledProp);
-    useIsomorphicLayoutEffect(() => {
-      if (itemsHaveChanged && isDragging) {
-        measureDroppableContainers(items);
-      }
-    }, [
-      itemsHaveChanged,
-      items,
-      isDragging,
-      measureDroppableContainers
-    ]);
-    reactExports.useEffect(() => {
-      previousItemsRef.current = items;
-    }, [
-      items
-    ]);
-    const contextValue = reactExports.useMemo(() => ({
-      activeIndex,
-      containerId,
-      disabled: disabled2,
-      disableTransforms,
-      items,
-      overIndex,
-      useDragOverlay,
-      sortedRects: getSortedRects(items, droppableRects),
-      strategy
-    }), [
-      activeIndex,
-      containerId,
-      disabled2.draggable,
-      disabled2.droppable,
-      disableTransforms,
-      items,
-      overIndex,
-      droppableRects,
-      useDragOverlay,
-      strategy
-    ]);
-    return React$2.createElement(Context.Provider, {
-      value: contextValue
-    }, children);
-  }
-  const defaultNewIndexGetter = (_ref) => {
-    let { id: id2, items, activeIndex, overIndex } = _ref;
-    return arrayMove(items, activeIndex, overIndex).indexOf(id2);
-  };
-  const defaultAnimateLayoutChanges = (_ref2) => {
-    let { containerId, isSorting, wasDragging, index: index2, items, newIndex, previousItems, previousContainerId, transition } = _ref2;
-    if (!transition || !wasDragging) {
-      return false;
-    }
-    if (previousItems !== items && index2 === newIndex) {
-      return false;
-    }
-    if (isSorting) {
-      return true;
-    }
-    return newIndex !== index2 && containerId === previousContainerId;
-  };
-  const defaultTransition = {
-    duration: 200,
-    easing: "ease"
-  };
-  const transitionProperty = "transform";
-  const disabledTransition = CSS.Transition.toString({
-    property: transitionProperty,
-    duration: 0,
-    easing: "linear"
-  });
-  const defaultAttributes = {
-    roleDescription: "sortable"
-  };
-  function useDerivedTransform(_ref) {
-    let { disabled: disabled2, index: index2, node: node2, rect } = _ref;
-    const [derivedTransform, setDerivedtransform] = reactExports.useState(null);
-    const previousIndex = reactExports.useRef(index2);
-    useIsomorphicLayoutEffect(() => {
-      if (!disabled2 && index2 !== previousIndex.current && node2.current) {
-        const initial = rect.current;
-        if (initial) {
-          const current = getClientRect(node2.current, {
-            ignoreTransform: true
-          });
-          const delta = {
-            x: initial.left - current.left,
-            y: initial.top - current.top,
-            scaleX: initial.width / current.width,
-            scaleY: initial.height / current.height
-          };
-          if (delta.x || delta.y) {
-            setDerivedtransform(delta);
-          }
-        }
-      }
-      if (index2 !== previousIndex.current) {
-        previousIndex.current = index2;
-      }
-    }, [
-      disabled2,
-      index2,
-      node2,
-      rect
-    ]);
-    reactExports.useEffect(() => {
-      if (derivedTransform) {
-        setDerivedtransform(null);
-      }
-    }, [
-      derivedTransform
-    ]);
-    return derivedTransform;
-  }
-  function useSortable(_ref) {
-    let { animateLayoutChanges = defaultAnimateLayoutChanges, attributes: userDefinedAttributes, disabled: localDisabled, data: customData, getNewIndex = defaultNewIndexGetter, id: id2, strategy: localStrategy, resizeObserverConfig, transition = defaultTransition } = _ref;
-    const { items, containerId, activeIndex, disabled: globalDisabled, disableTransforms, sortedRects, overIndex, useDragOverlay, strategy: globalStrategy } = reactExports.useContext(Context);
-    const disabled2 = normalizeLocalDisabled(localDisabled, globalDisabled);
-    const index2 = items.indexOf(id2);
-    const data2 = reactExports.useMemo(() => ({
-      sortable: {
-        containerId,
-        index: index2,
-        items
-      },
-      ...customData
-    }), [
-      containerId,
-      customData,
-      index2,
-      items
-    ]);
-    const itemsAfterCurrentSortable = reactExports.useMemo(() => items.slice(items.indexOf(id2)), [
-      items,
-      id2
-    ]);
-    const { rect, node: node2, isOver, setNodeRef: setDroppableNodeRef } = useDroppable({
-      id: id2,
-      data: data2,
-      disabled: disabled2.droppable,
-      resizeObserverConfig: {
-        updateMeasurementsFor: itemsAfterCurrentSortable,
-        ...resizeObserverConfig
-      }
-    });
-    const { active: active2, activatorEvent, activeNodeRect, attributes: attributes2, setNodeRef: setDraggableNodeRef, listeners: listeners2, isDragging, over: over2, setActivatorNodeRef, transform } = useDraggable({
-      id: id2,
-      data: data2,
-      attributes: {
-        ...defaultAttributes,
-        ...userDefinedAttributes
-      },
-      disabled: disabled2.draggable
-    });
-    const setNodeRef = useCombinedRefs(setDroppableNodeRef, setDraggableNodeRef);
-    const isSorting = Boolean(active2);
-    const displaceItem = isSorting && !disableTransforms && isValidIndex(activeIndex) && isValidIndex(overIndex);
-    const shouldDisplaceDragSource = !useDragOverlay && isDragging;
-    const dragSourceDisplacement = shouldDisplaceDragSource && displaceItem ? transform : null;
-    const strategy = localStrategy != null ? localStrategy : globalStrategy;
-    const finalTransform = displaceItem ? dragSourceDisplacement != null ? dragSourceDisplacement : strategy({
-      rects: sortedRects,
-      activeNodeRect,
-      activeIndex,
-      overIndex,
-      index: index2
-    }) : null;
-    const newIndex = isValidIndex(activeIndex) && isValidIndex(overIndex) ? getNewIndex({
-      id: id2,
-      items,
-      activeIndex,
-      overIndex
-    }) : index2;
-    const activeId = active2 == null ? void 0 : active2.id;
-    const previous2 = reactExports.useRef({
-      activeId,
-      items,
-      newIndex,
-      containerId
-    });
-    const itemsHaveChanged = items !== previous2.current.items;
-    const shouldAnimateLayoutChanges = animateLayoutChanges({
-      active: active2,
-      containerId,
-      isDragging,
-      isSorting,
-      id: id2,
-      index: index2,
-      items,
-      newIndex: previous2.current.newIndex,
-      previousItems: previous2.current.items,
-      previousContainerId: previous2.current.containerId,
-      transition,
-      wasDragging: previous2.current.activeId != null
-    });
-    const derivedTransform = useDerivedTransform({
-      disabled: !shouldAnimateLayoutChanges,
-      index: index2,
-      node: node2,
-      rect
-    });
-    reactExports.useEffect(() => {
-      if (isSorting && previous2.current.newIndex !== newIndex) {
-        previous2.current.newIndex = newIndex;
-      }
-      if (containerId !== previous2.current.containerId) {
-        previous2.current.containerId = containerId;
-      }
-      if (items !== previous2.current.items) {
-        previous2.current.items = items;
-      }
-    }, [
-      isSorting,
-      newIndex,
-      containerId,
-      items
-    ]);
-    reactExports.useEffect(() => {
-      if (activeId === previous2.current.activeId) {
-        return;
-      }
-      if (activeId != null && previous2.current.activeId == null) {
-        previous2.current.activeId = activeId;
-        return;
-      }
-      const timeoutId = setTimeout(() => {
-        previous2.current.activeId = activeId;
-      }, 50);
-      return () => clearTimeout(timeoutId);
-    }, [
-      activeId
-    ]);
-    return {
-      active: active2,
-      activeIndex,
-      attributes: attributes2,
-      data: data2,
-      rect,
-      index: index2,
-      newIndex,
-      items,
-      isOver,
-      isSorting,
-      isDragging,
-      listeners: listeners2,
-      node: node2,
-      overIndex,
-      over: over2,
-      setNodeRef,
-      setActivatorNodeRef,
-      setDroppableNodeRef,
-      setDraggableNodeRef,
-      transform: derivedTransform != null ? derivedTransform : finalTransform,
-      transition: getTransition()
-    };
-    function getTransition() {
-      if (derivedTransform || itemsHaveChanged && previous2.current.newIndex === index2) {
-        return disabledTransition;
-      }
-      if (shouldDisplaceDragSource && !isKeyboardEvent(activatorEvent) || !transition) {
-        return void 0;
-      }
-      if (isSorting || shouldAnimateLayoutChanges) {
-        return CSS.Transition.toString({
-          ...transition,
-          property: transitionProperty
-        });
-      }
-      return void 0;
-    }
-  }
-  function normalizeLocalDisabled(localDisabled, globalDisabled) {
-    var _localDisabled$dragga, _localDisabled$droppa;
-    if (typeof localDisabled === "boolean") {
-      return {
-        draggable: localDisabled,
-        droppable: false
-      };
-    }
-    return {
-      draggable: (_localDisabled$dragga = localDisabled == null ? void 0 : localDisabled.draggable) != null ? _localDisabled$dragga : globalDisabled.draggable,
-      droppable: (_localDisabled$droppa = localDisabled == null ? void 0 : localDisabled.droppable) != null ? _localDisabled$droppa : globalDisabled.droppable
-    };
-  }
-  function hasSortableData(entry) {
-    if (!entry) {
-      return false;
-    }
-    const data2 = entry.data.current;
-    if (data2 && "sortable" in data2 && typeof data2.sortable === "object" && "containerId" in data2.sortable && "items" in data2.sortable && "index" in data2.sortable) {
-      return true;
-    }
-    return false;
-  }
-  const directions = [
-    KeyboardCode.Down,
-    KeyboardCode.Right,
-    KeyboardCode.Up,
-    KeyboardCode.Left
-  ];
-  const sortableKeyboardCoordinates = (event, _ref) => {
-    let { context: { active: active2, collisionRect, droppableRects, droppableContainers, over: over2, scrollableAncestors } } = _ref;
-    if (directions.includes(event.code)) {
-      event.preventDefault();
-      if (!active2 || !collisionRect) {
-        return;
-      }
-      const filteredContainers = [];
-      droppableContainers.getEnabled().forEach((entry) => {
-        if (!entry || entry != null && entry.disabled) {
-          return;
-        }
-        const rect = droppableRects.get(entry.id);
-        if (!rect) {
-          return;
-        }
-        switch (event.code) {
-          case KeyboardCode.Down:
-            if (collisionRect.top < rect.top) {
-              filteredContainers.push(entry);
-            }
-            break;
-          case KeyboardCode.Up:
-            if (collisionRect.top > rect.top) {
-              filteredContainers.push(entry);
-            }
-            break;
-          case KeyboardCode.Left:
-            if (collisionRect.left > rect.left) {
-              filteredContainers.push(entry);
-            }
-            break;
-          case KeyboardCode.Right:
-            if (collisionRect.left < rect.left) {
-              filteredContainers.push(entry);
-            }
-            break;
-        }
-      });
-      const collisions = closestCorners({
-        collisionRect,
-        droppableRects,
-        droppableContainers: filteredContainers
-      });
-      let closestId = getFirstCollision(collisions, "id");
-      if (closestId === (over2 == null ? void 0 : over2.id) && collisions.length > 1) {
-        closestId = collisions[1].id;
-      }
-      if (closestId != null) {
-        const activeDroppable = droppableContainers.get(active2.id);
-        const newDroppable = droppableContainers.get(closestId);
-        const newRect = newDroppable ? droppableRects.get(newDroppable.id) : null;
-        const newNode = newDroppable == null ? void 0 : newDroppable.node.current;
-        if (newNode && newRect && activeDroppable && newDroppable) {
-          const newScrollAncestors = getScrollableAncestors(newNode);
-          const hasDifferentScrollAncestors = newScrollAncestors.some((element2, index2) => scrollableAncestors[index2] !== element2);
-          const hasSameContainer = isSameContainer(activeDroppable, newDroppable);
-          const isAfterActive = isAfter(activeDroppable, newDroppable);
-          const offset = hasDifferentScrollAncestors || !hasSameContainer ? {
-            x: 0,
-            y: 0
-          } : {
-            x: isAfterActive ? collisionRect.width - newRect.width : 0,
-            y: isAfterActive ? collisionRect.height - newRect.height : 0
-          };
-          const rectCoordinates = {
-            x: newRect.left,
-            y: newRect.top
-          };
-          const newCoordinates = offset.x && offset.y ? rectCoordinates : subtract(rectCoordinates, offset);
-          return newCoordinates;
-        }
-      }
-    }
-    return void 0;
-  };
-  function isSameContainer(a2, b2) {
-    if (!hasSortableData(a2) || !hasSortableData(b2)) {
-      return false;
-    }
-    return a2.data.current.sortable.containerId === b2.data.current.sortable.containerId;
-  }
-  function isAfter(a2, b2) {
-    if (!hasSortableData(a2) || !hasSortableData(b2)) {
-      return false;
-    }
-    if (!isSameContainer(a2, b2)) {
-      return false;
-    }
-    return a2.data.current.sortable.index < b2.data.current.sortable.index;
-  }
-  const dragging = "_dragging_cd5lz_2";
-  const styles$x = {
-    dragging
-  };
-  const draggingClass = styles$x.dragging;
-  const alongList = ({ transform }) => ({
-    ...transform,
-    x: 0
-  });
-  const nameOf = (item2) => {
-    var _a2;
-    return String(((_a2 = item2 == null ? void 0 : item2.data.current) == null ? void 0 : _a2.name) ?? "item");
-  };
-  const onOther = (active2, over2) => over2 && over2.id !== active2.id ? over2 : null;
-  const accessibility = {
-    announcements: {
-      onDragStart: ({ active: active2 }) => `Picked up ${nameOf(active2)}.`,
-      onDragOver: ({ active: active2, over: over2 }) => {
-        const target = onOther(active2, over2);
-        return target ? `Over ${nameOf(target)}.` : void 0;
-      },
-      onDragEnd: ({ active: active2, over: over2 }) => {
-        const target = onOther(active2, over2);
-        return target ? `Dropped ${nameOf(active2)} on ${nameOf(target)}.` : `Dropped ${nameOf(active2)}.`;
-      },
-      onDragCancel: ({ active: active2 }) => `Put back ${nameOf(active2)}.`
-    }
-  };
-  function DragDrop(props) {
-    const pointer = useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: 4
-      }
-    });
-    const keyboard = useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates
-    });
-    const sensors = useSensors(pointer, props.sortable ? keyboard : null);
-    const drop = ({ active: active2, over: over2 }) => {
-      if ((over2 == null ? void 0 : over2.id) === active2.id) return;
-      props.onDrop(active2, over2 ? String(over2.id) : null);
-    };
-    return jsxRuntimeExports.jsx(DndContext, {
-      accessibility,
-      sensors,
-      collisionDetection: props.sortable ? closestCenter : pointerWithin,
-      modifiers: props.sortable ? [
-        alongList
-      ] : void 0,
-      onDragEnd: drop,
-      children: props.sortable ? jsxRuntimeExports.jsx(SortableContext, {
-        items: props.sortable,
-        strategy: verticalListSortingStrategy,
-        children: props.children
-      }) : props.children
-    });
-  }
-  const bare = "_bare_1gzm0_1";
-  const head$1 = "_head_1gzm0_20";
-  const sectionLabel$1 = "_sectionLabel_1gzm0_28";
-  const fold = "_fold_1gzm0_41";
-  const count$2 = "_count_1gzm0_52";
-  const groups = "_groups_1gzm0_59";
-  const list$4 = "_list_1gzm0_71";
-  const group$2 = "_group_1gzm0_59";
-  const active = "_active_1gzm0_94";
-  const over = "_over_1gzm0_103";
-  const addingBar = "_addingBar_1gzm0_109";
-  const addingText = "_addingText_1gzm0_129";
-  const addingFrame = "_addingFrame_1gzm0_139";
-  const addingDim = "_addingDim_1gzm0_145";
-  const disclose = "_disclose_1gzm0_153";
-  const nameBox = "_nameBox_1gzm0_164";
-  const name$4 = "_name_1gzm0_164";
-  const rename = "_rename_1gzm0_183";
-  const acts = "_acts_1gzm0_197";
-  const groupTrash = "_groupTrash_1gzm0_208";
-  const chLines = "_chLines_1gzm0_209";
-  const groupMore = "_groupMore_1gzm0_217";
-  const moreWrap = "_moreWrap_1gzm0_221";
-  const moreMenu = "_moreMenu_1gzm0_225";
-  const chLine = "_chLine_1gzm0_209";
-  const chLabel = "_chLabel_1gzm0_253";
-  const lineActs = "_lineActs_1gzm0_258";
-  const moreSlot = "_moreSlot_1gzm0_274";
-  const renameHost = "_renameHost_1gzm0_282";
-  const chipRename = "_chipRename_1gzm0_287";
-  const imageLines = "_imageLines_1gzm0_306";
-  const chImage = "_chImage_1gzm0_310";
-  const draggable = "_draggable_1gzm0_325";
-  const imageBody = "_imageBody_1gzm0_330";
-  const unused = "_unused_1gzm0_330";
-  const sepRule = "_sepRule_1gzm0_335";
-  const addChip = "_addChip_1gzm0_344";
-  const imagesHead = "_imagesHead_1gzm0_357";
-  const imageEyeCell = "_imageEyeCell_1gzm0_368";
-  const tiles = "_tiles_1gzm0_382";
-  const noMatch = "_noMatch_1gzm0_390";
-  const imageSearchCell = "_imageSearchCell_1gzm0_398";
-  const imageBodyInline = "_imageBodyInline_1gzm0_406";
-  const optPanel = "_optPanel_1gzm0_412";
-  const optHead = "_optHead_1gzm0_417";
-  const optHint = "_optHint_1gzm0_422";
-  const optRows = "_optRows_1gzm0_429";
-  const optRow = "_optRow_1gzm0_429";
-  const optLock = "_optLock_1gzm0_455";
-  const optFoot = "_optFoot_1gzm0_461";
-  const draggedChip = "_draggedChip_1gzm0_469";
-  const styles$w = {
-    bare,
-    head: head$1,
-    sectionLabel: sectionLabel$1,
-    fold,
-    count: count$2,
-    groups,
-    list: list$4,
-    group: group$2,
-    active,
-    over,
-    addingBar,
-    addingText,
-    addingFrame,
-    addingDim,
-    disclose,
-    nameBox,
-    name: name$4,
-    rename,
-    acts,
-    groupTrash,
-    chLines,
-    groupMore,
-    moreWrap,
-    moreMenu,
-    chLine,
-    chLabel,
-    lineActs,
-    moreSlot,
-    renameHost,
-    chipRename,
-    imageLines,
-    chImage,
-    draggable,
-    imageBody,
-    unused,
-    sepRule,
-    addChip,
-    imagesHead,
-    imageEyeCell,
-    tiles,
-    noMatch,
-    imageSearchCell,
-    imageBodyInline,
-    optPanel,
-    optHead,
-    optHint,
-    optRows,
-    optRow,
-    optLock,
-    optFoot,
-    draggedChip
-  };
-  function ChipDragDrop(props) {
-    return jsxRuntimeExports.jsxs(DragDrop, {
-      onDrop: dropChip,
-      children: [
-        props.children,
-        jsxRuntimeExports.jsx(DraggedChip, {})
-      ]
-    });
-  }
-  function dropChip(dragged, groupId) {
-    const { sourceId, fromGroupId } = dragged.data.current;
-    if (groupId === null) {
-      if (fromGroupId) channelActions.removeFromGroup(fromGroupId, sourceId);
-    } else if (groupId !== fromGroupId) {
-      channelActions.addToGroup(groupId, sourceId);
-    }
-  }
-  function DraggedChip() {
-    const { active: active2, over: over2 } = useDndContext();
-    const chip = active2 == null ? void 0 : active2.data.current;
-    return reactDomExports.createPortal(jsxRuntimeExports.jsx(DragOverlay, {
-      dropAnimation: null,
-      children: chip ? jsxRuntimeExports.jsx("div", {
-        className: styles$w.draggedChip,
-        "data-leaving": chip.fromGroupId && !over2 ? "" : void 0,
-        children: jsxRuntimeExports.jsx(ChipFace, {
-          name: chip.name,
-          hex: chip.hex,
-          tone: chip.tone
-        })
-      }) : null
-    }), document.body);
-  }
-  function useChipDrag(chip, disabled2) {
-    const { setNodeRef, node: node2, listeners: listeners2, isDragging, over: over2 } = useDraggable({
-      id: reactExports.useId(),
-      data: chip,
-      disabled: disabled2
-    });
-    return {
-      ref: setNodeRef,
-      node: node2,
-      listeners: listeners2,
-      leaving: isDragging && Boolean(chip.fromGroupId) && !over2
-    };
-  }
-  function TrashIcon({ size = 14 }) {
-    return jsxRuntimeExports.jsx("svg", {
-      "aria-hidden": "true",
-      width: size,
-      height: size,
-      viewBox: "0 0 24 24",
-      fill: "currentColor",
-      children: jsxRuntimeExports.jsx("path", {
-        d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-      })
-    });
-  }
-  const authorPanel = "_authorPanel_1yzv8_3";
-  const authorPanelBody = "_authorPanelBody_1yzv8_14";
-  const emptyMessage = "_emptyMessage_1yzv8_21";
-  const thinScrollbar = "_thinScrollbar_1yzv8_29";
-  const panel$2 = {
-    authorPanel,
-    authorPanelBody,
-    emptyMessage,
-    thinScrollbar
-  };
-  const SvgMore = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 14 14",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("circle", {
-    fill: "currentColor",
-    cx: 3,
-    cy: 7,
-    r: 1.1
-  }), reactExports.createElement("circle", {
-    fill: "currentColor",
-    cx: 7,
-    cy: 7,
-    r: 1.1
-  }), reactExports.createElement("circle", {
-    fill: "currentColor",
-    cx: 11,
-    cy: 7,
-    r: 1.1
-  }));
-  function useClickOutside(armed, onDismiss, refs) {
-    const onDismissRef = reactExports.useRef(onDismiss);
-    onDismissRef.current = onDismiss;
-    const refsRef = reactExports.useRef(refs);
-    refsRef.current = refs;
-    reactExports.useEffect(() => {
-      if (!armed) return;
-      const onDoc = (e2) => {
-        const target = e2.target;
-        if (!(target instanceof Node)) return;
-        for (const ref of refsRef.current) {
-          const node2 = ref.current;
-          if (!node2 || node2.contains(target)) return;
-        }
-        onDismissRef.current();
-      };
-      document.addEventListener("mousedown", onDoc);
-      return () => document.removeEventListener("mousedown", onDoc);
-    }, [
-      armed
-    ]);
-  }
-  const VIEWPORT_MARGIN = 8;
-  function anchoredMenuPosition(anchor, menu2, opts = {}) {
-    const { gap: gap2 = 4, align = "start" } = opts;
-    const maxTop = window.innerHeight - VIEWPORT_MARGIN - menu2.height;
-    const below = anchor.bottom + gap2;
-    const above = anchor.top - gap2 - menu2.height;
-    let top2 = below;
-    if (below > maxTop) {
-      top2 = above >= VIEWPORT_MARGIN ? above : maxTop;
-    }
-    const left = align === "end" ? anchor.right - menu2.width : anchor.left;
-    const maxLeft = window.innerWidth - VIEWPORT_MARGIN - menu2.width;
-    return {
-      top: Math.max(VIEWPORT_MARGIN, top2),
-      left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
-    };
-  }
-  function AnchoredPopover({ anchor, onClose, role, style: style2, onKeyDown, ...rest2 }) {
-    const ref = reactExports.useRef(null);
-    const [at, setAt] = reactExports.useState(null);
-    const placed = at !== null;
-    reactExports.useLayoutEffect(() => {
-      const a2 = anchor.current;
-      const pop = ref.current;
-      if (!a2 || !pop) return;
-      setAt(anchoredMenuPosition(a2.getBoundingClientRect(), pop.getBoundingClientRect(), {
-        align: "end"
-      }));
-    }, [
-      anchor
-    ]);
-    reactExports.useEffect(() => {
-      var _a2, _b2;
-      if (!placed) return;
-      (_b2 = (_a2 = ref.current) == null ? void 0 : _a2.querySelector("button:not(:disabled), input:not(:disabled)")) == null ? void 0 : _b2.focus();
-    }, [
-      placed
-    ]);
-    useClickOutside(true, onClose, [
-      anchor,
-      ref
-    ]);
-    const closeRef = reactExports.useRef(onClose);
-    closeRef.current = onClose;
-    reactExports.useEffect(() => {
-      const onScroll = (e2) => {
-        var _a2;
-        if (e2.target instanceof Node && ((_a2 = ref.current) == null ? void 0 : _a2.contains(e2.target))) return;
-        closeRef.current();
-      };
-      const onResize = () => closeRef.current();
-      addEventListener("scroll", onScroll, true);
-      addEventListener("resize", onResize);
-      return () => {
-        removeEventListener("scroll", onScroll, true);
-        removeEventListener("resize", onResize);
-      };
-    }, []);
-    return reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
-      ref,
-      role,
-      ...rest2,
-      style: {
-        ...style2,
-        ...at ?? {
-          top: 0,
-          left: 0,
-          visibility: "hidden"
-        }
-      },
-      onKeyDown: (e2) => {
-        var _a2, _b2;
-        onKeyDown == null ? void 0 : onKeyDown(e2);
-        if (e2.key !== "Escape" || e2.defaultPrevented) return;
-        e2.preventDefault();
-        e2.stopPropagation();
-        onClose();
-        (_b2 = (_a2 = anchor.current) == null ? void 0 : _a2.querySelector("button")) == null ? void 0 : _b2.focus();
-      }
-    }), document.body);
-  }
-  function MoreMenu(props) {
-    var _a2;
-    const [view, setView] = reactExports.useState(null);
-    const anchor = reactExports.useRef(null);
-    const panel2 = view && view !== "menu" ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
-    const open2 = view === "menu" || panel2 !== void 0;
-    const close = (refocus = false) => {
-      var _a3, _b2;
-      setView(null);
-      if (refocus) (_b2 = (_a3 = anchor.current) == null ? void 0 : _a3.querySelector("button")) == null ? void 0 : _b2.focus();
-    };
-    const surface2 = {
-      anchor,
-      onClose: () => close(),
-      className: minervaTheme.menuFixed
-    };
-    const onArrow = (e2) => {
-      var _a3;
-      if (e2.key !== "ArrowDown" && e2.key !== "ArrowUp") return;
-      e2.preventDefault();
-      const items = [
-        ...e2.currentTarget.querySelectorAll("button:not(:disabled)")
-      ];
-      const i2 = items.indexOf(document.activeElement);
-      const step = e2.key === "ArrowDown" ? 1 : -1;
-      (_a3 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _a3.focus();
-    };
-    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-      children: [
-        jsxRuntimeExports.jsx("span", {
-          ref: anchor,
-          className: styles$w.moreWrap,
-          children: jsxRuntimeExports.jsx(PanelIconButton, {
-            variant: "row",
-            title: "More",
-            "aria-label": `More for ${props.name}`,
-            "aria-haspopup": panel2 ? "dialog" : "menu",
-            "aria-expanded": open2,
-            onClick: () => open2 ? close() : setView("menu"),
-            children: jsxRuntimeExports.jsx(SvgMore, {
-              "aria-hidden": true
-            })
-          })
-        }),
-        panel2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
-          role: "dialog",
-          "aria-label": panel2.label,
-          ...surface2,
-          children: panel2.render(() => close(true))
-        }, panel2.label) : view === "menu" ? jsxRuntimeExports.jsx(AnchoredPopover, {
-          role: "menu",
-          "aria-label": `${props.name} actions`,
-          ...surface2,
-          className: cx(surface2.className, styles$w.moreMenu),
-          onKeyDown: onArrow,
-          children: props.items.map((item2) => jsxRuntimeExports.jsx("button", {
-            type: "button",
-            role: "menuitem",
-            className: minervaTheme.menuItem,
-            disabled: item2.disabled,
-            title: item2.title,
-            onClick: () => {
-              var _a3;
-              if (item2.panel) {
-                setView({
-                  panelOf: item2.label
-                });
-                return;
-              }
-              close();
-              (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
-            },
-            children: item2.label
-          }, item2.label))
-        }, "menu") : null
-      ]
-    });
-  }
-  const SvgLock = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
-  }));
-  const SvgLockOpen = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
-  }));
-  function OptimizePanel(props) {
-    const { group: group2, state } = props;
-    const optimizing = useColorTools().optimizing.has(group2.id);
-    const locked = lockedRows(group2);
-    const rows2 = recolorableRows(group2, state.sourceChannels);
-    const optimizable = canOptimize(group2, state.sourceChannels);
-    const free = rows2.filter((gc2) => !locked.has(gc2.id)).length;
-    return jsxRuntimeExports.jsxs("div", {
-      className: styles$w.optPanel,
-      children: [
-        jsxRuntimeExports.jsx("div", {
-          className: styles$w.optHead,
-          children: "Optimize colors"
-        }),
-        jsxRuntimeExports.jsx("p", {
-          className: styles$w.optHint,
-          children: "Locked colors stay."
-        }),
-        jsxRuntimeExports.jsx("ul", {
-          className: styles$w.optRows,
-          children: rows2.map((gc2) => {
-            var _a2;
-            const isLocked = locked.has(gc2.id);
-            const hex = displayHex(state, gc2.channelId, gc2);
-            return jsxRuntimeExports.jsx("li", {
-              children: jsxRuntimeExports.jsxs("button", {
-                type: "button",
-                className: cx(minervaTheme.menuItem, styles$w.optRow),
-                "aria-pressed": isLocked,
-                title: isLocked ? "Unlock color" : "Lock color",
-                onClick: () => toggleLock(group2.id, gc2.id),
-                children: [
-                  jsxRuntimeExports.jsx(ChipFace, {
-                    name: ((_a2 = findChannel(state, gc2.channelId)) == null ? void 0 : _a2.name) ?? "",
-                    hex,
-                    tone: hex ? "on" : "unassigned"
-                  }),
-                  isLocked ? jsxRuntimeExports.jsx(SvgLock, {
-                    "aria-hidden": true,
-                    className: styles$w.optLock
-                  }) : jsxRuntimeExports.jsx(SvgLockOpen, {
-                    "aria-hidden": true,
-                    className: styles$w.optLock
-                  }),
-                  isLocked ? "Locked" : null
-                ]
-              })
-            }, gc2.id);
-          })
-        }),
-        jsxRuntimeExports.jsxs("div", {
-          className: styles$w.optFoot,
-          children: [
-            jsxRuntimeExports.jsx(PanelActionButton, {
-              onClick: props.onDone,
-              children: "Done"
-            }),
-            jsxRuntimeExports.jsx(PanelActionButton, {
-              active: true,
-              disabled: !optimizable || free === 0 || optimizing,
-              "aria-busy": optimizing || void 0,
-              title: !optimizable ? OPTIMIZE_NEEDS : free === 0 ? "Every color is locked" : void 0,
-              onClick: () => void optimizeGroupColors(group2.id),
-              children: optimizing ? "Optimizing\u2026" : "Optimize"
-            })
-          ]
-        })
-      ]
-    });
-  }
-  function _extends() {
-    return _extends = Object.assign ? Object.assign.bind() : function(n2) {
-      for (var e2 = 1; e2 < arguments.length; e2++) {
-        var t2 = arguments[e2];
-        for (var r2 in t2) ({}).hasOwnProperty.call(t2, r2) && (n2[r2] = t2[r2]);
-      }
-      return n2;
-    }, _extends.apply(null, arguments);
-  }
-  var RGB_MAX$1 = 255;
-  var SV_MAX$1 = 100;
-  var rgbaToHsva$1 = (_ref) => {
-    var r2 = _ref.r, g2 = _ref.g, b2 = _ref.b, a2 = _ref.a;
-    var max2 = Math.max(r2, g2, b2);
-    var delta = max2 - Math.min(r2, g2, b2);
-    var hh2 = delta ? max2 === r2 ? (g2 - b2) / delta : max2 === g2 ? 2 + (b2 - r2) / delta : 4 + (r2 - g2) / delta : 0;
-    return {
-      h: 60 * (hh2 < 0 ? hh2 + 6 : hh2),
-      s: max2 ? delta / max2 * SV_MAX$1 : 0,
-      v: max2 / RGB_MAX$1 * SV_MAX$1,
-      a: a2
-    };
-  };
-  var hsvaToHslaString = (hsva) => {
-    var _hsvaToHsla2 = hsvaToHsla(hsva), h2 = _hsvaToHsla2.h, s2 = _hsvaToHsla2.s, l2 = _hsvaToHsla2.l, a2 = _hsvaToHsla2.a;
-    return "hsla(" + h2 + ", " + s2 + "%, " + l2 + "%, " + a2 + ")";
-  };
-  var hsvaToHsla = (_ref5) => {
-    var h2 = _ref5.h, s2 = _ref5.s, v2 = _ref5.v, a2 = _ref5.a;
-    var hh2 = (200 - s2) * v2 / SV_MAX$1;
-    return {
-      h: h2,
-      s: hh2 > 0 && hh2 < 200 ? s2 * v2 / SV_MAX$1 / (hh2 <= SV_MAX$1 ? hh2 : 200 - hh2) * SV_MAX$1 : 0,
-      l: hh2 / 2,
-      a: a2
-    };
-  };
-  var rgbToHex = (_ref7) => {
-    var r2 = _ref7.r, g2 = _ref7.g, b2 = _ref7.b;
-    var bin2 = r2 << 16 | g2 << 8 | b2;
-    return "#" + ((h2) => new Array(7 - h2.length).join("0") + h2)(bin2.toString(16));
-  };
-  var rgbaToHexa = (_ref8) => {
-    var r2 = _ref8.r, g2 = _ref8.g, b2 = _ref8.b, a2 = _ref8.a;
-    var alpha2 = typeof a2 === "number" && (a2 * 255 | 1 << 8).toString(16).slice(1);
-    return "" + rgbToHex({
-      r: r2,
-      g: g2,
-      b: b2
-    }) + (alpha2 ? alpha2 : "");
-  };
-  var hexToHsva = (hex) => rgbaToHsva$1(hexToRgba(hex));
-  var hexToRgba = (hex) => {
-    var htemp = hex.replace("#", "");
-    if (/^#?/.test(hex) && htemp.length === 3) {
-      hex = "#" + htemp.charAt(0) + htemp.charAt(0) + htemp.charAt(1) + htemp.charAt(1) + htemp.charAt(2) + htemp.charAt(2);
-    }
-    var reg = new RegExp("[A-Za-z0-9]{2}", "g");
-    var _map2 = hex.match(reg).map((v2) => parseInt(v2, 16)), r2 = _map2[0], g2 = _map2[1], _map2$ = _map2[2], b2 = _map2$ === void 0 ? 0 : _map2$, a2 = _map2[3];
-    return {
-      r: r2,
-      g: g2,
-      b: b2,
-      a: (a2 != null ? a2 : 255) / RGB_MAX$1
-    };
-  };
-  var hsvaToRgba = (_ref9) => {
-    var h2 = _ref9.h, s2 = _ref9.s, v2 = _ref9.v, a2 = _ref9.a;
-    var _h2 = h2 / 60, _s = s2 / SV_MAX$1, _v = v2 / SV_MAX$1, hi2 = Math.floor(_h2) % 6;
-    var f2 = _h2 - Math.floor(_h2), _p = RGB_MAX$1 * _v * (1 - _s), _q = RGB_MAX$1 * _v * (1 - _s * f2), _t = RGB_MAX$1 * _v * (1 - _s * (1 - f2));
-    _v *= RGB_MAX$1;
-    var rgba = {};
-    switch (hi2) {
-      case 0:
-        rgba.r = _v;
-        rgba.g = _t;
-        rgba.b = _p;
-        break;
-      case 1:
-        rgba.r = _q;
-        rgba.g = _v;
-        rgba.b = _p;
-        break;
-      case 2:
-        rgba.r = _p;
-        rgba.g = _v;
-        rgba.b = _t;
-        break;
-      case 3:
-        rgba.r = _p;
-        rgba.g = _q;
-        rgba.b = _v;
-        break;
-      case 4:
-        rgba.r = _t;
-        rgba.g = _p;
-        rgba.b = _v;
-        break;
-      case 5:
-        rgba.r = _v;
-        rgba.g = _p;
-        rgba.b = _q;
-        break;
-    }
-    rgba.r = Math.round(rgba.r);
-    rgba.g = Math.round(rgba.g);
-    rgba.b = Math.round(rgba.b);
-    return _extends({}, rgba, {
-      a: a2
-    });
-  };
-  var rgbaToRgb = (_ref0) => {
-    var r2 = _ref0.r, g2 = _ref0.g, b2 = _ref0.b;
-    return {
-      r: r2,
-      g: g2,
-      b: b2
-    };
-  };
-  var hslaToHsl = (_ref1) => {
-    var h2 = _ref1.h, s2 = _ref1.s, l2 = _ref1.l;
-    return {
-      h: h2,
-      s: s2,
-      l: l2
-    };
-  };
-  var hsvaToHex = (hsva) => rgbToHex(hsvaToRgba(hsva));
-  var hsvaToHsv = (_ref10) => {
-    var h2 = _ref10.h, s2 = _ref10.s, v2 = _ref10.v;
-    return {
-      h: h2,
-      s: s2,
-      v: v2
-    };
-  };
-  var rgbToXY = (_ref12) => {
-    var r2 = _ref12.r, g2 = _ref12.g, b2 = _ref12.b;
-    var translateColor = function translateColor2(color2) {
-      return color2 <= 0.04045 ? color2 / 12.92 : Math.pow((color2 + 0.055) / 1.055, 2.4);
-    };
-    var red = translateColor(r2 / 255);
-    var green = translateColor(g2 / 255);
-    var blue = translateColor(b2 / 255);
-    var xyz = {};
-    xyz.x = red * 0.4124 + green * 0.3576 + blue * 0.1805;
-    xyz.y = red * 0.2126 + green * 0.7152 + blue * 0.0722;
-    xyz.bri = red * 0.0193 + green * 0.1192 + blue * 0.9505;
-    return xyz;
-  };
-  var color$1 = (str2) => {
-    var rgb;
-    var hsl;
-    var hsv2;
-    var rgba;
-    var hsla;
-    var hsva;
-    var xy;
-    var hex;
-    var hexa;
-    if (typeof str2 === "string" && validHex(str2)) {
-      hsva = hexToHsva(str2);
-      hex = str2;
-    } else if (typeof str2 !== "string") {
-      hsva = str2;
-    }
-    if (hsva) {
-      hsv2 = hsvaToHsv(hsva);
-      hsla = hsvaToHsla(hsva);
-      rgba = hsvaToRgba(hsva);
-      hexa = rgbaToHexa(rgba);
-      hex = hsvaToHex(hsva);
-      hsl = hslaToHsl(hsla);
-      rgb = rgbaToRgb(rgba);
-      xy = rgbToXY(rgb);
-    }
-    return {
-      rgb,
-      hsl,
-      hsv: hsv2,
-      rgba,
-      hsla,
-      hsva,
-      hex,
-      hexa,
-      xy
-    };
-  };
-  var validHex = (hex) => /^#?([A-Fa-f0-9]{3,4}){1,2}$/.test(hex);
-  function _objectWithoutPropertiesLoose(r2, e2) {
-    if (null == r2) return {};
-    var t2 = {};
-    for (var n2 in r2) if ({}.hasOwnProperty.call(r2, n2)) {
-      if (-1 !== e2.indexOf(n2)) continue;
-      t2[n2] = r2[n2];
-    }
-    return t2;
-  }
-  function useEventCallback(handler2) {
-    var callbackRef = reactExports.useRef(handler2);
-    reactExports.useEffect(() => {
-      callbackRef.current = handler2;
-    });
-    return reactExports.useCallback((value, event) => callbackRef.current && callbackRef.current(value, event), []);
-  }
-  var isTouch = (event) => "touches" in event;
-  var preventDefaultMove = (event) => {
-    !isTouch(event) && event.preventDefault && event.preventDefault();
-  };
-  var clamp = function clamp2(number2, min2, max2) {
-    if (min2 === void 0) {
-      min2 = 0;
-    }
-    if (max2 === void 0) {
-      max2 = 1;
-    }
-    return number2 > max2 ? max2 : number2 < min2 ? min2 : number2;
-  };
-  var getRelativePosition = (node2, event) => {
-    var rect = node2.getBoundingClientRect();
-    var pointer = isTouch(event) ? event.touches[0] : event;
-    return {
-      left: clamp((pointer.pageX - (rect.left + window.pageXOffset)) / rect.width),
-      top: clamp((pointer.pageY - (rect.top + window.pageYOffset)) / rect.height),
-      width: rect.width,
-      height: rect.height,
-      x: pointer.pageX - (rect.left + window.pageXOffset),
-      y: pointer.pageY - (rect.top + window.pageYOffset)
-    };
-  };
-  var _excluded$8 = [
-    "prefixCls",
-    "className",
-    "onMove",
-    "onDown"
-  ];
-  var Interactive = React$2.forwardRef((props, ref) => {
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-interactive" : _props$prefixCls, className2 = props.className, onMove = props.onMove, onDown = props.onDown, reset = _objectWithoutPropertiesLoose(props, _excluded$8);
-    var container2 = reactExports.useRef(null);
-    var hasTouched = reactExports.useRef(false);
-    var _useState = reactExports.useState(false), isDragging = _useState[0], setDragging = _useState[1];
-    var onMoveCallback = useEventCallback(onMove);
-    var onKeyCallback = useEventCallback(onDown);
-    var isValid2 = (event) => {
-      if (hasTouched.current && !isTouch(event)) return false;
-      hasTouched.current = isTouch(event);
-      return true;
-    };
-    var handleMove = reactExports.useCallback((event) => {
-      preventDefaultMove(event);
-      if (!container2.current) return;
-      var isDown = isTouch(event) ? event.touches.length > 0 : event.buttons > 0;
-      if (!isDown) {
-        setDragging(false);
-        return;
-      }
-      onMoveCallback == null || onMoveCallback(getRelativePosition(container2.current, event), event);
-    }, [
-      onMoveCallback
-    ]);
-    var handleMoveEnd = reactExports.useCallback(() => setDragging(false), []);
-    var toggleDocumentEvents = reactExports.useCallback((state) => {
-      if (state) {
-        window.addEventListener(hasTouched.current ? "touchmove" : "mousemove", handleMove);
-        window.addEventListener(hasTouched.current ? "touchend" : "mouseup", handleMoveEnd);
-      } else {
-        window.removeEventListener("mousemove", handleMove);
-        window.removeEventListener("mouseup", handleMoveEnd);
-        window.removeEventListener("touchmove", handleMove);
-        window.removeEventListener("touchend", handleMoveEnd);
-      }
-    }, [
-      handleMove,
-      handleMoveEnd
-    ]);
-    reactExports.useEffect(() => {
-      toggleDocumentEvents(isDragging);
-      return () => {
-        toggleDocumentEvents(false);
-      };
-    }, [
-      isDragging,
-      handleMove,
-      handleMoveEnd,
-      toggleDocumentEvents
-    ]);
-    var handleMoveStart = reactExports.useCallback((event) => {
-      var activeEl = document.activeElement;
-      activeEl == null || activeEl.blur();
-      preventDefaultMove(event.nativeEvent);
-      if (!isValid2(event.nativeEvent)) return;
-      if (!container2.current) return;
-      onKeyCallback == null || onKeyCallback(getRelativePosition(container2.current, event.nativeEvent), event.nativeEvent);
-      setDragging(true);
-    }, [
-      onKeyCallback
-    ]);
-    return jsxRuntimeExports.jsx("div", _extends({}, reset, {
-      className: [
-        prefixCls,
-        className2 || ""
-      ].filter(Boolean).join(" "),
-      style: _extends({}, reset.style, {
-        touchAction: "none"
-      }),
-      ref: container2,
-      tabIndex: 0,
-      onMouseDown: handleMoveStart,
-      onTouchStart: handleMoveStart
-    }));
-  });
-  Interactive.displayName = "Interactive";
-  var _excluded$7 = [
-    "className",
-    "prefixCls",
-    "left",
-    "top",
-    "style",
-    "fillProps"
-  ];
-  var Pointer$1 = (_ref) => {
-    var className2 = _ref.className, prefixCls = _ref.prefixCls, left = _ref.left, top2 = _ref.top, style2 = _ref.style, fillProps = _ref.fillProps, reset = _objectWithoutPropertiesLoose(_ref, _excluded$7);
-    var styleWrapper = _extends({}, style2, {
-      position: "absolute",
-      left,
-      top: top2
-    });
-    var stylePointer = _extends({
-      width: 18,
-      height: 18,
-      boxShadow: "var(--alpha-pointer-box-shadow)",
-      borderRadius: "50%",
-      backgroundColor: "var(--alpha-pointer-background-color)"
-    }, fillProps == null ? void 0 : fillProps.style, {
-      transform: left ? "translate(-9px, -1px)" : "translate(-1px, -9px)"
-    });
-    return jsxRuntimeExports.jsx("div", _extends({
-      className: prefixCls + "-pointer " + (className2 || ""),
-      style: styleWrapper
-    }, reset, {
-      children: jsxRuntimeExports.jsx("div", _extends({
-        className: prefixCls + "-fill"
-      }, fillProps, {
-        style: stylePointer
-      }))
-    }));
-  };
-  var _excluded$6 = [
-    "prefixCls",
-    "className",
-    "hsva",
-    "background",
-    "bgProps",
-    "innerProps",
-    "pointerProps",
-    "radius",
-    "width",
-    "height",
-    "direction",
-    "reverse",
-    "style",
-    "onChange",
-    "pointer"
-  ];
-  var BACKGROUND_IMG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==";
-  var Alpha = React$2.forwardRef((props, ref) => {
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-alpha" : _props$prefixCls, className2 = props.className, hsva = props.hsva, background = props.background, _props$bgProps = props.bgProps, bgProps = _props$bgProps === void 0 ? {} : _props$bgProps, _props$innerProps = props.innerProps, innerProps = _props$innerProps === void 0 ? {} : _props$innerProps, _props$pointerProps = props.pointerProps, pointerProps = _props$pointerProps === void 0 ? {} : _props$pointerProps, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, width = props.width, _props$height = props.height, height = _props$height === void 0 ? 16 : _props$height, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, style2 = props.style, onChange = props.onChange, pointer = props.pointer, other = _objectWithoutPropertiesLoose(props, _excluded$6);
-    var offsetToAlpha = reactExports.useCallback((offset) => {
-      var value = direction2 === "horizontal" ? offset.left : offset.top;
-      if (direction2 === "horizontal") {
-        return reverse ? 1 - value : value;
-      }
-      return reverse ? value : 1 - value;
-    }, [
-      direction2,
-      reverse
-    ]);
-    var alphaToOffset = reactExports.useCallback((alpha2) => {
-      if (direction2 === "horizontal") {
-        return reverse ? 1 - alpha2 : alpha2;
-      }
-      return reverse ? alpha2 : 1 - alpha2;
-    }, [
-      direction2,
-      reverse
-    ]);
-    var handleChange = (offset) => {
-      var alpha2 = offsetToAlpha(offset);
-      onChange && onChange(_extends({}, hsva, {
-        a: alpha2
-      }), offset);
-    };
-    var colorTo = hsvaToHslaString(Object.assign({}, hsva, {
-      a: 1
-    }));
-    var horizontalGradient = reverse ? "linear-gradient(to right, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)" : "linear-gradient(to right, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)";
-    var verticalGradient = reverse ? "linear-gradient(to bottom, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)" : "linear-gradient(to bottom, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)";
-    var innerBackground = direction2 === "horizontal" ? horizontalGradient : verticalGradient;
-    var comProps = {};
-    if (direction2 === "horizontal") {
-      comProps.left = alphaToOffset(hsva.a) * 100 + "%";
-    } else {
-      comProps.top = alphaToOffset(hsva.a) * 100 + "%";
-    }
-    var styleWrapper = _extends({
-      "--alpha-background-color": "#fff",
-      "--alpha-pointer-background-color": "rgb(248, 248, 248)",
-      "--alpha-pointer-box-shadow": "rgb(0 0 0 / 37%) 0px 1px 4px 0px",
-      borderRadius: radius,
-      background: "url(" + BACKGROUND_IMG + ") left center",
-      backgroundColor: "var(--alpha-background-color)"
-    }, {
-      width,
-      height
-    }, style2, {
-      position: "relative"
-    });
-    var handleKeyDown2 = reactExports.useCallback((event) => {
-      var step = 0.01;
-      var currentAlpha = hsva.a;
-      var newAlpha = currentAlpha;
-      switch (event.key) {
-        case "ArrowLeft":
-          if (direction2 === "horizontal") {
-            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
-            event.preventDefault();
-          }
-          break;
-        case "ArrowRight":
-          if (direction2 === "horizontal") {
-            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
-            event.preventDefault();
-          }
-          break;
-        case "ArrowUp":
-          if (direction2 === "vertical") {
-            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
-            event.preventDefault();
-          }
-          break;
-        case "ArrowDown":
-          if (direction2 === "vertical") {
-            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
-            event.preventDefault();
-          }
-          break;
-        default:
-          return;
-      }
-      if (newAlpha !== currentAlpha) {
-        var syntheticAxisOffset = alphaToOffset(newAlpha);
-        var syntheticOffset = {
-          left: direction2 === "horizontal" ? syntheticAxisOffset : hsva.a,
-          top: direction2 === "vertical" ? syntheticAxisOffset : hsva.a,
-          width: 0,
-          height: 0,
-          x: 0,
-          y: 0
-        };
-        onChange && onChange(_extends({}, hsva, {
-          a: newAlpha
-        }), syntheticOffset);
-      }
-    }, [
-      alphaToOffset,
-      hsva,
-      direction2,
-      onChange,
-      reverse
-    ]);
-    var handleClick = reactExports.useCallback((event) => {
-      event.target.focus();
-    }, []);
-    var pointerElement = pointer && typeof pointer === "function" ? pointer(_extends({
-      prefixCls
-    }, pointerProps, comProps)) : jsxRuntimeExports.jsx(Pointer$1, _extends({}, pointerProps, {
-      prefixCls
-    }, comProps));
-    return jsxRuntimeExports.jsxs("div", _extends({}, other, {
-      className: [
-        prefixCls,
-        prefixCls + "-" + direction2,
-        className2 || ""
-      ].filter(Boolean).join(" "),
-      style: styleWrapper,
-      ref,
-      children: [
-        jsxRuntimeExports.jsx("div", _extends({}, bgProps, {
-          style: _extends({
-            inset: 0,
-            position: "absolute",
-            background: background || innerBackground,
-            borderRadius: radius
-          }, bgProps.style)
-        })),
-        jsxRuntimeExports.jsx(Interactive, _extends({}, innerProps, {
-          style: _extends({}, innerProps.style, {
-            inset: 0,
-            zIndex: 1,
-            position: "absolute",
-            outline: "none"
-          }),
-          onMove: handleChange,
-          onDown: handleChange,
-          onClick: handleClick,
-          onKeyDown: handleKeyDown2,
-          children: pointerElement
-        }))
-      ]
-    }));
-  });
-  Alpha.displayName = "Alpha";
-  var _excluded$5 = [
-    "prefixCls",
-    "className",
-    "hue",
-    "onChange",
-    "direction",
-    "reverse"
-  ];
-  var NORMAL_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%";
-  var REVERSED_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 0, 255) 17%, rgb(0, 0, 255) 33%, rgb(0, 255, 255) 50%, rgb(0, 255, 0) 67%, rgb(255, 255, 0) 83%, rgb(255, 0, 0) 100%";
-  var Hue = React$2.forwardRef((props, ref) => {
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-hue" : _props$prefixCls, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, _onChange = props.onChange, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, other = _objectWithoutPropertiesLoose(props, _excluded$5);
-    var getGradientBackground = reactExports.useCallback(() => {
-      if (direction2 === "horizontal") {
-        var colors = reverse ? REVERSED_COLORS : NORMAL_COLORS;
-        var gradientDirection = "right";
-        return "linear-gradient(to " + gradientDirection + ", " + colors + ")";
-      } else {
-        var _colors = reverse ? NORMAL_COLORS : REVERSED_COLORS;
-        var _gradientDirection = "bottom";
-        return "linear-gradient(to " + _gradientDirection + ", " + _colors + ")";
-      }
-    }, [
-      direction2,
-      reverse
-    ]);
-    var getHueFromInteraction = reactExports.useCallback((interaction) => {
-      var value = direction2 === "horizontal" ? interaction.left : interaction.top;
-      var normalizedValue;
-      if (direction2 === "horizontal") {
-        normalizedValue = reverse ? 1 - value : value;
-      } else {
-        normalizedValue = reverse ? value : 1 - value;
-      }
-      return 360 * normalizedValue;
-    }, [
-      direction2,
-      reverse
-    ]);
-    var gradientBackground = reactExports.useMemo(() => getGradientBackground(), [
-      getGradientBackground
-    ]);
-    return jsxRuntimeExports.jsx(Alpha, _extends({
-      ref,
-      className: prefixCls + " " + (className2 || "")
-    }, other, {
-      direction: direction2,
-      reverse,
-      background: gradientBackground,
-      hsva: {
-        h: hue,
-        s: 100,
-        v: 100,
-        a: hue / 360
-      },
-      onChange: (_2, interaction) => {
-        _onChange && _onChange({
-          h: getHueFromInteraction(interaction)
-        });
-      }
-    }));
-  });
-  Hue.displayName = "Hue";
-  var Pointer = (_ref) => {
-    var className2 = _ref.className, color2 = _ref.color, left = _ref.left, top2 = _ref.top, prefixCls = _ref.prefixCls;
-    var style2 = {
-      position: "absolute",
-      top: top2,
-      left
-    };
-    var stylePointer = {
-      "--saturation-pointer-box-shadow": "rgb(255 255 255) 0px 0px 0px 1.5px, rgb(0 0 0 / 30%) 0px 0px 1px 1px inset, rgb(0 0 0 / 40%) 0px 0px 1px 2px",
-      width: 6,
-      height: 6,
-      transform: "translate(-3px, -3px)",
-      boxShadow: "var(--saturation-pointer-box-shadow)",
-      borderRadius: "50%",
-      backgroundColor: color2
-    };
-    return reactExports.useMemo(() => jsxRuntimeExports.jsx("div", {
-      className: prefixCls + "-pointer " + (className2 || ""),
-      style: style2,
-      children: jsxRuntimeExports.jsx("div", {
-        className: prefixCls + "-fill",
-        style: stylePointer
-      })
-    }), [
-      top2,
-      left,
-      color2,
-      className2,
-      prefixCls
-    ]);
-  };
-  var _excluded$4 = [
-    "prefixCls",
-    "radius",
-    "pointer",
-    "className",
-    "hue",
-    "style",
-    "hsva",
-    "onChange"
-  ];
-  var Saturation = React$2.forwardRef((props, ref) => {
-    var _hsva$h;
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-saturation" : _props$prefixCls, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, pointer = props.pointer, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, style2 = props.style, hsva = props.hsva, onChange = props.onChange, other = _objectWithoutPropertiesLoose(props, _excluded$4);
-    var containerStyle = _extends({
-      width: 200,
-      height: 200,
-      borderRadius: radius
-    }, style2, {
-      position: "relative"
-    });
-    var containerRef = reactExports.useRef(null);
-    var combinedRef = reactExports.useCallback((node2) => {
-      containerRef.current = node2;
-      if (typeof ref === "function") {
-        ref(node2);
-      } else if (ref && "current" in ref) {
-        ref.current = node2;
-      }
-    }, [
-      ref
-    ]);
-    var handleChange = reactExports.useCallback((interaction, event) => {
-      onChange && hsva && onChange({
-        h: hsva.h,
-        s: interaction.left * 100,
-        v: (1 - interaction.top) * 100,
-        a: hsva.a
-      });
-      var element2 = containerRef.current;
-      if (element2) {
-        element2.focus();
-      }
-    }, [
-      hsva,
-      onChange
-    ]);
-    var handleKeyDown2 = reactExports.useCallback((event) => {
-      if (!hsva || !onChange) return;
-      var step = 1;
-      var newS = hsva.s;
-      var newV = hsva.v;
-      var changed = false;
-      switch (event.key) {
-        case "ArrowLeft":
-          newS = Math.max(0, hsva.s - step);
-          changed = true;
-          event.preventDefault();
-          break;
-        case "ArrowRight":
-          newS = Math.min(100, hsva.s + step);
-          changed = true;
-          event.preventDefault();
-          break;
-        case "ArrowUp":
-          newV = Math.min(100, hsva.v + step);
-          changed = true;
-          event.preventDefault();
-          break;
-        case "ArrowDown":
-          newV = Math.max(0, hsva.v - step);
-          changed = true;
-          event.preventDefault();
-          break;
-        default:
-          return;
-      }
-      if (changed) {
-        onChange({
-          h: hsva.h,
-          s: newS,
-          v: newV,
-          a: hsva.a
-        });
-      }
-    }, [
-      hsva,
-      onChange
-    ]);
-    var pointerElement = reactExports.useMemo(() => {
-      if (!hsva) return null;
-      var comProps = {
-        top: 100 - hsva.v + "%",
-        left: hsva.s + "%",
-        color: hsvaToHslaString(hsva)
-      };
-      if (pointer && typeof pointer === "function") {
-        return pointer(_extends({
-          prefixCls
-        }, comProps));
-      }
-      return jsxRuntimeExports.jsx(Pointer, _extends({
-        prefixCls
-      }, comProps));
-    }, [
-      hsva,
-      pointer,
-      prefixCls
-    ]);
-    var handleClick = reactExports.useCallback((event) => {
-      event.target.focus();
-    }, []);
-    return jsxRuntimeExports.jsx(Interactive, _extends({
-      className: [
-        prefixCls,
-        className2 || ""
-      ].filter(Boolean).join(" ")
-    }, other, {
-      style: _extends({
-        position: "absolute",
-        inset: 0,
-        cursor: "crosshair",
-        backgroundImage: "linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, hsl(" + ((_hsva$h = hsva == null ? void 0 : hsva.h) != null ? _hsva$h : hue) + ", 100%, 50%))"
-      }, containerStyle, {
-        outline: "none"
-      }),
-      ref: combinedRef,
-      onMove: handleChange,
-      onDown: handleChange,
-      onKeyDown: handleKeyDown2,
-      onClick: handleClick,
-      children: pointerElement
-    }));
-  });
-  Saturation.displayName = "Saturation";
-  const SvgClose = (props) => reactExports.createElement("svg", {
-    style: {
-      width: 24,
-      height: 24
-    },
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-  }));
-  const backdrop = "_backdrop_1v3n3_1";
-  const panel$1 = "_panel_1v3n3_12";
-  const colorGrid = "_colorGrid_1v3n3_21";
-  const colorGridExpanded = "_colorGridExpanded_1v3n3_25";
-  const hueRow = "_hueRow_1v3n3_29";
-  const iconButton = "_iconButton_1v3n3_36";
-  const whiteSwatch = "_whiteSwatch_1v3n3_49";
-  const closeIcon = "_closeIcon_1v3n3_54";
-  const saturation = "_saturation_1v3n3_77";
-  const saturationHidden = "_saturationHidden_1v3n3_83";
-  const styles$v = {
-    backdrop,
-    panel: panel$1,
-    colorGrid,
-    colorGridExpanded,
-    hueRow,
-    iconButton,
-    whiteSwatch,
-    closeIcon,
-    saturation,
-    saturationHidden
-  };
-  function colorPickerAnchorPosition(rect) {
-    return {
-      top: Math.min(rect.bottom + 4, window.innerHeight - 318),
-      left: Math.min(rect.left, window.innerWidth - 252)
-    };
-  }
-  function ColorPickerPopover({ position: position2, onClose, ...pickerProps }) {
-    reactExports.useEffect(() => {
-      if (!position2) return;
-      const onKey = (e2) => {
-        if (e2.key === "Escape") onClose();
-      };
-      window.addEventListener("keydown", onKey);
-      return () => window.removeEventListener("keydown", onKey);
-    }, [
-      position2,
-      onClose
-    ]);
-    const currentColor = color$1(pickerProps.color);
-    const [expanded, setExpanded] = reactExports.useState(false);
-    const { h: h2, s: s2, v: v2 } = currentColor.hsva;
-    const isWhite = s2 < 1 && v2 > 99;
-    const hue = reactExports.useRef(h2);
-    if (s2 >= 1) hue.current = h2;
-    const paint = (nextH, nextS, nextV) => {
-      hue.current = nextH;
-      pickerProps.onChange(color$1({
-        h: nextH,
-        s: nextS,
-        v: nextV,
-        a: 1
-      }));
-    };
-    const saturationProps = {
-      hsva: currentColor.hsva,
-      className: expanded ? styles$v.saturation : `${styles$v.saturation} ${styles$v.saturationHidden}`,
-      style: expanded ? void 0 : {
-        height: 0
-      },
-      onChange: ({ h: h22, v: v22, s: s22, a: a2 }) => {
-        pickerProps.onChange(color$1({
-          h: h22,
-          v: v22,
-          s: s22,
-          a: a2
-        }));
-      }
-    };
-    if (!position2 || typeof document === "undefined") return null;
-    return reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-      children: [
-        jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: styles$v.backdrop,
-          "aria-label": "Close color picker",
-          onClick: onClose
-        }),
-        jsxRuntimeExports.jsx("div", {
-          "data-minerva-color-picker": "",
-          className: styles$v.panel,
-          style: {
-            top: position2.top,
-            left: position2.left
-          },
-          children: jsxRuntimeExports.jsxs("div", {
-            className: expanded ? `${styles$v.colorGrid} ${styles$v.colorGridExpanded}` : styles$v.colorGrid,
-            children: [
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$v.hueRow,
-                children: [
-                  jsxRuntimeExports.jsx("button", {
-                    type: "button",
-                    className: styles$v.iconButton,
-                    "aria-expanded": expanded,
-                    title: expanded ? "Fewer colors" : "More colors",
-                    onClick: () => setExpanded(!expanded),
-                    children: jsxRuntimeExports.jsx(ChevronIcon, {
-                      direction: expanded ? "down" : "right"
-                    })
-                  }),
-                  jsxRuntimeExports.jsx(Hue, {
-                    hue: hue.current,
-                    onChange: ({ h: nextH }) => {
-                      const vivid = !expanded && s2 < 1;
-                      paint(nextH, vivid ? 100 : s2, vivid ? 100 : v2);
-                    }
-                  }),
-                  jsxRuntimeExports.jsx("button", {
-                    type: "button",
-                    className: styles$v.whiteSwatch,
-                    "aria-pressed": isWhite,
-                    "aria-label": "White",
-                    title: "White",
-                    onClick: () => paint(hue.current, 0, 100)
-                  }),
-                  jsxRuntimeExports.jsx("button", {
-                    type: "button",
-                    title: "Close",
-                    "aria-label": "Close color picker",
-                    className: styles$v.iconButton,
-                    onClick: (e2) => {
-                      e2.stopPropagation();
-                      onClose();
-                    },
-                    children: jsxRuntimeExports.jsx(SvgClose, {
-                      "aria-hidden": true,
-                      className: styles$v.closeIcon
-                    })
-                  })
-                ]
-              }),
-              jsxRuntimeExports.jsx(Saturation, {
-                ...saturationProps
-              })
-            ]
-          })
-        })
-      ]
-    }), document.body);
-  }
-  const SvgAxisBreak = (props) => reactExports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 180 50",
-    fill: "none",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M0 25H54M78 25H180M48 45L60 5M72 45L84 5",
-    stroke: "currentColor",
-    strokeWidth: 6,
-    strokeLinejoin: "miter"
-  }));
   const HISTOGRAM_TRIM_FRACTION = 5e-3;
   function firstTrimBin(yValues) {
     let total = 0;
@@ -99290,7 +97085,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const limitInput = "_limitInput_16rb9_188";
   const wrapInline = "_wrapInline_16rb9_201";
   const wrapCompact = "_wrapCompact_16rb9_230";
-  const styles$u = {
+  const styles$B = {
     wrap: wrap$2,
     histogramHost,
     histogramPlot,
@@ -99670,16 +97465,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const histogramClipWidth = (maxFrac - minFrac) * histogramViewWidth;
     const trimmed = chart.startBin > 0;
     return jsxRuntimeExports.jsxs("div", {
-      className: [
-        styles$u.wrap,
-        props.look ? styles$u.wrapInline : null,
-        props.look === "compact" ? styles$u.wrapCompact : null
-      ].filter(Boolean).join(" "),
+      className: `${styles$B.wrap} ${styles$B.wrapInline} ${styles$B.wrapCompact}`,
       children: [
         jsxRuntimeExports.jsx("input", {
           type: "text",
           inputMode: "numeric",
-          className: `${minervaTheme.input} ${styles$u.limitInput}`,
+          className: `${minervaTheme.input} ${styles$B.limitInput}`,
           value: minInput,
           "aria-label": `${props.channelLabel} contrast minimum value`,
           min: scale2.dtypeMin,
@@ -99698,23 +97489,23 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }),
         jsxRuntimeExports.jsx("div", {
-          className: styles$u.histogramHost,
+          className: styles$B.histogramHost,
           style: props.r != null && props.g != null && props.b != null ? {
             "--histogram-color": `rgb(${props.r},${props.g},${props.b})`
           } : void 0,
           children: jsxRuntimeExports.jsxs("div", {
-            className: trimmed ? `${styles$u.histogramPlot} ${styles$u.histogramPlotTrimmed}` : styles$u.histogramPlot,
+            className: trimmed ? `${styles$B.histogramPlot} ${styles$B.histogramPlotTrimmed}` : styles$B.histogramPlot,
             children: [
               trimmed ? jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: `${minervaTheme.focusRing} ${styles$u.axisBreak}`,
+                className: `${minervaTheme.focusRing} ${styles$B.axisBreak}`,
                 title: "Full range",
                 "aria-label": `${props.channelLabel} full histogram range`,
                 onClick: () => setExpanded(true),
                 children: jsxRuntimeExports.jsx(SvgAxisBreak, {})
               }) : null,
               jsxRuntimeExports.jsxs("svg", {
-                className: styles$u.histogramSvg,
+                className: styles$B.histogramSvg,
                 viewBox: "1.15 0 96.7 11",
                 preserveAspectRatio: "none",
                 role: "img",
@@ -99746,22 +97537,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     clipPath: `url(#${histogramClipId}-frame)`,
                     children: [
                       jsxRuntimeExports.jsx("path", {
-                        className: `${styles$u.histogramFill} ${styles$u.histogramOutOfRange}`,
+                        className: `${styles$B.histogramFill} ${styles$B.histogramOutOfRange}`,
                         d: histFillPath
                       }),
                       jsxRuntimeExports.jsx("path", {
-                        className: `${styles$u.histogramLine} ${styles$u.histogramOutOfRange}`,
+                        className: `${styles$B.histogramLine} ${styles$B.histogramOutOfRange}`,
                         d: histLinePath
                       }),
                       jsxRuntimeExports.jsxs("g", {
                         clipPath: `url(#${histogramClipId})`,
                         children: [
                           jsxRuntimeExports.jsx("path", {
-                            className: styles$u.histogramFill,
+                            className: styles$B.histogramFill,
                             d: histFillPath
                           }),
                           jsxRuntimeExports.jsx("path", {
-                            className: styles$u.histogramLine,
+                            className: styles$B.histogramLine,
                             d: histLinePath
                           })
                         ]
@@ -99771,18 +97562,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               jsxRuntimeExports.jsx("div", {
-                className: `${styles$u.histogramLoading}${props.histogramLoading ? ` ${styles$u.histogramLoadingVisible}` : ""}`,
+                className: `${styles$B.histogramLoading}${props.histogramLoading ? ` ${styles$B.histogramLoadingVisible}` : ""}`,
                 title: "Loading histogram\u2026",
                 children: jsxRuntimeExports.jsx("div", {
                   className: minervaTheme.spinnerSm
                 })
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$u.sliderRow,
+                className: styles$B.sliderRow,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     type: "range",
-                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMin}`,
+                    className: `${styles$B.rangeInput} ${styles$B.rangeInputMin}`,
                     min: 0,
                     max: scale2.sliderSteps,
                     value: sliderMin,
@@ -99797,7 +97588,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   jsxRuntimeExports.jsx("input", {
                     type: "range",
-                    className: `${styles$u.rangeInput} ${styles$u.rangeInputMax}`,
+                    className: `${styles$B.rangeInput} ${styles$B.rangeInputMax}`,
                     min: 0,
                     max: scale2.sliderSteps,
                     value: sliderMax,
@@ -99817,7 +97608,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         jsxRuntimeExports.jsx("input", {
           type: "text",
           inputMode: "numeric",
-          className: `${minervaTheme.input} ${styles$u.limitInput}`,
+          className: `${minervaTheme.input} ${styles$B.limitInput}`,
           value: maxInput,
           "aria-label": `${props.channelLabel} contrast maximum value`,
           min: scale2.dtypeMin,
@@ -99838,6 +97629,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
+  function cx(...names) {
+    return names.filter(Boolean).join(" ");
+  }
   const SvgAnnotationColor = (props) => reactExports.createElement("svg", {
     width: "1em",
     height: "1em",
@@ -99848,6 +97642,85 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"
   }));
+  function PanelIconButton({ children, variant = "header", active: active2, className: className2, type = "button", ...rest2 }) {
+    const base2 = variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
+    return jsxRuntimeExports.jsx("button", {
+      type,
+      "data-icon-button": "",
+      className: [
+        base2,
+        active2 ? minervaTheme.controlActive : null,
+        className2
+      ].filter(Boolean).join(" "),
+      ...rest2,
+      children
+    });
+  }
+  function PanelActionButton({ children, active: active2, className: className2, type = "button", ...rest2 }) {
+    return jsxRuntimeExports.jsx("button", {
+      type,
+      className: [
+        minervaTheme.control,
+        minervaTheme.controlText,
+        active2 ? minervaTheme.controlActive : null,
+        className2
+      ].filter(Boolean).join(" "),
+      ...rest2,
+      children
+    });
+  }
+  const channelRowMain = "_channelRowMain_1rnhu_3";
+  const channelRowTitle = "_channelRowTitle_1rnhu_10";
+  const channelRowMid = "_channelRowMid_1rnhu_20";
+  const channelRowMainMask = "_channelRowMainMask_1rnhu_28";
+  const channelNameSlot = "_channelNameSlot_1rnhu_37";
+  const channelRowTrailing = "_channelRowTrailing_1rnhu_52";
+  const maskModeControls = "_maskModeControls_1rnhu_68";
+  const maskModeGroup = "_maskModeGroup_1rnhu_77";
+  const maskModeGroupLabel = "_maskModeGroupLabel_1rnhu_86";
+  const maskControlsPanel = "_maskControlsPanel_1rnhu_94";
+  const maskVizToggle = "_maskVizToggle_1rnhu_99";
+  const cursorHintHost = "_cursorHintHost_1rnhu_111";
+  const cursorHint = "_cursorHint_1rnhu_111";
+  const channelVisibilityButton = "_channelVisibilityButton_1rnhu_138";
+  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_1rnhu_162";
+  const maskVizOption = "_maskVizOption_1rnhu_167";
+  const maskVizOptionActive = "_maskVizOptionActive_1rnhu_192";
+  const maskVizIconOutline = "_maskVizIconOutline_1rnhu_197";
+  const maskVizIconFull = "_maskVizIconFull_1rnhu_198";
+  const maskVizSwatchWhite = "_maskVizSwatchWhite_1rnhu_199";
+  const maskVizSwatchRandom = "_maskVizSwatchRandom_1rnhu_200";
+  const channelRow = "_channelRow_1rnhu_3";
+  const lookInline = "_lookInline_1rnhu_243";
+  const lookCompact = "_lookCompact_1rnhu_274";
+  const labelSlot = "_labelSlot_1rnhu_295";
+  const styles$A = {
+    channelRowMain,
+    channelRowTitle,
+    channelRowMid,
+    channelRowMainMask,
+    channelNameSlot,
+    channelRowTrailing,
+    maskModeControls,
+    maskModeGroup,
+    maskModeGroupLabel,
+    maskControlsPanel,
+    maskVizToggle,
+    cursorHintHost,
+    cursorHint,
+    channelVisibilityButton,
+    channelVisibilityButtonHidden,
+    maskVizOption,
+    maskVizOptionActive,
+    maskVizIconOutline,
+    maskVizIconFull,
+    maskVizSwatchWhite,
+    maskVizSwatchRandom,
+    channelRow,
+    lookInline,
+    lookCompact,
+    labelSlot
+  };
   function ChannelColorButton(props) {
     const { ariaLabel, busy, onClick } = props;
     return jsxRuntimeExports.jsx(PanelIconButton, {
@@ -99962,12 +97835,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const showMask = isMask && maskVisualization;
     const showColor = !isMask && onColorClick;
     return jsxRuntimeExports.jsxs("div", {
-      className: [
-        styles$A.channelRow,
-        props.look ? styles$A.lookInline : null,
-        props.look === "compact" ? styles$A.lookCompact : null,
-        fitting ? minervaTheme.busyOverlay : null
-      ].filter(Boolean).join(" "),
+      className: cx(styles$A.channelRow, styles$A.lookInline, styles$A.lookCompact, fitting && minervaTheme.busyOverlay),
       "aria-busy": fitting || void 0,
       title: fitting ? "Fitting contrast\u2026" : void 0,
       children: [
@@ -99985,8 +97853,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               className: styles$A.channelRowMid,
               children: [
                 contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
-                  ...contrast,
-                  look: props.look
+                  ...contrast
                 }) : null,
                 showMask && onMaskVisualizationChange ? jsxRuntimeExports.jsx(MaskModeControls, {
                   value: maskVisualization,
@@ -100013,6 +97880,121 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           children: maskFooter
         }) : null
       ]
+    });
+  }
+  const EyeIcon = () => jsxRuntimeExports.jsxs("svg", {
+    "aria-hidden": "true",
+    width: "14",
+    height: "14",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    children: [
+      jsxRuntimeExports.jsx("path", {
+        d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+      }),
+      jsxRuntimeExports.jsx("circle", {
+        cx: "12",
+        cy: "12",
+        r: "3"
+      })
+    ]
+  });
+  const EyeOffIcon = () => jsxRuntimeExports.jsxs("svg", {
+    "aria-hidden": "true",
+    width: "14",
+    height: "14",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    children: [
+      jsxRuntimeExports.jsx("path", {
+        d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
+      }),
+      jsxRuntimeExports.jsx("path", {
+        d: "M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
+      }),
+      jsxRuntimeExports.jsx("path", {
+        d: "M14.12 14.12a3 3 0 1 1-4.24-4.24"
+      }),
+      jsxRuntimeExports.jsx("line", {
+        x1: "1",
+        y1: "1",
+        x2: "23",
+        y2: "23"
+      })
+    ]
+  });
+  function CursorHint(props) {
+    const [pos, setPos] = reactExports.useState(null);
+    const track = (e2) => {
+      if (props.enabled) setPos({
+        x: e2.clientX,
+        y: e2.clientY
+      });
+    };
+    return jsxRuntimeExports.jsxs("span", {
+      className: [
+        styles$A.cursorHintHost,
+        props.className
+      ].filter(Boolean).join(" "),
+      onPointerEnter: track,
+      onPointerMove: track,
+      onPointerLeave: () => setPos(null),
+      children: [
+        props.children,
+        props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
+          className: styles$A.cursorHint,
+          style: {
+            "--hint-x": `${pos.x}px`,
+            "--hint-y": `${pos.y}px`
+          },
+          children: props.label
+        }), document.body) : null
+      ]
+    });
+  }
+  function ChannelVisibilitySwatch(props) {
+    const { visible, title: title7, ariaLabel, blocked, disabled: disabled2, onClick } = props;
+    return jsxRuntimeExports.jsx(CursorHint, {
+      enabled: Boolean(blocked),
+      label: VIEWER_INTENSITY_LIMIT_HINT,
+      children: jsxRuntimeExports.jsx("button", {
+        type: "button",
+        className: [
+          minervaTheme.focusRing,
+          styles$A.channelVisibilityButton,
+          visible ? "" : styles$A.channelVisibilityButtonHidden
+        ].filter(Boolean).join(" "),
+        title: blocked ? void 0 : title7,
+        "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : ariaLabel,
+        "aria-pressed": visible,
+        "aria-disabled": blocked || void 0,
+        disabled: disabled2,
+        onClick: (e2) => {
+          if (blocked) return;
+          onClick(e2);
+        },
+        children: visible ? jsxRuntimeExports.jsx(EyeIcon, {}) : jsxRuntimeExports.jsx(EyeOffIcon, {})
+      })
+    });
+  }
+  function TrashIcon({ size = 14 }) {
+    return jsxRuntimeExports.jsx("svg", {
+      "aria-hidden": "true",
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "currentColor",
+      children: jsxRuntimeExports.jsx("path", {
+        d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+      })
     });
   }
   const stack = "_stack_19jmf_1";
@@ -100061,7 +98043,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const stackLines = "_stackLines_19jmf_480";
   const imageCardRow = "_imageCardRow_19jmf_491";
   const imageCardRename = "_imageCardRename_19jmf_519";
-  const styles$t = {
+  const styles$z = {
     stack,
     addDock,
     splitArea,
@@ -100112,37 +98094,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function ImportOverlay(props) {
     const busy = props.busy === true;
     return reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-      className: styles$t.typeOverlay,
+      className: styles$z.typeOverlay,
       role: "dialog",
       "aria-modal": "true",
       "aria-busy": busy,
       "aria-labelledby": props.titleId,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$t.typeOverlayBackdrop,
+          className: styles$z.typeOverlayBackdrop,
           "aria-hidden": "true"
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: `${minervaTheme.surface} ${styles$t.typeOverlayCard}`,
+          className: `${minervaTheme.surface} ${styles$z.typeOverlayCard}`,
           children: [
             jsxRuntimeExports.jsx("div", {
               id: props.titleId,
-              className: styles$t.typeOverlayFile,
+              className: styles$z.typeOverlayFile,
               title: props.title,
               children: props.title
             }),
             props.children != null ? jsxRuntimeExports.jsx("fieldset", {
               disabled: props.importDisabled,
-              className: styles$t.typeOverlayFields,
+              className: styles$z.typeOverlayFields,
               children: props.children
             }) : null,
             props.error ? jsxRuntimeExports.jsx("div", {
-              className: styles$t.importError,
+              className: styles$z.importError,
               role: "alert",
               children: props.error
             }) : null,
             jsxRuntimeExports.jsxs("div", {
-              className: styles$t.typeFooter,
+              className: styles$z.typeFooter,
               children: [
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
@@ -100152,7 +98134,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
-                  className: styles$t.typeImport,
+                  className: styles$z.typeImport,
                   disabled: props.importDisabled,
                   onClick: props.onImport,
                   children: busy ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
@@ -100182,6 +98164,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M.75,3.82c0-.93.75-1.67,1.67-1.67h3.77c.45,0,.86.2,1.14.54l1.23,1.14h5.02c.93,0,1.67.75,1.67,1.67v6.69c0,.93-.75,1.67-1.67,1.67H2.42c-.93,0-1.67-.75-1.67-1.67V3.82Z"
   }));
+  const authorPanel = "_authorPanel_1yzv8_3";
+  const authorPanelBody = "_authorPanelBody_1yzv8_14";
+  const emptyMessage = "_emptyMessage_1yzv8_21";
+  const thinScrollbar = "_thinScrollbar_1yzv8_29";
+  const panel$1 = {
+    authorPanel,
+    authorPanelBody,
+    emptyMessage,
+    thinScrollbar
+  };
   const CELL_OUTLINE_RGB = [
     [
       82,
@@ -100995,8 +98987,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const row = "_row_1qjry_181";
   const swatch$1 = "_swatch_1qjry_193";
   const swatchPending = "_swatchPending_1qjry_208";
-  const name$3 = "_name_1qjry_213";
-  const styles$s = {
+  const name$4 = "_name_1qjry_213";
+  const styles$y = {
     attach,
     attachBtn,
     attachLabel,
@@ -101014,7 +99006,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     row,
     swatch: swatch$1,
     swatchPending,
-    name: name$3
+    name: name$4
   };
   const ROW_H = 22;
   const WINDOW = 80;
@@ -101076,7 +99068,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function TableLoading() {
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$s.loading,
+      className: styles$y.loading,
       children: [
         jsxRuntimeExports.jsx("div", {
           className: minervaTheme.spinnerSm,
@@ -101219,7 +99211,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         label2,
         jsxRuntimeExports.jsx("select", {
-          className: styles$s.field,
+          className: styles$y.field,
           value,
           "aria-label": `${label2} column`,
           onChange: (e2) => onChange(e2.target.value),
@@ -101231,7 +99223,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$s.colPick,
+      className: styles$y.colPick,
       children: [
         props.id != null && props.onId ? select("ID", props.id, props.onId) : null,
         select("Name", props.name, props.onName)
@@ -101255,11 +99247,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function FeatureTableGlyph(props) {
     const { wait: wait2, folder, title: title7, ariaLabel, onClick } = props;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$s.attach,
+      className: styles$y.attach,
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: `${minervaTheme.focusRing} ${styles$s.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
+          className: `${minervaTheme.focusRing} ${styles$y.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
           disabled: wait2 || onClick == null,
           title: title7,
           "aria-label": ariaLabel,
@@ -101272,7 +99264,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }) : jsxRuntimeExports.jsx(TableIcon, {})
         }),
         jsxRuntimeExports.jsx("span", {
-          className: styles$s.attachLabel,
+          className: styles$y.attachLabel,
           children: "Class table"
         })
       ]
@@ -101357,12 +99349,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onImport: () => void attach2(),
       children: [
         masks.length > 1 ? jsxRuntimeExports.jsx("div", {
-          className: styles$s.colPick,
+          className: styles$y.colPick,
           children: jsxRuntimeExports.jsxs("label", {
             children: [
               "Mask",
               jsxRuntimeExports.jsx("select", {
-                className: styles$s.field,
+                className: styles$y.field,
                 value: maskId,
                 "aria-label": "Mask",
                 onChange: (e2) => setMaskId(e2.target.value),
@@ -101440,10 +99432,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$s.toolbar,
+          className: styles$y.toolbar,
           children: [
             jsxRuntimeExports.jsx("input", {
-              className: styles$s.field,
+              className: styles$y.field,
               type: "text",
               value: list2.filter,
               placeholder: "Filter classes",
@@ -101456,7 +99448,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$y.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, true);
@@ -101465,7 +99457,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$y.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, false);
@@ -101477,7 +99469,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         jsxRuntimeExports.jsxs("div", {
           ref: scrollerRef,
-          className: `${styles$s.scroller} ${panel$2.thinScrollbar}`,
+          className: `${styles$y.scroller} ${panel$1.thinScrollbar}`,
           onScroll: () => {
             const el2 = scrollerRef.current;
             if (!el2) return;
@@ -101485,7 +99477,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           children: [
             overlay ? jsxRuntimeExports.jsx("div", {
-              className: styles$s.accessPrompt,
+              className: styles$y.accessPrompt,
               children: overlay
             }) : null,
             showBusy && !overlay ? jsxRuntimeExports.jsx(TableLoading, {}) : null,
@@ -101495,7 +99487,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 position: "relative"
               },
               children: list2.rows.map((row2, i2) => jsxRuntimeExports.jsxs("div", {
-                className: styles$s.row,
+                className: styles$y.row,
                 style: {
                   top: (list2.loadedOffset + i2) * ROW_H
                 },
@@ -101509,9 +99501,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   row2.color ? jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$s.swatch}`,
+                    className: `${minervaTheme.focusRing} ${styles$y.swatch}`,
                     style: {
-                      backgroundColor: `#${rgbToHex$1(row2.color)}`
+                      backgroundColor: `#${rgbToHex(row2.color)}`
                     },
                     "aria-label": `Change color of ${row2.name}`,
                     disabled: fadeColors || readOnly2,
@@ -101521,19 +99513,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       const pos = colorPickerAnchorPosition(e2.currentTarget.getBoundingClientRect());
                       setPicker({
                         name: row2.name,
-                        hex: rgbToHex$1(color2),
+                        hex: rgbToHex(color2),
                         ...pos
                       });
                     }
                   }) : jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${styles$s.swatch} ${styles$s.swatchPending} ${minervaTheme.busyOverlay}`,
+                    className: `${styles$y.swatch} ${styles$y.swatchPending} ${minervaTheme.busyOverlay}`,
                     "aria-label": `Assigning color for ${row2.name}\u2026`,
                     disabled: true
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$s.name}`,
+                    className: `${minervaTheme.focusRing} ${styles$y.name}`,
                     title: row2.visible ? `Hide ${row2.name}` : `Show ${row2.name}`,
                     "aria-pressed": row2.visible,
                     disabled: readOnly2,
@@ -101592,7 +99584,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
+      className: `${minervaTheme.focusRing} ${styles$y.textBtn}`,
       disabled: !hasView,
       onClick: () => resetClassView(waypoint.id, featureTableId),
       children: "Reset"
@@ -101619,14 +99611,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     if (!hasIngestedFeatureTable(featureTableId) && !needsReselect) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$s.root,
+      className: styles$y.root,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$s.toolbar,
+          className: styles$y.toolbar,
           children: waypoint ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
             children: [
               jsxRuntimeExports.jsx("span", {
-                className: styles$s.viewTitle,
+                className: styles$y.viewTitle,
                 title: waypoint.title,
                 children: waypoint.title.trim() || "Untitled waypoint"
               }),
@@ -101636,7 +99628,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             ]
           }) : jsxRuntimeExports.jsx("span", {
-            className: styles$s.readOnlyNote,
+            className: styles$y.readOnlyNote,
             children: waypointCount === 0 ? "Add a waypoint to customize classes." : "Select a waypoint to customize classes."
           })
         }),
@@ -101656,7 +99648,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }),
           overlay: needsReselect ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$s.textBtn}`,
+            className: `${minervaTheme.focusRing} ${styles$y.textBtn}`,
             onClick: () => void restoreFile(),
             children: "Choose file again"
           }) : null
@@ -101676,18 +99668,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     if (featureTables.length === 0) return null;
     return jsxRuntimeExports.jsx("div", {
-      className: styles$s.waypointClasses,
+      className: styles$y.waypointClasses,
       children: featureTables.map((featureTable) => {
         const label2 = maskNames.get(featureTable.sourceChannelId) ?? "Mask";
         const loaded = hasIngestedFeatureTable(featureTable.id);
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$s.root,
+          className: styles$y.root,
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$s.toolbar,
+              className: styles$y.toolbar,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$s.viewTitle,
+                  className: styles$y.viewTitle,
                   title: label2,
                   children: label2
                 }),
@@ -101702,7 +99694,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               waypoint,
               readOnly: readOnly2
             }) : jsxRuntimeExports.jsx("span", {
-              className: styles$s.readOnlyNote,
+              className: styles$y.readOnlyNote,
               children: "Table not loaded. Choose the file again in the channel panel."
             })
           ]
@@ -102157,18 +100149,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function hexForColorTarget(target, channelRendering, sourceChannels2, channelGroups) {
     if (target.scope === "source") {
       const live22 = renderingForSource(channelRendering, target.sourceId, "color");
-      if (live22) return rgbToHex$1(live22);
+      if (live22) return rgbToHex(live22);
       const sc22 = findSourceChannel(sourceChannels2, target.sourceId);
       if (!sc22) return null;
-      return rgbToHex$1(effectiveSourceColor(sc22, sourceChannels2));
+      return rgbToHex(effectiveSourceColor(sc22, sourceChannels2));
     }
     const g2 = channelGroups.find((x2) => x2.id === target.groupId);
     const gc2 = g2 == null ? void 0 : g2.channels.find((c2) => c2.id === target.rowId);
     if (!gc2) return null;
     const sc2 = findSourceChannel(sourceChannels2, gc2.channelId);
     const live2 = renderingForSource(channelRendering, gc2.channelId, "color");
-    if (live2) return rgbToHex$1(live2);
-    return rgbToHex$1(sc2 ? effectiveDisplayColor(sc2, sourceChannels2, gc2) : gc2.color);
+    if (live2) return rgbToHex(live2);
+    return rgbToHex(sc2 ? effectiveDisplayColor(sc2, sourceChannels2, gc2) : gc2.color);
   }
   function previewLiveColor(target, hex) {
     var _a2, _b2;
@@ -102305,9 +100297,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setImagesAndChannelGroups(nextImages, nextGroups);
     };
     const commitColor = (target) => {
-      var _a3;
       if (commitChannelColorTarget(target) && (target == null ? void 0 : target.scope) === "group") {
-        (_a3 = props.onGroupColorPicked) == null ? void 0 : _a3.call(props, target.groupId, target.rowId);
+        lockRow(target.groupId, target.rowId);
       }
     };
     const openColor = (el2) => {
@@ -102322,11 +100313,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...contrastEditorPropsForSource(channelRendering, sc2, color2, effectiveSourceLimits(sc2)),
       histogramLoading: histogramLoading2
     } : void 0;
-    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+    return jsxRuntimeExports.jsxs("div", {
+      className: props.className,
       children: [
         jsxRuntimeExports.jsx(ChannelRow, {
           fitting: gmmPendingIds.includes(sc2.id),
-          look: props.look,
           label: props.label,
           trailing: props.actions,
           contrast,
@@ -102357,42 +100348,1467 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function SectionHead(props) {
-    return jsxRuntimeExports.jsxs("div", {
-      className: cx(styles$w.head, props.className),
+  const SvgPlus = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
+  }));
+  function PlusIcon({ title: title7, size = 14 }) {
+    return jsxRuntimeExports.jsx(SvgPlus, {
+      "aria-hidden": title7 ? void 0 : true,
+      "aria-label": title7,
+      width: size,
+      height: size
+    });
+  }
+  function arrayMove(array, from, to) {
+    const newArray = array.slice();
+    newArray.splice(to < 0 ? newArray.length + to : to, 0, newArray.splice(from, 1)[0]);
+    return newArray;
+  }
+  function getSortedRects(items, rects) {
+    return items.reduce((accumulator, id2, index2) => {
+      const rect = rects.get(id2);
+      if (rect) {
+        accumulator[index2] = rect;
+      }
+      return accumulator;
+    }, Array(items.length));
+  }
+  function isValidIndex(index2) {
+    return index2 !== null && index2 >= 0;
+  }
+  function itemsEqual(a2, b2) {
+    if (a2 === b2) {
+      return true;
+    }
+    if (a2.length !== b2.length) {
+      return false;
+    }
+    for (let i2 = 0; i2 < a2.length; i2++) {
+      if (a2[i2] !== b2[i2]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function normalizeDisabled(disabled2) {
+    if (typeof disabled2 === "boolean") {
+      return {
+        draggable: disabled2,
+        droppable: disabled2
+      };
+    }
+    return disabled2;
+  }
+  const rectSortingStrategy = (_ref) => {
+    let { rects, activeIndex, overIndex, index: index2 } = _ref;
+    const newRects = arrayMove(rects, overIndex, activeIndex);
+    const oldRect = rects[index2];
+    const newRect = newRects[index2];
+    if (!newRect || !oldRect) {
+      return null;
+    }
+    return {
+      x: newRect.left - oldRect.left,
+      y: newRect.top - oldRect.top,
+      scaleX: newRect.width / oldRect.width,
+      scaleY: newRect.height / oldRect.height
+    };
+  };
+  const defaultScale$1 = {
+    scaleX: 1,
+    scaleY: 1
+  };
+  const verticalListSortingStrategy = (_ref) => {
+    var _rects$activeIndex;
+    let { activeIndex, activeNodeRect: fallbackActiveRect, index: index2, rects, overIndex } = _ref;
+    const activeNodeRect = (_rects$activeIndex = rects[activeIndex]) != null ? _rects$activeIndex : fallbackActiveRect;
+    if (!activeNodeRect) {
+      return null;
+    }
+    if (index2 === activeIndex) {
+      const overIndexRect = rects[overIndex];
+      if (!overIndexRect) {
+        return null;
+      }
+      return {
+        x: 0,
+        y: activeIndex < overIndex ? overIndexRect.top + overIndexRect.height - (activeNodeRect.top + activeNodeRect.height) : overIndexRect.top - activeNodeRect.top,
+        ...defaultScale$1
+      };
+    }
+    const itemGap = getItemGap$1(rects, index2, activeIndex);
+    if (index2 > activeIndex && index2 <= overIndex) {
+      return {
+        x: 0,
+        y: -activeNodeRect.height - itemGap,
+        ...defaultScale$1
+      };
+    }
+    if (index2 < activeIndex && index2 >= overIndex) {
+      return {
+        x: 0,
+        y: activeNodeRect.height + itemGap,
+        ...defaultScale$1
+      };
+    }
+    return {
+      x: 0,
+      y: 0,
+      ...defaultScale$1
+    };
+  };
+  function getItemGap$1(clientRects, index2, activeIndex) {
+    const currentRect = clientRects[index2];
+    const previousRect = clientRects[index2 - 1];
+    const nextRect = clientRects[index2 + 1];
+    if (!currentRect) {
+      return 0;
+    }
+    if (activeIndex < index2) {
+      return previousRect ? currentRect.top - (previousRect.top + previousRect.height) : nextRect ? nextRect.top - (currentRect.top + currentRect.height) : 0;
+    }
+    return nextRect ? nextRect.top - (currentRect.top + currentRect.height) : previousRect ? currentRect.top - (previousRect.top + previousRect.height) : 0;
+  }
+  const ID_PREFIX = "Sortable";
+  const Context = React$2.createContext({
+    activeIndex: -1,
+    containerId: ID_PREFIX,
+    disableTransforms: false,
+    items: [],
+    overIndex: -1,
+    useDragOverlay: false,
+    sortedRects: [],
+    strategy: rectSortingStrategy,
+    disabled: {
+      draggable: false,
+      droppable: false
+    }
+  });
+  function SortableContext(_ref) {
+    let { children, id: id2, items: userDefinedItems, strategy = rectSortingStrategy, disabled: disabledProp = false } = _ref;
+    const { active: active2, dragOverlay, droppableRects, over: over2, measureDroppableContainers } = useDndContext();
+    const containerId = useUniqueId(ID_PREFIX, id2);
+    const useDragOverlay = Boolean(dragOverlay.rect !== null);
+    const items = reactExports.useMemo(() => userDefinedItems.map((item2) => typeof item2 === "object" && "id" in item2 ? item2.id : item2), [
+      userDefinedItems
+    ]);
+    const isDragging = active2 != null;
+    const activeIndex = active2 ? items.indexOf(active2.id) : -1;
+    const overIndex = over2 ? items.indexOf(over2.id) : -1;
+    const previousItemsRef = reactExports.useRef(items);
+    const itemsHaveChanged = !itemsEqual(items, previousItemsRef.current);
+    const disableTransforms = overIndex !== -1 && activeIndex === -1 || itemsHaveChanged;
+    const disabled2 = normalizeDisabled(disabledProp);
+    useIsomorphicLayoutEffect$1(() => {
+      if (itemsHaveChanged && isDragging) {
+        measureDroppableContainers(items);
+      }
+    }, [
+      itemsHaveChanged,
+      items,
+      isDragging,
+      measureDroppableContainers
+    ]);
+    reactExports.useEffect(() => {
+      previousItemsRef.current = items;
+    }, [
+      items
+    ]);
+    const contextValue = reactExports.useMemo(() => ({
+      activeIndex,
+      containerId,
+      disabled: disabled2,
+      disableTransforms,
+      items,
+      overIndex,
+      useDragOverlay,
+      sortedRects: getSortedRects(items, droppableRects),
+      strategy
+    }), [
+      activeIndex,
+      containerId,
+      disabled2.draggable,
+      disabled2.droppable,
+      disableTransforms,
+      items,
+      overIndex,
+      droppableRects,
+      useDragOverlay,
+      strategy
+    ]);
+    return React$2.createElement(Context.Provider, {
+      value: contextValue
+    }, children);
+  }
+  const defaultNewIndexGetter = (_ref) => {
+    let { id: id2, items, activeIndex, overIndex } = _ref;
+    return arrayMove(items, activeIndex, overIndex).indexOf(id2);
+  };
+  const defaultAnimateLayoutChanges = (_ref2) => {
+    let { containerId, isSorting, wasDragging, index: index2, items, newIndex, previousItems, previousContainerId, transition } = _ref2;
+    if (!transition || !wasDragging) {
+      return false;
+    }
+    if (previousItems !== items && index2 === newIndex) {
+      return false;
+    }
+    if (isSorting) {
+      return true;
+    }
+    return newIndex !== index2 && containerId === previousContainerId;
+  };
+  const defaultTransition = {
+    duration: 200,
+    easing: "ease"
+  };
+  const transitionProperty = "transform";
+  const disabledTransition = CSS.Transition.toString({
+    property: transitionProperty,
+    duration: 0,
+    easing: "linear"
+  });
+  const defaultAttributes = {
+    roleDescription: "sortable"
+  };
+  function useDerivedTransform(_ref) {
+    let { disabled: disabled2, index: index2, node: node2, rect } = _ref;
+    const [derivedTransform, setDerivedtransform] = reactExports.useState(null);
+    const previousIndex = reactExports.useRef(index2);
+    useIsomorphicLayoutEffect$1(() => {
+      if (!disabled2 && index2 !== previousIndex.current && node2.current) {
+        const initial = rect.current;
+        if (initial) {
+          const current = getClientRect(node2.current, {
+            ignoreTransform: true
+          });
+          const delta = {
+            x: initial.left - current.left,
+            y: initial.top - current.top,
+            scaleX: initial.width / current.width,
+            scaleY: initial.height / current.height
+          };
+          if (delta.x || delta.y) {
+            setDerivedtransform(delta);
+          }
+        }
+      }
+      if (index2 !== previousIndex.current) {
+        previousIndex.current = index2;
+      }
+    }, [
+      disabled2,
+      index2,
+      node2,
+      rect
+    ]);
+    reactExports.useEffect(() => {
+      if (derivedTransform) {
+        setDerivedtransform(null);
+      }
+    }, [
+      derivedTransform
+    ]);
+    return derivedTransform;
+  }
+  function useSortable(_ref) {
+    let { animateLayoutChanges = defaultAnimateLayoutChanges, attributes: userDefinedAttributes, disabled: localDisabled, data: customData, getNewIndex = defaultNewIndexGetter, id: id2, strategy: localStrategy, resizeObserverConfig, transition = defaultTransition } = _ref;
+    const { items, containerId, activeIndex, disabled: globalDisabled, disableTransforms, sortedRects, overIndex, useDragOverlay, strategy: globalStrategy } = reactExports.useContext(Context);
+    const disabled2 = normalizeLocalDisabled(localDisabled, globalDisabled);
+    const index2 = items.indexOf(id2);
+    const data2 = reactExports.useMemo(() => ({
+      sortable: {
+        containerId,
+        index: index2,
+        items
+      },
+      ...customData
+    }), [
+      containerId,
+      customData,
+      index2,
+      items
+    ]);
+    const itemsAfterCurrentSortable = reactExports.useMemo(() => items.slice(items.indexOf(id2)), [
+      items,
+      id2
+    ]);
+    const { rect, node: node2, isOver, setNodeRef: setDroppableNodeRef } = useDroppable({
+      id: id2,
+      data: data2,
+      disabled: disabled2.droppable,
+      resizeObserverConfig: {
+        updateMeasurementsFor: itemsAfterCurrentSortable,
+        ...resizeObserverConfig
+      }
+    });
+    const { active: active2, activatorEvent, activeNodeRect, attributes: attributes2, setNodeRef: setDraggableNodeRef, listeners: listeners2, isDragging, over: over2, setActivatorNodeRef, transform } = useDraggable({
+      id: id2,
+      data: data2,
+      attributes: {
+        ...defaultAttributes,
+        ...userDefinedAttributes
+      },
+      disabled: disabled2.draggable
+    });
+    const setNodeRef = useCombinedRefs(setDroppableNodeRef, setDraggableNodeRef);
+    const isSorting = Boolean(active2);
+    const displaceItem = isSorting && !disableTransforms && isValidIndex(activeIndex) && isValidIndex(overIndex);
+    const shouldDisplaceDragSource = !useDragOverlay && isDragging;
+    const dragSourceDisplacement = shouldDisplaceDragSource && displaceItem ? transform : null;
+    const strategy = localStrategy != null ? localStrategy : globalStrategy;
+    const finalTransform = displaceItem ? dragSourceDisplacement != null ? dragSourceDisplacement : strategy({
+      rects: sortedRects,
+      activeNodeRect,
+      activeIndex,
+      overIndex,
+      index: index2
+    }) : null;
+    const newIndex = isValidIndex(activeIndex) && isValidIndex(overIndex) ? getNewIndex({
+      id: id2,
+      items,
+      activeIndex,
+      overIndex
+    }) : index2;
+    const activeId = active2 == null ? void 0 : active2.id;
+    const previous2 = reactExports.useRef({
+      activeId,
+      items,
+      newIndex,
+      containerId
+    });
+    const itemsHaveChanged = items !== previous2.current.items;
+    const shouldAnimateLayoutChanges = animateLayoutChanges({
+      active: active2,
+      containerId,
+      isDragging,
+      isSorting,
+      id: id2,
+      index: index2,
+      items,
+      newIndex: previous2.current.newIndex,
+      previousItems: previous2.current.items,
+      previousContainerId: previous2.current.containerId,
+      transition,
+      wasDragging: previous2.current.activeId != null
+    });
+    const derivedTransform = useDerivedTransform({
+      disabled: !shouldAnimateLayoutChanges,
+      index: index2,
+      node: node2,
+      rect
+    });
+    reactExports.useEffect(() => {
+      if (isSorting && previous2.current.newIndex !== newIndex) {
+        previous2.current.newIndex = newIndex;
+      }
+      if (containerId !== previous2.current.containerId) {
+        previous2.current.containerId = containerId;
+      }
+      if (items !== previous2.current.items) {
+        previous2.current.items = items;
+      }
+    }, [
+      isSorting,
+      newIndex,
+      containerId,
+      items
+    ]);
+    reactExports.useEffect(() => {
+      if (activeId === previous2.current.activeId) {
+        return;
+      }
+      if (activeId != null && previous2.current.activeId == null) {
+        previous2.current.activeId = activeId;
+        return;
+      }
+      const timeoutId = setTimeout(() => {
+        previous2.current.activeId = activeId;
+      }, 50);
+      return () => clearTimeout(timeoutId);
+    }, [
+      activeId
+    ]);
+    return {
+      active: active2,
+      activeIndex,
+      attributes: attributes2,
+      data: data2,
+      rect,
+      index: index2,
+      newIndex,
+      items,
+      isOver,
+      isSorting,
+      isDragging,
+      listeners: listeners2,
+      node: node2,
+      overIndex,
+      over: over2,
+      setNodeRef,
+      setActivatorNodeRef,
+      setDroppableNodeRef,
+      setDraggableNodeRef,
+      transform: derivedTransform != null ? derivedTransform : finalTransform,
+      transition: getTransition()
+    };
+    function getTransition() {
+      if (derivedTransform || itemsHaveChanged && previous2.current.newIndex === index2) {
+        return disabledTransition;
+      }
+      if (shouldDisplaceDragSource && !isKeyboardEvent(activatorEvent) || !transition) {
+        return void 0;
+      }
+      if (isSorting || shouldAnimateLayoutChanges) {
+        return CSS.Transition.toString({
+          ...transition,
+          property: transitionProperty
+        });
+      }
+      return void 0;
+    }
+  }
+  function normalizeLocalDisabled(localDisabled, globalDisabled) {
+    var _localDisabled$dragga, _localDisabled$droppa;
+    if (typeof localDisabled === "boolean") {
+      return {
+        draggable: localDisabled,
+        droppable: false
+      };
+    }
+    return {
+      draggable: (_localDisabled$dragga = localDisabled == null ? void 0 : localDisabled.draggable) != null ? _localDisabled$dragga : globalDisabled.draggable,
+      droppable: (_localDisabled$droppa = localDisabled == null ? void 0 : localDisabled.droppable) != null ? _localDisabled$droppa : globalDisabled.droppable
+    };
+  }
+  function hasSortableData(entry) {
+    if (!entry) {
+      return false;
+    }
+    const data2 = entry.data.current;
+    if (data2 && "sortable" in data2 && typeof data2.sortable === "object" && "containerId" in data2.sortable && "items" in data2.sortable && "index" in data2.sortable) {
+      return true;
+    }
+    return false;
+  }
+  const directions = [
+    KeyboardCode.Down,
+    KeyboardCode.Right,
+    KeyboardCode.Up,
+    KeyboardCode.Left
+  ];
+  const sortableKeyboardCoordinates = (event, _ref) => {
+    let { context: { active: active2, collisionRect, droppableRects, droppableContainers, over: over2, scrollableAncestors } } = _ref;
+    if (directions.includes(event.code)) {
+      event.preventDefault();
+      if (!active2 || !collisionRect) {
+        return;
+      }
+      const filteredContainers = [];
+      droppableContainers.getEnabled().forEach((entry) => {
+        if (!entry || entry != null && entry.disabled) {
+          return;
+        }
+        const rect = droppableRects.get(entry.id);
+        if (!rect) {
+          return;
+        }
+        switch (event.code) {
+          case KeyboardCode.Down:
+            if (collisionRect.top < rect.top) {
+              filteredContainers.push(entry);
+            }
+            break;
+          case KeyboardCode.Up:
+            if (collisionRect.top > rect.top) {
+              filteredContainers.push(entry);
+            }
+            break;
+          case KeyboardCode.Left:
+            if (collisionRect.left > rect.left) {
+              filteredContainers.push(entry);
+            }
+            break;
+          case KeyboardCode.Right:
+            if (collisionRect.left < rect.left) {
+              filteredContainers.push(entry);
+            }
+            break;
+        }
+      });
+      const collisions = closestCorners({
+        collisionRect,
+        droppableRects,
+        droppableContainers: filteredContainers
+      });
+      let closestId = getFirstCollision(collisions, "id");
+      if (closestId === (over2 == null ? void 0 : over2.id) && collisions.length > 1) {
+        closestId = collisions[1].id;
+      }
+      if (closestId != null) {
+        const activeDroppable = droppableContainers.get(active2.id);
+        const newDroppable = droppableContainers.get(closestId);
+        const newRect = newDroppable ? droppableRects.get(newDroppable.id) : null;
+        const newNode = newDroppable == null ? void 0 : newDroppable.node.current;
+        if (newNode && newRect && activeDroppable && newDroppable) {
+          const newScrollAncestors = getScrollableAncestors(newNode);
+          const hasDifferentScrollAncestors = newScrollAncestors.some((element2, index2) => scrollableAncestors[index2] !== element2);
+          const hasSameContainer = isSameContainer(activeDroppable, newDroppable);
+          const isAfterActive = isAfter(activeDroppable, newDroppable);
+          const offset = hasDifferentScrollAncestors || !hasSameContainer ? {
+            x: 0,
+            y: 0
+          } : {
+            x: isAfterActive ? collisionRect.width - newRect.width : 0,
+            y: isAfterActive ? collisionRect.height - newRect.height : 0
+          };
+          const rectCoordinates = {
+            x: newRect.left,
+            y: newRect.top
+          };
+          const newCoordinates = offset.x && offset.y ? rectCoordinates : subtract$3(rectCoordinates, offset);
+          return newCoordinates;
+        }
+      }
+    }
+    return void 0;
+  };
+  function isSameContainer(a2, b2) {
+    if (!hasSortableData(a2) || !hasSortableData(b2)) {
+      return false;
+    }
+    return a2.data.current.sortable.containerId === b2.data.current.sortable.containerId;
+  }
+  function isAfter(a2, b2) {
+    if (!hasSortableData(a2) || !hasSortableData(b2)) {
+      return false;
+    }
+    if (!isSameContainer(a2, b2)) {
+      return false;
+    }
+    return a2.data.current.sortable.index < b2.data.current.sortable.index;
+  }
+  const dragging = "_dragging_cd5lz_2";
+  const styles$x = {
+    dragging
+  };
+  const draggingClass = styles$x.dragging;
+  const alongList = ({ transform }) => ({
+    ...transform,
+    x: 0
+  });
+  const nameOf = (item2) => {
+    var _a2;
+    return String(((_a2 = item2 == null ? void 0 : item2.data.current) == null ? void 0 : _a2.name) ?? "item");
+  };
+  const onOther = (active2, over2) => over2 && over2.id !== active2.id ? over2 : null;
+  const accessibility = {
+    announcements: {
+      onDragStart: ({ active: active2 }) => `Picked up ${nameOf(active2)}.`,
+      onDragOver: ({ active: active2, over: over2 }) => {
+        const target = onOther(active2, over2);
+        return target ? `Over ${nameOf(target)}.` : void 0;
+      },
+      onDragEnd: ({ active: active2, over: over2 }) => {
+        const target = onOther(active2, over2);
+        return target ? `Dropped ${nameOf(active2)} on ${nameOf(target)}.` : `Dropped ${nameOf(active2)}.`;
+      },
+      onDragCancel: ({ active: active2 }) => `Put back ${nameOf(active2)}.`
+    }
+  };
+  function DragDrop(props) {
+    const pointer = useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 4
+      }
+    });
+    const keyboard = useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates
+    });
+    const sensors = useSensors(pointer, props.sortable ? keyboard : null);
+    const drop = ({ active: active2, over: over2 }) => {
+      if ((over2 == null ? void 0 : over2.id) === active2.id) return;
+      props.onDrop(active2, over2 ? String(over2.id) : null);
+    };
+    return jsxRuntimeExports.jsx(DndContext, {
+      accessibility,
+      sensors,
+      collisionDetection: props.sortable ? closestCenter : pointerWithin,
+      modifiers: props.sortable ? [
+        alongList
+      ] : void 0,
+      onDragEnd: drop,
+      children: props.sortable ? jsxRuntimeExports.jsx(SortableContext, {
+        items: props.sortable,
+        strategy: verticalListSortingStrategy,
+        children: props.children
+      }) : props.children
+    });
+  }
+  function makeGroupChannelRow(sc2, slotIndex, sourceChannels2) {
+    const [srcLo, srcHi] = effectiveSourceLimits(sc2);
+    const seed = planarRgbDisplayColor(sc2, sourceChannels2) ?? seedRgbForGroupChannelIndex(slotIndex);
+    return {
+      id: crypto.randomUUID(),
+      lowerLimit: srcLo,
+      upperLimit: srcHi,
+      color: sc2.color ?? seed,
+      channelId: sc2.id,
+      ...isMaskChannel(sc2) ? {
+        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
+      } : {}
+    };
+  }
+  const RGB_UNIT_CHIP_HEX = "cc00ff";
+  function buildState(args) {
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(args.images);
+    const filled = applyVisibilityTransition(sourceChannels2, args.groups, args.stack, args.rows, {
+      kind: "sync"
+    });
+    const activeGroup = args.activeGroupId ? args.groups.find((g2) => g2.id === args.activeGroupId) : void 0;
+    const capVis = {
+      channels: sourceChannels2,
+      activeGroup,
+      channelGroups: args.groups,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities
+    };
+    const painted = /* @__PURE__ */ new Set();
+    for (const im of args.images) {
+      for (const layer2 of paintedIntensityLayers(im.id, capVis)) {
+        painted.add(layer2.sc.id);
+      }
+    }
+    for (const sc2 of sourceChannels2) {
+      if (isMaskChannel(sc2) && isMaskSourceRendered({
+        sc: sc2,
+        channelGroups: args.groups,
+        stackVisibilities: filled.channelVisibilities,
+        groupRowVisibilities: filled.channelGroupRowVisibilities
+      })) {
+        painted.add(sc2.id);
+      }
+    }
+    return {
+      images: args.images,
+      groups: args.groups,
+      sourceChannels: sourceChannels2,
+      activeGroupId: args.activeGroupId,
+      activeGroup,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities,
+      paintedIds: painted,
+      imageLabels: uniqueImageDisplayLabels(args.images),
+      channelRendering: args.channelRendering
+    };
+  }
+  function useChannelState() {
+    const images = useDocumentStore((s2) => s2.images);
+    const groups2 = useDocumentStore((s2) => s2.channelGroups);
+    const activeGroupId = useAppStore((s2) => s2.activeChannelGroupId);
+    const stack2 = useAppStore((s2) => s2.channelVisibilities);
+    const rows2 = useAppStore((s2) => s2.channelGroupRowVisibilities);
+    const channelRendering = useAppStore((s2) => {
+      var _a2;
+      return ((_a2 = s2.channelRendering) == null ? void 0 : _a2.kind) === "color" ? s2.channelRendering : null;
+    });
+    return reactExports.useMemo(() => buildState({
+      images,
+      groups: groups2,
+      activeGroupId,
+      stack: stack2,
+      rows: rows2,
+      channelRendering
+    }), [
+      images,
+      groups2,
+      activeGroupId,
+      stack2,
+      rows2,
+      channelRendering
+    ]);
+  }
+  function getChannelState() {
+    var _a2;
+    const doc = useDocumentStore.getState();
+    const app = useAppStore.getState();
+    return buildState({
+      images: doc.images,
+      groups: doc.channelGroups,
+      activeGroupId: app.activeChannelGroupId,
+      stack: app.channelVisibilities,
+      rows: app.channelGroupRowVisibilities,
+      channelRendering: ((_a2 = app.channelRendering) == null ? void 0 : _a2.kind) === "color" ? app.channelRendering : null
+    });
+  }
+  function findChannel(state, sourceId) {
+    return findSourceChannel(state.sourceChannels, sourceId);
+  }
+  function channelsOfImage(state, imageId) {
+    return state.sourceChannels.filter((sc2) => sc2.imageId === imageId);
+  }
+  function isRgbImage(state, imageId) {
+    return isRgbDisplaySource(channelsOfImage(state, imageId).filter(isImageChannel));
+  }
+  function membershipsOf(state, sourceId) {
+    const out = [];
+    for (const group2 of state.groups) {
+      const row2 = group2.channels.find((gc2) => gc2.channelId === sourceId);
+      if (row2) out.push({
+        group: group2,
+        row: row2
+      });
+    }
+    return out;
+  }
+  function rowInGroup(group2, sourceId) {
+    return group2 == null ? void 0 : group2.channels.find((gc2) => gc2.channelId === sourceId);
+  }
+  function isRowVisible(state, rowId) {
+    return isGroupRowVisible(state.groupRowVisibilities, rowId);
+  }
+  function homeMembership(state, sourceId) {
+    const all2 = membershipsOf(state, sourceId);
+    return all2.find((m2) => isRowVisible(state, m2.row.id)) ?? all2.find((m2) => m2.group.id === state.activeGroupId) ?? all2[0] ?? null;
+  }
+  function isChannelShown(state, sourceId) {
+    return isShownViaRow(state, sourceId) || isShownOwnStyle(state, sourceId);
+  }
+  function isShownViaRow(state, sourceId) {
+    return membershipsOf(state, sourceId).some((m2) => isRowVisible(state, m2.row.id));
+  }
+  function isShownOwnStyle(state, sourceId) {
+    return membershipsOf(state, sourceId).length > 0 ? isOwnStyleShown(state.stackVisibilities, sourceId) : isStackVisible(state.stackVisibilities, sourceId);
+  }
+  function isDrawnOwnStyle(state, sourceId) {
+    return !isShownViaRow(state, sourceId) && isShownOwnStyle(state, sourceId);
+  }
+  function withoutOwnStyle(stack2, ids2) {
+    const out = {
+      ...stack2
+    };
+    for (const id2 of ids2) delete out[ownStyleKey(id2)];
+    return out;
+  }
+  function isChannelPainted(state, sourceId) {
+    return state.paintedIds.has(sourceId);
+  }
+  function displayHex(state, sourceId, row2) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2 || row2 && isAwaitingColor(row2)) return "";
+    return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
+  }
+  function shownHex(state, sourceId) {
+    var _a2;
+    return displayHex(state, sourceId, (_a2 = homeMembership(state, sourceId)) == null ? void 0 : _a2.row);
+  }
+  function editorChip(state, sourceId, groupId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return null;
+    const pick = groupId ? membershipsOf(state, sourceId).find((m2) => m2.group.id === groupId) : isShownViaRow(state, sourceId) ? homeMembership(state, sourceId) : null;
+    const visible = pick ? isRowVisible(state, pick.row.id) : isShownOwnStyle(state, sourceId);
+    return {
+      key: `editor:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
+      sourceId,
+      visible,
+      groupId: (pick == null ? void 0 : pick.group.id) ?? null,
+      groupRowId: pick == null ? void 0 : pick.row.id
+    };
+  }
+  function exceedsCap(state, imageId, next2) {
+    return vivIntensityCapExceeded(imageId, {
+      channels: state.sourceChannels,
+      activeGroup: state.activeGroup,
+      channelGroups: state.groups,
+      stackVisibilities: next2.stack,
+      groupRowVisibilities: next2.rows
+    });
+  }
+  function fitsCap(state, sourceIds, next2) {
+    const images = /* @__PURE__ */ new Set();
+    for (const id2 of sourceIds) {
+      const sc2 = findChannel(state, id2);
+      if (sc2 && isImageChannel(sc2)) images.add(sc2.imageId);
+    }
+    for (const imageId of images) {
+      if (exceedsCap(state, imageId, next2)) return false;
+    }
+    return true;
+  }
+  function commitVis(next2) {
+    const app = useAppStore.getState();
+    app.setChannelGroupRowVisibilities(next2.rows);
+    app.setChannelVisibilities(next2.stack);
+  }
+  function commitGroups(nextGroups) {
+    useDocumentStore.getState().setChannelGroups(nextGroups);
+    syncRowVisibilities(nextGroups);
+  }
+  function syncRowVisibilities(nextGroups) {
+    const app = useAppStore.getState();
+    app.setChannelGroupRowVisibilities(applyGroupRowVisibilities(nextGroups, app.channelGroupRowVisibilities, {
+      kind: "sync"
+    }, app.activeChannelGroupId));
+  }
+  function commitGroupsDroppingRows(before, nextGroups) {
+    const stillGrouped = new Set(nextGroups.flatMap((g2) => g2.channels.map((gc2) => gc2.channelId)));
+    const orphans = before.sourceChannels.filter((sc2) => !stillGrouped.has(sc2.id) && membershipsOf(before, sc2.id).length > 0);
+    const doc = useDocumentStore.getState();
+    let images = doc.images;
+    for (const sc2 of orphans) {
+      const home = homeMembership(before, sc2.id);
+      if (!sc2.color && home && isImageChannel(sc2)) {
+        images = patchSourceChannelOnImages(images, sc2.id, {
+          color: {
+            ...home.row.color
+          }
+        });
+      }
+    }
+    if (images !== doc.images) doc.setImagesAndChannelGroups(images, nextGroups);
+    else doc.setChannelGroups(nextGroups);
+    syncRowVisibilities(nextGroups);
+    if (orphans.length === 0) return;
+    const stack2 = {
+      ...useAppStore.getState().channelVisibilities
+    };
+    for (const sc2 of orphans) {
+      stack2[sc2.id] = isOwnStyleShown(before.stackVisibilities, sc2.id);
+      delete stack2[ownStyleKey(sc2.id)];
+    }
+    useAppStore.getState().setChannelVisibilities(stack2);
+  }
+  function adoptHomeStyle(state, rows2, recolor = /* @__PURE__ */ new Set()) {
+    for (const row2 of rows2) {
+      const home = homeMembership(state, row2.channelId);
+      if (!home || isDrawnOwnStyle(state, row2.channelId)) continue;
+      if (!recolor.has(row2.id)) row2.color = {
+        ...home.row.color
+      };
+      row2.lowerLimit = home.row.lowerLimit;
+      row2.upperLimit = home.row.upperLimit;
+      if (home.row.maskVisualization) {
+        row2.maskVisualization = home.row.maskVisualization;
+      }
+    }
+  }
+  function unitSourceIds(state, sourceId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return [];
+    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+      return channelsOfImage(state, sc2.imageId).filter(isImageChannel).map((c2) => c2.id);
+    }
+    return [
+      sc2.id
+    ];
+  }
+  function canShowChannel(state, sourceId) {
+    if (isChannelShown(state, sourceId)) return true;
+    const next2 = showChannelVis(state, sourceId);
+    return !next2 || fitsCap(state, unitSourceIds(state, sourceId), next2);
+  }
+  function showChannelVis(state, sourceId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return null;
+    const { stackVisibilities: stack2, groupRowVisibilities: rows2 } = state;
+    if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc2)) {
+      const next2 = {
+        ...stack2
+      };
+      for (const id2 of unitSourceIds(state, sourceId)) {
+        next2[ownStyleKey(id2)] = true;
+      }
+      return {
+        stack: next2,
+        rows: rows2
+      };
+    }
+    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+      const next2 = visibilitiesForRgbUnit({
+        rgbChannels: channelsOfImage(state, sc2.imageId),
+        channelGroups: state.groups,
+        groupRowVisibilities: rows2,
+        stackVisibilities: stack2,
+        visible: true
+      });
+      return {
+        stack: next2.channelVisibilities,
+        rows: next2.channelGroupRowVisibilities
+      };
+    }
+    const home = homeMembership(state, sourceId);
+    if (home) {
+      return {
+        stack: stack2,
+        rows: withGroupRowVisible(rows2, state.groups, home.row.id, true)
+      };
+    }
+    return {
+      stack: {
+        ...stack2,
+        [sourceId]: true
+      },
+      rows: rows2
+    };
+  }
+  function isGroupShown(state, group2) {
+    return group2.channels.some((gc2) => isRowVisible(state, gc2.id));
+  }
+  function groupShownVis(state, group2) {
+    const rows2 = {
+      ...state.groupRowVisibilities
+    };
+    for (const gc2 of group2.channels) rows2[gc2.id] = true;
+    return {
+      stack: withoutOwnStyle(state.stackVisibilities, group2.channels.map((gc2) => gc2.channelId)),
+      rows: rows2
+    };
+  }
+  function canShowGroup(state, group2) {
+    return isGroupShown(state, group2) || fitsCap(state, group2.channels.map((gc2) => gc2.channelId), groupShownVis(state, group2));
+  }
+  const channelActions = {
+    setChannelShown(sourceId, shown) {
+      const state = getChannelState();
+      const sc2 = findChannel(state, sourceId);
+      if (!sc2) return false;
+      if (shown) {
+        const next2 = showChannelVis(state, sourceId);
+        if (!next2 || !fitsCap(state, unitSourceIds(state, sourceId), next2)) {
+          return false;
+        }
+        commitVis(next2);
+        if (isImageChannel(sc2) && !isRgbImage(state, sc2.imageId)) {
+          void assignOwnStyleColor(sourceId);
+        }
+        return true;
+      }
+      const ids2 = unitSourceIds(state, sourceId);
+      if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+        const next2 = visibilitiesForRgbUnit({
+          rgbChannels: channelsOfImage(state, sc2.imageId),
+          channelGroups: state.groups,
+          groupRowVisibilities: state.groupRowVisibilities,
+          stackVisibilities: state.stackVisibilities,
+          visible: false
+        });
+        commitVis({
+          stack: withoutOwnStyle(next2.channelVisibilities, ids2),
+          rows: next2.channelGroupRowVisibilities
+        });
+        return true;
+      }
+      const rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const m2 of membershipsOf(state, sourceId)) rows2[m2.row.id] = false;
+      commitVis({
+        stack: {
+          ...withoutOwnStyle(state.stackVisibilities, ids2),
+          [sourceId]: false
+        },
+        rows: rows2
+      });
+      return true;
+    },
+    setRowShown(groupId, sourceId, shown) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return false;
+      const ids2 = unitSourceIds(state, sourceId);
+      let rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const id2 of ids2) {
+        const row2 = rowInGroup(group2, id2);
+        if (!row2) continue;
+        rows2 = shown ? withGroupRowVisible(rows2, state.groups, row2.id, true) : {
+          ...rows2,
+          [row2.id]: false
+        };
+      }
+      const next2 = {
+        stack: shown ? withoutOwnStyle(state.stackVisibilities, ids2) : state.stackVisibilities,
+        rows: rows2
+      };
+      if (shown && !fitsCap(state, ids2, next2)) return false;
+      commitVis(next2);
+      return true;
+    },
+    setGroupShown(groupId, shown) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return false;
+      if (shown) {
+        const next2 = groupShownVis(state, group2);
+        const ids2 = group2.channels.map((gc2) => gc2.channelId);
+        if (!fitsCap(state, ids2, next2)) return false;
+        commitVis(next2);
+        return true;
+      }
+      const rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const gc2 of group2.channels) rows2[gc2.id] = false;
+      commitVis({
+        stack: state.stackVisibilities,
+        rows: rows2
+      });
+      return true;
+    },
+    toggleRowShown(groupId, sourceId) {
+      const state = getChannelState();
+      const row2 = rowInGroup(state.groups.find((g2) => g2.id === groupId), sourceId);
+      if (!row2) return false;
+      const show = !isRowVisible(state, row2.id);
+      return channelActions.setRowShown(groupId, sourceId, show) && show;
+    },
+    toggleFromImage(sourceId) {
+      const state = getChannelState();
+      if (isChannelShown(state, sourceId)) {
+        channelActions.setChannelShown(sourceId, false);
+        return false;
+      }
+      const group2 = state.activeGroup;
+      return group2 && rowInGroup(group2, sourceId) ? channelActions.setRowShown(group2.id, sourceId, true) : channelActions.setChannelShown(sourceId, true);
+    },
+    renameChannel(sourceId, name2) {
+      const trimmed = name2.trim();
+      if (!trimmed) return;
+      const doc = useDocumentStore.getState();
+      doc.setImages(patchSourceChannelOnImages(doc.images, sourceId, {
+        name: trimmed
+      }));
+    },
+    showGroup(groupId) {
+      useAppStore.getState().showOnlyChannelGroup(groupId);
+    },
+    clearGroup() {
+      useAppStore.getState().clearActiveChannelGroup();
+    },
+    addToGroup(groupId, sourceId) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return;
+      const ids2 = unitSourceIds(state, sourceId).filter((id2) => !rowInGroup(group2, id2));
+      if (ids2.length === 0) return;
+      const wasShown = isChannelShown(state, sourceId);
+      const newRows = ids2.flatMap((id2, i2) => {
+        const sc2 = findChannel(state, id2);
+        return sc2 ? [
+          makeGroupChannelRow(sc2, group2.channels.length + i2, state.sourceChannels)
+        ] : [];
+      });
+      const nextGroup = {
+        ...group2,
+        channels: [
+          ...group2.channels,
+          ...newRows
+        ]
+      };
+      const recolorable = new Set(recolorableRows(nextGroup, state.sourceChannels).map((gc2) => gc2.id));
+      const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
+      const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
+      adoptHomeStyle(state, newRows, recolor);
+      if (optimize) {
+        for (const row2 of newRows) {
+          if (recolor.has(row2.id)) {
+            row2.color = {
+              ...AWAITING_COLOR
+            };
+            row2.awaitingColor = true;
+          }
+        }
+      }
+      awaitGroupRowFits(newRows);
+      const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
+      commitGroups(nextGroups);
+      const show = wasShown || state.activeGroupId === groupId;
+      const after = getChannelState();
+      let rows2 = {
+        ...after.groupRowVisibilities
+      };
+      for (const row2 of newRows) {
+        rows2 = show ? withGroupRowVisible(rows2, nextGroups, row2.id, true) : {
+          ...rows2,
+          [row2.id]: false
+        };
+      }
+      const next2 = {
+        stack: withoutOwnStyle(after.stackVisibilities, ids2),
+        rows: rows2
+      };
+      if (show && !fitsCap(after, ids2, next2)) {
+        for (const row2 of newRows) next2.rows[row2.id] = false;
+      }
+      commitVis(next2);
+      if (optimize) colorAwaitingRows(groupId);
+    },
+    removeFromGroup(groupId, sourceId) {
+      const state = getChannelState();
+      const ids2 = new Set(unitSourceIds(state, sourceId));
+      commitGroupsDroppingRows(state, state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        channels: g2.channels.filter((gc2) => !ids2.has(gc2.channelId))
+      } : g2));
+    },
+    createGroupFromView() {
+      const state = getChannelState();
+      const ids2 = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id) && !isShownViaRow(state, sc2.id)).map((sc2) => sc2.id);
+      const unique = [
+        ...new Set(ids2.flatMap((id2) => unitSourceIds(state, id2)))
+      ];
+      const rows2 = unique.flatMap((id2, i2) => {
+        const sc2 = findChannel(state, id2);
+        return sc2 ? [
+          makeGroupChannelRow(sc2, i2, state.sourceChannels)
+        ] : [];
+      });
+      adoptHomeStyle(state, rows2);
+      awaitGroupRowFits(rows2);
+      const group2 = {
+        id: crypto.randomUUID(),
+        name: `Group ${state.groups.length + 1}`,
+        channels: rows2
+      };
+      commitGroups([
+        ...state.groups,
+        group2
+      ]);
+      channelActions.showGroup(group2.id);
+      return group2.id;
+    },
+    renameGroup(groupId, name2) {
+      const trimmed = name2.trim();
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!trimmed || !group2 || group2.name === trimmed) return;
+      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        name: trimmed
+      } : g2));
+    },
+    deleteGroup(groupId) {
+      const state = getChannelState();
+      const next2 = state.groups.filter((g2) => g2.id !== groupId);
+      commitGroupsDroppingRows(state, next2);
+      if (state.activeGroupId === groupId) {
+        if (next2[0]) useAppStore.getState().showOnlyChannelGroup(next2[0].id);
+        else useAppStore.setState({
+          activeChannelGroupId: null
+        });
+      }
+    }
+  };
+  function toUnit(state, sc2) {
+    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
+      key: `rgb:${sc2.imageId}`,
+      id: sc2.id,
+      name: "H&E",
+      rgb: true,
+      imageId: sc2.imageId
+    } : {
+      key: sc2.id,
+      id: sc2.id,
+      name: sc2.name,
+      rgb: false,
+      imageId: sc2.imageId
+    };
+  }
+  const dedupe = (list2) => list2.filter((u2, i2) => list2.findIndex((v2) => v2.key === u2.key) === i2);
+  function imageUnits(state, imageId) {
+    return dedupe(channelsOfImage(state, imageId).map((sc2) => toUnit(state, sc2)));
+  }
+  function groupMembers(state, group2) {
+    return dedupe(group2.channels.flatMap((row2) => {
+      const sc2 = findChannel(state, row2.channelId);
+      return sc2 ? [
+        {
+          ...toUnit(state, sc2),
+          row: row2
+        }
+      ] : [];
+    }));
+  }
+  function groupsUsing(state, unit) {
+    return state.groups.filter((g2) => g2.channels.some((gc2) => gc2.channelId === unit.id));
+  }
+  function channelNameMatchesQuery(name2, query) {
+    const qRaw = query.trim().toLowerCase();
+    if (qRaw.length === 0) return true;
+    const nRaw = name2.toLowerCase();
+    if (nRaw.includes(qRaw)) return true;
+    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
+    if (q2.length === 0) return true;
+    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
+    if (n2.includes(q2)) return true;
+    let i2 = 0;
+    for (let k2 = 0; k2 < n2.length; k2++) {
+      if (n2[k2] === q2[i2]) {
+        i2 += 1;
+        if (i2 === q2.length) return true;
+      }
+    }
+    return false;
+  }
+  const SvgCheck = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+  }));
+  const SvgPencil = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+  }));
+  const host = "_host_15iwo_4";
+  const box = "_box_15iwo_5";
+  const clip = "_clip_15iwo_16";
+  const text$a = "_text_15iwo_23";
+  const trailing$1 = "_trailing_15iwo_3";
+  const pencil = "_pencil_15iwo_51";
+  const styles$w = {
+    host,
+    box,
+    clip,
+    text: text$a,
+    trailing: trailing$1,
+    pencil
+  };
+  const scrollNameStyles = styles$w;
+  function revealName(host2, text2) {
+    requestAnimationFrame(() => {
+      const box2 = text2 == null ? void 0 : text2.parentElement;
+      if (!text2 || !box2) return;
+      const cs = getComputedStyle(box2);
+      const room = box2.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight);
+      const shift = Math.max(0, Math.ceil(text2.scrollWidth - room));
+      host2.style.setProperty("--shift", `${shift}px`);
+      host2.style.setProperty("--slide", `${Math.max(300, shift * 30)}ms`);
+    });
+  }
+  function RenamePencil(props) {
+    return jsxRuntimeExports.jsx("button", {
+      type: "button",
+      className: `${minervaTheme.focusRing} ${styles$w.pencil}`,
+      title: props.title ?? "Rename",
+      "aria-label": `Rename ${props.name}`,
+      onClick: props.onClick,
+      children: jsxRuntimeExports.jsx(SvgPencil, {
+        "aria-hidden": true
+      })
+    });
+  }
+  function ScrollName(props) {
+    const textRef = reactExports.useRef(null);
+    const text2 = jsxRuntimeExports.jsx("span", {
+      ref: textRef,
+      className: styles$w.text,
+      children: props.name
+    });
+    return jsxRuntimeExports.jsxs("span", {
+      className: `${styles$w.host} ${styles$w.box} ${props.className ?? ""}`,
+      onPointerEnter: (e2) => revealName(e2.currentTarget, textRef.current),
+      onFocus: (e2) => revealName(e2.currentTarget, textRef.current),
       children: [
-        jsxRuntimeExports.jsx("h2", {
-          className: styles$w.sectionLabel,
-          children: jsxRuntimeExports.jsxs("button", {
-            type: "button",
-            className: cx(minervaTheme.focusRing, styles$w.bare, styles$w.fold),
-            "aria-expanded": !props.folded,
-            onClick: props.onToggle,
-            children: [
-              jsxRuntimeExports.jsx(ChevronIcon, {
-                direction: props.folded ? "right" : "down"
-              }),
-              props.label,
-              props.folded ? jsxRuntimeExports.jsx("span", {
-                className: styles$w.count,
-                children: props.count
-              }) : null
-            ]
-          })
+        props.children ? props.children(text2) : jsxRuntimeExports.jsx("span", {
+          className: styles$w.clip,
+          children: text2
         }),
-        props.children
+        props.onRename ? jsxRuntimeExports.jsx("span", {
+          className: styles$w.trailing,
+          children: jsxRuntimeExports.jsx(RenamePencil, {
+            name: props.name,
+            title: props.renameTitle,
+            onClick: props.onRename
+          })
+        }) : null
       ]
     });
   }
-  function UnitChip(props) {
+  const cell = "_cell_1rysa_4";
+  const on = "_on_1rysa_17";
+  const faded = "_faded_1rysa_23";
+  const outlined = "_outlined_1rysa_29";
+  const unassigned = "_unassigned_1rysa_34";
+  const neutral = "_neutral_1rysa_39";
+  const hint = "_hint_1rysa_44";
+  const button$1 = "_button_1rysa_50";
+  const scrolls = "_scrolls_1rysa_74";
+  const trailing = "_trailing_1rysa_78";
+  const marked = "_marked_1rysa_90";
+  const markText = "_markText_1rysa_102";
+  const mark$2 = "_mark_1rysa_90";
+  const styles$v = {
+    cell,
+    on,
+    faded,
+    outlined,
+    unassigned,
+    neutral,
+    hint,
+    button: button$1,
+    scrolls,
+    trailing,
+    marked,
+    markText,
+    mark: mark$2
+  };
+  const bare = "_bare_1ws3y_1";
+  const head$1 = "_head_1ws3y_20";
+  const sectionLabel$1 = "_sectionLabel_1ws3y_28";
+  const fold = "_fold_1ws3y_41";
+  const count$2 = "_count_1ws3y_52";
+  const groups = "_groups_1ws3y_59";
+  const list$4 = "_list_1ws3y_71";
+  const group$2 = "_group_1ws3y_59";
+  const active = "_active_1ws3y_94";
+  const over = "_over_1ws3y_103";
+  const addingBar = "_addingBar_1ws3y_109";
+  const addingText = "_addingText_1ws3y_129";
+  const addingFrame = "_addingFrame_1ws3y_139";
+  const addingDim = "_addingDim_1ws3y_145";
+  const disclose = "_disclose_1ws3y_153";
+  const nameBox = "_nameBox_1ws3y_164";
+  const name$3 = "_name_1ws3y_164";
+  const rename = "_rename_1ws3y_183";
+  const acts = "_acts_1ws3y_197";
+  const groupTrash = "_groupTrash_1ws3y_208";
+  const chLines = "_chLines_1ws3y_209";
+  const groupMore = "_groupMore_1ws3y_217";
+  const moreWrap = "_moreWrap_1ws3y_221";
+  const moreMenu = "_moreMenu_1ws3y_225";
+  const chLine = "_chLine_1ws3y_209";
+  const chLabel = "_chLabel_1ws3y_253";
+  const lineActs = "_lineActs_1ws3y_258";
+  const moreSlot = "_moreSlot_1ws3y_274";
+  const renameHost = "_renameHost_1ws3y_282";
+  const chipRename = "_chipRename_1ws3y_287";
+  const imageLines = "_imageLines_1ws3y_306";
+  const chImage = "_chImage_1ws3y_310";
+  const draggable = "_draggable_1ws3y_325";
+  const imageBody = "_imageBody_1ws3y_330";
+  const unused = "_unused_1ws3y_330";
+  const sepRule = "_sepRule_1ws3y_335";
+  const addChip = "_addChip_1ws3y_344";
+  const imagesHead = "_imagesHead_1ws3y_357";
+  const imageEyeCell = "_imageEyeCell_1ws3y_368";
+  const tiles = "_tiles_1ws3y_382";
+  const noMatch = "_noMatch_1ws3y_390";
+  const imageSearchCell = "_imageSearchCell_1ws3y_398";
+  const imageBodyInline = "_imageBodyInline_1ws3y_406";
+  const optPanel = "_optPanel_1ws3y_412";
+  const optHead = "_optHead_1ws3y_417";
+  const optHint = "_optHint_1ws3y_422";
+  const optRows = "_optRows_1ws3y_429";
+  const optRow = "_optRow_1ws3y_429";
+  const optLock = "_optLock_1ws3y_455";
+  const optFoot = "_optFoot_1ws3y_461";
+  const draggedChip = "_draggedChip_1ws3y_469";
+  const styles$u = {
+    bare,
+    head: head$1,
+    sectionLabel: sectionLabel$1,
+    fold,
+    count: count$2,
+    groups,
+    list: list$4,
+    group: group$2,
+    active,
+    over,
+    addingBar,
+    addingText,
+    addingFrame,
+    addingDim,
+    disclose,
+    nameBox,
+    name: name$3,
+    rename,
+    acts,
+    groupTrash,
+    chLines,
+    groupMore,
+    moreWrap,
+    moreMenu,
+    chLine,
+    chLabel,
+    lineActs,
+    moreSlot,
+    renameHost,
+    chipRename,
+    imageLines,
+    chImage,
+    draggable,
+    imageBody,
+    unused,
+    sepRule,
+    addChip,
+    imagesHead,
+    imageEyeCell,
+    tiles,
+    noMatch,
+    imageSearchCell,
+    imageBodyInline,
+    optPanel,
+    optHead,
+    optHint,
+    optRows,
+    optRow,
+    optLock,
+    optFoot,
+    draggedChip
+  };
+  function inkOnHex(hex) {
+    const n2 = Number.parseInt(hex.slice(0, 6), 16);
+    if (Number.isNaN(n2)) return "#000";
+    const r2 = n2 >> 16 & 255;
+    const g2 = n2 >> 8 & 255;
+    const b2 = n2 & 255;
+    return 0.2126 * r2 + 0.7152 * g2 + 0.0722 * b2 > 110 ? "#000" : "#fff";
+  }
+  function chipColorStyle(hex) {
+    return hex ? {
+      "--ch": `#${hex}`,
+      "--ch-ink": inkOnHex(hex)
+    } : void 0;
+  }
+  function ChannelChip(props) {
+    const { hex, tone, blocked, mark: mark2 } = props;
+    const added = mark2 === "added";
+    const rename2 = props.onRename;
     const [renaming, setRenaming] = reactExports.useState(false);
-    const drag = useChipDrag({
+    const pencil2 = Boolean(rename2) && !renaming;
+    const data2 = {
       sourceId: props.id,
       fromGroupId: props.fromGroupId,
       name: props.name,
-      hex: props.hex,
-      tone: props.tone
-    }, renaming);
+      hex,
+      tone
+    };
+    const drag = useDraggable({
+      id: reactExports.useId(),
+      data: data2,
+      disabled: renaming
+    });
+    const leaving = drag.isDragging && Boolean(props.fromGroupId) && !drag.over;
+    const textRef = reactExports.useRef(null);
+    const reveal = (e2) => revealName(e2.currentTarget, textRef.current);
     const refocus = reactExports.useRef(false);
     reactExports.useEffect(() => {
       var _a2, _b2;
@@ -102403,12 +101819,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       renaming,
       drag.node
     ]);
-    const rename2 = props.onRename;
     const [box2, setBox] = reactExports.useState(null);
     reactExports.useLayoutEffect(() => {
       const el2 = drag.node.current;
       if (!renaming || !el2) return setBox(null);
-      const scope2 = el2.closest(`.${styles$w.chLines}, .${styles$w.line}, .${styles$w.imageBody}`);
+      const scope2 = el2.closest(`.${styles$u.chLines}, .${styles$u.line}, .${styles$u.imageBody}`);
       const chip = el2.getBoundingClientRect();
       const line = (scope2 == null ? void 0 : scope2.getBoundingClientRect()) ?? chip;
       const width = Math.max(chip.width, Math.min(192, line.width));
@@ -102421,35 +101836,69 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       drag.node
     ]);
     return jsxRuntimeExports.jsxs("div", {
-      ref: drag.ref,
+      ref: drag.setNodeRef,
       ...drag.listeners,
-      "data-leaving": drag.leaving ? "" : void 0,
-      className: cx(props.className, !renaming && styles$w.draggable, rename2 && styles$w.renameHost),
+      "data-leaving": leaving ? "" : void 0,
+      className: cx(props.className, !renaming && styles$u.draggable, rename2 && styles$u.renameHost),
       children: [
-        jsxRuntimeExports.jsx(ChannelChip, {
-          name: props.name,
-          hex: props.hex,
-          tone: props.tone,
-          pressed: props.pressed,
-          ariaLabel: props.ariaLabel,
-          blocked: props.blocked,
-          mark: props.mark,
-          onClick: props.onClick,
-          onKeyDown: (e2) => {
-            if (e2.key === "F2" && rename2 && !renaming) {
-              e2.preventDefault();
-              setRenaming(true);
-            }
-          },
-          trailing: rename2 && !renaming ? jsxRuntimeExports.jsx(RenamePencil, {
-            name: props.name,
-            title: "Rename (F2)",
-            onClick: () => setRenaming(true)
-          }) : null
+        jsxRuntimeExports.jsxs("div", {
+          className: cx(styles$v.cell, styles$v[tone], pencil2 && cx(styles$v.scrolls, scrollNameStyles.host), mark2 && styles$v.marked),
+          style: chipColorStyle(hex),
+          onPointerEnter: pencil2 ? reveal : void 0,
+          onFocus: pencil2 ? reveal : void 0,
+          children: [
+            jsxRuntimeExports.jsx(CursorHint, {
+              enabled: blocked,
+              label: VIEWER_INTENSITY_LIMIT_HINT,
+              className: styles$v.hint,
+              children: jsxRuntimeExports.jsx("button", {
+                type: "button",
+                className: cx(minervaTheme.focusRing, styles$v.button),
+                "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
+                "aria-pressed": props.pressed,
+                "aria-disabled": blocked || added || void 0,
+                onKeyDown: (e2) => {
+                  if (e2.key === "F2" && rename2 && !renaming) {
+                    e2.preventDefault();
+                    setRenaming(true);
+                  }
+                },
+                onClick: () => {
+                  if (blocked || added) return;
+                  props.onClick();
+                },
+                children: pencil2 ? jsxRuntimeExports.jsx("span", {
+                  ref: textRef,
+                  className: scrollNameStyles.text,
+                  children: props.name
+                }) : mark2 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+                  children: [
+                    jsxRuntimeExports.jsx("span", {
+                      className: styles$v.markText,
+                      children: props.name
+                    }),
+                    jsxRuntimeExports.jsx("span", {
+                      className: styles$v.mark,
+                      "aria-hidden": "true",
+                      children: added ? jsxRuntimeExports.jsx(SvgCheck, {}) : jsxRuntimeExports.jsx(PlusIcon, {})
+                    })
+                  ]
+                }) : props.name
+              })
+            }),
+            pencil2 ? jsxRuntimeExports.jsx("span", {
+              className: cx(scrollNameStyles.trailing, styles$v.trailing),
+              children: jsxRuntimeExports.jsx(RenamePencil, {
+                name: props.name,
+                title: "Rename (F2)",
+                onClick: () => setRenaming(true)
+              })
+            }) : null
+          ]
         }),
         renaming && rename2 ? jsxRuntimeExports.jsx("input", {
           autoFocus: true,
-          className: styles$w.chipRename,
+          className: styles$u.chipRename,
           style: box2 ?? void 0,
           defaultValue: props.name,
           "aria-label": `Rename ${props.name}`,
@@ -102472,19 +101921,371 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function InlineEditor(props) {
-    return jsxRuntimeExports.jsx("div", {
-      className: props.className,
-      children: jsxRuntimeExports.jsx(ChannelEditor, {
-        chip: props.chip,
-        look: "compact",
-        actions: props.actions,
-        label: props.label,
-        onGroupColorPicked: lockRow
-      }, props.chip.key)
+  function ChipFace(props) {
+    return jsxRuntimeExports.jsx("span", {
+      className: cx(styles$v.cell, styles$v[props.tone]),
+      style: chipColorStyle(props.hex),
+      children: jsxRuntimeExports.jsx("span", {
+        className: styles$v.button,
+        children: props.name
+      })
     });
   }
-  function EditorActions(props) {
+  const search$3 = "_search_jypkg_2";
+  const styles$t = {
+    search: search$3
+  };
+  function ChannelSearch(props) {
+    return jsxRuntimeExports.jsx("input", {
+      ref: props.inputRef,
+      type: "search",
+      className: cx(minervaTheme.input, styles$t.search),
+      placeholder: "Search channels",
+      "aria-label": props.label,
+      value: props.value,
+      onChange: (e2) => props.onChange(e2.target.value),
+      onKeyDown: (e2) => {
+        var _a2;
+        if (e2.key === "Escape") {
+          e2.preventDefault();
+          if (props.value) props.onChange("");
+          else (_a2 = props.onEscapeEmpty) == null ? void 0 : _a2.call(props);
+        }
+      }
+    });
+  }
+  const clamp = "_clamp_12u14_5";
+  const open = "_open_12u14_14";
+  const more = "_more_12u14_29";
+  const less$2 = "_less_12u14_30";
+  const styles$s = {
+    clamp,
+    open,
+    more,
+    less: less$2
+  };
+  const MORE_W = 30;
+  function ClampedChips(props) {
+    const { rows: rows2, open: open2, sig } = props;
+    const ref = reactExports.useRef(null);
+    const [fit, setFit] = reactExports.useState(null);
+    const focusNext = reactExports.useRef(null);
+    const firstHidden = reactExports.useRef(0);
+    const keepSpot = !open2 || Boolean(props.onClose);
+    reactExports.useLayoutEffect(() => {
+      const el2 = ref.current;
+      if (!el2) return;
+      const measure = () => {
+        const list2 = [
+          ...el2.querySelectorAll(":scope > div:not([data-aux])")
+        ];
+        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
+        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
+        const clamped = !open2;
+        for (const c2 of list2) {
+          c2.style.marginRight = "";
+          c2.style.gridColumnStart = "";
+        }
+        let n2 = list2.length;
+        const tops = [
+          ...new Set(list2.map((c2) => c2.offsetTop))
+        ].sort((a2, b2) => a2 - b2);
+        if (tops.length > rows2) {
+          const lastTop = tops[rows2 - 1];
+          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
+          const room = el2.clientWidth - MORE_W;
+          while (n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > room)) {
+            n2--;
+          }
+        }
+        for (const [i2, c2] of list2.entries()) {
+          c2.style.visibility = clamped && i2 >= n2 ? "hidden" : "";
+        }
+        const hidden = list2.slice(n2).filter((c2) => !isSep(c2)).length;
+        firstHidden.current = n2;
+        const last2 = list2[n2 - 1];
+        if (last2 && hidden && keepSpot) {
+          if (getComputedStyle(el2).display === "grid") {
+            list2[n2].style.gridColumnStart = "1";
+          } else {
+            last2.style.marginRight = `${MORE_W}px`;
+          }
+        }
+        const left = last2 ? end(last2) + 4 : 0;
+        const top2 = last2 ? last2.offsetTop : 0;
+        setFit((f2) => !hidden || !keepSpot ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
+          hidden,
+          left,
+          top: top2
+        });
+      };
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(el2);
+      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
+      return () => ro.disconnect();
+    }, [
+      open2,
+      sig,
+      rows2,
+      keepSpot
+    ]);
+    reactExports.useEffect(() => {
+      var _a2;
+      const el2 = ref.current;
+      const target = focusNext.current;
+      if (!el2 || target === null) return;
+      const to = target === "more" ? el2.querySelector(`.${styles$s.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
+      if (!to) return;
+      focusNext.current = null;
+      to.focus();
+    });
+    return jsxRuntimeExports.jsxs("div", {
+      ref,
+      className: cx(styles$s.clamp, open2 && styles$s.open, props.className),
+      style: {
+        "--rows": rows2
+      },
+      children: [
+        props.children,
+        fit && open2 ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$s.less),
+          style: {
+            left: fit.left,
+            top: fit.top
+          },
+          title: "Show fewer",
+          "aria-label": "Show fewer",
+          onClick: () => {
+            var _a2;
+            focusNext.current = "more";
+            (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
+          },
+          children: jsxRuntimeExports.jsx(ChevronIcon, {
+            direction: "up"
+          })
+        }) : fit ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, styles$s.more),
+          style: {
+            left: fit.left,
+            top: fit.top
+          },
+          title: "Show all",
+          onClick: () => {
+            focusNext.current = firstHidden.current;
+            props.onOpen();
+          },
+          children: `+${fit.hidden}`
+        }) : null
+      ]
+    });
+  }
+  const SvgMore = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 14 14",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 3,
+    cy: 7,
+    r: 1.1
+  }), reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 7,
+    cy: 7,
+    r: 1.1
+  }), reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 11,
+    cy: 7,
+    r: 1.1
+  }));
+  function useClickOutside(armed, onDismiss, refs) {
+    const onDismissRef = reactExports.useRef(onDismiss);
+    onDismissRef.current = onDismiss;
+    const refsRef = reactExports.useRef(refs);
+    refsRef.current = refs;
+    reactExports.useEffect(() => {
+      if (!armed) return;
+      const onDoc = (e2) => {
+        const target = e2.target;
+        if (!(target instanceof Node)) return;
+        for (const ref of refsRef.current) {
+          const node2 = ref.current;
+          if (!node2 || node2.contains(target)) return;
+        }
+        onDismissRef.current();
+      };
+      document.addEventListener("mousedown", onDoc);
+      return () => document.removeEventListener("mousedown", onDoc);
+    }, [
+      armed
+    ]);
+  }
+  const VIEWPORT_MARGIN = 8;
+  function anchoredMenuPosition(anchor, menu2, opts = {}) {
+    const { gap: gap2 = 4, align = "start" } = opts;
+    const maxTop = window.innerHeight - VIEWPORT_MARGIN - menu2.height;
+    const below = anchor.bottom + gap2;
+    const above = anchor.top - gap2 - menu2.height;
+    let top2 = below;
+    if (below > maxTop) {
+      top2 = above >= VIEWPORT_MARGIN ? above : maxTop;
+    }
+    const left = align === "end" ? anchor.right - menu2.width : anchor.left;
+    const maxLeft = window.innerWidth - VIEWPORT_MARGIN - menu2.width;
+    return {
+      top: Math.max(VIEWPORT_MARGIN, top2),
+      left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
+    };
+  }
+  function AnchoredPopover({ anchor, onClose, role, style: style2, onKeyDown, ...rest2 }) {
+    const ref = reactExports.useRef(null);
+    const [at, setAt] = reactExports.useState(null);
+    const placed = at !== null;
+    reactExports.useLayoutEffect(() => {
+      const a2 = anchor.current;
+      const pop = ref.current;
+      if (!a2 || !pop) return;
+      setAt(anchoredMenuPosition(a2.getBoundingClientRect(), pop.getBoundingClientRect(), {
+        align: "end"
+      }));
+    }, [
+      anchor
+    ]);
+    reactExports.useEffect(() => {
+      var _a2, _b2;
+      if (!placed) return;
+      (_b2 = (_a2 = ref.current) == null ? void 0 : _a2.querySelector("button:not(:disabled), input:not(:disabled)")) == null ? void 0 : _b2.focus();
+    }, [
+      placed
+    ]);
+    useClickOutside(true, onClose, [
+      anchor,
+      ref
+    ]);
+    const closeRef = reactExports.useRef(onClose);
+    closeRef.current = onClose;
+    reactExports.useEffect(() => {
+      const onScroll = (e2) => {
+        var _a2;
+        if (e2.target instanceof Node && ((_a2 = ref.current) == null ? void 0 : _a2.contains(e2.target))) return;
+        closeRef.current();
+      };
+      const onResize = () => closeRef.current();
+      addEventListener("scroll", onScroll, true);
+      addEventListener("resize", onResize);
+      return () => {
+        removeEventListener("scroll", onScroll, true);
+        removeEventListener("resize", onResize);
+      };
+    }, []);
+    return reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
+      ref,
+      role,
+      ...rest2,
+      style: {
+        ...style2,
+        ...at ?? {
+          top: 0,
+          left: 0,
+          visibility: "hidden"
+        }
+      },
+      onKeyDown: (e2) => {
+        var _a2, _b2;
+        onKeyDown == null ? void 0 : onKeyDown(e2);
+        if (e2.key !== "Escape" || e2.defaultPrevented) return;
+        e2.preventDefault();
+        e2.stopPropagation();
+        onClose();
+        (_b2 = (_a2 = anchor.current) == null ? void 0 : _a2.querySelector("button")) == null ? void 0 : _b2.focus();
+      }
+    }), document.body);
+  }
+  function MoreMenu(props) {
+    var _a2;
+    const [view, setView] = reactExports.useState(null);
+    const anchor = reactExports.useRef(null);
+    const panel2 = view && view !== "menu" ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
+    const open2 = view === "menu" || panel2 !== void 0;
+    const close = (refocus = false) => {
+      var _a3, _b2;
+      setView(null);
+      if (refocus) (_b2 = (_a3 = anchor.current) == null ? void 0 : _a3.querySelector("button")) == null ? void 0 : _b2.focus();
+    };
+    const surface2 = {
+      anchor,
+      onClose: () => close(),
+      className: minervaTheme.menuFixed
+    };
+    const onArrow = (e2) => {
+      var _a3;
+      if (e2.key !== "ArrowDown" && e2.key !== "ArrowUp") return;
+      e2.preventDefault();
+      const items = [
+        ...e2.currentTarget.querySelectorAll("button:not(:disabled)")
+      ];
+      const i2 = items.indexOf(document.activeElement);
+      const step = e2.key === "ArrowDown" ? 1 : -1;
+      (_a3 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _a3.focus();
+    };
+    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsx("span", {
+          ref: anchor,
+          className: styles$u.moreWrap,
+          children: jsxRuntimeExports.jsx(PanelIconButton, {
+            variant: "row",
+            title: "More",
+            "aria-label": `More for ${props.name}`,
+            "aria-haspopup": panel2 ? "dialog" : "menu",
+            "aria-expanded": open2,
+            onClick: () => open2 ? close() : setView("menu"),
+            children: jsxRuntimeExports.jsx(SvgMore, {
+              "aria-hidden": true
+            })
+          })
+        }),
+        panel2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "dialog",
+          "aria-label": panel2.label,
+          ...surface2,
+          children: panel2.render(() => close(true))
+        }, panel2.label) : view === "menu" ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "menu",
+          "aria-label": `${props.name} actions`,
+          ...surface2,
+          className: cx(surface2.className, styles$u.moreMenu),
+          onKeyDown: onArrow,
+          children: props.items.map((item2) => jsxRuntimeExports.jsx("button", {
+            type: "button",
+            role: "menuitem",
+            className: minervaTheme.menuItem,
+            disabled: item2.disabled,
+            title: item2.title,
+            onClick: () => {
+              var _a3;
+              if (item2.panel) {
+                setView({
+                  panelOf: item2.label
+                });
+                return;
+              }
+              close();
+              (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
+            },
+            children: item2.label
+          }, item2.label))
+        }, "menu") : null
+      ]
+    });
+  }
+  function ChannelMenu(props) {
     const { chip, state } = props;
     const nav = useAuthorChannelNav();
     const sc2 = findChannel(state, chip.sourceId);
@@ -102505,43 +102306,104 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const toneOf = (hex, drawn) => !hex ? "unassigned" : drawn ? "on" : "outlined";
-  function Groups(props) {
-    const { state, folded, onFold } = props;
-    const [renaming, setRenaming] = reactExports.useState(null);
-    const board = {
-      ...props,
-      renaming,
-      setRenaming
-    };
-    return jsxRuntimeExports.jsxs("section", {
-      className: styles$w.groups,
-      "aria-label": "Channel groups",
+  const SvgLock = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+  }));
+  const SvgLockOpen = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
+  }));
+  function OptimizePanel(props) {
+    const { group: group2, state } = props;
+    const optimizing = useColorTools().optimizing.has(group2.id);
+    const locked = lockedRows(group2);
+    const rows2 = recolorableRows(group2, state.sourceChannels);
+    const optimizable = canOptimize(group2, state.sourceChannels);
+    const free = rows2.filter((gc2) => !locked.has(gc2.id)).length;
+    return jsxRuntimeExports.jsxs("div", {
+      className: styles$u.optPanel,
       children: [
-        jsxRuntimeExports.jsx(SectionHead, {
-          label: "Channel groups",
-          folded,
-          count: state.groups.length,
-          onToggle: () => onFold(!folded),
-          children: jsxRuntimeExports.jsx(PanelIconButton, {
-            variant: "row",
-            title: "New group from view",
-            "aria-label": "New group",
-            onClick: () => {
-              onFold(false);
-              setRenaming(channelActions.createGroupFromView());
-            },
-            children: jsxRuntimeExports.jsx(PlusIcon, {})
+        jsxRuntimeExports.jsx("div", {
+          className: styles$u.optHead,
+          children: "Optimize colors"
+        }),
+        jsxRuntimeExports.jsx("p", {
+          className: styles$u.optHint,
+          children: "Locked colors stay."
+        }),
+        jsxRuntimeExports.jsx("ul", {
+          className: styles$u.optRows,
+          children: rows2.map((gc2) => {
+            var _a2;
+            const isLocked = locked.has(gc2.id);
+            const hex = displayHex(state, gc2.channelId, gc2);
+            return jsxRuntimeExports.jsx("li", {
+              children: jsxRuntimeExports.jsxs("button", {
+                type: "button",
+                className: cx(minervaTheme.menuItem, styles$u.optRow),
+                "aria-pressed": isLocked,
+                title: isLocked ? "Unlock color" : "Lock color",
+                onClick: () => toggleLock(group2.id, gc2.id),
+                children: [
+                  jsxRuntimeExports.jsx(ChipFace, {
+                    name: ((_a2 = findChannel(state, gc2.channelId)) == null ? void 0 : _a2.name) ?? "",
+                    hex,
+                    tone: hex ? "on" : "unassigned"
+                  }),
+                  isLocked ? jsxRuntimeExports.jsx(SvgLock, {
+                    "aria-hidden": true,
+                    className: styles$u.optLock
+                  }) : jsxRuntimeExports.jsx(SvgLockOpen, {
+                    "aria-hidden": true,
+                    className: styles$u.optLock
+                  }),
+                  isLocked ? "Locked" : null
+                ]
+              })
+            }, gc2.id);
           })
         }),
-        folded ? null : jsxRuntimeExports.jsx("ul", {
-          className: cx(styles$w.list, panel$2.thinScrollbar),
-          children: state.groups.map((group2) => jsxRuntimeExports.jsx(Group, {
-            ...board,
-            group: group2
-          }, group2.id))
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$u.optFoot,
+          children: [
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              onClick: props.onDone,
+              children: "Done"
+            }),
+            jsxRuntimeExports.jsx(PanelActionButton, {
+              active: true,
+              disabled: !optimizable || free === 0 || optimizing,
+              "aria-busy": optimizing || void 0,
+              title: !optimizable ? OPTIMIZE_NEEDS : free === 0 ? "Every color is locked" : void 0,
+              onClick: () => void optimizeGroupColors(group2.id),
+              children: optimizing ? "Optimizing\u2026" : "Optimize"
+            })
+          ]
         })
       ]
+    });
+  }
+  const toneOf = (hex, drawn) => !hex ? "unassigned" : drawn ? "on" : "outlined";
+  function Groups(props) {
+    return jsxRuntimeExports.jsx("ul", {
+      className: cx(styles$u.list, panel$1.thinScrollbar),
+      children: props.state.groups.map((group2) => jsxRuntimeExports.jsx(Group, {
+        ...props,
+        group: group2
+      }, group2.id))
     });
   }
   function Group(props) {
@@ -102589,7 +102451,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const chip = (m2) => {
       const visible = isRowVisible(state, m2.row.id);
       const hex = m2.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, m2.id, m2.row);
-      return jsxRuntimeExports.jsx(UnitChip, {
+      return jsxRuntimeExports.jsx(ChannelChip, {
         id: m2.id,
         fromGroupId: group2.id,
         name: m2.name,
@@ -102607,10 +102469,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }, m2.key);
     };
     const lineActs2 = (m2, more2) => jsxRuntimeExports.jsxs("span", {
-      className: styles$w.lineActs,
+      className: styles$u.lineActs,
       children: [
         jsxRuntimeExports.jsx("span", {
-          className: styles$w.moreSlot,
+          className: styles$u.moreSlot,
           children: more2
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
@@ -102628,33 +102490,33 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const editing = m2.rgb ? null : editorChip(state, m2.id, group2.id);
       if (!editing) {
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$w.chLine,
+          className: styles$u.chLine,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: styles$w.chLabel,
+              className: styles$u.chLabel,
               children: chip(m2)
             }),
             lineActs2(m2, null)
           ]
         }, m2.key);
       }
-      return jsxRuntimeExports.jsx(InlineEditor, {
+      return jsxRuntimeExports.jsx(ChannelEditor, {
         chip: editing,
-        className: styles$w.chLine,
+        className: styles$u.chLine,
         label: chip(m2),
-        actions: lineActs2(m2, jsxRuntimeExports.jsx(EditorActions, {
+        actions: lineActs2(m2, jsxRuntimeExports.jsx(ChannelMenu, {
           chip: editing,
           state
         }))
-      }, m2.key);
+      }, `${m2.key}:${editing.key}`);
     };
     return jsxRuntimeExports.jsxs("li", {
       ref: drop.setNodeRef,
-      className: cx(styles$w.group, open2 && styles$w.active, drop.isOver && styles$w.over, props.adding && (adding ? styles$w.addingFrame : styles$w.addingDim)),
+      className: cx(styles$u.group, open2 && styles$u.active, drop.isOver && styles$u.over, props.adding && (adding ? styles$u.addingFrame : styles$u.addingDim)),
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: cx(minervaTheme.focusRing, styles$w.bare, styles$w.disclose),
+          className: cx(minervaTheme.focusRing, styles$u.bare, styles$u.disclose),
           title: open2 ? "Collapse" : "Expand",
           "aria-label": `${open2 ? "Collapse" : "Expand"} ${group2.name}`,
           "aria-expanded": open2,
@@ -102665,7 +102527,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         props.renaming === group2.id ? jsxRuntimeExports.jsx("input", {
           autoFocus: true,
-          className: styles$w.rename,
+          className: styles$u.rename,
           defaultValue: group2.name,
           "aria-label": "Group name",
           onFocus: (e2) => e2.currentTarget.select(),
@@ -102684,12 +102546,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }) : jsxRuntimeExports.jsx(ScrollName, {
           name: group2.name,
-          className: styles$w.nameBox,
+          className: styles$u.nameBox,
           renameTitle: "Rename (F2)",
           onRename: () => props.setRenaming(group2.id),
           children: (text2) => jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: cx(minervaTheme.focusRing, styles$w.bare, styles$w.name),
+            className: cx(minervaTheme.focusRing, styles$u.bare, styles$u.name),
             onClick: open2 ? collapse : expand,
             onKeyDown: (e2) => {
               if (e2.key === "F2") {
@@ -102702,7 +102564,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         open2 ? null : jsxRuntimeExports.jsx(ClampedChips, {
           rows: 1,
-          className: styles$w.line,
+          className: styles$u.line,
           open: wrapped,
           onOpen: () => setWrapped(true),
           onClose: () => setWrapped(false),
@@ -102710,7 +102572,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           children: byImage.flatMap(({ id: id2, ms }, i2) => [
             i2 > 0 ? jsxRuntimeExports.jsx("div", {
               "data-sep": "",
-              className: styles$w.sepRule,
+              className: styles$u.sepRule,
               title: state.imageLabels.get(id2),
               "aria-hidden": true
             }, `sep:${id2}`) : null,
@@ -102718,7 +102580,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ])
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$w.acts,
+          className: styles$u.acts,
           children: [
             jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
               visible: shown,
@@ -102729,10 +102591,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               onClick: () => channelActions.setGroupShown(group2.id, !shown)
             }),
             jsxRuntimeExports.jsxs("span", {
-              className: styles$w.lineActs,
+              className: styles$u.lineActs,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: cx(styles$w.moreSlot, styles$w.groupMore),
+                  className: cx(styles$u.moreSlot, styles$u.groupMore),
                   children: jsxRuntimeExports.jsx(MoreMenu, {
                     name: group2.name,
                     items: [
@@ -102754,7 +102616,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 jsxRuntimeExports.jsx(PanelIconButton, {
                   variant: "row",
-                  className: styles$w.groupTrash,
+                  className: styles$u.groupTrash,
                   title: "Delete group",
                   "aria-label": `Delete ${group2.name}`,
                   onClick: () => channelActions.deleteGroup(group2.id),
@@ -102767,20 +102629,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ]
         }),
         open2 ? jsxRuntimeExports.jsxs("div", {
-          className: styles$w.chLines,
+          className: styles$u.chLines,
           children: [
             byImage.flatMap(({ id: id2, ms }) => [
               byImage.length > 1 ? jsxRuntimeExports.jsx("div", {
-                className: styles$w.chImage,
+                className: styles$u.chImage,
                 children: state.imageLabels.get(id2)
               }, `sep:${id2}`) : null,
               ...ms.map(channelLine)
             ]),
             adding ? null : jsxRuntimeExports.jsx("div", {
-              className: styles$w.chLine,
+              className: styles$u.chLine,
               children: jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: cx(minervaTheme.focusRing, styles$w.bare, styles$w.addChip),
+                className: cx(minervaTheme.focusRing, styles$u.bare, styles$u.addChip),
                 title: "Add channels",
                 "aria-label": `Add channels to ${group2.name}`,
                 onClick: () => props.setAdding(group2.id),
@@ -102835,12 +102697,40 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
+  function SectionHead(props) {
+    return jsxRuntimeExports.jsxs("div", {
+      className: cx(styles$u.head, props.className),
+      children: [
+        jsxRuntimeExports.jsx("h2", {
+          className: styles$u.sectionLabel,
+          children: jsxRuntimeExports.jsxs("button", {
+            type: "button",
+            className: cx(minervaTheme.focusRing, styles$u.bare, styles$u.fold),
+            "aria-expanded": !props.folded,
+            onClick: props.onToggle,
+            children: [
+              jsxRuntimeExports.jsx(ChevronIcon, {
+                direction: props.folded ? "right" : "down"
+              }),
+              props.label,
+              props.folded ? jsxRuntimeExports.jsx("span", {
+                className: styles$u.count,
+                children: props.count
+              }) : null
+            ]
+          })
+        }),
+        props.children
+      ]
+    });
+  }
   function isImageDrawn(state, units) {
     return units.some((u2) => isChannelPainted(state, u2.id));
   }
   function ImagesTab(props) {
     const state = useChannelState();
     const [groupsFolded, setGroupsFolded] = reactExports.useState(false);
+    const [renaming, setRenaming] = reactExports.useState(null);
     const [imagesFolded, setImagesFolded] = reactExports.useState(false);
     const [open2, setOpen] = reactExports.useState(/* @__PURE__ */ new Set());
     const [queries, setQueries] = reactExports.useState(/* @__PURE__ */ new Map());
@@ -102893,16 +102783,38 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         body: !imagesFolded
       },
       picking: Boolean(addingGroup),
-      bodyClassName: addingGroup ? styles$w.addingFrame : void 0,
-      dockAfter: showGroups ? jsxRuntimeExports.jsx(Groups, {
-        ...shared,
-        folded: groupsFolded,
-        onFold: setGroupsFolded
+      bodyClassName: addingGroup ? styles$u.addingFrame : void 0,
+      dockAfter: showGroups ? jsxRuntimeExports.jsxs("section", {
+        className: styles$u.groups,
+        "aria-label": "Channel groups",
+        children: [
+          jsxRuntimeExports.jsx(SectionHead, {
+            label: "Channel groups",
+            folded: groupsFolded,
+            count: state.groups.length,
+            onToggle: () => setGroupsFolded(!groupsFolded),
+            children: jsxRuntimeExports.jsx(PanelIconButton, {
+              variant: "row",
+              title: "New group from view",
+              "aria-label": "New group",
+              onClick: () => {
+                setGroupsFolded(false);
+                setRenaming(channelActions.createGroupFromView());
+              },
+              children: jsxRuntimeExports.jsx(PlusIcon, {})
+            })
+          }),
+          groupsFolded ? null : jsxRuntimeExports.jsx(Groups, {
+            ...shared,
+            renaming,
+            setRenaming
+          })
+        ]
       }) : null,
       bodyBefore: (addImage) => state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
         children: [
           jsxRuntimeExports.jsx(SectionHead, {
-            className: styles$w.imagesHead,
+            className: styles$u.imagesHead,
             label: "Images",
             folded: imagesFolded,
             count: state.images.length,
@@ -102917,10 +102829,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             })
           }),
           addingGroup ? jsxRuntimeExports.jsxs("div", {
-            className: styles$w.addingBar,
+            className: styles$u.addingBar,
             children: [
               jsxRuntimeExports.jsxs("output", {
-                className: styles$w.addingText,
+                className: styles$u.addingText,
                 children: [
                   "Adding to ",
                   jsxRuntimeExports.jsx("b", {
@@ -102941,7 +102853,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             unitsOf(image2).length > 1 ? jsxRuntimeExports.jsx("span", {
-              className: styles$w.imageSearchCell,
+              className: styles$u.imageSearchCell,
               children: jsxRuntimeExports.jsx(ChannelSearch, {
                 inputRef: image2.id === ((_a2 = state.images[0]) == null ? void 0 : _a2.id) ? firstSearch : void 0,
                 label: `Search ${label2(image2)} channels`,
@@ -102951,7 +102863,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             }) : null,
             jsxRuntimeExports.jsx("span", {
-              className: styles$w.imageEyeCell,
+              className: styles$u.imageEyeCell,
               children: addingGroup ? null : jsxRuntimeExports.jsx(ImageEye, {
                 image: image2,
                 label: label2(image2),
@@ -102978,9 +102890,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         query: queries.get(image2.id) ?? ""
       })
     });
-    return jsxRuntimeExports.jsx(ChipDragDrop, {
-      children: tab2
+    return jsxRuntimeExports.jsxs(DragDrop, {
+      onDrop: dropChip,
+      children: [
+        tab2,
+        jsxRuntimeExports.jsx(DraggedChip, {})
+      ]
     });
+  }
+  function dropChip(dragged, groupId) {
+    const { sourceId, fromGroupId } = dragged.data.current;
+    if (groupId === null) {
+      if (fromGroupId) channelActions.removeFromGroup(fromGroupId, sourceId);
+    } else if (groupId !== fromGroupId) {
+      channelActions.addToGroup(groupId, sourceId);
+    }
+  }
+  function DraggedChip() {
+    const { active: active2, over: over2 } = useDndContext();
+    const chip = active2 == null ? void 0 : active2.data.current;
+    return reactDomExports.createPortal(jsxRuntimeExports.jsx(DragOverlay, {
+      dropAnimation: null,
+      children: chip ? jsxRuntimeExports.jsx("div", {
+        className: styles$u.draggedChip,
+        "data-leaving": chip.fromGroupId && !over2 ? "" : void 0,
+        children: jsxRuntimeExports.jsx(ChipFace, {
+          name: chip.name,
+          hex: chip.hex,
+          tone: chip.tone
+        })
+      }) : null
+    }), document.body);
   }
   function imageLooks(state, units) {
     const target = state.activeGroup;
@@ -103049,7 +102989,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       setShownNow(null);
     });
-    const chip = (u2, className2) => jsxRuntimeExports.jsx(UnitChip, {
+    const chip = (u2, className2) => jsxRuntimeExports.jsx(ChannelChip, {
       id: u2.id,
       className: className2,
       name: u2.name,
@@ -103072,30 +103012,30 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onOpen: props.onOpen,
           onClose: q2 || addTo ? void 0 : props.onClose,
           sig: looks.map((u2) => u2.key).join(),
-          className: cx(styles$w.imageBody, inline ? styles$w.imageBodyInline : styles$w.tiles),
+          className: cx(styles$u.imageBody, inline ? styles$u.imageBodyInline : styles$u.tiles),
           children: [
             q2 && looks.length === 0 ? jsxRuntimeExports.jsx("div", {
               "data-aux": "",
-              className: styles$w.noMatch,
+              className: styles$u.noMatch,
               children: "No matches."
             }) : null,
-            looks.map((u2) => chip(u2, cx(u2.unused && styles$w.unused)))
+            looks.map((u2) => chip(u2, cx(u2.unused && styles$u.unused)))
           ]
         }),
         own2.length > 0 ? jsxRuntimeExports.jsx("div", {
           ref: linesRef,
-          className: cx(styles$w.chLines, styles$w.imageLines),
+          className: cx(styles$u.chLines, styles$u.imageLines),
           children: own2.map((u2) => {
             const editing = editorChip(state, u2.id);
-            return editing ? jsxRuntimeExports.jsx(InlineEditor, {
+            return editing ? jsxRuntimeExports.jsx(ChannelEditor, {
               chip: editing,
-              className: styles$w.chLine,
+              className: styles$u.chLine,
               label: chip(u2),
-              actions: jsxRuntimeExports.jsx(EditorActions, {
+              actions: jsxRuntimeExports.jsx(ChannelMenu, {
                 chip: editing,
                 state
               })
-            }, u2.key) : null;
+            }, `${u2.key}:${editing.key}`) : null;
           })
         }) : null
       ]
@@ -175916,9 +175856,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       type: "button",
       "aria-pressed": selected,
       className: [
-        selected ? styles$t.typeChipActive : null,
-        suggested ? styles$t.typeChipSuggested : null,
-        muted ? styles$t.typeChipMuted : null
+        selected ? styles$z.typeChipActive : null,
+        suggested ? styles$z.typeChipSuggested : null,
+        muted ? styles$z.typeChipMuted : null
       ].filter(Boolean).join(" "),
       onClick,
       children: label2
@@ -176009,7 +175949,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const [addAt, setAddAt] = reactExports.useState(null);
     const toggleAdd = (el2) => {
       setPointTarget(null);
-      setAddAt(addAt ? null : besidePanel(el2, el2.closest(`.${panel$2.authorPanel}`)));
+      setAddAt(addAt ? null : besidePanel(el2, el2.closest(`.${panel$1.authorPanel}`)));
       setUrlDraft("");
       setImportError(null);
     };
@@ -176561,18 +176501,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         })
       }) : null;
       return jsxRuntimeExports.jsx("article", {
-        className: `${styles$t.imageCard} ${styles$t.imageCardRow}`,
+        className: `${styles$z.imageCard} ${styles$z.imageCardRow}`,
         children: showAccessRow ? jsxRuntimeExports.jsxs("div", {
-          className: styles$t.fileAccessRow,
+          className: styles$z.fileAccessRow,
           children: [
             fileReference ? jsxRuntimeExports.jsx("div", {
-              className: styles$t.fileAccessName,
+              className: styles$z.fileAccessName,
               title: fileReference,
               children: fileReference
             }) : null,
             jsxRuntimeExports.jsx(PanelActionButton, {
               type: "button",
-              className: styles$t.fileAccessAction,
+              className: styles$z.fileAccessAction,
               active: pointing === "locate",
               "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
               onClick: (e2) => {
@@ -176583,18 +176523,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               },
               children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
             }),
-            deleteButton(styles$t.fileAccessAction)
+            deleteButton(styles$z.fileAccessAction)
           ]
         }) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$t.imageCardHeader,
+              className: styles$z.imageCardHeader,
               children: [
                 jsxRuntimeExports.jsx("div", {
-                  className: styles$t.imageCardTextCompact,
+                  className: styles$z.imageCardTextCompact,
                   children: renamingImageId === im.id ? jsxRuntimeExports.jsx("input", {
                     autoFocus: true,
-                    className: styles$t.imageCardRename,
+                    className: styles$z.imageCardRename,
                     defaultValue: ((_e = im.label) == null ? void 0 : _e.trim()) || title7,
                     "aria-label": "Image name",
                     onFocus: (e2) => e2.currentTarget.select(),
@@ -176613,13 +176553,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     }
                   }) : jsxRuntimeExports.jsx(ScrollName, {
                     name: title7,
-                    className: styles$t.imageCardTitleCompact,
+                    className: styles$z.imageCardTitleCompact,
                     onRename: picking2 ? void 0 : () => setRenamingImageId(im.id)
                   })
                 }),
                 renderImageHeaderExtra == null ? void 0 : renderImageHeaderExtra(im),
                 picking2 ? null : jsxRuntimeExports.jsxs("div", {
-                  className: styles$t.imageCardActions,
+                  className: styles$z.imageCardActions,
                   children: [
                     jsxRuntimeExports.jsx(PanelIconButton, {
                       title: "Arrange",
@@ -176651,18 +176591,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const imageCards = images.length > 0 ? images.map((im, i2) => renderImageCard(im, i2)) : imageLoaded && loadedSource ? [
       jsxRuntimeExports.jsx("article", {
-        className: styles$t.imageCard,
+        className: styles$z.imageCard,
         children: jsxRuntimeExports.jsx("div", {
-          className: styles$t.imageCardHeader,
+          className: styles$z.imageCardHeader,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$t.imageCardText,
+            className: styles$z.imageCardText,
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$t.imageCardTitle,
+                className: styles$z.imageCardTitle,
                 children: loadedSource.label
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$t.imageCardMeta,
+                className: styles$z.imageCardMeta,
                 children: formatDims(loadedSource.width, loadedSource.height, loadedSource.channelCount) ?? "Loading dimensions\u2026"
               })
             ]
@@ -176679,39 +176619,39 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const renderAddStrip = (popup) => {
       const strip2 = popup || !pointTarget ? liveStrip : IDLE_STRIP;
       return jsxRuntimeExports.jsxs("div", {
-        className: popup ? styles$t.addStrip : `${styles$t.addStrip} ${styles$t.addStripRow}`,
+        className: popup ? styles$z.addStrip : `${styles$z.addStrip} ${styles$z.addStripRow}`,
         children: [
           jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$t.dropZone,
+            className: styles$z.dropZone,
             disabled: disabled2,
             "aria-invalid": strip2.dropError ? true : void 0,
             onClick: () => void browseLocal(),
             children: jsxRuntimeExports.jsx("span", {
               className: [
-                styles$t.dropZoneTitle,
-                strip2.dropError ? styles$t.importError : ""
+                styles$z.dropZoneTitle,
+                strip2.dropError ? styles$z.importError : ""
               ].filter(Boolean).join(" "),
               role: strip2.dropError ? "alert" : notice ? "status" : void 0,
               children: strip2.dropError ?? (popup && pointTarget ? "Drop or browse image file" : notice ?? "Drop or browse file")
             })
           }),
           jsxRuntimeExports.jsx("div", {
-            className: styles$t.orDivider,
+            className: styles$z.orDivider,
             children: jsxRuntimeExports.jsx("span", {
               children: "or"
             })
           }),
           jsxRuntimeExports.jsxs("div", {
-            className: styles$t.urlRow,
+            className: styles$z.urlRow,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$t.urlField,
+                className: styles$z.urlField,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     id: popup ? void 0 : "upload-add-url",
                     type: "url",
-                    className: `${minervaTheme.input} ${styles$t.urlInput}`,
+                    className: `${minervaTheme.input} ${styles$z.urlInput}`,
                     placeholder: "Image URL",
                     "aria-label": "Image URL",
                     "aria-invalid": strip2.urlError ? true : void 0,
@@ -176730,7 +176670,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   strip2.draft.trim() ? jsxRuntimeExports.jsx(PanelActionButton, {
                     type: "button",
-                    className: styles$t.urlAdd,
+                    className: styles$z.urlAdd,
                     disabled: disabled2 || !urlReady,
                     onClick: acceptUrlDraft,
                     children: "Add"
@@ -176738,7 +176678,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               strip2.urlError ? jsxRuntimeExports.jsx("div", {
-                className: styles$t.importError,
+                className: styles$z.importError,
                 role: "alert",
                 children: strip2.urlError
               }) : null
@@ -176757,14 +176697,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         dragging2 ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$t.windowDrop,
+          className: styles$z.windowDrop,
           children: pointTarget ? "Drop image file" : "Drop file"
         }), document.body) : null,
         popupAt ? reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: styles$t.pointBackdrop,
+              className: styles$z.pointBackdrop,
               "aria-label": "Close",
               onClick: () => {
                 setPointTarget(null);
@@ -176772,7 +176712,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               }
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$t.pointPopup,
+              className: styles$z.pointPopup,
               style: {
                 top: popupAt.top,
                 left: popupAt.left,
@@ -176785,29 +176725,29 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ]
         }), document.body) : null,
         row2 ? addStrip2 : jsxRuntimeExports.jsx("div", {
-          className: panel$2.authorPanel,
+          className: panel$1.authorPanel,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$t.splitArea,
+            className: styles$z.splitArea,
             children: [
               dockAfter != null ? jsxRuntimeExports.jsx("div", {
-                className: `${styles$t.splitTop} ${split.dock ? styles$t.splitGrow : styles$t.splitFixed}`,
+                className: `${styles$z.splitTop} ${split.dock ? styles$z.splitGrow : styles$z.splitFixed}`,
                 children: dockAfter
               }) : null,
               jsxRuntimeExports.jsxs("div", {
                 className: [
-                  panel$2.authorPanelBody,
-                  panel$2.thinScrollbar,
-                  split.body ? styles$t.splitGrow : styles$t.splitFixed,
+                  panel$1.authorPanelBody,
+                  panel$1.thinScrollbar,
+                  split.body ? styles$z.splitGrow : styles$z.splitFixed,
                   bodyClassName
                 ].join(" "),
                 children: [
                   bodyBefore == null ? void 0 : bodyBefore(toggleAdd),
                   split.body && imageCards.length > 0 ? jsxRuntimeExports.jsx("div", {
-                    className: `${styles$t.stack} ${styles$t.stackLines}`,
+                    className: `${styles$z.stack} ${styles$z.stackLines}`,
                     children: imageCards
                   }) : null,
                   imageCards.length === 0 ? jsxRuntimeExports.jsx("div", {
-                    className: styles$t.addDock,
+                    className: styles$z.addDock,
                     children: addStrip2
                   }) : null
                 ]
@@ -176827,10 +176767,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onImport: () => void runImport(),
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$t.typeRow,
+              className: styles$z.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$t.fieldLabel,
+                  className: styles$z.fieldLabel,
                   children: "Image type"
                 }),
                 jsxRuntimeExports.jsx(FormatChip, {
@@ -176871,12 +176811,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             dicomAllowed ? jsxRuntimeExports.jsx("div", {
-              className: styles$t.typeSection,
+              className: styles$z.typeSection,
               children: jsxRuntimeExports.jsxs("div", {
-                className: styles$t.typeRow,
+                className: styles$z.typeRow,
                 children: [
                   jsxRuntimeExports.jsx("span", {
-                    className: styles$t.fieldLabel,
+                    className: styles$z.fieldLabel,
                     children: "Format"
                   }),
                   FORMAT_OPTIONS.map(({ format, label: label2 }) => jsxRuntimeExports.jsx(FormatChip, {
@@ -176893,10 +176833,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             }) : null,
             overlayRole === "segmentation" || overlayRole === "intensity" && !overlayRgbDisplay ? jsxRuntimeExports.jsxs("div", {
-              className: styles$t.typeRow,
+              className: styles$z.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$t.fieldLabel,
+                  className: styles$z.fieldLabel,
                   children: overlayRole === "segmentation" ? "Feature table" : "Markers"
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
@@ -178087,8 +178027,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-01T18:24:43.737Z";
-    const sha = "9bb8dd3810e0208bf0343f444bcddd1e8472a643";
+    const iso = "2026-12-01T18:43:22.132Z";
+    const sha = "9580f56aabb79103c9f7e2efb060542c539c869f";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -179040,14 +178980,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         noHeader ? "" : header,
         items.length === 0 ? jsxRuntimeExports.jsx("div", {
-          className: panel$2.emptyMessage,
+          className: panel$1.emptyMessage,
           children: emptyMessage2
         }) : jsxRuntimeExports.jsx(DragDrop, {
           onDrop: (dragged, overId) => {
             if (overId !== null) onItemDrop == null ? void 0 : onItemDrop(String(dragged.id), overId);
           },
           children: jsxRuntimeExports.jsx("ul", {
-            className: cx(styles$j.list, panel$2.thinScrollbar),
+            className: cx(styles$j.list, panel$1.thinScrollbar),
             children: items.map((item2) => {
               var _a2;
               return jsxRuntimeExports.jsxs(reactExports.Fragment, {
@@ -252978,10 +252918,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         listHeader,
         waypoints.length === 0 ? jsxRuntimeExports.jsx("div", {
-          className: panel$2.emptyMessage,
+          className: panel$1.emptyMessage,
           children: "No waypoints yet"
         }) : jsxRuntimeExports.jsx("ul", {
-          className: cx(styles$e.rows, panel$2.authorPanelBody, panel$2.thinScrollbar),
+          className: cx(styles$e.rows, panel$1.authorPanelBody, panel$1.thinScrollbar),
           children: waypoints.map((story, index2) => {
             const storyId = story.id;
             const annotationCount2 = countWaypointAnnotations(story);
@@ -253178,7 +253118,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             ]
           }),
           jsxRuntimeExports.jsx("div", {
-            className: cx(styles$e.detailBody, panel$2.thinScrollbar),
+            className: cx(styles$e.detailBody, panel$1.thinScrollbar),
             ref: detailBodyRef,
             children: jsxRuntimeExports.jsxs("div", {
               className: styles$e.detailBodyInner,
@@ -253318,7 +253258,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       });
     };
     return jsxRuntimeExports.jsx("div", {
-      className: panel$2.authorPanel,
+      className: panel$1.authorPanel,
       children: detailStoryId ? renderDetail() : renderList()
     });
   };
@@ -256896,7 +256836,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!emscriptenModule) init();
     const module = await emscriptenModule;
     const _options = {
-      ...defaultOptions$1,
+      ...defaultOptions,
       ...options
     };
     const resultView = module.encode(data2.data, data2.width, data2.height, _options);
@@ -259438,7 +259378,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   ];
   function legendChannelFromLayer(sc2, gc2, groupId) {
     const { r: r2, g: g2, b: b2 } = gc2.color;
-    const hex_color = rgbToHex$1(gc2.color);
+    const hex_color = rgbToHex(gc2.color);
     return {
       r: r2,
       g: g2,
@@ -259982,7 +259922,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           showSwatches: viz.color !== "white",
           rows: rows2.map((row2) => ({
             name: row2.name,
-            color: rgbToHex$1(row2.color),
+            color: rgbToHex(row2.color),
             hidden: hiddenNames.has(row2.name)
           }))
         });

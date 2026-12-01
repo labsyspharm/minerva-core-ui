@@ -70,6 +70,118 @@ body {
   display: flex;
   flex-direction: column;
 }
+._chevronRight_m5cf6_1,
+._chevronLeft_m5cf6_2,
+._chevronDown_m5cf6_3,
+._chevronUp_m5cf6_4 {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+  color: inherit;
+}
+
+._chevronRight_m5cf6_1 {
+  transform: rotate(-90deg);
+}
+
+._chevronLeft_m5cf6_2 {
+  transform: rotate(90deg);
+}
+
+._chevronDown_m5cf6_3 {
+  transform: rotate(0deg);
+}
+
+._chevronUp_m5cf6_4 {
+  transform: rotate(180deg);
+}
+._backdrop_1v3n3_1 {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+._panel_1v3n3_12 {
+  position: fixed;
+  z-index: 9999;
+  padding: 6px 8px;
+  background: var(--minerva-paper);
+  border: 1px solid var(--minerva-edge);
+  border-radius: 0;
+}
+
+._colorGrid_1v3n3_21 {
+  display: grid;
+}
+
+._colorGridExpanded_1v3n3_25 {
+  gap: 8px;
+}
+
+._hueRow_1v3n3_29 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: 8px;
+  align-items: center;
+}
+
+._iconButton_1v3n3_36 {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  color: var(--minerva-quiet);
+  line-height: 0;
+}
+
+._iconButton_1v3n3_36:focus-visible,
+._whiteSwatch_1v3n3_49:focus-visible {
+  outline: var(--minerva-focus-width) solid var(--minerva-ink);
+  outline-offset: var(--minerva-focus-offset);
+}
+
+._closeIcon_1v3n3_54 {
+  width: 12px;
+  height: 12px;
+  display: block;
+  fill: currentColor;
+}
+
+._whiteSwatch_1v3n3_49 {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--minerva-quiet);
+  border-radius: 0;
+  background: #fff;
+  cursor: pointer;
+}
+
+._whiteSwatch_1v3n3_49[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px var(--minerva-ink);
+}
+
+._saturation_1v3n3_77 {
+  transition:
+    height 0.33s ease-out,
+    opacity 0.33s ease-out;
+}
+
+._saturationHidden_1v3n3_83 {
+  opacity: 0;
+  pointer-events: none;
+}
 /**
  * Shared recipes. Tokens live in minervaTheme.global.css.
  *
@@ -390,102 +502,242 @@ body {
     border-top-color: var(--minerva-quiet);
   }
 }
-/* On minervaTheme.input. */
-._search_jypkg_2 {
+._wrap_16rb9_1 {
+  --range-input-width: 3.25rem;
+  display: grid;
+  grid-template-columns:
+    var(--range-input-width)
+    minmax(0, 1fr)
+    var(--range-input-width);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+._histogramHost_16rb9_13 {
   width: 100%;
   min-width: 0;
-  height: 22px;
-  padding: 0 6px;
-  font-size: 12px;
-}
-._chevronRight_m5cf6_1,
-._chevronLeft_m5cf6_2,
-._chevronDown_m5cf6_3,
-._chevronUp_m5cf6_4 {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  display: block;
-  color: inherit;
+  padding-right: 8px;
+  --handle-width: 0.5rem;
+  --handle-min: url("./histogram-handle-min-DNy85N1Q.svg");
+  --handle-max: url("./histogram-handle-max-CwFVdUGP.svg");
 }
 
-._chevronRight_m5cf6_1 {
-  transform: rotate(-90deg);
-}
-
-._chevronLeft_m5cf6_2 {
-  transform: rotate(90deg);
-}
-
-._chevronDown_m5cf6_3 {
-  transform: rotate(0deg);
-}
-
-._chevronUp_m5cf6_4 {
-  transform: rotate(180deg);
-}
-/*
- * Chips clamped to `--rows` rows of 22px; past the fit they stay laid out but
- * unseen, so they can be measured. Open, they all wrap.
- */
-._clamp_12u14_5 {
+._histogramPlot_16rb9_22 {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  min-width: 0;
-  min-height: 22px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding-top: 5px;
 }
 
-._clamp_12u14_5:not(._open_12u14_14) {
-  max-height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px);
-  overflow: hidden;
+._histogramPlotTrimmed_16rb9_30 {
+  width: calc(100% - 32px);
+  margin-left: 32px;
 }
 
-._clamp_12u14_5._open_12u14_14 {
-  padding-bottom: 2px;
-}
-
-/* Chips keep their one width (ChannelChip's cell). */
-._clamp_12u14_5 > div {
-  flex: none;
-  min-width: 0;
-}
-
-._more_12u14_29,
-._less_12u14_30 {
+._histogramLoading_16rb9_35 {
+  display: none;
   position: absolute;
-  height: 22px;
-  border: 0;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
   background: transparent;
-  color: var(--minerva-quiet);
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+._histogramLoadingVisible_16rb9_47 {
+  display: flex;
+}
+
+/* No handles until the histogram they sit on has loaded. */
+._histogramLoadingVisible_16rb9_47 ~ ._sliderRow_16rb9_52 {
+  visibility: hidden;
+}
+
+._histogramSvg_16rb9_56 {
+  background: transparent;
+  width: 100%;
+  height: 18px;
+  display: block;
+  overflow: visible;
+}
+
+._axisBreak_16rb9_64 {
+  position: absolute;
+  left: -32px;
+  bottom: 0.5px;
+  z-index: 6;
+  display: block;
+  width: 32px;
+  height: 9px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  appearance: none;
+  line-height: 0;
+  background: transparent;
+  color: #fff;
   cursor: pointer;
 }
 
-._more_12u14_29:hover,
-._less_12u14_30:hover {
+._axisBreak_16rb9_64 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+._histogramFill_16rb9_89 {
+  fill: var(--histogram-color, none);
+  stroke: none;
+}
+
+._histogramLine_16rb9_94 {
+  fill: none;
+  stroke: var(--minerva-ink);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+._histogramOutOfRange_16rb9_101 {
+  opacity: 0.25;
+}
+
+._sliderRow_16rb9_52 {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: var(--handle-width);
+  padding: 0;
+  box-sizing: border-box;
+  /* Above the axis-break control. At the trimmed edge the min thumb sits on that icon. */
+  z-index: 7;
+}
+
+._rangeInput_16rb9_118 {
+  position: absolute;
+  left: calc(var(--handle-width) / -2);
+  top: 0;
+  width: calc(100% + var(--handle-width));
+  height: 100%;
+  margin: 0;
+  z-index: 2;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+._rangeInput_16rb9_118::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--handle-width);
+  height: var(--handle-width);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+._rangeInputMin_16rb9_143::-webkit-slider-thumb {
+  margin-left: calc(var(--handle-width) / -2);
+  background-color: var(--minerva-ink);
+  -webkit-mask: var(--handle-min) center / 100% 100% no-repeat;
+  mask: var(--handle-min) center / 100% 100% no-repeat;
+}
+
+._rangeInputMax_16rb9_150::-webkit-slider-thumb {
+  margin-left: calc(var(--handle-width) / 2);
+  background-color: var(--minerva-ink);
+  -webkit-mask: var(--handle-max) center / 100% 100% no-repeat;
+  mask: var(--handle-max) center / 100% 100% no-repeat;
+}
+
+._rangeInput_16rb9_118::-moz-range-thumb {
+  width: var(--handle-width);
+  height: var(--handle-width);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+._rangeInputMin_16rb9_143::-moz-range-thumb {
+  margin-left: calc(var(--handle-width) / -2);
+  background-color: var(--minerva-ink);
+  mask: var(--handle-min) center / 100% 100% no-repeat;
+}
+
+._rangeInputMax_16rb9_150::-moz-range-thumb {
+  margin-left: calc(var(--handle-width) / 2);
+  background-color: var(--minerva-ink);
+  mask: var(--handle-max) center / 100% 100% no-repeat;
+}
+
+._rangeInput_16rb9_118::-webkit-slider-runnable-track {
+  height: var(--handle-width);
+  background: transparent;
+}
+
+._rangeInput_16rb9_118::-moz-range-track {
+  height: var(--handle-width);
+  background: transparent;
+}
+
+._limitInput_16rb9_188 {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 2px 3px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* look "inline" (Images tab): limits read as quiet numbers until hovered or
+ * focused; the plot is taller. */
+._wrapInline_16rb9_201 {
+  --range-input-width: 3.5em;
+  gap: 4px;
+}
+
+._wrapInline_16rb9_201 ._limitInput_16rb9_188 {
+  padding: 1px 2px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+}
+
+._wrapInline_16rb9_201 ._limitInput_16rb9_188:hover,
+._wrapInline_16rb9_201 ._limitInput_16rb9_188:focus {
+  border-color: var(--minerva-edge);
   color: var(--minerva-ink);
 }
 
-._more_12u14_29 {
-  padding: 0 4px;
-  font: inherit;
-  font-size: 12px;
-  line-height: 22px;
+._wrapInline_16rb9_201 ._histogramPlot_16rb9_22 {
+  height: 34px;
 }
 
-/* Closes an opened line (when `onClose` is given). */
-._less_12u14_30 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  padding: 0;
+._wrapInline_16rb9_201 ._histogramSvg_16rb9_56 {
+  height: 24px;
 }
 
-._less_12u14_30 svg {
-  width: 10px;
-  height: 10px;
+/* look "compact": the plot fits a chip's height (22px), handles and the
+   axis break kept on its baseline. */
+._wrapCompact_16rb9_230 ._histogramPlot_16rb9_22 {
+  height: 22px;
+  padding-top: 2px;
+}
+
+._wrapCompact_16rb9_230 ._histogramSvg_16rb9_56 {
+  height: 15px;
 }
 /* Channel row — story look. */
 
@@ -799,1048 +1051,6 @@ body {
 
 ._lookCompact_1rnhu_274 ._maskControlsPanel_1rnhu_94 {
   grid-column: 1 / -1;
-}
-/*
- * A name that ends in "…" at rest. On hover or focus of its host, a pencil
- * (`.trailing`) shows at the host's right edge and the name slides over (by
- * --shift, set by `revealName`) to show its end, then back. `.host` lays
- * nothing out (a chip's grid keeps its own); `.box` is ScrollName's row.
- */
-._host_15iwo_4 {
-  min-width: 0;
-}
-
-._box_15iwo_5 {
-  display: flex;
-  align-items: center;
-}
-
-._clip_15iwo_16 {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-._text_15iwo_23 {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  vertical-align: top;
-  transition: transform 200ms ease-out;
-}
-
-._host_15iwo_4:is(:hover, :focus-within) ._text_15iwo_23 {
-  max-width: none;
-  overflow: visible;
-  transform: translateX(calc(-1 * var(--shift, 0px)));
-  transition: transform var(--slide, 300ms) linear 250ms;
-}
-
-._trailing_15iwo_3 {
-  display: none;
-}
-
-._host_15iwo_4:is(:hover, :focus-within) ._trailing_15iwo_3 {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-}
-
-/* The rename pencil: takes its host's ink. */
-._pencil_15iwo_51 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  opacity: 0.75;
-}
-
-._pencil_15iwo_51:hover {
-  opacity: 1;
-}
-
-._pencil_15iwo_51 svg {
-  width: 11px;
-  height: 11px;
-}
-/* The author Images tab's channel chips and tiles. */
-
-/* One size for every channel chip: group lines, channel lines, image tiles. */
-._cell_1rysa_4 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  flex: none;
-  width: 60px;
-  min-width: 0;
-  height: 22px;
-  box-sizing: border-box;
-  border: 1px solid #fff;
-  background: transparent;
-  color: var(--minerva-quiet);
-}
-
-._on_1rysa_17 {
-  border-color: var(--ch);
-  background: var(--ch);
-  color: var(--ch-ink, #000);
-}
-
-._faded_1rysa_23 {
-  border-color: color-mix(in srgb, var(--ch) 45%, transparent);
-  background: color-mix(in srgb, var(--ch) 28%, transparent);
-  color: var(--minerva-ink);
-}
-
-._outlined_1rysa_29 {
-  border-color: var(--ch);
-  color: var(--minerva-ink);
-}
-
-._unassigned_1rysa_34 {
-  border-color: #fff;
-  color: var(--minerva-ink);
-}
-
-._neutral_1rysa_39 {
-  border-color: var(--minerva-edge);
-  color: var(--minerva-quiet);
-}
-
-._hint_1rysa_44 {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
-}
-
-._button_1rysa_50 {
-  appearance: none;
-  margin: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  padding: 0 6px;
-  font-size: 13px;
-  line-height: 19px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
-}
-
-/* A chip with a trailing control: its column while shown (ScrollName's
-   styles show it and slide the name). */
-._scrolls_1rysa_74:is(:hover, :focus-within) {
-  grid-template-columns: minmax(0, 1fr) 14px;
-}
-
-._trailing_1rysa_78 {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-._scrolls_1rysa_74:is(:hover, :focus-within) ._button_1rysa_50 {
-  padding-right: 2px;
-  text-overflow: clip;
-}
-
-/* In a group's add list: the name and its check (already in it) or plus,
-   centered together. */
-._marked_1rysa_90 ._button_1rysa_50 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 0 3px;
-}
-
-._marked_1rysa_90 ._button_1rysa_50[aria-disabled="true"] {
-  cursor: default;
-}
-
-._markText_1rysa_102 {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-._mark_1rysa_90 {
-  flex: none;
-  display: flex;
-}
-
-._mark_1rysa_90 svg {
-  width: 10px;
-  height: 10px;
-}
-/* The row being dragged (DragDrop.tsx): above the rows it passes. */
-._dragging_cd5lz_2 {
-  position: relative;
-  z-index: 1;
-  opacity: 0.5;
-  cursor: grabbing;
-}
-._bare_1gzm0_1 {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font: inherit;
-  cursor: pointer;
-}
-
-._bare_1gzm0_1:hover:not(:disabled) {
-  color: var(--minerva-ink);
-}
-
-/* Section headers: chevron and label fold the section; actions at the end. */
-._head_1gzm0_20 {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  height: 24px;
-}
-
-._sectionLabel_1gzm0_28 {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin: 0 auto 0 0;
-  overflow: hidden;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._fold_1gzm0_41 {
-  gap: 6px;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
-._fold_1gzm0_41 svg {
-  width: 10px;
-  height: 10px;
-}
-
-._count_1gzm0_52 {
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-/* Channel groups: the dock's growing half; the list scrolls inside it. */
-._groups_1gzm0_59 {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  min-height: 0;
-  margin-top: 8px;
-}
-
-/*
- * One grid for every group line, so the names share a column as wide as the
- * longest (up to a cap) and every chip line starts at the same x.
- */
-._list_1gzm0_71 {
-  display: grid;
-  flex: 0 1 auto;
-  /* 36px indent + 6px gap, as image lines (Upload.module.css). */
-  grid-template-columns: 36px fit-content(130px) minmax(0, 1fr) auto;
-  align-content: start;
-  column-gap: 6px;
-  min-height: 0;
-  margin: 2px calc(-1 * var(--minerva-inset)) -8px;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
-
-._group_1gzm0_59 {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: start;
-  padding: 2px 0;
-  border-top: 1px solid var(--minerva-edge);
-}
-
-._group_1gzm0_59:not(._active_1gzm0_94):hover {
-  background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
-}
-
-._active_1gzm0_94 {
-  background: var(--minerva-wash);
-  box-shadow: inset 2px 0 0 var(--minerva-blue);
-}
-
-._group_1gzm0_59._over_1gzm0_103 {
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  box-shadow: inset 0 0 0 1px var(--minerva-blue);
-}
-
-/* Under the Images header while a group's "+" is on: the tiles add to it. */
-._addingBar_1gzm0_109 {
-  position: sticky;
-  top: 24px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  /* Text starts where image and group names do (36px column + 6px gap). */
-  padding: 4px var(--minerva-inset) 4px 42px;
-  background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
-  color: var(--minerva-ink);
-  font-size: 12px;
-  /* The frame's top edge: the images body's outline starts under the sticky
-     header and bar, which cover it. */
-  box-shadow:
-    inset 0 2px 0 var(--minerva-blue),
-    inset 2px 0 0 var(--minerva-blue),
-    inset -2px 0 0 var(--minerva-blue);
-}
-
-._addingText_1gzm0_129 {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* While adding, a frame ties the group being added to and the images; the
-   other groups dim. */
-._addingFrame_1gzm0_139 {
-  outline: 2px solid var(--minerva-blue);
-  outline-offset: -2px;
-  padding-bottom: 8px;
-}
-
-._addingDim_1gzm0_145 {
-  opacity: 0.35;
-}
-
-/*
- * The line's first column indents it under the section title; the expand /
- * collapse chevron sits at its end, under the title's text.
- */
-._disclose_1gzm0_153 {
-  justify-self: end;
-  width: 12px;
-}
-
-._disclose_1gzm0_153 svg {
-  width: 10px;
-  height: 10px;
-}
-
-/* A group's name (ScrollName: "…" at rest, its pencil and slide on hover). */
-._nameBox_1gzm0_164 {
-  height: 22px;
-}
-
-._name_1gzm0_164 {
-  display: block;
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--minerva-ink);
-  font-size: 13px;
-  text-align: left;
-  white-space: nowrap;
-}
-
-._active_1gzm0_94 ._name_1gzm0_164 {
-  font-weight: 600;
-}
-
-._rename_1gzm0_183 {
-  min-width: 0;
-  height: 22px;
-  margin-left: -7px;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-._acts_1gzm0_197 {
-  display: flex;
-  /* Its own column, even when an open group leaves the chip line empty. */
-  grid-column: 4;
-  align-items: center;
-  height: 22px;
-  padding-right: 6px;
-}
-
-/* A group's trash: only while its own line (not its channels') is hovered
-   or focused. */
-._group_1gzm0_59:not(:hover, :focus-within) ._groupTrash_1gzm0_208,
-._group_1gzm0_59:has(._chLines_1gzm0_209:hover) ._groupTrash_1gzm0_208,
-._group_1gzm0_59:has(._chLines_1gzm0_209:focus-within) ._groupTrash_1gzm0_208 {
-  opacity: 0;
-}
-
-/* Its "⋯": always for the open group, else on hover or focus (or while its
-   menu, portaled out of the line, is open). */
-._group_1gzm0_59:not(._active_1gzm0_94, :hover, :focus-within)
-._groupMore_1gzm0_217:not(:has([aria-expanded="true"])) {
-  opacity: 0;
-}
-
-._moreWrap_1gzm0_221 {
-  display: inline-flex;
-}
-
-._moreMenu_1gzm0_225 {
-  min-width: 10rem;
-}
-
-/*
- * An opened group: a line per channel under the name, from the names' column
- * to the end, its chip as the label beside its histogram and color.
- */
-._chLines_1gzm0_209 {
-  display: grid;
-  grid-column: 2 / -1;
-  grid-template-columns: max-content minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 2px 8px;
-  /* Right edge as the group line's actions (.acts), so the ends line up. */
-  padding: 0 6px 4px 0;
-}
-
-/* Each line spans the grid above and passes its columns on (subgrid; see
-   ChannelRow's compact look). */
-._chLine_1gzm0_209 {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-}
-
-/* A line with no histogram (H&E): just its chip. */
-._chLabel_1gzm0_253 {
-  grid-column: 1;
-}
-
-/* A line's end: its "⋯" slot (kept when empty), then trash. */
-._lineActs_1gzm0_258 {
-  display: flex;
-  align-items: center;
-}
-
-._chLine_1gzm0_209 > ._lineActs_1gzm0_258 {
-  grid-column: -2;
-  justify-self: end;
-}
-
-/* A channel line's trash and "⋯": only on hover or focus (or while its
-   menu, portaled out of the line, is open), so lines show no buttons at rest. */
-._chLine_1gzm0_209:not(:hover, :focus-within, :has([aria-expanded="true"])) ._lineActs_1gzm0_258 {
-  opacity: 0;
-}
-
-._moreSlot_1gzm0_274 {
-  display: flex;
-  justify-content: center;
-  width: 24px;
-}
-
-/* A chip that renames: its pencil shows on hover or focus (ChannelChip's
-   `trailing`) and its rename box overlays it. */
-._renameHost_1gzm0_282 {
-  position: relative;
-}
-
-/* The rename box, over the chip and on along its line (width set inline). */
-._chipRename_1gzm0_287 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  box-sizing: border-box;
-  width: 12rem;
-  height: 22px;
-  padding: 0 4px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-/* An image's channels drawn in their own style, under its tiles. */
-._imageLines_1gzm0_306 {
-  padding: 0 0 4px;
-}
-
-._chImage_1gzm0_310 {
-  grid-column: 1 / -1;
-  overflow: hidden;
-  color: var(--minerva-quiet);
-  font-size: 11px;
-  line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._chImage_1gzm0_310:not(:first-child) {
-  margin-top: 4px;
-}
-
-/* Chips drag onto groups (dragDrop.tsx). */
-._draggable_1gzm0_325 {
-  cursor: grab;
-}
-
-/* In no group. */
-._imageBody_1gzm0_330 > ._unused_1gzm0_330 > div {
-  border-style: dashed;
-}
-
-/* Between a closed group line's images. */
-._sepRule_1gzm0_335 {
-  align-self: center;
-  width: 1px;
-  height: 14px;
-  margin: 0 3px;
-  background: var(--minerva-edge);
-}
-
-/* The dashed "+" chip ending an open group's lines (on .bare). */
-._addChip_1gzm0_344 {
-  grid-column: 1;
-  box-sizing: border-box;
-  width: 60px;
-  border: 1px dashed var(--minerva-edge);
-  font-size: 13px;
-}
-
-._addChip_1gzm0_344:hover {
-  border-color: var(--minerva-ink);
-}
-
-/* Images: the body's half; its header stays put while the images scroll. */
-._imagesHead_1gzm0_357 {
-  position: sticky;
-  top: 0;
-  /* Above rows scrolled under it (their actions stack). */
-  z-index: 3;
-  height: auto;
-  padding: 8px var(--minerva-inset) 0;
-  background: var(--minerva-paper);
-}
-
-/* An image line's eye: after the search, before the hover actions. */
-._imageEyeCell_1gzm0_368 {
-  display: flex;
-  grid-row: 1;
-  grid-column: 4;
-}
-
-/* An image line's chips: under the name, to the line's end. */
-._imageBody_1gzm0_330 {
-  grid-row: 2;
-  grid-column: 2 / -1;
-  min-height: 22px;
-}
-
-/* An image's channels: even tiles on their own line under the name. */
-._imageBody_1gzm0_330._tiles_1gzm0_382 {
-  display: grid;
-  /* As many chip-wide columns as fit (ChannelChip's one width). */
-  grid-template-columns: repeat(auto-fill, 60px);
-  margin: 2px 0 4px;
-  font-size: 11px;
-}
-
-._noMatch_1gzm0_390 {
-  grid-column: 1 / -1;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  line-height: 22px;
-}
-
-/* An image's channel search, beside its name. */
-._imageSearchCell_1gzm0_398 {
-  display: flex;
-  grid-row: 1;
-  grid-column: 3;
-  min-width: 0;
-}
-
-/* A one-channel image's chip: on its name line, in the search's cell. */
-._imageBody_1gzm0_330._imageBodyInline_1gzm0_406 {
-  grid-row: 1;
-  grid-column: 3;
-}
-
-/* Optimize colors: lock chips to keep, Optimize recolors the rest. */
-._optPanel_1gzm0_412 {
-  width: 15rem;
-  padding: 8px;
-}
-
-._optHead_1gzm0_417 {
-  color: var(--minerva-ink);
-  font-weight: 500;
-}
-
-._optHint_1gzm0_422 {
-  margin: 2px 0 8px;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-._optRows_1gzm0_429 {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-height: 16rem;
-  /* Room for the rows' focus outlines, which the scroll would clip. */
-  margin: -4px;
-  padding: 4px;
-  overflow-y: auto;
-  list-style: none;
-}
-
-/* On minervaTheme.menuItem: a chip, its lock, "Locked". */
-._optRow_1gzm0_429 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 4px;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-}
-
-._optRow_1gzm0_429[aria-pressed="true"] {
-  color: var(--minerva-ink);
-}
-
-._optLock_1gzm0_455 {
-  flex: none;
-  width: 12px;
-  height: 12px;
-}
-
-._optFoot_1gzm0_461 {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-/* The chip under the cursor while dragged (dragDrop.tsx). */
-._draggedChip_1gzm0_469 {
-  /* The panel's ground under it, so an outlined chip reads over the image. */
-  background: var(--minerva-paper);
-  cursor: grabbing;
-}
-
-/* A group's chip dragged out: a drop here would remove it from the group. */
-._groups_1gzm0_59 [data-leaving],
-._draggedChip_1gzm0_469[data-leaving] {
-  opacity: 0.45;
-}
-/* Shared authoring-panel layout. Type and color come from the story look. */
-
-._authorPanel_1yzv8_3 {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-  box-sizing: border-box;
-}
-
-._authorPanelBody_1yzv8_14 {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-._emptyMessage_1yzv8_21 {
-  padding: 16px;
-  text-align: center;
-  color: var(--minerva-quiet);
-  font-size: inherit;
-  font-style: italic;
-}
-
-._thinScrollbar_1yzv8_29 {
-  scrollbar-color: var(--minerva-quiet) transparent;
-  scrollbar-width: thin;
-}
-
-._thinScrollbar_1yzv8_29::-webkit-scrollbar {
-  width: 8px;
-}
-
-._thinScrollbar_1yzv8_29::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-._thinScrollbar_1yzv8_29::-webkit-scrollbar-thumb {
-  background-color: var(--minerva-quiet);
-  border-radius: 0;
-}
-._backdrop_1v3n3_1 {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: default;
-}
-
-._panel_1v3n3_12 {
-  position: fixed;
-  z-index: 9999;
-  padding: 6px 8px;
-  background: var(--minerva-paper);
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-}
-
-._colorGrid_1v3n3_21 {
-  display: grid;
-}
-
-._colorGridExpanded_1v3n3_25 {
-  gap: 8px;
-}
-
-._hueRow_1v3n3_29 {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  column-gap: 8px;
-  align-items: center;
-}
-
-._iconButton_1v3n3_36 {
-  all: unset;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-  color: var(--minerva-quiet);
-  line-height: 0;
-}
-
-._iconButton_1v3n3_36:focus-visible,
-._whiteSwatch_1v3n3_49:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
-._closeIcon_1v3n3_54 {
-  width: 12px;
-  height: 12px;
-  display: block;
-  fill: currentColor;
-}
-
-._whiteSwatch_1v3n3_49 {
-  width: 16px;
-  height: 16px;
-  margin-left: 4px;
-  padding: 0;
-  box-sizing: border-box;
-  border: 1px solid var(--minerva-quiet);
-  border-radius: 0;
-  background: #fff;
-  cursor: pointer;
-}
-
-._whiteSwatch_1v3n3_49[aria-pressed="true"] {
-  box-shadow: 0 0 0 1px var(--minerva-ink);
-}
-
-._saturation_1v3n3_77 {
-  transition:
-    height 0.33s ease-out,
-    opacity 0.33s ease-out;
-}
-
-._saturationHidden_1v3n3_83 {
-  opacity: 0;
-  pointer-events: none;
-}
-._wrap_16rb9_1 {
-  --range-input-width: 3.25rem;
-  display: grid;
-  grid-template-columns:
-    var(--range-input-width)
-    minmax(0, 1fr)
-    var(--range-input-width);
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
-._histogramHost_16rb9_13 {
-  width: 100%;
-  min-width: 0;
-  padding-right: 8px;
-  --handle-width: 0.5rem;
-  --handle-min: url("./histogram-handle-min-DNy85N1Q.svg");
-  --handle-max: url("./histogram-handle-max-CwFVdUGP.svg");
-}
-
-._histogramPlot_16rb9_22 {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  height: 28px;
-  padding-top: 5px;
-}
-
-._histogramPlotTrimmed_16rb9_30 {
-  width: calc(100% - 32px);
-  margin-left: 32px;
-}
-
-._histogramLoading_16rb9_35 {
-  display: none;
-  position: absolute;
-  inset: 0;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border-radius: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-._histogramLoadingVisible_16rb9_47 {
-  display: flex;
-}
-
-/* No handles until the histogram they sit on has loaded. */
-._histogramLoadingVisible_16rb9_47 ~ ._sliderRow_16rb9_52 {
-  visibility: hidden;
-}
-
-._histogramSvg_16rb9_56 {
-  background: transparent;
-  width: 100%;
-  height: 18px;
-  display: block;
-  overflow: visible;
-}
-
-._axisBreak_16rb9_64 {
-  position: absolute;
-  left: -32px;
-  bottom: 0.5px;
-  z-index: 6;
-  display: block;
-  width: 32px;
-  height: 9px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  appearance: none;
-  line-height: 0;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-}
-
-._axisBreak_16rb9_64 svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-
-._histogramFill_16rb9_89 {
-  fill: var(--histogram-color, none);
-  stroke: none;
-}
-
-._histogramLine_16rb9_94 {
-  fill: none;
-  stroke: var(--minerva-ink);
-  stroke-width: 0.7;
-  stroke-linejoin: round;
-}
-
-._histogramOutOfRange_16rb9_101 {
-  opacity: 0.25;
-}
-
-._sliderRow_16rb9_52 {
-  position: absolute;
-  right: 0;
-  bottom: 5px;
-  left: 0;
-  width: 100%;
-  height: var(--handle-width);
-  padding: 0;
-  box-sizing: border-box;
-  /* Above the axis-break control. At the trimmed edge the min thumb sits on that icon. */
-  z-index: 7;
-}
-
-._rangeInput_16rb9_118 {
-  position: absolute;
-  left: calc(var(--handle-width) / -2);
-  top: 0;
-  width: calc(100% + var(--handle-width));
-  height: 100%;
-  margin: 0;
-  z-index: 2;
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  pointer-events: none;
-}
-
-._rangeInput_16rb9_118::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: var(--handle-width);
-  height: var(--handle-width);
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-._rangeInputMin_16rb9_143::-webkit-slider-thumb {
-  margin-left: calc(var(--handle-width) / -2);
-  background-color: var(--minerva-ink);
-  -webkit-mask: var(--handle-min) center / 100% 100% no-repeat;
-  mask: var(--handle-min) center / 100% 100% no-repeat;
-}
-
-._rangeInputMax_16rb9_150::-webkit-slider-thumb {
-  margin-left: calc(var(--handle-width) / 2);
-  background-color: var(--minerva-ink);
-  -webkit-mask: var(--handle-max) center / 100% 100% no-repeat;
-  mask: var(--handle-max) center / 100% 100% no-repeat;
-}
-
-._rangeInput_16rb9_118::-moz-range-thumb {
-  width: var(--handle-width);
-  height: var(--handle-width);
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-._rangeInputMin_16rb9_143::-moz-range-thumb {
-  margin-left: calc(var(--handle-width) / -2);
-  background-color: var(--minerva-ink);
-  mask: var(--handle-min) center / 100% 100% no-repeat;
-}
-
-._rangeInputMax_16rb9_150::-moz-range-thumb {
-  margin-left: calc(var(--handle-width) / 2);
-  background-color: var(--minerva-ink);
-  mask: var(--handle-max) center / 100% 100% no-repeat;
-}
-
-._rangeInput_16rb9_118::-webkit-slider-runnable-track {
-  height: var(--handle-width);
-  background: transparent;
-}
-
-._rangeInput_16rb9_118::-moz-range-track {
-  height: var(--handle-width);
-  background: transparent;
-}
-
-._limitInput_16rb9_188 {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 2px 3px;
-  font-size: 13px;
-  line-height: 1.2;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-/* look "inline" (Images tab): limits read as quiet numbers until hovered or
- * focused; the plot is taller. */
-._wrapInline_16rb9_201 {
-  --range-input-width: 3.5em;
-  gap: 4px;
-}
-
-._wrapInline_16rb9_201 ._limitInput_16rb9_188 {
-  padding: 1px 2px;
-  border-color: transparent;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-}
-
-._wrapInline_16rb9_201 ._limitInput_16rb9_188:hover,
-._wrapInline_16rb9_201 ._limitInput_16rb9_188:focus {
-  border-color: var(--minerva-edge);
-  color: var(--minerva-ink);
-}
-
-._wrapInline_16rb9_201 ._histogramPlot_16rb9_22 {
-  height: 34px;
-}
-
-._wrapInline_16rb9_201 ._histogramSvg_16rb9_56 {
-  height: 24px;
-}
-
-/* look "compact": the plot fits a chip's height (22px), handles and the
-   axis break kept on its baseline. */
-._wrapCompact_16rb9_230 ._histogramPlot_16rb9_22 {
-  height: 22px;
-  padding-top: 2px;
-}
-
-._wrapCompact_16rb9_230 ._histogramSvg_16rb9_56 {
-  height: 15px;
 }
 ._stack_19jmf_1 {
   display: flex;
@@ -2375,6 +1585,51 @@ body {
   font-size: 13px;
   outline: none;
 }
+/* Shared authoring-panel layout. Type and color come from the story look. */
+
+._authorPanel_1yzv8_3 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+._authorPanelBody_1yzv8_14 {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+._emptyMessage_1yzv8_21 {
+  padding: 16px;
+  text-align: center;
+  color: var(--minerva-quiet);
+  font-size: inherit;
+  font-style: italic;
+}
+
+._thinScrollbar_1yzv8_29 {
+  scrollbar-color: var(--minerva-quiet) transparent;
+  scrollbar-width: thin;
+}
+
+._thinScrollbar_1yzv8_29::-webkit-scrollbar {
+  width: 8px;
+}
+
+._thinScrollbar_1yzv8_29::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+._thinScrollbar_1yzv8_29::-webkit-scrollbar-thumb {
+  background-color: var(--minerva-quiet);
+  border-radius: 0;
+}
 ._attach_1qjry_1 {
   display: flex;
   flex-direction: column;
@@ -2604,6 +1859,751 @@ body {
 
 ._name_1qjry_213:disabled {
   cursor: default;
+}
+/* The row being dragged (DragDrop.tsx): above the rows it passes. */
+._dragging_cd5lz_2 {
+  position: relative;
+  z-index: 1;
+  opacity: 0.5;
+  cursor: grabbing;
+}
+/*
+ * A name that ends in "…" at rest. On hover or focus of its host, a pencil
+ * (`.trailing`) shows at the host's right edge and the name slides over (by
+ * --shift, set by `revealName`) to show its end, then back. `.host` lays
+ * nothing out (a chip's grid keeps its own); `.box` is ScrollName's row.
+ */
+._host_15iwo_4 {
+  min-width: 0;
+}
+
+._box_15iwo_5 {
+  display: flex;
+  align-items: center;
+}
+
+._clip_15iwo_16 {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+._text_15iwo_23 {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  transition: transform 200ms ease-out;
+}
+
+._host_15iwo_4:is(:hover, :focus-within) ._text_15iwo_23 {
+  max-width: none;
+  overflow: visible;
+  transform: translateX(calc(-1 * var(--shift, 0px)));
+  transition: transform var(--slide, 300ms) linear 250ms;
+}
+
+._trailing_15iwo_3 {
+  display: none;
+}
+
+._host_15iwo_4:is(:hover, :focus-within) ._trailing_15iwo_3 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The rename pencil: takes its host's ink. */
+._pencil_15iwo_51 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+._pencil_15iwo_51:hover {
+  opacity: 1;
+}
+
+._pencil_15iwo_51 svg {
+  width: 11px;
+  height: 11px;
+}
+/* The author Images tab's channel chips and tiles. */
+
+/* One size for every channel chip: group lines, channel lines, image tiles. */
+._cell_1rysa_4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: none;
+  width: 60px;
+  min-width: 0;
+  height: 22px;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  background: transparent;
+  color: var(--minerva-quiet);
+}
+
+._on_1rysa_17 {
+  border-color: var(--ch);
+  background: var(--ch);
+  color: var(--ch-ink, #000);
+}
+
+._faded_1rysa_23 {
+  border-color: color-mix(in srgb, var(--ch) 45%, transparent);
+  background: color-mix(in srgb, var(--ch) 28%, transparent);
+  color: var(--minerva-ink);
+}
+
+._outlined_1rysa_29 {
+  border-color: var(--ch);
+  color: var(--minerva-ink);
+}
+
+._unassigned_1rysa_34 {
+  border-color: #fff;
+  color: var(--minerva-ink);
+}
+
+._neutral_1rysa_39 {
+  border-color: var(--minerva-edge);
+  color: var(--minerva-quiet);
+}
+
+._hint_1rysa_44 {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+._button_1rysa_50 {
+  appearance: none;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  font-size: 13px;
+  line-height: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* A chip with a trailing control: its column while shown (ScrollName's
+   styles show it and slide the name). */
+._scrolls_1rysa_74:is(:hover, :focus-within) {
+  grid-template-columns: minmax(0, 1fr) 14px;
+}
+
+._trailing_1rysa_78 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+._scrolls_1rysa_74:is(:hover, :focus-within) ._button_1rysa_50 {
+  padding-right: 2px;
+  text-overflow: clip;
+}
+
+/* In a group's add list: the name and its check (already in it) or plus,
+   centered together. */
+._marked_1rysa_90 ._button_1rysa_50 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 3px;
+}
+
+._marked_1rysa_90 ._button_1rysa_50[aria-disabled="true"] {
+  cursor: default;
+}
+
+._markText_1rysa_102 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+._mark_1rysa_90 {
+  flex: none;
+  display: flex;
+}
+
+._mark_1rysa_90 svg {
+  width: 10px;
+  height: 10px;
+}
+._bare_1ws3y_1 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+
+._bare_1ws3y_1:hover:not(:disabled) {
+  color: var(--minerva-ink);
+}
+
+/* Section headers: chevron and label fold the section; actions at the end. */
+._head_1ws3y_20 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+}
+
+._sectionLabel_1ws3y_28 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._fold_1ws3y_41 {
+  gap: 6px;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+._fold_1ws3y_41 svg {
+  width: 10px;
+  height: 10px;
+}
+
+._count_1ws3y_52 {
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Channel groups: the dock's growing half; the list scrolls inside it. */
+._groups_1ws3y_59 {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+/*
+ * One grid for every group line, so the names share a column as wide as the
+ * longest (up to a cap) and every chip line starts at the same x.
+ */
+._list_1ws3y_71 {
+  display: grid;
+  flex: 0 1 auto;
+  /* 36px indent + 6px gap, as image lines (Upload.module.css). */
+  grid-template-columns: 36px fit-content(130px) minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 6px;
+  min-height: 0;
+  margin: 2px calc(-1 * var(--minerva-inset)) -8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+._group_1ws3y_59 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding: 2px 0;
+  border-top: 1px solid var(--minerva-edge);
+}
+
+._group_1ws3y_59:not(._active_1ws3y_94):hover {
+  background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
+}
+
+._active_1ws3y_94 {
+  background: var(--minerva-wash);
+  box-shadow: inset 2px 0 0 var(--minerva-blue);
+}
+
+._group_1ws3y_59._over_1ws3y_103 {
+  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--minerva-blue);
+}
+
+/* Under the Images header while a group's "+" is on: the tiles add to it. */
+._addingBar_1ws3y_109 {
+  position: sticky;
+  top: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* Text starts where image and group names do (36px column + 6px gap). */
+  padding: 4px var(--minerva-inset) 4px 42px;
+  background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
+  color: var(--minerva-ink);
+  font-size: 12px;
+  /* The frame's top edge: the images body's outline starts under the sticky
+     header and bar, which cover it. */
+  box-shadow:
+    inset 0 2px 0 var(--minerva-blue),
+    inset 2px 0 0 var(--minerva-blue),
+    inset -2px 0 0 var(--minerva-blue);
+}
+
+._addingText_1ws3y_129 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While adding, a frame ties the group being added to and the images; the
+   other groups dim. */
+._addingFrame_1ws3y_139 {
+  outline: 2px solid var(--minerva-blue);
+  outline-offset: -2px;
+  padding-bottom: 8px;
+}
+
+._addingDim_1ws3y_145 {
+  opacity: 0.35;
+}
+
+/*
+ * The line's first column indents it under the section title; the expand /
+ * collapse chevron sits at its end, under the title's text.
+ */
+._disclose_1ws3y_153 {
+  justify-self: end;
+  width: 12px;
+}
+
+._disclose_1ws3y_153 svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* A group's name (ScrollName: "…" at rest, its pencil and slide on hover). */
+._nameBox_1ws3y_164 {
+  height: 22px;
+}
+
+._name_1ws3y_164 {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--minerva-ink);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+._active_1ws3y_94 ._name_1ws3y_164 {
+  font-weight: 600;
+}
+
+._rename_1ws3y_183 {
+  min-width: 0;
+  height: 22px;
+  margin-left: -7px;
+  padding: 0 6px;
+  border: 1px solid var(--minerva-ink);
+  border-radius: 0;
+  background: var(--minerva-paper);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+._acts_1ws3y_197 {
+  display: flex;
+  /* Its own column, even when an open group leaves the chip line empty. */
+  grid-column: 4;
+  align-items: center;
+  height: 22px;
+  padding-right: 6px;
+}
+
+/* A group's trash: only while its own line (not its channels') is hovered
+   or focused. */
+._group_1ws3y_59:not(:hover, :focus-within) ._groupTrash_1ws3y_208,
+._group_1ws3y_59:has(._chLines_1ws3y_209:hover) ._groupTrash_1ws3y_208,
+._group_1ws3y_59:has(._chLines_1ws3y_209:focus-within) ._groupTrash_1ws3y_208 {
+  opacity: 0;
+}
+
+/* Its "⋯": always for the open group, else on hover or focus (or while its
+   menu, portaled out of the line, is open). */
+._group_1ws3y_59:not(._active_1ws3y_94, :hover, :focus-within)
+._groupMore_1ws3y_217:not(:has([aria-expanded="true"])) {
+  opacity: 0;
+}
+
+._moreWrap_1ws3y_221 {
+  display: inline-flex;
+}
+
+._moreMenu_1ws3y_225 {
+  min-width: 10rem;
+}
+
+/*
+ * An opened group: a line per channel under the name, from the names' column
+ * to the end, its chip as the label beside its histogram and color.
+ */
+._chLines_1ws3y_209 {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: max-content minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  /* Right edge as the group line's actions (.acts), so the ends line up. */
+  padding: 0 6px 4px 0;
+}
+
+/* Each line spans the grid above and passes its columns on (subgrid; see
+   ChannelRow's compact look). */
+._chLine_1ws3y_209 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+/* A line with no histogram (H&E): just its chip. */
+._chLabel_1ws3y_253 {
+  grid-column: 1;
+}
+
+/* A line's end: its "⋯" slot (kept when empty), then trash. */
+._lineActs_1ws3y_258 {
+  display: flex;
+  align-items: center;
+}
+
+._chLine_1ws3y_209 > ._lineActs_1ws3y_258 {
+  grid-column: -2;
+  justify-self: end;
+}
+
+/* A channel line's trash and "⋯": only on hover or focus (or while its
+   menu, portaled out of the line, is open), so lines show no buttons at rest. */
+._chLine_1ws3y_209:not(:hover, :focus-within, :has([aria-expanded="true"])) ._lineActs_1ws3y_258 {
+  opacity: 0;
+}
+
+._moreSlot_1ws3y_274 {
+  display: flex;
+  justify-content: center;
+  width: 24px;
+}
+
+/* A chip that renames: its pencil shows on hover or focus (ChannelChip's
+   `trailing`) and its rename box overlays it. */
+._renameHost_1ws3y_282 {
+  position: relative;
+}
+
+/* The rename box, over the chip and on along its line (width set inline). */
+._chipRename_1ws3y_287 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 12rem;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--minerva-ink);
+  border-radius: 0;
+  background: var(--minerva-paper);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+/* An image's channels drawn in their own style, under its tiles. */
+._imageLines_1ws3y_306 {
+  padding: 0 0 4px;
+}
+
+._chImage_1ws3y_310 {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--minerva-quiet);
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._chImage_1ws3y_310:not(:first-child) {
+  margin-top: 4px;
+}
+
+/* Chips drag onto groups (ChannelChip; drops in ImagesTab). */
+._draggable_1ws3y_325 {
+  cursor: grab;
+}
+
+/* In no group. */
+._imageBody_1ws3y_330 > ._unused_1ws3y_330 > div {
+  border-style: dashed;
+}
+
+/* Between a closed group line's images. */
+._sepRule_1ws3y_335 {
+  align-self: center;
+  width: 1px;
+  height: 14px;
+  margin: 0 3px;
+  background: var(--minerva-edge);
+}
+
+/* The dashed "+" chip ending an open group's lines (on .bare). */
+._addChip_1ws3y_344 {
+  grid-column: 1;
+  box-sizing: border-box;
+  width: 60px;
+  border: 1px dashed var(--minerva-edge);
+  font-size: 13px;
+}
+
+._addChip_1ws3y_344:hover {
+  border-color: var(--minerva-ink);
+}
+
+/* Images: the body's half; its header stays put while the images scroll. */
+._imagesHead_1ws3y_357 {
+  position: sticky;
+  top: 0;
+  /* Above rows scrolled under it (their actions stack). */
+  z-index: 3;
+  height: auto;
+  padding: 8px var(--minerva-inset) 0;
+  background: var(--minerva-paper);
+}
+
+/* An image line's eye: after the search, before the hover actions. */
+._imageEyeCell_1ws3y_368 {
+  display: flex;
+  grid-row: 1;
+  grid-column: 4;
+}
+
+/* An image line's chips: under the name, to the line's end. */
+._imageBody_1ws3y_330 {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  min-height: 22px;
+}
+
+/* An image's channels: even tiles on their own line under the name. */
+._imageBody_1ws3y_330._tiles_1ws3y_382 {
+  display: grid;
+  /* As many chip-wide columns as fit (ChannelChip's one width). */
+  grid-template-columns: repeat(auto-fill, 60px);
+  margin: 2px 0 4px;
+  font-size: 11px;
+}
+
+._noMatch_1ws3y_390 {
+  grid-column: 1 / -1;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  line-height: 22px;
+}
+
+/* An image's channel search, beside its name. */
+._imageSearchCell_1ws3y_398 {
+  display: flex;
+  grid-row: 1;
+  grid-column: 3;
+  min-width: 0;
+}
+
+/* A one-channel image's chip: on its name line, in the search's cell. */
+._imageBody_1ws3y_330._imageBodyInline_1ws3y_406 {
+  grid-row: 1;
+  grid-column: 3;
+}
+
+/* Optimize colors: lock chips to keep, Optimize recolors the rest. */
+._optPanel_1ws3y_412 {
+  width: 15rem;
+  padding: 8px;
+}
+
+._optHead_1ws3y_417 {
+  color: var(--minerva-ink);
+  font-weight: 500;
+}
+
+._optHint_1ws3y_422 {
+  margin: 2px 0 8px;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+._optRows_1ws3y_429 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 16rem;
+  /* Room for the rows' focus outlines, which the scroll would clip. */
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+/* On minervaTheme.menuItem: a chip, its lock, "Locked". */
+._optRow_1ws3y_429 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+}
+
+._optRow_1ws3y_429[aria-pressed="true"] {
+  color: var(--minerva-ink);
+}
+
+._optLock_1ws3y_455 {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+._optFoot_1ws3y_461 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
+._draggedChip_1ws3y_469 {
+  /* The panel's ground under it, so an outlined chip reads over the image. */
+  background: var(--minerva-paper);
+  cursor: grabbing;
+}
+
+/* A group's chip dragged out: a drop here would remove it from the group. */
+._groups_1ws3y_59 [data-leaving],
+._draggedChip_1ws3y_469[data-leaving] {
+  opacity: 0.45;
+}
+/* On minervaTheme.input. */
+._search_jypkg_2 {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+/*
+ * Chips clamped to `--rows` rows of 22px; past the fit they stay laid out but
+ * unseen, so they can be measured. Open, they all wrap.
+ */
+._clamp_12u14_5 {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  min-height: 22px;
+}
+
+._clamp_12u14_5:not(._open_12u14_14) {
+  max-height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px);
+  overflow: hidden;
+}
+
+._clamp_12u14_5._open_12u14_14 {
+  padding-bottom: 2px;
+}
+
+/* Chips keep their one width (ChannelChip's cell). */
+._clamp_12u14_5 > div {
+  flex: none;
+  min-width: 0;
+}
+
+._more_12u14_29,
+._less_12u14_30 {
+  position: absolute;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  cursor: pointer;
+}
+
+._more_12u14_29:hover,
+._less_12u14_30:hover {
+  color: var(--minerva-ink);
+}
+
+._more_12u14_29 {
+  padding: 0 4px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+/* Closes an opened line (when `onClose` is given). */
+._less_12u14_30 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  padding: 0;
+}
+
+._less_12u14_30 svg {
+  width: 10px;
+  height: 10px;
 }
 ._eye_16wgf_1 {
   display: inline-flex;
