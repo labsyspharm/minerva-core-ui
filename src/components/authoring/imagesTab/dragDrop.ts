@@ -24,12 +24,20 @@ let leaving: HTMLElement | null = null;
  * (a snapshot that can't change mid-drag), so it can show a drop would remove.
  */
 let ghost: HTMLElement | null = null;
-let blank: HTMLImageElement | undefined;
-const BLANK_GIF =
-  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+/**
+ * Loaded up front: given an image still loading (as a `data:` one is when
+ * just made), the browser drags its own unfaded snapshot over the ghost.
+ */
+const blank =
+  typeof Image === "undefined"
+    ? null
+    : Object.assign(new Image(), {
+        src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+      });
 
 function showGhost(e: DragEvent, source: HTMLElement) {
-  blank ??= Object.assign(new Image(), { src: BLANK_GIF });
+  if (!blank?.complete) return;
   const box = source.getBoundingClientRect();
   ghost = source.cloneNode(true) as HTMLElement;
   ghost.inert = true;
