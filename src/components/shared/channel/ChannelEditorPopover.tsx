@@ -25,6 +25,7 @@ import {
   subscribeStackPalettePending,
 } from "@/lib/imaging/psudoPalette";
 import {
+  assignedDisplayHex,
   effectiveDisplayColor,
   effectiveMaskVisualization,
   effectiveSourceColor,
@@ -279,6 +280,7 @@ export function ChannelEditor(props: {
 
   const rgbDisplay = isRgbDisplayChannel(sc, sourceChannels);
   const color = effectiveDisplayColor(sc, sourceChannels, gc);
+  const hex = assignedDisplayHex(sc, sourceChannels, gc, channelRendering);
   const palettePending = palettePendingIds.includes(sc.id);
   const showHistogram = contrastEditable && isImageChannel(sc) && !rgbDisplay;
   const colorTargetForRow: ChannelColorTarget =
@@ -343,6 +345,7 @@ export function ChannelEditor(props: {
   return (
     <>
       <ChannelRow
+        visible={chip.visible}
         fitting={gmmPendingIds.includes(sc.id)}
         look={props.look}
         label={props.label}
@@ -359,6 +362,7 @@ export function ChannelEditor(props: {
           : !rgbDisplay
             ? {
                 busy: palettePending,
+                colorHex: hex,
                 colorAriaLabel: `Change color of ${sc.name}`,
                 onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => {
                   e.stopPropagation();
