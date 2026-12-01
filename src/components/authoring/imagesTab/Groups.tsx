@@ -114,7 +114,7 @@ function Group(props: Board & { group: ChannelGroup }) {
   };
   const collapse = () => channelActions.clearGroup();
   // Dropped chips join it (see `ChipDragDrop`).
-  const drop = useDroppable({ id: group.id });
+  const drop = useDroppable({ id: group.id, data: { name: group.name } });
   // Rows still waiting for a color (a reload mid-recolor) get one.
   useEffect(() => {
     colorAwaitingRows(group.id);

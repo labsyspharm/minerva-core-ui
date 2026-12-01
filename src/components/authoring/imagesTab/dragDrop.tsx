@@ -16,7 +16,7 @@ import {
   type ChannelChipTone,
   ChipFace,
 } from "@/components/shared/channel/ChannelChip";
-import { DragDrop } from "@/components/shared/common/DragDrop";
+import { DragDrop } from "@/components/shared/DragDrop";
 import { channelActions } from "@/lib/imaging/channelState";
 import styles from "./Split.module.css";
 

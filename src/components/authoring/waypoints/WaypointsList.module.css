@@ -292,20 +292,10 @@
   cursor: not-allowed;
 }
 
-.detailMarkdownSection {
-  flex-shrink: 0;
-}
-
-.detailAnnotationsSection {
-  flex-shrink: 0;
-}
-
-.detailClassesSection {
-  flex-shrink: 0;
-}
 /* ---- Collapsible detail sections ---- */
 
 .detailCollapsible {
+  flex-shrink: 0;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -339,7 +329,7 @@
   outline-offset: -2px;
 }
 
-.detailCollapsibleCollapsed .detailCollapsibleHeader {
+.detailCollapsibleHeader[aria-expanded="false"] {
   border-bottom-color: transparent;
 }
 
@@ -365,10 +355,6 @@
   font-weight: 400;
   color: var(--minerva-quiet);
   font-variant-numeric: tabular-nums;
-}
-
-.detailCollapsibleBody {
-  flex-shrink: 0;
 }
 
 /* ---- Channel group combobox (waypoint detail) ---- */

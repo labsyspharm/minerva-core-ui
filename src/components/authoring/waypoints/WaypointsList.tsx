@@ -4,10 +4,10 @@ import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
 import { WaypointClassViews } from "@/components/shared/channel/FeatureTable";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
-import { DragDrop, draggingClass } from "@/components/shared/common/DragDrop";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { TrashIcon } from "@/components/shared/common/TrashIcon";
 import { cx } from "@/components/shared/cx";
+import { DragDrop, draggingClass } from "@/components/shared/DragDrop";
 import JumpToViewIcon from "@/components/shared/icons/jump-to-view.svg?react";
 import OverwriteViewIcon from "@/components/shared/icons/overwrite-view.svg?react";
 import AnnotationsIcon from "@/components/shared/icons/shapes.svg?react";
@@ -61,11 +61,21 @@ function SortableRow(props: {
   className: string;
   children: React.ReactNode;
 }) {
-  const sortable = useSortable({ id: props.id, disabled: props.disabled });
+  const sortable = useSortable({
+    id: props.id,
+    disabled: props.disabled,
+    // Read out while dragged or dropped on (`DragDrop`).
+    data: { name: props.label },
+  });
   return (
     <li
       ref={sortable.setNodeRef}
-      className={cx(props.className, sortable.isDragging && draggingClass)}
+      className={cx(
+        props.className,
+        // A column for the handle.
+        !props.disabled && styles.compactRowEditable,
+        sortable.isDragging && draggingClass,
+      )}
       style={{
         transform: CSS.Translate.toString(sortable.transform),
         transition: sortable.transition,
@@ -93,20 +103,12 @@ function SortableRow(props: {
 function DetailSection(props: {
   title: string;
   count?: number;
-  className: string;
   open: boolean;
   onToggle: () => void;
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className={cx(
-        styles.detailCollapsible,
-        minervaTheme.surface,
-        props.className,
-        !props.open && styles.detailCollapsibleCollapsed,
-      )}
-    >
+    <div className={cx(styles.detailCollapsible, minervaTheme.surface)}>
       <button
         type="button"
         className={cx(minervaTheme.focusRing, styles.detailCollapsibleHeader)}
@@ -126,9 +128,7 @@ function DetailSection(props: {
           )}
         </span>
       </button>
-      {props.open ? (
-        <div className={styles.detailCollapsibleBody}>{props.children}</div>
-      ) : null}
+      {props.open ? props.children : null}
     </div>
   );
 }
@@ -626,11 +626,11 @@ const WaypointsList = (props: WaypointsListProps) => {
         <div className={panel.emptyMessage}>No waypoints yet</div>
       ) : (
         <ul
-          className={[
+          className={cx(
             styles.rows,
             panel.authorPanelBody,
             panel.thinScrollbar,
-          ].join(" ")}
+          )}
         >
           {waypoints.map((story, index) => {
             const storyId = story.id;
@@ -646,7 +646,6 @@ const WaypointsList = (props: WaypointsListProps) => {
                 disabled={!canEdit}
                 className={cx(
                   styles.compactRow,
-                  canEdit && styles.compactRowEditable,
                   isActive && minervaTheme.selectLeft,
                 )}
               >
@@ -819,7 +818,7 @@ const WaypointsList = (props: WaypointsListProps) => {
         </div>
 
         <div
-          className={[styles.detailBody, panel.thinScrollbar].join(" ")}
+          className={cx(styles.detailBody, panel.thinScrollbar)}
           ref={detailBodyRef}
         >
           <div className={styles.detailBodyInner}>
@@ -932,11 +931,7 @@ const WaypointsList = (props: WaypointsListProps) => {
                 </div>
               </div>
             ) : null}
-            <DetailSection
-              title="Markdown"
-              className={styles.detailMarkdownSection}
-              {...fold("markdown")}
-            >
+            <DetailSection title="Markdown" {...fold("markdown")}>
               <WaypointContentEditor
                 key={detailStory.id}
                 variant="detail"
@@ -948,7 +943,6 @@ const WaypointsList = (props: WaypointsListProps) => {
               <DetailSection
                 title="Classes"
                 count={classTables.length}
-                className={styles.detailClassesSection}
                 {...fold("classes")}
               >
                 <WaypointClassViews
@@ -961,7 +955,6 @@ const WaypointsList = (props: WaypointsListProps) => {
             <DetailSection
               title="Annotations"
               count={detailAnnotationCount}
-              className={styles.detailAnnotationsSection}
               {...fold("annotations")}
             >
               <WaypointAnnotationEditor

@@ -48,6 +48,12 @@ const isAnnotationLayerColorLocked = (annotation: Shape): boolean => {
   return false;
 };
 
+/** A polygon's brush modes: add to it, or erase from it. */
+const brushModes = [
+  { mode: "add", title: "Add with brush", Icon: AddBrushIcon },
+  { mode: "subtract", title: "Erase with brush", Icon: EraserIcon },
+] as const;
+
 interface LayersPanelProps {
   className?: string;
   itemListVariant?: ItemListVariant;
@@ -506,16 +512,6 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     }
   };
 
-  const handleDelete = (itemId: string) => {
-    // Find if it's a group or annotation
-    const group = shapeGroups.find((g) => g.id === itemId);
-    if (group) {
-      deleteGroup(itemId);
-    } else {
-      removeShape(itemId);
-    }
-  };
-
   const headerSelectedAnnotation =
     selectedLayerId == null
       ? undefined
@@ -587,10 +583,6 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     selectedGroupId !== null ||
     !shapes.some((a) => a.id === selectedShapeIds[0]);
 
-  const handleToggleExpand = (itemId: string) => {
-    toggleGroupExpanded(itemId);
-  };
-
   // An annotation dropped on a group moves into it.
   const handleItemDrop = (draggedId: string, targetId: string) => {
     // Find if target is a group
@@ -610,16 +602,9 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     }
   };
 
-  // A polygon's brush modes: add to it, or erase from it.
-  const brushModes = [
-    { mode: "add", title: "Add with brush", Icon: AddBrushIcon },
-    { mode: "subtract", title: "Erase with brush", Icon: EraserIcon },
-  ] as const;
-
   const itemActions = (item: ListItem) => {
     if (item.metadata?.type === "shape") {
       const annotation = item.metadata.shape;
-      if (!annotation) return null;
       const isPolygon = annotation.type === "polygon";
 
       return (
@@ -733,13 +718,11 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
           onItemClick={handleItemClick}
           onToggleVisibility={handleToggleVisibility}
           onItemDoubleClick={handleItemDoubleClick}
-          onDelete={handleDelete}
-          onToggleExpand={handleToggleExpand}
+          onToggleExpand={toggleGroupExpanded}
           onItemDrop={handleItemDrop}
           showVisibilityToggle={true}
           visibilityToggleLeading={true}
           compactRows={true}
-          showDeleteButton={false}
           showExpandToggle={true}
           headerActions={
             hasUnifiedToolbar ? undefined : (

@@ -5,11 +5,13 @@
  */
 import {
   type Active,
+  type Announcements,
   closestCenter,
   DndContext,
   type DragEndEvent,
   KeyboardSensor,
   type Modifier,
+  type Over,
   PointerSensor,
   pointerWithin,
   useSensor,
@@ -28,6 +30,31 @@ export const draggingClass = styles.dragging;
 
 /** A sortable list's rows move only along it. */
 const alongList: Modifier = ({ transform }) => ({ ...transform, x: 0 });
+
+/**
+ * What a screen reader hears: each item's `data.name`, where dnd-kit would
+ * read out raw ids.
+ */
+const nameOf = (item: Active | Over | null) =>
+  String(item?.data.current?.name ?? "item");
+const onOther = (active: Active, over: Over | null) =>
+  over && over.id !== active.id ? over : null;
+const accessibility: { announcements: Announcements } = {
+  announcements: {
+    onDragStart: ({ active }) => `Picked up ${nameOf(active)}.`,
+    onDragOver: ({ active, over }) => {
+      const target = onOther(active, over);
+      return target ? `Over ${nameOf(target)}.` : undefined;
+    },
+    onDragEnd: ({ active, over }) => {
+      const target = onOther(active, over);
+      return target
+        ? `Dropped ${nameOf(active)} on ${nameOf(target)}.`
+        : `Dropped ${nameOf(active)}.`;
+    },
+    onDragCancel: ({ active }) => `Put back ${nameOf(active)}.`,
+  },
+};
 
 export function DragDrop(props: {
   /**
@@ -56,6 +83,7 @@ export function DragDrop(props: {
   };
   return (
     <DndContext
+      accessibility={accessibility}
       sensors={sensors}
       collisionDetection={props.sortable ? closestCenter : pointerWithin}
       modifiers={props.sortable ? [alongList] : undefined}
