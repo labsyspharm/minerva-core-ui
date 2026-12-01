@@ -194,6 +194,9 @@
   line-height: 1.2;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  /* Firefox has no spin-button pseudo-elements; this hides its arrows. */
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .limitInput::-webkit-outer-spin-button,
