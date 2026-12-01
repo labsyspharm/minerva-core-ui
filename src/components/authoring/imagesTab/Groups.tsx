@@ -1,6 +1,6 @@
 import { useDroppable } from "@dnd-kit/core";
 import { type ReactNode, useEffect, useState } from "react";
-import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
+import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
@@ -28,16 +28,11 @@ import {
 } from "@/lib/imaging/channelState";
 import { groupMembers, type Member } from "@/lib/imaging/channelUnits";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
+import { ChannelChip, type ChannelChipTone } from "./ChannelChip";
 import { ClampedChips } from "./ClampedChips";
-import { MoreMenu } from "./MoreMenu";
+import type { Shared } from "./ImagesTab";
+import { ChannelMenu, MoreMenu } from "./MoreMenu";
 import { OptimizePanel } from "./OptimizePanel";
-import {
-  EditorActions,
-  InlineEditor,
-  SectionHead,
-  type Shared,
-  UnitChip,
-} from "./parts";
 import styles from "./Split.module.css";
 
 /** Filled when drawn, outlined when not; no color yet reads as such. */
@@ -45,13 +40,14 @@ const toneOf = (hex: string, drawn: boolean): ChannelChipTone =>
   !hex ? "unassigned" : drawn ? "on" : "outlined";
 
 type Board = Shared & {
+  /** The group whose name is being edited (a new one starts so). */
   renaming: string | null;
   setRenaming: (groupId: string | null) => void;
 };
 
 /**
- * The Channel groups section. Its header folds the whole list to that one
- * line; each group is a line of its channel chips, whose "+N" (past the fit)
+ * The Channel groups list (its section and header are the tab's). Each
+ * group is a line of its channel chips, whose "+N" (past the fit)
  * wraps it to show them all. The selected group is the open one: a line per
  * channel, its chip beside its histogram and color. Expanding a group (its
  * chevron) selects it, as clicking its name does; collapsing it deselects
@@ -65,40 +61,13 @@ type Board = Shared & {
  * Each line's eye shows or hides all of that group, leaving the others (and
  * the selection) alone.
  */
-export function Groups(
-  props: Shared & { folded: boolean; onFold: (folded: boolean) => void },
-) {
-  const { state, folded, onFold } = props;
-  const [renaming, setRenaming] = useState<string | null>(null);
-  const board = { ...props, renaming, setRenaming };
+export function Groups(props: Board) {
   return (
-    <section className={styles.groups} aria-label="Channel groups">
-      <SectionHead
-        label="Channel groups"
-        folded={folded}
-        count={state.groups.length}
-        onToggle={() => onFold(!folded)}
-      >
-        <PanelIconButton
-          variant="row"
-          title="New group from view"
-          aria-label="New group"
-          onClick={() => {
-            onFold(false);
-            setRenaming(channelActions.createGroupFromView());
-          }}
-        >
-          <PlusIcon />
-        </PanelIconButton>
-      </SectionHead>
-      {folded ? null : (
-        <ul className={cx(styles.list, panel.thinScrollbar)}>
-          {state.groups.map((group) => (
-            <Group key={group.id} {...board} group={group} />
-          ))}
-        </ul>
-      )}
-    </section>
+    <ul className={cx(styles.list, panel.thinScrollbar)}>
+      {props.state.groups.map((group) => (
+        <Group key={group.id} {...props} group={group} />
+      ))}
+    </ul>
   );
 }
 
@@ -113,7 +82,7 @@ function Group(props: Board & { group: ChannelGroup }) {
     channelActions.showGroup(group.id);
   };
   const collapse = () => channelActions.clearGroup();
-  // Dropped chips join it (see `ChipDragDrop`).
+  // Dropped chips join it (see `dropChip` in ImagesTab).
   const drop = useDroppable({ id: group.id, data: { name: group.name } });
   // Rows still waiting for a color (a reload mid-recolor) get one.
   useEffect(() => {
@@ -137,7 +106,7 @@ function Group(props: Board & { group: ChannelGroup }) {
     const visible = isRowVisible(state, m.row.id);
     const hex = m.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, m.id, m.row);
     return (
-      <UnitChip
+      <ChannelChip
         key={m.key}
         id={m.id}
         fromGroupId={group.id}
@@ -187,12 +156,12 @@ function Group(props: Board & { group: ChannelGroup }) {
       );
     }
     return (
-      <InlineEditor
-        key={m.key}
+      <ChannelEditor
+        key={`${m.key}:${editing.key}`}
         chip={editing}
         className={styles.chLine}
         label={chip(m)}
-        actions={lineActs(m, <EditorActions chip={editing} state={state} />)}
+        actions={lineActs(m, <ChannelMenu chip={editing} state={state} />)}
       />
     );
   };

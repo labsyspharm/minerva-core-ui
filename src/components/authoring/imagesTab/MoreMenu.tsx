@@ -1,8 +1,13 @@
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
+import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
 import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
+import { resetContrastToAuto } from "@/lib/imaging/channelColorTools";
+import { isGmmEligible } from "@/lib/imaging/channelKind";
+import { type ChannelState, findChannel } from "@/lib/imaging/channelState";
+import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
 import { AnchoredPopover } from "./AnchoredPopover";
 import styles from "./Split.module.css";
 
@@ -111,5 +116,44 @@ export function MoreMenu(props: {
         </AnchoredPopover>
       ) : null}
     </>
+  );
+}
+
+/**
+ * A channel line's "⋯" (when contrast is editable here), whose Reset to auto
+ * limits sets the style `chip` edits to the channel's fitted range.
+ */
+export function ChannelMenu(props: {
+  chip: ImageChannelChip;
+  state: ChannelState;
+}) {
+  const { chip, state } = props;
+  const nav = useAuthorChannelNav();
+  // Where the GMM fit applies: intensity, not 8-bit or H&E.
+  const sc = findChannel(state, chip.sourceId);
+  if (
+    nav?.contrastEditable === false ||
+    !sc ||
+    !isGmmEligible(sc, state.sourceChannels)
+  ) {
+    return null;
+  }
+  const { groupId, groupRowId: rowId } = chip;
+  return (
+    <MoreMenu
+      name={sc.name}
+      items={[
+        {
+          label: "Reset to auto limits",
+          // Not fitted yet (rows loaded with a story skip the automatic
+          // fit): the pick fits it first.
+          onSelect: () =>
+            void resetContrastToAuto(
+              sc.id,
+              groupId && rowId ? { groupId, rowId } : undefined,
+            ),
+        },
+      ]}
+    />
   );
 }

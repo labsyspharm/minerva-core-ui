@@ -146,11 +146,6 @@ export type ChannelContrastEditorProps = {
   sourceDataTypeId?: string;
   /** Finite sample span for a float plane. Absent for integer dtypes. */
   floatRange?: { min: number; max: number } | null;
-  /**
-   * `inline` (Images tab): quiet limits and a taller plot, on one line.
-   * `compact`: the same, with a plot no taller than a chip.
-   */
-  look?: "inline" | "compact";
 };
 
 export function renderingForSource<K extends ChannelRendering["kind"]>(
@@ -486,14 +481,9 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
   const trimmed = chart.startBin > 0;
 
   return (
+    // On one line, quiet limits over a plot no taller than a chip.
     <div
-      className={[
-        styles.wrap,
-        props.look ? styles.wrapInline : null,
-        props.look === "compact" ? styles.wrapCompact : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`${styles.wrap} ${styles.wrapInline} ${styles.wrapCompact}`}
     >
       <input
         type="text"

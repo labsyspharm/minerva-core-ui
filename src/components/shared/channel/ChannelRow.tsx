@@ -3,6 +3,7 @@ import {
   ChannelContrastEditor,
   type ChannelContrastEditorProps,
 } from "@/components/shared/channel/ChannelContrastEditor";
+import { cx } from "@/components/shared/cx";
 import ColorIcon from "@/components/shared/icons/annotation-color.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
@@ -127,18 +128,15 @@ type ChannelRowProps = {
   colorAriaLabel?: string;
   busy?: boolean;
   fitting?: boolean;
-  /**
-   * `inline`: a narrow label slot, quiet limits, a taller
-   * plot and `trailing` at the end.
-   * `compact`: the same, no taller than a chip (a group's channel lines).
-   */
-  look?: "inline" | "compact";
   /** The row's name slot (e.g. the channel's chip). */
   label?: ReactNode;
   onColorClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
-/** One-row channel editor: the chip, histogram, color, optional action. */
+/**
+ * One-row channel editor, no taller than a chip: a narrow label slot (the
+ * chip), quiet limits over the histogram, color, then `trailing`.
+ */
 export function ChannelRow(props: ChannelRowProps) {
   const {
     contrast,
@@ -160,14 +158,12 @@ export function ChannelRow(props: ChannelRowProps) {
 
   return (
     <div
-      className={[
+      className={cx(
         styles.channelRow,
-        props.look ? styles.lookInline : null,
-        props.look === "compact" ? styles.lookCompact : null,
-        fitting ? minervaTheme.busyOverlay : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+        styles.lookInline,
+        styles.lookCompact,
+        fitting && minervaTheme.busyOverlay,
+      )}
       aria-busy={fitting || undefined}
       title={fitting ? "Fitting contrast…" : undefined}
     >
@@ -184,9 +180,7 @@ export function ChannelRow(props: ChannelRowProps) {
           <div className={styles.channelNameSlot}>{props.label}</div>
         </div>
         <div className={styles.channelRowMid}>
-          {contrast ? (
-            <ChannelContrastEditor {...contrast} look={props.look} />
-          ) : null}
+          {contrast ? <ChannelContrastEditor {...contrast} /> : null}
           {showMask && onMaskVisualizationChange ? (
             <MaskModeControls
               value={maskVisualization}

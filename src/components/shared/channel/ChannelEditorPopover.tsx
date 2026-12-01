@@ -11,6 +11,7 @@ import {
 } from "@/components/shared/channel/ChannelContrastEditor";
 import { ChannelRow } from "@/components/shared/channel/ChannelRow";
 import { featureTableRowExtras } from "@/components/shared/channel/FeatureTable";
+import { lockRow } from "@/lib/imaging/channelColorTools";
 import {
   isImageChannel,
   isMaskChannel,
@@ -194,17 +195,19 @@ function ChannelColorPicker(props: {
   );
 }
 
+/**
+ * A channel's one-line editor (name or `label`, contrast, color, then
+ * `actions`). A color picked for a group's row locks it. Key it by
+ * `chip.key`, so it starts over when the chip edits another style.
+ */
 export function ChannelEditor(props: {
   /** The chip it opens from. */
   chip: ImageChannelChip;
-  /** See `ChannelRow`'s `look`. */
-  look?: "inline" | "compact";
+  className: string;
   /** Extra controls at the row's end (e.g. a "⋯" with Reset to auto limits). */
   actions?: React.ReactNode;
   /** The row's name slot; see `ChannelRow`'s `label`. */
   label?: React.ReactNode;
-  /** A color was picked for a group's row (e.g. to lock it). */
-  onGroupColorPicked?: (groupId: string, rowId: string) => void;
 }) {
   const { chip } = props;
   const nav = useAuthorChannelNav();
@@ -308,7 +311,7 @@ export function ChannelEditor(props: {
 
   const commitColor = (target: ChannelColorTarget | null) => {
     if (commitChannelColorTarget(target) && target?.scope === "group") {
-      props.onGroupColorPicked?.(target.groupId, target.rowId);
+      lockRow(target.groupId, target.rowId);
     }
   };
 
@@ -341,10 +344,9 @@ export function ChannelEditor(props: {
     : undefined;
 
   return (
-    <>
+    <div className={props.className}>
       <ChannelRow
         fitting={gmmPendingIds.includes(sc.id)}
-        look={props.look}
         label={props.label}
         trailing={props.actions}
         contrast={contrast}
@@ -378,6 +380,6 @@ export function ChannelEditor(props: {
           }}
         />
       ) : null}
-    </>
+    </div>
   );
 }

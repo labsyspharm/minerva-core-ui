@@ -1,11 +1,13 @@
+import { type Active, DragOverlay, useDndContext } from "@dnd-kit/core";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
-import type {
-  ChannelChipMark,
-  ChannelChipTone,
-} from "@/components/shared/channel/ChannelChip";
+import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover";
+import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { cx } from "@/components/shared/cx";
+import { DragDrop } from "@/components/shared/DragDrop";
+import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
   PanelIconButton,
@@ -29,19 +31,58 @@ import {
 import { groupsUsing, imageUnits, type Unit } from "@/lib/imaging/channelUnits";
 import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
 import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
+import {
+  ChannelChip,
+  type ChannelChipMark,
+  type ChannelChipTone,
+  type ChipDrag,
+  ChipFace,
+} from "./ChannelChip";
 import { ChannelSearch } from "./ChannelSearch";
 import { ClampedChips } from "./ClampedChips";
-import { ChipDragDrop } from "./dragDrop";
 import { Groups } from "./Groups";
 import { ImageEye } from "./ImageEye";
-import {
-  EditorActions,
-  InlineEditor,
-  SectionHead,
-  type Shared,
-  UnitChip,
-} from "./parts";
+import { ChannelMenu } from "./MoreMenu";
 import styles from "./Split.module.css";
+
+/** What the tab hands each of its sections. */
+export type Shared = {
+  state: ChannelState;
+  onWarm: (sourceId: string) => void;
+  /** The group whose "+" has turned the image tiles into its add list. */
+  adding: string | null;
+  setAdding: (groupId: string | null) => void;
+};
+
+/** A section header: chevron and label fold the section to this one line. */
+function SectionHead(props: {
+  label: string;
+  folded: boolean;
+  count: number;
+  onToggle: () => void;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className={cx(styles.head, props.className)}>
+      <h2 className={styles.sectionLabel}>
+        <button
+          type="button"
+          className={cx(minervaTheme.focusRing, styles.bare, styles.fold)}
+          aria-expanded={!props.folded}
+          onClick={props.onToggle}
+        >
+          <ChevronIcon direction={props.folded ? "right" : "down"} />
+          {props.label}
+          {props.folded ? (
+            <span className={styles.count}>{props.count}</span>
+          ) : null}
+        </button>
+      </h2>
+      {props.children}
+    </div>
+  );
+}
 
 /** Drawn: some channel of the image is on screen. */
 function isImageDrawn(state: ChannelState, units: Unit[]) {
@@ -61,6 +102,8 @@ export function ImagesTab(props: {
 }) {
   const state = useChannelState();
   const [groupsFolded, setGroupsFolded] = useState(false);
+  // The group whose name is being edited (a new one starts so).
+  const [renaming, setRenaming] = useState<string | null>(null);
   const [imagesFolded, setImagesFolded] = useState(false);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   // Each image's channel search.
@@ -108,7 +151,29 @@ export function ImagesTab(props: {
     picking: Boolean(addingGroup),
     bodyClassName: addingGroup ? styles.addingFrame : undefined,
     dockAfter: showGroups ? (
-      <Groups {...shared} folded={groupsFolded} onFold={setGroupsFolded} />
+      <section className={styles.groups} aria-label="Channel groups">
+        <SectionHead
+          label="Channel groups"
+          folded={groupsFolded}
+          count={state.groups.length}
+          onToggle={() => setGroupsFolded(!groupsFolded)}
+        >
+          <PanelIconButton
+            variant="row"
+            title="New group from view"
+            aria-label="New group"
+            onClick={() => {
+              setGroupsFolded(false);
+              setRenaming(channelActions.createGroupFromView());
+            }}
+          >
+            <PlusIcon />
+          </PanelIconButton>
+        </SectionHead>
+        {groupsFolded ? null : (
+          <Groups {...shared} renaming={renaming} setRenaming={setRenaming} />
+        )}
+      </section>
     ) : null,
     bodyBefore: (addImage) =>
       state.images.length > 0 ? (
@@ -184,7 +249,47 @@ export function ImagesTab(props: {
       />
     ),
   });
-  return <ChipDragDrop>{tab}</ChipDragDrop>;
+  return (
+    <DragDrop onDrop={dropChip}>
+      {tab}
+      <DraggedChip />
+    </DragDrop>
+  );
+}
+
+/**
+ * A chip dropped on another group is added there; one from a group dropped
+ * on none leaves it (fading, in its group and under the cursor, meanwhile).
+ */
+function dropChip(dragged: Active, groupId: string | null) {
+  const { sourceId, fromGroupId } = dragged.data.current as ChipDrag;
+  if (groupId === null) {
+    if (fromGroupId) channelActions.removeFromGroup(fromGroupId, sourceId);
+  } else if (groupId !== fromGroupId) {
+    channelActions.addToGroup(groupId, sourceId);
+  }
+}
+
+/**
+ * The chip under the cursor. In the body: the sidebar's transform would
+ * otherwise offset its fixed position.
+ */
+function DraggedChip() {
+  const { active, over } = useDndContext();
+  const chip = active?.data.current as ChipDrag | undefined;
+  return createPortal(
+    <DragOverlay dropAnimation={null}>
+      {chip ? (
+        <div
+          className={styles.draggedChip}
+          data-leaving={chip.fromGroupId && !over ? "" : undefined}
+        >
+          <ChipFace name={chip.name} hex={chip.hex} tone={chip.tone} />
+        </div>
+      ) : null}
+    </DragOverlay>,
+    document.body,
+  );
 }
 
 /** How one tile draws (`imageLooks`, or `addLooks` while adding). */
@@ -344,7 +449,7 @@ function ImageChips(
     setShownNow(null);
   });
   const chip = (u: Look, className?: string) => (
-    <UnitChip
+    <ChannelChip
       key={u.key}
       id={u.id}
       className={className}
@@ -390,12 +495,12 @@ function ImageChips(
           {own.map((u) => {
             const editing = editorChip(state, u.id);
             return editing ? (
-              <InlineEditor
-                key={u.key}
+              <ChannelEditor
+                key={`${u.key}:${editing.key}`}
                 chip={editing}
                 className={styles.chLine}
                 label={chip(u)}
-                actions={<EditorActions chip={editing} state={state} />}
+                actions={<ChannelMenu chip={editing} state={state} />}
               />
             ) : null;
           })}

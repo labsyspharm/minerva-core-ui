@@ -321,7 +321,7 @@
   margin-top: 4px;
 }
 
-/* Chips drag onto groups (dragDrop.tsx). */
+/* Chips drag onto groups (ChannelChip; drops in ImagesTab). */
 .draggable {
   cursor: grab;
 }
@@ -465,7 +465,7 @@
   margin-top: 8px;
 }
 
-/* The chip under the cursor while dragged (dragDrop.tsx). */
+/* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
 .draggedChip {
   /* The panel's ground under it, so an outlined chip reads over the image. */
   background: var(--minerva-paper);
