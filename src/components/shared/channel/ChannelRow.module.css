@@ -163,13 +163,7 @@
   color: var(--minerva-quiet);
 }
 
-/* Hidden channel: outline of the assigned color, not a solid icon. */
-.channelColorUnfilled svg {
-  fill: transparent;
-  stroke: var(--swatch-color, currentColor);
-  stroke-width: 1.5;
-}
-
+/* Flat, square swatch (no button bevel). */
 .maskVizOption {
   display: inline-flex;
   align-items: center;
