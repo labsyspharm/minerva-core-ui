@@ -120,14 +120,6 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
   );
   const [editLabelValue, setEditLabelValue] = React.useState("");
 
-  // Local state for drag and drop
-  const [draggedAnnotationId, setDraggedAnnotationId] = React.useState<
-    string | null
-  >(null);
-  const [_dropTargetGroupId, setDropTargetGroupId] = React.useState<
-    string | null
-  >(null);
-
   const [selectedGroupId, setSelectedGroupId] = React.useState<string | null>(
     null,
   );
@@ -599,115 +591,67 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     toggleGroupExpanded(itemId);
   };
 
-  const handleDragStart = (itemId: string, event: React.DragEvent) => {
-    setDraggedAnnotationId(itemId);
-    event.dataTransfer.effectAllowed = "move";
-  };
+  // An annotation dropped on a group moves into it.
+  const handleItemDrop = (draggedId: string, targetId: string) => {
+    // Find if target is a group
+    const targetGroup = shapeGroups.find((g) => g.id === targetId);
+    if (!targetGroup) return;
 
-  const handleDragEnd = () => {
-    setDraggedAnnotationId(null);
-    setDropTargetGroupId(null);
-  };
-
-  const handleDragOver = (itemId: string, event: React.DragEvent) => {
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "move";
-    setDropTargetGroupId(itemId);
-  };
-
-  const handleDragLeave = () => {
-    setDropTargetGroupId(null);
-  };
-
-  const handleDrop = (targetId: string, _draggedId: string) => {
-    // Handle drag and drop between groups
-    if (draggedAnnotationId && draggedAnnotationId !== targetId) {
-      // Find if target is a group
-      const targetGroup = shapeGroups.find((g) => g.id === targetId);
-
-      if (targetGroup) {
-        // First, remove the annotation from any groups it already belongs to
-        shapeGroups.forEach((group) => {
-          if (group.shapeIds.includes(draggedAnnotationId)) {
-            removeShapeFromGroup(group.id, draggedAnnotationId);
-          }
-        });
-
-        // Then add it to the target group if not already present
-        if (!targetGroup.shapeIds.includes(draggedAnnotationId)) {
-          addShapeToGroup(targetId, draggedAnnotationId);
-        }
+    // First, remove the annotation from any groups it already belongs to
+    shapeGroups.forEach((group) => {
+      if (group.shapeIds.includes(draggedId)) {
+        removeShapeFromGroup(group.id, draggedId);
       }
+    });
+
+    // Then add it to the target group if not already present
+    if (!targetGroup.shapeIds.includes(draggedId)) {
+      addShapeToGroup(targetId, draggedId);
     }
-    setDraggedAnnotationId(null);
-    setDropTargetGroupId(null);
   };
+
+  // A polygon's brush modes: add to it, or erase from it.
+  const brushModes = [
+    { mode: "add", title: "Add with brush", Icon: AddBrushIcon },
+    { mode: "subtract", title: "Erase with brush", Icon: EraserIcon },
+  ] as const;
 
   const itemActions = (item: ListItem) => {
     if (item.metadata?.type === "shape") {
       const annotation = item.metadata.shape;
       if (!annotation) return null;
       const isPolygon = annotation.type === "polygon";
-      const isBrushActive =
-        isPolygon &&
-        brushEditTargetId === annotation.id &&
-        brushEditMode === "add";
-      const isEraserActive =
-        isPolygon &&
-        brushEditTargetId === annotation.id &&
-        brushEditMode === "subtract";
 
       return (
         <div className={styles.brushEditActions}>
-          {/* Brush add mode */}
-          {isPolygon && (
-            <PanelIconButton
-              variant="row"
-              active={isBrushActive}
-              onClick={(e) => {
-                e.stopPropagation();
-
-                // Ensure polygon is visible before editing
-                if (hiddenShapeIds.has(annotation.id)) {
-                  toggleShapeVisibility(annotation.id);
-                }
-
-                if (isBrushActive) {
-                  stopBrushEdit();
-                } else {
-                  startBrushEdit(annotation.id, "add");
-                }
-              }}
-              title="Add with brush"
-            >
-              <AddBrushIcon className={styles.brushEditIcon} />
-            </PanelIconButton>
-          )}
-
-          {/* Brush subtract (eraser) mode */}
-          {isPolygon && (
-            <PanelIconButton
-              variant="row"
-              active={isEraserActive}
-              onClick={(e) => {
-                e.stopPropagation();
-
-                // Ensure polygon is visible before editing
-                if (hiddenShapeIds.has(annotation.id)) {
-                  toggleShapeVisibility(annotation.id);
-                }
-
-                if (isEraserActive) {
-                  stopBrushEdit();
-                } else {
-                  startBrushEdit(annotation.id, "subtract");
-                }
-              }}
-              title="Erase with brush"
-            >
-              <EraserIcon className={styles.brushEditIcon} />
-            </PanelIconButton>
-          )}
+          {isPolygon
+            ? brushModes.map(({ mode, title, Icon }) => {
+                const active =
+                  brushEditTargetId === annotation.id && brushEditMode === mode;
+                return (
+                  <PanelIconButton
+                    key={mode}
+                    variant="row"
+                    active={active}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      // Ensure polygon is visible before editing
+                      if (hiddenShapeIds.has(annotation.id)) {
+                        toggleShapeVisibility(annotation.id);
+                      }
+                      if (active) {
+                        stopBrushEdit();
+                      } else {
+                        startBrushEdit(annotation.id, mode);
+                      }
+                    }}
+                    title={title}
+                  >
+                    <Icon className={styles.brushEditIcon} />
+                  </PanelIconButton>
+                );
+              })
+            : null}
         </div>
       );
     }
@@ -791,11 +735,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
           onItemDoubleClick={handleItemDoubleClick}
           onDelete={handleDelete}
           onToggleExpand={handleToggleExpand}
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
+          onItemDrop={handleItemDrop}
           showVisibilityToggle={true}
           visibilityToggleLeading={true}
           compactRows={true}

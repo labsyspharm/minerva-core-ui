@@ -1,9 +1,11 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useDroppable } from "@dnd-kit/core";
+import { type ReactNode, useEffect, useState } from "react";
 import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { TrashIcon } from "@/components/shared/common/TrashIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
@@ -27,8 +29,6 @@ import {
 import { groupMembers, type Member } from "@/lib/imaging/channelUnits";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
 import { ClampedChips } from "./ClampedChips";
-import { cx } from "./cx";
-import { useGroupDrop } from "./dragDrop";
 import { MoreMenu } from "./MoreMenu";
 import { OptimizePanel } from "./OptimizePanel";
 import {
@@ -113,12 +113,12 @@ function Group(props: Board & { group: ChannelGroup }) {
     channelActions.showGroup(group.id);
   };
   const collapse = () => channelActions.clearGroup();
-  const { over, dropProps } = useGroupDrop(group.id);
+  // Dropped chips join it (see `ChipDragDrop`).
+  const drop = useDroppable({ id: group.id });
   // Rows still waiting for a color (a reload mid-recolor) get one.
   useEffect(() => {
     colorAwaitingRows(group.id);
   }, [group.id]);
-  const ref = useRef<HTMLLIElement>(null);
   const optimizable = canOptimize(group, state.sourceChannels);
   const shown = isGroupShown(state, group);
   const adding = props.adding === group.id;
@@ -130,8 +130,8 @@ function Group(props: Board & { group: ChannelGroup }) {
 
   // A group shown from elsewhere (a waypoint) scrolls into view.
   useEffect(() => {
-    if (open) ref.current?.scrollIntoView({ block: "nearest" });
-  }, [open]);
+    if (open) drop.node.current?.scrollIntoView({ block: "nearest" });
+  }, [open, drop.node]);
 
   const chip = (m: Member) => {
     const visible = isRowVisible(state, m.row.id);
@@ -199,15 +199,14 @@ function Group(props: Board & { group: ChannelGroup }) {
 
   return (
     <li
-      ref={ref}
+      ref={drop.setNodeRef}
       className={cx(
         styles.group,
         open && styles.active,
-        over && styles.over,
+        drop.isOver && styles.over,
         // While adding: the group being added to is framed, the rest dim.
         props.adding && (adding ? styles.addingFrame : styles.addingDim),
       )}
-      {...dropProps}
     >
       <button
         type="button"

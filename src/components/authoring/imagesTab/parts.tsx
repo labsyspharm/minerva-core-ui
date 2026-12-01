@@ -14,14 +14,14 @@ import {
 } from "@/components/shared/channel/ChannelChip";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { RenamePencil } from "@/components/shared/ScrollName";
 import { lockRow, resetContrastToAuto } from "@/lib/imaging/channelColorTools";
 import { isGmmEligible } from "@/lib/imaging/channelKind";
 import { type ChannelState, findChannel } from "@/lib/imaging/channelState";
 import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
-import { cx } from "./cx";
-import { dragSource } from "./dragDrop";
+import { useChipDrag } from "./dragDrop";
 import { MoreMenu } from "./MoreMenu";
 import styles from "./Split.module.css";
 
@@ -86,21 +86,30 @@ export function UnitChip(props: {
   onRename?: (name: string) => void;
 }) {
   const [renaming, setRenaming] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const drag = useChipDrag(
+    {
+      sourceId: props.id,
+      fromGroupId: props.fromGroupId,
+      name: props.name,
+      hex: props.hex,
+      tone: props.tone,
+    },
+    renaming,
+  );
   // Enter or Escape gives focus back to the chip; a click elsewhere keeps it there.
   const refocus = useRef(false);
   useEffect(() => {
     if (renaming || !refocus.current) return;
     refocus.current = false;
-    ref.current
+    drag.node.current
       ?.querySelector<HTMLButtonElement>("button[aria-pressed]")
       ?.focus();
-  }, [renaming]);
+  }, [renaming, drag.node]);
   const rename = props.onRename;
   // The box: up to 12rem from the chip's left, kept inside its line.
   const [box, setBox] = useState<CSSProperties | null>(null);
   useLayoutEffect(() => {
-    const el = ref.current;
+    const el = drag.node.current;
     if (!renaming || !el) return setBox(null);
     const scope = el.closest(
       `.${styles.chLines}, .${styles.line}, .${styles.imageBody}`,
@@ -109,14 +118,18 @@ export function UnitChip(props: {
     const line = scope?.getBoundingClientRect() ?? chip;
     const width = Math.max(chip.width, Math.min(192, line.width));
     setBox({ width, left: Math.min(0, line.right - chip.left - width) });
-  }, [renaming]);
+  }, [renaming, drag.node]);
 
   return (
     <div
-      ref={ref}
-      {...dragSource(props.id, props.fromGroupId)}
-      draggable={!renaming}
-      className={cx(props.className, rename && styles.renameHost)}
+      ref={drag.ref}
+      {...drag.listeners}
+      data-leaving={drag.leaving ? "" : undefined}
+      className={cx(
+        props.className,
+        !renaming && styles.draggable,
+        rename && styles.renameHost,
+      )}
     >
       <ChannelChip
         name={props.name}

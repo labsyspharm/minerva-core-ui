@@ -1,4 +1,5 @@
 import { ChipFace } from "@/components/shared/channel/ChannelChip";
+import { cx } from "@/components/shared/cx";
 import LockIcon from "@/components/shared/icons/lock.svg?react";
 import LockOpenIcon from "@/components/shared/icons/lock-open.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
@@ -18,7 +19,6 @@ import {
   findChannel,
 } from "@/lib/imaging/channelState";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
-import { cx } from "./cx";
 import styles from "./Split.module.css";
 
 /**

@@ -1,0 +1,7 @@
+/* The row being dragged (DragDrop.tsx): above the rows it passes. */
+.dragging {
+  position: relative;
+  z-index: 1;
+  opacity: 0.5;
+  cursor: grabbing;
+}

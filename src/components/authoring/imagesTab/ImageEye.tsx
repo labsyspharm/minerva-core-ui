@@ -2,10 +2,10 @@ import {
   EyeIcon,
   EyeOffIcon,
 } from "@/components/shared/channel/ChannelVisibilitySwatch";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
 import { type Image, useDocumentStore } from "@/lib/stores/documentStore";
-import { cx } from "./cx";
 import styles from "./ImageEye.module.css";
 
 /**

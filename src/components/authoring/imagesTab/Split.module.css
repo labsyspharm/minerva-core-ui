@@ -321,8 +321,8 @@
   margin-top: 4px;
 }
 
-/* Chips drag onto groups (dragDrop.ts). */
-:is(.chLines, .line, .imageBody) [draggable="true"] {
+/* Chips drag onto groups (dragDrop.tsx). */
+.draggable {
   cursor: grab;
 }
 
@@ -465,11 +465,15 @@
   margin-top: 8px;
 }
 
-/* A group's chip dragged out: a drop here would remove it from the group. */
-.groups [data-leaving] {
-  opacity: 0.45;
+/* The chip under the cursor while dragged (dragDrop.tsx). */
+.draggedChip {
+  /* The panel's ground under it, so an outlined chip reads over the image. */
+  background: var(--minerva-paper);
+  cursor: grabbing;
 }
 
-.groups [data-leaving] button {
-  text-decoration: line-through;
+/* A group's chip dragged out: a drop here would remove it from the group. */
+.groups [data-leaving],
+.draggedChip[data-leaving] {
+  opacity: 0.45;
 }

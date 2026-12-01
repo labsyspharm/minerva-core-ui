@@ -1,6 +1,10 @@
+import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { CSS, useCombinedRefs } from "@dnd-kit/utilities";
 import * as React from "react";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { DragDrop, draggingClass } from "@/components/shared/common/DragDrop";
 import { TrashIcon } from "@/components/shared/common/TrashIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { CompactHeader } from "@/components/shared/panel/CompactHeader";
 import panel from "@/components/shared/panel/panelShared.module.css";
@@ -26,7 +30,6 @@ export interface ListItem<T = Metadata> {
   /** Optional transient emphasis animation (e.g. copy flash). */
   pulse?: boolean;
   isHidden?: boolean;
-  isDragging?: boolean;
   metadata?: T;
   icon?: React.ReactNode;
   actions?: React.ReactNode;
@@ -51,11 +54,8 @@ export interface ItemListProps<T = Metadata> {
   onToggleVisibility?: (itemId: string) => void;
   onDelete?: (itemId: string) => void;
   onToggleExpand?: (itemId: string) => void;
-  onDragStart?: (itemId: string, event: React.DragEvent) => void;
-  onDragEnd?: () => void;
-  onDragOver?: (itemId: string, event: React.DragEvent) => void;
-  onDragLeave?: () => void;
-  onDrop?: (targetId: string, draggedId: string) => void;
+  /** Makes rows draggable: one dropped on another row. */
+  onItemDrop?: (draggedId: string, targetId: string) => void;
   showVisibilityToggle?: boolean;
   /** When true, show/hide is at the start of the row (before the icon). Default trailing (with other actions). */
   visibilityToggleLeading?: boolean;
@@ -81,11 +81,7 @@ const ItemList = <T = React.Component>({
   onToggleVisibility,
   onDelete,
   onToggleExpand,
-  onDragStart,
-  onDragEnd,
-  onDragOver,
-  onDragLeave,
-  onDrop,
+  onItemDrop,
   showVisibilityToggle = true,
   visibilityToggleLeading = false,
   showDeleteButton = true,
@@ -95,48 +91,6 @@ const ItemList = <T = React.Component>({
   customChildRenderer,
   noHeader = false,
 }: ItemListProps<T>) => {
-  const [draggedItemId, setDraggedItemId] = React.useState<string | null>(null);
-  const [dropTargetId, setDropTargetId] = React.useState<string | null>(null);
-
-  const handleDragStart = (itemId: string, event: React.DragEvent) => {
-    setDraggedItemId(itemId);
-    if (onDragStart) {
-      onDragStart(itemId, event);
-    }
-  };
-
-  const handleDragEnd = () => {
-    setDraggedItemId(null);
-    setDropTargetId(null);
-    if (onDragEnd) {
-      onDragEnd();
-    }
-  };
-
-  const handleDragOver = (itemId: string, event: React.DragEvent) => {
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "move";
-    setDropTargetId(itemId);
-    if (onDragOver) {
-      onDragOver(itemId, event);
-    }
-  };
-
-  const handleDragLeave = () => {
-    setDropTargetId(null);
-    if (onDragLeave) {
-      onDragLeave();
-    }
-  };
-
-  const handleDrop = (targetId: string, event: React.DragEvent) => {
-    event.preventDefault();
-    if (draggedItemId && draggedItemId !== targetId && onDrop) {
-      onDrop(targetId, draggedItemId);
-    }
-    setDropTargetId(null);
-  };
-
   // Styles - now using CSS classes instead of inline styles
 
   // All styles now handled by CSS classes
@@ -173,21 +127,14 @@ const ItemList = <T = React.Component>({
   };
 
   const renderItem = (item: ListItem<T>, isChild = false) => {
-    const isDragging = draggedItemId === item.id;
-    const isDropTarget = dropTargetId === item.id;
-
     // Build CSS class names based on item state
-    const itemClasses = [
+    const itemClasses = cx(
       styles.item,
-      item.isActive ? minervaTheme.selectLeft : "",
-      item.pulse ? styles.itemPulse : "",
-      item.isHidden ? styles.itemHidden : "",
-      isDragging ? styles.itemDragging : "",
-      isDropTarget ? styles.itemDropTarget : "",
-      isChild ? styles.itemChild : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
+      item.isActive && minervaTheme.selectLeft,
+      item.pulse && styles.itemPulse,
+      item.isHidden && styles.itemHidden,
+      isChild && styles.itemChild,
+    );
 
     const contentBlock = (
       <span className={styles.content}>
@@ -203,15 +150,7 @@ const ItemList = <T = React.Component>({
     );
 
     return (
-      <li
-        className={itemClasses}
-        draggable={!!onDragStart}
-        onDragStart={(e) => handleDragStart(item.id, e)}
-        onDragEnd={(_e) => handleDragEnd()}
-        onDragOver={(e) => handleDragOver(item.id, e)}
-        onDragLeave={(_e) => handleDragLeave()}
-        onDrop={(e) => handleDrop(item.id, e)}
-      >
+      <DraggableRow id={item.id} disabled={!onItemDrop} className={itemClasses}>
         {visibilityToggleLeading ? (
           <span className={styles.itemLeadingVisibility}>
             {renderVisibilityToggle(item)}
@@ -281,7 +220,7 @@ const ItemList = <T = React.Component>({
             </button>
           )}
         </div>
-      </li>
+      </DraggableRow>
     );
   };
 
@@ -296,14 +235,12 @@ const ItemList = <T = React.Component>({
     />
   );
 
-  const rootClass = [
+  const rootClass = cx(
     styles.itemList,
-    variant === "markdownEditor" ? styles.itemListMarkdownEditor : "",
-    compactRows ? styles.itemListCompact : "",
+    variant === "markdownEditor" && styles.itemListMarkdownEditor,
+    compactRows && styles.itemListCompact,
     className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  );
 
   return (
     <div className={rootClass}>
@@ -314,33 +251,65 @@ const ItemList = <T = React.Component>({
       {items.length === 0 ? (
         <div className={panel.emptyMessage}>{emptyMessage}</div>
       ) : (
-        <ul className={[styles.list, panel.thinScrollbar].join(" ")}>
-          {items.map((item) => (
-            <React.Fragment key={item.id}>
-              {renderItem(item)}
-              {/* Render children if expanded */}
-              {item.isExpanded &&
-                item.children &&
-                item.children.map((child) =>
-                  customChildRenderer ? (
-                    <li
-                      key={`${item.id}-child-${child.id}`}
-                      className={styles.itemChild}
-                    >
-                      {customChildRenderer(child, item)}
-                    </li>
-                  ) : (
-                    <React.Fragment key={`${item.id}-child-${child.id}`}>
-                      {renderItem(child, true)}
-                    </React.Fragment>
-                  ),
-                )}
-            </React.Fragment>
-          ))}
-        </ul>
+        <DragDrop
+          onDrop={(dragged, overId) => {
+            if (overId !== null) onItemDrop?.(String(dragged.id), overId);
+          }}
+        >
+          <ul className={[styles.list, panel.thinScrollbar].join(" ")}>
+            {items.map((item) => (
+              <React.Fragment key={item.id}>
+                {renderItem(item)}
+                {/* Render children if expanded */}
+                {item.isExpanded &&
+                  item.children &&
+                  item.children.map((child) =>
+                    customChildRenderer ? (
+                      <li
+                        key={`${item.id}-child-${child.id}`}
+                        className={styles.itemChild}
+                      >
+                        {customChildRenderer(child, item)}
+                      </li>
+                    ) : (
+                      <React.Fragment key={`${item.id}-child-${child.id}`}>
+                        {renderItem(child, true)}
+                      </React.Fragment>
+                    ),
+                  )}
+              </React.Fragment>
+            ))}
+          </ul>
+        </DragDrop>
       )}
     </div>
   );
 };
+
+/** A row that moves with the pointer while dragged and takes other rows' drops. */
+function DraggableRow(props: {
+  id: string;
+  disabled: boolean;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const drag = useDraggable({ id: props.id, disabled: props.disabled });
+  const drop = useDroppable({ id: props.id, disabled: props.disabled });
+  const ref = useCombinedRefs(drag.setNodeRef, drop.setNodeRef);
+  return (
+    <li
+      ref={ref}
+      {...drag.listeners}
+      className={cx(
+        props.className,
+        drag.isDragging && draggingClass,
+        drop.isOver && !drag.isDragging && styles.itemDropTarget,
+      )}
+      style={{ transform: CSS.Translate.toString(drag.transform) }}
+    >
+      {props.children}
+    </li>
+  );
+}
 
 export { ItemList };

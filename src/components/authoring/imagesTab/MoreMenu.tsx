@@ -1,9 +1,9 @@
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
+import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { AnchoredPopover } from "./AnchoredPopover";
-import { cx } from "./cx";
 import styles from "./Split.module.css";
 
 type MoreMenuItem = {

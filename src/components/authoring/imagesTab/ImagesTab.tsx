@@ -5,6 +5,7 @@ import type {
   ChannelChipTone,
 } from "@/components/shared/channel/ChannelChip";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
+import { cx } from "@/components/shared/cx";
 import {
   PanelActionButton,
   PanelIconButton,
@@ -30,8 +31,7 @@ import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
 import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
 import { ChannelSearch } from "./ChannelSearch";
 import { ClampedChips } from "./ClampedChips";
-import { cx } from "./cx";
-import { useRemoveOnDropOutside } from "./dragDrop";
+import { ChipDragDrop } from "./dragDrop";
 import { Groups } from "./Groups";
 import { ImageEye } from "./ImageEye";
 import {
@@ -70,7 +70,6 @@ export function ImagesTab(props: {
   const setQuery = (imageId: string, q: string) =>
     setQueries((m) => new Map(m).set(imageId, q));
   const nav = useAuthorChannelNav();
-  useRemoveOnDropOutside();
   const onWarm = (id: string) =>
     void nav?.ensureChannelHistograms?.([id]).catch(() => undefined);
   // The group the image tiles add to, while its "+" is on.
@@ -104,7 +103,7 @@ export function ImagesTab(props: {
     state.images.map((im) => [im.id, imageUnits(state, im.id)]),
   );
   const unitsOf = (image: Image) => units.get(image.id) ?? [];
-  return props.renderUpload({
+  const tab = props.renderUpload({
     split: { dock: !groupsFolded, body: !imagesFolded },
     picking: Boolean(addingGroup),
     bodyClassName: addingGroup ? styles.addingFrame : undefined,
@@ -185,6 +184,7 @@ export function ImagesTab(props: {
       />
     ),
   });
+  return <ChipDragDrop>{tab}</ChipDragDrop>;
 }
 
 /** How one tile draws (`imageLooks`, or `addLooks` while adding). */

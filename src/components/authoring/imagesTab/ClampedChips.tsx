@@ -7,9 +7,9 @@ import {
   useState,
 } from "react";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import styles from "./ClampedChips.module.css";
-import { cx } from "./cx";
 
 /** Room kept at the last row's end for its "+N". */
 const MORE_W = 30;

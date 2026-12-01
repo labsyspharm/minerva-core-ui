@@ -107,16 +107,6 @@
   background-color: var(--minerva-wash);
 }
 
-.compactRowDragging {
-  opacity: 0.5;
-  transform: rotate(2deg);
-  cursor: grabbing;
-}
-
-.compactRowDropTarget {
-  background-color: var(--minerva-wash);
-}
-
 .rowOpenDetailButton {
   color: var(--minerva-quiet);
   align-self: center;
