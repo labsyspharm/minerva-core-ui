@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DvVFoKEK.js","./pako.esm-KbdoS3Oq.js","./lerc-COlezDU0.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Di_BwEkD.js","./pako.esm-KbdoS3Oq.js","./lerc-CEZPHz3T.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -18315,7 +18315,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "9a317f7d4d45b990420ee70ffbb8d5de0f7940de"
+    "VITE_APP_GIT_SHA": "05afe8d188fd8b87a4127e738d32005c4f7c1877"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -78388,26 +78388,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-DyOqjuUq.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-b-E25QWB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DJ6J4oDb.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DA1pIWBE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-aUy9Svs5.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-WHXLe72C.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DvVFoKEK.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-G2kkAuCH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-COlezDU0.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Di_BwEkD.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-CKNbxlWv.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-CEZPHz3T.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-DUxuHDJ4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Bz80ZCfc.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-p4Pt0tQF.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BtFOJM9a.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -93411,25 +93411,161 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
+  const bare = "_bare_tsq54_1";
+  const head$1 = "_head_tsq54_20";
+  const sectionLabel$1 = "_sectionLabel_tsq54_28";
+  const fold = "_fold_tsq54_41";
+  const count$2 = "_count_tsq54_52";
+  const groups = "_groups_tsq54_59";
+  const list$4 = "_list_tsq54_71";
+  const group$2 = "_group_tsq54_59";
+  const active = "_active_tsq54_94";
+  const over = "_over_tsq54_103";
+  const addingBar = "_addingBar_tsq54_109";
+  const addingText = "_addingText_tsq54_129";
+  const addingFrame = "_addingFrame_tsq54_139";
+  const addingDim = "_addingDim_tsq54_145";
+  const disclose = "_disclose_tsq54_153";
+  const nameBox = "_nameBox_tsq54_164";
+  const name$4 = "_name_tsq54_164";
+  const rename = "_rename_tsq54_183";
+  const acts = "_acts_tsq54_197";
+  const groupTrash = "_groupTrash_tsq54_208";
+  const chLines = "_chLines_tsq54_209";
+  const groupMore = "_groupMore_tsq54_217";
+  const moreWrap = "_moreWrap_tsq54_221";
+  const moreMenu = "_moreMenu_tsq54_225";
+  const chLine = "_chLine_tsq54_209";
+  const chLabel = "_chLabel_tsq54_253";
+  const lineActs = "_lineActs_tsq54_258";
+  const moreSlot = "_moreSlot_tsq54_274";
+  const renameHost = "_renameHost_tsq54_282";
+  const chipRename = "_chipRename_tsq54_287";
+  const imageLines = "_imageLines_tsq54_306";
+  const chImage = "_chImage_tsq54_310";
+  const line = "_line_tsq54_258";
+  const imageBody = "_imageBody_tsq54_325";
+  const unused = "_unused_tsq54_330";
+  const sepRule = "_sepRule_tsq54_335";
+  const addChip = "_addChip_tsq54_344";
+  const imagesHead = "_imagesHead_tsq54_357";
+  const imageEyeCell = "_imageEyeCell_tsq54_368";
+  const tiles = "_tiles_tsq54_382";
+  const noMatch = "_noMatch_tsq54_390";
+  const imageSearchCell = "_imageSearchCell_tsq54_398";
+  const imageBodyInline = "_imageBodyInline_tsq54_406";
+  const optPanel = "_optPanel_tsq54_412";
+  const optHead = "_optHead_tsq54_417";
+  const optHint = "_optHint_tsq54_422";
+  const optRows = "_optRows_tsq54_429";
+  const optRow = "_optRow_tsq54_429";
+  const optLock = "_optLock_tsq54_455";
+  const optFoot = "_optFoot_tsq54_461";
+  const dragGhost = "_dragGhost_tsq54_469";
+  const styles$z = {
+    bare,
+    head: head$1,
+    sectionLabel: sectionLabel$1,
+    fold,
+    count: count$2,
+    groups,
+    list: list$4,
+    group: group$2,
+    active,
+    over,
+    addingBar,
+    addingText,
+    addingFrame,
+    addingDim,
+    disclose,
+    nameBox,
+    name: name$4,
+    rename,
+    acts,
+    groupTrash,
+    chLines,
+    groupMore,
+    moreWrap,
+    moreMenu,
+    chLine,
+    chLabel,
+    lineActs,
+    moreSlot,
+    renameHost,
+    chipRename,
+    imageLines,
+    chImage,
+    line,
+    imageBody,
+    unused,
+    sepRule,
+    addChip,
+    imagesHead,
+    imageEyeCell,
+    tiles,
+    noMatch,
+    imageSearchCell,
+    imageBodyInline,
+    optPanel,
+    optHead,
+    optHint,
+    optRows,
+    optRow,
+    optLock,
+    optFoot,
+    dragGhost
+  };
   const DRAG_MIME = "application/x-minerva-channel";
   const FROM_MIME = "application/x-minerva-from-group";
   let leaving = null;
-  const markLeaving = (on2) => leaving == null ? void 0 : leaving.toggleAttribute("data-leaving", on2);
+  let ghost = null;
+  let blank$1;
+  const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function showGhost(e2, source2) {
+    blank$1 ?? (blank$1 = Object.assign(new Image(), {
+      src: BLANK_GIF
+    }));
+    const box2 = source2.getBoundingClientRect();
+    ghost = source2.cloneNode(true);
+    ghost.inert = true;
+    ghost.classList.add(styles$z.dragGhost);
+    Object.assign(ghost.style, {
+      width: `${box2.width}px`,
+      left: `${box2.left - e2.clientX}px`,
+      top: `${box2.top - e2.clientY}px`
+    });
+    document.body.append(ghost);
+    moveGhost(e2.clientX, e2.clientY);
+    e2.dataTransfer.setDragImage(blank$1, 0, 0);
+  }
+  function moveGhost(x2, y2) {
+    if (!ghost) return;
+    ghost.style.transform = `translate(${x2}px, ${y2}px)`;
+    ghost.style.visibility = "";
+  }
+  const markLeaving = (on2) => {
+    leaving == null ? void 0 : leaving.toggleAttribute("data-leaving", on2);
+    ghost == null ? void 0 : ghost.toggleAttribute("data-leaving", on2);
+  };
+  function endDrag() {
+    markLeaving(false);
+    leaving = null;
+    ghost == null ? void 0 : ghost.remove();
+    ghost = null;
+  }
   function dragSource(sourceId, fromGroupId) {
     return {
       draggable: true,
       onDragStart: (e2) => {
+        endDrag();
         e2.dataTransfer.setData(DRAG_MIME, sourceId);
-        if (fromGroupId) {
-          e2.dataTransfer.setData(FROM_MIME, `${fromGroupId} ${sourceId}`);
-        }
         e2.dataTransfer.effectAllowed = fromGroupId ? "copyMove" : "copy";
-        leaving = fromGroupId ? e2.currentTarget : null;
+        if (!fromGroupId) return;
+        e2.dataTransfer.setData(FROM_MIME, `${fromGroupId} ${sourceId}`);
+        leaving = e2.currentTarget;
+        showGhost(e2, leaving);
       },
-      onDragEnd: () => {
-        markLeaving(false);
-        leaving = null;
-      }
+      onDragEnd: endDrag
     };
   }
   function useGroupDrop(groupId) {
@@ -93464,6 +93600,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     reactExports.useEffect(() => {
       const over2 = (e2) => {
         var _a2;
+        moveGhost(e2.clientX, e2.clientY);
         const out = !e2.defaultPrevented && !!((_a2 = e2.dataTransfer) == null ? void 0 : _a2.types.includes(FROM_MIME));
         markLeaving(out);
         if (!out || !e2.dataTransfer) return;
@@ -93471,11 +93608,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         e2.dataTransfer.dropEffect = "move";
       };
       const leave = (e2) => {
-        if (!e2.relatedTarget) markLeaving(false);
+        if (e2.relatedTarget) return;
+        markLeaving(false);
+        if (ghost) ghost.style.visibility = "hidden";
       };
       const drop = (e2) => {
         var _a2;
         const raw2 = (_a2 = e2.dataTransfer) == null ? void 0 : _a2.getData(FROM_MIME);
+        endDrag();
         if (e2.defaultPrevented || !raw2) return;
         e2.preventDefault();
         const [groupId, sourceId] = raw2.split(" ");
@@ -93488,35 +93628,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         window.removeEventListener("dragover", over2);
         window.removeEventListener("dragleave", leave);
         window.removeEventListener("drop", drop);
+        endDrag();
       };
     }, []);
   }
-  const channelRowMain = "_channelRowMain_1rnhu_3";
-  const channelRowTitle = "_channelRowTitle_1rnhu_10";
-  const channelRowMid = "_channelRowMid_1rnhu_20";
-  const channelRowMainMask = "_channelRowMainMask_1rnhu_28";
-  const channelNameSlot = "_channelNameSlot_1rnhu_37";
-  const channelRowTrailing = "_channelRowTrailing_1rnhu_52";
-  const maskModeControls = "_maskModeControls_1rnhu_68";
-  const maskModeGroup = "_maskModeGroup_1rnhu_77";
-  const maskModeGroupLabel = "_maskModeGroupLabel_1rnhu_86";
-  const maskControlsPanel = "_maskControlsPanel_1rnhu_94";
-  const maskVizToggle = "_maskVizToggle_1rnhu_99";
-  const cursorHintHost = "_cursorHintHost_1rnhu_111";
-  const cursorHint = "_cursorHint_1rnhu_111";
-  const channelVisibilityButton = "_channelVisibilityButton_1rnhu_138";
-  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_1rnhu_162";
-  const maskVizOption = "_maskVizOption_1rnhu_167";
-  const maskVizOptionActive = "_maskVizOptionActive_1rnhu_192";
-  const maskVizIconOutline = "_maskVizIconOutline_1rnhu_197";
-  const maskVizIconFull = "_maskVizIconFull_1rnhu_198";
-  const maskVizSwatchWhite = "_maskVizSwatchWhite_1rnhu_199";
-  const maskVizSwatchRandom = "_maskVizSwatchRandom_1rnhu_200";
-  const channelRow = "_channelRow_1rnhu_3";
-  const lookInline = "_lookInline_1rnhu_243";
-  const lookCompact = "_lookCompact_1rnhu_274";
-  const labelSlot = "_labelSlot_1rnhu_295";
-  const styles$z = {
+  const channelRowMain = "_channelRowMain_1ustf_3";
+  const channelRowTitle = "_channelRowTitle_1ustf_10";
+  const channelRowMid = "_channelRowMid_1ustf_20";
+  const channelRowMainMask = "_channelRowMainMask_1ustf_28";
+  const channelNameSlot = "_channelNameSlot_1ustf_37";
+  const channelRowTrailing = "_channelRowTrailing_1ustf_52";
+  const maskModeControls = "_maskModeControls_1ustf_68";
+  const maskModeGroup = "_maskModeGroup_1ustf_77";
+  const maskModeGroupLabel = "_maskModeGroupLabel_1ustf_86";
+  const maskControlsPanel = "_maskControlsPanel_1ustf_94";
+  const maskVizToggle = "_maskVizToggle_1ustf_99";
+  const cursorHintHost = "_cursorHintHost_1ustf_111";
+  const cursorHint = "_cursorHint_1ustf_111";
+  const channelVisibilityButton = "_channelVisibilityButton_1ustf_138";
+  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_1ustf_162";
+  const channelColorUnfilled = "_channelColorUnfilled_1ustf_167";
+  const maskVizOption = "_maskVizOption_1ustf_173";
+  const maskVizOptionActive = "_maskVizOptionActive_1ustf_198";
+  const maskVizIconOutline = "_maskVizIconOutline_1ustf_203";
+  const maskVizIconFull = "_maskVizIconFull_1ustf_204";
+  const maskVizSwatchWhite = "_maskVizSwatchWhite_1ustf_205";
+  const maskVizSwatchRandom = "_maskVizSwatchRandom_1ustf_206";
+  const channelRow = "_channelRow_1ustf_3";
+  const lookInline = "_lookInline_1ustf_249";
+  const lookCompact = "_lookCompact_1ustf_280";
+  const labelSlot = "_labelSlot_1ustf_301";
+  const styles$y = {
     channelRowMain,
     channelRowTitle,
     channelRowMid,
@@ -93532,6 +93674,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     cursorHint,
     channelVisibilityButton,
     channelVisibilityButtonHidden,
+    channelColorUnfilled,
     maskVizOption,
     maskVizOptionActive,
     maskVizIconOutline,
@@ -93602,7 +93745,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     return jsxRuntimeExports.jsxs("span", {
       className: [
-        styles$z.cursorHintHost,
+        styles$y.cursorHintHost,
         props.className
       ].filter(Boolean).join(" "),
       onPointerEnter: track,
@@ -93611,7 +93754,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         props.children,
         props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$z.cursorHint,
+          className: styles$y.cursorHint,
           style: {
             "--hint-x": `${pos.x}px`,
             "--hint-y": `${pos.y}px`
@@ -93630,8 +93773,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         type: "button",
         className: [
           minervaTheme.focusRing,
-          styles$z.channelVisibilityButton,
-          visible ? "" : styles$z.channelVisibilityButtonHidden
+          styles$y.channelVisibilityButton,
+          visible ? "" : styles$y.channelVisibilityButtonHidden
         ].filter(Boolean).join(" "),
         title: blocked ? void 0 : title7,
         "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : ariaLabel,
@@ -93684,7 +93827,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const text$a = "_text_15iwo_23";
   const trailing$1 = "_trailing_15iwo_3";
   const pencil = "_pencil_15iwo_51";
-  const styles$y = {
+  const styles$x = {
     host,
     box,
     clip,
@@ -93692,7 +93835,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     trailing: trailing$1,
     pencil
   };
-  const scrollNameStyles = styles$y;
+  const scrollNameStyles = styles$x;
   function revealName(host2, text2) {
     requestAnimationFrame(() => {
       const box2 = text2 == null ? void 0 : text2.parentElement;
@@ -93707,7 +93850,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function RenamePencil(props) {
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$y.pencil}`,
+      className: `${minervaTheme.focusRing} ${styles$x.pencil}`,
       title: props.title ?? "Rename",
       "aria-label": `Rename ${props.name}`,
       onClick: props.onClick,
@@ -93720,20 +93863,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const textRef = reactExports.useRef(null);
     const text2 = jsxRuntimeExports.jsx("span", {
       ref: textRef,
-      className: styles$y.text,
+      className: styles$x.text,
       children: props.name
     });
     return jsxRuntimeExports.jsxs("span", {
-      className: `${styles$y.host} ${styles$y.box} ${props.className ?? ""}`,
+      className: `${styles$x.host} ${styles$x.box} ${props.className ?? ""}`,
       onPointerEnter: (e2) => revealName(e2.currentTarget, textRef.current),
       onFocus: (e2) => revealName(e2.currentTarget, textRef.current),
       children: [
         props.children ? props.children(text2) : jsxRuntimeExports.jsx("span", {
-          className: styles$y.clip,
+          className: styles$x.clip,
           children: text2
         }),
         props.onRename ? jsxRuntimeExports.jsx("span", {
-          className: styles$y.trailing,
+          className: styles$x.trailing,
           children: jsxRuntimeExports.jsx(RenamePencil, {
             name: props.name,
             title: props.renameTitle,
@@ -93868,108 +94011,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     }), document.body);
   }
-  const bare = "_bare_1n90z_1";
-  const head$1 = "_head_1n90z_20";
-  const sectionLabel$1 = "_sectionLabel_1n90z_28";
-  const fold = "_fold_1n90z_41";
-  const count$2 = "_count_1n90z_52";
-  const groups = "_groups_1n90z_59";
-  const list$4 = "_list_1n90z_71";
-  const group$2 = "_group_1n90z_59";
-  const active = "_active_1n90z_94";
-  const over = "_over_1n90z_103";
-  const addingBar = "_addingBar_1n90z_109";
-  const addingText = "_addingText_1n90z_129";
-  const addingFrame = "_addingFrame_1n90z_139";
-  const addingDim = "_addingDim_1n90z_145";
-  const disclose = "_disclose_1n90z_153";
-  const nameBox = "_nameBox_1n90z_164";
-  const name$4 = "_name_1n90z_164";
-  const rename = "_rename_1n90z_183";
-  const acts = "_acts_1n90z_197";
-  const groupTrash = "_groupTrash_1n90z_208";
-  const chLines = "_chLines_1n90z_209";
-  const groupMore = "_groupMore_1n90z_217";
-  const moreWrap = "_moreWrap_1n90z_221";
-  const moreMenu = "_moreMenu_1n90z_225";
-  const chLine = "_chLine_1n90z_209";
-  const chLabel = "_chLabel_1n90z_253";
-  const lineActs = "_lineActs_1n90z_258";
-  const moreSlot = "_moreSlot_1n90z_274";
-  const renameHost = "_renameHost_1n90z_282";
-  const chipRename = "_chipRename_1n90z_287";
-  const imageLines = "_imageLines_1n90z_306";
-  const chImage = "_chImage_1n90z_310";
-  const line = "_line_1n90z_258";
-  const imageBody = "_imageBody_1n90z_325";
-  const unused = "_unused_1n90z_330";
-  const sepRule = "_sepRule_1n90z_335";
-  const addChip = "_addChip_1n90z_344";
-  const imagesHead = "_imagesHead_1n90z_357";
-  const imageEyeCell = "_imageEyeCell_1n90z_368";
-  const tiles = "_tiles_1n90z_382";
-  const noMatch = "_noMatch_1n90z_390";
-  const imageSearchCell = "_imageSearchCell_1n90z_398";
-  const imageBodyInline = "_imageBodyInline_1n90z_406";
-  const optPanel = "_optPanel_1n90z_412";
-  const optHead = "_optHead_1n90z_417";
-  const optHint = "_optHint_1n90z_422";
-  const optRows = "_optRows_1n90z_429";
-  const optRow = "_optRow_1n90z_429";
-  const optLock = "_optLock_1n90z_455";
-  const optFoot = "_optFoot_1n90z_461";
-  const styles$x = {
-    bare,
-    head: head$1,
-    sectionLabel: sectionLabel$1,
-    fold,
-    count: count$2,
-    groups,
-    list: list$4,
-    group: group$2,
-    active,
-    over,
-    addingBar,
-    addingText,
-    addingFrame,
-    addingDim,
-    disclose,
-    nameBox,
-    name: name$4,
-    rename,
-    acts,
-    groupTrash,
-    chLines,
-    groupMore,
-    moreWrap,
-    moreMenu,
-    chLine,
-    chLabel,
-    lineActs,
-    moreSlot,
-    renameHost,
-    chipRename,
-    imageLines,
-    chImage,
-    line,
-    imageBody,
-    unused,
-    sepRule,
-    addChip,
-    imagesHead,
-    imageEyeCell,
-    tiles,
-    noMatch,
-    imageSearchCell,
-    imageBodyInline,
-    optPanel,
-    optHead,
-    optHint,
-    optRows,
-    optRow,
-    optLock,
-    optFoot
-  };
   function MoreMenu(props) {
     var _a2;
     const [view, setView] = reactExports.useState(null);
@@ -94001,7 +94042,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         jsxRuntimeExports.jsx("span", {
           ref: anchor,
-          className: styles$x.moreWrap,
+          className: styles$z.moreWrap,
           children: jsxRuntimeExports.jsx(PanelIconButton, {
             variant: "row",
             title: "More",
@@ -94023,7 +94064,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           role: "menu",
           "aria-label": `${props.name} actions`,
           ...surface2,
-          className: cx(surface2.className, styles$x.moreMenu),
+          className: cx(surface2.className, styles$z.moreMenu),
           onKeyDown: onArrow,
           children: props.items.map((item2) => jsxRuntimeExports.jsx("button", {
             type: "button",
@@ -94196,18 +94237,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const optimizable = canOptimize(group2, state.sourceChannels);
     const free = rows2.filter((gc2) => !locked.has(gc2.id)).length;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$x.optPanel,
+      className: styles$z.optPanel,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$x.optHead,
+          className: styles$z.optHead,
           children: "Optimize colors"
         }),
         jsxRuntimeExports.jsx("p", {
-          className: styles$x.optHint,
+          className: styles$z.optHint,
           children: "Locked colors stay."
         }),
         jsxRuntimeExports.jsx("ul", {
-          className: styles$x.optRows,
+          className: styles$z.optRows,
           children: rows2.map((gc2) => {
             var _a2;
             const isLocked = locked.has(gc2.id);
@@ -94215,7 +94256,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             return jsxRuntimeExports.jsx("li", {
               children: jsxRuntimeExports.jsxs("button", {
                 type: "button",
-                className: cx(minervaTheme.menuItem, styles$x.optRow),
+                className: cx(minervaTheme.menuItem, styles$z.optRow),
                 "aria-pressed": isLocked,
                 title: isLocked ? "Unlock color" : "Lock color",
                 onClick: () => toggleLock(group2.id, gc2.id),
@@ -94227,10 +94268,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   isLocked ? jsxRuntimeExports.jsx(SvgLock, {
                     "aria-hidden": true,
-                    className: styles$x.optLock
+                    className: styles$z.optLock
                   }) : jsxRuntimeExports.jsx(SvgLockOpen, {
                     "aria-hidden": true,
-                    className: styles$x.optLock
+                    className: styles$z.optLock
                   }),
                   isLocked ? "Locked" : null
                 ]
@@ -94239,7 +94280,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$x.optFoot,
+          className: styles$z.optFoot,
           children: [
             jsxRuntimeExports.jsx(PanelActionButton, {
               onClick: props.onDone,
@@ -95780,10 +95821,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     d: "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"
   }));
   function ChannelColorButton(props) {
-    const { ariaLabel, busy, onClick } = props;
+    const { hex, filled, ariaLabel, busy, onClick } = props;
+    const paint = Boolean(hex) && filled;
     return jsxRuntimeExports.jsx(PanelIconButton, {
       variant: "row",
-      className: busy ? minervaTheme.busyOverlay : void 0,
+      className: [
+        hex && !filled ? styles$y.channelColorUnfilled : null,
+        busy ? minervaTheme.busyOverlay : null
+      ].filter(Boolean).join(" ") || void 0,
+      style: hex ? {
+        color: paint ? `#${hex}` : "transparent",
+        "--swatch-color": `#${hex}`
+      } : void 0,
       title: busy ? "Optimizing color\u2026" : "Change color",
       "aria-label": busy ? "Optimizing color\u2026" : ariaLabel,
       "aria-busy": busy || void 0,
@@ -95796,7 +95845,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function MaskVizButton(props) {
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$z.maskVizOption}${props.active ? ` ${styles$z.maskVizOptionActive}` : ""}`,
+      className: `${minervaTheme.focusRing} ${styles$y.maskVizOption}${props.active ? ` ${styles$y.maskVizOptionActive}` : ""}`,
       "aria-pressed": props.active,
       title: props.label,
       "aria-label": props.label,
@@ -95814,19 +95863,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (classColors) colorLabel = "Class colors";
     else if (colored) colorLabel = "Shuffle colors";
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$z.maskModeControls,
+      className: styles$y.maskModeControls,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$z.maskModeGroup,
+          className: styles$y.maskModeGroup,
           children: [
             jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$z.maskVizToggle,
+              className: styles$y.maskVizToggle,
               "aria-label": `${ariaLabel} fill`,
               children: [
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: value.style === "outline",
                   label: "Outline",
-                  iconClass: styles$z.maskVizIconOutline,
+                  iconClass: styles$y.maskVizIconOutline,
                   onClick: () => onChange({
                     ...value,
                     style: "outline"
@@ -95835,7 +95884,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: value.style === "full",
                   label: "Full",
-                  iconClass: styles$z.maskVizIconFull,
+                  iconClass: styles$y.maskVizIconFull,
                   onClick: () => onChange({
                     ...value,
                     style: "full"
@@ -95844,22 +95893,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$z.maskModeGroupLabel,
+              className: styles$y.maskModeGroupLabel,
               children: "Fill"
             })
           ]
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$z.maskModeGroup,
+          className: styles$y.maskModeGroup,
           children: [
             jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$z.maskVizToggle,
+              className: styles$y.maskVizToggle,
               "aria-label": `${ariaLabel} color`,
               children: [
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: value.color === "white",
                   label: "White",
-                  iconClass: styles$z.maskVizSwatchWhite,
+                  iconClass: styles$y.maskVizSwatchWhite,
                   onClick: () => onChange({
                     ...value,
                     color: "white"
@@ -95868,7 +95917,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: colored,
                   label: colorLabel,
-                  iconClass: styles$z.maskVizSwatchRandom,
+                  iconClass: styles$y.maskVizSwatchRandom,
                   onClick: () => onChange(classColors ? {
                     ...value,
                     color: "random"
@@ -95877,7 +95926,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$z.maskModeGroupLabel,
+              className: styles$y.maskModeGroupLabel,
               children: "Color"
             })
           ]
@@ -95886,31 +95935,31 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   }
   function ChannelRow(props) {
-    const { contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorAriaLabel, busy, fitting, onColorClick } = props;
+    const { contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorHex, colorAriaLabel, busy, fitting, onColorClick, visible } = props;
     const showMask = isMask && maskVisualization;
     const showColor = !isMask && onColorClick;
     return jsxRuntimeExports.jsxs("div", {
       className: [
-        styles$z.channelRow,
-        props.look ? styles$z.lookInline : null,
-        props.look === "compact" ? styles$z.lookCompact : null,
+        styles$y.channelRow,
+        props.look ? styles$y.lookInline : null,
+        props.look === "compact" ? styles$y.lookCompact : null,
         fitting ? minervaTheme.busyOverlay : null
       ].filter(Boolean).join(" "),
       "aria-busy": fitting || void 0,
       title: fitting ? "Fitting contrast\u2026" : void 0,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: `${styles$z.channelRowMain}${showMask ? ` ${styles$z.channelRowMainMask}` : ""}`,
+          className: `${styles$y.channelRowMain}${showMask ? ` ${styles$y.channelRowMainMask}` : ""}`,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: `${styles$z.channelRowTitle}${props.label ? ` ${styles$z.labelSlot}` : ""}`,
+              className: `${styles$y.channelRowTitle}${props.label ? ` ${styles$y.labelSlot}` : ""}`,
               children: jsxRuntimeExports.jsx("div", {
-                className: styles$z.channelNameSlot,
+                className: styles$y.channelNameSlot,
                 children: props.label
               })
             }),
             jsxRuntimeExports.jsxs("div", {
-              className: styles$z.channelRowMid,
+              className: styles$y.channelRowMid,
               children: [
                 contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
                   ...contrast,
@@ -95925,19 +95974,21 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             showColor ? jsxRuntimeExports.jsx(ChannelColorButton, {
+              hex: colorHex,
+              filled: visible,
               busy,
               ariaLabel: colorAriaLabel ?? "Change color",
               onClick: onColorClick
             }) : null,
             jsxRuntimeExports.jsx("div", {
-              className: styles$z.channelRowTrailing,
+              className: styles$y.channelRowTrailing,
               children: trailing2
             }),
             showMask ? maskAction : null
           ]
         }),
         showMask && maskFooter ? jsxRuntimeExports.jsx("div", {
-          className: styles$z.maskControlsPanel,
+          className: styles$y.maskControlsPanel,
           children: maskFooter
         }) : null
       ]
@@ -98201,6 +98252,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!sc2) return null;
     const rgbDisplay = isRgbDisplayChannel(sc2, sourceChannels2);
     const color2 = effectiveDisplayColor(sc2, sourceChannels2, gc2);
+    const hex = assignedDisplayHex(sc2, sourceChannels2, gc2, channelRendering);
     const palettePending = palettePendingIds.includes(sc2.id);
     const showHistogram = contrastEditable && isImageChannel(sc2) && !rgbDisplay;
     const colorTargetForRow = gc2 && chip.groupId ? {
@@ -98253,6 +98305,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(ChannelRow, {
+          visible: chip.visible,
           fitting: gmmPendingIds.includes(sc2.id),
           look: props.look,
           label: props.label,
@@ -98266,6 +98319,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             onMaskVisualizationChange: syncMask
           } : !rgbDisplay ? {
             busy: palettePending,
+            colorHex: hex,
             colorAriaLabel: `Change color of ${sc2.name}`,
             onColorClick: (e2) => {
               e2.stopPropagation();
@@ -98287,13 +98341,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function SectionHead(props) {
     return jsxRuntimeExports.jsxs("div", {
-      className: cx(styles$x.head, props.className),
+      className: cx(styles$z.head, props.className),
       children: [
         jsxRuntimeExports.jsx("h2", {
-          className: styles$x.sectionLabel,
+          className: styles$z.sectionLabel,
           children: jsxRuntimeExports.jsxs("button", {
             type: "button",
-            className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.fold),
+            className: cx(minervaTheme.focusRing, styles$z.bare, styles$z.fold),
             "aria-expanded": !props.folded,
             onClick: props.onToggle,
             children: [
@@ -98302,7 +98356,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               }),
               props.label,
               props.folded ? jsxRuntimeExports.jsx("span", {
-                className: styles$x.count,
+                className: styles$z.count,
                 children: props.count
               }) : null
             ]
@@ -98329,7 +98383,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     reactExports.useLayoutEffect(() => {
       const el2 = ref.current;
       if (!renaming || !el2) return setBox(null);
-      const scope2 = el2.closest(`.${styles$x.chLines}, .${styles$x.line}, .${styles$x.imageBody}`);
+      const scope2 = el2.closest(`.${styles$z.chLines}, .${styles$z.line}, .${styles$z.imageBody}`);
       const chip = el2.getBoundingClientRect();
       const line2 = (scope2 == null ? void 0 : scope2.getBoundingClientRect()) ?? chip;
       const width = Math.max(chip.width, Math.min(192, line2.width));
@@ -98344,7 +98398,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ref,
       ...dragSource(props.id, props.fromGroupId),
       draggable: !renaming,
-      className: cx(props.className, rename2 && styles$x.renameHost),
+      className: cx(props.className, rename2 && styles$z.renameHost),
       children: [
         jsxRuntimeExports.jsx(ChannelChip, {
           name: props.name,
@@ -98369,7 +98423,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         renaming && rename2 ? jsxRuntimeExports.jsx("input", {
           autoFocus: true,
-          className: styles$x.chipRename,
+          className: styles$z.chipRename,
           style: box2 ?? void 0,
           defaultValue: props.name,
           "aria-label": `Rename ${props.name}`,
@@ -98435,7 +98489,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       setRenaming
     };
     return jsxRuntimeExports.jsxs("section", {
-      className: styles$x.groups,
+      className: styles$z.groups,
       "aria-label": "Channel groups",
       children: [
         jsxRuntimeExports.jsx(SectionHead, {
@@ -98455,7 +98509,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         folded ? null : jsxRuntimeExports.jsx("ul", {
-          className: cx(styles$x.list, panel$2.thinScrollbar),
+          className: cx(styles$z.list, panel$2.thinScrollbar),
           children: state.groups.map((group2) => jsxRuntimeExports.jsx(Group, {
             ...board,
             group: group2
@@ -98522,10 +98576,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }, m2.key);
     };
     const lineActs2 = (m2, more2) => jsxRuntimeExports.jsxs("span", {
-      className: styles$x.lineActs,
+      className: styles$z.lineActs,
       children: [
         jsxRuntimeExports.jsx("span", {
-          className: styles$x.moreSlot,
+          className: styles$z.moreSlot,
           children: more2
         }),
         jsxRuntimeExports.jsx(PanelIconButton, {
@@ -98543,10 +98597,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const editing = m2.rgb ? null : editorChip(state, m2.id, group2.id);
       if (!editing) {
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$x.chLine,
+          className: styles$z.chLine,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: styles$x.chLabel,
+              className: styles$z.chLabel,
               children: chip(m2)
             }),
             lineActs2(m2, null)
@@ -98555,7 +98609,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       return jsxRuntimeExports.jsx(InlineEditor, {
         chip: editing,
-        className: styles$x.chLine,
+        className: styles$z.chLine,
         label: chip(m2),
         actions: lineActs2(m2, jsxRuntimeExports.jsx(EditorActions, {
           chip: editing,
@@ -98565,12 +98619,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     return jsxRuntimeExports.jsxs("li", {
       ref,
-      className: cx(styles$x.group, open2 && styles$x.active, over2 && styles$x.over, props.adding && (adding ? styles$x.addingFrame : styles$x.addingDim)),
+      className: cx(styles$z.group, open2 && styles$z.active, over2 && styles$z.over, props.adding && (adding ? styles$z.addingFrame : styles$z.addingDim)),
       ...dropProps,
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.disclose),
+          className: cx(minervaTheme.focusRing, styles$z.bare, styles$z.disclose),
           title: open2 ? "Collapse" : "Expand",
           "aria-label": `${open2 ? "Collapse" : "Expand"} ${group2.name}`,
           "aria-expanded": open2,
@@ -98581,7 +98635,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         props.renaming === group2.id ? jsxRuntimeExports.jsx("input", {
           autoFocus: true,
-          className: styles$x.rename,
+          className: styles$z.rename,
           defaultValue: group2.name,
           "aria-label": "Group name",
           onFocus: (e2) => e2.currentTarget.select(),
@@ -98600,12 +98654,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }) : jsxRuntimeExports.jsx(ScrollName, {
           name: group2.name,
-          className: styles$x.nameBox,
+          className: styles$z.nameBox,
           renameTitle: "Rename (F2)",
           onRename: () => props.setRenaming(group2.id),
           children: (text2) => jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.name),
+            className: cx(minervaTheme.focusRing, styles$z.bare, styles$z.name),
             onClick: open2 ? collapse : expand,
             onKeyDown: (e2) => {
               if (e2.key === "F2") {
@@ -98618,7 +98672,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         open2 ? null : jsxRuntimeExports.jsx(ClampedChips, {
           rows: 1,
-          className: styles$x.line,
+          className: styles$z.line,
           open: wrapped,
           onOpen: () => setWrapped(true),
           onClose: () => setWrapped(false),
@@ -98626,7 +98680,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           children: byImage.flatMap(({ id: id2, ms }, i2) => [
             i2 > 0 ? jsxRuntimeExports.jsx("div", {
               "data-sep": "",
-              className: styles$x.sepRule,
+              className: styles$z.sepRule,
               title: state.imageLabels.get(id2),
               "aria-hidden": true
             }, `sep:${id2}`) : null,
@@ -98634,7 +98688,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ])
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$x.acts,
+          className: styles$z.acts,
           children: [
             jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
               visible: shown,
@@ -98645,10 +98699,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               onClick: () => channelActions.setGroupShown(group2.id, !shown)
             }),
             jsxRuntimeExports.jsxs("span", {
-              className: styles$x.lineActs,
+              className: styles$z.lineActs,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: cx(styles$x.moreSlot, styles$x.groupMore),
+                  className: cx(styles$z.moreSlot, styles$z.groupMore),
                   children: jsxRuntimeExports.jsx(MoreMenu, {
                     name: group2.name,
                     items: [
@@ -98670,7 +98724,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 jsxRuntimeExports.jsx(PanelIconButton, {
                   variant: "row",
-                  className: styles$x.groupTrash,
+                  className: styles$z.groupTrash,
                   title: "Delete group",
                   "aria-label": `Delete ${group2.name}`,
                   onClick: () => channelActions.deleteGroup(group2.id),
@@ -98683,20 +98737,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ]
         }),
         open2 ? jsxRuntimeExports.jsxs("div", {
-          className: styles$x.chLines,
+          className: styles$z.chLines,
           children: [
             byImage.flatMap(({ id: id2, ms }) => [
               byImage.length > 1 ? jsxRuntimeExports.jsx("div", {
-                className: styles$x.chImage,
+                className: styles$z.chImage,
                 children: state.imageLabels.get(id2)
               }, `sep:${id2}`) : null,
               ...ms.map(channelLine)
             ]),
             adding ? null : jsxRuntimeExports.jsx("div", {
-              className: styles$x.chLine,
+              className: styles$z.chLine,
               children: jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: cx(minervaTheme.focusRing, styles$x.bare, styles$x.addChip),
+                className: cx(minervaTheme.focusRing, styles$z.bare, styles$z.addChip),
                 title: "Add channels",
                 "aria-label": `Add channels to ${group2.name}`,
                 onClick: () => props.setAdding(group2.id),
@@ -98810,7 +98864,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         body: !imagesFolded
       },
       picking: Boolean(addingGroup),
-      bodyClassName: addingGroup ? styles$x.addingFrame : void 0,
+      bodyClassName: addingGroup ? styles$z.addingFrame : void 0,
       dockAfter: showGroups ? jsxRuntimeExports.jsx(Groups, {
         ...shared,
         folded: groupsFolded,
@@ -98819,7 +98873,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       bodyBefore: (addImage) => state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
         children: [
           jsxRuntimeExports.jsx(SectionHead, {
-            className: styles$x.imagesHead,
+            className: styles$z.imagesHead,
             label: "Images",
             folded: imagesFolded,
             count: state.images.length,
@@ -98834,10 +98888,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             })
           }),
           addingGroup ? jsxRuntimeExports.jsxs("div", {
-            className: styles$x.addingBar,
+            className: styles$z.addingBar,
             children: [
               jsxRuntimeExports.jsxs("output", {
-                className: styles$x.addingText,
+                className: styles$z.addingText,
                 children: [
                   "Adding to ",
                   jsxRuntimeExports.jsx("b", {
@@ -98858,7 +98912,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             unitsOf(image2).length > 1 ? jsxRuntimeExports.jsx("span", {
-              className: styles$x.imageSearchCell,
+              className: styles$z.imageSearchCell,
               children: jsxRuntimeExports.jsx(ChannelSearch, {
                 inputRef: image2.id === ((_a2 = state.images[0]) == null ? void 0 : _a2.id) ? firstSearch : void 0,
                 label: `Search ${label2(image2)} channels`,
@@ -98868,7 +98922,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             }) : null,
             jsxRuntimeExports.jsx("span", {
-              className: styles$x.imageEyeCell,
+              className: styles$z.imageEyeCell,
               children: addingGroup ? null : jsxRuntimeExports.jsx(ImageEye, {
                 image: image2,
                 label: label2(image2),
@@ -98986,24 +99040,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onOpen: props.onOpen,
           onClose: q2 || addTo ? void 0 : props.onClose,
           sig: looks.map((u2) => u2.key).join(),
-          className: cx(styles$x.imageBody, inline ? styles$x.imageBodyInline : styles$x.tiles),
+          className: cx(styles$z.imageBody, inline ? styles$z.imageBodyInline : styles$z.tiles),
           children: [
             q2 && looks.length === 0 ? jsxRuntimeExports.jsx("div", {
               "data-aux": "",
-              className: styles$x.noMatch,
+              className: styles$z.noMatch,
               children: "No matches."
             }) : null,
-            looks.map((u2) => chip(u2, cx(u2.unused && styles$x.unused)))
+            looks.map((u2) => chip(u2, cx(u2.unused && styles$z.unused)))
           ]
         }),
         own2.length > 0 ? jsxRuntimeExports.jsx("div", {
           ref: linesRef,
-          className: cx(styles$x.chLines, styles$x.imageLines),
+          className: cx(styles$z.chLines, styles$z.imageLines),
           children: own2.map((u2) => {
             const editing = editorChip(state, u2.id);
             return editing ? jsxRuntimeExports.jsx(InlineEditor, {
               chip: editing,
-              className: styles$x.chLine,
+              className: styles$z.chLine,
               label: chip(u2),
               actions: jsxRuntimeExports.jsx(EditorActions, {
                 chip: editing,
@@ -173998,8 +174052,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-01T15:31:08.034Z";
-    const sha = "9a317f7d4d45b990420ee70ffbb8d5de0f7940de";
+    const iso = "2026-12-01T16:16:42.669Z";
+    const sha = "05afe8d188fd8b87a4127e738d32005c4f7c1877";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
