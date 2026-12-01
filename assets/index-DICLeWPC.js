@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Bh7n_P4m.js","./pako.esm-KbdoS3Oq.js","./lerc-B4yR5Min.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CSExQbip.js","./pako.esm-KbdoS3Oq.js","./lerc-Bc7FRozn.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -48,6 +48,16 @@ let __tla = (async () => {
       fetch(link2.href, fetchOpts);
     }
   })();
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("idc")) {
+    const study = params.get("studyUid");
+    const series = params.get("seriesUid");
+    const idcBaseUrl = "https://proxy.imaging.datacommons.cancer.gov/current/viewer-only-no-downloads-see-tinyurl-dot-com-slash-3j3d9jyp/dicomWeb";
+    const dicomwebUrl = `${idcBaseUrl}/studies/${study}/series/${series}/`;
+    const baseUrl = window.location.origin + window.location.pathname;
+    const url = `${baseUrl}?src=${dicomwebUrl}`;
+    window.location.replace(url);
+  }
   var commonjsGlobal$1 = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
   getDefaultExportFromCjs$1 = function(x2) {
     return x2 && x2.__esModule && Object.prototype.hasOwnProperty.call(x2, "default") ? x2["default"] : x2;
@@ -1517,15 +1527,15 @@ let __tla = (async () => {
     const regex2 = new RegExp(pattern, "g");
     return (encoded) => encoded.replace(regex2, (match) => charMap.get(match) ?? match);
   }
-  function encodeParam(key2, params, decoder) {
-    const value = params[key2];
+  function encodeParam(key2, params2, decoder) {
+    const value = params2[key2];
     if (typeof value !== "string") return value;
     if (key2 === "_splat") {
       if (/^[a-zA-Z0-9\-._~!/]*$/.test(value)) return value;
       return value.split("/").map((segment) => encodePathParam(segment, decoder)).join("/");
     } else return encodePathParam(value, decoder);
   }
-  function interpolatePath({ path: path2, params, decoder, ...rest2 }) {
+  function interpolatePath({ path: path2, params: params2, decoder, ...rest2 }) {
     let isMissingParams = false;
     const usedParams = /* @__PURE__ */ Object.create(null);
     if (!path2 || path2 === "/") return {
@@ -1554,7 +1564,7 @@ let __tla = (async () => {
         continue;
       }
       if (kind === 2) {
-        const splat = params._splat;
+        const splat = params2._splat;
         usedParams._splat = splat;
         usedParams["*"] = splat;
         const prefix2 = path2.substring(start, segment[1]);
@@ -1564,28 +1574,28 @@ let __tla = (async () => {
           if (prefix2 || suffix) joined += "/" + prefix2 + suffix;
           continue;
         }
-        const value = encodeParam("_splat", params, decoder);
+        const value = encodeParam("_splat", params2, decoder);
         joined += "/" + prefix2 + value + suffix;
         continue;
       }
       if (kind === 1) {
         const key2 = path2.substring(segment[2], segment[3]);
-        if (!isMissingParams && !(key2 in params)) isMissingParams = true;
-        usedParams[key2] = params[key2];
+        if (!isMissingParams && !(key2 in params2)) isMissingParams = true;
+        usedParams[key2] = params2[key2];
         const prefix2 = path2.substring(start, segment[1]);
         const suffix = path2.substring(segment[4], end);
-        const value = encodeParam(key2, params, decoder) ?? "undefined";
+        const value = encodeParam(key2, params2, decoder) ?? "undefined";
         joined += "/" + prefix2 + value + suffix;
         continue;
       }
       if (kind === 3) {
         const key2 = path2.substring(segment[2], segment[3]);
-        const valueRaw = params[key2];
+        const valueRaw = params2[key2];
         if (valueRaw == null) continue;
         usedParams[key2] = valueRaw;
         const prefix2 = path2.substring(start, segment[1]);
         const suffix = path2.substring(segment[4], end);
-        const value = encodeParam(key2, params, decoder) ?? "";
+        const value = encodeParam(key2, params2, decoder) ?? "";
         joined += "/" + prefix2 + value + suffix;
         continue;
       }
@@ -2227,12 +2237,12 @@ let __tla = (async () => {
       ...buildMatchContext(inner, index2, false),
       ...match.__routeContext
     };
-    const { search: search2, params, cause } = match;
+    const { search: search2, params: params2, cause } = match;
     const preload = resolvePreload(inner, matchId);
     const beforeLoadFnContext = {
       search: search2,
       abortController,
-      params,
+      params: params2,
       preload,
       context,
       location: inner.location,
@@ -2325,11 +2335,11 @@ let __tla = (async () => {
   };
   var getLoaderContext$1 = (inner, matchPromises, matchId, index2, route) => {
     const parentMatchPromise = matchPromises[index2 - 1];
-    const { params, loaderDeps, abortController, cause } = inner.router.getMatch(matchId);
+    const { params: params2, loaderDeps, abortController, cause } = inner.router.getMatch(matchId);
     const context = buildMatchContext(inner, index2);
     const preload = resolvePreload(inner, matchId);
     return {
-      params,
+      params: params2,
       deps: loaderDeps,
       preload: !!preload,
       parentMatchPromise,
@@ -3274,13 +3284,13 @@ let __tla = (async () => {
           const next2 = build(dest);
           let maskedNext = maskedDest ? build(maskedDest) : void 0;
           if (!maskedNext) {
-            const params = /* @__PURE__ */ Object.create(null);
+            const params2 = /* @__PURE__ */ Object.create(null);
             if (this.options.routeMasks) {
               const match = findFlatMatch(next2.pathname, this.processedTree);
               if (match) {
-                Object.assign(params, match.rawParams);
+                Object.assign(params2, match.rawParams);
                 const { from: _from, params: maskParams, ...maskProps } = match.route;
-                const nextParams = maskParams === false || maskParams === null ? /* @__PURE__ */ Object.create(null) : (maskParams ?? true) === true ? params : Object.assign(params, functionalUpdate(maskParams, params));
+                const nextParams = maskParams === false || maskParams === null ? /* @__PURE__ */ Object.create(null) : (maskParams ?? true) === true ? params2 : Object.assign(params2, functionalUpdate(maskParams, params2));
                 maskedDest = {
                   from: opts.from,
                   ...maskProps,
@@ -3960,21 +3970,21 @@ let __tla = (async () => {
       const lastStateMatchId = last(this.stores.matchesId.get());
       const lastStateMatch = lastStateMatchId && ((_a2 = this.stores.matchStores.get(lastStateMatchId)) == null ? void 0 : _a2.get());
       const canReuseParams = lastStateMatch && lastStateMatch.routeId === lastRoute.id && lastStateMatch.pathname === location2.pathname;
-      let params;
-      if (canReuseParams) params = lastStateMatch.params;
+      let params2;
+      if (canReuseParams) params2 = lastStateMatch.params;
       else {
         const strictParams = Object.assign(/* @__PURE__ */ Object.create(null), routeParams);
         for (const route of matchedRoutes) try {
           extractStrictParams(route, routeParams, parsedParams ?? {}, strictParams);
         } catch {
         }
-        params = strictParams;
+        params2 = strictParams;
       }
       return {
         matchedRoutes,
         fullPath: lastRoute.fullPath,
         search: accumulatedSearch,
-        params
+        params: params2
       };
     }
   };
@@ -4970,8 +4980,8 @@ let __tla = (async () => {
       structuralSharing: opts.structuralSharing,
       strict: opts.strict,
       select: (match) => {
-        const params = opts.strict === false ? match.params : match._strictParams;
-        return opts.select ? opts.select(params) : params;
+        const params2 = opts.strict === false ? match.params : match._strictParams;
+        return opts.select ? opts.select(params2) : params2;
       }
     });
   }
@@ -13673,8 +13683,8 @@ let __tla = (async () => {
   function getErrorMap() {
     return overrideErrorMap;
   }
-  const makeIssue = (params) => {
-    const { data: data2, path: path2, errorMaps, issueData } = params;
+  const makeIssue = (params2) => {
+    const { data: data2, path: path2, errorMaps, issueData } = params2;
     const fullPath = [
       ...path2,
       ...issueData.path || []
@@ -13833,9 +13843,9 @@ let __tla = (async () => {
       };
     }
   };
-  function processCreateParams(params) {
-    if (!params) return {};
-    const { errorMap: errorMap2, invalid_type_error, required_error, description } = params;
+  function processCreateParams(params2) {
+    if (!params2) return {};
+    const { errorMap: errorMap2, invalid_type_error, required_error, description } = params2;
     if (errorMap2 && (invalid_type_error || required_error)) {
       throw new Error(`Can't use "invalid_type_error" or "required_error" in conjunction with custom error map.`);
     }
@@ -13844,7 +13854,7 @@ let __tla = (async () => {
       description
     };
     const customMap = (iss, ctx) => {
-      const { message: message2 } = params;
+      const { message: message2 } = params2;
       if (iss.code === "invalid_enum_value") {
         return {
           message: message2 ?? ctx.defaultError
@@ -13908,19 +13918,19 @@ let __tla = (async () => {
       const result = this._parse(input2);
       return Promise.resolve(result);
     }
-    parse(data2, params) {
-      const result = this.safeParse(data2, params);
+    parse(data2, params2) {
+      const result = this.safeParse(data2, params2);
       if (result.success) return result.data;
       throw result.error;
     }
-    safeParse(data2, params) {
+    safeParse(data2, params2) {
       const ctx = {
         common: {
           issues: [],
-          async: (params == null ? void 0 : params.async) ?? false,
-          contextualErrorMap: params == null ? void 0 : params.errorMap
+          async: (params2 == null ? void 0 : params2.async) ?? false,
+          contextualErrorMap: params2 == null ? void 0 : params2.errorMap
         },
-        path: (params == null ? void 0 : params.path) || [],
+        path: (params2 == null ? void 0 : params2.path) || [],
         schemaErrorMap: this._def.errorMap,
         parent: null,
         data: data2,
@@ -13978,19 +13988,19 @@ let __tla = (async () => {
         issues: ctx.common.issues
       });
     }
-    async parseAsync(data2, params) {
-      const result = await this.safeParseAsync(data2, params);
+    async parseAsync(data2, params2) {
+      const result = await this.safeParseAsync(data2, params2);
       if (result.success) return result.data;
       throw result.error;
     }
-    async safeParseAsync(data2, params) {
+    async safeParseAsync(data2, params2) {
       const ctx = {
         common: {
           issues: [],
-          contextualErrorMap: params == null ? void 0 : params.errorMap,
+          contextualErrorMap: params2 == null ? void 0 : params2.errorMap,
           async: true
         },
-        path: (params == null ? void 0 : params.path) || [],
+        path: (params2 == null ? void 0 : params2.path) || [],
         schemaErrorMap: this._def.errorMap,
         parent: null,
         data: data2,
@@ -14852,12 +14862,12 @@ let __tla = (async () => {
       return max2;
     }
   }
-  ZodString.create = (params) => {
+  ZodString.create = (params2) => {
     return new ZodString({
       checks: [],
       typeName: ZodFirstPartyTypeKind.ZodString,
-      coerce: (params == null ? void 0 : params.coerce) ?? false,
-      ...processCreateParams(params)
+      coerce: (params2 == null ? void 0 : params2.coerce) ?? false,
+      ...processCreateParams(params2)
     });
   };
   function floatSafeRemainder(val, step) {
@@ -15094,12 +15104,12 @@ let __tla = (async () => {
       return Number.isFinite(min2) && Number.isFinite(max2);
     }
   }
-  ZodNumber.create = (params) => {
+  ZodNumber.create = (params2) => {
     return new ZodNumber({
       checks: [],
       typeName: ZodFirstPartyTypeKind.ZodNumber,
-      coerce: (params == null ? void 0 : params.coerce) || false,
-      ...processCreateParams(params)
+      coerce: (params2 == null ? void 0 : params2.coerce) || false,
+      ...processCreateParams(params2)
     });
   };
   class ZodBigInt extends ZodType {
@@ -15270,12 +15280,12 @@ let __tla = (async () => {
       return max2;
     }
   }
-  ZodBigInt.create = (params) => {
+  ZodBigInt.create = (params2) => {
     return new ZodBigInt({
       checks: [],
       typeName: ZodFirstPartyTypeKind.ZodBigInt,
-      coerce: (params == null ? void 0 : params.coerce) ?? false,
-      ...processCreateParams(params)
+      coerce: (params2 == null ? void 0 : params2.coerce) ?? false,
+      ...processCreateParams(params2)
     });
   };
   class ZodBoolean extends ZodType {
@@ -15296,11 +15306,11 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodBoolean.create = (params) => {
+  ZodBoolean.create = (params2) => {
     return new ZodBoolean({
       typeName: ZodFirstPartyTypeKind.ZodBoolean,
-      coerce: (params == null ? void 0 : params.coerce) || false,
-      ...processCreateParams(params)
+      coerce: (params2 == null ? void 0 : params2.coerce) || false,
+      ...processCreateParams(params2)
     });
   };
   class ZodDate extends ZodType {
@@ -15405,12 +15415,12 @@ let __tla = (async () => {
       return max2 != null ? new Date(max2) : null;
     }
   }
-  ZodDate.create = (params) => {
+  ZodDate.create = (params2) => {
     return new ZodDate({
       checks: [],
-      coerce: (params == null ? void 0 : params.coerce) || false,
+      coerce: (params2 == null ? void 0 : params2.coerce) || false,
       typeName: ZodFirstPartyTypeKind.ZodDate,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodSymbol extends ZodType {
@@ -15428,10 +15438,10 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodSymbol.create = (params) => {
+  ZodSymbol.create = (params2) => {
     return new ZodSymbol({
       typeName: ZodFirstPartyTypeKind.ZodSymbol,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodUndefined extends ZodType {
@@ -15449,10 +15459,10 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodUndefined.create = (params) => {
+  ZodUndefined.create = (params2) => {
     return new ZodUndefined({
       typeName: ZodFirstPartyTypeKind.ZodUndefined,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodNull extends ZodType {
@@ -15470,10 +15480,10 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodNull.create = (params) => {
+  ZodNull.create = (params2) => {
     return new ZodNull({
       typeName: ZodFirstPartyTypeKind.ZodNull,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodAny extends ZodType {
@@ -15485,10 +15495,10 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodAny.create = (params) => {
+  ZodAny.create = (params2) => {
     return new ZodAny({
       typeName: ZodFirstPartyTypeKind.ZodAny,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodUnknown extends ZodType {
@@ -15500,10 +15510,10 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodUnknown.create = (params) => {
+  ZodUnknown.create = (params2) => {
     return new ZodUnknown({
       typeName: ZodFirstPartyTypeKind.ZodUnknown,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodNever extends ZodType {
@@ -15517,10 +15527,10 @@ let __tla = (async () => {
       return INVALID$1;
     }
   }
-  ZodNever.create = (params) => {
+  ZodNever.create = (params2) => {
     return new ZodNever({
       typeName: ZodFirstPartyTypeKind.ZodNever,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodVoid extends ZodType {
@@ -15538,10 +15548,10 @@ let __tla = (async () => {
       return OK(input2.data);
     }
   }
-  ZodVoid.create = (params) => {
+  ZodVoid.create = (params2) => {
     return new ZodVoid({
       typeName: ZodFirstPartyTypeKind.ZodVoid,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodArray extends ZodType {
@@ -15648,14 +15658,14 @@ let __tla = (async () => {
       return this.min(1, message2);
     }
   }
-  ZodArray.create = (schema, params) => {
+  ZodArray.create = (schema, params2) => {
     return new ZodArray({
       type: schema,
       minLength: null,
       maxLength: null,
       exactLength: null,
       typeName: ZodFirstPartyTypeKind.ZodArray,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   function deepPartialify(schema) {
@@ -15927,31 +15937,31 @@ let __tla = (async () => {
       return createZodEnum(util.objectKeys(this.shape));
     }
   }
-  ZodObject.create = (shape, params) => {
+  ZodObject.create = (shape, params2) => {
     return new ZodObject({
       shape: () => shape,
       unknownKeys: "strip",
       catchall: ZodNever.create(),
       typeName: ZodFirstPartyTypeKind.ZodObject,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
-  ZodObject.strictCreate = (shape, params) => {
+  ZodObject.strictCreate = (shape, params2) => {
     return new ZodObject({
       shape: () => shape,
       unknownKeys: "strict",
       catchall: ZodNever.create(),
       typeName: ZodFirstPartyTypeKind.ZodObject,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
-  ZodObject.lazycreate = (shape, params) => {
+  ZodObject.lazycreate = (shape, params2) => {
     return new ZodObject({
       shape,
       unknownKeys: "strip",
       catchall: ZodNever.create(),
       typeName: ZodFirstPartyTypeKind.ZodObject,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodUnion extends ZodType {
@@ -16041,11 +16051,11 @@ let __tla = (async () => {
       return this._def.options;
     }
   }
-  ZodUnion.create = (types2, params) => {
+  ZodUnion.create = (types2, params2) => {
     return new ZodUnion({
       options: types2,
       typeName: ZodFirstPartyTypeKind.ZodUnion,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   const getDiscriminator = (type) => {
@@ -16138,7 +16148,7 @@ let __tla = (async () => {
     get optionsMap() {
       return this._def.optionsMap;
     }
-    static create(discriminator, options, params) {
+    static create(discriminator, options, params2) {
       const optionsMap = /* @__PURE__ */ new Map();
       for (const type of options) {
         const discriminatorValues = getDiscriminator(type.shape[discriminator]);
@@ -16157,7 +16167,7 @@ let __tla = (async () => {
         discriminator,
         options,
         optionsMap,
-        ...processCreateParams(params)
+        ...processCreateParams(params2)
       });
     }
   }
@@ -16270,12 +16280,12 @@ let __tla = (async () => {
       }
     }
   }
-  ZodIntersection.create = (left, right, params) => {
+  ZodIntersection.create = (left, right, params2) => {
     return new ZodIntersection({
       left,
       right,
       typeName: ZodFirstPartyTypeKind.ZodIntersection,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodTuple extends ZodType {
@@ -16335,7 +16345,7 @@ let __tla = (async () => {
       });
     }
   }
-  ZodTuple.create = (schemas, params) => {
+  ZodTuple.create = (schemas, params2) => {
     if (!Array.isArray(schemas)) {
       throw new Error("You must pass an array of schemas to z.tuple([ ... ])");
     }
@@ -16343,7 +16353,7 @@ let __tla = (async () => {
       items: schemas,
       typeName: ZodFirstPartyTypeKind.ZodTuple,
       rest: null,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodMap extends ZodType {
@@ -16418,12 +16428,12 @@ let __tla = (async () => {
       }
     }
   }
-  ZodMap.create = (keyType, valueType, params) => {
+  ZodMap.create = (keyType, valueType, params2) => {
     return new ZodMap({
       valueType,
       keyType,
       typeName: ZodFirstPartyTypeKind.ZodMap,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodSet extends ZodType {
@@ -16511,13 +16521,13 @@ let __tla = (async () => {
       return this.min(1, message2);
     }
   }
-  ZodSet.create = (valueType, params) => {
+  ZodSet.create = (valueType, params2) => {
     return new ZodSet({
       valueType,
       minSize: null,
       maxSize: null,
       typeName: ZodFirstPartyTypeKind.ZodSet,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodLazy extends ZodType {
@@ -16534,11 +16544,11 @@ let __tla = (async () => {
       });
     }
   }
-  ZodLazy.create = (getter, params) => {
+  ZodLazy.create = (getter, params2) => {
     return new ZodLazy({
       getter,
       typeName: ZodFirstPartyTypeKind.ZodLazy,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodLiteral extends ZodType {
@@ -16561,18 +16571,18 @@ let __tla = (async () => {
       return this._def.value;
     }
   }
-  ZodLiteral.create = (value, params) => {
+  ZodLiteral.create = (value, params2) => {
     return new ZodLiteral({
       value,
       typeName: ZodFirstPartyTypeKind.ZodLiteral,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
-  function createZodEnum(values, params) {
+  function createZodEnum(values, params2) {
     return new ZodEnum({
       values,
       typeName: ZodFirstPartyTypeKind.ZodEnum,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   }
   class ZodEnum extends ZodType {
@@ -16671,11 +16681,11 @@ let __tla = (async () => {
       return this._def.values;
     }
   }
-  ZodNativeEnum.create = (values, params) => {
+  ZodNativeEnum.create = (values, params2) => {
     return new ZodNativeEnum({
       values,
       typeName: ZodFirstPartyTypeKind.ZodNativeEnum,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodPromise extends ZodType {
@@ -16701,11 +16711,11 @@ let __tla = (async () => {
       }));
     }
   }
-  ZodPromise.create = (schema, params) => {
+  ZodPromise.create = (schema, params2) => {
     return new ZodPromise({
       type: schema,
       typeName: ZodFirstPartyTypeKind.ZodPromise,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodEffects extends ZodType {
@@ -16834,15 +16844,15 @@ let __tla = (async () => {
       util.assertNever(effect2);
     }
   }
-  ZodEffects.create = (schema, effect2, params) => {
+  ZodEffects.create = (schema, effect2, params2) => {
     return new ZodEffects({
       schema,
       typeName: ZodFirstPartyTypeKind.ZodEffects,
       effect: effect2,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
-  ZodEffects.createWithPreprocess = (preprocess2, schema, params) => {
+  ZodEffects.createWithPreprocess = (preprocess2, schema, params2) => {
     return new ZodEffects({
       schema,
       effect: {
@@ -16850,7 +16860,7 @@ let __tla = (async () => {
         transform: preprocess2
       },
       typeName: ZodFirstPartyTypeKind.ZodEffects,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodOptional extends ZodType {
@@ -16865,11 +16875,11 @@ let __tla = (async () => {
       return this._def.innerType;
     }
   }
-  ZodOptional.create = (type, params) => {
+  ZodOptional.create = (type, params2) => {
     return new ZodOptional({
       innerType: type,
       typeName: ZodFirstPartyTypeKind.ZodOptional,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodNullable extends ZodType {
@@ -16884,11 +16894,11 @@ let __tla = (async () => {
       return this._def.innerType;
     }
   }
-  ZodNullable.create = (type, params) => {
+  ZodNullable.create = (type, params2) => {
     return new ZodNullable({
       innerType: type,
       typeName: ZodFirstPartyTypeKind.ZodNullable,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodDefault extends ZodType {
@@ -16908,12 +16918,12 @@ let __tla = (async () => {
       return this._def.innerType;
     }
   }
-  ZodDefault.create = (type, params) => {
+  ZodDefault.create = (type, params2) => {
     return new ZodDefault({
       innerType: type,
       typeName: ZodFirstPartyTypeKind.ZodDefault,
-      defaultValue: typeof params.default === "function" ? params.default : () => params.default,
-      ...processCreateParams(params)
+      defaultValue: typeof params2.default === "function" ? params2.default : () => params2.default,
+      ...processCreateParams(params2)
     });
   };
   class ZodCatch extends ZodType {
@@ -16961,12 +16971,12 @@ let __tla = (async () => {
       return this._def.innerType;
     }
   }
-  ZodCatch.create = (type, params) => {
+  ZodCatch.create = (type, params2) => {
     return new ZodCatch({
       innerType: type,
       typeName: ZodFirstPartyTypeKind.ZodCatch,
-      catchValue: typeof params.catch === "function" ? params.catch : () => params.catch,
-      ...processCreateParams(params)
+      catchValue: typeof params2.catch === "function" ? params2.catch : () => params2.catch,
+      ...processCreateParams(params2)
     });
   };
   class ZodNaN extends ZodType {
@@ -16987,10 +16997,10 @@ let __tla = (async () => {
       };
     }
   }
-  ZodNaN.create = (params) => {
+  ZodNaN.create = (params2) => {
     return new ZodNaN({
       typeName: ZodFirstPartyTypeKind.ZodNaN,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   class ZodBranded extends ZodType {
@@ -17075,11 +17085,11 @@ let __tla = (async () => {
       return this._def.innerType;
     }
   }
-  ZodReadonly.create = (type, params) => {
+  ZodReadonly.create = (type, params2) => {
     return new ZodReadonly({
       innerType: type,
       typeName: ZodFirstPartyTypeKind.ZodReadonly,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   };
   var ZodFirstPartyTypeKind;
@@ -18315,7 +18325,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "393b5a02334edaa2e4025ce0e718d9cf8abe5085"
+    "VITE_APP_GIT_SHA": "666b5764b402da2c1681176b7c327c493e9365e4"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -25983,9 +25993,9 @@ ${getApplicationDefines(allDefines)}
       bindingAssignments
     };
   }
-  function relocateWGSLModuleBindingMatch(declarationMatch, params) {
+  function relocateWGSLModuleBindingMatch(declarationMatch, params2) {
     var _a2, _b2;
-    const { module, context, bindingAssignments, relocationState } = params;
+    const { module, context, bindingAssignments, relocationState } = params2;
     const { match, bindingToken, groupToken, name: name2 } = declarationMatch;
     const group2 = Number(groupToken);
     if (bindingToken === "auto") {
@@ -36074,7 +36084,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     setProps(props) {
       Object.assign(this.props, props);
     }
-    render(params) {
+    render(params2) {
     }
     cleanup() {
     }
@@ -36447,10 +36457,10 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     getShadowMap() {
       return this.fbo.colorAttachments[0].texture;
     }
-    render(params) {
+    render(params2) {
       const target = this.fbo;
       const pixelRatio = this.device.canvasContext.cssToDeviceRatio();
-      const viewport2 = params.viewports[0];
+      const viewport2 = params2.viewports[0];
       const width = viewport2.width * pixelRatio;
       const height = viewport2.height * pixelRatio;
       const clearColor = [
@@ -36466,7 +36476,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         });
       }
       super.render({
-        ...params,
+        ...params2,
         clearColor,
         target,
         pass: "shadow"
@@ -37406,9 +37416,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         throw new Error(`Invalid coordinateSystem: ${coordinateSystem}`);
     }
   }
-  function projectPosition(position2, params) {
-    const { viewport: viewport2, coordinateSystem, coordinateOrigin, modelMatrix, fromCoordinateSystem, fromCoordinateOrigin } = normalizeParameters(params);
-    const { autoOffset = true } = params;
+  function projectPosition(position2, params2) {
+    const { viewport: viewport2, coordinateSystem, coordinateOrigin, modelMatrix, fromCoordinateSystem, fromCoordinateOrigin } = normalizeParameters(params2);
+    const { autoOffset = true } = params2;
     const { geospatialOrigin = DEFAULT_COORDINATE_ORIGIN, shaderCoordinateOrigin = DEFAULT_COORDINATE_ORIGIN, offsetMode = false } = autoOffset ? getOffsetOrigin(viewport2, coordinateSystem, coordinateOrigin) : {};
     const worldPosition = getWorldPosition(position2, {
       viewport: viewport2,
@@ -41883,9 +41893,9 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         }
       }
     }
-    _onTransition(params) {
+    _onTransition(params2) {
       this.onViewStateChange({
-        ...params,
+        ...params2,
         interactionState: this._interactionState,
         viewId: this.props.id
       });
@@ -42974,17 +42984,17 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     }
     _postRender(effects, opts) {
       const { renderBuffers } = this;
-      const params = {
+      const params2 = {
         ...opts,
         inputBuffer: renderBuffers[0],
         swapBuffer: renderBuffers[1]
       };
       for (const effect2 of effects) {
         if (effect2.postRender) {
-          params.target = effect2.id === this.lastPostProcessEffect ? opts.target : void 0;
-          const buffer2 = effect2.postRender(params);
-          params.inputBuffer = buffer2;
-          params.swapBuffer = buffer2 === renderBuffers[0] ? renderBuffers[1] : renderBuffers[0];
+          params2.target = effect2.id === this.lastPostProcessEffect ? opts.target : void 0;
+          const buffer2 = effect2.postRender(params2);
+          params2.inputBuffer = buffer2;
+          params2.swapBuffer = buffer2 === renderBuffers[0] ? renderBuffers[1] : renderBuffers[0];
         }
       }
     }
@@ -44137,16 +44147,16 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       applyStyles(element2, this.props.style);
       return element2;
     }
-    _onAdd(params) {
-      return this.onAdd(params) ?? this.onCreateRootElement();
+    _onAdd(params2) {
+      return this.onAdd(params2) ?? this.onCreateRootElement();
     }
-    onAdd(params) {
+    onAdd(params2) {
     }
     onRemove() {
     }
     onViewportChange(viewport2) {
     }
-    onRedraw(params) {
+    onRedraw(params2) {
     }
     onHover(info, event) {
     }
@@ -45939,11 +45949,11 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       return;
     }
     const originalSetterFunc = gl2[functionName].bind(gl2);
-    gl2[functionName] = function set2(...params) {
+    gl2[functionName] = function set2(...params2) {
       const glState = WebGLStateTracker.get(gl2);
-      const { valueChanged, oldValue } = setter(glState._updateCache, ...params);
+      const { valueChanged, oldValue } = setter(glState._updateCache, ...params2);
       if (valueChanged) {
-        originalSetterFunc(...params);
+        originalSetterFunc(...params2);
       }
       return oldValue;
     };
@@ -47696,38 +47706,38 @@ ${source2}`;
     return isEmpty;
   }
   function convertSamplerParametersToWebGL(props) {
-    const params = {};
+    const params2 = {};
     if (props.addressModeU) {
-      params[10242] = convertAddressMode(props.addressModeU);
+      params2[10242] = convertAddressMode(props.addressModeU);
     }
     if (props.addressModeV) {
-      params[10243] = convertAddressMode(props.addressModeV);
+      params2[10243] = convertAddressMode(props.addressModeV);
     }
     if (props.addressModeW) {
-      params[32882] = convertAddressMode(props.addressModeW);
+      params2[32882] = convertAddressMode(props.addressModeW);
     }
     if (props.magFilter) {
-      params[10240] = convertMaxFilterMode(props.magFilter);
+      params2[10240] = convertMaxFilterMode(props.magFilter);
     }
     if (props.minFilter || props.mipmapFilter) {
-      params[10241] = convertMinFilterMode(props.minFilter || "linear", props.mipmapFilter);
+      params2[10241] = convertMinFilterMode(props.minFilter || "linear", props.mipmapFilter);
     }
     if (props.lodMinClamp !== void 0) {
-      params[33082] = props.lodMinClamp;
+      params2[33082] = props.lodMinClamp;
     }
     if (props.lodMaxClamp !== void 0) {
-      params[33083] = props.lodMaxClamp;
+      params2[33083] = props.lodMaxClamp;
     }
     if (props.type === "comparison-sampler") {
-      params[34892] = 34894;
+      params2[34892] = 34894;
     }
     if (props.compare) {
-      params[34893] = convertCompareFunction("compare", props.compare);
+      params2[34893] = convertCompareFunction("compare", props.compare);
     }
     if (props.maxAnisotropy) {
-      params[34046] = props.maxAnisotropy;
+      params2[34046] = props.maxAnisotropy;
     }
-    return params;
+    return params2;
   }
   function convertAddressMode(addressMode) {
     switch (addressMode) {
@@ -51491,12 +51501,12 @@ ${source2}`;
         this.viewManager.updateViewStates();
       }
     }
-    _onViewStateChange(params) {
-      const viewState = this.props.onViewStateChange(params) || params.viewState;
+    _onViewStateChange(params2) {
+      const viewState = this.props.onViewStateChange(params2) || params2.viewState;
       if (this.viewState) {
         this.viewState = {
           ...this.viewState,
-          [params.viewId]: viewState
+          [params2.viewId]: viewState
         };
         if (!this.props.viewState) {
           if (this.viewManager) {
@@ -54620,7 +54630,7 @@ void main(void) {
       const viewport2 = this.internalState.viewport || this.context.viewport;
       return viewport2.unproject(xy);
     }
-    projectPosition(xyz, params) {
+    projectPosition(xyz, params2) {
       assert$1(this.internalState);
       const viewport2 = this.internalState.viewport || this.context.viewport;
       return projectPosition(xyz, {
@@ -54628,7 +54638,7 @@ void main(void) {
         modelMatrix: this.props.modelMatrix,
         coordinateOrigin: this.props.coordinateOrigin,
         coordinateSystem: this.props.coordinateSystem,
-        ...params
+        ...params2
       });
     }
     get isComposite() {
@@ -54754,12 +54764,12 @@ void main(void) {
       }
       return shaders;
     }
-    shouldUpdateState(params) {
-      return params.changeFlags.propsOrDataChanged;
+    shouldUpdateState(params2) {
+      return params2.changeFlags.propsOrDataChanged;
     }
-    updateState(params) {
+    updateState(params2) {
       const attributeManager = this.getAttributeManager();
-      const { dataChanged } = params.changeFlags;
+      const { dataChanged } = params2.changeFlags;
       if (dataChanged && attributeManager) {
         if (Array.isArray(dataChanged)) {
           for (const dataRange of dataChanged) {
@@ -54770,7 +54780,7 @@ void main(void) {
         }
       }
       if (attributeManager) {
-        const { props } = params;
+        const { props } = params2;
         const hasPickingBuffer = this.internalState.hasPickingBuffer;
         const needsPickingBuffer = Number.isInteger(props.highlightedObjectIndex) || Boolean(props.pickable) || props.extensions.some((extension2) => extension2.getNeedsPickingBuffer.call(this, extension2));
         if (hasPickingBuffer !== needsPickingBuffer) {
@@ -56005,14 +56015,14 @@ void main(void) {
     }
     initializeState(context, extension2) {
     }
-    updateState(params, extension2) {
+    updateState(params2, extension2) {
     }
     onNeedsRedraw(extension2) {
     }
     getNeedsPickingBuffer(extension2) {
       return false;
     }
-    draw(params, extension2) {
+    draw(params2, extension2) {
     }
     finalizeState(context, extension2) {
     }
@@ -56504,9 +56514,9 @@ void main(void) {
         this.setState(this._getCoordinateUniforms());
       }
     }
-    getPickingInfo(params) {
+    getPickingInfo(params2) {
       const { image: image2 } = this.props;
-      const info = params.info;
+      const info = params2.info;
       if (!info.color || !image2) {
         info.bitmap = null;
         return info;
@@ -57352,10 +57362,10 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
         }
       });
     }
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
-      const { props, oldProps, changeFlags } = params;
+      super.updateState(params2);
+      const { props, oldProps, changeFlags } = params2;
       const attributeManager = this.getAttributeManager();
       const { iconAtlas, iconMapping, data: data2, getIcon, textureParameters } = props;
       const { iconManager } = this.state;
@@ -57867,10 +57877,10 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         }
       });
     }
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
-      if (params.changeFlags.extensionsChanged) {
+      super.updateState(params2);
+      if (params2.changeFlags.extensionsChanged) {
         (_a2 = this.state.model) == null ? void 0 : _a2.destroy();
         this.state.model = this._getModel();
         this.getAttributeManager().invalidateAll();
@@ -58433,10 +58443,10 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
         }
       });
     }
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
-      if (params.changeFlags.extensionsChanged) {
+      super.updateState(params2);
+      if (params2.changeFlags.extensionsChanged) {
         (_a2 = this.state.model) == null ? void 0 : _a2.destroy();
         this.state.model = this._getModel();
         this.getAttributeManager().invalidateAll();
@@ -59417,10 +59427,10 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         })
       });
     }
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
-      const { props, changeFlags } = params;
+      super.updateState(params2);
+      const { props, changeFlags } = params2;
       const attributeManager = this.getAttributeManager();
       const geometryChanged = changeFlags.dataChanged || changeFlags.updateTriggersChanged && (changeFlags.updateTriggersChanged.all || changeFlags.updateTriggersChanged.getPath);
       if (geometryChanged) {
@@ -59452,8 +59462,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         attributeManager.invalidateAll();
       }
     }
-    getPickingInfo(params) {
-      const info = super.getPickingInfo(params);
+    getPickingInfo(params2) {
+      const info = super.getPickingInfo(params2);
       const { index: index2 } = info;
       const data2 = this.props.data;
       if (data2[0] && data2[0].__source) {
@@ -60580,8 +60590,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         }
       });
     }
-    getPickingInfo(params) {
-      const info = super.getPickingInfo(params);
+    getPickingInfo(params2) {
+      const info = super.getPickingInfo(params2);
       const { index: index2 } = info;
       const data2 = this.props.data;
       if (data2[0] && data2[0].__source) {
@@ -61334,9 +61344,9 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         }
       });
     }
-    updateState(params) {
-      super.updateState(params);
-      const { props, oldProps, changeFlags } = params;
+    updateState(params2) {
+      super.updateState(params2);
+      const { props, oldProps, changeFlags } = params2;
       const { outlineColor } = props;
       if (changeFlags.updateTriggersChanged && (changeFlags.updateTriggersChanged.getIcon || changeFlags.updateTriggersChanged.getIconOffsets)) {
         this.getAttributeManager().invalidate("instanceIconDefs");
@@ -61356,7 +61366,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         defaultLogger.warn(`${this.id}: fontSettings.sdf is required to render outline`)();
       }
     }
-    draw(params) {
+    draw(params2) {
       const { sdf, smoothing, fontSize, outlineWidth, contentCutoffPixels, contentAlignHorizontal, contentAlignVertical } = this.props;
       const { outlineColor } = this.state;
       const outlineBuffer = outlineWidth ? Math.max(smoothing, DEFAULT_BUFFER * (1 - outlineWidth)) : -1;
@@ -61379,7 +61389,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         sdf: sdfProps,
         text: textProps
       });
-      super.draw(params);
+      super.draw(params2);
       if (sdf && outlineWidth) {
         const { iconManager } = this.state;
         const iconsTexture = iconManager.getTexture();
@@ -62329,10 +62339,10 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         }
       });
     }
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
-      const { changeFlags } = params;
+      super.updateState(params2);
+      const { changeFlags } = params2;
       if (changeFlags.extensionsChanged) {
         (_a2 = this.state.model) == null ? void 0 : _a2.destroy();
         this.state.model = this._getModel();
@@ -62589,8 +62599,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         defaultLogger.once(1, "v8.9 breaking change: TextLayer maxWidth is now relative to text size")();
       }
     }
-    updateState(params) {
-      const { props, oldProps, changeFlags } = params;
+    updateState(params2) {
+      const { props, oldProps, changeFlags } = params2;
       const textChanged = changeFlags.dataChanged || changeFlags.updateTriggersChanged && (changeFlags.updateTriggersChanged.all || changeFlags.updateTriggersChanged.getText);
       if (textChanged) {
         this._updateText();
@@ -63279,8 +63289,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         layerProps
       });
     }
-    getPickingInfo(params) {
-      const info = super.getPickingInfo(params);
+    getPickingInfo(params2) {
+      const info = super.getPickingInfo(params2);
       const { index: index2, sourceLayer } = info;
       info.featureType = FEATURE_TYPES.find((ft) => sourceLayer.id.startsWith(`${this.id}-${ft}-`));
       if (index2 >= 0 && sourceLayer.id.startsWith(`${this.id}-points-text`) && this.state.binary) {
@@ -64334,8 +64344,8 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       }
       return this._children;
     }
-    update(params) {
-      const { viewport: viewport2, cullingVolume, elevationBounds, minZ, maxZ, bounds, offset, project: project2 } = params;
+    update(params2) {
+      const { viewport: viewport2, cullingVolume, elevationBounds, minZ, maxZ, bounds, offset, project: project2 } = params2;
       const boundingVolume = this.getBoundingVolume(elevationBounds, offset, project2);
       if (bounds && !this.insideBounds(bounds)) {
         return false;
@@ -64358,7 +64368,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
       this.selected = false;
       this.childVisible = true;
       for (const child of this.children) {
-        child.update(params);
+        child.update(params2);
       }
       return true;
     }
@@ -65300,10 +65310,10 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     getSubLayerPropsByTile(tile) {
       return null;
     }
-    getPickingInfo(params) {
-      const sourceLayer = params.sourceLayer;
+    getPickingInfo(params2) {
+      const sourceLayer = params2.sourceLayer;
       const sourceTile = sourceLayer.props.tile;
-      const info = params.info;
+      const info = params2.info;
       if (info.picked) {
         info.tile = sourceTile;
       }
@@ -78388,26 +78398,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BVExTbcq.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-Dcd1TvfD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-CVQL7l_J.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-r28W36PM.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BiIO4fwN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-C689Fw2v.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-Bh7n_P4m.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-C_T_lz37.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-B4yR5Min.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-CSExQbip.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-W7nbhiNN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-Bc7FRozn.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CjySmLSl.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Bor0_JP0.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DGwNxH7m.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DLoJLuON.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -79718,8 +79728,8 @@ vec4 colormap(float intensity, float opacity) {
     ]);
   }
   let AbortError$1 = class AbortError2 extends Error {
-    constructor(params) {
-      super(params);
+    constructor(params2) {
+      super(params2);
       if (Error.captureStackTrace) {
         Error.captureStackTrace(this, AbortError2);
       }
@@ -80100,9 +80110,9 @@ vec4 colormap(float intensity, float opacity) {
       if (!response.ok) {
         throw new Error("Error fetching data.");
       } else if (response.status === 206) {
-        const { type, params } = parseContentType(response.getHeader("content-type"));
+        const { type, params: params2 } = parseContentType(response.getHeader("content-type"));
         if (type === "multipart/byteranges") {
-          const byteRanges = parseByteRanges(await response.getData(), params.boundary);
+          const byteRanges = parseByteRanges(await response.getData(), params2.boundary);
           this._fileSize = byteRanges[0].fileSize || null;
           return byteRanges;
         }
@@ -83623,10 +83633,10 @@ void main(void) {
     }
   };
   const MultiscaleImageLayer = class extends CompositeLayer {
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
-      const { props, oldProps } = params;
+      super.updateState(params2);
+      const { props, oldProps } = params2;
       if (props.loader === oldProps.loader && props.modelMatrix === oldProps.modelMatrix) {
         return;
       }
@@ -85179,9 +85189,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         viewport: viewport2,
         container: deck.canvas.offsetParent,
         eventManager: deck.eventManager,
-        onViewStateChange: (params) => {
-          params.viewId = viewId;
-          deck._onViewStateChange(params);
+        onViewStateChange: (params2) => {
+          params2.viewId = viewId;
+          deck._onViewStateChange(params2);
         },
         widgets: []
       };
@@ -85272,22 +85282,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       props.children
     ]);
     let inRender = true;
-    const handleViewStateChange = (params) => {
+    const handleViewStateChange = (params2) => {
       var _a2;
       if (inRender && props.viewState) {
-        thisRef.viewStateUpdateRequested = params;
+        thisRef.viewStateUpdateRequested = params2;
         return null;
       }
       thisRef.viewStateUpdateRequested = null;
-      return (_a2 = props.onViewStateChange) == null ? void 0 : _a2.call(props, params);
+      return (_a2 = props.onViewStateChange) == null ? void 0 : _a2.call(props, params2);
     };
-    const handleInteractionStateChange = (params) => {
+    const handleInteractionStateChange = (params2) => {
       var _a2;
       if (inRender) {
-        thisRef.interactionStateUpdateRequested = params;
+        thisRef.interactionStateUpdateRequested = params2;
       } else {
         thisRef.interactionStateUpdateRequested = null;
-        (_a2 = props.onInteractionStateChange) == null ? void 0 : _a2.call(props, params);
+        (_a2 = props.onInteractionStateChange) == null ? void 0 : _a2.call(props, params2);
       }
     };
     const deckProps = reactExports.useMemo(() => {
@@ -88053,8 +88063,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...polygon
     ];
   }
-  function mergeShapesForWaypointPersist(params) {
-    const { waypoints, waypointIndex, prevShapes, builtShapes, newShapeIdsOrdered } = params;
+  function mergeShapesForWaypointPersist(params2) {
+    const { waypoints, waypointIndex, prevShapes, builtShapes, newShapeIdsOrdered } = params2;
     const wp = waypoints[waypointIndex];
     const oldIds = (wp == null ? void 0 : wp.shapeIds) ?? [];
     const newShapeIdSet = new Set(newShapeIdsOrdered);
@@ -174003,8 +174013,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-01T17:03:50.101Z";
-    const sha = "393b5a02334edaa2e4025ce0e718d9cf8abe5085";
+    const iso = "2026-12-01T18:46:13.631Z";
+    const sha = "666b5764b402da2c1681176b7c327c493e9365e4";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -194419,7 +194429,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function naniscript$1(Prism2) {
     (function(Prism3) {
       var expressionDef = /\{[^\r\n\[\]{}]*\}/;
-      var params = {
+      var params2 = {
         "quoted-string": {
           pattern: /"(?:[^"\\]|\\.)*"/,
           alias: "operator"
@@ -194484,7 +194494,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             },
             "command-params": {
               pattern: /\s*\S[\s\S]*/,
-              inside: params
+              inside: params2
             }
           }
         },
@@ -194507,7 +194517,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 "command-params": {
                   pattern: /(^\[[\t ]*\w+\b)[\s\S]+(?=\]$)/,
                   lookbehind: true,
-                  inside: params
+                  inside: params2
                 },
                 "command-param-name": {
                   pattern: /^(\[[\t ]*)\w+/,
@@ -239668,7 +239678,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function naniscript(Prism2) {
     (function(Prism3) {
       var expressionDef = /\{[^\r\n\[\]{}]*\}/;
-      var params = {
+      var params2 = {
         "quoted-string": {
           pattern: /"(?:[^"\\]|\\.)*"/,
           alias: "operator"
@@ -239733,7 +239743,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             },
             "command-params": {
               pattern: /\s*\S[\s\S]*/,
-              inside: params
+              inside: params2
             }
           }
         },
@@ -239756,7 +239766,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 "command-params": {
                   pattern: /(^\[[\t ]*\w+\b)[\s\S]+(?=\]$)/,
                   lookbehind: true,
-                  inside: params
+                  inside: params2
                 },
                 "command-param-name": {
                   pattern: /^(\[[\t ]*)\w+/,
@@ -257645,9 +257655,9 @@ uniform classStyleUniforms {
         }
       });
     }
-    updateState(params) {
+    updateState(params2) {
       var _a2;
-      super.updateState(params);
+      super.updateState(params2);
       const { model } = this.state;
       if (!model) return;
       this.ensureClassTextures(this.props.classStyle);
