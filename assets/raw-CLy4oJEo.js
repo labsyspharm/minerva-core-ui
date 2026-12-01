@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-BUElzwdY.js";
+import { B as BaseDecoder } from "./index-BsEPDCkz.js";
 class RawDecoder extends BaseDecoder {
   decodeBlock(buffer) {
     return buffer;

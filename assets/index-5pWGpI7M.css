@@ -489,14 +489,14 @@ body {
 }
 /* Channel row — story look. */
 
-._channelRowMain_5lz5e_3 {
+._channelRowMain_1rnhu_3 {
   display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;
 }
 
-._channelRowTitle_5lz5e_10 {
+._channelRowTitle_1rnhu_10 {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -506,7 +506,7 @@ body {
   min-width: 0;
 }
 
-._channelRowMid_5lz5e_20 {
+._channelRowMid_1rnhu_20 {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -514,22 +514,22 @@ body {
   gap: 4px;
 }
 
-._channelRowMainMask_5lz5e_28 {
+._channelRowMainMask_1rnhu_28 {
   align-items: flex-start;
 }
 
-._channelRowMainMask_5lz5e_28 ._channelRowMid_5lz5e_20 {
+._channelRowMainMask_1rnhu_28 ._channelRowMid_1rnhu_20 {
   flex: 0 0 auto;
   margin-left: auto;
 }
 
-._channelNameSlot_5lz5e_37 {
+._channelNameSlot_1rnhu_37 {
   flex: 0 0 10ch;
   min-width: 0;
   overflow: hidden;
 }
 
-._channelNameSlot_5lz5e_37 > * {
+._channelNameSlot_1rnhu_37 > * {
   display: block;
   width: 100%;
   min-width: 0;
@@ -538,7 +538,7 @@ body {
   white-space: nowrap;
 }
 
-._channelRowTrailing_5lz5e_52 {
+._channelRowTrailing_1rnhu_52 {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -548,13 +548,13 @@ body {
   min-width: 25px;
 }
 
-._channelRowMainMask_5lz5e_28 ._channelRowTrailing_5lz5e_52 {
+._channelRowMainMask_1rnhu_28 ._channelRowTrailing_1rnhu_52 {
   flex: 0 0 auto;
   width: auto;
   min-width: 0;
 }
 
-._maskModeControls_5lz5e_68 {
+._maskModeControls_1rnhu_68 {
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-start;
@@ -563,7 +563,7 @@ body {
   width: 100%;
 }
 
-._maskModeGroup_5lz5e_77 {
+._maskModeGroup_1rnhu_77 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -572,7 +572,7 @@ body {
   min-width: 0;
 }
 
-._maskModeGroupLabel_5lz5e_86 {
+._maskModeGroupLabel_1rnhu_86 {
   font-size: 10px;
   line-height: 1;
   color: var(--minerva-quiet);
@@ -580,12 +580,12 @@ body {
   text-align: center;
 }
 
-._maskControlsPanel_5lz5e_94 {
+._maskControlsPanel_1rnhu_94 {
   min-width: 0;
   padding-left: 26px;
 }
 
-._maskVizToggle_5lz5e_99 {
+._maskVizToggle_1rnhu_99 {
   display: inline-flex;
   flex: 0 0 auto;
   margin: 0;
@@ -597,12 +597,12 @@ body {
   gap: 2px;
 }
 
-._cursorHintHost_5lz5e_111 {
+._cursorHintHost_1rnhu_111 {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-._cursorHint_5lz5e_111 {
+._cursorHint_1rnhu_111 {
   position: fixed;
   left: 0;
   top: 0;
@@ -624,7 +624,7 @@ body {
   white-space: nowrap;
 }
 
-._channelVisibilityButton_5lz5e_138 {
+._channelVisibilityButton_1rnhu_138 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -639,49 +639,21 @@ body {
   cursor: pointer;
 }
 
-._channelVisibilityButton_5lz5e_138:hover {
+._channelVisibilityButton_1rnhu_138:hover {
   background: var(--minerva-wash);
 }
 
-._channelVisibilityButton_5lz5e_138:focus-visible {
+._channelVisibilityButton_1rnhu_138:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._channelVisibilityButtonHidden_5lz5e_162 {
+._channelVisibilityButtonHidden_1rnhu_162 {
   color: var(--minerva-quiet);
 }
 
 /* Flat, square swatch (no button bevel). */
-._channelColorSwatch_5lz5e_167 {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  padding: 0;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  cursor: pointer;
-}
-
-._channelColorSwatchUnfilled_5lz5e_177 {
-  background: transparent;
-  border-color: var(--swatch-color, #fff);
-}
-
-._channelColorSwatch_5lz5e_167:hover {
-  border-color: var(--minerva-ink);
-}
-
-._channelColorSwatchUnfilled_5lz5e_177:hover {
-  border-color: var(--swatch-color, var(--minerva-ink));
-}
-
-._channelColorSwatch_5lz5e_167:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
-._maskVizOption_5lz5e_195 {
+._maskVizOption_1rnhu_167 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -696,25 +668,25 @@ body {
   cursor: pointer;
 }
 
-._maskVizOption_5lz5e_195:hover {
+._maskVizOption_1rnhu_167:hover {
   color: var(--minerva-ink);
   background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
 }
 
-._maskVizOption_5lz5e_195:focus-visible {
+._maskVizOption_1rnhu_167:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 
-._maskVizOptionActive_5lz5e_220 {
+._maskVizOptionActive_1rnhu_192 {
   background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
   color: var(--minerva-ink);
 }
 
-._maskVizIconOutline_5lz5e_225,
-._maskVizIconFull_5lz5e_226,
-._maskVizSwatchWhite_5lz5e_227,
-._maskVizSwatchRandom_5lz5e_228 {
+._maskVizIconOutline_1rnhu_197,
+._maskVizIconFull_1rnhu_198,
+._maskVizSwatchWhite_1rnhu_199,
+._maskVizSwatchRandom_1rnhu_200 {
   display: block;
   width: 9px;
   height: 9px;
@@ -722,21 +694,21 @@ body {
   box-sizing: border-box;
 }
 
-._maskVizIconOutline_5lz5e_225 {
+._maskVizIconOutline_1rnhu_197 {
   border: 1.5px solid currentColor;
   background: transparent;
 }
 
-._maskVizIconFull_5lz5e_226 {
+._maskVizIconFull_1rnhu_198 {
   background: currentColor;
 }
 
-._maskVizSwatchWhite_5lz5e_227 {
+._maskVizSwatchWhite_1rnhu_199 {
   border: 1px solid var(--minerva-quiet);
   background: var(--minerva-ink);
 }
 
-._maskVizSwatchRandom_5lz5e_228 {
+._maskVizSwatchRandom_1rnhu_200 {
   background: conic-gradient(
     from 45deg,
     #ff6b6b,
@@ -747,7 +719,7 @@ body {
   );
 }
 
-._channelRow_5lz5e_3 {
+._channelRow_1rnhu_3 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -757,39 +729,29 @@ body {
 }
 
 /* look "inline" (Images tab): a narrow name slot. */
-._lookInline_5lz5e_271 ._channelRowTitle_5lz5e_10,
-._lookInline_5lz5e_271 ._channelNameSlot_5lz5e_37 {
+._lookInline_1rnhu_243 ._channelRowTitle_1rnhu_10,
+._lookInline_1rnhu_243 ._channelNameSlot_1rnhu_37 {
   flex: 0 0 8ch;
   width: 8ch;
 }
 
-._lookInline_5lz5e_271 ._channelRowTrailing_5lz5e_52 {
+._lookInline_1rnhu_243 ._channelRowTrailing_1rnhu_52 {
   flex: none;
   width: auto;
   min-width: 0;
   gap: 2px;
 }
 
-._lookInline_5lz5e_271 ._channelRowTrailing_5lz5e_52:empty {
+._lookInline_1rnhu_243 ._channelRowTrailing_1rnhu_52:empty {
   display: none;
 }
 
-._lookInline_5lz5e_271 {
+._lookInline_1rnhu_243 {
   padding-block: 0;
 }
 
-._lookInline_5lz5e_271 ._channelRowMain_5lz5e_3 {
+._lookInline_1rnhu_243 ._channelRowMain_1rnhu_3 {
   gap: 8px;
-}
-
-._lookInline_5lz5e_271 ._channelColorSwatch_5lz5e_167 {
-  width: 16px;
-  height: 16px;
-}
-
-._lookCompact_5lz5e_301 ._channelColorSwatch_5lz5e_167 {
-  width: 14px;
-  height: 14px;
 }
 
 /*
@@ -798,44 +760,44 @@ body {
  * label; each label (a chip) keeps its own width and every row's plot,
  * swatch and actions line up. The row keeps its box (its busy overlay).
  */
-._lookCompact_5lz5e_301,
-._lookCompact_5lz5e_301 ._channelRowMain_5lz5e_3 {
+._lookCompact_1rnhu_274,
+._lookCompact_1rnhu_274 ._channelRowMain_1rnhu_3 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
 }
 
-._lookCompact_5lz5e_301 ._channelRowTitle_5lz5e_10 {
+._lookCompact_1rnhu_274 ._channelRowTitle_1rnhu_10 {
   grid-column: 1;
   flex: none;
   width: auto;
   max-width: 160px;
 }
 
-._lookCompact_5lz5e_301 ._channelNameSlot_5lz5e_37 {
+._lookCompact_1rnhu_274 ._channelNameSlot_1rnhu_37 {
   flex: none;
   width: auto;
   max-width: 100%;
 }
 
-._lookCompact_5lz5e_301 ._labelSlot_5lz5e_333 ._channelNameSlot_5lz5e_37 > * {
+._lookCompact_1rnhu_274 ._labelSlot_1rnhu_295 ._channelNameSlot_1rnhu_37 > * {
   width: fit-content;
   max-width: 100%;
 }
 
-._lookCompact_5lz5e_301 ._channelRowMid_5lz5e_20 {
+._lookCompact_1rnhu_274 ._channelRowMid_1rnhu_20 {
   grid-column: 2;
 }
 
 /* The caller's last column sizes the end controls; they line up by it. */
-._lookCompact_5lz5e_301 ._channelRowTrailing_5lz5e_52 {
+._lookCompact_1rnhu_274 ._channelRowTrailing_1rnhu_52 {
   flex: none;
   width: auto;
   min-width: 0;
 }
 
-._lookCompact_5lz5e_301 ._maskControlsPanel_5lz5e_94 {
+._lookCompact_1rnhu_274 ._maskControlsPanel_1rnhu_94 {
   grid-column: 1 / -1;
 }
 /* Shared authoring-panel layout. Type and color come from the story look. */
