@@ -1,46 +1,32 @@
-import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import {
   ChannelContrastEditor,
   type ChannelContrastEditorProps,
 } from "@/components/shared/channel/ChannelContrastEditor";
+import ColorIcon from "@/components/shared/icons/annotation-color.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import type { MaskVisualization } from "@/lib/imaging/channelKind";
 import { withReseededRandomColors } from "@/lib/imaging/channelKind";
 import styles from "./ChannelRow.module.css";
 
-function ChannelColorSwatchButton(props: {
-  hex?: string;
-  title: string;
+function ChannelColorButton(props: {
   ariaLabel: string;
   busy?: boolean;
-  filled?: boolean;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
-  const { hex, title, ariaLabel, busy, filled = true, onClick } = props;
-  const fill = Boolean(hex) && filled;
+  const { ariaLabel, busy, onClick } = props;
   return (
-    <button
-      type="button"
-      className={[
-        minervaTheme.focusRing,
-        styles.channelColorSwatch,
-        fill ? null : styles.channelColorSwatchUnfilled,
-        busy ? minervaTheme.busyOverlay : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      style={
-        fill
-          ? { backgroundColor: `#${hex}` }
-          : hex
-            ? ({ "--swatch-color": `#${hex}` } as CSSProperties)
-            : undefined
-      }
-      title={busy ? "Optimizing color…" : title}
+    <PanelIconButton
+      variant="row"
+      className={busy ? minervaTheme.busyOverlay : undefined}
+      title={busy ? "Optimizing color…" : "Change color"}
       aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
       onClick={onClick}
-    />
+    >
+      <ColorIcon aria-hidden />
+    </PanelIconButton>
   );
 }
 
@@ -130,8 +116,6 @@ function MaskModeControls(props: {
 }
 
 type ChannelRowProps = {
-  /** Fills the color swatch (the row has no eye: its chip is that). */
-  visible: boolean;
   contrast?: ChannelContrastEditorProps;
   trailing?: ReactNode;
   isMask?: boolean;
@@ -140,12 +124,11 @@ type ChannelRowProps = {
   maskFooter?: ReactNode;
   maskAction?: ReactNode;
   maskAriaLabel?: string;
-  colorHex?: string;
   colorAriaLabel?: string;
   busy?: boolean;
   fitting?: boolean;
   /**
-   * `inline`: a narrow label slot, a larger swatch, quiet limits, a taller
+   * `inline`: a narrow label slot, quiet limits, a taller
    * plot and `trailing` at the end.
    * `compact`: the same, no taller than a chip (a group's channel lines).
    */
@@ -155,10 +138,9 @@ type ChannelRowProps = {
   onColorClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
-/** One-row channel editor: the chip, histogram, swatch, optional action. */
+/** One-row channel editor: the chip, histogram, color, optional action. */
 export function ChannelRow(props: ChannelRowProps) {
   const {
-    visible,
     contrast,
     trailing,
     isMask,
@@ -167,7 +149,6 @@ export function ChannelRow(props: ChannelRowProps) {
     maskFooter,
     maskAction,
     maskAriaLabel,
-    colorHex,
     colorAriaLabel,
     busy,
     fitting,
@@ -216,11 +197,8 @@ export function ChannelRow(props: ChannelRowProps) {
           ) : null}
         </div>
         {showColor ? (
-          <ChannelColorSwatchButton
-            hex={colorHex}
+          <ChannelColorButton
             busy={busy}
-            filled={visible}
-            title="Change color"
             ariaLabel={colorAriaLabel ?? "Change color"}
             onClick={onColorClick}
           />
