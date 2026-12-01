@@ -1606,7 +1606,7 @@ body {
   opacity: 0;
   pointer-events: none;
 }
-._wrap_zhktw_1 {
+._wrap_16rb9_1 {
   --range-input-width: 3.25rem;
   display: grid;
   grid-template-columns:
@@ -1618,7 +1618,7 @@ body {
   width: 100%;
 }
 
-._histogramHost_zhktw_13 {
+._histogramHost_16rb9_13 {
   width: 100%;
   min-width: 0;
   padding-right: 8px;
@@ -1627,7 +1627,7 @@ body {
   --handle-max: url("./histogram-handle-max-CwFVdUGP.svg");
 }
 
-._histogramPlot_zhktw_22 {
+._histogramPlot_16rb9_22 {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -1635,12 +1635,12 @@ body {
   padding-top: 5px;
 }
 
-._histogramPlotTrimmed_zhktw_30 {
+._histogramPlotTrimmed_16rb9_30 {
   width: calc(100% - 32px);
   margin-left: 32px;
 }
 
-._histogramLoading_zhktw_35 {
+._histogramLoading_16rb9_35 {
   display: none;
   position: absolute;
   inset: 0;
@@ -1652,16 +1652,16 @@ body {
   pointer-events: none;
 }
 
-._histogramLoadingVisible_zhktw_47 {
+._histogramLoadingVisible_16rb9_47 {
   display: flex;
 }
 
 /* No handles until the histogram they sit on has loaded. */
-._histogramLoadingVisible_zhktw_47 ~ ._sliderRow_zhktw_52 {
+._histogramLoadingVisible_16rb9_47 ~ ._sliderRow_16rb9_52 {
   visibility: hidden;
 }
 
-._histogramSvg_zhktw_56 {
+._histogramSvg_16rb9_56 {
   background: transparent;
   width: 100%;
   height: 18px;
@@ -1669,7 +1669,7 @@ body {
   overflow: visible;
 }
 
-._axisBreak_zhktw_64 {
+._axisBreak_16rb9_64 {
   position: absolute;
   left: -32px;
   bottom: 0.5px;
@@ -1687,30 +1687,30 @@ body {
   cursor: pointer;
 }
 
-._axisBreak_zhktw_64 svg {
+._axisBreak_16rb9_64 svg {
   display: block;
   width: 100%;
   height: 100%;
   cursor: pointer;
 }
 
-._histogramFill_zhktw_89 {
+._histogramFill_16rb9_89 {
   fill: var(--histogram-color, none);
   stroke: none;
 }
 
-._histogramLine_zhktw_94 {
+._histogramLine_16rb9_94 {
   fill: none;
   stroke: var(--minerva-ink);
   stroke-width: 0.7;
   stroke-linejoin: round;
 }
 
-._histogramOutOfRange_zhktw_101 {
+._histogramOutOfRange_16rb9_101 {
   opacity: 0.25;
 }
 
-._sliderRow_zhktw_52 {
+._sliderRow_16rb9_52 {
   position: absolute;
   right: 0;
   bottom: 5px;
@@ -1723,7 +1723,7 @@ body {
   z-index: 7;
 }
 
-._rangeInput_zhktw_118 {
+._rangeInput_16rb9_118 {
   position: absolute;
   left: calc(var(--handle-width) / -2);
   top: 0;
@@ -1737,7 +1737,7 @@ body {
   pointer-events: none;
 }
 
-._rangeInput_zhktw_118::-webkit-slider-thumb {
+._rangeInput_16rb9_118::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: var(--handle-width);
@@ -1748,21 +1748,21 @@ body {
   pointer-events: auto;
 }
 
-._rangeInputMin_zhktw_143::-webkit-slider-thumb {
+._rangeInputMin_16rb9_143::-webkit-slider-thumb {
   margin-left: calc(var(--handle-width) / -2);
   background-color: var(--minerva-ink);
   -webkit-mask: var(--handle-min) center / 100% 100% no-repeat;
   mask: var(--handle-min) center / 100% 100% no-repeat;
 }
 
-._rangeInputMax_zhktw_150::-webkit-slider-thumb {
+._rangeInputMax_16rb9_150::-webkit-slider-thumb {
   margin-left: calc(var(--handle-width) / 2);
   background-color: var(--minerva-ink);
   -webkit-mask: var(--handle-max) center / 100% 100% no-repeat;
   mask: var(--handle-max) center / 100% 100% no-repeat;
 }
 
-._rangeInput_zhktw_118::-moz-range-thumb {
+._rangeInput_16rb9_118::-moz-range-thumb {
   width: var(--handle-width);
   height: var(--handle-width);
   border: none;
@@ -1771,29 +1771,29 @@ body {
   pointer-events: auto;
 }
 
-._rangeInputMin_zhktw_143::-moz-range-thumb {
+._rangeInputMin_16rb9_143::-moz-range-thumb {
   margin-left: calc(var(--handle-width) / -2);
   background-color: var(--minerva-ink);
   mask: var(--handle-min) center / 100% 100% no-repeat;
 }
 
-._rangeInputMax_zhktw_150::-moz-range-thumb {
+._rangeInputMax_16rb9_150::-moz-range-thumb {
   margin-left: calc(var(--handle-width) / 2);
   background-color: var(--minerva-ink);
   mask: var(--handle-max) center / 100% 100% no-repeat;
 }
 
-._rangeInput_zhktw_118::-webkit-slider-runnable-track {
+._rangeInput_16rb9_118::-webkit-slider-runnable-track {
   height: var(--handle-width);
   background: transparent;
 }
 
-._rangeInput_zhktw_118::-moz-range-track {
+._rangeInput_16rb9_118::-moz-range-track {
   height: var(--handle-width);
   background: transparent;
 }
 
-._limitInput_zhktw_188 {
+._limitInput_16rb9_188 {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -1802,25 +1802,16 @@ body {
   line-height: 1.2;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  /* Firefox has no spin-button pseudo-elements; this hides its arrows. */
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
-._limitInput_zhktw_188::-webkit-outer-spin-button,
-._limitInput_zhktw_188::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 
 /* look "inline" (Images tab): limits read as quiet numbers until hovered or
  * focused; the plot is taller. */
-._wrapInline_zhktw_210 {
+._wrapInline_16rb9_201 {
   --range-input-width: 3.5em;
   gap: 4px;
 }
 
-._wrapInline_zhktw_210 ._limitInput_zhktw_188 {
+._wrapInline_16rb9_201 ._limitInput_16rb9_188 {
   padding: 1px 2px;
   border-color: transparent;
   background: transparent;
@@ -1828,28 +1819,28 @@ body {
   font-size: 12px;
 }
 
-._wrapInline_zhktw_210 ._limitInput_zhktw_188:hover,
-._wrapInline_zhktw_210 ._limitInput_zhktw_188:focus {
+._wrapInline_16rb9_201 ._limitInput_16rb9_188:hover,
+._wrapInline_16rb9_201 ._limitInput_16rb9_188:focus {
   border-color: var(--minerva-edge);
   color: var(--minerva-ink);
 }
 
-._wrapInline_zhktw_210 ._histogramPlot_zhktw_22 {
+._wrapInline_16rb9_201 ._histogramPlot_16rb9_22 {
   height: 34px;
 }
 
-._wrapInline_zhktw_210 ._histogramSvg_zhktw_56 {
+._wrapInline_16rb9_201 ._histogramSvg_16rb9_56 {
   height: 24px;
 }
 
 /* look "compact": the plot fits a chip's height (22px), handles and the
    axis break kept on its baseline. */
-._wrapCompact_zhktw_239 ._histogramPlot_zhktw_22 {
+._wrapCompact_16rb9_230 ._histogramPlot_16rb9_22 {
   height: 22px;
   padding-top: 2px;
 }
 
-._wrapCompact_zhktw_239 ._histogramSvg_zhktw_56 {
+._wrapCompact_16rb9_230 ._histogramSvg_16rb9_56 {
   height: 15px;
 }
 ._stack_19jmf_1 {

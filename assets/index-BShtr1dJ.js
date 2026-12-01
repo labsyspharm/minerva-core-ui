@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Di_BwEkD.js","./pako.esm-KbdoS3Oq.js","./lerc-CEZPHz3T.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DNl5DL5s.js","./pako.esm-KbdoS3Oq.js","./lerc-DhPDMQYr.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -18315,7 +18315,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "05afe8d188fd8b87a4127e738d32005c4f7c1877"
+    "VITE_APP_GIT_SHA": "c803a11164283fe6fb167d1722c437ce00c0727e"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -78388,26 +78388,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-DJ6J4oDb.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DA1pIWBE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-CiiJHM2Z.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DjM_nXqz.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-WHXLe72C.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-NX4M82Y7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-Di_BwEkD.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-CKNbxlWv.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CEZPHz3T.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DNl5DL5s.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DkBQYblD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DhPDMQYr.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Bz80ZCfc.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Bh4-UBtY.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-BtFOJM9a.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DLT2yfYX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -95246,24 +95246,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
-  const wrap$2 = "_wrap_zhktw_1";
-  const histogramHost = "_histogramHost_zhktw_13";
-  const histogramPlot = "_histogramPlot_zhktw_22";
-  const histogramPlotTrimmed = "_histogramPlotTrimmed_zhktw_30";
-  const histogramLoading = "_histogramLoading_zhktw_35";
-  const histogramLoadingVisible = "_histogramLoadingVisible_zhktw_47";
-  const sliderRow = "_sliderRow_zhktw_52";
-  const histogramSvg = "_histogramSvg_zhktw_56";
-  const axisBreak = "_axisBreak_zhktw_64";
-  const histogramFill = "_histogramFill_zhktw_89";
-  const histogramLine = "_histogramLine_zhktw_94";
-  const histogramOutOfRange = "_histogramOutOfRange_zhktw_101";
-  const rangeInput = "_rangeInput_zhktw_118";
-  const rangeInputMin = "_rangeInputMin_zhktw_143";
-  const rangeInputMax = "_rangeInputMax_zhktw_150";
-  const limitInput = "_limitInput_zhktw_188";
-  const wrapInline = "_wrapInline_zhktw_210";
-  const wrapCompact = "_wrapCompact_zhktw_239";
+  const wrap$2 = "_wrap_16rb9_1";
+  const histogramHost = "_histogramHost_16rb9_13";
+  const histogramPlot = "_histogramPlot_16rb9_22";
+  const histogramPlotTrimmed = "_histogramPlotTrimmed_16rb9_30";
+  const histogramLoading = "_histogramLoading_16rb9_35";
+  const histogramLoadingVisible = "_histogramLoadingVisible_16rb9_47";
+  const sliderRow = "_sliderRow_16rb9_52";
+  const histogramSvg = "_histogramSvg_16rb9_56";
+  const axisBreak = "_axisBreak_16rb9_64";
+  const histogramFill = "_histogramFill_16rb9_89";
+  const histogramLine = "_histogramLine_16rb9_94";
+  const histogramOutOfRange = "_histogramOutOfRange_16rb9_101";
+  const rangeInput = "_rangeInput_16rb9_118";
+  const rangeInputMin = "_rangeInputMin_16rb9_143";
+  const rangeInputMax = "_rangeInputMax_16rb9_150";
+  const limitInput = "_limitInput_16rb9_188";
+  const wrapInline = "_wrapInline_16rb9_201";
+  const wrapCompact = "_wrapCompact_16rb9_230";
   const styles$u = {
     wrap: wrap$2,
     histogramHost,
@@ -95651,7 +95651,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ].filter(Boolean).join(" "),
       children: [
         jsxRuntimeExports.jsx("input", {
-          type: "number",
+          type: "text",
+          inputMode: "numeric",
           className: `${minervaTheme.input} ${styles$u.limitInput}`,
           value: minInput,
           "aria-label": `${props.channelLabel} contrast minimum value`,
@@ -95788,7 +95789,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         jsxRuntimeExports.jsx("input", {
-          type: "number",
+          type: "text",
+          inputMode: "numeric",
           className: `${minervaTheme.input} ${styles$u.limitInput}`,
           value: maxInput,
           "aria-label": `${props.channelLabel} contrast maximum value`,
@@ -174052,8 +174054,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-01T16:16:42.669Z";
-    const sha = "05afe8d188fd8b87a4127e738d32005c4f7c1877";
+    const iso = "2026-12-01T16:18:45.623Z";
+    const sha = "c803a11164283fe6fb167d1722c437ce00c0727e";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
