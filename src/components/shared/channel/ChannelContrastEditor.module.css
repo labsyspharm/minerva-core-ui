@@ -194,15 +194,6 @@
   line-height: 1.2;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  /* Firefox has no spin-button pseudo-elements; this hides its arrows. */
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
-.limitInput::-webkit-outer-spin-button,
-.limitInput::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 
 /* look "inline" (Images tab): limits read as quiet numbers until hovered or
