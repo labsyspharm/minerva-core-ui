@@ -8,7 +8,6 @@ import {
   PresentationRibbon,
 } from "@/components/playback/Presentation";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
-import { cx } from "@/components/shared/cx";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentStore";
@@ -31,19 +30,6 @@ export type PlaybackModeViewProps = {
   exportMode?: StoryExportMode;
   /** Offer "Update story only": rewrite the story files, not the images. */
   canUpdateStoryOnly?: boolean;
-  /** When set, ask where to write before starting the exporter. */
-  exportFolderPrompt?: {
-    folderName: string;
-    onUpdateExisting: () => void;
-    onChooseDifferent: () => void;
-    onCancel: () => void;
-  } | null;
-  /** When set, ask whether remote images are linked or saved as OME-TIFF. */
-  exportSourcePrompt?: {
-    onLinkRemote: () => void;
-    onSaveOmeTiff: () => void;
-    onCancel: () => void;
-  } | null;
 };
 
 /**
@@ -52,19 +38,10 @@ export type PlaybackModeViewProps = {
  */
 export const PlaybackModeView = (props: PlaybackModeViewProps) => {
   const { presenting } = props;
-  const exporting = props.ioState === "EXPORTING";
-  const folderPrompt = props.exportFolderPrompt;
-  const sourcePrompt = props.exportSourcePrompt;
-  const overlayOpen = exporting || !!folderPrompt || !!sourcePrompt;
 
   return (
     <div className={styles.modeViewport}>
-      <div
-        className={cx(
-          styles.authorViewport,
-          overlayOpen && styles.authorViewportHidden,
-        )}
-      >
+      <div className={styles.authorViewport}>
         <PresentationFrame active={presenting}>
           {presenting ? (
             <PresentationRibbon
@@ -87,67 +64,15 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
           />
         </PresentationFrame>
       </div>
-      {sourcePrompt ? (
-        <div className={styles.exportOverlay}>
-          <div className={styles.folderPrompt} role="dialog" aria-modal="true">
-            <div className={styles.folderPromptTitle}>Export story</div>
-            <div className={styles.folderPromptBody}>
-              The images are read from remote URLs. Link to them, or save a
-              compressed OME-TIFF copy in the story folder?
-            </div>
-            <div className={styles.folderPromptActions}>
-              <button
-                type="button"
-                className={styles.folderPromptPrimary}
-                onClick={sourcePrompt.onLinkRemote}
-              >
-                Link remote images
-              </button>
-              <button type="button" onClick={sourcePrompt.onSaveOmeTiff}>
-                Save a copy
-              </button>
-              <button type="button" onClick={sourcePrompt.onCancel}>
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : folderPrompt ? (
-        <div className={styles.exportOverlay}>
-          <div className={styles.folderPrompt} role="dialog" aria-modal="true">
-            <div className={styles.folderPromptTitle}>Export story</div>
-            <div className={styles.folderPromptBody}>
-              Update the existing folder “{folderPrompt.folderName}”, or pick a
-              different one?
-            </div>
-            <div className={styles.folderPromptActions}>
-              <button
-                type="button"
-                className={styles.folderPromptPrimary}
-                onClick={folderPrompt.onUpdateExisting}
-              >
-                Update “{folderPrompt.folderName}”
-              </button>
-              <button type="button" onClick={folderPrompt.onChooseDifferent}>
-                Choose different folder
-              </button>
-              <button type="button" onClick={folderPrompt.onCancel}>
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : exporting ? (
-        <div className={styles.exportOverlay}>
-          <ImageExporter
-            stopExport={props.stopExport}
-            dicomIndexList={props.dicomIndexList}
-            omeLoaderEntries={props.omeLoaderEntries}
-            directory_handle={props.directory_handle}
-            exportMode={props.exportMode}
-            canUpdateStoryOnly={props.canUpdateStoryOnly}
-          />
-        </div>
+      {props.ioState === "EXPORTING" ? (
+        <ImageExporter
+          stopExport={props.stopExport}
+          dicomIndexList={props.dicomIndexList}
+          omeLoaderEntries={props.omeLoaderEntries}
+          directory_handle={props.directory_handle}
+          exportMode={props.exportMode}
+          canUpdateStoryOnly={props.canUpdateStoryOnly}
+        />
       ) : null}
     </div>
   );

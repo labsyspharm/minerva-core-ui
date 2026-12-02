@@ -1,15 +1,3 @@
-/* Centered on the screen (Add text). */
-.panel {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 20px;
-  z-index: 1000;
-  min-width: 300px;
-  font-size: var(--minerva-size);
-}
-
 /* In a popover, which draws its box (Edit text, under a row's "⋯"). */
 .inline {
   width: 16rem;
@@ -28,10 +16,10 @@
 }
 
 .label {
+  display: block;
+  margin-bottom: 5px;
   color: var(--minerva-quiet);
   font-size: var(--minerva-size-note);
-  margin-bottom: 5px;
-  display: block;
 }
 
 .numberInput {

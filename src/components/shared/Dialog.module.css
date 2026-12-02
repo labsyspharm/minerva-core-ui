@@ -1,4 +1,4 @@
-/* The import dialog (a modal <dialog>, on minervaTheme.surface). */
+/* The app's modal (a <dialog>, on minervaTheme.surface). */
 /* Only when open, so a closed dialog keeps the UA display: none. */
 .dialog[open] {
   display: flex;
@@ -20,8 +20,8 @@
   background: color-mix(in srgb, var(--minerva-paper, #111) 88%, transparent);
 }
 
-/* The file or URL being imported. */
-.file {
+/* E.g. the file or URL being imported. */
+.title {
   color: var(--minerva-quiet);
   font-size: var(--minerva-size-note);
 }
@@ -43,18 +43,21 @@
   line-height: 1.4;
 }
 
+/* Cancel on the left, the actions on the right. */
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   padding-top: 4px;
   border-top: 1px solid var(--minerva-edge);
 }
 
-.import {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.cancel:not(:last-child) {
+  margin-right: auto;
+}
+
+.primary {
   color: var(--minerva-blue);
 }

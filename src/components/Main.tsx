@@ -9,6 +9,7 @@ import {
 } from "@/components/library/MinervaLibraryPage";
 import { PlaybackModeView } from "@/components/playback/PlaybackModeView";
 import { ChannelEditingProvider } from "@/components/shared/channel/ChannelEditing";
+import { Dialog } from "@/components/shared/Dialog";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import type {
   OmeImportRequest,
@@ -1652,39 +1653,6 @@ const Content = () => {
       storyImageSource === JPEG_OME_TIFF_IMAGE_SOURCE,
     presenting,
     stopExport,
-    exportFolderPrompt: exportFolderPrompt
-      ? {
-          folderName: exportFolderPrompt.root.name,
-          onUpdateExisting: () => {
-            const prompt = exportFolderPrompt;
-            setExportFolderPrompt(null);
-            void beginExportToFolder(prompt.mode, prompt.root);
-          },
-          onChooseDifferent: () => {
-            const prompt = exportFolderPrompt;
-            setExportFolderPrompt(null);
-            void (async () => {
-              const dirHandle = await pickExportFolder();
-              if (!dirHandle) return;
-              await beginExportToFolder(prompt.mode, dirHandle);
-            })();
-          },
-          onCancel: () => setExportFolderPrompt(null),
-        }
-      : null,
-    exportSourcePrompt: exportSourcePrompt
-      ? {
-          onLinkRemote: () => {
-            setExportSourcePrompt(false);
-            void startExport("remote-url");
-          },
-          onSaveOmeTiff: () => {
-            setExportSourcePrompt(false);
-            void startExport("jpeg-ome-tiff");
-          },
-          onCancel: () => setExportSourcePrompt(false),
-        }
-      : null,
   };
 
   // Story preview shows export colors for ungrouped channels on the same Deck.
@@ -1990,6 +1958,63 @@ const Content = () => {
         />
       ) : null}
       {imager}
+      {exportSourcePrompt ? (
+        <Dialog
+          title="Export story"
+          onCancel={() => setExportSourcePrompt(false)}
+          actions={[
+            {
+              label: "Save a copy",
+              onClick: () => {
+                setExportSourcePrompt(false);
+                void startExport("jpeg-ome-tiff");
+              },
+            },
+            {
+              label: "Link remote images",
+              primary: true,
+              onClick: () => {
+                setExportSourcePrompt(false);
+                void startExport("remote-url");
+              },
+            },
+          ]}
+        >
+          The images are read from remote URLs. Link to them, or save a
+          compressed OME-TIFF copy in the story folder?
+        </Dialog>
+      ) : exportFolderPrompt ? (
+        <Dialog
+          title="Export story"
+          onCancel={() => setExportFolderPrompt(null)}
+          actions={[
+            {
+              label: "Choose different folder",
+              onClick: () => {
+                const { mode } = exportFolderPrompt;
+                setExportFolderPrompt(null);
+                void (async () => {
+                  const dirHandle = await pickExportFolder();
+                  if (!dirHandle) return;
+                  await beginExportToFolder(mode, dirHandle);
+                })();
+              },
+            },
+            {
+              label: "Update folder",
+              primary: true,
+              onClick: () => {
+                const { mode, root } = exportFolderPrompt;
+                setExportFolderPrompt(null);
+                void beginExportToFolder(mode, root);
+              },
+            },
+          ]}
+        >
+          Update the existing folder “{exportFolderPrompt.root.name}”, or pick a
+          different one?
+        </Dialog>
+      ) : null}
     </div>
   );
 };

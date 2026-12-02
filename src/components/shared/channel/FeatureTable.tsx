@@ -13,7 +13,7 @@ import {
 import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { cx } from "@/components/shared/cx";
-import { ImportOverlay } from "@/components/shared/ImportOverlay";
+import { Dialog } from "@/components/shared/Dialog";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
@@ -371,15 +371,22 @@ export function FeatureCsvAttachDialog(props: {
   };
 
   return (
-    <ImportOverlay
+    <Dialog
       title={file.name}
       error={error}
       busy={busy}
       busyLabel="Loading feature table…"
-      cancelDisabled={busy}
-      importDisabled={busy}
+      disabled={busy}
       onCancel={onClose}
-      onImport={() => void attach()}
+      cancelDisabled={busy}
+      actions={[
+        {
+          label: "Import",
+          primary: true,
+          disabled: busy,
+          onClick: () => void attach(),
+        },
+      ]}
     >
       {masks.length > 1 ? (
         <div className={styles.colPick}>
@@ -409,7 +416,7 @@ export function FeatureCsvAttachDialog(props: {
           onName={(name) => setCols({ ...cols, name })}
         />
       ) : null}
-    </ImportOverlay>
+    </Dialog>
   );
 }
 

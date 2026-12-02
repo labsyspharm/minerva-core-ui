@@ -14,7 +14,7 @@ import {
   pickFeatureCsv,
 } from "@/components/shared/channel/FeatureTable";
 import { cx } from "@/components/shared/cx";
-import { ImportOverlay } from "@/components/shared/ImportOverlay";
+import { Dialog } from "@/components/shared/Dialog";
 import MoveIcon from "@/components/shared/icons/move.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import { MoreMenu } from "@/components/shared/MoreMenu";
@@ -1086,6 +1086,7 @@ const Upload = (props: UploadProps) => {
     </div>
   );
 
+  const importDisabled = importBusy || detecting || disabled;
   let overlayBusyLabel = "Importing…";
   if (detecting) overlayBusyLabel = "Detecting…";
   else if (featureCsvFile && overlayRole === "segmentation") {
@@ -1157,15 +1158,22 @@ const Upload = (props: UploadProps) => {
         </div>
       )}
       {pending ? (
-        <ImportOverlay
+        <Dialog
           title={pendingLabel(pending)}
           error={importError}
           busy={importBusy || detecting}
           busyLabel={overlayBusyLabel}
-          cancelDisabled={importBusy || disabled}
-          importDisabled={importBusy || detecting || disabled}
+          disabled={importDisabled}
           onCancel={clearPending}
-          onImport={() => void runImport()}
+          cancelDisabled={importBusy || disabled}
+          actions={[
+            {
+              label: "Import",
+              primary: true,
+              disabled: importDisabled,
+              onClick: () => void runImport(),
+            },
+          ]}
         >
           <div className={styles.typeRow}>
             <span className={styles.fieldLabel}>Image type</span>
@@ -1273,7 +1281,7 @@ const Upload = (props: UploadProps) => {
               onName={(name) => setFeatureCsvCols({ ...featureCsvCols, name })}
             />
           ) : null}
-        </ImportOverlay>
+        </Dialog>
       ) : null}
       {csvDrop ? (
         <FeatureCsvAttachDialog

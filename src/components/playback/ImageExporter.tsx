@@ -2,8 +2,7 @@ import type { TiffPixelSource } from "@hms-dbmi/viv";
 import { getImageSize } from "@hms-dbmi/viv";
 import * as React from "react";
 import { type CSSProperties, useMemo, useState } from "react";
-import { cx } from "@/components/shared/cx";
-import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { Dialog } from "@/components/shared/Dialog";
 import {
   imageSourceFromJpegTransfer,
   imageSourceFromOmeTiffTransfer,
@@ -704,98 +703,61 @@ export const ImageExporter = (props: ImageExporterProps) => {
     etaLabel = "Estimating…";
   }
 
-  const skippedNote =
-    done && skippedTables.length > 0 ? (
-      <div className={styles.exportMessage}>
-        Some feature tables weren't loaded and were left out:{" "}
-        {skippedTables.join(", ")}.
+  const updateStoryOnly = {
+    label: "Update story only",
+    onClick: () => setStoryOnly(true),
+  };
+  const working = !exportError && !done && (sidecarsOnly || exportArmed);
+  // Before Start: Cancel. While it runs: nothing stops it. After: Dismiss.
+  const confirming = !exportError && !sidecarsOnly && !exportArmed;
+  const status = sidecarsOnly ? (
+    done ? (
+      "Story saved."
+    ) : (
+      "Saving story…"
+    )
+  ) : (
+    <>
+      <div
+        className={styles.progressBar}
+        style={{ "--progress-ratio": ratio } as CSSProperties}
+      >
+        <div>
+          <div></div>
+        </div>
+        <div> {percentLabel} </div>
       </div>
-    ) : null;
+      {etaLabel ? <div className={styles.etaLine}>{etaLabel}</div> : null}
+    </>
+  );
 
   return (
-    <div className={styles.imageExporter}>
-      {exportError ? (
-        <div className={styles.exportStatus}>
-          <div className={styles.exportMessage}>
-            Couldn't export. {exportError}
-          </div>
-          <button
-            type="button"
-            className={cx(minervaTheme.focusRing, styles.dismissButton)}
-            onClick={props.stopExport}
-          >
-            Dismiss
-          </button>
-        </div>
-      ) : sidecarsOnly ? (
-        <div className={styles.exportStatus}>
-          <div className={styles.exportMessage}>
-            {done ? "Story saved." : "Saving story…"}
-          </div>
-          {skippedNote}
-          {done ? (
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.dismissButton)}
-              onClick={props.stopExport}
-            >
-              Dismiss
-            </button>
-          ) : null}
-        </div>
-      ) : !exportArmed ? (
-        <div className={styles.exportStatus}>
-          <div className={styles.exportMessage}>Export story</div>
-          <div className={styles.confirmActions}>
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.dismissButton)}
-              onClick={armExport}
-            >
-              Start export
-            </button>
-            {props.canUpdateStoryOnly ? (
-              <button
-                type="button"
-                className={cx(minervaTheme.focusRing, styles.dismissButton)}
-                onClick={() => setStoryOnly(true)}
-              >
-                Update story only
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.dismissButton)}
-              onClick={props.stopExport}
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className={styles.exportStatus}>
-          <div
-            className={styles.progressBar}
-            style={{ "--progress-ratio": ratio } as CSSProperties}
-          >
+    <Dialog
+      title="Export story"
+      error={exportError ? `Couldn't export. ${exportError}` : null}
+      busy={working}
+      onCancel={working ? undefined : props.stopExport}
+      cancelLabel={confirming ? "Cancel" : "Dismiss"}
+      actions={
+        confirming
+          ? [
+              ...(props.canUpdateStoryOnly ? [updateStoryOnly] : []),
+              { label: "Start export", primary: true, onClick: armExport },
+            ]
+          : []
+      }
+    >
+      {exportError || confirming ? null : (
+        <>
+          {status}
+          {done && skippedTables.length > 0 ? (
             <div>
-              <div></div>
+              Some feature tables weren't loaded and were left out:{" "}
+              {skippedTables.join(", ")}.
             </div>
-            <div> {percentLabel} </div>
-          </div>
-          {etaLabel ? <div className={styles.etaLine}>{etaLabel}</div> : null}
-          {skippedNote}
-          {done ? (
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.dismissButton)}
-              onClick={props.stopExport}
-            >
-              Dismiss
-            </button>
           ) : null}
-        </div>
+        </>
       )}
-    </div>
+    </Dialog>
   );
 };
