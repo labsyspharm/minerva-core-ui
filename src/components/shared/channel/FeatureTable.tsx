@@ -14,7 +14,6 @@ import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
-import TableIcon from "@/components/shared/icons/table.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
@@ -278,61 +277,49 @@ export function FeatureCsvColumnPick(props: {
   );
 }
 
-/** A mask line's table button, in its color column: attach, or loading. */
-function FeatureTableGlyph(props: { wait?: boolean; onClick?: () => void }) {
-  const { wait, onClick } = props;
-  const label = wait ? "Loading feature table…" : "Attach feature table";
-  return (
-    <PanelIconButton
-      variant="row"
-      className={wait ? minervaTheme.busyOverlay : undefined}
-      disabled={wait || onClick == null}
-      title={label}
-      aria-label={label}
-      aria-busy={wait || undefined}
-      onClick={onClick}
-    >
-      <TableIcon aria-hidden />
-    </PanelIconButton>
-  );
-}
-
-/** A mask line's table button with a table attached: loading, then gone. */
-export function FeatureTableMaskAction(props: { featureTableId: string }) {
-  const { featureTableId } = props;
-  const ingestEpoch = useFeatureTableIngestEpoch();
-  const access = useFeatureTableAccess();
-  void ingestEpoch;
-  if (hasIngestedFeatureTable(featureTableId)) return null;
-  if (access.missingTableIds.includes(featureTableId)) return null;
-  return <FeatureTableGlyph wait />;
-}
-
-/** A mask line's table button with none attached: picks a CSV to attach. */
-export function FeatureTableAttach(props: { sourceChannelId: string }) {
+/**
+ * A mask's "Attach feature table", for its line's "⋯" (`item`): a CSV, then
+ * its columns (`dialog`). Disabled while a table loads; none once loaded.
+ */
+export function useFeatureTableAttach(sourceChannelId: string | undefined) {
   const pendingIds = useSyncExternalStore(
     subscribeFeatureTablePending,
     getFeatureTablePendingSourceIds,
     getFeatureTablePendingSourceIds,
   );
-  const [file, setFile] = useState<File | null>(null);
-  const wait = pendingIds.includes(props.sourceChannelId);
-
-  return (
-    <>
-      <FeatureTableGlyph
-        wait={wait}
-        onClick={() => void pickFeatureCsv().then((f) => f && setFile(f))}
-      />
-      {file ? (
-        <FeatureCsvAttachDialog
-          file={file}
-          masks={[{ id: props.sourceChannelId }]}
-          onClose={() => setFile(null)}
-        />
-      ) : null}
-    </>
+  const ingestEpoch = useFeatureTableIngestEpoch();
+  const access = useFeatureTableAccess();
+  const tableId = useDocumentStore(
+    (s) =>
+      s.featureTables.find((t) => t.sourceChannelId === sourceChannelId)?.id,
   );
+  const [file, setFile] = useState<File | null>(null);
+  void ingestEpoch;
+  if (!sourceChannelId) return { item: undefined, dialog: null };
+  // Attaching, or attached and still reading (one it can't read asks for
+  // its file under the line instead).
+  const loading =
+    pendingIds.includes(sourceChannelId) ||
+    (tableId != null &&
+      !hasIngestedFeatureTable(tableId) &&
+      !access.missingTableIds.includes(tableId));
+  return {
+    item:
+      loading || tableId == null
+        ? {
+            label: loading ? "Loading feature table…" : "Attach feature table",
+            disabled: loading,
+            onSelect: () => void pickFeatureCsv().then((f) => f && setFile(f)),
+          }
+        : undefined,
+    dialog: file ? (
+      <FeatureCsvAttachDialog
+        file={file}
+        masks={[{ id: sourceChannelId }]}
+        onClose={() => setFile(null)}
+      />
+    ) : null,
+  };
 }
 
 /** Attach a feature-table CSV to a mask: pick the mask (if several) and columns. */

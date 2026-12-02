@@ -7,11 +7,7 @@ import {
   renderingForSource,
 } from "@/components/shared/channel/ChannelContrastEditor";
 import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
-import {
-  FeatureTableAttach,
-  FeatureTableListBody,
-  FeatureTableMaskAction,
-} from "@/components/shared/channel/FeatureTable";
+import { FeatureTableListBody } from "@/components/shared/channel/FeatureTable";
 import { cx } from "@/components/shared/cx";
 import ColorIcon from "@/components/shared/icons/annotation-color.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
@@ -270,10 +266,10 @@ function MaskModeControls(props: {
 
 /**
  * A channel's one-line editor, no taller than a chip: `label` (its chip),
- * quiet limits over the histogram (a mask's display instead), color (a
- * mask's feature-table button), then `actions`; an attached table's classes
- * go under it. A color picked for a group's row locks it. Key it by
- * `chip.key`, so it starts over when the chip edits another style.
+ * quiet limits over the histogram (a mask's display instead), color, then
+ * `actions`; an attached table's classes go under it. A color picked for a
+ * group's row locks it. Key it by `chip.key`, so it starts over when the
+ * chip edits another style.
  */
 export function ChannelEditor(props: {
   /** The chip it opens from. */
@@ -444,14 +440,8 @@ export function ChannelEditor(props: {
               />
             ) : null}
           </div>
-          {/* A mask's table button takes the color button's column. */}
-          {mask ? (
-            tableId ? (
-              <FeatureTableMaskAction featureTableId={tableId} />
-            ) : (
-              <FeatureTableAttach sourceChannelId={sc.id} />
-            )
-          ) : rgbDisplay ? null : (
+          {/* A mask's table is attached from its "⋯" (`actions`). */}
+          {mask || rgbDisplay ? null : (
             <ChannelColorButton
               busy={palettePendingIds.includes(sc.id)}
               ariaLabel={`Change color of ${sc.name}`}
