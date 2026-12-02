@@ -38,39 +38,19 @@
   justify-content: flex-start;
 }
 
-/** Left-pointing chevron (down icon rotated). */
-.previewRibbonChevron {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  display: block;
-  transform: rotate(90deg);
-  transform-origin: center;
-  color: inherit;
-  opacity: 0.95;
-}
-
-/** Document title — shares the ribbon with the “Story preview” badge. */
+/** Document title (a TruncatedName) — shares the ribbon with the “Story preview” badge. */
 .previewRibbonDocumentTitle {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 10px;
   flex: 1;
   min-width: 0;
-  box-sizing: border-box;
-  color: var(--minerva-ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: start;
   padding-inline-end: 0.55em;
 }
 
 /* CDN title-only: center like StoryTitleBar. Preview mode: sit after Back. */
 .previewRibbonDocumentTitleFlush {
   justify-content: center;
-  text-align: center;
 }
 
 .previewRibbonPreviewBadge {
@@ -82,132 +62,43 @@
   color: var(--minerva-quiet);
 }
 
-.splitGrid {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  z-index: 0;
-  display: grid;
-  overflow: hidden;
-  grid-template-columns: 350px 1fr;
-  grid-template-rows: 1fr;
-}
-
-.splitGrid > :nth-child(1) {
-  grid-column: 1;
-  grid-row: 1;
-  min-height: 0;
-}
-
-.splitGrid > :nth-child(2) {
-  grid-column: 2;
-  grid-row: 1;
-  min-height: 0;
-  /* Bound to grid cell — not 100vh, so story preview ribbon frees space below */
-  max-height: 100%;
-}
-
-/** Single empty waypoint: no nav column, viewer fills the row. */
-.splitGridViewerOnly {
-  grid-template-columns: 1fr;
-}
-
-.splitGridViewerOnly > .presentationViewerRegion {
-  max-height: 100%;
-}
-
-/** Positioned containing block so author .root.grid (absolute + inset 0) fills viewer area only */
-.presentationViewerRegion {
-  position: relative;
-  min-height: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-/** TOC / chevron SVGs are 16px; row must clear icons with equal vertical padding. */
+/** The waypoint pane: its toolbar over the waypoint's text. */
 .navPane {
-  border-right: 1px solid var(--minerva-edge);
-  background: var(--minerva-paper);
   display: grid;
-  /* No gap — it sat between toolbar and content’s border-top as empty space. */
-  gap: 0;
+  grid-template-rows: 36px 1fr;
   z-index: 1;
   overflow: hidden;
-  grid-template-rows: 36px 1fr;
-  grid-template-columns: 1fr;
+  border-right: 1px solid var(--minerva-edge);
+  background: var(--minerva-paper);
 }
 
-/* Title row only when not already shown in the top ribbon (preview / CDN). */
-.navPaneHasStoryName {
-  grid-template-rows: auto 36px 1fr;
-}
-
-.navPane > .storyTitle {
-  grid-column: 1;
-  grid-row: 1;
-  padding: 8px 8px 4px;
-  margin: 0;
-}
-
-.navPane > .toolbar {
-  grid-column: 1;
-  grid-row: 1;
-  /* Symmetric padding — previous `8px 8px 0` in a 24px row clipped the icons. */
-  padding: 0 8px;
-  margin: 0;
-}
-
-.navPaneHasStoryName > .toolbar {
-  grid-row: 2;
-}
-
-.navPane > .contentWrap {
-  overflow-y: auto;
-  grid-column: 1;
-  grid-row: 2;
-  border-top: 1px solid var(--minerva-edge);
-  /* Fixed padding — same whether StoryTitle row is present or not. */
-  padding: 8px 8px 0;
-  margin: 0;
-}
-
-.navPaneHasStoryName > .contentWrap {
-  grid-row: 3;
-}
-
-/* Same button reset in preview (Bootstrap) and CDN (native). */
+/* Its buttons: no box, in the text's ink, quiet when disabled; their ring is
+   minervaTheme.focusRing. */
 .navPane button {
   all: unset;
   box-sizing: border-box;
-  color: inherit;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 0;
+  cursor: pointer;
+}
+
+.navPane button:disabled {
+  color: var(--minerva-quiet);
+  cursor: default;
+}
+
+/* Text buttons ("Next", the table of contents) underline under the pointer. */
+.navPane button:hover {
+  text-decoration: underline;
 }
 
 /* Inline SVG baseline gap otherwise lifts glyphs toward the top of the row. */
 .navPane button svg {
   display: block;
   flex-shrink: 0;
-}
-
-.navPane button:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
-.navInactive {
-  color: var(--minerva-quiet);
-}
-
-.storyTitle {
-  font-size: var(--minerva-title-size);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.2;
-  min-width: 0;
+  width: 16px;
+  height: 16px;
 }
 
 .heading {
@@ -217,52 +108,20 @@
   margin: 0 0 0.5em;
 }
 
+/* Table of contents first; previous, count and next at the end. */
 .toolbar {
   display: grid;
-  height: 100%;
   overflow: hidden;
   align-items: center;
   grid-template-rows: 1fr;
-  grid-template-columns: 30px 1fr 30px 50px 30px;
-}
-
-.toolbar > .tocButton {
-  grid-column: 1;
-  text-align: left;
-}
-
-.toolbar > .navLeft {
-  grid-column: 3;
-}
-
-.toolbar > .count {
-  grid-column: 4;
-}
-
-.toolbar > .navRight {
-  grid-column: 5;
+  grid-template-columns: 1fr 30px 50px 30px;
+  /* Symmetric padding — previous `8px 8px 0` in a 24px row clipped the icons. */
+  padding: 0 8px;
 }
 
 .toolbar > button {
-  all: unset;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+  width: 30px;
   height: 100%;
-  color: inherit;
-  cursor: pointer;
-}
-
-.toolbar > button:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
-.toolbar > button.navInactive {
-  cursor: default;
-  pointer-events: none;
 }
 
 /*
@@ -270,7 +129,9 @@
  * (those use their own 11–12px metrics; a root line-height: 1.5 bloated them).
  */
 .contentWrap {
-  scrollbar-color: var(--minerva-quiet) var(--minerva-paper);
+  overflow-y: auto;
+  border-top: 1px solid var(--minerva-edge);
+  padding: 8px 8px 0;
   font-size: 1rem;
   line-height: 1.5;
   font-weight: 400;
@@ -308,45 +169,22 @@
   height: auto;
 }
 
+/* After the text: "Next" and its chevron (under the toolbar's), or "End". */
 .inlineNext {
-  display: grid;
-  grid-template-columns: 1fr 30px;
-  align-items: center;
   margin-bottom: 1em;
-}
-
-.inlineNext > :nth-child(1) {
-  grid-column: 1;
-  text-align: right;
+  padding-right: 7px;
   font-style: italic;
+  text-align: right;
+}
+
+/* Ends where Next's text does, before its gap and chevron. */
+.inlineNext > p {
   margin: 0;
-}
-
-.inlineNext > :nth-child(2) {
-  grid-column: 2;
-}
-
-.inlineNext .nextLink {
-  cursor: pointer;
-}
-
-.inlineNext .nextLink:hover {
-  text-decoration: underline;
+  padding-right: 23px;
 }
 
 .inlineNext > button {
-  all: unset;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: inherit;
-  cursor: pointer;
-}
-
-.inlineNext > button.navInactive {
-  cursor: default;
-  pointer-events: none;
+  gap: 7px;
 }
 
 .count {
@@ -358,27 +196,6 @@
   grid-template-columns: 2fr 1fr 2fr;
 }
 
-.count > :nth-child(1) {
-  grid-column: 1;
-}
-
-.count > :nth-child(2) {
-  grid-column: 2;
-}
-
-.count > :nth-child(3) {
-  grid-column: 3;
-}
-
-.tocWrapper li {
-  color: var(--minerva-ink);
-  cursor: pointer;
-}
-
-.tocWrapper li:hover {
-  text-decoration: underline;
-}
-
 .channelName {
   text-decoration: underline;
   text-decoration-color: var(--channel-color);
@@ -386,27 +203,8 @@
   text-underline-offset: 2px;
 }
 
-/** Narrow (phones, small embeds): viewer on top, nav pane below. */
+/** Narrow (phones, small embeds): the nav pane under the viewer (AuthorView's .viewportPreview). */
 @container (width < 768px) {
-  .splitGrid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
-  }
-
-  .splitGrid > .presentationViewerRegion {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .splitGrid > .navPane {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .splitGridViewerOnly {
-    grid-template-rows: minmax(0, 1fr);
-  }
-
   .navPane {
     border-right: none;
     border-top: 1px solid var(--minerva-edge);

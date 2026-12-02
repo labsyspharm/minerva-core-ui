@@ -1,41 +1,26 @@
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { WaypointsList } from "@/components/authoring/waypoints/WaypointsList";
-import {
-  type AuthorChannelNav,
-  AuthorChannelNavProvider,
-} from "@/components/shared/channel/AuthorChannelNav";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   SidebarStripSlot,
   SidebarStripSlotProvider,
 } from "@/components/shared/panel/CompactHeader";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
-import { TabBar } from "@/components/shared/TabBar";
 import { dragHasFiles } from "@/lib/imaging/importFileKind";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useWaypointCanvasShapes } from "@/lib/waypoints/useWaypointCanvasShapes";
 import styles from "./AuthorSidebar.module.css";
 
-type AuthorTab = "images" | "story";
+const TABS = [
+  { id: "images", label: "Images" },
+  { id: "story", label: "Story" },
+] as const;
 
-const TAB_ORDER: AuthorTab[] = ["images", "story"];
+type AuthorTab = (typeof TABS)[number]["id"];
 
-const TAB_LABELS: Record<AuthorTab, string> = {
-  images: "Images",
-  story: "Story",
-};
-
-const TAB_ITEMS = TAB_ORDER.map((id) => ({ id, label: TAB_LABELS[id] }));
-
-export type AuthorSidebarProps = {
-  imagesPanel: ReactNode;
-  ensureChannelHistograms?: (channelIds: string[]) => Promise<void>;
-  contrastEditable?: boolean;
-  expanded: boolean;
-};
-
-export function AuthorSidebar(props: AuthorSidebarProps) {
+function AuthorSidebar(props: { imagesPanel: ReactNode; expanded: boolean }) {
   // From the player's "Edit this story", start where that waypoint is edited.
   const [activeTab, setActiveTab] = useState<AuthorTab>(() =>
     useAppStore.getState().editWaypointOnOpen ? "story" : "images",
@@ -65,97 +50,55 @@ export function AuthorSidebar(props: AuthorSidebarProps) {
     };
   }, [activeTab]);
 
-  const channelNav = useMemo<AuthorChannelNav>(
-    () => ({
-      ensureChannelHistograms: props.ensureChannelHistograms,
-      contrastEditable: props.contrastEditable,
-    }),
-    [props.ensureChannelHistograms, props.contrastEditable],
-  );
-
   return (
-    <AuthorChannelNavProvider value={channelNav}>
-      <SidebarStripSlotProvider>
-        <div
-          className={[
-            styles.sidebarHost,
-            expanded ? null : styles.sidebarHostCollapsed,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          <div className={styles.panelOuter}>
-            <div className={`${styles.tabRow} ${minervaTheme.strip}`}>
-              <TabBar<AuthorTab>
-                tabs={TAB_ITEMS}
-                value={activeTab}
-                onChange={setActiveTab}
-                aria-label="Author panels"
-              />
-              <SidebarStripSlot className={styles.stripActions} />
+    <SidebarStripSlotProvider>
+      <div
+        className={cx(
+          styles.sidebarHost,
+          !expanded && styles.sidebarHostCollapsed,
+        )}
+      >
+        <div className={styles.panelOuter}>
+          <div className={cx(styles.tabRow, minervaTheme.strip)}>
+            <div
+              role="tablist"
+              aria-label="Author panels"
+              className={minervaTheme.tabList}
+            >
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab.id === activeTab}
+                  className={cx(
+                    minervaTheme.tab,
+                    tab.id === activeTab && minervaTheme.tabActive,
+                  )}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
-            <div className={styles.panelContent} role="tabpanel">
-              {/* Stay mounted on other tabs so a drop there still reaches Upload. */}
-              <div
-                className={styles.imagesMount}
-                hidden={activeTab !== "images"}
-              >
-                {props.imagesPanel}
-              </div>
-              {activeTab === "story" ? <WaypointsList /> : null}
+            <SidebarStripSlot className={styles.stripActions} />
+          </div>
+          <div className={styles.panelContent} role="tabpanel">
+            {/* Stay mounted on other tabs so a drop there still reaches Upload. */}
+            <div className={styles.imagesMount} hidden={activeTab !== "images"}>
+              {props.imagesPanel}
             </div>
+            {activeTab === "story" ? <WaypointsList /> : null}
           </div>
         </div>
-      </SidebarStripSlotProvider>
-    </AuthorChannelNavProvider>
-  );
-}
-
-export type AuthorViewportProps = {
-  collapsed: boolean;
-  children: ReactNode;
-  className?: string;
-};
-
-export function AuthorViewport(props: AuthorViewportProps) {
-  const { collapsed, children, className } = props;
-  return (
-    <div
-      className={[
-        styles.viewport,
-        collapsed ? styles.viewportCollapsed : null,
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {children}
-    </div>
-  );
-}
-
-export type AuthorViewerRegionProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-export function AuthorViewerRegion(props: AuthorViewerRegionProps) {
-  return (
-    <div
-      className={[styles.viewerRegion, props.className]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {props.children}
-    </div>
+      </div>
+    </SidebarStripSlotProvider>
   );
 }
 
 export type AuthorViewProps = {
   imagesPanel: ReactNode;
   viewer: ReactNode;
-  ensureChannelHistograms?: (channelIds: string[]) => Promise<void>;
-  contrastEditable?: boolean;
   /** Story preview pane shown instead of the sidebar; the viewer stays mounted. */
   previewNav?: ReactNode;
   /**
@@ -171,9 +114,12 @@ export function AuthorView(props: AuthorViewProps) {
   const previewing = hasPreview && !props.previewNavHidden;
 
   return (
-    <AuthorViewport
-      collapsed={!expanded}
-      className={previewing ? styles.viewportPreview : undefined}
+    <div
+      className={cx(
+        styles.viewport,
+        !expanded && styles.viewportCollapsed,
+        previewing && styles.viewportPreview,
+      )}
     >
       {hasPreview ? (
         <div
@@ -184,19 +130,12 @@ export function AuthorView(props: AuthorViewProps) {
       ) : null}
       {previewing ? null : (
         <>
-          <AuthorSidebar
-            imagesPanel={props.imagesPanel}
-            ensureChannelHistograms={props.ensureChannelHistograms}
-            contrastEditable={props.contrastEditable}
-            expanded={expanded}
-          />
+          <AuthorSidebar imagesPanel={props.imagesPanel} expanded={expanded} />
           <PanelIconButton
-            className={[
+            className={cx(
               styles.expandControl,
-              expanded ? styles.expandControlExpanded : null,
-            ]
-              .filter(Boolean)
-              .join(" ")}
+              expanded && styles.expandControlExpanded,
+            )}
             title={expanded ? "Collapse panel" : "Expand panel"}
             aria-label={expanded ? "Collapse panel" : "Expand panel"}
             aria-expanded={expanded}
@@ -206,7 +145,7 @@ export function AuthorView(props: AuthorViewProps) {
           </PanelIconButton>
         </>
       )}
-      <AuthorViewerRegion>{props.viewer}</AuthorViewerRegion>
-    </AuthorViewport>
+      <div className={styles.viewerRegion}>{props.viewer}</div>
+    </div>
   );
 }

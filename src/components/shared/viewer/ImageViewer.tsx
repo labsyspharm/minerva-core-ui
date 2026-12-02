@@ -1,22 +1,28 @@
-import { OrthographicView, type OrthographicViewState } from "@deck.gl/core";
+import {
+  type Layer,
+  OrthographicView,
+  type OrthographicViewState,
+} from "@deck.gl/core";
+import { PolygonLayer } from "@deck.gl/layers";
 import Deck, { type DeckGLRef } from "@deck.gl/react";
 import { ScaleBarLayer } from "@hms-dbmi/viv";
 import {
+  forwardRef,
   type ReactNode,
   useCallback,
   useEffect,
+  useImperativeHandle,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-
-import "@deck.gl/widgets/stylesheet.css";
-
-import type { Layer } from "@deck.gl/core";
-import { PolygonLayer } from "@deck.gl/layers";
+import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
+import { cx } from "@/components/shared/cx";
+import CloseIcon from "@/components/shared/icons/close.svg?react";
+import InfoIcon from "@/components/shared/icons/info.svg?react";
+import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
-import { LoadingWidget } from "@/components/shared/viewer/layers/LoadingWidget";
 import {
   classViewFor,
   gpuStyleForFeatureTable,
@@ -27,7 +33,11 @@ import { isMaskSourceRendered } from "@/lib/imaging/channelCompositor";
 import { isMaskChannel } from "@/lib/imaging/channelKind";
 import { opacityForImage } from "@/lib/imaging/imageOpacity";
 import { orientationForImage } from "@/lib/imaging/imageOrientation";
-import type { LoaderList } from "@/lib/imaging/loaderEntries";
+import type {
+  LoaderList,
+  MainSettings,
+  OmeLoaderEntry,
+} from "@/lib/imaging/loaderEntries";
 import { createMaskTileLayer } from "@/lib/imaging/maskTileLayer";
 import { effectiveMaskVisualizationForSource } from "@/lib/imaging/sourceChannelStyle";
 import type { Loader } from "@/lib/imaging/viv";
@@ -74,6 +84,11 @@ const easeInOutCubic = (t: number) =>
 
 // Fixed for the life of the page.
 const BUILD_STAMP = buildStamp();
+
+/** The square overlay, the waypoint thumbnail's frame: 90% of the short side. */
+const squareSide = (width: number, height: number) =>
+  Math.floor(Math.min(width, height) * 0.9);
+const SQUARE_BORDER = 2;
 
 function planeWidth(plane: Loader["data"][number]): number {
   const i = plane.labels.indexOf("x");
@@ -200,19 +215,9 @@ const TOOLS_THAT_DRAW_ON_DRAG = new Set([
 /** Translate Deck.gl pick events into overlay / brush interactions. */
 const createDragHandlers = (
   activeTool: string,
-  onInteraction?: InteractionCallback,
-  getScreenFromWorld?: WorldToScreen,
+  onInteraction: InteractionCallback,
+  getScreenFromWorld: WorldToScreen,
 ) => {
-  if (!onInteraction) {
-    return {
-      onClick: undefined,
-      onDragStart: undefined,
-      onDrag: undefined,
-      onDragEnd: undefined,
-      onHover: undefined,
-    };
-  }
-
   const emit = (type: InteractionType, coordinate?: number[]) => {
     if (coordinate) {
       onInteraction(type, coordinate);
@@ -254,7 +259,7 @@ const createDragHandlers = (
       const coord = toCoord(info);
       // For brush tool, treat a simple click as a single stamped stroke that
       // immediately finalizes into a circular shape.
-      if (coord && activeTool === "brush" && getScreenFromWorld) {
+      if (coord && activeTool === "brush") {
         const screen = getScreenFromWorld(coord[0], coord[1]);
         if (screen) {
           store().brushPaintStart(screen);
@@ -276,7 +281,7 @@ const createDragHandlers = (
         event?.stopImmediatePropagation?.();
       }
       const coord = toCoord(info);
-      if (coord && activeTool === "brush" && getScreenFromWorld) {
+      if (coord && activeTool === "brush") {
         const screen = getScreenFromWorld(coord[0], coord[1]);
         if (screen) store().brushPaintStart(screen);
       }
@@ -285,7 +290,7 @@ const createDragHandlers = (
 
     onDrag: (info: PickInfo) => {
       const coord = toCoord(info);
-      if (coord && activeTool === "brush" && getScreenFromWorld) {
+      if (coord && activeTool === "brush") {
         const screen = getScreenFromWorld(coord[0], coord[1]);
         if (screen) store().brushPaint(screen);
       }
@@ -299,88 +304,42 @@ const createDragHandlers = (
     },
 
     onHover: (info: PickInfo) => {
-      const coordinate = toCoord(info) ?? null;
-      const layer = info.layer;
-      const object = info.object;
-
-      // Detect if hovering over a shape (only for move tool, and only
-      // while a waypoint is open for edit — shape layers are not pickable otherwise).
-      if (activeTool === "move" && store().authoringWaypointEditorOpen) {
-        if (layer?.id?.startsWith("shape-") && object?.id) {
-          let shapeId = object.id;
-          if (shapeId.endsWith("-arrow")) {
-            shapeId = shapeId.replace("-arrow", "");
-          } else if (shapeId.endsWith("-text")) {
-            shapeId = shapeId.replace("-text", "");
-          }
-          useAppStore.getState().setHoveredShape(shapeId);
-        } else {
-          useAppStore.getState().setHoveredShape(null);
-        }
-      } else {
-        useAppStore.getState().setHoveredShape(null);
-      }
-
-      if (
-        activeTool === "move" ||
-        activeTool === "text" ||
-        activeTool === "polyline" ||
-        activeTool === "rectangle" ||
-        activeTool === "ellipse" ||
-        activeTool === "arrow" ||
-        activeTool === "line" ||
-        activeTool === "lasso" ||
-        activeTool === "magic_wand" ||
-        activeTool === "brush" ||
-        activeTool === "point"
-      ) {
-        if (coordinate) {
-          emit("hover", coordinate);
-        }
-      }
+      // The move tool's shape under the pointer, while a waypoint is open for
+      // edit (shape layers are not pickable otherwise). An arrow's head and a
+      // text's label pick as their shape.
+      const id = info.object?.id;
+      const onShape =
+        activeTool === "move" &&
+        store().authoringWaypointEditorOpen &&
+        info.layer?.id?.startsWith("shape-");
+      store().setHoveredShape(
+        onShape && id ? id.replace(/-(arrow|text)$/, "") : null,
+      );
+      emit("hover", toCoord(info));
     },
   };
 };
 
-const debounceResize = (fn: () => void, wait: number) => {
-  let timeout: number | null = null;
-  return () => {
-    if (timeout != null) clearTimeout(timeout);
-    timeout = window.setTimeout(() => {
-      timeout = null;
-      fn();
-    }, wait);
-  };
-};
-
-const getWindowSize = ({ innerWidth, innerHeight } = window) => ({
-  width: innerWidth,
-  height: innerHeight,
-});
-
-const useWindowSize = () => {
-  const [windowSize, setWindowSize] = useState(getWindowSize);
-
-  useEffect(() => {
-    const handle = debounceResize(() => {
-      setWindowSize(getWindowSize());
-    }, 250);
-    window.addEventListener("resize", handle);
-    return () => window.removeEventListener("resize", handle);
-  }, []);
-
-  return windowSize;
-};
-
-import type { MainSettings, OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
-
-export type {
-  JpegLoaderEntry,
-  LoaderList,
-  LoaderListItem,
-  MainSettings,
-  OmeLoaderEntry,
-} from "@/lib/imaging/loaderEntries";
+/**
+ * The spinner while image tiles load, fed each frame through `ref` so its
+ * flips re-render only it.
+ */
+const TileSpinner = forwardRef<(layers: Layer[]) => void>(
+  function TileSpinner(_props, ref) {
+    const [loading, setLoading] = useState(false);
+    useImperativeHandle(
+      ref,
+      () => (layers: Layer[]) =>
+        setLoading(layers.some((layer) => !layer.isLoaded)),
+      [],
+    );
+    return loading ? (
+      <output className={styles.tileSpinner} aria-label="Loading…">
+        <div className={minervaTheme.spinnerMd} aria-hidden />
+      </output>
+    ) : null;
+  },
+);
 
 type AnyLayer = Layer | OverlayLayer;
 
@@ -389,22 +348,8 @@ export type ImageViewerProps = {
   imageLayers: Layer[];
   mainSettingsList: MainSettings[];
   loaderList: LoaderList;
-  overlayLayers?: OverlayLayer[];
-  activeTool: string;
-  isDragging?: boolean;
-  hoveredShapeId?: string | null;
-  onOverlayInteraction?: (
-    type: "click" | "dragStart" | "drag" | "dragEnd" | "hover",
-    coordinate: [number, number, number],
-  ) => void;
   /** Show the frame for the store's `arrangeImageId`. */
   canArrange?: boolean;
-  zoomInButton?: HTMLElement | null;
-  zoomOutButton?: HTMLElement | null;
-  showSquareViewportOverlay?: boolean;
-  squareViewportScale?: number;
-  squareViewportColor?: string;
-  squareViewportBorderWidth?: number;
   /**
    * Keep the drawn frame for later reads (thumbnail capture, SAM2). The
    * published player reads nothing back, and a preserved buffer costs an
@@ -415,29 +360,23 @@ export type ImageViewerProps = {
   infoFooter?: ReactNode;
 };
 
-const _isElement = (x = {}): x is HTMLElement => {
-  return ["Width", "Height"].every((k) => `client${k}` in x);
-};
-
 export const ImageViewer = (props: ImageViewerProps) => {
-  const windowSize = useWindowSize();
   const {
     loaderList,
     mainSettingsList,
     imageLayers,
     omeLoaderEntries,
-    overlayLayers = [],
-    activeTool,
-    isDragging = false,
-    hoveredShapeId = null,
-    onOverlayInteraction,
     canArrange = false,
-    showSquareViewportOverlay = false,
-    squareViewportScale = 0.9,
-    squareViewportColor = "rgba(255, 255, 255, 0.9)",
-    squareViewportBorderWidth = 2,
     preserveDrawingBuffer = true,
   } = props;
+  const overlayLayers = useAppStore((s) => s.overlayLayers);
+  const activeTool = useAppStore((s) => s.activeTool);
+  const isDragging = useAppStore((s) => s.dragState.isDragging);
+  const hoveredShapeId = useAppStore((s) => s.hoverState.hoveredShapeId);
+  const onOverlayInteraction = useAppStore((s) => s.handleOverlayInteraction);
+  const showSquareViewportOverlay = useAppStore(
+    (s) => s.showSquareViewportOverlay,
+  );
   const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
   const channelVisibilities = useAppStore((s) => s.channelVisibilities);
   const channelGroupRowVisibilities = useAppStore(
@@ -458,7 +397,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const hiddenLegendClasses = useAppStore((s) => s.hiddenLegendClasses);
   const featureTableLutEpoch = useFeatureTableLutEpoch();
   useShapeLayers(authoringWaypointEditorOpen);
-  const [viewportSize, setViewportSize] = useState(windowSize);
+  const [viewportSize, setViewportSize] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
   /** False until the viewer element reports its size; the window size is only a guess. */
   const [viewportMeasured, setViewportMeasured] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -477,7 +419,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
       if (width <= 0 || height <= 0) return;
       setViewportSize({ width, height });
       setViewportMeasured(true);
-      useAppStore.getState().setViewerViewportSize({ width, height });
     };
     publish(element.clientWidth, element.clientHeight);
     const resizeObserver = new ResizeObserver((entries) => {
@@ -499,17 +440,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   );
   const [pyramidHud, setPyramidHud] = useState<PyramidHudLine[]>([]);
   const [pyramidInfoOpen, setPyramidInfoOpen] = useState(false);
-  const pyramidInfoRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!pyramidInfoOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      const root = pyramidInfoRef.current;
-      if (!root || root.contains(event.target as Node)) return;
-      setPyramidInfoOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [pyramidInfoOpen]);
+  const infoButtonRef = useRef<HTMLButtonElement>(null);
   const publishPyramidHud = useCallback(
     (zoom: number) => {
       const next = formatPyramidHudLines(zoom, loaderList, images);
@@ -724,8 +655,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const setViewerImageLayersLoaded = useAppStore(
     (s) => s.setViewerImageLayersLoaded,
   );
-  const setSam2ViewState = useAppStore((s) => s.setSam2ViewState);
-  const setSam2ViewportSize = useAppStore((s) => s.setSam2ViewportSize);
   const setSam2ImageFetcher = useAppStore((s) => s.setSam2ImageFetcher);
 
   const deckInitialViewState = useMemo(
@@ -797,17 +726,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
   }, [viewState, viewportSize, setBrushViewport]);
 
   useEffect(() => {
-    setSam2ViewState(viewState);
     const flat = toFlatViewState(viewState);
     if (!flat) return;
     setViewportZoom(flat.zoom);
     setViewerViewState(flat);
-  }, [viewState, setSam2ViewState, setViewportZoom, setViewerViewState]);
+  }, [viewState, setViewportZoom, setViewerViewState]);
 
   useEffect(() => {
-    setSam2ViewportSize(viewportSize);
     setViewerViewportSize(viewportSize);
-  }, [viewportSize, setSam2ViewportSize, setViewerViewportSize]);
+  }, [viewportSize, setViewerViewportSize]);
 
   // Magic wand reads the visible region through this fetcher. Pixel size, not
   // world microns: the click path converts the view rect before calling it.
@@ -1007,42 +934,16 @@ export const ImageViewer = (props: ImageViewerProps) => {
     scaleBarLayer,
   ]);
 
-  const squareViewportStyle = useMemo(() => {
-    const side = Math.max(
-      0,
-      Math.floor(
-        Math.min(viewportSize.width, viewportSize.height) *
-          Math.max(0, Math.min(1, squareViewportScale)),
-      ),
-    );
-    return {
-      width: `${side}px`,
-      height: `${side}px`,
-      border: `${Math.max(1, Math.round(squareViewportBorderWidth))}px solid ${squareViewportColor}`,
-    };
-  }, [
-    viewportSize.width,
-    viewportSize.height,
-    squareViewportScale,
-    squareViewportColor,
-    squareViewportBorderWidth,
-  ]);
-
   const captureSquareViewportThumbnail = useCallback((): string | null => {
     const canvas = deckRef.current?.deck?.getCanvas() ?? undefined;
     if (!canvas) return null;
     if (canvas.clientWidth <= 0 || canvas.clientHeight <= 0) return null;
 
-    const sideCss = Math.max(
-      0,
-      Math.floor(
-        Math.min(viewportSize.width, viewportSize.height) *
-          Math.max(0, Math.min(1, squareViewportScale)),
-      ),
+    // Inside the frame's border.
+    const innerSideCss = Math.max(
+      1,
+      squareSide(viewportSize.width, viewportSize.height) - SQUARE_BORDER * 2,
     );
-    const borderCss = Math.max(1, Math.round(squareViewportBorderWidth));
-    const innerSideCss = Math.max(1, sideCss - borderCss * 2);
-    if (innerSideCss <= 0) return null;
 
     const offsetXCss = (canvas.clientWidth - innerSideCss) / 2;
     const offsetYCss = (canvas.clientHeight - innerSideCss) / 2;
@@ -1084,12 +985,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
       "image/jpeg",
       WAYPOINT_THUMBNAIL_JPEG_QUALITY,
     );
-  }, [
-    viewportSize.width,
-    viewportSize.height,
-    squareViewportScale,
-    squareViewportBorderWidth,
-  ]);
+  }, [viewportSize.width, viewportSize.height]);
 
   useEffect(() => {
     setSquareViewportThumbnailCapture(captureSquareViewportThumbnail);
@@ -1147,39 +1043,29 @@ export const ImageViewer = (props: ImageViewerProps) => {
     (info: PickInfo) => {
       const app = useAppStore.getState();
       if (app.arrangeImageId) app.setArrangeImageId(null);
-      dragHandlers.onClick?.(info);
+      dragHandlers.onClick(info);
     },
     [dragHandlers],
   );
 
-  // Memoize cursor function
   const getCursor = useCallback(
-    ({ isDragging, isHovering: _isHovering }) => {
+    ({ isDragging }: { isDragging: boolean }) => {
       if (sam2Processing) return "wait";
-      if (isDragging && activeTool === "move") {
-        return "grabbing";
-      } else if (activeTool === "move" && hoveredShapeId) {
-        return "grab";
-      } else if (activeTool === "rectangle") {
-        return isDragging ? "grabbing" : "crosshair";
-      } else if (activeTool === "ellipse") {
-        return isDragging ? "grabbing" : "crosshair";
-      } else if (activeTool === "lasso" || activeTool === "magic_wand") {
-        return isDragging ? "grabbing" : "crosshair";
-      } else if (activeTool === "arrow" || activeTool === "line") {
-        return isDragging ? "grabbing" : "crosshair";
-      } else if (activeTool === "polyline") {
-        return "crosshair";
-      } else if (activeTool === "point") {
-        return "crosshair";
-      } else if (activeTool === "text") {
-        return "text";
-      } else if (activeTool === "brush") {
-        return "none";
-      } else if (activeTool === "move") {
-        return "default";
+      switch (activeTool) {
+        case "move":
+          if (isDragging) return "grabbing";
+          return hoveredShapeId ? "grab" : "default";
+        case "text":
+          return "text";
+        // The brush draws its own cursor.
+        case "brush":
+          return "none";
+        case "polyline":
+        case "point":
+          return "crosshair";
+        default:
+          return isDragging ? "grabbing" : "crosshair";
       }
-      return "default";
     },
     [activeTool, hoveredShapeId, sam2Processing],
   );
@@ -1291,18 +1177,13 @@ export const ImageViewer = (props: ImageViewerProps) => {
     [scheduleIdleCameraCommit],
   );
 
-  // LoadingWidget ref for onRedraw callback
-  const loadingWidgetRef = useRef<{
-    onRedraw: (params: { layers: AnyLayer[] }) => void;
-  }>(null);
+  const tileSpinnerRef = useRef<(layers: Layer[]) => void>(null);
   const imageLayersLoadedRef = useRef<boolean | null>(null);
 
   const handleAfterRender = useCallback(() => {
-    if (loadingWidgetRef.current) {
-      // Display-only overlays (mask opacity/color, annotations) should not
-      // activate the image-data loading spinner.
-      loadingWidgetRef.current.onRedraw({ layers: imageLayers });
-    }
+    // Display-only overlays (mask opacity/color, annotations) should not
+    // activate the image-data loading spinner.
+    tileSpinnerRef.current?.(imageLayers);
     // Skip Zustand while the camera is busy — isLoaded flickers as LODs churn.
     if (isCameraBusyRef.current) return;
     const loaded =
@@ -1334,6 +1215,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   if (mainSettingsList.length === 0) {
     return null;
   }
+  const side = squareSide(viewportSize.width, viewportSize.height);
 
   return (
     <div className={styles.main} ref={setRoot}>
@@ -1371,73 +1253,76 @@ export const ImageViewer = (props: ImageViewerProps) => {
           getCanvas={getDeckCanvas}
         />
       ) : null}
-      <LoadingWidget ref={loadingWidgetRef} placement="center" />
-      <div className={styles.viewerInfo} ref={pyramidInfoRef}>
-        {pyramidInfoOpen ? (
-          <div
-            className={styles.viewerInfoPanel}
-            role="dialog"
-            aria-label="Image list and resolution"
-          >
-            <div className={styles.viewerInfoPanelHead}>
-              <span>Images</span>
-              <button
-                type="button"
-                className={styles.viewerInfoClose}
-                aria-label="Close image list"
-                onClick={() => setPyramidInfoOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            {pyramidHud.length > 0 ? (
-              <output className={styles.viewerInfoList}>
-                {pyramidHud.map((line) => (
-                  <div key={line.key} title={line.text}>
-                    {line.text}
-                  </div>
-                ))}
-              </output>
-            ) : null}
-            <div
-              className={styles.viewerInfoStamp}
-              title={[BUILD_STAMP?.title, navigator.userAgent]
-                .filter(Boolean)
-                .join("\n")}
-            >
-              {BUILD_STAMP ? <div>{BUILD_STAMP.text}</div> : null}
-            </div>
-            {props.infoFooter ? (
-              <div className={styles.viewerInfoFooter}>{props.infoFooter}</div>
-            ) : null}
-          </div>
-        ) : null}
-        <button
-          type="button"
-          className={styles.viewerInfoButton}
+      <TileSpinner ref={tileSpinnerRef} />
+      <button
+        ref={infoButtonRef}
+        type="button"
+        className={cx(minervaTheme.focusRing, styles.viewerInfoButton)}
+        aria-label="Image list and resolution"
+        aria-expanded={pyramidInfoOpen}
+        onClick={() => setPyramidInfoOpen((open) => !open)}
+      >
+        <InfoIcon aria-hidden />
+      </button>
+      {pyramidInfoOpen ? (
+        <AnchoredPopover
+          role="dialog"
           aria-label="Image list and resolution"
-          aria-expanded={pyramidInfoOpen}
-          onClick={() => setPyramidInfoOpen((open) => !open)}
+          anchor={infoButtonRef}
+          onClose={() => setPyramidInfoOpen(false)}
+          className={cx(minervaTheme.surface, styles.viewerInfoPanel)}
         >
-          {/* A dark disc just past the ring, drawn here so the global button
-              radius cannot square it: reads on light and dark images. */}
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="8" cy="8" r="8" fill="#000" fillOpacity="0.55" />
-            <g fill="none" stroke="#fff" strokeLinecap="round">
-              <circle cx="8" cy="8" r="6.25" strokeWidth="1.25" />
-              <path d="M8 7.2v4.2M8 4.6v.6" strokeWidth="1.4" />
-            </g>
-          </svg>
-        </button>
-      </div>
-      {showSquareViewportOverlay && (
+          <div className={styles.viewerInfoPanelHead}>
+            <span>Images</span>
+            {/* The control the panel focuses on opening, so Escape reaches it. */}
+            <button
+              type="button"
+              className={cx(
+                minervaTheme.focusRing,
+                minervaTheme.bare,
+                styles.viewerInfoClose,
+              )}
+              aria-label="Close image list"
+              onClick={() => {
+                setPyramidInfoOpen(false);
+                infoButtonRef.current?.focus();
+              }}
+            >
+              <CloseIcon aria-hidden />
+            </button>
+          </div>
+          {pyramidHud.length > 0 ? (
+            <output className={styles.viewerInfoList}>
+              {pyramidHud.map((line) => (
+                <div key={line.key} title={line.text}>
+                  {line.text}
+                </div>
+              ))}
+            </output>
+          ) : null}
+          <div
+            className={styles.viewerInfoStamp}
+            title={[BUILD_STAMP?.title, navigator.userAgent]
+              .filter(Boolean)
+              .join("\n")}
+          >
+            {BUILD_STAMP ? <div>{BUILD_STAMP.text}</div> : null}
+          </div>
+          {props.infoFooter ? (
+            <div className={styles.viewerInfoFooter}>{props.infoFooter}</div>
+          ) : null}
+        </AnchoredPopover>
+      ) : null}
+      {showSquareViewportOverlay ? (
         <div
           className={styles.squareViewportOverlay}
-          style={squareViewportStyle}
+          style={{
+            width: side,
+            height: side,
+            border: `${SQUARE_BORDER}px solid rgb(255 255 255 / 0.9)`,
+          }}
         />
-      )}
+      ) : null}
     </div>
   );
 };
-
-ImageViewer.displayName = "ImageViewer";

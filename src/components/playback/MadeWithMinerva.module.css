@@ -15,11 +15,6 @@
   text-decoration: none;
 }
 
-.badge:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
 .logo {
   display: block;
   width: 85px;

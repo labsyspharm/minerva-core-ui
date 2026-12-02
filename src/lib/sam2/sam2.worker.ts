@@ -38,15 +38,6 @@ async function ensureLoaded(): Promise<"webgpu" | "cpu"> {
   return "cpu";
 }
 
-function pickBestMaskIdx(iou: Float32Array): number {
-  if (iou.length === 0) return 0;
-  let best = 0;
-  for (let i = 1; i < iou.length; i++) {
-    if (iou[i] > iou[best]) best = i;
-  }
-  return best;
-}
-
 // Serial message queue: ORT WebGPU sessions cannot handle concurrent run()
 // calls on the same session. Since self.onmessage is async, concurrent
 // messages would interleave at await-points and cause "session mismatch".

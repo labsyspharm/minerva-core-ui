@@ -1,6 +1,13 @@
 import type { Layer } from "@deck.gl/core";
 import { isInterleaved, MultiscaleImageLayer } from "@hms-dbmi/viv";
-import { useMemo, useRef } from "react";
+import {
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   bitmapLayerOpacity,
   type ImageOpacityPreview,
@@ -13,15 +20,17 @@ import type {
   MainSettings,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
-import type {
-  ChannelRendering,
-  ImageOrientationPreview,
+import {
+  type ChannelRendering,
+  type ImageOrientationPreview,
+  useAppStore,
 } from "@/lib/stores/appStore";
-import type {
-  Channel,
-  ChannelGroup,
-  Image,
-  ImageOrientation,
+import {
+  type ChannelGroup,
+  flattenImageChannelsInDocumentOrder,
+  type Image,
+  type ImageOrientation,
+  useDocumentStore,
 } from "@/lib/stores/documentStore";
 import { buildImageViewerSignature } from "@/lib/viewer/imageViewerSignature";
 import type { JpegExportTransfer } from "./cubeRootEncoding";
@@ -30,6 +39,8 @@ import type { DicomIndex } from "./dicomIndex";
 import { orientationForImage } from "./imageOrientation";
 import { createJpegLayers } from "./jpeg.js";
 import { JPEG_BAKED_CONTRAST_LIMIT } from "./jpegPyramid";
+import { useSyncJpegChannelFolders } from "./loadJpegFromDocument";
+import { paintUngroupedExportColors } from "./psudoPalette";
 import {
   type Loader,
   PlaceholderTileset2D,
@@ -287,42 +298,70 @@ function buildImageLayers(args: {
   ];
 }
 
-/** Settings, loader list, and layers for document-backed playback / authoring. */
-export function useViewerLayers(args: {
-  dicomIndexList?: DicomIndex[];
+/** The images a viewer opened; JPEG folders follow the active group. */
+export type ViewerLoaders = {
+  dicomIndexList: DicomIndex[];
   omeLoaderEntries: OmeLoaderEntry[];
   jpegLoaderEntries: JpegLoaderEntry[];
-  sourceChannels: Channel[];
-  channelGroups: ChannelGroup[];
-  activeChannelGroupId: string | null;
-  channelVisibilities: Record<string, boolean>;
-  channelGroupRowVisibilities: Record<string, boolean>;
-  /** Authoring: live contrast/color drag preview (CDN omits). */
-  channelRendering?: ChannelRendering | null;
-  /** Document images (for per-image orientation → modelMatrix). */
-  images?: Image[];
-  /** Authoring: live orientation drag preview (CDN omits). */
-  orientationPreview?: ImageOrientationPreview | null;
-  /** Authoring: live image-opacity slider (CDN omits). */
-  opacityPreview?: ImageOpacityPreview | null;
-  /** Authoring: bump after export to recreate GL layers (CDN omits). */
-  remountKey?: string | number;
-}) {
-  const {
-    dicomIndexList = [],
-    omeLoaderEntries,
+  setJpegLoaderEntries: Dispatch<SetStateAction<JpegLoaderEntry[]>>;
+};
+
+/**
+ * The document's images; with `paint`, ungrouped channels get their export
+ * colors (Story preview and the player), without writing the document.
+ */
+function usePaintedImages(paint: boolean, channelGroups: ChannelGroup[]) {
+  const images = useDocumentStore((s) => s.images);
+  const [painted, setPainted] = useState<Image[] | null>(null);
+  useEffect(() => {
+    if (!paint) {
+      setPainted(null);
+      return;
+    }
+    let cancelled = false;
+    void paintUngroupedExportColors(images, channelGroups).then((next) => {
+      if (!cancelled) setPainted(next);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [paint, images, channelGroups]);
+  return (paint && painted) || images;
+}
+
+/**
+ * The open story as a viewer paints it: its images (see `usePaintedImages`),
+ * loader list, Viv settings and layers, with the live channel, orientation
+ * and opacity previews. `remountKey` recreates the GL layers (after export).
+ */
+export function useViewerLayers(
+  loaders: ViewerLoaders,
+  opts: { paintExportColors: boolean; remountKey?: number },
+) {
+  const { dicomIndexList, omeLoaderEntries, jpegLoaderEntries } = loaders;
+  const { remountKey } = opts;
+  const channelGroups = useDocumentStore((s) => s.channelGroups);
+  const images = usePaintedImages(opts.paintExportColors, channelGroups);
+  const sourceChannels = useMemo(
+    () => flattenImageChannelsInDocumentOrder(images),
+    [images],
+  );
+  const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
+  const channelVisibilities = useAppStore((s) => s.channelVisibilities);
+  const channelGroupRowVisibilities = useAppStore(
+    (s) => s.channelGroupRowVisibilities,
+  );
+  const channelRendering = useAppStore((s) => s.channelRendering);
+  const orientationPreview = useAppStore((s) => s.imageOrientationPreview);
+  const opacityPreview = useAppStore((s) => s.imageOpacityPreview);
+
+  useSyncJpegChannelFolders(
     jpegLoaderEntries,
-    sourceChannels,
-    channelGroups,
-    activeChannelGroupId,
-    channelVisibilities,
-    channelGroupRowVisibilities,
-    channelRendering = null,
     images,
-    orientationPreview = null,
-    opacityPreview = null,
-    remountKey,
-  } = args;
+    activeChannelGroupId,
+    channelGroups,
+    loaders.setJpegLoaderEntries,
+  );
 
   // Histogram merges rewrite `sourceChannels` identity without changing Viv paint
   // inputs. Key config/settings/layers on a signature that omits distributions.
@@ -454,5 +493,5 @@ export function useViewerLayers(args: {
     ],
   );
 
-  return { loaderList, mainSettingsList, imageLayers };
+  return { images, loaderList, mainSettingsList, imageLayers };
 }

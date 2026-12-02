@@ -1,28 +1,33 @@
-import type { CSSProperties, MouseEvent, ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useMemo, useRef } from "react";
 import ReactMarkdown from "react-markdown";
-import ChevronDownIcon from "@/components/shared/icons/chevron-down.svg?react";
+import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
+import TocIcon from "@/components/shared/icons/toc.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
+import panel from "@/components/shared/panel/panelShared.module.css";
 import { StorySpines } from "@/components/shared/StorySpines";
+import { TruncatedName } from "@/components/shared/TruncatedName";
+import { rgbToHex } from "@/lib/imaging/sourceChannelStyle";
 import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
 import { UNTITLED_STORY } from "@/lib/persistence/storyPersistence";
 import { useAppStore } from "@/lib/stores/appStore";
-import type { Waypoint } from "@/lib/stores/documentStore";
 import {
+  type ChannelGroup,
   findSourceChannel,
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
+  type Waypoint,
 } from "@/lib/stores/documentStore";
 import { waypointToConfigWaypoint } from "@/lib/stores/storeUtils";
 import styles from "./Presentation.module.css";
 
-/** CDN story player layout. Authoring preview composes the pieces below. */
-export type PresentationProps = {
-  children: ReactElement;
-  /** Show the document title in the top ribbon. */
-  showDocumentTitle?: boolean;
-};
+/** A waypoint's channel group, or the first when it has none (or it's gone). */
+function waypointGroup(groups: ChannelGroup[], waypoint?: Waypoint) {
+  const gid = waypoint?.groupId;
+  return (gid && groups.find((g) => g.id === gid)) || groups[0];
+}
 
 /** One waypoint and no markdown: the nav has nothing to show. */
 export function usePresentationNavHidden() {
@@ -38,11 +43,11 @@ export function PresentationFrame(props: {
 }) {
   return (
     <div
-      className={
-        props.active
-          ? `${styles.frame} ${styles.presentation} minerva-seal`
-          : styles.frame
-      }
+      className={cx(
+        styles.frame,
+        props.active && styles.presentation,
+        props.active && "minerva-seal",
+      )}
     >
       {props.children}
     </div>
@@ -57,33 +62,26 @@ export function PresentationRibbon(props: {
   const ribbonDocTitle = documentTitle.trim() || UNTITLED_STORY;
   const flushTitle = !props.exitPlaybackPreview;
   return (
-    <div className={`${minervaTheme.bar} ${styles.previewRibbon}`}>
+    <div className={cx(minervaTheme.bar, styles.previewRibbon)}>
       {props.exitPlaybackPreview ? (
         <PanelActionButton
-          type="button"
           onClick={props.exitPlaybackPreview}
           title="Back to editing"
           aria-label="Back to editing"
         >
-          <ChevronDownIcon
-            className={styles.previewRibbonChevron}
-            aria-hidden
-          />
+          <ChevronIcon direction="left" />
           <span>Back</span>
         </PanelActionButton>
       ) : null}
       <span
-        title={ribbonDocTitle}
-        className={[
+        className={cx(
           minervaTheme.title,
           styles.previewRibbonDocumentTitle,
-          flushTitle ? styles.previewRibbonDocumentTitleFlush : null,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+          flushTitle && styles.previewRibbonDocumentTitleFlush,
+        )}
       >
         <StorySpines />
-        {ribbonDocTitle}
+        <TruncatedName name={ribbonDocTitle} />
       </span>
       {props.exitPlaybackPreview ? (
         <span className={styles.previewRibbonPreviewBadge}>Story preview</span>
@@ -92,58 +90,32 @@ export function PresentationRibbon(props: {
   );
 }
 
-export const Presentation = (props: PresentationProps) => {
-  const hideNavPane = usePresentationNavHidden();
+/** The previous or next waypoint's button: its chevron after `children`. */
+function NavButton(props: {
+  dir: "left" | "right";
+  disabled?: boolean;
+  onClick: () => void;
+  children?: ReactNode;
+}) {
   return (
-    <PresentationFrame active>
-      {props.showDocumentTitle ? <PresentationRibbon /> : null}
-      <div
-        className={[
-          styles.splitGrid,
-          hideNavPane ? styles.splitGridViewerOnly : null,
-        ]
-          .filter(Boolean)
-          .join(" ")}
-      >
-        <PresentationNav showStoryName={!props.showDocumentTitle} />
-        <div className={styles.presentationViewerRegion}>{props.children}</div>
-      </div>
-    </PresentationFrame>
-  );
-};
-
-/** Square viewBox so the glyph’s visual center matches the SVG box center. */
-const NavChevron = (props: { dir: "left" | "right"; px: number }) => {
-  const d =
-    props.dir === "left"
-      ? "M10.5 3.5 L5.5 8 l5 4.5"
-      : "M5.5 3.5 L10.5 8 l-5 4.5";
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      width={props.px}
-      height={props.px}
-      aria-hidden="true"
-      focusable="false"
+    <button
+      type="button"
+      className={minervaTheme.focusRing}
+      title={props.dir === "left" ? "Previous waypoint" : "Next waypoint"}
+      disabled={props.disabled}
+      onClick={props.onClick}
     >
-      <path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      {props.children}
+      <ChevronIcon direction={props.dir} />
+    </button>
   );
-};
+}
 
 /**
  * Waypoint nav pane plus playback effects (camera fly, group, shapes). Stays
  * mounted while presenting even when the pane itself is hidden.
  */
-export function PresentationNav(props: { showStoryName: boolean }) {
-  const documentTitle = useDocumentStore((s) => s.metadata.title ?? "");
+export function PresentationNav() {
   const waypoints = useDocumentStore((s) => s.waypoints);
   const shapes = useDocumentStore((s) => s.shapes);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
@@ -162,14 +134,12 @@ export function PresentationNav(props: { showStoryName: boolean }) {
   );
   const imageWidth = frame.pixelWidth;
   const imageHeight = frame.pixelHeight;
-  const {
-    activeStoryIndex,
-    setActiveStory,
-    activeChannelGroupId,
-    showOnlyChannelGroup,
-    importWaypointShapes,
-    setTargetWaypointCamera,
-  } = useAppStore();
+  const activeStoryIndex = useAppStore((s) => s.activeStoryIndex);
+  const setActiveStory = useAppStore((s) => s.setActiveStory);
+  const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
+  const showOnlyChannelGroup = useAppStore((s) => s.showOnlyChannelGroup);
+  const importWaypointShapes = useAppStore((s) => s.importWaypointShapes);
+  const setTargetWaypointCamera = useAppStore((s) => s.setTargetWaypointCamera);
 
   const previousActiveStoryIndexRef = useRef<number | null>(null);
   /** Story index we last applied the waypoint's channel group for. */
@@ -222,9 +192,7 @@ export function PresentationNav(props: { showStoryName: boolean }) {
 
     if (groupAppliedForStoryRef.current === activeStoryIndex) return;
 
-    const gid = story.groupId;
-    const foundGroup =
-      (gid && channelGroups.find((g) => g.id === gid)) || channelGroups[0];
+    const foundGroup = waypointGroup(channelGroups, story);
     if (!foundGroup) return;
     groupAppliedForStoryRef.current = activeStoryIndex;
     showOnlyChannelGroup(foundGroup.id);
@@ -249,146 +217,19 @@ export function PresentationNav(props: { showStoryName: boolean }) {
     };
   }, []);
 
-  const updateGroup = (activeStory) => {
-    const story = waypoints[activeStory];
-    if (!story) return;
-    const gid = story.groupId;
-    const found_group =
-      (gid && channelGroups.find(({ id }) => id === gid)) || channelGroups[0];
-    if (found_group) showOnlyChannelGroup(found_group.id);
+  // Sets the index only: the effects above fly the camera and apply the
+  // group (flying from here too would restart the viewer's tween). On the
+  // waypoint already shown, no effect runs, so its group comes back here.
+  const go = (i: number) => {
+    const next = Math.min(waypoints.length - 1, Math.max(0, i));
+    if (next !== activeStoryIndex) return setActiveStory(next);
+    const group = waypointGroup(channelGroups, waypoints[next]);
+    if (group) showOnlyChannelGroup(group.id);
   };
-
-  // Camera is applied solely by the activeStoryIndex effect above — do not also
-  // call setTargetWaypointCamera here or the ImageViewer tween restarts twice.
-  const storyFirst = () => {
-    setActiveStory(0);
-    updateGroup(0);
-  };
-  const storyLeft = () => {
-    const active_story = Math.max(0, activeStoryIndex - 1);
-    setActiveStory(active_story);
-    updateGroup(active_story);
-  };
-  const storyRight = () => {
-    const active_story = Math.min(waypoints.length - 1, activeStoryIndex + 1);
-    setActiveStory(active_story);
-    updateGroup(active_story);
-  };
-  const storyAt = (i: number) => {
-    const active_story = Math.min(waypoints.length - 1, Math.max(0, i));
-    setActiveStory(active_story);
-    updateGroup(active_story);
-  };
-  const iconPx = 16;
-  const toc_button = (
-    <button
-      type="button"
-      className={styles.tocButton}
-      title="Table of contents"
-      onMouseDown={(e) => {
-        e.preventDefault();
-        storyFirst();
-      }}
-    >
-      <svg
-        viewBox="0 0 16 16"
-        width={iconPx}
-        height={iconPx}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <circle cx="2.5" cy="4" r="1.25" fill="currentColor" />
-        <circle cx="2.5" cy="8" r="1.25" fill="currentColor" />
-        <circle cx="2.5" cy="12" r="1.25" fill="currentColor" />
-        <path
-          d="M6 4 H14 M6 8 H14 M6 12 H14"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-      </svg>
-    </button>
-  );
-  const StoryLeft = (props) => {
-    const handleMouseDown = (e: MouseEvent) => {
-      e.preventDefault(); // Prevent any default behavior
-      storyLeft();
-    };
-    return (
-      <button
-        type="button"
-        className={[styles.navLeft, props.active ? null : styles.navInactive]
-          .filter(Boolean)
-          .join(" ")}
-        title="Previous waypoint"
-        onMouseDown={handleMouseDown}
-      >
-        <NavChevron dir="left" px={iconPx} />
-      </button>
-    );
-  };
-  const count = (
-    <div className={styles.count}>
-      <div title="Current waypoint">{activeStoryIndex + 1}</div>
-      <div>{"⁄"}</div>
-      <div title="Number of waypoints">{waypoints.length}</div>
-    </div>
-  );
-  const StoryRight = (props) => {
-    const handleMouseDown = (e: MouseEvent) => {
-      e.preventDefault(); // Prevent any default behavior
-      storyRight();
-    };
-    return (
-      <button
-        type="button"
-        className={[styles.navRight, props.active ? null : styles.navInactive]
-          .filter(Boolean)
-          .join(" ")}
-        title="Next waypoint"
-        onMouseDown={handleMouseDown}
-      >
-        <NavChevron dir="right" px={iconPx} />
-      </button>
-    );
-  };
-  const story_next = (
-    <p
-      className={styles.nextLink}
-      onMouseDown={(e) => {
-        e.preventDefault();
-        storyRight();
-      }}
-    >
-      Next
-    </p>
-  );
-  const TableOfContents = (props) => {
-    const { waypoints: tocWaypoints } = props;
-    return (
-      <div className={styles.tocWrapper}>
-        <h2 className={styles.heading}>Table of contents</h2>
-        <ol>
-          {tocWaypoints.map((wp: Waypoint, i: number) => {
-            const goToStory = (e: MouseEvent) => {
-              e.preventDefault();
-              storyAt(i);
-            };
-            return (
-              <li key={wp.id} onMouseDown={goToStory}>
-                {wp.title}
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    );
-  };
-
-  const first_story = activeStoryIndex === 0;
-  const last_story = activeStoryIndex === waypoints.length - 1;
-  const story = waypoints[activeStoryIndex];
-  const story_title = story?.title ?? `Waypoint ${activeStoryIndex + 1}`;
+  const index = activeStoryIndex ?? 0;
+  const first = index === 0;
+  const last = index >= waypoints.length - 1;
+  const story = waypoints[index];
   const story_content = story?.content;
 
   // Scroll waypoint content back to top when changing to a different waypoint.
@@ -427,42 +268,41 @@ export function PresentationNav(props: { showStoryName: boolean }) {
       // Use word boundaries to match whole words only
       const regex = new RegExp(`\\b${escapedName}\\b`, "g");
       content = content.replace(regex, `**${chName}**`);
-      const { r, g: gg, b } = channel.color;
-      const hex_color = [r, gg, b]
-        .map((n) => n.toString(16).padStart(2, "0"))
-        .join("");
-      colors.set(chName, `#${hex_color}`);
+      colors.set(chName, `#${rgbToHex(channel.color)}`);
     });
 
     return { processedContent: content, channelColors: colors };
   }, [story_content, activeChannelGroupId, channelGroups, sourceChannels]);
 
-  /** Left-nav title only when there is no top ribbon (ribbon already shows it). */
-  const navStoryName =
-    props.showStoryName && documentTitle.trim() ? documentTitle.trim() : "";
   const hideNavPane = usePresentationNavHidden();
   if (hideNavPane) return null;
 
   return (
-    <div
-      className={[
-        styles.navPane,
-        navStoryName ? styles.navPaneHasStoryName : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {navStoryName ? (
-        <div className={styles.storyTitle}>{navStoryName}</div>
-      ) : null}
+    <div className={styles.navPane}>
       <div className={styles.toolbar}>
-        {toc_button}
-        <StoryLeft active={!first_story} />
-        {count}
-        <StoryRight active={!last_story} />
+        <button
+          type="button"
+          className={minervaTheme.focusRing}
+          title="Table of contents"
+          onClick={() => go(0)}
+        >
+          <TocIcon aria-hidden />
+        </button>
+        <NavButton dir="left" disabled={first} onClick={() => go(index - 1)} />
+        <div className={styles.count}>
+          <div title="Current waypoint">{index + 1}</div>
+          <div>{"⁄"}</div>
+          <div title="Number of waypoints">{waypoints.length}</div>
+        </div>
+        <NavButton dir="right" disabled={last} onClick={() => go(index + 1)} />
       </div>
-      <div ref={contentPaneRef} className={styles.contentWrap}>
-        <h2 className={styles.heading}>{story_title}</h2>
+      <div
+        ref={contentPaneRef}
+        className={cx(styles.contentWrap, panel.thinScrollbar)}
+      >
+        <h2 className={styles.heading}>
+          {story?.title ?? `Waypoint ${index + 1}`}
+        </h2>
         <ReactMarkdown
           components={{
             strong: ({ children }) => {
@@ -483,14 +323,31 @@ export function PresentationNav(props: { showStoryName: boolean }) {
         >
           {processedContent}
         </ReactMarkdown>
-        {first_story && <TableOfContents waypoints={waypoints} />}
+        {first ? (
+          <>
+            <h2 className={styles.heading}>Table of contents</h2>
+            <ol>
+              {waypoints.map((wp, i) => (
+                <li key={wp.id}>
+                  <button
+                    type="button"
+                    className={minervaTheme.focusRing}
+                    onClick={() => go(i)}
+                  >
+                    {wp.title}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : null}
         <div className={styles.inlineNext}>
-          {last_story ? (
+          {last ? (
             <p>End</p>
           ) : (
-            <>
-              {story_next} <StoryRight active={!last_story} />
-            </>
+            <NavButton dir="right" onClick={() => go(index + 1)}>
+              Next
+            </NavButton>
           )}
         </div>
       </div>

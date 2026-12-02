@@ -4,7 +4,7 @@ import {
   ColorPickerPopover,
   colorPickerAnchorPosition,
 } from "@/components/shared/ColorPickerPopover";
-import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
+import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
 import {
   ChannelContrastEditor,
   contrastEditorPropsForGroupRow,
@@ -292,7 +292,7 @@ export function ChannelEditor(props: {
   label?: React.ReactNode;
 }) {
   const { chip } = props;
-  const editing = useAuthorChannelNav();
+  const editing = useChannelEditing();
   const images = useDocumentStore((s) => s.images);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const featureTables = useDocumentStore((s) => s.featureTables);
