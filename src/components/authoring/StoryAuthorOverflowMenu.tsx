@@ -29,6 +29,8 @@ function downloadStoryJsonExport(
 export type StoryAuthorOverflowMenuProps = {
   onReturnToLibrary: () => void;
   onExport: () => void;
+  /** The menu button's class. */
+  triggerClassName?: string;
 };
 
 export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
@@ -47,6 +49,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
   return (
     <div className={styles.menuWrap} ref={wrapRef}>
       <PanelIconButton
+        className={props.triggerClassName}
         title="Menu"
         aria-label="Menu"
         aria-expanded={open}

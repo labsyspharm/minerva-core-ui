@@ -31,7 +31,6 @@ export function PanelIconButton({
 }: PanelButtonProps & { variant?: "header" | "row" }) {
   return (
     <PanelButton
-      data-icon-button=""
       className={cx(
         variant === "row" ? minervaTheme.controlRow : minervaTheme.control,
         className,

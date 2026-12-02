@@ -44,11 +44,13 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
         <StoryAuthorOverflowMenu
           onReturnToLibrary={props.onReturnToLibrary}
           onExport={props.onExport}
+          triggerClassName={styles.leadingButton}
         />
         <span className={cx(minervaTheme.wordmark, styles.wordmark)}>
           Minerva
         </span>
         <PanelIconButton
+          className={styles.leadingButton}
           onClick={() => documentUndo()}
           disabled={!canUndo}
           title="Undo"
@@ -57,6 +59,7 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
           <UndoIcon aria-hidden />
         </PanelIconButton>
         <PanelIconButton
+          className={styles.leadingButton}
           onClick={() => documentRedo()}
           disabled={!canRedo}
           title="Redo"

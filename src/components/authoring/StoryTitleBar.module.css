@@ -13,7 +13,8 @@
   gap: 8px;
 }
 
-.leading button[data-icon-button] {
+/* Its icon buttons: the wordmark's size, so their icons match it. */
+.leading .leadingButton {
   font-size: var(--minerva-wordmark-size);
   width: auto;
   min-width: var(--minerva-control);
@@ -21,7 +22,7 @@
   padding: 0 6px;
 }
 
-.banner .leading button[data-icon-button] svg,
+.leading .leadingButton svg,
 .play svg {
   width: 1em;
   height: 1em;
