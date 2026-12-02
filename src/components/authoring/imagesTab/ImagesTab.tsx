@@ -45,7 +45,7 @@ import {
 } from "./ChannelChip";
 import { ChannelMenu } from "./ChannelMenu";
 import { ClampedChips } from "./ClampedChips";
-import { type DropTarget, Groups } from "./Groups";
+import { type DropTarget, Groups, LineActs } from "./Groups";
 import { ImageEye } from "./ImageEye";
 import styles from "./Split.module.css";
 
@@ -406,8 +406,8 @@ function addLooks(
  * Drag one onto any group line to add it. As a group's add list (`addTo`)
  * all of them show and a click adds one. Under the tiles, a line per channel
  * drawn in its own style (on, but not through a group): its chip beside its
- * histogram and color, as a group's lines are. One a click turns on scrolls
- * into view.
+ * histogram and color, ending in its "⋯" and eye, as a group's lines do
+ * (hidden, it goes). One a click turns on scrolls into view.
  */
 function ImageChips(
   props: Shared & {
@@ -488,7 +488,12 @@ function ImageChips(
                 chip={editing}
                 root={{ className: cx(styles.chLine, minervaTheme.quietRow) }}
                 label={chip(t)}
-                actions={<ChannelMenu chip={editing} state={state} />}
+                actions={
+                  <LineActs
+                    more={<ChannelMenu chip={editing} state={state} />}
+                    face={t.chip}
+                  />
+                }
               />
             ) : null;
           })}

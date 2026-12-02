@@ -160,30 +160,6 @@ function Group(props: Board & { group: ChannelGroup }) {
     };
   };
 
-  // A line's end, under the group line's: its "⋯" (a slot kept empty
-  // without one, so every line's trash lines up), remove it from the group,
-  // then its eye (as a click on its chip).
-  const lineActs = (m: Member, face: ChannelChipProps, more: ReactNode) => (
-    <span className={styles.lineActs}>
-      <span className={styles.moreSlot}>{more}</span>
-      <PanelIconButton
-        variant="row"
-        title="Remove from group"
-        aria-label={`Remove ${m.name} from ${group.name}`}
-        onClick={() => channelActions.removeFromGroup(group.id, m.id)}
-      >
-        <TrashIcon aria-hidden />
-      </PanelIconButton>
-      <ChannelVisibilitySwatch
-        visible={face.pressed}
-        title={face.pressed ? "Hide" : "Show"}
-        ariaLabel={face.ariaLabel}
-        blocked={face.blocked}
-        onClick={face.onClick}
-      />
-    </span>
-  );
-
   // Opened: one line per channel, its chip beside its histogram and color.
   const lineId = (m: Member) => `line:${group.id}:${m.key}`;
   const channelLine = (m: Member) => {
@@ -197,11 +173,16 @@ function Group(props: Board & { group: ChannelGroup }) {
         member={m}
         chip={face}
         editing={editing}
-        actions={lineActs(
-          m,
-          face,
-          <ChannelMenu chip={editing} state={state} />,
-        )}
+        actions={
+          <LineActs
+            more={<ChannelMenu chip={editing} state={state} />}
+            face={face}
+            remove={{
+              label: `Remove ${m.name} from ${group.name}`,
+              onClick: () => channelActions.removeFromGroup(group.id, m.id),
+            }}
+          />
+        }
       />
     ) : null;
   };
@@ -350,6 +331,44 @@ function Group(props: Board & { group: ChannelGroup }) {
         </div>
       ) : null}
     </li>
+  );
+}
+
+/**
+ * A channel line's end, under its group's or image's line: its "⋯" (`more`;
+ * a slot kept empty without one), `remove` as a trash (a slot kept empty
+ * without one), then its eye, as a click on its chip (`face`). So every
+ * line's trash and eye line up.
+ */
+export function LineActs(props: {
+  more: ReactNode;
+  face: ChannelChipProps;
+  remove?: { label: string; onClick: () => void };
+}) {
+  const { face, remove } = props;
+  return (
+    <span className={styles.lineActs}>
+      <span className={styles.slot}>{props.more}</span>
+      {remove ? (
+        <PanelIconButton
+          variant="row"
+          title="Remove from group"
+          aria-label={remove.label}
+          onClick={remove.onClick}
+        >
+          <TrashIcon aria-hidden />
+        </PanelIconButton>
+      ) : (
+        <span className={styles.slot} />
+      )}
+      <ChannelVisibilitySwatch
+        visible={face.pressed}
+        title={face.pressed ? "Hide" : "Show"}
+        ariaLabel={face.ariaLabel}
+        blocked={face.blocked}
+        onClick={face.onClick}
+      />
+    </span>
   );
 }
 
