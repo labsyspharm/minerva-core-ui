@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import * as React from "react";
-import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
@@ -21,9 +20,6 @@ import { isMobileDevice } from "@/lib/viewer/isMobileDevice";
 import styles from "./ChannelLegend.module.css";
 
 export type LegendChannel = {
-  r: number;
-  g: number;
-  b: number;
   name: string;
   color: string;
   group_uuid: string;
@@ -47,11 +43,7 @@ export function legendChannelFromLayer(
   gc: ChannelGroupChannel,
   groupId: string,
 ): LegendChannel {
-  const { r, g, b } = gc.color;
   return {
-    r,
-    g,
-    b,
     name: sc.name,
     color: rgbToHex(gc.color),
     group_uuid: groupId,
@@ -66,9 +58,6 @@ export function legendChannelFromSource(
   allChannels: readonly Channel[] = [],
 ): LegendChannel {
   return {
-    r: sc.color?.r ?? 255,
-    g: sc.color?.g ?? 255,
-    b: sc.color?.b ?? 255,
     name: sc.name,
     color: assignedDisplayHex(sc, allChannels, null) ?? "",
     group_uuid: "",
@@ -78,7 +67,10 @@ export function legendChannelFromSource(
   };
 }
 
-/** [swatch][name][eye]: hidden, the eye is shut and quiet. */
+/**
+ * [swatch][name][eye]: hidden, the eye is shut and quiet. The swatch only
+ * shows the color; colors are set in the Images tab.
+ */
 function LegendRow(props: {
   channel: LegendChannel;
   visible: boolean;
@@ -86,7 +78,6 @@ function LegendRow(props: {
   blocked: boolean;
   colorPending: boolean;
   onToggle: () => void;
-  onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   const { channel, visible, colorPending } = props;
   const name = channel.name;
@@ -94,31 +85,19 @@ function LegendRow(props: {
   return (
     <div className={cx(styles.row, minervaTheme.quietRow)}>
       {channel.mask ? null : (
-        <button
-          type="button"
+        <div
           className={cx(
-            minervaTheme.focusRing,
-            styles.swatchButton,
+            styles.swatch,
+            channel.color && styles.swatchFilled,
             colorPending && minervaTheme.busyOverlay,
           )}
-          onClick={props.onColorClick}
-          title={colorPending ? "Optimizing color…" : "Change color"}
-          aria-label={
-            colorPending
-              ? `Optimizing color of ${name}…`
-              : `Change color of ${name}`
+          style={
+            {
+              "--swatch-color": channel.color ? `#${channel.color}` : "#fff",
+            } as CSSProperties
           }
-          aria-busy={colorPending || undefined}
-        >
-          <div
-            className={cx(styles.swatch, channel.color && styles.swatchFilled)}
-            style={
-              {
-                "--swatch-color": channel.color ? `#${channel.color}` : "#fff",
-              } as CSSProperties
-            }
-          />
-        </button>
+          title={colorPending ? "Optimizing color…" : undefined}
+        />
       )}
       <TruncatedName name={name} className={styles.name} />
       <ChannelVisibilitySwatch
@@ -139,11 +118,6 @@ export const ChannelLegend = (props: {
   toggleChannel: (c: LegendChannel) => void;
   /** False when showing `c` would pass the viewer's channel limit. */
   canShow: (c: LegendChannel) => boolean;
-  updateChannel: (
-    groupId: string,
-    channelId: string,
-    c: Partial<ChannelGroupChannel>,
-  ) => void;
 }) => {
   const { sections } = props;
   const palettePendingIds = React.useSyncExternalStore(
@@ -151,10 +125,6 @@ export const ChannelLegend = (props: {
     getStackPalettePendingIds,
     getStackPalettePendingIds,
   );
-  const [picker, setPicker] = React.useState<{
-    channel: LegendChannel;
-    anchor: React.RefObject<HTMLElement>;
-  } | null>(null);
   /** Phones and tablets start collapsed. A wide frame shows the list either way. */
   const [legendOpen, setLegendOpen] = React.useState(() => !isMobileDevice());
 
@@ -185,10 +155,7 @@ export const ChannelLegend = (props: {
           type="button"
           className={cx(minervaTheme.focusRing, styles.collapseToggle)}
           aria-expanded={legendOpen}
-          onClick={() => {
-            if (legendOpen) setPicker(null);
-            setLegendOpen((open) => !open);
-          }}
+          onClick={() => setLegendOpen((open) => !open)}
         >
           <ChevronIcon direction={legendOpen ? "down" : "right"} />
           <span className={styles.sectionLabel}>Channels</span>
@@ -224,17 +191,6 @@ export const ChannelLegend = (props: {
                     blocked={!visible && !props.canShow(c)}
                     colorPending={palettePendingIds.includes(c.source_uuid)}
                     onToggle={() => props.toggleChannel(c)}
-                    // A second click closes it.
-                    onColorClick={(e) =>
-                      setPicker(
-                        picker
-                          ? null
-                          : {
-                              channel: c,
-                              anchor: { current: e.currentTarget },
-                            },
-                      )
-                    }
                   />
                 );
               })}
@@ -242,21 +198,6 @@ export const ChannelLegend = (props: {
           </div>
         ))}
       </div>
-      {picker ? (
-        <ColorPickerPopover
-          anchor={picker.anchor}
-          align="start"
-          color={picker.channel}
-          onClose={() => setPicker(null)}
-          onChange={(color) =>
-            props.updateChannel(
-              picker.channel.group_uuid,
-              picker.channel.source_uuid,
-              { color },
-            )
-          }
-        />
-      ) : null}
     </div>
   );
 };

@@ -69,17 +69,6 @@
   color: var(--minerva-ink);
 }
 
-.swatchButton {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  padding: 2px;
-  margin: -2px;
-  cursor: pointer;
-}
-
 /* A channel's or class's name (TruncatedName), its whole-name box as tall as
    the row. */
 .name {

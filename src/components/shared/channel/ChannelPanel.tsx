@@ -62,15 +62,11 @@ export type ChannelPanelProps = {
 
 export const ChannelPanel = (props: ChannelPanelProps) => {
   const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
-  const setActiveChannelGroup = useAppStore((s) => s.setActiveChannelGroup);
   const channelVisibilities = useAppStore((s) => s.channelVisibilities);
   const channelGroupRowVisibilities = useAppStore(
     (s) => s.channelGroupRowVisibilities,
   );
   const setChannelVisibilities = useAppStore((s) => s.setChannelVisibilities);
-  const setChannelGroupRowVisibilities = useAppStore(
-    (s) => s.setChannelGroupRowVisibilities,
-  );
   const groups = useDocumentStore((s) => s.channelGroups);
   const { images } = props;
   const channelState = useChannelState();
@@ -220,62 +216,6 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
     lutEpoch,
   ]);
 
-  const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
-
-  const updateChannel = React.useCallback(
-    (groupId, channelId, newChannel) => {
-      const copy_name = (g) => `${g.name} copy`;
-      const is_copied = (g) => " copy" === g.name.slice(-5);
-      const id_group = groups.find(({ id }) => groupId === id);
-      if (!id_group) return;
-
-      const existingCopy = groups.find(
-        ({ name }) => name === copy_name(id_group),
-      );
-      const group = existingCopy || id_group;
-
-      const withColor = (g) => ({
-        ...g,
-        channels: g.channels.map((gc) =>
-          gc.channelId === channelId ? { ...gc, ...newChannel } : gc,
-        ),
-      });
-
-      if (is_copied(group)) {
-        setChannelGroups(
-          groups.map((g) => (g.id === group.id ? withColor(g) : g)),
-        );
-        setActiveChannelGroup(group.id);
-        return;
-      }
-
-      const colored = withColor(group);
-      const prevVis = useAppStore.getState().channelGroupRowVisibilities;
-      const nextVis = { ...prevVis };
-      const channels = colored.channels.map((gc) => {
-        const id = crypto.randomUUID();
-        // Missing ids count as visible, same as `isGroupRowVisible`.
-        nextVis[id] = prevVis[gc.id] !== false;
-        return { ...gc, id };
-      });
-      const new_group = {
-        ...colored,
-        name: copy_name(group),
-        id: crypto.randomUUID(),
-        channels,
-      };
-      setChannelGroups([...groups, new_group]);
-      setChannelGroupRowVisibilities(nextVis);
-      setActiveChannelGroup(new_group.id);
-    },
-    [
-      groups,
-      setChannelGroups,
-      setActiveChannelGroup,
-      setChannelGroupRowVisibilities,
-    ],
-  );
-
   // Group rows and H&E use channelActions, as the Images tab does (the
   // channel limit; H&E planes as one). Other rows just flip their channel's
   // eye: channelActions would pick a color to show one.
@@ -322,7 +262,6 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
             channelGroupRowVisibilities={channelGroupRowVisibilities}
             toggleChannel={toggleChannel}
             canShow={(c) => canShowChannel(channelState, c.source_uuid)}
-            updateChannel={updateChannel}
           />
           <ClassLegend
             sections={classSections}
