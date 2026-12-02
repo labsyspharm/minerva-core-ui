@@ -27,6 +27,7 @@ import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import { TextEditPanel } from "@/components/shared/tools/TextEditPanel";
 import {
   cloneShapesForPaste,
@@ -100,9 +101,10 @@ const brushModes = [
  * The waypoint's annotations: `tools` and the list's actions on one bar,
  * then each annotation group (its annotations under it while expanded) and
  * the annotations in none. A click selects an annotation (Shift a range,
- * Cmd/Ctrl one more) or an annotation group, for the bar's actions; a
- * double-click renames an annotation. An annotation drags by its grip onto
- * an annotation group to move into it (onto its own, out of it).
+ * Cmd/Ctrl one more) or an annotation group, for the bar's actions; an
+ * annotation's name renames in place (its pencil or F2). An annotation drags
+ * by its grip onto an annotation group to move into it (onto its own, out of
+ * it).
  */
 export function LayersPanel(props: { tools: React.ReactNode }) {
   const shapes = useAppStore((s) => s.shapes);
@@ -122,7 +124,6 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
   // Rows a copy or paste just took (they flash, and come into view).
   const [pulse, setPulse] = React.useState<ReadonlySet<string>>(new Set());
   const [editingTextId, setEditingTextId] = React.useState<string | null>(null);
-  const [renamingId, setRenamingId] = React.useState<string | null>(null);
   // The color picker: on an annotation (`targetId`), else new annotations'.
   const [picker, setPicker] = React.useState<{
     anchor: React.RefObject<HTMLElement | null>;
@@ -274,20 +275,13 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
           brushing && styles.brushing,
         )}
       >
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.select)}
-          onClick={(e) => selectShape(shape.id, e)}
-          onDoubleClick={() => setRenamingId(shape.id)}
-        >
-          <Icon aria-hidden />
-          <span className={styles.lines}>
-            <span className={styles.name}>{name}</span>
-            {shape.type !== "text" && shape.text ? (
-              <span className={styles.note}>{shape.text}</span>
-            ) : null}
-          </span>
-        </button>
+        <RowMain
+          icon={<Icon aria-hidden />}
+          name={name}
+          note={shape.type === "text" ? undefined : shape.text}
+          onSelect={(e) => selectShape(shape.id, e)}
+          onRenamed={(label) => actions.updateShapeLabel(shape.id, label)}
+        />
         <span className={cx(styles.acts, minervaTheme.quietRow)}>
           {shape.type === "polygon"
             ? brushModes.map(({ mode, title, label, Icon: BrushIcon }) => {
@@ -346,20 +340,12 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
         >
           <ChevronIcon direction={group.isExpanded ? "down" : "right"} />
         </PanelIconButton>
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.select)}
-          onClick={() => selectGroup(group.id)}
-        >
-          <FolderIcon aria-hidden />
-          <span className={styles.lines}>
-            <span className={styles.name}>{group.name}</span>
-            <span className={styles.note}>
-              {members.length}{" "}
-              {members.length === 1 ? "annotation" : "annotations"}
-            </span>
-          </span>
-        </button>
+        <RowMain
+          icon={<FolderIcon aria-hidden />}
+          name={group.name}
+          note={`${members.length} ${members.length === 1 ? "annotation" : "annotations"}`}
+          onSelect={() => selectGroup(group.id)}
+        />
         <span className={cx(styles.acts, minervaTheme.quietRow)}>
           <ChannelVisibilitySwatch
             visible={shown}
@@ -389,7 +375,6 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
   ];
 
   const editing = shapeById(editingTextId);
-  const renaming = shapeById(renamingId);
 
   return (
     <>
@@ -487,22 +472,6 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
         />
       ) : null}
 
-      {renaming ? (
-        <TextEditPanel
-          key={renaming.id}
-          title="Rename annotation"
-          text={renaming.metadata?.label ?? ""}
-          singleLine
-          placeholder="Name"
-          submitButtonText="Save"
-          onSubmit={(name) => {
-            actions.updateShapeLabel(renaming.id, name);
-            setRenamingId(null);
-          }}
-          onCancel={() => setRenamingId(null)}
-        />
-      ) : null}
-
       {picker ? (
         <ColorPickerPopover
           anchor={picker.anchor}
@@ -517,6 +486,57 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
         />
       ) : null}
     </>
+  );
+}
+
+/**
+ * A row's icon, then its name over its note. A click on any of them selects
+ * the row (by keyboard, its name's button). The name is cut with "…" and
+ * shows whole on hover or focus (TruncatedName); with `onRenamed`, its
+ * pencil or F2 renames it there.
+ */
+function RowMain(props: {
+  icon: React.ReactNode;
+  name: string;
+  note?: string;
+  onSelect: (e: React.MouseEvent) => void;
+  onRenamed?: (name: string) => void;
+}) {
+  return (
+    // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: by keyboard, its name's button selects.
+    <div
+      className={styles.main}
+      onClick={(e) => {
+        // Its name, pencil and rename box handle their own.
+        if (
+          e.target instanceof Element &&
+          e.target.closest("button, input, label")
+        )
+          return;
+        props.onSelect(e);
+      }}
+    >
+      {props.icon}
+      <span className={styles.lines}>
+        <TruncatedName
+          name={props.name}
+          className={styles.name}
+          onRenamed={props.onRenamed}
+        >
+          {(text, id) => (
+            <button
+              type="button"
+              id={id}
+              className={cx(minervaTheme.focusRing, styles.select)}
+              onClick={props.onSelect}
+            >
+              {text}
+            </button>
+          )}
+        </TruncatedName>
+        {props.note ? <span className={styles.note}>{props.note}</span> : null}
+      </span>
+    </div>
   );
 }
 

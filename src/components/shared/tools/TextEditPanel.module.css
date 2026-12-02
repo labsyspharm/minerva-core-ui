@@ -39,12 +39,6 @@
   resize: vertical;
 }
 
-.textInput {
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 15px;
-}
-
 .actions {
   margin-top: 15px;
   display: flex;
