@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useRef, useState } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
@@ -8,8 +8,11 @@ type MoreMenuItem = {
   label: string;
   title?: string;
   disabled?: boolean;
-  /** Runs on a pick, which closes the menu. */
-  onSelect?: () => void;
+  /**
+   * Runs on a pick, which closes the menu; `anchor` (its button) can anchor
+   * a fly-out, e.g. Replace image.
+   */
+  onSelect?: (anchor: RefObject<HTMLButtonElement | null>) => void;
   /** Opened in the menu's place on a pick (a dialog), e.g. Optimize colors. */
   panel?: { label: string; render: (done: () => void) => ReactNode };
 };
@@ -101,7 +104,7 @@ export function MoreMenu(props: {
                   return;
                 }
                 close();
-                item.onSelect?.();
+                item.onSelect?.(anchor);
               }}
             >
               {item.label}

@@ -16,8 +16,8 @@ import {
 import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
 import MoveIcon from "@/components/shared/icons/move.svg?react";
-import SearchIcon from "@/components/shared/icons/search.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
@@ -94,14 +94,14 @@ export type OmeImportRequest = {
 
 /**
  * Hooks for the author Images tab. Each image is a grid line: its name
- * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange /
- * Replace / Delete and `renderImageHeaderEnd` (quiet at rest);
+ * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange,
+ * "⋯" (Replace image), Delete and `renderImageHeaderEnd` (quiet at rest);
  * `renderImageBody` goes under it.
  */
 export type UploadSlots = {
   /** Under each image's line (its channels). */
   renderImageBody?: (image: Image) => ReactNode;
-  /** Cells on each image's line, before Arrange / Replace / Delete. */
+  /** Cells on each image's line, before Arrange, "⋯" and Delete. */
   renderImageHeaderExtra?: (image: Image) => ReactNode;
   /** Last on each image's line, after Delete (its eye). */
   renderImageHeaderEnd?: (image: Image) => ReactNode;
@@ -290,14 +290,17 @@ const Upload = (props: UploadProps) => {
   if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
     setPopup(null);
   }
-  // Its control again closes it. It and the inline strip share one draft;
-  // each starts empty.
+  // It and the inline strip share one draft; each starts empty.
+  const openPopup = (next: Popup | null) => {
+    setPopup(next);
+    setUrlDraft("");
+    setImportError(null);
+  };
+  // Its control again closes it.
   const togglePopup = (next: Popup) => {
     const same =
       popup?.mode === next.mode && popup.anchor.current === next.anchor.current;
-    setPopup(same ? null : next);
-    setUrlDraft("");
-    setImportError(null);
+    openPopup(same ? null : next);
   };
 
   // A cleared name goes back to the file's.
@@ -988,22 +991,21 @@ const Upload = (props: UploadProps) => {
                 {onReplaceImage &&
                 im.source?.kind !== "jpeg" &&
                 im.source?.kind !== "dicomWeb" ? (
-                  <PanelIconButton
-                    variant="row"
-                    title="Replace image"
-                    aria-label={`Replace ${title}`}
-                    aria-pressed={pointing === "replace"}
-                    active={pointing === "replace"}
-                    onClick={(e) =>
-                      togglePopup({
-                        mode: "replace",
-                        imageId: im.id,
-                        anchor: { current: e.currentTarget },
-                      })
-                    }
-                  >
-                    <SearchIcon aria-hidden />
-                  </PanelIconButton>
+                  <MoreMenu
+                    name={title}
+                    items={[
+                      {
+                        label: "Replace image",
+                        // Its fly-out opens under the "⋯".
+                        onSelect: (anchor) =>
+                          openPopup({
+                            mode: "replace",
+                            imageId: im.id,
+                            anchor,
+                          }),
+                      },
+                    ]}
+                  />
                 ) : null}
                 {deleteButton()}
                 {renderImageHeaderEnd?.(im)}
