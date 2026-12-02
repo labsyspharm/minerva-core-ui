@@ -1,7 +1,10 @@
 /* On minervaTheme.surface. */
-.panel {
+.popover {
   position: fixed;
   z-index: var(--minerva-z-menu);
+}
+
+.picker {
   display: grid;
   /* Saturation's own width (200px), whether or not it shows. */
   grid-template-columns: 200px;

@@ -2,7 +2,10 @@ import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
 import styles from "@/components/authoring/LayersPanel.module.css";
-import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
+import {
+  ColorPicker,
+  ColorPickerPopover,
+} from "@/components/shared/ColorPickerPopover";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
@@ -14,7 +17,6 @@ import {
 import AddBrushIcon from "@/components/shared/icons/add-brush.svg?react";
 import AnnotationColorIcon from "@/components/shared/icons/annotation-color.svg?react";
 import CopyAnnotationsIcon from "@/components/shared/icons/copy-annotations.svg?react";
-import CursorIcon from "@/components/shared/icons/cursor.svg?react";
 import EraserIcon from "@/components/shared/icons/eraser.svg?react";
 import FolderIcon from "@/components/shared/icons/folder.svg?react";
 import LineIcon from "@/components/shared/icons/line.svg?react";
@@ -24,6 +26,7 @@ import PolygonIcon from "@/components/shared/icons/polygon.svg?react";
 import PolylineIcon from "@/components/shared/icons/polyline.svg?react";
 import TextIcon from "@/components/shared/icons/text.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
@@ -100,9 +103,10 @@ const brushModes = [
 /**
  * The waypoint's annotations: `tools` and the list's actions on one bar,
  * then each annotation group (its annotations under it while expanded) and
- * the annotations in none. A click selects an annotation (Shift a range,
- * Cmd/Ctrl one more) or an annotation group, for the bar's actions; an
- * annotation's name renames in place (its pencil or F2). An annotation drags
+ * the annotations in none, each with its own actions. A click selects an
+ * annotation (Shift a range, Cmd/Ctrl one more) or an annotation group, to
+ * copy; in a selection of several, an annotation's trash and eye act on them
+ * all. An annotation's name renames in place (its pencil or F2). It drags
  * by its grip onto an annotation group to move into it (onto its own, out of
  * it).
  */
@@ -123,12 +127,10 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
   const rangeAnchor = React.useRef<string | null>(null);
   // Rows a copy or paste just took (they flash, and come into view).
   const [pulse, setPulse] = React.useState<ReadonlySet<string>>(new Set());
-  const [editingTextId, setEditingTextId] = React.useState<string | null>(null);
-  // The color picker: on an annotation (`targetId`), else new annotations'.
+  // The color picker for new annotations.
   const [picker, setPicker] = React.useState<{
     anchor: React.RefObject<HTMLElement | null>;
     rgba: Rgba;
-    targetId?: string;
   } | null>(null);
 
   React.useEffect(() => {
@@ -141,15 +143,11 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
   const indexOf = new Map(shapes.map((s, i) => [s.id, i]));
   const nameOf = (s: Shape) =>
     s.metadata?.label || `Untitled ${(indexOf.get(s.id) ?? 0) + 1}`;
-  const shapeById = (id: string | null) =>
-    id === null ? undefined : shapes[indexOf.get(id) ?? -1];
 
   // The selection, less what's since been deleted.
   const selectedGroup = shapeGroups.find((g) => g.id === selectedGroupId);
   const selectedIds = selectedShapeIds.filter((id) => indexOf.has(id));
   const selected = new Set(selectedIds);
-  const selectedShape =
-    selectedIds.length === 1 ? shapeById(selectedIds[0]) : undefined;
   const copyIds = selectedGroup ? selectedGroup.shapeIds : selectedIds;
 
   // The annotations' order as listed, for Shift+click (filled as rows render).
@@ -230,25 +228,57 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
     setPulse(new Set(ids));
   };
 
-  const deleteSelected = () => {
-    if (selectedGroup) actions.deleteGroup(selectedGroup.id);
-    else for (const id of selectedIds) actions.removeShape(id);
-    setSelectedGroupId(null);
-    setSelectedShapeIds([]);
+  // An annotation's "⋯": its text (and a text's font size) in a panel, and
+  // its color (not an arrow's or a text's).
+  const moreItems = (shape: Shape, name: string) => {
+    const rgba = rgbaOf(shape);
+    const locked = colorLocked(shape);
+    return [
+      {
+        label: "Edit text",
+        panel: {
+          label: `Edit text of ${name}`,
+          render: (done: () => void) => (
+            <TextEditPanel
+              inline
+              title="Edit text"
+              text={shape.text ?? ""}
+              fontSize={
+                shape.type === "text" ? shape.style.fontSize : undefined
+              }
+              submitButtonText="Update text"
+              allowEmpty={shape.type !== "text"}
+              onSubmit={(text, fontSize) => {
+                if (shape.type === "text")
+                  actions.updateTextShape(shape.id, text, fontSize);
+                else actions.updateShapeText(shape.id, text);
+                done();
+              }}
+              onCancel={done}
+            />
+          ),
+        },
+      },
+      {
+        label: "Color",
+        disabled: locked,
+        title: locked ? "Color locked" : undefined,
+        panel: {
+          label: `Color of ${name}`,
+          render: (done: () => void) => (
+            <ColorPicker
+              color={{ r: rgba[0], g: rgba[1], b: rgba[2] }}
+              // The picker has no alpha: the color keeps its own.
+              onChange={({ r, g, b }) =>
+                applyColor(shape.id, [r, g, b, rgba[3]])
+              }
+              onClose={done}
+            />
+          ),
+        },
+      },
+    ];
   };
-
-  // A second click closes it.
-  const openPicker = (anchor: HTMLElement) =>
-    setPicker(
-      picker
-        ? null
-        : {
-            anchor: { current: anchor },
-            ...(selectedShape
-              ? { rgba: rgbaOf(selectedShape), targetId: selectedShape.id }
-              : { rgba: useAppStore.getState().globalColor }),
-          },
-    );
 
   const annotationRow = (shape: Shape, inGroup: boolean) => {
     order.push(shape.id);
@@ -256,11 +286,12 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
     const shown = !hiddenShapeIds.has(shape.id);
     const brushing = brushEditTargetId === shape.id;
     const Icon = kindIcon[shape.type];
-    // In a selection of several, its eye shows or hides them all.
-    const eyeIds =
+    // In a selection of several, its trash and eye act on them all.
+    const rowIds =
       selectedIds.length > 1 && selected.has(shape.id)
         ? selectedIds
         : [shape.id];
+    const several = rowIds.length > 1;
     return (
       <Row
         key={shape.id}
@@ -305,11 +336,24 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
                 );
               })
             : null}
+          <MoreMenu name={name} items={moreItems(shape, name)} />
+          <PanelIconButton
+            variant="row"
+            title={several ? "Delete annotations" : "Delete annotation"}
+            aria-label={
+              several ? `Delete ${rowIds.length} annotations` : `Delete ${name}`
+            }
+            onClick={() => {
+              for (const id of rowIds) actions.removeShape(id);
+            }}
+          >
+            <TrashIcon aria-hidden />
+          </PanelIconButton>
           <ChannelVisibilitySwatch
             visible={shown}
             title={shown ? "Hide" : "Show"}
             ariaLabel={`${shown ? "Hide" : "Show"} ${name}`}
-            onClick={() => toggleShown(eyeIds)}
+            onClick={() => toggleShown(rowIds)}
           />
         </span>
       </Row>
@@ -347,6 +391,14 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
           onSelect={() => selectGroup(group.id)}
         />
         <span className={cx(styles.acts, minervaTheme.quietRow)}>
+          <PanelIconButton
+            variant="row"
+            title="Delete annotation group"
+            aria-label={`Delete ${group.name}`}
+            onClick={() => actions.deleteGroup(group.id)}
+          >
+            <TrashIcon aria-hidden />
+          </PanelIconButton>
           <ChannelVisibilitySwatch
             visible={shown}
             title={shown ? "Hide all" : "Show all"}
@@ -374,8 +426,6 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
       .map((s) => annotationRow(s, false)),
   ];
 
-  const editing = shapeById(editingTextId);
-
   return (
     <>
       <div className={styles.toolbar}>
@@ -388,26 +438,18 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
             <FolderIcon />
           </PanelIconButton>
           <PanelIconButton
-            title="Edit text"
-            disabled={!selectedShape}
-            onClick={() => setEditingTextId(selectedShape?.id ?? null)}
-          >
-            <CursorIcon />
-          </PanelIconButton>
-          <PanelIconButton
-            title={
-              selectedShape
-                ? colorLocked(selectedShape)
-                  ? "Color locked"
-                  : "Color"
-                : selectedGroup
-                  ? "New annotation color"
-                  : "Color"
+            title="New annotation color"
+            // A second click closes it.
+            onClick={(e) =>
+              setPicker(
+                picker
+                  ? null
+                  : {
+                      anchor: { current: e.currentTarget },
+                      rgba: useAppStore.getState().globalColor,
+                    },
+              )
             }
-            disabled={
-              selectedShape ? colorLocked(selectedShape) : !selectedGroup
-            }
-            onClick={(e) => openPicker(e.currentTarget)}
           >
             <AnnotationColorIcon />
           </PanelIconButton>
@@ -424,19 +466,6 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
           >
             <PasteAnnotationsIcon />
           </PanelIconButton>
-          <PanelIconButton
-            title={
-              selectedGroup
-                ? "Delete annotation group"
-                : selectedIds.length > 1
-                  ? "Delete annotations"
-                  : "Delete annotation"
-            }
-            disabled={!selectedGroup && selectedIds.length === 0}
-            onClick={deleteSelected}
-          >
-            <TrashIcon aria-hidden />
-          </PanelIconButton>
         </div>
       </div>
 
@@ -452,37 +481,15 @@ export function LayersPanel(props: { tools: React.ReactNode }) {
         </DragDrop>
       )}
 
-      {editing ? (
-        <TextEditPanel
-          key={editing.id}
-          title="Edit text"
-          text={editing.text ?? ""}
-          fontSize={
-            editing.type === "text" ? editing.style.fontSize : undefined
-          }
-          submitButtonText="Update text"
-          allowEmpty={editing.type !== "text"}
-          onSubmit={(text, fontSize) => {
-            if (editing.type === "text")
-              actions.updateTextShape(editing.id, text, fontSize);
-            else actions.updateShapeText(editing.id, text);
-            setEditingTextId(null);
-          }}
-          onCancel={() => setEditingTextId(null)}
-        />
-      ) : null}
-
       {picker ? (
         <ColorPickerPopover
           anchor={picker.anchor}
           color={{ r: picker.rgba[0], g: picker.rgba[1], b: picker.rgba[2] }}
           onClose={() => setPicker(null)}
-          onChange={({ r, g, b }) => {
-            // The picker has no alpha: the color keeps its own.
-            const next: Rgba = [r, g, b, picker.rgba[3]];
-            if (picker.targetId) applyColor(picker.targetId, next);
-            else actions.setGlobalColor(next);
-          }}
+          // The picker has no alpha: the color keeps its own.
+          onChange={({ r, g, b }) =>
+            actions.setGlobalColor([r, g, b, picker.rgba[3]])
+          }
         />
       ) : null}
     </>

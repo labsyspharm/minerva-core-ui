@@ -11,14 +11,12 @@ import type { Color } from "@/lib/stores/documentSchema";
 import styles from "./ColorPickerPopover.module.css";
 
 /**
- * A color picker under `anchor` (an AnchoredPopover): chevron, hue, white and
- * close share one row; the chevron's More colors adds saturation and value
- * under it. It opens on `color` and reports each pick.
+ * A color picker: chevron, hue, white and close share one row; the
+ * chevron's More colors adds saturation and value under it. It opens on
+ * `color` and reports each pick. On its own in a popover's panel (a row's
+ * "⋯"); ColorPickerPopover puts it under a button.
  */
-export function ColorPickerPopover(props: {
-  anchor: RefObject<HTMLElement | null>;
-  /** "start" for a swatch at the start of its row. */
-  align?: "start" | "end";
+export function ColorPicker(props: {
   color: Color;
   onChange: (rgb: Color) => void;
   onClose: () => void;
@@ -36,14 +34,7 @@ export function ColorPickerPopover(props: {
     props.onChange({ r, g, b });
   };
   return (
-    <AnchoredPopover
-      role="dialog"
-      aria-label="Color"
-      anchor={props.anchor}
-      align={props.align}
-      onClose={props.onClose}
-      className={cx(minervaTheme.surface, styles.panel)}
-    >
+    <div className={styles.picker}>
       <div className={styles.hueRow}>
         <button
           type="button"
@@ -83,15 +74,42 @@ export function ColorPickerPopover(props: {
             minervaTheme.focusRing,
             styles.iconButton,
           )}
-          onClick={() => {
-            props.onClose();
-            props.anchor.current?.focus();
-          }}
+          onClick={props.onClose}
         >
           <CloseIcon aria-hidden className={styles.closeIcon} />
         </button>
       </div>
       {expanded ? <Saturation hsva={hsva} onChange={pick} /> : null}
+    </div>
+  );
+}
+
+/** A ColorPicker under `anchor` (an AnchoredPopover). */
+export function ColorPickerPopover(props: {
+  anchor: RefObject<HTMLElement | null>;
+  /** "start" for a swatch at the start of its row. */
+  align?: "start" | "end";
+  color: Color;
+  onChange: (rgb: Color) => void;
+  onClose: () => void;
+}) {
+  return (
+    <AnchoredPopover
+      role="dialog"
+      aria-label="Color"
+      anchor={props.anchor}
+      align={props.align}
+      onClose={props.onClose}
+      className={cx(minervaTheme.surface, styles.popover)}
+    >
+      <ColorPicker
+        color={props.color}
+        onChange={props.onChange}
+        onClose={() => {
+          props.onClose();
+          props.anchor.current?.focus();
+        }}
+      />
     </AnchoredPopover>
   );
 }

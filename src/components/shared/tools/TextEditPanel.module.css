@@ -1,3 +1,4 @@
+/* Centered on the screen (Add text). */
 .panel {
   position: fixed;
   top: 50%;
@@ -7,6 +8,12 @@
   z-index: 1000;
   min-width: 300px;
   font-size: var(--minerva-size);
+}
+
+/* In a popover, which draws its box (Edit text, under a row's "⋯"). */
+.inline {
+  width: 16rem;
+  padding: 8px;
 }
 
 .title {

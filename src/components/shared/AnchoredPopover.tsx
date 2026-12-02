@@ -14,7 +14,8 @@ import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
  * A fixed popover under `anchor`, right edges lined up (`align` "end", the
  * default) or left ("start"), or above it near the window's bottom; rendered
  * only while open. Placed before paint (hidden until then), it then focuses
- * its first control; a menu's or listbox's Up and Down step through its
+ * its text box, else its first control; a menu's or listbox's Up and Down
+ * step through its
  * buttons. Escape closes it and refocuses the anchor (or the button in it); a
  * click elsewhere, a scroll outside it or a resize closes it too. New content
  * (a menu becoming a panel) wants a new `key`, to be focused again.
@@ -56,15 +57,18 @@ export function AnchoredPopover({
     return () => resize.disconnect();
   }, [anchor, align]);
 
-  // Hidden, it can't take focus. With nothing to focus (a menu of disabled
-  // items) it takes focus itself, so Escape still reaches it.
+  // Hidden, it can't take focus (so a text box's autoFocus misses). With
+  // nothing to focus (a menu of disabled items) it takes focus itself, so
+  // Escape still reaches it.
   useEffect(() => {
     if (!placed) return;
     const pop = ref.current;
     (
+      pop?.querySelector<HTMLElement>("textarea") ??
       pop?.querySelector<HTMLElement>(
         "button:not(:disabled), input:not(:disabled)",
-      ) ?? pop
+      ) ??
+      pop
     )?.focus();
   }, [placed]);
 
