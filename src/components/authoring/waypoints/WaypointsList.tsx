@@ -17,12 +17,12 @@ import PlusIcon from "@/components/shared/icons/plus.svg?react";
 import AnnotationsIcon from "@/components/shared/icons/shapes.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import { CompactHeader } from "@/components/shared/panel/CompactHeader";
 import {
   PanelActionButton,
   PanelIconButton,
 } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
+import { SectionHead } from "@/components/shared/panel/SectionHead";
 import { TruncatedName } from "@/components/shared/TruncatedName";
 import type { ConfigWaypoint } from "@/lib/authoring/config";
 import {
@@ -552,17 +552,21 @@ const WaypointsList = () => {
 
   const renderList = () => (
     <DragDrop sortable={waypoints.map((s) => s.id)} onDrop={handleReorder}>
-      <CompactHeader
-        actions={
-          <PanelIconButton
-            onClick={handleAddWaypoint}
-            title="Add waypoint"
-            aria-label="Add waypoint"
-          >
-            <PlusIcon aria-hidden />
-          </PanelIconButton>
-        }
-      />
+      {/* No fold: it's the tab's only section. */}
+      <SectionHead
+        label="Waypoints"
+        count={waypoints.length}
+        className={styles.listHead}
+      >
+        <PanelIconButton
+          variant="row"
+          title="Add waypoint"
+          aria-label="Add waypoint"
+          onClick={handleAddWaypoint}
+        >
+          <PlusIcon aria-hidden />
+        </PanelIconButton>
+      </SectionHead>
       {waypoints.length === 0 ? (
         <div className={panel.emptyMessage}>No waypoints yet.</div>
       ) : (

@@ -35,19 +35,6 @@
 
 .tabRow {
   grid-row: 1;
-  position: relative;
-  z-index: 3;
-  /* Equal inset so the tab titles sit in the middle; "+" overlays the left. */
-  padding: 0 calc(var(--minerva-control) * 2 + 12px);
-}
-
-.stripActions {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 6px;
-  display: flex;
-  align-items: center;
 }
 
 .expandControl {

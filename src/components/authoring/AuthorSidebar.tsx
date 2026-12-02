@@ -3,10 +3,6 @@ import { WaypointsList } from "@/components/authoring/waypoints/WaypointsList";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import {
-  SidebarStripSlot,
-  SidebarStripSlotProvider,
-} from "@/components/shared/panel/CompactHeader";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { dragHasFiles } from "@/lib/imaging/importFileKind";
 import { useAppStore } from "@/lib/stores/appStore";
@@ -51,48 +47,45 @@ function AuthorSidebar(props: { imagesPanel: ReactNode; expanded: boolean }) {
   }, [activeTab]);
 
   return (
-    <SidebarStripSlotProvider>
-      <div
-        className={cx(
-          styles.sidebarHost,
-          !expanded && styles.sidebarHostCollapsed,
-        )}
-      >
-        <div className={styles.panelOuter}>
-          <div className={cx(styles.tabRow, minervaTheme.strip)}>
-            <div
-              role="tablist"
-              aria-label="Author panels"
-              className={minervaTheme.tabList}
-            >
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab.id === activeTab}
-                  className={cx(
-                    minervaTheme.tab,
-                    tab.id === activeTab && minervaTheme.tabActive,
-                  )}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-            <SidebarStripSlot className={styles.stripActions} />
-          </div>
-          <div className={styles.panelContent} role="tabpanel">
-            {/* Stay mounted on other tabs so a drop there still reaches Upload. */}
-            <div className={styles.imagesMount} hidden={activeTab !== "images"}>
-              {props.imagesPanel}
-            </div>
-            {activeTab === "story" ? <WaypointsList /> : null}
+    <div
+      className={cx(
+        styles.sidebarHost,
+        !expanded && styles.sidebarHostCollapsed,
+      )}
+    >
+      <div className={styles.panelOuter}>
+        <div className={cx(styles.tabRow, minervaTheme.strip)}>
+          <div
+            role="tablist"
+            aria-label="Author panels"
+            className={minervaTheme.tabList}
+          >
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={tab.id === activeTab}
+                className={cx(
+                  minervaTheme.tab,
+                  tab.id === activeTab && minervaTheme.tabActive,
+                )}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
+        <div className={styles.panelContent} role="tabpanel">
+          {/* Stay mounted on other tabs so a drop there still reaches Upload. */}
+          <div className={styles.imagesMount} hidden={activeTab !== "images"}>
+            {props.imagesPanel}
+          </div>
+          {activeTab === "story" ? <WaypointsList /> : null}
+        </div>
       </div>
-    </SidebarStripSlotProvider>
+    </div>
   );
 }
 
