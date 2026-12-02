@@ -197,15 +197,17 @@ function FormatChip({
 }: {
   label: string;
   selected: boolean;
+  /** Detection picked it: a blue underline. */
   suggested?: boolean;
+  /** Detection says otherwise: a faint fill. */
   muted?: boolean;
   onClick: () => void;
 }) {
   return (
     <PanelActionButton
+      active={selected}
       aria-pressed={selected}
       className={cx(
-        selected && styles.typeChipActive,
         suggested && styles.typeChipSuggested,
         muted && styles.typeChipMuted,
       )}
@@ -1180,7 +1182,6 @@ const Upload = (props: UploadProps) => {
             <FormatChip
               label="Fluorescence"
               selected={overlayRole === "intensity" && !overlayRgbDisplay}
-              suggested={overlayRole === "intensity" && !overlayRgbDisplay}
               muted={detectedRgbDisplay === true}
               onClick={() => {
                 roleChosenByUserRef.current = true;
@@ -1193,7 +1194,6 @@ const Upload = (props: UploadProps) => {
               <FormatChip
                 label="Brightfield"
                 selected={overlayRole === "intensity" && overlayRgbDisplay}
-                suggested={overlayRole === "intensity" && overlayRgbDisplay}
                 muted={
                   detectedRole !== "intensity" || detectedRgbDisplay !== true
                 }
@@ -1208,7 +1208,6 @@ const Upload = (props: UploadProps) => {
             <FormatChip
               label="Segmentation mask"
               selected={overlayRole === "segmentation"}
-              suggested={overlayRole === "segmentation"}
               onClick={() => {
                 roleChosenByUserRef.current = true;
                 setOverlayRole("segmentation");

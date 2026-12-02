@@ -246,22 +246,15 @@
   min-width: 0;
 }
 
-.typeChipActive {
-  background: var(--minerva-wash);
-}
-
-.typeChipSuggested {
+/* The detected format: a blue underline, over the selected chip's own
+   ([aria-pressed] outranks minervaTheme.controlActive). */
+.typeChipSuggested[aria-pressed] {
   box-shadow: inset 0 -2px 0 var(--minerva-blue);
-  color: var(--minerva-ink);
 }
 
-.typeChipMuted {
-  color: var(--minerva-ink);
+/* Not what was detected: a faint fill until it's chosen. */
+.typeChipMuted[aria-pressed="false"] {
   background: color-mix(in srgb, var(--minerva-ink) 5%, transparent);
-}
-
-.typeChipActive.typeChipMuted {
-  background: var(--minerva-wash);
 }
 
 .typeChipMuted:hover,
