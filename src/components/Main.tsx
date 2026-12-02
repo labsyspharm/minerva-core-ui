@@ -47,6 +47,7 @@ import {
   hasAuthorShellSupport,
   hasDirectoryPickerAccess,
   loadOmeLoaderForRole,
+  toFile,
 } from "@/lib/imaging/filesystem";
 import { channelFloatRange } from "@/lib/imaging/floatRange";
 import {
@@ -102,7 +103,6 @@ import {
   UNTITLED_STORY,
 } from "@/lib/persistence/storyPersistence";
 import { useStoryAutoSave } from "@/lib/persistence/useAutoSave";
-import { useImageFileHandle } from "@/lib/persistence/useImageFileHandle";
 import { applyOmeRoisFromLoaderToWaypoint } from "@/lib/shapes/applyOmeRoisToDocument";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Image } from "@/lib/stores/documentSchema";
@@ -995,8 +995,6 @@ const Content = () => {
     }
     return { ok: true };
   };
-  const openOmeImportRef = React.useRef(openOmeImport);
-  openOmeImportRef.current = openOmeImport;
 
   /**
    * Loader state from a hydrate. With `expectedIds` (the document's image
@@ -1146,31 +1144,6 @@ const Content = () => {
           setImportRevision((r) => r + 1);
         }
       }, "Couldn't load image."),
-    [applyHydratedLoaders, withImageLoading],
-  );
-
-  /** The story's saved image file, reopened on mount (see useImageFileHandle). */
-  const onRestoredOmeHandle = React.useCallback(
-    async (restored: Handle.File) => {
-      useAppStore.getState().clearOverlayLayers();
-      const doc = useDocumentStore.getState();
-      if (doc.images.some((im) => im.source)) {
-        // Its permission was already granted.
-        await withImageLoading(async () => {
-          applyHydratedLoaders(await hydrateLoadersFromImages(doc.images));
-          syncAppStoreChannelMirrorsFromDocument();
-          setImportRevision((r) => r + 1);
-        });
-        return;
-      }
-      const file = await restored.getFile();
-      await openOmeImportRef.current({
-        role: "intensity",
-        append: false,
-        source: { kind: "local", path: file.name, handles: [restored] },
-      });
-      setImportRevision((r) => r + 1);
-    },
     [applyHydratedLoaders, withImageLoading],
   );
 
@@ -1553,11 +1526,6 @@ const Content = () => {
     });
   }, []);
 
-  const onAllow = useImageFileHandle(
-    activeStoryId ? `story:${activeStoryId}:img-1` : undefined,
-    onRestoredOmeHandle,
-  );
-
   /** After an import: save the story now and close the import dialog. */
   const saveImportedStory = async () => {
     const storyId = useDocumentStore.getState().activeStoryId;
@@ -1625,7 +1593,7 @@ const Content = () => {
   };
 
   const uploadProps = {
-    onAllow,
+    onAllow: toFile,
     importRevision,
     onImportOme: importOme,
     onImportDicomWeb: importDicomWeb,
