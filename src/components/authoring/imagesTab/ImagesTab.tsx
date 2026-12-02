@@ -1,12 +1,17 @@
-import { type Active, DragOverlay, useDndContext } from "@dnd-kit/core";
+import {
+  type Active,
+  DragOverlay,
+  type Over,
+  useDndContext,
+} from "@dnd-kit/core";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
-import { ChannelEditor } from "@/components/shared/channel/ChannelEditorPopover";
+import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
-import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { cx } from "@/components/shared/cx";
 import { DragDrop } from "@/components/shared/DragDrop";
+import PlusIcon from "@/components/shared/icons/plus.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
@@ -15,7 +20,6 @@ import {
 import type { UploadSlots } from "@/components/shared/Upload";
 import {
   type ChannelState,
-  canShowChannel,
   channelActions,
   displayHex,
   editorChip,
@@ -32,17 +36,17 @@ import { groupsUsing, imageUnits, type Unit } from "@/lib/imaging/channelUnits";
 import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
 import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
 import {
-  ChannelChip,
-  type ChannelChipMark,
+  type ChannelChipProps,
   type ChannelChipTone,
   type ChipDrag,
   ChipFace,
+  DraggableChip,
+  toggleChip,
 } from "./ChannelChip";
-import { ChannelSearch } from "./ChannelSearch";
+import { ChannelMenu } from "./ChannelMenu";
 import { ClampedChips } from "./ClampedChips";
-import { Groups } from "./Groups";
+import { type DropTarget, Groups } from "./Groups";
 import { ImageEye } from "./ImageEye";
-import { ChannelMenu } from "./MoreMenu";
 import styles from "./Split.module.css";
 
 /** What the tab hands each of its sections. */
@@ -68,7 +72,7 @@ function SectionHead(props: {
       <h2 className={styles.sectionLabel}>
         <button
           type="button"
-          className={cx(minervaTheme.focusRing, styles.bare, styles.fold)}
+          className={cx(minervaTheme.focusRing, minervaTheme.bare, styles.fold)}
           aria-expanded={!props.folded}
           onClick={props.onToggle}
         >
@@ -105,16 +109,15 @@ export function ImagesTab(props: {
   // The group whose name is being edited (a new one starts so).
   const [renaming, setRenaming] = useState<string | null>(null);
   const [imagesFolded, setImagesFolded] = useState(false);
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   // Each image's channel search.
   const [queries, setQueries] = useState<ReadonlyMap<string, string>>(
     new Map(),
   );
   const setQuery = (imageId: string, q: string) =>
     setQueries((m) => new Map(m).set(imageId, q));
-  const nav = useAuthorChannelNav();
+  const channelEditing = useAuthorChannelNav();
   const onWarm = (id: string) =>
-    void nav?.ensureChannelHistograms?.([id]).catch(() => undefined);
+    void channelEditing?.ensureChannelHistograms?.([id]).catch(() => undefined);
   // The group the image tiles add to, while its "+" is on.
   const [adding, setAdding] = useState<string | null>(null);
   const addingGroup = adding
@@ -167,7 +170,7 @@ export function ImagesTab(props: {
               setRenaming(channelActions.createGroupFromView());
             }}
           >
-            <PlusIcon />
+            <PlusIcon aria-hidden />
           </PanelIconButton>
         </SectionHead>
         {groupsFolded ? null : (
@@ -192,7 +195,7 @@ export function ImagesTab(props: {
               aria-haspopup="dialog"
               onClick={(e) => addImage(e.currentTarget)}
             >
-              <PlusIcon />
+              <PlusIcon aria-hidden />
             </PanelIconButton>
           </SectionHead>
           {addingGroup ? (
@@ -207,20 +210,26 @@ export function ImagesTab(props: {
           ) : null}
         </>
       ) : null,
+    // Its channel search (Escape clears it, or with it empty ends adding),
+    // then its eye.
     renderImageHeaderExtra: (image) => (
       <>
         {unitsOf(image).length > 1 ? (
-          <span className={styles.imageSearchCell}>
-            <ChannelSearch
-              inputRef={
-                image.id === state.images[0]?.id ? firstSearch : undefined
-              }
-              label={`Search ${label(image)} channels`}
-              value={queries.get(image.id) ?? ""}
-              onChange={(v) => setQuery(image.id, v)}
-              onEscapeEmpty={() => setAdding(null)}
-            />
-          </span>
+          <input
+            ref={image.id === state.images[0]?.id ? firstSearch : undefined}
+            type="search"
+            className={cx(minervaTheme.input, styles.imageSearch)}
+            placeholder="Search channels"
+            aria-label={`Search ${label(image)} channels`}
+            value={queries.get(image.id) ?? ""}
+            onChange={(e) => setQuery(image.id, e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Escape") return;
+              e.preventDefault();
+              if (e.currentTarget.value) setQuery(image.id, "");
+              else setAdding(null);
+            }}
+          />
         ) : null}
         <span className={styles.imageEyeCell}>
           {addingGroup ? null : (
@@ -238,13 +247,6 @@ export function ImagesTab(props: {
         {...shared}
         addTo={addingGroup}
         units={unitsOf(image)}
-        open={open.has(image.id)}
-        onOpen={() => setOpen(new Set([...open, image.id]))}
-        onClose={() => {
-          const next = new Set(open);
-          next.delete(image.id);
-          setOpen(next);
-        }}
         query={queries.get(image.id) ?? ""}
       />
     ),
@@ -258,15 +260,23 @@ export function ImagesTab(props: {
 }
 
 /**
- * A chip dropped on another group is added there; one from a group dropped
- * on none leaves it (fading, in its group and under the cursor, meanwhile).
+ * Only the open group's chips drag, and only it takes drops. Its line's chip
+ * dropped on another of its lines (same image) moves there; dropped outside
+ * every group it leaves (fading, in its line and under the cursor,
+ * meanwhile). An image's chip dropped on the open group joins it: before the
+ * line it's dropped on, else last. A closed group takes nothing.
  */
-function dropChip(dragged: Active, groupId: string | null) {
-  const { sourceId, fromGroupId } = dragged.data.current as ChipDrag;
-  if (groupId === null) {
-    if (fromGroupId) channelActions.removeFromGroup(fromGroupId, sourceId);
-  } else if (groupId !== fromGroupId) {
-    channelActions.addToGroup(groupId, sourceId);
+function dropChip(dragged: Active, over: Over | null) {
+  const chip = dragged.data.current as ChipDrag;
+  const target = over?.data.current as DropTarget | undefined;
+  if (!chip.fromGroupId) {
+    if (target?.open) {
+      channelActions.addToGroup(target.groupId, chip.sourceId, target.lineOf);
+    }
+  } else if (!over) {
+    channelActions.removeFromGroup(chip.fromGroupId, chip.sourceId);
+  } else if (target?.lineOf && target.imageId === chip.imageId) {
+    channelActions.moveInGroup(chip.fromGroupId, chip.sourceId, target.lineOf);
   }
 }
 
@@ -281,8 +291,10 @@ function DraggedChip() {
     <DragOverlay dropAnimation={null}>
       {chip ? (
         <div
-          className={styles.draggedChip}
-          data-leaving={chip.fromGroupId && !over ? "" : undefined}
+          className={cx(
+            styles.draggedChip,
+            chip.fromGroupId && !over && styles.leaving,
+          )}
         >
           <ChipFace name={chip.name} hex={chip.hex} tone={chip.tone} />
         </div>
@@ -292,17 +304,11 @@ function DraggedChip() {
   );
 }
 
-/** How one tile draws (`imageLooks`, or `addLooks` while adding). */
-type Look = Unit & {
-  hex: string;
-  tone: ChannelChipTone;
-  /** Dashed: in no group. */
-  unused: boolean;
-  pressed: boolean;
-  label: string;
-  blocked: boolean;
-  mark?: ChannelChipMark;
-};
+/**
+ * One tile (`imageLooks`, or `addLooks` while adding): its channel, its
+ * chip, and dashed when in no group.
+ */
+type Tile = { unit: Unit; chip: ChannelChipProps; unused: boolean };
 
 /**
  * How an image's channels look. A channel shows its color only while it is
@@ -311,11 +317,15 @@ type Look = Unit & {
  * selected group is outlined in its color; others are plain (dashed when in
  * no group, while a group is selected). A click hides it however it is
  * shown, or shows it: through the selected group if a member, else in its
- * own style (a line under the image; see `channelActions.toggleFromImage`).
- * A click never adds a channel to a group: drag it onto the group's line, or
- * use the dashed "+" chip at the end of an open group.
+ * own style (a line under the image; see `channelActions.toggleFromImage`),
+ * then `onShown`. A click never adds a channel to a group: drag it onto the
+ * group's line, or use the dashed "+" chip at the end of an open group.
  */
-function imageLooks(state: ChannelState, units: Unit[]): Look[] {
+function imageLooks(
+  state: ChannelState,
+  units: Unit[],
+  onShown: (sourceId: string) => void,
+): Tile[] {
   const target = state.activeGroup;
   return units.map((u) => {
     const row = rowInGroup(target, u.id);
@@ -342,14 +352,20 @@ function imageLooks(state: ChannelState, units: Unit[]): Look[] {
             ? "faded"
             : "on";
     return {
-      ...u,
-      // Off, a member of the selected group keeps its row's color (outlined).
-      hex: on ? hex : row && !u.rgb ? displayHex(state, u.id, row) : "",
-      tone,
+      unit: u,
       unused: Boolean(target) && !row && inNoGroup,
-      pressed: on,
-      label: `${on ? "Hide" : "Show"} ${u.name}`,
-      blocked: !on && !canShowChannel(state, u.id),
+      chip: {
+        // Off, a member of the selected group keeps its row's color (outlined).
+        hex: on ? hex : row && !u.rgb ? displayHex(state, u.id, row) : "",
+        tone,
+        ...toggleChip(
+          state,
+          u,
+          on,
+          () => channelActions.toggleFromImage(u.id),
+          onShown,
+        ),
+      },
     };
   });
 }
@@ -363,44 +379,31 @@ function addLooks(
   state: ChannelState,
   units: Unit[],
   group: ChannelGroup,
-): Look[] {
+): Tile[] {
   return units.map((u) => {
     const row = rowInGroup(group, u.id);
-    const inNoGroup = groupsUsing(state, u).length === 0;
     const hex = !row
       ? ""
       : u.rgb
         ? RGB_UNIT_CHIP_HEX
         : displayHex(state, u.id, row);
-    const tone: ChannelChipTone = !row ? "neutral" : hex ? "on" : "unassigned";
     return {
-      ...u,
-      hex,
-      tone,
-      unused: inNoGroup,
-      pressed: Boolean(row),
-      label: row
-        ? `${u.name} · in ${group.name}`
-        : `Add ${u.name} to ${group.name}`,
-      blocked: false,
-      mark: row ? "added" : "addable",
+      unit: u,
+      unused: groupsUsing(state, u).length === 0,
+      chip: {
+        name: u.name,
+        hex,
+        tone: !row ? "neutral" : hex ? "on" : "unassigned",
+        pressed: Boolean(row),
+        ariaLabel: row
+          ? `${u.name} · in ${group.name}`
+          : `Add ${u.name} to ${group.name}`,
+        blocked: false,
+        mark: row ? "added" : "addable",
+        onClick: () => channelActions.addToGroup(group.id, u.id),
+      },
     };
   });
-}
-
-/** True when the click showed the channel in its own style (a line below). */
-function clickUnit(
-  { onWarm }: Shared,
-  u: Look,
-  addTo: ChannelGroup | undefined,
-): boolean {
-  if (addTo) {
-    channelActions.addToGroup(addTo.id, u.id);
-    return false;
-  }
-  const shown = channelActions.toggleFromImage(u.id);
-  if (shown && !u.rgb) onWarm(u.id);
-  return shown;
 }
 
 /**
@@ -415,9 +418,6 @@ function clickUnit(
 function ImageChips(
   props: Shared & {
     units: Unit[];
-    open: boolean;
-    onOpen: () => void;
-    onClose: () => void;
     /** Only channels whose names match; all of them show. */
     query: string;
     /** A group whose add list these tiles are (see `addLooks`). */
@@ -426,80 +426,74 @@ function ImageChips(
 ) {
   const { state, addTo } = props;
   const inline = props.units.length === 1;
+  // Its tiles wrapped to show them all ("+N").
+  const [open, setOpen] = useState(false);
+  // The channel a click just turned on: its new line scrolls into view.
+  const [shownNow, setShownNow] = useState<string | null>(null);
+  const onShown = (sourceId: string) => {
+    props.onWarm(sourceId);
+    setShownNow(sourceId);
+  };
   const q = props.query.trim();
   const matching = props.units.filter((u) =>
     channelNameMatchesQuery(u.name, q),
   );
-  const looks = addTo
+  const tiles = addTo
     ? addLooks(state, matching, addTo)
-    : imageLooks(state, matching);
+    : imageLooks(state, matching, onShown);
   const own = imageLooks(
     state,
     props.units.filter((u) => !u.rgb && isDrawnOwnStyle(state, u.id)),
+    onShown,
   );
-  // The channel a click just turned on: its new line scrolls into view.
-  const [shownNow, setShownNow] = useState<string | null>(null);
   const linesRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!shownNow) return;
-    const i = own.findIndex((u) => u.id === shownNow);
+    const i = own.findIndex((t) => t.unit.id === shownNow);
     if (i >= 0) {
       linesRef.current?.children[i]?.scrollIntoView({ block: "nearest" });
     }
     setShownNow(null);
   });
-  const chip = (u: Look, className?: string) => (
-    <ChannelChip
-      key={u.key}
-      id={u.id}
+  const chip = (t: Tile, className?: string) => (
+    <DraggableChip
+      key={t.unit.key}
+      sourceId={t.unit.id}
+      draggable={Boolean(state.activeGroup)}
       className={className}
-      name={u.name}
-      hex={u.hex}
-      tone={u.tone}
-      pressed={u.pressed}
-      ariaLabel={u.label}
-      blocked={u.blocked}
-      mark={u.mark}
-      onClick={() => {
-        if (clickUnit(props, u, addTo)) setShownNow(u.id);
-      }}
-      onRename={
-        u.rgb || addTo
-          ? undefined
-          : (name) => channelActions.renameChannel(u.id, name)
-      }
+      {...t.chip}
     />
   );
   return (
     <>
       <ClampedChips
         rows={inline ? 1 : 2}
-        open={props.open || Boolean(q) || Boolean(addTo)}
-        onOpen={props.onOpen}
-        onClose={q || addTo ? undefined : props.onClose}
-        sig={looks.map((u) => u.key).join()}
+        open={open || Boolean(q) || Boolean(addTo)}
+        onOpen={() => setOpen(true)}
+        onClose={q || addTo ? undefined : () => setOpen(false)}
+        sig={tiles.map((t) => t.unit.key).join()}
         className={cx(
           styles.imageBody,
           inline ? styles.imageBodyInline : styles.tiles,
         )}
       >
-        {q && looks.length === 0 ? (
+        {q && tiles.length === 0 ? (
           <div data-aux="" className={styles.noMatch}>
             No matches.
           </div>
         ) : null}
-        {looks.map((u) => chip(u, cx(u.unused && styles.unused)))}
+        {tiles.map((t) => chip(t, cx(t.unused && styles.unused)))}
       </ClampedChips>
       {own.length > 0 ? (
         <div ref={linesRef} className={cx(styles.chLines, styles.imageLines)}>
-          {own.map((u) => {
-            const editing = editorChip(state, u.id);
+          {own.map((t) => {
+            const editing = editorChip(state, t.unit.id);
             return editing ? (
               <ChannelEditor
-                key={`${u.key}:${editing.key}`}
+                key={`${t.unit.key}:${editing.key}`}
                 chip={editing}
-                className={styles.chLine}
-                label={chip(u)}
+                root={{ className: cx(styles.chLine, minervaTheme.quietRow) }}
+                label={chip(t)}
                 actions={<ChannelMenu chip={editing} state={state} />}
               />
             ) : null;

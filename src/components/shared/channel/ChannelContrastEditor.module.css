@@ -1,12 +1,10 @@
+/* On one line: quiet limits (until hovered or focused) either side of a plot
+   no taller than a chip (22px), its handles and axis break on its baseline. */
 .wrap {
-  --range-input-width: 3.25rem;
   display: grid;
-  grid-template-columns:
-    var(--range-input-width)
-    minmax(0, 1fr)
-    var(--range-input-width);
+  grid-template-columns: 3.5em minmax(0, 1fr) 3.5em;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   width: 100%;
 }
 
@@ -23,8 +21,8 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: 28px;
-  padding-top: 5px;
+  height: 22px;
+  padding-top: 2px;
 }
 
 .histogramPlotTrimmed {
@@ -39,7 +37,6 @@
   align-items: center;
   justify-content: center;
   background: transparent;
-  border-radius: 0;
   z-index: 3;
   pointer-events: none;
 }
@@ -56,7 +53,7 @@
 .histogramSvg {
   background: transparent;
   width: 100%;
-  height: 18px;
+  height: 15px;
   display: block;
   overflow: visible;
 }
@@ -75,7 +72,7 @@
   appearance: none;
   line-height: 0;
   background: transparent;
-  color: #fff;
+  color: var(--minerva-ink);
   cursor: pointer;
 }
 
@@ -185,53 +182,21 @@
   background: transparent;
 }
 
+/* On minervaTheme.input. */
 .limitInput {
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
-  padding: 2px 3px;
-  font-size: 13px;
+  padding: 1px 2px;
+  border-color: transparent;
+  color: var(--minerva-quiet);
+  font-size: 12px;
   line-height: 1.2;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-/* look "inline" (Images tab): limits read as quiet numbers until hovered or
- * focused; the plot is taller. */
-.wrapInline {
-  --range-input-width: 3.5em;
-  gap: 4px;
-}
-
-.wrapInline .limitInput {
-  padding: 1px 2px;
-  border-color: transparent;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-}
-
-.wrapInline .limitInput:hover,
-.wrapInline .limitInput:focus {
+.limitInput:hover,
+.limitInput:focus {
   border-color: var(--minerva-edge);
   color: var(--minerva-ink);
-}
-
-.wrapInline .histogramPlot {
-  height: 34px;
-}
-
-.wrapInline .histogramSvg {
-  height: 24px;
-}
-
-/* look "compact": the plot fits a chip's height (22px), handles and the
-   axis break kept on its baseline. */
-.wrapCompact .histogramPlot {
-  height: 22px;
-  padding-top: 2px;
-}
-
-.wrapCompact .histogramSvg {
-  height: 15px;
 }

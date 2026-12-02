@@ -224,8 +224,8 @@ const ItemList = <T = React.Component>({
         <div className={panel.emptyMessage}>{emptyMessage}</div>
       ) : (
         <DragDrop
-          onDrop={(dragged, overId) => {
-            if (overId !== null) onItemDrop?.(String(dragged.id), overId);
+          onDrop={(dragged, over) => {
+            if (over) onItemDrop?.(String(dragged.id), String(over.id));
           }}
         >
           <ul className={cx(styles.list, panel.thinScrollbar)}>

@@ -26,35 +26,26 @@
   min-width: 0;
 }
 
-.more,
-.less {
-  position: absolute;
-  height: 22px;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  cursor: pointer;
-}
-
-.more:hover,
-.less:hover {
-  color: var(--minerva-ink);
-}
-
+/* "+N" (on minervaTheme.bare, as "show fewer"): over the row's end, where
+   the chips it stands for are hidden. No side padding, so its room
+   (ClampedChips' `reserve`) is just its text; the ::after keeps the click
+   target wider. */
 .more {
-  padding: 0 4px;
-  font: inherit;
+  position: absolute;
   font-size: 12px;
   line-height: 22px;
 }
 
-/* Closes an opened line (when `onClose` is given). */
+.more::after {
+  position: absolute;
+  inset: 0 -4px 0 -6px;
+  content: "";
+}
+
+/* Closes an opened line (when `onClose` is given): after the last chip, on
+   the bottom row. */
 .less {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  padding: 0;
+  width: 14px;
 }
 
 .less svg {

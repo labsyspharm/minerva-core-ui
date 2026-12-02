@@ -1,21 +1,3 @@
-.bare {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font: inherit;
-  cursor: pointer;
-}
-
-.bare:hover:not(:disabled) {
-  color: var(--minerva-ink);
-}
-
 /* Section headers: chevron and label fold the section; actions at the end. */
 .head {
   display: flex;
@@ -40,18 +22,15 @@
 
 .fold {
   gap: 6px;
-  letter-spacing: inherit;
-  text-transform: inherit;
 }
 
-.fold svg {
+/* A section's chevron, and a group's (in its name). */
+:is(.fold, .name) svg {
   width: 10px;
   height: 10px;
 }
 
 .count {
-  color: var(--minerva-quiet);
-  font-size: 12px;
   font-weight: 400;
 }
 
@@ -71,10 +50,13 @@
 .list {
   display: grid;
   flex: 0 1 auto;
-  /* 36px indent + 6px gap, as image lines (Upload.module.css). */
-  grid-template-columns: 36px fit-content(130px) minmax(0, 1fr) auto;
+  /* Names start at 42px (a 36px indent + 6px gap), as image lines
+     (Upload.module.css). Names up to 116px, and the other gaps each cell's
+     own, kept tight so a chip line fits four chips and its "+N" beside the
+     trash and eye. */
+  grid-template-columns: 42px fit-content(116px) minmax(0, 1fr) auto;
   align-content: start;
-  column-gap: 6px;
+  column-gap: 0;
   min-height: 0;
   margin: 2px calc(-1 * var(--minerva-inset)) -8px;
   padding: 0;
@@ -100,15 +82,11 @@
   box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
-.group.over {
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  box-shadow: inset 0 0 0 1px var(--minerva-blue);
-}
-
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
 .addingBar {
   position: sticky;
-  top: 24px;
+  /* The header's height: its 24px line and 8px top padding. */
+  top: 32px;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -146,84 +124,70 @@
   opacity: 0.35;
 }
 
-/*
- * The line's first column indents it under the section title; the expand /
- * collapse chevron sits at its end, under the title's text.
- */
-.disclose {
-  justify-self: end;
-  width: 12px;
-}
-
-.disclose svg {
-  width: 10px;
-  height: 10px;
-}
-
-/* A group's name (ScrollName: "…" at rest, its pencil and slide on hover). */
+/* A group's name (TruncatedName: "…" at rest, whole with its pencil on
+   hover), after the line's first column, which indents it. */
 .nameBox {
+  grid-column: 2;
   height: 22px;
+  font-size: 13px;
 }
 
+/* Its button, which expands or collapses the group. */
 .name {
+  position: relative;
   display: block;
   flex: 0 1 auto;
   min-width: 0;
-  overflow: hidden;
   color: var(--minerva-ink);
-  font-size: 13px;
   text-align: left;
-  white-space: nowrap;
+}
+
+/* Its chevron: out in the indent, under the section title's text (as a
+   channel line's "⋮⋮" grip). */
+.name svg {
+  position: absolute;
+  top: 6px;
+  right: calc(100% + 7px);
 }
 
 .active .name {
   font-weight: 600;
 }
 
-.rename {
-  min-width: 0;
-  height: 22px;
-  margin-left: -7px;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
+/* A closed group's chips: 4px after the name, 2px apart. */
+.group .line {
+  column-gap: 2px;
+  margin-left: 4px;
 }
 
+/* No gap before the eye: its button's own padding spaces it. */
 .acts {
   display: flex;
   /* Its own column, even when an open group leaves the chip line empty. */
   grid-column: 4;
   align-items: center;
   height: 22px;
-  padding-right: 6px;
+  padding-right: 2px;
 }
 
-/* A group's trash: only while its own line (not its channels') is hovered
-   or focused. */
-.group:not(:hover, :focus-within) .groupTrash,
-.group:has(.chLines:hover) .groupTrash,
-.group:has(.chLines:focus-within) .groupTrash {
-  opacity: 0;
+/* The open group's "⋯": in its chip line's place, before the trash. */
+.groupActs {
+  display: flex;
+  grid-column: 3;
+  justify-self: end;
+  align-items: center;
+  height: 22px;
 }
 
-/* Its "⋯": always for the open group, else on hover or focus (or while its
-   menu, portaled out of the line, is open). */
-.group:not(.active, :hover, :focus-within)
-.groupMore:not(:has([aria-expanded="true"])) {
-  opacity: 0;
-}
-
-.moreWrap {
-  display: inline-flex;
-}
-
-.moreMenu {
-  min-width: 10rem;
+/*
+ * A group line's buttons (trash and eye, and the open one's "⋯"; on
+ * minervaTheme.quietRow, as each channel line's) also ink with the pointer
+ * or keyboard anywhere on the group line, but not on its channel lines,
+ * which have their own.
+ */
+.group:hover:not(:has(.chLines:hover)) :is(.acts, .groupActs),
+.group:has(> :not(.chLines) :focus-visible) :is(.acts, .groupActs) {
+  --control-ink: var(--minerva-ink);
 }
 
 /*
@@ -236,12 +200,13 @@
   grid-template-columns: max-content minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 2px 8px;
-  /* Right edge as the group line's actions (.acts), so the ends line up. */
-  padding: 0 6px 4px 0;
+  /* Right edge as the group line's (.acts), so each line's "⋯", trash and
+     eye sit under the open group's. */
+  padding: 0 2px 4px 0;
 }
 
-/* Each line spans the grid above and passes its columns on (subgrid; see
-   ChannelRow's compact look). */
+/* Each line spans the grid above and passes its columns on to its
+   ChannelEditor (subgrid). */
 .chLine {
   display: grid;
   grid-column: 1 / -1;
@@ -249,57 +214,28 @@
   align-items: center;
 }
 
-/* A line with no histogram (H&E): just its chip. */
-.chLabel {
-  grid-column: 1;
+/* A line's chip, its "⋮⋮" grip out in the indent (under the group's
+   chevron), so the chips still line up with the group's name. */
+.lineLabel {
+  position: relative;
 }
 
-/* A line's end: its "⋯" slot (kept when empty), then trash. */
+.lineHandle {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 6px);
+}
+
+/* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
 .lineActs {
   display: flex;
   align-items: center;
-}
-
-.chLine > .lineActs {
-  grid-column: -2;
-  justify-self: end;
-}
-
-/* A channel line's trash and "⋯": only on hover or focus (or while its
-   menu, portaled out of the line, is open), so lines show no buttons at rest. */
-.chLine:not(:hover, :focus-within, :has([aria-expanded="true"])) .lineActs {
-  opacity: 0;
 }
 
 .moreSlot {
   display: flex;
   justify-content: center;
   width: 24px;
-}
-
-/* A chip that renames: its pencil shows on hover or focus (ChannelChip's
-   `trailing`) and its rename box overlays it. */
-.renameHost {
-  position: relative;
-}
-
-/* The rename box, over the chip and on along its line (width set inline). */
-.chipRename {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  box-sizing: border-box;
-  width: 12rem;
-  height: 22px;
-  padding: 0 4px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
 }
 
 /* An image's channels drawn in their own style, under its tiles. */
@@ -321,13 +257,8 @@
   margin-top: 4px;
 }
 
-/* Chips drag onto groups (ChannelChip; drops in ImagesTab). */
-.draggable {
-  cursor: grab;
-}
-
-/* In no group. */
-.imageBody > .unused > div {
+/* In no group (its cell and its name's hover box, in its TruncatedName). */
+.imageBody > .unused > span > :is(div, span) {
   border-style: dashed;
 }
 
@@ -340,7 +271,7 @@
   background: var(--minerva-edge);
 }
 
-/* The dashed "+" chip ending an open group's lines (on .bare). */
+/* The dashed "+" chip ending an open group's lines (on minervaTheme.bare). */
 .addChip {
   grid-column: 1;
   box-sizing: border-box;
@@ -357,18 +288,22 @@
 .imagesHead {
   position: sticky;
   top: 0;
-  /* Above rows scrolled under it (their actions stack). */
+  /* Above rows scrolled under it. */
   z-index: 3;
   height: auto;
   padding: 8px var(--minerva-inset) 0;
   background: var(--minerva-paper);
 }
 
-/* An image line's eye: after the search, before the hover actions. */
+/* An image line's eye: last, right after its trash (over the grid's gap),
+   as on a group line. */
 .imageEyeCell {
   display: flex;
   grid-row: 1;
-  grid-column: 4;
+  grid-column: 5;
+  align-items: center;
+  height: 22px;
+  margin-left: -6px;
 }
 
 /* An image line's chips: under the name, to the line's end. */
@@ -394,12 +329,15 @@
   line-height: 22px;
 }
 
-/* An image's channel search, beside its name. */
-.imageSearchCell {
-  display: flex;
+/* An image's channel search (on minervaTheme.input), beside its name. */
+.imageSearch {
   grid-row: 1;
   grid-column: 3;
+  width: 100%;
   min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
 }
 
 /* A one-channel image's chip: on its name line, in the search's cell. */
@@ -467,13 +405,39 @@
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
 .draggedChip {
+  /* Only the chip's width, though a line's drag box is the whole line. */
+  width: max-content;
   /* The panel's ground under it, so an outlined chip reads over the image. */
   background: var(--minerva-paper);
   cursor: grabbing;
+  /* Tilted a little: picked up, not in place. */
+  transform: rotate(-3deg);
 }
 
-/* A group's chip dragged out: a drop here would remove it from the group. */
-.groups [data-leaving],
-.draggedChip[data-leaving] {
+/*
+ * A line dragged out of its group, where a drop would remove it: the chip
+ * under the cursor fades, and a blank row holds the line's place.
+ */
+.draggedChip.leaving {
   opacity: 0.45;
+}
+
+.chLine.leaving {
+  opacity: 1;
+  outline: 1px dashed var(--minerva-danger);
+  outline-offset: -1px;
+  background: var(--minerva-danger-wash);
+}
+
+.chLine.leaving > * {
+  visibility: hidden;
+}
+
+/* In the open group, where a chip that adds would land. */
+.dropGap {
+  grid-column: 1 / -1;
+  height: 22px;
+  box-sizing: border-box;
+  border: 1px dashed var(--minerva-blue);
+  background: color-mix(in srgb, var(--minerva-blue) 12%, transparent);
 }

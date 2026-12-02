@@ -1,4 +1,4 @@
-import type { Active } from "@dnd-kit/core";
+import type { Active, Over } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
@@ -597,10 +597,10 @@ const WaypointsList = (props: WaypointsListProps) => {
     });
   };
 
-  const handleReorder = (dragged: Active, overId: string | null) => {
-    if (overId === null) return;
+  const handleReorder = (dragged: Active, over: Over | null) => {
+    if (!over) return;
     const indexOf = (id: unknown) => waypoints.findIndex((s) => s.id === id);
-    reorderStories(indexOf(dragged.id), indexOf(overId));
+    reorderStories(indexOf(dragged.id), indexOf(over.id));
   };
 
   const listHeader = (

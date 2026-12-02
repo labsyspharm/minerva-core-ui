@@ -1,25 +1,24 @@
-import { useDraggable } from "@dnd-kit/core";
+import { type DraggableSyntheticListeners, useDraggable } from "@dnd-kit/core";
 import {
+  type ComponentProps,
   type CSSProperties,
-  useEffect,
+  type ReactNode,
   useId,
-  useLayoutEffect,
-  useRef,
-  useState,
 } from "react";
 import { CursorHint } from "@/components/shared/channel/ChannelVisibilitySwatch";
-import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { cx } from "@/components/shared/cx";
 import CheckIcon from "@/components/shared/icons/check.svg?react";
+import PlusIcon from "@/components/shared/icons/plus.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import {
-  RenamePencil,
-  revealName,
-  scrollNameStyles as scroll,
-} from "@/components/shared/ScrollName";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import { VIEWER_INTENSITY_LIMIT_HINT } from "@/lib/imaging/channelKind";
+import {
+  type ChannelState,
+  canShowChannel,
+  channelActions,
+} from "@/lib/imaging/channelState";
+import type { Unit } from "@/lib/imaging/channelUnits";
 import styles from "./ChannelChip.module.css";
-import split from "./Split.module.css";
 
 /**
  * - `on`: painted in the viewer, filled with its color.
@@ -54,26 +53,36 @@ function chipColorStyle(hex?: string): CSSProperties | undefined {
 
 export type ChannelChipMark = "added" | "addable";
 
-/** A dragged chip: its channel, the group it came from, and its face. */
+/**
+ * A dragged chip: its channel, the group (and image) it came from, and its
+ * face. From an image's tiles, no group.
+ */
 export type ChipDrag = {
   sourceId: string;
   fromGroupId?: string;
+  imageId?: string;
   name: string;
   hex: string;
   tone: ChannelChipTone;
 };
 
+/** What drags a chip: dnd-kit's listeners and node ref, set on its wrapper. */
+type ChipDragHandle = {
+  ref?: (el: HTMLElement | null) => void;
+  listeners?: DraggableSyntheticListeners;
+};
+
+export type ChannelChipProps = ComponentProps<typeof ChannelChip>;
+
 /**
- * One channel as a compact toggle, as group lines and image tiles draw it:
- * draggable onto any group (from `fromGroupId`, if in one; see `dropChip` in
- * ImagesTab). With `onRename`, a pencil takes its right edge on hover or
- * focus (the name scrolling to show its end) and, like F2, opens a rename
- * box laid over its line, wider than the chip.
+ * One channel as a compact toggle, as group lines and image tiles draw it.
+ * With `drag`, it drags (see `dropChip` in ImagesTab). Hover or focus shows
+ * its whole name over the line (TruncatedName; not with a `mark`, which it
+ * would cover), the chip itself only wider;
+ * with `onRenamed`, its pencil or F2 renames it in that box.
  */
 export function ChannelChip(props: {
-  /** The source channel. */
-  id: string;
-  fromGroupId?: string;
+  drag?: ChipDragHandle;
   className?: string;
   name: string;
   /** Hex without `#`; empty for none. */
@@ -90,148 +99,117 @@ export function ChannelChip(props: {
   mark?: ChannelChipMark;
   onClick: () => void;
   /** The new name, from a rename in place. */
-  onRename?: (name: string) => void;
+  onRenamed?: (name: string) => void;
 }) {
   const { hex, tone, blocked, mark } = props;
   const added = mark === "added";
-  const rename = props.onRename;
-  const [renaming, setRenaming] = useState(false);
-  const pencil = Boolean(rename) && !renaming;
-  const data: ChipDrag = {
-    sourceId: props.id,
-    fromGroupId: props.fromGroupId,
-    name: props.name,
-    hex,
-    tone,
-  };
-  const drag = useDraggable({ id: useId(), data, disabled: renaming });
-  // From a group and over none: a drop would take it out (it fades).
-  const leaving = drag.isDragging && Boolean(props.fromGroupId) && !drag.over;
-  const textRef = useRef<HTMLSpanElement>(null);
-  const reveal = (e: { currentTarget: HTMLDivElement }) =>
-    revealName(e.currentTarget, textRef.current);
-  // Enter or Escape gives focus back to the chip; a click elsewhere keeps it there.
-  const refocus = useRef(false);
-  useEffect(() => {
-    if (renaming || !refocus.current) return;
-    refocus.current = false;
-    drag.node.current
-      ?.querySelector<HTMLButtonElement>("button[aria-pressed]")
-      ?.focus();
-  }, [renaming, drag.node]);
-  // The box: up to 12rem from the chip's left, kept inside its line.
-  const [box, setBox] = useState<CSSProperties | null>(null);
-  useLayoutEffect(() => {
-    const el = drag.node.current;
-    if (!renaming || !el) return setBox(null);
-    const scope = el.closest(
-      `.${split.chLines}, .${split.line}, .${split.imageBody}`,
-    );
-    const chip = el.getBoundingClientRect();
-    const line = scope?.getBoundingClientRect() ?? chip;
-    const width = Math.max(chip.width, Math.min(192, line.width));
-    setBox({ width, left: Math.min(0, line.right - chip.left - width) });
-  }, [renaming, drag.node]);
-
+  const cell = (text: ReactNode, id?: string) => (
+    <div className={cx(styles.cell, mark && styles.marked)}>
+      <CursorHint
+        enabled={blocked}
+        label={VIEWER_INTENSITY_LIMIT_HINT}
+        className={styles.hint}
+      >
+        <button
+          type="button"
+          id={id}
+          className={cx(minervaTheme.focusRing, styles.button)}
+          aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
+          aria-pressed={props.pressed}
+          aria-disabled={blocked || added || undefined}
+          onClick={() => {
+            if (blocked || added) return;
+            props.onClick();
+          }}
+        >
+          {text}
+          {mark ? (
+            <span className={styles.mark} aria-hidden="true">
+              {added ? <CheckIcon /> : <PlusIcon />}
+            </span>
+          ) : null}
+        </button>
+      </CursorHint>
+    </div>
+  );
   return (
     <div
-      ref={drag.setNodeRef}
-      {...drag.listeners}
-      data-leaving={leaving ? "" : undefined}
+      ref={props.drag?.ref}
+      {...props.drag?.listeners}
       className={cx(
         props.className,
-        !renaming && split.draggable,
-        rename && split.renameHost,
+        styles.chip,
+        styles[tone],
+        props.drag && styles.draggable,
       )}
+      style={chipColorStyle(hex)}
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: hover only measures the name for scrolling; the button is the control. */}
-      <div
-        className={cx(
-          styles.cell,
-          styles[tone],
-          pencil && cx(styles.scrolls, scroll.host),
-          mark && styles.marked,
-        )}
-        style={chipColorStyle(hex)}
-        onPointerEnter={pencil ? reveal : undefined}
-        onFocus={pencil ? reveal : undefined}
-      >
-        <CursorHint
-          enabled={blocked}
-          label={VIEWER_INTENSITY_LIMIT_HINT}
-          className={styles.hint}
+      {mark ? (
+        cell(<span className={styles.markText}>{props.name}</span>)
+      ) : (
+        <TruncatedName
+          name={props.name}
+          onRenamed={props.onRenamed}
+          boxClassName={styles.peek}
         >
-          <button
-            type="button"
-            className={cx(minervaTheme.focusRing, styles.button)}
-            aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
-            aria-pressed={props.pressed}
-            aria-disabled={blocked || added || undefined}
-            onKeyDown={(e) => {
-              if (e.key === "F2" && rename && !renaming) {
-                e.preventDefault();
-                setRenaming(true);
-              }
-            }}
-            onClick={() => {
-              if (blocked || added) return;
-              props.onClick();
-            }}
-          >
-            {pencil ? (
-              <span ref={textRef} className={scroll.text}>
-                {props.name}
-              </span>
-            ) : mark ? (
-              <>
-                <span className={styles.markText}>{props.name}</span>
-                <span className={styles.mark} aria-hidden="true">
-                  {added ? <CheckIcon /> : <PlusIcon />}
-                </span>
-              </>
-            ) : (
-              props.name
-            )}
-          </button>
-        </CursorHint>
-        {pencil ? (
-          <span className={cx(scroll.trailing, styles.trailing)}>
-            <RenamePencil
-              name={props.name}
-              title="Rename (F2)"
-              onClick={() => setRenaming(true)}
-            />
-          </span>
-        ) : null}
-      </div>
-      {renaming && rename ? (
-        <input
-          // biome-ignore lint/a11y/noAutofocus: opened by the pencil or F2.
-          autoFocus
-          className={split.chipRename}
-          style={box ?? undefined}
-          defaultValue={props.name}
-          aria-label={`Rename ${props.name}`}
-          onFocus={(e) => e.currentTarget.select()}
-          onBlur={(e) => {
-            const next = e.currentTarget.value.trim();
-            setRenaming(false);
-            if (next && next !== props.name) rename(next);
-          }}
-          onKeyDown={(e) => {
-            e.stopPropagation();
-            if (e.key === "Escape") e.currentTarget.value = props.name;
-            if (e.key === "Enter" || e.key === "Escape") {
-              // Escape is ours, not the tab's (which would end adding); Enter
-              // would also press the chip it refocuses.
-              e.preventDefault();
-              refocus.current = true;
-              e.currentTarget.blur();
-            }
-          }}
-        />
-      ) : null}
+          {cell}
+        </TruncatedName>
+      )}
     </div>
+  );
+}
+
+/**
+ * A chip's toggle for channel `unit` (on now): `toggle` hides or shows it,
+ * true when that showed it (then `onShown`, but not for H&E, which also
+ * keeps its name).
+ */
+export function toggleChip(
+  state: ChannelState,
+  unit: Unit,
+  on: boolean,
+  toggle: () => boolean,
+  onShown: (sourceId: string) => void,
+) {
+  return {
+    name: unit.name,
+    pressed: on,
+    ariaLabel: `${on ? "Hide" : "Show"} ${unit.name}`,
+    blocked: !on && !canShowChannel(state, unit.id),
+    onClick: () => {
+      if (toggle() && !unit.rgb) onShown(unit.id);
+    },
+    onRenamed: unit.rgb
+      ? undefined
+      : (name: string) => channelActions.renameChannel(unit.id, name),
+  };
+}
+
+/**
+ * A chip that adds its channel to the open group, dragged there (see
+ * `dropChip` in ImagesTab): an image's tile or a closed group's chip. With
+ * no group open, it doesn't drag.
+ */
+export function DraggableChip(
+  props: ChannelChipProps & { sourceId: string; draggable: boolean },
+) {
+  const { sourceId, draggable, ...chip } = props;
+  const data: ChipDrag = {
+    sourceId,
+    name: chip.name,
+    hex: chip.hex,
+    tone: chip.tone,
+  };
+  const drag = useDraggable({ id: useId(), data, disabled: !draggable });
+  return (
+    <ChannelChip
+      {...chip}
+      drag={
+        draggable
+          ? { ref: drag.setNodeRef, listeners: drag.listeners }
+          : undefined
+      }
+    />
   );
 }
 
