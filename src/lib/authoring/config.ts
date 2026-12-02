@@ -65,7 +65,7 @@ export type ItemRegistryProps = {
   ChannelGroups: ChannelGroup[];
   /**
    * Waypoint rows for the exhibit author (`Name`/`Bounds`/…); mirror of
-   * Zustand `waypoints` via `waypointsToConfigWaypoints` / `waypointToConfigWaypoint`.
+   * Zustand `waypoints` via `waypointToConfigWaypoint`.
    */
   Stories: ConfigWaypoint[];
   /** Global shape registry → `story.json` root `shapes` / cached `jsonExport.shapes`. */

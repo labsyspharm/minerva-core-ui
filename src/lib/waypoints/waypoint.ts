@@ -198,31 +198,6 @@ const getWaypointBounds = (
   return null;
 };
 
-const normalizeWaypointToBounds = (
-  waypoint: ConfigWaypoint,
-  imageWidth: number,
-  imageHeight: number,
-  containerWidth: number,
-  containerHeight: number,
-): ConfigWaypoint => {
-  const bounds = getWaypointBounds(
-    waypoint,
-    imageWidth,
-    imageHeight,
-    containerWidth,
-    containerHeight,
-  );
-  if (!bounds) return waypoint;
-  const next: ConfigWaypoint = {
-    ...waypoint,
-    Bounds: bounds,
-  };
-  if (!isWaypointViewState(waypoint.ViewState)) {
-    next.ViewState = undefined;
-  }
-  return next;
-};
-
 const modulo = (i, n) => ((i % n) + n) % n;
 
 const getWaypoints = (list: Story[], s: number) => {
@@ -240,6 +215,5 @@ export {
   convertWaypointToViewState,
   getWaypointViewState,
   getWaypointBounds,
-  normalizeWaypointToBounds,
   isWaypointBounds,
 };

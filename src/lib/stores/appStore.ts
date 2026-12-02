@@ -565,7 +565,7 @@ function computeBrushPolygon(
  * channel visibility mirrors, `activeStoryIndex`, etc.
  *
  * The durable **exhibit story** (channels, waypoints, shape registry, image pixel size, cached `story.json`)
- * lives in {@link useDocumentStore}. Story **actions** on this store (`setStories`, …) update the document.
+ * lives in {@link useDocumentStore}. Story **actions** on this store (`addStory`, …) update the document.
  *
  * Durable story data validates as {@link DocumentData} (`validateDocumentData` / `DocumentDataSchema`).
  */
@@ -684,8 +684,6 @@ export interface AppStore {
   resetStoryViewerSession: () => void;
   finalizeRectangle: () => void;
 
-  /** Replace all rows from exhibit-shaped waypoints (converts to store rows). */
-  setStories: (configWaypoints: ConfigWaypoint[]) => void;
   setActiveStory: (index: number | null) => void;
   addStory: (configWaypoint: ConfigWaypoint) => void;
   updateStory: (index: number, updates: Partial<ConfigWaypoint>) => void;
@@ -1856,26 +1854,6 @@ export const useAppStore = create<AppStore>()(
               : group,
           ),
         }));
-      },
-
-      setStories: (configWaypoints: ConfigWaypoint[]) => {
-        const doc = useDocumentStore.getState();
-        const frame = referenceWorldFrameForActions(get);
-        const vp = authoringViewportForDoc(get);
-        const nextAuthoring = new Map<string, AuthoringWaypointExtra>();
-        const waypoints = configWaypoints.map((w) => {
-          const { waypoint, authoring } = configWaypointToWaypoint(
-            hydrateConfigWaypoint(w, doc.channelGroups),
-            frame.pixelWidth,
-            frame.pixelHeight,
-            vp.width,
-            vp.height,
-          );
-          nextAuthoring.set(waypoint.id, authoring);
-          return waypoint;
-        });
-        doc.setWaypoints(waypoints);
-        set({ activeStoryIndex: null, waypointAuthoring: nextAuthoring });
       },
 
       setActiveStory: (index: number | null) => {

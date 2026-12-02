@@ -90,7 +90,6 @@ import {
   warmupPsudoPalette,
 } from "@/lib/imaging/psudoPalette";
 import { useViewerLayers } from "@/lib/imaging/viewerLayers";
-import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
 import { bootstrapStoryPersistence } from "@/lib/persistence/bootstrap";
 import { getFileHandle, putFileHandle } from "@/lib/persistence/fileHandles";
 import {
@@ -108,7 +107,6 @@ import { useAppStore } from "@/lib/stores/appStore";
 import type { Image } from "@/lib/stores/documentSchema";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
 import {
-  documentShapes,
   documentSourceChannels,
   documentWaypoints,
   flattenImageChannelsInDocumentOrder,
@@ -123,7 +121,6 @@ import {
   setImageBasename,
   setImageContentRole,
   setImageSource,
-  waypointsToConfigWaypoints,
 } from "@/lib/stores/storeUtils";
 import {
   getStoryRootHandle,
@@ -142,11 +139,6 @@ import {
   type StoryExportMode,
 } from "@/lib/storyExport/storyBundle";
 import { ensureDefaultWaypoint } from "@/lib/waypoints/ensureDefaultWaypoint";
-import {
-  applyWaypointSeedAction,
-  planWaypointConfigSeedTick,
-  type WaypointSeedMirror,
-} from "@/lib/waypoints/seedWaypointConfig";
 import {
   rootRouteApi,
   StoryIdUrlSync,
@@ -466,13 +458,6 @@ const Content = () => {
     () => flattenImageChannelsInDocumentOrder(images),
     [images],
   );
-  /** Stories/Shapes seed + migration mirror only — channels live in documentStore. */
-  const [waypointMirror, setWaypointMirror] = useState<WaypointSeedMirror>(
-    () => ({
-      Shapes: [],
-      Stories: [],
-    }),
-  );
 
   // UI State (from Index)
   const [ioState, setIoState] = useState("IDLE");
@@ -616,14 +601,6 @@ const Content = () => {
     setActiveChannelGroup(channelGroups[0].id);
   }, [channelGroups, sourceChannels, setActiveChannelGroup]);
 
-  /** Stories/Shapes only — do not mirror channels into React config. */
-  const setItems = React.useCallback((patch: Partial<WaypointSeedMirror>) => {
-    setWaypointMirror((prev) => ({
-      ...prev,
-      ...patch,
-    }));
-  }, []);
-
   const publishChannelState = useCallback(
     (
       nextImages: Image[],
@@ -672,12 +649,6 @@ const Content = () => {
     setMissingHandleKeys((prev) => prev.filter((key) => !drop.has(key)));
     setDeniedHandleKeys((prev) => prev.filter((key) => !drop.has(key)));
   }, []);
-
-  // Keep a stable reference for store subscriptions.
-  const setItemsRef = React.useRef(setItems);
-  useEffect(() => {
-    setItemsRef.current = setItems;
-  }, [setItems]);
 
   const onRemoveImage = useCallback(
     (imageId: string) => {
@@ -850,21 +821,6 @@ const Content = () => {
   const setShowSquareViewportOverlay = useAppStore(
     (state) => state.setShowSquareViewportOverlay,
   );
-  const viewerViewportSize = useAppStore((state) => state.viewerViewportSize);
-  const docImageWidth = useDocumentStore(
-    (state) => state.images[0]?.sizeX ?? 0,
-  );
-  const docImageHeight = useDocumentStore(
-    (state) => state.images[0]?.sizeY ?? 0,
-  );
-  const viewerWorldFrame = useAppStore((s) => s.viewerWorldFrame);
-  const frame = effectiveWorldFrame(
-    viewerWorldFrame,
-    docImageWidth,
-    docImageHeight,
-  );
-  const imageWidth = frame.pixelWidth;
-  const imageHeight = frame.pixelHeight;
 
   useEffect(() => {
     const enabledFromConfig =
@@ -1448,53 +1404,7 @@ const Content = () => {
 
   const activeStoryIndex = useAppStore((s) => s.activeStoryIndex);
   const setActiveStory = useAppStore((s) => s.setActiveStory);
-  const setStories = useAppStore((s) => s.setStories);
   const _waypoints = useDocumentStore((s) => s.waypoints);
-
-  // Document waypoint lifecycle: the mirror seeds migration; documentStore
-  // is authoritative after migration. Logic lives in seedWaypointConfig.
-  useEffect(() => {
-    if (!viewerViewportSize?.width || !viewerViewportSize?.height) return;
-    const action = planWaypointConfigSeedTick({
-      mirror: waypointMirror,
-      viewportWidth: viewerViewportSize.width,
-      viewportHeight: viewerViewportSize.height,
-      imageWidth,
-      imageHeight,
-    });
-    applyWaypointSeedAction(action, {
-      setStories,
-      setMirror: setItems,
-    });
-  }, [
-    waypointMirror,
-    viewerViewportSize,
-    imageWidth,
-    imageHeight,
-    setStories,
-    setItems,
-  ]);
-
-  // Keep the Stories/Shapes mirror warm for Strict Mode / legacy-marker checks.
-  useEffect(() => {
-    const unsub = useDocumentStore.subscribe((state, prevState) => {
-      const waypointsChanged = state.waypoints !== prevState.waypoints;
-      const shapesChanged = state.shapes !== prevState.shapes;
-      if (!waypointsChanged && !shapesChanged) return;
-      setItemsRef.current({
-        ...(waypointsChanged
-          ? {
-              Stories: waypointsToConfigWaypoints(
-                documentWaypoints(state),
-                useAppStore.getState().waypointAuthoring,
-              ),
-            }
-          : {}),
-        ...(shapesChanged ? { Shapes: documentShapes(state) } : {}),
-      });
-    });
-    return () => unsub();
-  }, []);
 
   // Initialize / clamp active waypoint index for the open document
   useEffect(() => {
