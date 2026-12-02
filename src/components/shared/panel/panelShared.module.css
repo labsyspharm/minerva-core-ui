@@ -42,3 +42,38 @@
 .thinScrollbar::-webkit-scrollbar-thumb {
   background-color: var(--minerva-quiet);
 }
+
+/* SectionHead: a quiet label (its fold button), then actions at the end. */
+.sectionHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+}
+
+.sectionLabel {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--minerva-quiet);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sectionFold {
+  gap: 6px;
+}
+
+.sectionFold svg {
+  width: 10px;
+  height: 10px;
+}
+
+.sectionCount {
+  font-weight: 400;
+}

@@ -1,39 +1,3 @@
-/* Section headers: chevron and label fold the section; actions at the end. */
-.head {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  height: 24px;
-}
-
-.sectionLabel {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin: 0 auto 0 0;
-  overflow: hidden;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fold {
-  gap: 6px;
-}
-
-/* A section's chevron, and a group's (in its name). */
-:is(.fold, .name) svg {
-  width: 10px;
-  height: 10px;
-}
-
-.count {
-  font-weight: 400;
-}
-
 /* Channel groups: the dock's growing half; the list scrolls inside it. */
 .groups {
   display: flex;
@@ -138,9 +102,11 @@
 }
 
 /* Its chevron: out in the indent, under the section title's text (as a
-   channel line's "⋮⋮" grip). */
+   channel line's "⋮⋮" grip), as small as the section's (SectionHead). */
 .name svg {
   position: absolute;
+  width: 10px;
+  height: 10px;
   top: 6px;
   right: calc(100% + 7px);
 }

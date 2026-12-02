@@ -8,7 +8,6 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
-import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
 import { DragDrop } from "@/components/shared/DragDrop";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
@@ -17,6 +16,7 @@ import {
   PanelActionButton,
   PanelIconButton,
 } from "@/components/shared/panel/PanelButtons";
+import { SectionHead } from "@/components/shared/panel/SectionHead";
 import type { UploadSlots } from "@/components/shared/Upload";
 import {
   type ChannelState,
@@ -57,36 +57,6 @@ export type Shared = {
   adding: string | null;
   setAdding: (groupId: string | null) => void;
 };
-
-/** A section header: chevron and label fold the section to this one line. */
-function SectionHead(props: {
-  label: string;
-  folded: boolean;
-  count: number;
-  onToggle: () => void;
-  className?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className={cx(styles.head, props.className)}>
-      <h2 className={styles.sectionLabel}>
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, minervaTheme.bare, styles.fold)}
-          aria-expanded={!props.folded}
-          onClick={props.onToggle}
-        >
-          <ChevronIcon direction={props.folded ? "right" : "down"} />
-          {props.label}
-          {props.folded ? (
-            <span className={styles.count}>{props.count}</span>
-          ) : null}
-        </button>
-      </h2>
-      {props.children}
-    </div>
-  );
-}
 
 /** Drawn: some channel of the image is on screen. */
 function isImageDrawn(state: ChannelState, units: Unit[]) {
@@ -157,9 +127,11 @@ export function ImagesTab(props: {
       <section className={styles.groups} aria-label="Channel groups">
         <SectionHead
           label="Channel groups"
-          folded={groupsFolded}
           count={state.groups.length}
-          onToggle={() => setGroupsFolded(!groupsFolded)}
+          fold={{
+            folded: groupsFolded,
+            onToggle: () => setGroupsFolded(!groupsFolded),
+          }}
         >
           <PanelIconButton
             variant="row"
@@ -184,9 +156,11 @@ export function ImagesTab(props: {
           <SectionHead
             className={styles.imagesHead}
             label="Images"
-            folded={imagesFolded}
             count={state.images.length}
-            onToggle={() => setImagesFolded(!imagesFolded)}
+            fold={{
+              folded: imagesFolded,
+              onToggle: () => setImagesFolded(!imagesFolded),
+            }}
           >
             <PanelIconButton
               variant="row"
