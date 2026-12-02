@@ -36,7 +36,7 @@ import {
 } from "@/lib/stores/documentStore";
 import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
-import { ChannelGroups } from "./ChannelGroups";
+import { ChannelGroupPicker } from "./ChannelGroupPicker";
 import {
   ChannelLegend,
   ClassLegend,
@@ -242,6 +242,8 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
     }
   };
 
+  const showOnlyChannelGroup = useAppStore((s) => s.showOnlyChannelGroup);
+
   const channelMenu = (
     <div className={cx(styles.core, !props.shown && styles.hide)}>
       <div className={styles.wrapContent}>
@@ -253,7 +255,14 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
               >
                 Channel groups
               </div>
-              <ChannelGroups />
+              <ChannelGroupPicker
+                groups={groups}
+                selected={
+                  groups.find((g) => g.id === activeChannelGroupId) ?? groups[0]
+                }
+                sourceChannels={sourceChannels}
+                onPick={showOnlyChannelGroup}
+              />
             </>
           ) : null}
           <ChannelLegend

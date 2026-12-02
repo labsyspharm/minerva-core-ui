@@ -197,7 +197,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Channel group picker (waypoint detail) ---- */
+/* ---- Channel group field (waypoint detail; ChannelGroupPicker) ---- */
 
 .groupField {
   display: flex;
@@ -208,50 +208,4 @@
 
 .groupFieldLabel {
   line-height: 1.2;
-}
-
-.groupTrigger {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  width: 100%;
-  padding: 8px 10px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.groupTrigger:hover {
-  background-color: var(--minerva-wash);
-}
-
-/* A group's name over its channels (the button's and each option's). */
-.groupLabel {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.groupChannels {
-  font-size: var(--minerva-size-note);
-  color: var(--minerva-quiet);
-  word-break: break-word;
-}
-
-.groupChevron {
-  margin-top: 2px;
-  color: var(--minerva-quiet);
-  transition: rotate 0.15s ease;
-}
-
-.groupMenu {
-  max-height: 280px;
-  overflow-y: auto;
-}
-
-.groupMenu :focus-visible {
-  outline-offset: -2px;
 }

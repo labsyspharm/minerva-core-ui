@@ -3,7 +3,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
 import { useShallow } from "zustand/react/shallow";
-import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
+import { ChannelGroupPicker } from "@/components/shared/channel/ChannelGroupPicker";
 import { WaypointClassViews } from "@/components/shared/channel/FeatureTable";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
@@ -30,14 +30,9 @@ import {
   viewStateToPixels,
 } from "@/lib/imaging/worldFrame";
 import { useAppStore } from "@/lib/stores/appStore";
-import type {
-  Channel,
-  ChannelGroup,
-  Waypoint,
-} from "@/lib/stores/documentStore";
+import type { Waypoint } from "@/lib/stores/documentStore";
 import {
   documentWaypoints,
-  findSourceChannel,
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
@@ -128,94 +123,8 @@ function DetailSection(props: {
   );
 }
 
-/**
- * The waypoint's channel group, picked from a list under its button; each
- * shows a group's name over its channels.
- */
-function ChannelGroupPicker(props: {
-  groups: ChannelGroup[];
-  selected: ChannelGroup;
-  sourceChannels: Channel[];
-  onPick: (groupId: string) => void;
-}) {
-  const id = React.useId();
-  const trigger = React.useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = React.useState(false);
-  const label = (group: ChannelGroup) => (
-    <span className={styles.groupLabel}>
-      {group.name}
-      <span className={styles.groupChannels}>
-        {group.channels
-          .map(
-            (gc) => findSourceChannel(props.sourceChannels, gc.channelId)?.name,
-          )
-          .filter(Boolean)
-          .join(", ") || "—"}
-      </span>
-    </span>
-  );
-  return (
-    <div className={cx(minervaTheme.surface, styles.groupField)}>
-      <label className={styles.groupFieldLabel} htmlFor={id}>
-        Channel group
-      </label>
-      <button
-        ref={trigger}
-        type="button"
-        id={id}
-        className={cx(minervaTheme.input, styles.groupTrigger)}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        {label(props.selected)}
-        <ChevronIcon
-          direction={open ? "up" : "down"}
-          className={styles.groupChevron}
-        />
-      </button>
-      {open ? (
-        <AnchoredPopover
-          anchor={trigger}
-          role="listbox"
-          aria-label="Channel groups"
-          className={cx(
-            minervaTheme.menu,
-            panel.thinScrollbar,
-            styles.groupMenu,
-          )}
-          // As wide as its button: long channel lists wrap.
-          style={{ width: trigger.current?.offsetWidth }}
-          onClose={() => setOpen(false)}
-        >
-          {props.groups.map((group) => {
-            const selected = group.id === props.selected.id;
-            return (
-              <button
-                key={group.id}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                className={cx(
-                  minervaTheme.menuItem,
-                  selected && minervaTheme.selectLeft,
-                )}
-                onClick={() => {
-                  setOpen(false);
-                  props.onPick(group.id);
-                }}
-              >
-                {label(group)}
-              </button>
-            );
-          })}
-        </AnchoredPopover>
-      ) : null}
-    </div>
-  );
-}
-
 const WaypointsList = () => {
+  const groupPickerId = React.useId();
   const waypoints = useDocumentStore((s) => s.waypoints);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const images = useDocumentStore((s) => s.images);
@@ -822,16 +731,23 @@ const WaypointsList = () => {
           className={cx(styles.detailBody, panel.thinScrollbar)}
         >
           {group ? (
-            <ChannelGroupPicker
-              groups={channelGroups}
-              selected={group}
-              sourceChannels={sourceChannels}
-              onPick={(groupId) => {
-                updateStory(index, { groupId });
-                showOnlyChannelGroup(groupId);
-                scheduleThumbnailCaptureForStory(index, true);
-              }}
-            />
+            <div className={cx(minervaTheme.surface, styles.groupField)}>
+              <label className={styles.groupFieldLabel} htmlFor={groupPickerId}>
+                Channel group
+              </label>
+              <ChannelGroupPicker
+                id={groupPickerId}
+                groups={channelGroups}
+                selected={group}
+                sourceChannels={sourceChannels}
+                showChannels
+                onPick={(groupId) => {
+                  updateStory(index, { groupId });
+                  showOnlyChannelGroup(groupId);
+                  scheduleThumbnailCaptureForStory(index, true);
+                }}
+              />
+            </div>
           ) : null}
           <DetailSection title="Markdown">
             <WaypointContentEditor story={story} storyIndex={index} />
