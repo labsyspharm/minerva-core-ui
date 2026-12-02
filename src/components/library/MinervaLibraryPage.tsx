@@ -1,6 +1,11 @@
 import * as React from "react";
-import { PlusIcon } from "@/components/shared/common/PlusIcon";
+import { cx } from "@/components/shared/cx";
+import InfoIcon from "@/components/shared/icons/info.svg?react";
+import PlusIcon from "@/components/shared/icons/plus.svg?react";
+import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import type {
   OmeImportRequest,
   OmeImportResult,
@@ -94,18 +99,13 @@ export function ConsumePendingLibraryImport({
 }
 
 function formatShortDate(iso: string): string {
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-      year:
-        d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
-    });
-  } catch {
-    return "";
-  }
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
+  });
 }
 
 function ShelfBoard() {
@@ -177,7 +177,7 @@ function GhostBooks({ bayIndex }: { bayIndex: number }) {
         key: i,
         width,
         height: 22 + Math.floor(rand() * 16),
-        color: `var(--cloth-${1 + Math.floor(rand() * 6)})`,
+        color: `var(--minerva-cloth-${1 + Math.floor(rand() * 6)})`,
       });
       i += 1;
       if (i > 400) break;
@@ -241,26 +241,20 @@ function LibraryBuildInfo() {
   useClickOutside(open, () => setOpen(false), [ref]);
   if (!BUILD_STAMP) return null;
   return (
-    <div className={styles.buildInfo} ref={ref}>
+    <div className={cx(styles.buildInfo, minervaTheme.quietRow)} ref={ref}>
       {open ? (
         <div className={styles.buildInfoStamp} title={BUILD_STAMP.title}>
           {BUILD_STAMP.text}
         </div>
       ) : null}
-      <button
-        type="button"
-        className={`${minervaTheme.focusRing} ${styles.buildInfoButton}`}
+      <PanelIconButton
+        variant="row"
         aria-label="Build information"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeLinecap="round">
-            <circle cx="8" cy="8" r="6.25" strokeWidth="1.25" />
-            <path d="M8 7.2v4.2M8 4.6v.6" strokeWidth="1.4" />
-          </g>
-        </svg>
-      </button>
+        <InfoIcon aria-hidden />
+      </PanelIconButton>
     </div>
   );
 }
@@ -454,13 +448,13 @@ export function MinervaLibraryPage() {
       {openingLaunch ? null : (
         <header className={styles.masthead}>
           <h1
-            className={`${minervaTheme.wordmark} ${minervaTheme.wordmarkDisplay}`}
+            className={cx(minervaTheme.wordmark, minervaTheme.wordmarkDisplay)}
           >
             Minerva
           </h1>
           <p className={styles.tagline}>a microscopy viewer for non-experts</p>
           <a
-            className={`${minervaTheme.focusRing} ${styles.exampleLink}`}
+            className={cx(minervaTheme.focusRing, styles.exampleLink)}
             href={`?src=${DEMO_STORY_URL}`}
             onClick={(event) => {
               if (
@@ -486,152 +480,151 @@ export function MinervaLibraryPage() {
         aria-label="Library"
         hidden={openingLaunch}
       >
-        <div className={styles.bookcaseInner}>
-          <div className={styles.shelfBay}>
-            <div className={styles.bayContent}>
-              <div className={styles.intakeRow}>
-                <div className={styles.addWrap} ref={addRef}>
-                  <button
-                    type="button"
-                    className={`${minervaTheme.focusRing} ${styles.addTrigger}`}
-                    disabled={shelfBusy}
-                    aria-label="New story"
-                    title="New story"
-                    aria-expanded={addOpen}
-                    aria-haspopup="menu"
-                    onClick={() => setAddOpen((v) => !v)}
+        <div className={styles.shelfBay}>
+          <div className={styles.bayContent}>
+            <div className={styles.intakeRow}>
+              <div className={styles.addWrap} ref={addRef}>
+                <button
+                  type="button"
+                  className={cx(minervaTheme.focusRing, styles.addTrigger)}
+                  disabled={shelfBusy}
+                  aria-label="New story"
+                  title="New story"
+                  aria-expanded={addOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setAddOpen((v) => !v)}
+                >
+                  <PlusIcon width={14} height={14} aria-hidden />
+                </button>
+                {addOpen ? (
+                  <div
+                    className={cx(minervaTheme.menu, styles.addMenu)}
+                    role="menu"
                   >
-                    <PlusIcon />
-                  </button>
-                  {addOpen ? (
-                    <div
-                      className={`${minervaTheme.menu} ${styles.addMenu}`}
-                      role="menu"
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className={minervaTheme.menuItem}
+                      disabled={shelfBusy}
+                      onClick={() => void handleNew()}
                     >
-                      <button
-                        type="button"
-                        role="menuitem"
-                        className={minervaTheme.menuItem}
-                        disabled={shelfBusy}
-                        onClick={() => void handleNew()}
-                      >
-                        New story
-                      </button>
+                      New story
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className={minervaTheme.menuItem}
+                      disabled={shelfBusy}
+                      onClick={() =>
+                        void handleImport(importStoryJsonFromPicker)
+                      }
+                    >
+                      Import story
+                    </button>
+                    {hasDirectoryPickerAccess() ? (
                       <button
                         type="button"
                         role="menuitem"
                         className={minervaTheme.menuItem}
                         disabled={shelfBusy}
                         onClick={() =>
-                          void handleImport(importStoryJsonFromPicker)
+                          void handleImport(importStoryFolderFromPicker)
                         }
                       >
-                        Import story
+                        Import folder
                       </button>
-                      {hasDirectoryPickerAccess() ? (
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+              <Upload
+                row
+                onAllow={toFile}
+                disabled={shelfBusy}
+                onImportStory={(file) =>
+                  handleImport(() => importStoryJsonFile(file))
+                }
+                onImportOme={(req) =>
+                  startStoryWithPendingImport({ ...req, kind: "ome" })
+                }
+                onImportDicomWeb={(req) =>
+                  startStoryWithPendingImport({
+                    kind: "dicomWeb",
+                    url: req.url,
+                  })
+                }
+              />
+            </div>
+          </div>
+          <ShelfBoard />
+        </div>
+        {bays.map((bay, index) => {
+          const key = bay.kind === "story" ? bay.story.id : `bay-${index}`;
+          return (
+            <div key={key} className={styles.shelfBay}>
+              <div
+                className={cx(
+                  styles.bayContent,
+                  bay.kind === "empty" && styles.bayContentEmpty,
+                )}
+                aria-hidden={bay.kind === "empty" ? true : undefined}
+              >
+                {bay.kind === "empty" ? <GhostBooks bayIndex={index} /> : null}
+                {bay.kind === "loading" ? (
+                  <p className={styles.whisper}>Loading stories…</p>
+                ) : null}
+                {bay.kind === "story" ? (
+                  <div className={cx(styles.storyRow, minervaTheme.quietRow)}>
+                    <TruncatedName
+                      name={bay.story.title}
+                      className={styles.rowName}
+                    >
+                      {(title, id) => (
                         <button
                           type="button"
-                          role="menuitem"
-                          className={minervaTheme.menuItem}
-                          disabled={shelfBusy}
-                          onClick={() =>
-                            void handleImport(importStoryFolderFromPicker)
-                          }
+                          id={id}
+                          className={cx(minervaTheme.focusRing, styles.rowOpen)}
+                          disabled={busyId === bay.story.id}
+                          onClick={() => void openStory(bay.story.id)}
                         >
-                          Import folder
+                          <span className={styles.rowThumb} aria-hidden>
+                            {bay.story.thumbnail ? (
+                              <img
+                                src={bay.story.thumbnail}
+                                alt=""
+                                className={styles.rowThumbImg}
+                              />
+                            ) : (
+                              <span className={styles.rowThumbBlank} />
+                            )}
+                          </span>
+                          <span className={styles.rowText}>
+                            {title}
+                            <span className={styles.rowDate}>
+                              {formatShortDate(bay.story.modifiedAt)}
+                            </span>
+                          </span>
                         </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-                <Upload
-                  row
-                  onAllow={toFile}
-                  disabled={shelfBusy}
-                  onImportStory={(file) =>
-                    handleImport(() => importStoryJsonFile(file))
-                  }
-                  onImportOme={(req) =>
-                    startStoryWithPendingImport({ ...req, kind: "ome" })
-                  }
-                  onImportDicomWeb={(req) =>
-                    startStoryWithPendingImport({
-                      kind: "dicomWeb",
-                      url: req.url,
-                    })
-                  }
-                />
+                      )}
+                    </TruncatedName>
+                    <PanelIconButton
+                      variant="row"
+                      disabled={busyId === bay.story.id}
+                      aria-label={`Delete ${bay.story.title}`}
+                      title="Delete story"
+                      onClick={() =>
+                        handleDelete(bay.story.id, bay.story.title)
+                      }
+                    >
+                      <TrashIcon aria-hidden />
+                    </PanelIconButton>
+                  </div>
+                ) : null}
               </div>
+              <ShelfBoard />
             </div>
-            <ShelfBoard />
-          </div>
-          {bays.map((bay, index) => {
-            const key = bay.kind === "story" ? bay.story.id : `bay-${index}`;
-            return (
-              <div key={key} className={styles.shelfBay}>
-                <div
-                  className={
-                    bay.kind === "empty"
-                      ? `${styles.bayContent} ${styles.bayContentEmpty}`
-                      : styles.bayContent
-                  }
-                  aria-hidden={bay.kind === "empty" ? true : undefined}
-                >
-                  {bay.kind === "empty" ? (
-                    <GhostBooks bayIndex={index} />
-                  ) : null}
-                  {bay.kind === "loading" ? (
-                    <p className={styles.whisper}>Loading stories…</p>
-                  ) : null}
-                  {bay.kind === "story" ? (
-                    <div className={styles.storyRow}>
-                      <button
-                        type="button"
-                        className={`${minervaTheme.focusRing} ${styles.rowOpen}`}
-                        disabled={busyId === bay.story.id}
-                        onClick={() => void openStory(bay.story.id)}
-                      >
-                        <span className={styles.rowThumb} aria-hidden>
-                          {bay.story.thumbnail ? (
-                            <img
-                              src={bay.story.thumbnail}
-                              alt=""
-                              className={styles.rowThumbImg}
-                            />
-                          ) : (
-                            <span className={styles.rowThumbBlank} />
-                          )}
-                        </span>
-                        <span className={styles.rowText}>
-                          <span className={styles.rowTitle}>
-                            {bay.story.title}
-                          </span>
-                          <span className={styles.rowDate}>
-                            {formatShortDate(bay.story.modifiedAt)}
-                          </span>
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        className={`${minervaTheme.focusRing} ${styles.scrap}`}
-                        disabled={busyId === bay.story.id}
-                        aria-label={`Delete ${bay.story.title}`}
-                        title="Delete story"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDelete(bay.story.id, bay.story.title);
-                        }}
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-                <ShelfBoard />
-              </div>
-            );
-          })}
-        </div>
+          );
+        })}
       </section>
       <LibraryBuildInfo />
     </div>
