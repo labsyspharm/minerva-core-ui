@@ -302,6 +302,12 @@
   font-size: 13px;
 }
 
+.imageNameButton {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--minerva-ink);
+}
+
 /* No gap before the eye, as on a group line. */
 .imageActions {
   display: flex;

@@ -950,7 +950,26 @@ const Upload = (props: UploadProps) => {
               onRenamed={
                 picking ? undefined : (name) => renameImage(im.id, name)
               }
-            />
+            >
+              {/* Focusable, so the keyboard shows it whole and F2 renames;
+                  a click renames, as the waypoint detail's title does. */}
+              {picking
+                ? undefined
+                : (text, id, rename) => (
+                    <button
+                      type="button"
+                      id={id}
+                      className={cx(
+                        minervaTheme.focusRing,
+                        minervaTheme.bare,
+                        styles.imageNameButton,
+                      )}
+                      onClick={rename}
+                    >
+                      {text}
+                    </button>
+                  )}
+            </TruncatedName>
             {renderImageHeaderExtra?.(im)}
             {picking ? null : (
               <div className={cx(styles.imageActions, minervaTheme.quietRow)}>
