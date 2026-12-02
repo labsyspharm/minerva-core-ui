@@ -617,7 +617,6 @@ export interface AppStore {
   brushViewportHeight: number;
   brushViewBounds: [number, number, number, number] | null;
   brushLastScreenCoord: [number, number] | null;
-  selectedShapeId: string | null;
   brushEditTargetId: string | null;
   brushEditMode: "add" | "subtract" | null;
 
@@ -659,33 +658,6 @@ export interface AppStore {
   editWaypointOnOpen: string | null;
   setEditWaypointOnOpen: (waypointId: string | null) => void;
 
-  /** Layers panel: selected annotation ids (multi-select) for copy / keyboard shortcuts. */
-  layersPanelSelectedShapeIds: string[];
-  setLayersPanelSelectedShapeIds: (ids: string[]) => void;
-  /** Layers panel: selected group id (single-select) for copy/flash. */
-  layersPanelSelectedGroupId: string | null;
-  setLayersPanelSelectedGroupId: (id: string | null) => void;
-  /** Layers panel: transient pulse/flash request (e.g. copy/paste feedback). */
-  layersPanelSelectionFlash: {
-    token: number;
-    shapeIds: string[];
-    groupId: string | null;
-  } | null;
-  flashLayersPanelSelection: (payload: {
-    shapeIds: string[];
-    groupId: string | null;
-  }) => void;
-  /** Layers panel: optional selection request for paste feedback. */
-  layersPanelSelectionRequest: {
-    token: number;
-    shapeIds: string[];
-    groupId: string | null;
-  } | null;
-  requestLayersPanelSelection: (payload: {
-    shapeIds: string[];
-    groupId: string | null;
-  }) => void;
-
   // Actions
   setActiveTool: (tool: string) => void;
   setCurrentInteraction: (interaction: InteractionCoordinate | null) => void;
@@ -694,7 +666,6 @@ export interface AppStore {
   clearOverlayLayers: () => void;
   updateDrawingState: (updates: Partial<DrawingState>) => void;
   resetDrawingState: () => void;
-  handleLayerCreate: (layer: OverlayLayer | null) => void;
   handleToolChange: (tool: string) => void;
   handleOverlayInteraction: (
     type: "click" | "dragStart" | "drag" | "dragEnd" | "hover",
@@ -810,8 +781,15 @@ export interface AppStore {
   clearLegendClasses: () => void;
 
   finalizeEllipse: () => void;
+  /** A polygon from `points`: a lasso's, the wand's, a rectangle's or an ellipse's. */
   finalizeLasso: (points: [number, number][]) => void;
   finalizeLine: (hasArrowHead?: boolean) => void;
+  /** A line (an arrow with `hasArrowHead`) from `start` to `end`. */
+  addLineShape: (
+    start: [number, number],
+    end: [number, number],
+    hasArrowHead: boolean,
+  ) => void;
   finalizePolyline: (points: [number, number][]) => void;
   createTextShape: (
     position: [number, number],
@@ -842,7 +820,6 @@ export interface AppStore {
   brushPaintEnd: () => void;
   startBrushEdit: (shapeId: string, mode: "add" | "subtract") => void;
   stopBrushEdit: () => void;
-  setSelectedShape: (shapeId: string | null) => void;
   finalizeBrush: (
     strokePoints: [number, number][],
     precomputedHull?: [number, number][],
@@ -945,7 +922,6 @@ const overlayInitialState = {
   brushViewportHeight: 0,
   brushViewBounds: null as [number, number, number, number] | null,
   brushLastScreenCoord: null as [number, number] | null,
-  selectedShapeId: null as string | null,
   brushEditTargetId: null as string | null,
   brushEditMode: null as "add" | "subtract" | null,
   activeStoryIndex: null,
@@ -964,10 +940,6 @@ const overlayInitialState = {
   targetWaypointCamera: null,
   authoringWaypointEditorOpen: false,
   editWaypointOnOpen: null,
-  layersPanelSelectedShapeIds: [] as string[],
-  layersPanelSelectedGroupId: null as string | null,
-  layersPanelSelectionFlash: null,
-  layersPanelSelectionRequest: null,
   sam2ImageFetcher: null,
   sam2Processing: false,
   sam2DebugImages: null,
@@ -1029,14 +1001,6 @@ export const useAppStore = create<AppStore>()(
         set({ drawingState: overlayInitialState.drawingState });
       },
 
-      handleLayerCreate: (layer: OverlayLayer | null) => {
-        if (layer === null) {
-          get().removeOverlayLayer("drawing-layer");
-          return;
-        }
-        get().addOverlayLayer(layer);
-      },
-
       handleToolChange: (tool: string) => {
         set({
           activeTool: tool,
@@ -1054,10 +1018,9 @@ export const useAppStore = create<AppStore>()(
         coordinate: [number, number, number],
       ) => {
         const { activeTool } = get();
-        // Move-tool hover only updates `hoveredShapeId` via `createDragHandlers`; the move branch
-        // below ignores `hover`. Writing `currentInteraction` on every pointermove forces
-        // `WaypointAnnotationEditor`'s unfiltered `useAppStore()` subscription to re-render the
-        // full panel (e.g. Layers with thousands of ROIs) together with Deck picking work.
+        // Move-tool hover only updates `hoveredShapeId` (`createDragHandlers`) and
+        // the move branch below ignores it, so don't re-render what reads
+        // `currentInteraction` (the drawing overlay) on every pointermove.
         if (type === "hover" && activeTool === "move") {
           return;
         }
@@ -1075,13 +1038,6 @@ export const useAppStore = create<AppStore>()(
           const { hoverState } = get();
 
           switch (type) {
-            case "hover":
-              break;
-            case "click":
-              if (hoverState.hoveredShapeId) {
-                get().setSelectedShape(hoverState.hoveredShapeId);
-              }
-              break;
             case "dragStart":
               if (hoverState.hoveredShapeId) {
                 const annotation = get().shapes.find(
@@ -1182,8 +1138,6 @@ export const useAppStore = create<AppStore>()(
         set((state) => {
           const newHiddenLayers = new Set(state.hiddenShapeIds);
           newHiddenLayers.delete(shapeId);
-          const newSelected =
-            state.selectedShapeId === shapeId ? null : state.selectedShapeId;
 
           const clearingBrushEdit =
             state.brushEditTargetId === shapeId
@@ -1196,7 +1150,6 @@ export const useAppStore = create<AppStore>()(
           return {
             shapes: state.shapes.filter((a) => a.id !== shapeId),
             hiddenShapeIds: newHiddenLayers,
-            selectedShapeId: newSelected,
             ...clearingBrushEdit,
           };
         });
@@ -1236,7 +1189,6 @@ export const useAppStore = create<AppStore>()(
           shapes: [],
           shapeGroups: [],
           hiddenShapeIds: new Set<string>(),
-          selectedShapeId: null,
           brushEditTargetId: null,
           brushEditMode: null,
           brushMask: null,
@@ -1249,10 +1201,6 @@ export const useAppStore = create<AppStore>()(
           openWaypointId: null,
           authoringWaypointEditorOpen: false,
           targetWaypointCamera: null,
-          layersPanelSelectedShapeIds: [],
-          layersPanelSelectedGroupId: null,
-          layersPanelSelectionFlash: null,
-          layersPanelSelectionRequest: null,
           drawingState: overlayInitialState.drawingState,
           dragState: overlayInitialState.dragState,
           hoverState: overlayInitialState.hoverState,
@@ -1261,73 +1209,17 @@ export const useAppStore = create<AppStore>()(
       },
 
       finalizeRectangle: () => {
-        const { drawingState } = get();
-        if (
-          drawingState.isDrawing &&
-          drawingState.dragStart &&
-          drawingState.dragEnd
-        ) {
-          const [startX, startY] = drawingState.dragStart;
-          const [endX, endY] = drawingState.dragEnd;
-
-          const annotation: PolygonShape = {
-            id: newShapeId(),
-            type: "polygon",
-            polygon: rectangleToPolygon([startX, startY], [endX, endY]),
-            style: {
-              fillColor: [
-                get().globalColor[0],
-                get().globalColor[1],
-                get().globalColor[2],
-                50,
-              ],
-              lineColor: get().globalColor,
-              lineWidth: 3,
-            },
-            metadata: {
-              label: `Untitled ${get().shapes.length + 1}`,
-            },
-          };
-
-          get().addShape(annotation);
-          get().resetDrawingState();
-          get().removeOverlayLayer("drawing-layer");
-        }
+        const { isDrawing, dragStart, dragEnd } = get().drawingState;
+        if (!isDrawing || !dragStart || !dragEnd) return;
+        get().finalizeLasso(rectangleToPolygon(dragStart, dragEnd));
+        get().resetDrawingState();
       },
 
       finalizeEllipse: () => {
-        const { drawingState } = get();
-        if (
-          drawingState.isDrawing &&
-          drawingState.dragStart &&
-          drawingState.dragEnd
-        ) {
-          const [startX, startY] = drawingState.dragStart;
-          const [endX, endY] = drawingState.dragEnd;
-
-          const annotation: PolygonShape = {
-            id: newShapeId(),
-            type: "polygon",
-            polygon: ellipseToPolygon([startX, startY], [endX, endY]),
-            style: {
-              fillColor: [
-                get().globalColor[0],
-                get().globalColor[1],
-                get().globalColor[2],
-                50,
-              ],
-              lineColor: get().globalColor,
-              lineWidth: 3,
-            },
-            metadata: {
-              label: `Untitled ${get().shapes.length + 1}`,
-            },
-          };
-
-          get().addShape(annotation);
-          get().resetDrawingState();
-          get().removeOverlayLayer("drawing-layer");
-        }
+        const { isDrawing, dragStart, dragEnd } = get().drawingState;
+        if (!isDrawing || !dragStart || !dragEnd) return;
+        get().finalizeLasso(ellipseToPolygon(dragStart, dragEnd));
+        get().resetDrawingState();
       },
 
       finalizeLasso: (points: [number, number][]) => {
@@ -1377,38 +1269,29 @@ export const useAppStore = create<AppStore>()(
       },
 
       finalizeLine: (hasArrowHead: boolean = true) => {
-        const { drawingState } = get();
-        if (
-          drawingState.isDrawing &&
-          drawingState.dragStart &&
-          drawingState.dragEnd
-        ) {
-          const [startX, startY] = drawingState.dragStart;
-          const [endX, endY] = drawingState.dragEnd;
-          const linePolygon = arrowLineDegeneratePolygon(
-            [startX, startY],
-            [endX, endY],
-          );
+        const { isDrawing, dragStart, dragEnd } = get().drawingState;
+        if (!isDrawing || !dragStart || !dragEnd) return;
+        get().addLineShape(dragStart, dragEnd, hasArrowHead);
+        get().resetDrawingState();
+      },
 
-          const annotation: LineShape = {
-            id: newShapeId(),
-            type: "line",
-            polygon: linePolygon,
-            hasArrowHead,
-            style: {
-              fillColor: [0, 0, 0, 0] as [number, number, number, number], // Transparent fill
-              lineColor: get().globalColor,
-              lineWidth: 3,
-            },
-            metadata: {
-              label: `Untitled ${get().shapes.length + 1}`,
-            },
-          };
-
-          get().addShape(annotation);
-          get().resetDrawingState();
-          get().removeOverlayLayer("drawing-layer");
-        }
+      addLineShape: (start, end, hasArrowHead) => {
+        const annotation: LineShape = {
+          id: newShapeId(),
+          type: "line",
+          polygon: arrowLineDegeneratePolygon(start, end),
+          hasArrowHead,
+          style: {
+            fillColor: [0, 0, 0, 0],
+            lineColor: get().globalColor,
+            lineWidth: 3,
+          },
+          metadata: {
+            label: `Untitled ${get().shapes.length + 1}`,
+          },
+        };
+        get().addShape(annotation);
+        get().removeOverlayLayer("drawing-layer");
       },
 
       createTextShape: (
@@ -1715,7 +1598,6 @@ export const useAppStore = create<AppStore>()(
             brushEditTargetId: shapeId,
             brushEditMode: mode,
             hiddenShapeIds: newHiddenLayers,
-            selectedShapeId: shapeId,
           };
         });
       },
@@ -1725,10 +1607,6 @@ export const useAppStore = create<AppStore>()(
           brushEditTargetId: null,
           brushEditMode: null,
         });
-      },
-
-      setSelectedShape: (shapeId: string | null) => {
-        set({ selectedShapeId: shapeId });
       },
 
       finalizeBrush: (
@@ -1924,40 +1802,12 @@ export const useAppStore = create<AppStore>()(
         set({ openWaypointId: waypointId });
       },
 
-      setLayersPanelSelectedShapeIds: (ids: string[]) => {
-        set({ layersPanelSelectedShapeIds: [...ids] });
-      },
-
-      setLayersPanelSelectedGroupId: (id: string | null) => {
-        set({ layersPanelSelectedGroupId: id });
-      },
-
-      flashLayersPanelSelection: (payload) => {
-        set({
-          layersPanelSelectionFlash: {
-            token: Date.now(),
-            shapeIds: [...payload.shapeIds],
-            groupId: payload.groupId,
-          },
-        });
-      },
-
-      requestLayersPanelSelection: (payload) => {
-        set({
-          layersPanelSelectionRequest: {
-            token: Date.now(),
-            shapeIds: [...payload.shapeIds],
-            groupId: payload.groupId,
-          },
-        });
-      },
-
       // Group actions
       createGroup: (name?: string) => {
         const groupCount = get().shapeGroups.length;
         const newGroup: ShapeGroup = {
           id: `group-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-          name: name || `Group ${groupCount + 1}`,
+          name: name || `Annotation group ${groupCount + 1}`,
           shapeIds: [],
           isExpanded: true,
         };

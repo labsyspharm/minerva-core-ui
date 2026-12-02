@@ -1,770 +1,570 @@
+import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
 import styles from "@/components/authoring/LayersPanel.module.css";
+import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
+import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
+import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import {
-  ItemList,
-  type ItemListVariant,
-  type ListItem,
-} from "@/components/shared/common/ItemList";
-import { TrashIcon } from "@/components/shared/common/TrashIcon";
+  DragDrop,
+  draggingClass,
+  dragHandleClass,
+} from "@/components/shared/DragDrop";
 import AddBrushIcon from "@/components/shared/icons/add-brush.svg?react";
 import AnnotationColorIcon from "@/components/shared/icons/annotation-color.svg?react";
+import CopyAnnotationsIcon from "@/components/shared/icons/copy-annotations.svg?react";
 import CursorIcon from "@/components/shared/icons/cursor.svg?react";
 import EraserIcon from "@/components/shared/icons/eraser.svg?react";
 import FolderIcon from "@/components/shared/icons/folder.svg?react";
 import LineIcon from "@/components/shared/icons/line.svg?react";
+import PasteAnnotationsIcon from "@/components/shared/icons/paste-annotations.svg?react";
 import PointIcon from "@/components/shared/icons/point.svg?react";
 import PolygonIcon from "@/components/shared/icons/polygon.svg?react";
 import PolylineIcon from "@/components/shared/icons/polyline.svg?react";
 import TextIcon from "@/components/shared/icons/text.svg?react";
+import TrashIcon from "@/components/shared/icons/trash.svg?react";
+import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
+import panel from "@/components/shared/panel/panelShared.module.css";
 import { TextEditPanel } from "@/components/shared/tools/TextEditPanel";
-import type { Shape } from "@/lib/shapes/shapeModel";
+import {
+  cloneShapesForPaste,
+  readShapesFromSystemClipboard,
+  writeShapesToSystemClipboard,
+} from "@/lib/shapes/shapeClipboard";
+import type { Shape, ShapeGroup } from "@/lib/shapes/shapeModel";
 import { useAppStore } from "@/lib/stores/appStore";
 
-const getAnnotationRgba = (
-  annotation: Shape,
-): [number, number, number, number] => {
-  if (annotation.type === "text") {
-    return annotation.style.fontColor;
-  }
-  if (
-    annotation.type === "polygon" ||
-    annotation.type === "line" ||
-    annotation.type === "polyline"
-  ) {
-    return annotation.style.lineColor;
-  }
-  if (annotation.type === "point") {
-    return annotation.style.fillColor;
-  }
-  return [255, 255, 255, 255];
+type Rgba = [number, number, number, number];
+
+/** Each kind's icon on its row. */
+const kindIcon = {
+  polygon: PolygonIcon,
+  line: LineIcon,
+  polyline: PolylineIcon,
+  point: PointIcon,
+  text: TextIcon,
 };
 
-/** Arrows and standalone text use fixed colors; layers header color is disabled. */
-const isAnnotationLayerColorLocked = (annotation: Shape): boolean => {
-  if (annotation.type === "text") return true;
-  if (annotation.type === "line" && annotation.hasArrowHead !== false)
-    return true;
-  return false;
-};
+/** The color the picker opens on. */
+const rgbaOf = (shape: Shape): Rgba =>
+  shape.type === "text"
+    ? shape.style.fontColor
+    : shape.type === "point"
+      ? shape.style.fillColor
+      : shape.style.lineColor;
+
+/** Arrows and text keep their own colors. */
+const colorLocked = (shape: Shape) =>
+  shape.type === "text" ||
+  (shape.type === "line" && shape.hasArrowHead !== false);
+
+/** Writes a picked color into the fields the renderer reads (`style.*`). */
+function applyColor(shapeId: string, rgba: Rgba) {
+  const { shapes, updateShape } = useAppStore.getState();
+  const shape = shapes.find((s) => s.id === shapeId);
+  if (shape?.type === "polygon" || shape?.type === "line") {
+    const fill: Rgba = [rgba[0], rgba[1], rgba[2], shape.style.fillColor[3]];
+    updateShape(shapeId, {
+      style: { ...shape.style, lineColor: rgba, fillColor: fill },
+    } as Partial<Shape>);
+  } else if (shape?.type === "polyline") {
+    updateShape(shapeId, {
+      style: { ...shape.style, lineColor: rgba },
+    } as Partial<Shape>);
+  } else if (shape?.type === "point") {
+    updateShape(shapeId, {
+      style: { ...shape.style, fillColor: rgba, strokeColor: rgba },
+    } as Partial<Shape>);
+  }
+}
 
 /** A polygon's brush modes: add to it, or erase from it. */
 const brushModes = [
-  { mode: "add", title: "Add with brush", Icon: AddBrushIcon },
-  { mode: "subtract", title: "Erase with brush", Icon: EraserIcon },
+  {
+    mode: "add",
+    title: "Add with brush",
+    label: (name: string) => `Add to ${name} with brush`,
+    Icon: AddBrushIcon,
+  },
+  {
+    mode: "subtract",
+    title: "Erase with brush",
+    label: (name: string) => `Erase from ${name} with brush`,
+    Icon: EraserIcon,
+  },
 ] as const;
 
-interface LayersPanelProps {
-  className?: string;
-  itemListVariant?: ItemListVariant;
-  /** When set, renders one unified top bar: tools + layers actions */
-  toolbarSlot?: React.ReactNode;
-  /** Waypoint editor only: copy/paste icons (same handlers as Cmd/Ctrl+C/V). */
-  waypointClipboardActions?: React.ReactNode;
-  /** Used when no annotation is selected (or a group is selected) for the header color control */
-  onOpenGlobalColorPicker?: (anchor: DOMRect) => void;
-  onOpenAnnotationColorPicker?: (
-    annotationId: string,
-    currentColor: [number, number, number, number],
-    anchor: DOMRect,
-  ) => void;
-}
-
-const LayersPanel: React.FC<LayersPanelProps> = ({
-  className,
-  itemListVariant = "default",
-  toolbarSlot,
-  waypointClipboardActions,
-  onOpenGlobalColorPicker,
-  onOpenAnnotationColorPicker,
-}) => {
-  const itemListRootRef = React.useRef<HTMLDivElement | null>(null);
-  // Subscribe to shapes and hidden layers from store
-  const shapes = useAppStore((state) => state.shapes);
-  const shapeGroups = useAppStore((state) => state.shapeGroups);
-  const hiddenShapeIds = useAppStore((state) => state.hiddenShapeIds);
-  const removeShape = useAppStore((state) => state.removeShape);
-  const updateShapeText = useAppStore((state) => state.updateShapeText);
-  const updateShapeLabel = useAppStore((state) => state.updateShapeLabel);
-  const toggleShapeVisibility = useAppStore(
-    (state) => state.toggleShapeVisibility,
-  );
-  const createGroup = useAppStore((state) => state.createGroup);
-  const deleteGroup = useAppStore((state) => state.deleteGroup);
-  const removeShapeFromGroup = useAppStore(
-    (state) => state.removeShapeFromGroup,
-  );
-  const setLayersPanelSelectedShapeIds = useAppStore(
-    (state) => state.setLayersPanelSelectedShapeIds,
-  );
-  const setLayersPanelSelectedGroupId = useAppStore(
-    (state) => state.setLayersPanelSelectedGroupId,
-  );
-  const setSelectedShape = useAppStore((state) => state.setSelectedShape);
-  const layersPanelSelectionFlash = useAppStore(
-    (state) => state.layersPanelSelectionFlash,
-  );
-  const layersPanelSelectionRequest = useAppStore(
-    (state) => state.layersPanelSelectionRequest,
-  );
-  const toggleGroupExpanded = useAppStore((state) => state.toggleGroupExpanded);
-  const addShapeToGroup = useAppStore((state) => state.addShapeToGroup);
-  const brushEditTargetId = useAppStore((state) => state.brushEditTargetId);
-  const brushEditMode = useAppStore((state) => state.brushEditMode);
-  const startBrushEdit = useAppStore((state) => state.startBrushEdit);
-  const stopBrushEdit = useAppStore((state) => state.stopBrushEdit);
-
-  // Local state for text editing
-  const [editingTextId, setEditingTextId] = React.useState<string | null>(null);
-  const [editTextValue, setEditTextValue] = React.useState("");
-  const [editFontSize, setEditFontSize] = React.useState(14);
-  const [editingIsShape, setEditingIsShape] = React.useState(false); // Track if editing a shape (vs pure text annotation)
-
-  // Local state for name (label) editing
-  const [editingLabelId, setEditingLabelId] = React.useState<string | null>(
-    null,
-  );
-  const [editLabelValue, setEditLabelValue] = React.useState("");
+/**
+ * The waypoint's annotations: `tools` and the list's actions on one bar,
+ * then each annotation group (its annotations under it while expanded) and
+ * the annotations in none. A click selects an annotation (Shift a range,
+ * Cmd/Ctrl one more) or an annotation group, for the bar's actions; a
+ * double-click renames an annotation. An annotation drags by its grip onto
+ * an annotation group to move into it (onto its own, out of it).
+ */
+export function LayersPanel(props: { tools: React.ReactNode }) {
+  const shapes = useAppStore((s) => s.shapes);
+  const shapeGroups = useAppStore((s) => s.shapeGroups);
+  const hiddenShapeIds = useAppStore((s) => s.hiddenShapeIds);
+  const brushEditTargetId = useAppStore((s) => s.brushEditTargetId);
+  const brushEditMode = useAppStore((s) => s.brushEditMode);
+  // The store's actions, which never change.
+  const actions = useAppStore.getState();
 
   const [selectedGroupId, setSelectedGroupId] = React.useState<string | null>(
     null,
   );
   const [selectedShapeIds, setSelectedShapeIds] = React.useState<string[]>([]);
-
-  /** Anchor for Shift+click range selection (last plain or Cmd/Ctrl+click on an annotation). */
-  const shiftRangeAnchorIdRef = React.useRef<string | null>(null);
-
-  const [flashShapeIds, setFlashShapeIds] = React.useState<Set<string>>(
-    new Set(),
-  );
-  const [flashGroupId, setFlashGroupId] = React.useState<string | null>(null);
-
-  /** Single id for header actions that expect one layer, or group id. */
-  const selectedLayerId =
-    selectedGroupId ??
-    (selectedShapeIds.length === 1 ? selectedShapeIds[0] : null);
-
-  React.useEffect(() => {
-    setLayersPanelSelectedShapeIds(selectedShapeIds);
-    setLayersPanelSelectedGroupId(selectedGroupId);
-    if (selectedShapeIds.length === 1 && selectedGroupId === null) {
-      setSelectedShape(selectedShapeIds[0]);
-    } else {
-      setSelectedShape(null);
-    }
-  }, [
-    selectedShapeIds,
-    selectedGroupId,
-    setLayersPanelSelectedShapeIds,
-    setLayersPanelSelectedGroupId,
-    setSelectedShape,
-  ]);
+  // Where Shift+click's range starts: the last plain or Cmd/Ctrl+click.
+  const rangeAnchor = React.useRef<string | null>(null);
+  // Rows a copy or paste just took (they flash, and come into view).
+  const [pulse, setPulse] = React.useState<ReadonlySet<string>>(new Set());
+  const [editingTextId, setEditingTextId] = React.useState<string | null>(null);
+  const [renamingId, setRenamingId] = React.useState<string | null>(null);
+  // The color picker: on an annotation (`targetId`), else new annotations'.
+  const [picker, setPicker] = React.useState<{
+    anchor: React.RefObject<HTMLElement | null>;
+    rgba: Rgba;
+    targetId?: string;
+  } | null>(null);
 
   React.useEffect(() => {
-    if (!layersPanelSelectionFlash) return;
-
-    setFlashGroupId(layersPanelSelectionFlash.groupId);
-    setFlashShapeIds(new Set(layersPanelSelectionFlash.shapeIds));
-
-    const t = window.setTimeout(() => {
-      setFlashGroupId(null);
-      setFlashShapeIds(new Set());
-    }, 600);
+    if (pulse.size === 0) return;
+    const t = window.setTimeout(() => setPulse(new Set()), 600);
     return () => window.clearTimeout(t);
-  }, [layersPanelSelectionFlash]);
+  }, [pulse]);
 
-  React.useEffect(() => {
-    if (!layersPanelSelectionRequest) return;
-    setSelectedGroupId(layersPanelSelectionRequest.groupId);
-    setSelectedShapeIds(layersPanelSelectionRequest.shapeIds);
-    shiftRangeAnchorIdRef.current =
-      layersPanelSelectionRequest.shapeIds.at(-1) ?? null;
-    // Paste feedback: scroll after new items render. Pasting can enqueue multiple
-    // state updates; use a few delayed attempts to catch the scroll container
-    // once it becomes scrollable.
-    const scrollToBottom = () => {
-      const root = itemListRootRef.current;
-      if (!root) return;
+  // Index in drawing order, for the "Untitled N" default name.
+  const indexOf = new Map(shapes.map((s, i) => [s.id, i]));
+  const nameOf = (s: Shape) =>
+    s.metadata?.label || `Untitled ${(indexOf.get(s.id) ?? 0) + 1}`;
+  const shapeById = (id: string | null) =>
+    id === null ? undefined : shapes[indexOf.get(id) ?? -1];
 
-      const isScrollable = (el: Element) => {
-        if (!(el instanceof HTMLElement)) return false;
-        if (el.scrollHeight <= el.clientHeight) return false;
-        const style = window.getComputedStyle(el);
-        const oy = style.overflowY || style.overflow;
-        return oy === "auto" || oy === "scroll";
-      };
+  // The selection, less what's since been deleted.
+  const selectedGroup = shapeGroups.find((g) => g.id === selectedGroupId);
+  const selectedIds = selectedShapeIds.filter((id) => indexOf.has(id));
+  const selected = new Set(selectedIds);
+  const selectedShape =
+    selectedIds.length === 1 ? shapeById(selectedIds[0]) : undefined;
+  const copyIds = selectedGroup ? selectedGroup.shapeIds : selectedIds;
 
-      const findScrollParent = (start: Element | null) => {
-        let el: Element | null = start;
-        while (el) {
-          if (isScrollable(el)) return el as HTMLElement;
-          el = el.parentElement;
-        }
-        return null;
-      };
-
-      // Default mode: the <ul> inside ItemList is scrollable.
-      // Embedded edit-waypoint mode: the scroll container is higher up (collapsible body / panel).
-      const ul = root.querySelector("ul");
-      const scrollParent = findScrollParent(ul ?? root) ?? (ul as HTMLElement);
-      if (!scrollParent) return;
-      scrollParent.scrollTop = scrollParent.scrollHeight;
-    };
-
-    const raf1 = window.requestAnimationFrame(() => {
-      const raf2 = window.requestAnimationFrame(() => {
-        scrollToBottom();
-      });
-      void raf2;
-    });
-
-    const t1 = window.setTimeout(scrollToBottom, 50);
-    const t2 = window.setTimeout(scrollToBottom, 150);
-
-    return () => {
-      window.cancelAnimationFrame(raf1);
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, [layersPanelSelectionRequest]);
-
-  React.useEffect(() => {
-    if (
-      selectedGroupId !== null &&
-      !shapeGroups.some((g) => g.id === selectedGroupId)
-    ) {
-      setSelectedGroupId(null);
-    }
-    setSelectedShapeIds((prev) => {
-      const next = prev.filter((id) => shapes.some((a) => a.id === id));
-      return next.length === prev.length ? prev : next;
-    });
-    const anchor = shiftRangeAnchorIdRef.current;
-    if (anchor !== null && !shapes.some((a) => a.id === anchor)) {
-      shiftRangeAnchorIdRef.current = null;
-    }
-  }, [shapes, shapeGroups, selectedGroupId]);
-
-  const getLayerIcon = (annotation: Shape) => {
-    const dim = { width: "14px", height: "14px" } as const;
-    switch (annotation.type) {
-      case "polygon":
-        return <PolygonIcon style={dim} />;
-      case "line":
-        return <LineIcon style={dim} />;
-      case "polyline":
-        return <PolylineIcon style={dim} />;
-      case "point":
-        return <PointIcon style={dim} />;
-      case "text":
-        return <TextIcon style={dim} />;
-      default:
-        return <PointIcon style={dim} />;
-    }
-  };
-
-  // Stable index-based default for "Untitled N" labels
-  const annotationIndexMap = React.useMemo(() => {
-    const map = new Map<string, number>();
-    shapes.forEach((annotation, index) => {
-      map.set(annotation.id, index + 1);
-    });
-    return map;
-  }, [shapes]);
-
-  const getLayerName = (annotation: Shape) => {
-    const index = annotationIndexMap.get(annotation.id);
-    const defaultLabel = index !== undefined ? `Untitled ${index}` : "Untitled";
-    const baseLabel = annotation.metadata?.label || defaultLabel;
-
-    // For pure text shapes, just show the label
-    if (annotation.type === "text") {
-      return baseLabel;
-    }
-
-    // For shapes/points, append any text as a description
-    if (annotation.text) {
-      const textPreview =
-        annotation.text.length > 20
-          ? `${annotation.text.substring(0, 20)}…`
-          : annotation.text;
-      return `${baseLabel}: ${textPreview}`;
-    }
-
-    return baseLabel;
-  };
-
-  // Text editing functions
-  const handleEditText = (annotation: Shape) => {
-    let currentText = "";
-    let currentFontSize = 14;
-
-    if (annotation.type === "text") {
-      currentText = annotation.text;
-      currentFontSize = annotation.style.fontSize;
-      setEditingIsShape(false);
-    } else {
-      currentText = annotation.text || "";
-      currentFontSize = 14; // Default for shapes
-      setEditingIsShape(true);
-    }
-
-    setEditTextValue(currentText);
-    setEditFontSize(currentFontSize);
-    setEditingTextId(annotation.id);
-  };
-
-  const handleSubmitTextEdit = () => {
-    if (editingTextId) {
-      // Use updateShapeText which works for both text shapes and shapes with text
-      updateShapeText(editingTextId, editTextValue?.trim() || "");
-    }
-    setEditingTextId(null);
-    setEditTextValue("");
-    setEditFontSize(14);
-    setEditingIsShape(false);
-  };
-
-  // Name (label) editing functions
-  const handleEditLabel = (annotation: Shape) => {
-    setEditLabelValue(annotation.metadata?.label || "");
-    setEditingLabelId(annotation.id);
-  };
-
-  const handleSubmitLabelEdit = () => {
-    if (editingLabelId) {
-      updateShapeLabel(editingLabelId, editLabelValue);
-    }
-    setEditingLabelId(null);
-    setEditLabelValue("");
-  };
-
-  const handleCancelLabelEdit = () => {
-    setEditingLabelId(null);
-    setEditLabelValue("");
-  };
-
-  const handleCancelTextEdit = () => {
-    setEditingTextId(null);
-    setEditTextValue("");
-    setEditFontSize(14);
-    setEditingIsShape(false);
-  };
-
-  // Convert groups to ListItem format
-  const groupItems: ListItem[] = shapeGroups.map((group) => {
-    const groupAnnotations = shapes.filter((a) =>
-      group.shapeIds.includes(a.id),
-    );
-
-    const groupIsHidden =
-      groupAnnotations.length > 0 &&
-      groupAnnotations.every((annotation) => hiddenShapeIds.has(annotation.id));
-
-    const children: ListItem[] = groupAnnotations.map((annotation) => ({
-      id: annotation.id,
-      title: getLayerName(annotation),
-      isHidden: hiddenShapeIds.has(annotation.id),
-      icon: getLayerIcon(annotation),
-      isExpanded: group.isExpanded,
-      isActive: selectedShapeIds.includes(annotation.id),
-      pulse: flashShapeIds.has(annotation.id),
-      metadata: { shape: annotation, type: "shape" },
-    }));
-
-    return {
-      id: group.id,
-      title: group.name,
-      subtitle: `${groupAnnotations.length} ${groupAnnotations.length === 1 ? "annotation" : "annotations"}`,
-      isHidden: groupIsHidden,
-      isExpanded: group.isExpanded,
-      isActive: selectedGroupId === group.id,
-      pulse: flashGroupId === group.id,
-      icon: <FolderIcon className={styles.metaIcon} />,
-      children,
-      metadata: { group, type: "group" },
-    };
-  });
-
-  // Convert ungrouped shapes to ListItem format
-  const ungroupedAnnotations = shapes.filter((annotation) => {
-    return !shapeGroups.some((group) => group.shapeIds.includes(annotation.id));
-  });
-
-  const annotationItems: ListItem[] = ungroupedAnnotations.map(
-    (annotation) => ({
-      id: annotation.id,
-      title: getLayerName(annotation),
-      isHidden: hiddenShapeIds.has(annotation.id),
-      icon: getLayerIcon(annotation),
-      isActive: selectedShapeIds.includes(annotation.id),
-      pulse: flashShapeIds.has(annotation.id),
-      metadata: { shape: annotation, type: "shape" },
-    }),
-  );
-
-  // Combine groups and ungrouped shapes
-  const allItems = [...groupItems, ...annotationItems];
-
-  /** Flat annotation order as rendered (groups top-to-bottom, then ungrouped), for Shift+range select. */
-  const orderedAnnotationIdsInPanel = React.useMemo(() => {
-    const ids: string[] = [];
-    for (const group of shapeGroups) {
-      for (const a of shapes) {
-        if (group.shapeIds.includes(a.id)) ids.push(a.id);
-      }
-    }
-    for (const a of shapes) {
-      const inGroup = shapeGroups.some((g) => g.shapeIds.includes(a.id));
-      if (!inGroup) ids.push(a.id);
-    }
-    return ids;
-  }, [shapes, shapeGroups]);
-
-  const handleItemClick = (item: ListItem, event: React.MouseEvent) => {
-    const meta = item.metadata;
-    if (meta?.type === "group") {
-      setSelectedGroupId(item.id);
-      setSelectedShapeIds([]);
-      shiftRangeAnchorIdRef.current = null;
+  // The annotations' order as listed, for Shift+click (filled as rows render).
+  const order: string[] = [];
+  const selectShape = (id: string, e: React.MouseEvent) => {
+    setSelectedGroupId(null);
+    if (e.shiftKey) {
+      const to = order.indexOf(id);
+      const at = order.indexOf(rangeAnchor.current ?? selectedIds[0] ?? id);
+      const from = at < 0 ? to : at;
+      setSelectedShapeIds(
+        order.slice(Math.min(from, to), Math.max(from, to) + 1),
+      );
       return;
     }
-    if (meta?.type === "shape") {
-      const annId = meta.shape.id;
-      setSelectedGroupId(null);
+    rangeAnchor.current = id;
+    if (!(e.metaKey || e.ctrlKey)) setSelectedShapeIds([id]);
+    else if (selected.has(id))
+      setSelectedShapeIds(selectedIds.filter((s) => s !== id));
+    else setSelectedShapeIds([...selectedIds, id]);
+  };
+  const selectGroup = (id: string) => {
+    setSelectedGroupId(id);
+    setSelectedShapeIds([]);
+    rangeAnchor.current = null;
+  };
 
-      if (event.shiftKey) {
-        const flat = orderedAnnotationIdsInPanel;
-        const anchor =
-          shiftRangeAnchorIdRef.current ?? selectedShapeIds[0] ?? annId;
-        let i0 = flat.indexOf(anchor);
-        let i1 = flat.indexOf(annId);
-        if (i0 < 0) i0 = i1;
-        if (i1 < 0) i1 = i0;
-        if (i0 < 0 && i1 < 0) {
-          setSelectedShapeIds([annId]);
-        } else {
-          const lo = Math.min(i0, i1);
-          const hi = Math.max(i0, i1);
-          setSelectedShapeIds(flat.slice(lo, hi + 1));
-        }
-        return;
-      }
-
-      if (event.metaKey || event.ctrlKey) {
-        setSelectedShapeIds((prev) => {
-          const next = new Set(prev);
-          if (next.has(annId)) {
-            next.delete(annId);
-          } else {
-            next.add(annId);
-          }
-          return Array.from(next);
-        });
-        shiftRangeAnchorIdRef.current = annId;
-        return;
-      }
-
-      setSelectedShapeIds([annId]);
-      shiftRangeAnchorIdRef.current = annId;
+  /** Shows them all if all are hidden, else hides the shown ones. */
+  const toggleShown = (ids: string[]) => {
+    const allHidden = ids.every((id) => hiddenShapeIds.has(id));
+    for (const id of ids) {
+      if (allHidden || !hiddenShapeIds.has(id))
+        actions.toggleShapeVisibility(id);
     }
   };
 
-  const handleToggleVisibility = (itemId: string) => {
-    // Find if it's a group or annotation
-    const group = shapeGroups.find((g) => g.id === itemId);
+  // An annotation dropped on an annotation group moves into it; dropped on
+  // its own, it leaves it.
+  const moveToGroup = (shapeId: string, groupId: string) => {
+    const wasIn = shapeGroups
+      .find((g) => g.id === groupId)
+      ?.shapeIds.includes(shapeId);
+    for (const g of shapeGroups) {
+      if (g.shapeIds.includes(shapeId))
+        actions.removeShapeFromGroup(g.id, shapeId);
+    }
+    if (!wasIn) actions.addShapeToGroup(groupId, shapeId);
+  };
 
-    if (group) {
-      const allHidden =
-        group.shapeIds.length > 0 &&
-        group.shapeIds.every((annotationId) =>
-          hiddenShapeIds.has(annotationId),
-        );
-
-      group.shapeIds.forEach((annotationId) => {
-        const isHidden = hiddenShapeIds.has(annotationId);
-
-        // If any are visible, hide all; if all are hidden, show all.
-        if (allHidden && isHidden) {
-          toggleShapeVisibility(annotationId);
-        } else if (!allHidden && !isHidden) {
-          toggleShapeVisibility(annotationId);
-        }
-      });
-    } else if (
-      selectedShapeIds.length > 1 &&
-      selectedShapeIds.includes(itemId)
-    ) {
-      const ids = selectedShapeIds;
-      const allHidden =
-        ids.length > 0 && ids.every((id) => hiddenShapeIds.has(id));
-      ids.forEach((annotationId) => {
-        const isHidden = hiddenShapeIds.has(annotationId);
-        if (allHidden && isHidden) {
-          toggleShapeVisibility(annotationId);
-        } else if (!allHidden && !isHidden) {
-          toggleShapeVisibility(annotationId);
-        }
-      });
-    } else {
-      // Toggle visibility for individual annotation
-      toggleShapeVisibility(itemId);
+  const copy = async () => {
+    setPulse(new Set(selectedGroup ? [selectedGroup.id, ...copyIds] : copyIds));
+    const ids = new Set(copyIds);
+    const toCopy = shapes.filter((s) => ids.has(s.id));
+    if (toCopy.length === 0) return;
+    try {
+      await writeShapesToSystemClipboard(toCopy);
+    } catch (e) {
+      console.warn("Copy shapes to clipboard failed", e);
     }
   };
 
-  const headerSelectedAnnotation =
-    selectedLayerId == null
-      ? undefined
-      : shapes.find((a) => a.id === selectedLayerId);
-
-  const layerColorLocked =
-    headerSelectedAnnotation != null &&
-    isAnnotationLayerColorLocked(headerSelectedAnnotation);
-
-  const handleHeaderColorClick = (
-    event: React.MouseEvent<HTMLButtonElement>,
-  ) => {
-    const anchor = event.currentTarget.getBoundingClientRect();
-    const ann = headerSelectedAnnotation;
-    if (ann && isAnnotationLayerColorLocked(ann)) {
+  // Pasted annotations come in selected.
+  const paste = async () => {
+    let read: Shape[] | null;
+    try {
+      read = await readShapesFromSystemClipboard();
+    } catch (e) {
+      console.warn("Read shapes from clipboard failed", e);
       return;
     }
-    if (ann && onOpenAnnotationColorPicker) {
-      onOpenAnnotationColorPicker(ann.id, getAnnotationRgba(ann), anchor);
-      return;
-    }
-    onOpenGlobalColorPicker?.(anchor);
+    if (!read?.length) return;
+    const pasted = cloneShapesForPaste(read);
+    actions.addShapesBatch(pasted);
+    const ids = pasted.map((s) => s.id);
+    setSelectedGroupId(null);
+    setSelectedShapeIds(ids);
+    rangeAnchor.current = ids.at(-1) ?? null;
+    setPulse(new Set(ids));
   };
 
-  const headerColorDisabled = (() => {
-    if (!selectedLayerId) {
-      return true;
-    }
-    const ann = headerSelectedAnnotation;
-    if (ann) {
-      if (isAnnotationLayerColorLocked(ann)) {
-        return true;
-      }
-      return !onOpenAnnotationColorPicker && !onOpenGlobalColorPicker;
-    }
-    const grp = shapeGroups.find((g) => g.id === selectedLayerId);
-    if (grp) {
-      return !onOpenGlobalColorPicker;
-    }
-    return true;
-  })();
-
-  const handleHeaderDeleteClick = () => {
-    if (selectedGroupId) {
-      deleteGroup(selectedGroupId);
-      setSelectedGroupId(null);
-      setSelectedShapeIds([]);
-      return;
-    }
-    if (selectedShapeIds.length === 0) {
-      return;
-    }
-    for (const id of selectedShapeIds) {
-      removeShape(id);
-    }
+  const deleteSelected = () => {
+    if (selectedGroup) actions.deleteGroup(selectedGroup.id);
+    else for (const id of selectedIds) actions.removeShape(id);
+    setSelectedGroupId(null);
     setSelectedShapeIds([]);
   };
 
-  const handleHeaderEditTextClick = () => {
-    if (selectedShapeIds.length !== 1) return;
-    const ann = shapes.find((a) => a.id === selectedShapeIds[0]);
-    if (ann) {
-      handleEditText(ann);
-    }
-  };
+  // A second click closes it.
+  const openPicker = (anchor: HTMLElement) =>
+    setPicker(
+      picker
+        ? null
+        : {
+            anchor: { current: anchor },
+            ...(selectedShape
+              ? { rgba: rgbaOf(selectedShape), targetId: selectedShape.id }
+              : { rgba: useAppStore.getState().globalColor }),
+          },
+    );
 
-  const headerEditTextDisabled =
-    selectedShapeIds.length !== 1 ||
-    selectedGroupId !== null ||
-    !shapes.some((a) => a.id === selectedShapeIds[0]);
-
-  // An annotation dropped on a group moves into it.
-  const handleItemDrop = (draggedId: string, targetId: string) => {
-    // Find if target is a group
-    const targetGroup = shapeGroups.find((g) => g.id === targetId);
-    if (!targetGroup) return;
-
-    // First, remove the annotation from any groups it already belongs to
-    shapeGroups.forEach((group) => {
-      if (group.shapeIds.includes(draggedId)) {
-        removeShapeFromGroup(group.id, draggedId);
-      }
-    });
-
-    // Then add it to the target group if not already present
-    if (!targetGroup.shapeIds.includes(draggedId)) {
-      addShapeToGroup(targetId, draggedId);
-    }
-  };
-
-  const itemActions = (item: ListItem) => {
-    if (item.metadata?.type === "shape") {
-      const annotation = item.metadata.shape;
-      const isPolygon = annotation.type === "polygon";
-
-      return (
-        <div className={styles.brushEditActions}>
-          {isPolygon
-            ? brushModes.map(({ mode, title, Icon }) => {
-                const active =
-                  brushEditTargetId === annotation.id && brushEditMode === mode;
+  const annotationRow = (shape: Shape, inGroup: boolean) => {
+    order.push(shape.id);
+    const name = nameOf(shape);
+    const shown = !hiddenShapeIds.has(shape.id);
+    const brushing = brushEditTargetId === shape.id;
+    const Icon = kindIcon[shape.type];
+    // In a selection of several, its eye shows or hides them all.
+    const eyeIds =
+      selectedIds.length > 1 && selected.has(shape.id)
+        ? selectedIds
+        : [shape.id];
+    return (
+      <Row
+        key={shape.id}
+        id={shape.id}
+        name={name}
+        draggable
+        pulse={pulse.has(shape.id)}
+        className={cx(
+          inGroup && styles.child,
+          selected.has(shape.id) && minervaTheme.selectLeft,
+          !shown && styles.hidden,
+          brushing && styles.brushing,
+        )}
+      >
+        <button
+          type="button"
+          className={cx(minervaTheme.focusRing, styles.select)}
+          onClick={(e) => selectShape(shape.id, e)}
+          onDoubleClick={() => setRenamingId(shape.id)}
+        >
+          <Icon aria-hidden />
+          <span className={styles.lines}>
+            <span className={styles.name}>{name}</span>
+            {shape.type !== "text" && shape.text ? (
+              <span className={styles.note}>{shape.text}</span>
+            ) : null}
+          </span>
+        </button>
+        <span className={cx(styles.acts, minervaTheme.quietRow)}>
+          {shape.type === "polygon"
+            ? brushModes.map(({ mode, title, label, Icon: BrushIcon }) => {
+                const on = brushing && brushEditMode === mode;
                 return (
                   <PanelIconButton
                     key={mode}
                     variant="row"
-                    active={active}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      // Ensure polygon is visible before editing
-                      if (hiddenShapeIds.has(annotation.id)) {
-                        toggleShapeVisibility(annotation.id);
-                      }
-                      if (active) {
-                        stopBrushEdit();
-                      } else {
-                        startBrushEdit(annotation.id, mode);
-                      }
-                    }}
+                    active={on}
+                    aria-pressed={on}
                     title={title}
+                    aria-label={label(name)}
+                    onClick={() =>
+                      on
+                        ? actions.stopBrushEdit()
+                        : actions.startBrushEdit(shape.id, mode)
+                    }
                   >
-                    <Icon className={styles.brushEditIcon} />
+                    <BrushIcon aria-hidden />
                   </PanelIconButton>
                 );
               })
             : null}
-        </div>
-      );
-    }
-    return null;
+          <ChannelVisibilitySwatch
+            visible={shown}
+            title={shown ? "Hide" : "Show"}
+            ariaLabel={`${shown ? "Hide" : "Show"} ${name}`}
+            onClick={() => toggleShown(eyeIds)}
+          />
+        </span>
+      </Row>
+    );
   };
 
-  const handleItemDoubleClick = (item: ListItem) => {
-    if (item.metadata?.type === "shape") {
-      handleEditLabel(item.metadata.shape);
-    }
+  const groupRow = (group: ShapeGroup, members: Shape[]) => {
+    const shown =
+      !members.length || members.some((s) => !hiddenShapeIds.has(s.id));
+    const fold = group.isExpanded ? "Collapse" : "Expand";
+    return (
+      <Row
+        key={group.id}
+        id={group.id}
+        name={group.name}
+        pulse={pulse.has(group.id)}
+        className={cx(
+          selectedGroup === group && minervaTheme.selectLeft,
+          !shown && styles.hidden,
+        )}
+      >
+        <PanelIconButton
+          variant="row"
+          title={fold}
+          aria-label={`${fold} ${group.name}`}
+          aria-expanded={group.isExpanded}
+          onClick={() => actions.toggleGroupExpanded(group.id)}
+        >
+          <ChevronIcon direction={group.isExpanded ? "down" : "right"} />
+        </PanelIconButton>
+        <button
+          type="button"
+          className={cx(minervaTheme.focusRing, styles.select)}
+          onClick={() => selectGroup(group.id)}
+        >
+          <FolderIcon aria-hidden />
+          <span className={styles.lines}>
+            <span className={styles.name}>{group.name}</span>
+            <span className={styles.note}>
+              {members.length}{" "}
+              {members.length === 1 ? "annotation" : "annotations"}
+            </span>
+          </span>
+        </button>
+        <span className={cx(styles.acts, minervaTheme.quietRow)}>
+          <ChannelVisibilitySwatch
+            visible={shown}
+            title={shown ? "Hide all" : "Show all"}
+            ariaLabel={`${shown ? "Hide" : "Show"} all of ${group.name}`}
+            disabled={members.length === 0}
+            onClick={() => toggleShown(members.map((s) => s.id))}
+          />
+        </span>
+      </Row>
+    );
   };
 
-  const layerMetaButtons = (
-    <>
-      <PanelIconButton
-        onClick={() => createGroup()}
-        title="Add annotation group"
-        aria-label="Add annotation group"
-      >
-        <FolderIcon />
-      </PanelIconButton>
-      <PanelIconButton
-        onClick={handleHeaderEditTextClick}
-        disabled={headerEditTextDisabled}
-        title="Edit text"
-      >
-        <CursorIcon />
-      </PanelIconButton>
-      <PanelIconButton
-        onClick={handleHeaderColorClick}
-        disabled={headerColorDisabled}
-        title={
-          layerColorLocked
-            ? "Color locked"
-            : headerColorDisabled ||
-                shapes.some((a) => a.id === selectedLayerId)
-              ? "Color"
-              : "New annotation color"
-        }
-      >
-        <AnnotationColorIcon />
-      </PanelIconButton>
-      {waypointClipboardActions}
-      <PanelIconButton
-        onClick={handleHeaderDeleteClick}
-        disabled={!selectedGroupId && selectedShapeIds.length === 0}
-        title={
-          selectedGroupId
-            ? "Delete annotation group"
-            : selectedShapeIds.length > 1
-              ? "Delete annotations"
-              : "Delete annotation"
-        }
-      >
-        <TrashIcon />
-      </PanelIconButton>
-    </>
-  );
+  const grouped = new Set(shapeGroups.flatMap((g) => g.shapeIds));
+  const rows = [
+    ...shapeGroups.flatMap((group) => {
+      const ids = new Set(group.shapeIds);
+      const members = shapes.filter((s) => ids.has(s.id));
+      return [
+        groupRow(group, members),
+        ...(group.isExpanded ? members.map((s) => annotationRow(s, true)) : []),
+      ];
+    }),
+    ...shapes
+      .filter((s) => !grouped.has(s.id))
+      .map((s) => annotationRow(s, false)),
+  ];
 
-  const hasUnifiedToolbar = !!toolbarSlot;
+  const editing = shapeById(editingTextId);
+  const renaming = shapeById(renamingId);
 
   return (
-    <div className={styles.layersPanel}>
-      {hasUnifiedToolbar ? (
-        <div className={styles.layersUnifiedTop}>
-          <div className={styles.layersToolbarSlot}>{toolbarSlot}</div>
-          <div className={styles.layersMetaCluster}>{layerMetaButtons}</div>
+    <>
+      <div className={styles.toolbar}>
+        <div className={styles.tools}>{props.tools}</div>
+        <div className={styles.listActions}>
+          <PanelIconButton
+            title="Add annotation group"
+            onClick={() => actions.createGroup()}
+          >
+            <FolderIcon />
+          </PanelIconButton>
+          <PanelIconButton
+            title="Edit text"
+            disabled={!selectedShape}
+            onClick={() => setEditingTextId(selectedShape?.id ?? null)}
+          >
+            <CursorIcon />
+          </PanelIconButton>
+          <PanelIconButton
+            title={
+              selectedShape
+                ? colorLocked(selectedShape)
+                  ? "Color locked"
+                  : "Color"
+                : selectedGroup
+                  ? "New annotation color"
+                  : "Color"
+            }
+            disabled={
+              selectedShape ? colorLocked(selectedShape) : !selectedGroup
+            }
+            onClick={(e) => openPicker(e.currentTarget)}
+          >
+            <AnnotationColorIcon />
+          </PanelIconButton>
+          <PanelIconButton
+            title="Copy annotations"
+            disabled={copyIds.length === 0}
+            onClick={() => void copy()}
+          >
+            <CopyAnnotationsIcon />
+          </PanelIconButton>
+          <PanelIconButton
+            title="Paste annotations"
+            onClick={() => void paste()}
+          >
+            <PasteAnnotationsIcon />
+          </PanelIconButton>
+          <PanelIconButton
+            title={
+              selectedGroup
+                ? "Delete annotation group"
+                : selectedIds.length > 1
+                  ? "Delete annotations"
+                  : "Delete annotation"
+            }
+            disabled={!selectedGroup && selectedIds.length === 0}
+            onClick={deleteSelected}
+          >
+            <TrashIcon aria-hidden />
+          </PanelIconButton>
         </div>
-      ) : null}
-
-      <div ref={itemListRootRef} className={styles.itemListRoot}>
-        <ItemList
-          className={className}
-          variant={itemListVariant}
-          items={allItems}
-          title="Annotations"
-          noHeader={hasUnifiedToolbar}
-          emptyMessage="No annotations yet"
-          onItemClick={handleItemClick}
-          onToggleVisibility={handleToggleVisibility}
-          onItemDoubleClick={handleItemDoubleClick}
-          onToggleExpand={toggleGroupExpanded}
-          onItemDrop={handleItemDrop}
-          showVisibilityToggle={true}
-          visibilityToggleLeading={true}
-          compactRows={true}
-          showExpandToggle={true}
-          headerActions={
-            hasUnifiedToolbar ? undefined : (
-              <div className={styles.layersMetaCluster}>{layerMetaButtons}</div>
-            )
-          }
-          itemActions={itemActions}
-        />
       </div>
 
-      {/* Text Edit Modal */}
-      {editingTextId && (
-        <TextEditPanel
-          title={editingIsShape ? "Edit label" : "Edit text"}
-          textValue={editTextValue}
-          fontSize={editFontSize}
-          onTextChange={setEditTextValue}
-          onFontSizeChange={setEditFontSize}
-          onSubmit={handleSubmitTextEdit}
-          onCancel={handleCancelTextEdit}
-          submitButtonText={editingIsShape ? "Update label" : "Update text"}
-          allowEmpty={editingIsShape} // Allow empty text for shapes (to remove labels)
-        />
+      {rows.length === 0 ? (
+        <div className={panel.emptyMessage}>No annotations yet.</div>
+      ) : (
+        <DragDrop
+          onDrop={(dragged, over) => {
+            if (over) moveToGroup(String(dragged.id), String(over.id));
+          }}
+        >
+          <ul className={styles.list}>{rows}</ul>
+        </DragDrop>
       )}
 
-      {/* Name (label) Edit Modal */}
-      {editingLabelId && (
+      {editing ? (
         <TextEditPanel
+          key={editing.id}
+          title="Edit text"
+          text={editing.text ?? ""}
+          fontSize={
+            editing.type === "text" ? editing.style.fontSize : undefined
+          }
+          submitButtonText="Update text"
+          allowEmpty={editing.type !== "text"}
+          onSubmit={(text, fontSize) => {
+            if (editing.type === "text")
+              actions.updateTextShape(editing.id, text, fontSize);
+            else actions.updateShapeText(editing.id, text);
+            setEditingTextId(null);
+          }}
+          onCancel={() => setEditingTextId(null)}
+        />
+      ) : null}
+
+      {renaming ? (
+        <TextEditPanel
+          key={renaming.id}
           title="Rename annotation"
-          textValue={editLabelValue}
-          onTextChange={setEditLabelValue}
-          onSubmit={handleSubmitLabelEdit}
-          onCancel={handleCancelLabelEdit}
-          submitButtonText="Save"
-          showFontSize={false}
+          text={renaming.metadata?.label ?? ""}
           singleLine
           placeholder="Name"
+          submitButtonText="Save"
+          onSubmit={(name) => {
+            actions.updateShapeLabel(renaming.id, name);
+            setRenamingId(null);
+          }}
+          onCancel={() => setRenamingId(null)}
         />
-      )}
-    </div>
-  );
-};
+      ) : null}
 
-export { LayersPanel };
-export type { LayersPanelProps };
+      {picker ? (
+        <ColorPickerPopover
+          anchor={picker.anchor}
+          color={{ r: picker.rgba[0], g: picker.rgba[1], b: picker.rgba[2] }}
+          onClose={() => setPicker(null)}
+          onChange={({ r, g, b }) => {
+            // The picker has no alpha: the color keeps its own.
+            const next: Rgba = [r, g, b, picker.rgba[3]];
+            if (picker.targetId) applyColor(picker.targetId, next);
+            else actions.setGlobalColor(next);
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * A row of the list. An annotation's drags by its "⋮⋮" grip; an annotation
+ * group's takes the drop. A flashed (`pulse`) row scrolls into view.
+ */
+function Row(props: {
+  id: string;
+  /** Read out while dragged or dropped on (`DragDrop`). */
+  name: string;
+  draggable?: boolean;
+  pulse: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const { id, draggable, pulse } = props;
+  const data = { name: props.name };
+  const drag = useDraggable({ id, data, disabled: !draggable });
+  const drop = useDroppable({ id, data, disabled: draggable });
+  const node = draggable ? drag.node : drop.node;
+  React.useEffect(() => {
+    if (pulse) node.current?.scrollIntoView({ block: "nearest" });
+  }, [pulse, node]);
+  return (
+    <li
+      ref={draggable ? drag.setNodeRef : drop.setNodeRef}
+      className={cx(
+        styles.row,
+        props.className,
+        pulse && styles.pulse,
+        drag.isDragging && draggingClass,
+        drop.isOver && styles.dropTarget,
+      )}
+      style={{ transform: CSS.Translate.toString(drag.transform) }}
+    >
+      {draggable ? (
+        <span
+          ref={drag.setActivatorNodeRef}
+          className={cx(dragHandleClass, styles.grip)}
+          title="Move to annotation group"
+          aria-hidden
+          {...drag.listeners}
+        >
+          ⋮⋮
+        </span>
+      ) : null}
+      {props.children}
+    </li>
+  );
+}

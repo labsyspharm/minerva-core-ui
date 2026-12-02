@@ -1,110 +1,96 @@
-import type { FC } from "react";
+import { type KeyboardEvent, useId, useState } from "react";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
 import styles from "./TextEditPanel.module.css";
 
-export interface TextEditPanelProps {
+/**
+ * A centered box to type an annotation's text in (with a font size field
+ * when given `fontSize`), or its name (`singleLine`). It keeps its own
+ * draft: the submit button, Ctrl+Enter (Enter on one line) hands it to
+ * `onSubmit`; Escape cancels.
+ */
+export function TextEditPanel(props: {
   title: string;
-  textValue: string;
-  onTextChange: (text: string) => void;
-  onSubmit: () => void;
-  onCancel: () => void;
-  submitButtonText: string;
-  /** Allow empty text (for removing labels from shapes). */
-  allowEmpty?: boolean;
-  /** Show font-size field (default true). */
-  showFontSize?: boolean;
+  text: string;
   fontSize?: number;
-  onFontSizeChange?: (fontSize: number) => void;
-  /** Use a single-line input instead of textarea (e.g. rename). */
   singleLine?: boolean;
   placeholder?: string;
-}
-
-export const TextEditPanel: FC<TextEditPanelProps> = ({
-  title,
-  textValue,
-  fontSize = 14,
-  onTextChange,
-  onFontSizeChange,
-  onSubmit,
-  onCancel,
-  submitButtonText,
-  allowEmpty = false,
-  showFontSize = true,
-  singleLine = false,
-  placeholder = "Enter text",
-}) => {
-  const canSubmit = allowEmpty || !!textValue?.trim();
+  submitButtonText: string;
+  /** Empty text can be submitted (removes a shape's text). */
+  allowEmpty?: boolean;
+  onSubmit: (text: string, fontSize?: number) => void;
+  onCancel: () => void;
+}) {
+  const [text, setText] = useState(props.text);
+  const [fontSize, setFontSize] = useState(props.fontSize);
+  const fontSizeId = useId();
+  const canSubmit = props.allowEmpty || Boolean(text.trim());
+  const submit = () => {
+    if (canSubmit) props.onSubmit(text, fontSize);
+  };
+  const field = {
+    value: text,
+    placeholder: props.placeholder ?? "Enter text",
+    onChange: (e: { target: { value: string } }) => setText(e.target.value),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === "Escape") props.onCancel();
+      else if (e.key === "Enter" && (props.singleLine || e.ctrlKey)) submit();
+    },
+  };
   return (
-    <div className={`${minervaTheme.surface} ${styles.panel}`}>
-      <div className={styles.title}>{title}</div>
+    <div className={cx(minervaTheme.surface, styles.panel)}>
+      <div className={styles.title}>{props.title}</div>
 
-      {showFontSize ? (
+      {fontSize === undefined ? null : (
         <div className={styles.field}>
-          <label htmlFor="fontSizeInput" className={styles.label}>
+          <label htmlFor={fontSizeId} className={styles.label}>
             Font size
           </label>
           <input
-            aria-label="Font size"
-            id="fontSizeInput"
+            id={fontSizeId}
             type="number"
             value={fontSize}
-            onChange={(e) =>
-              onFontSizeChange?.(parseInt(e.target.value, 10) || 14)
-            }
+            onChange={(e) => setFontSize(parseInt(e.target.value, 10) || 14)}
             min="8"
             max="72"
-            className={`${minervaTheme.input} ${styles.numberInput}`}
+            className={cx(minervaTheme.input, styles.numberInput)}
           />
         </div>
-      ) : null}
+      )}
 
-      {singleLine ? (
+      {props.singleLine ? (
         <input
+          // biome-ignore lint/a11y/noAutofocus: the box opens to type in.
+          autoFocus
           type="text"
-          value={textValue}
-          onChange={(e) => onTextChange(e.target.value)}
-          placeholder={placeholder}
-          className={`${minervaTheme.input} ${styles.textInput}`}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              onSubmit();
-            } else if (e.key === "Escape") {
-              onCancel();
-            }
-          }}
+          className={cx(minervaTheme.input, styles.textInput)}
+          {...field}
         />
       ) : (
         <textarea
-          value={textValue}
-          onChange={(e) => onTextChange(e.target.value)}
-          placeholder={placeholder}
-          className={`${minervaTheme.input} ${styles.textarea}`}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && e.ctrlKey) {
-              onSubmit();
-            } else if (e.key === "Escape") {
-              onCancel();
-            }
-          }}
+          // biome-ignore lint/a11y/noAutofocus: the box opens to type in.
+          autoFocus
+          className={cx(minervaTheme.input, styles.textarea)}
+          {...field}
         />
       )}
 
       <div className={styles.actions}>
-        <PanelActionButton type="button" onClick={onCancel}>
-          Cancel
-        </PanelActionButton>
+        <PanelActionButton onClick={props.onCancel}>Cancel</PanelActionButton>
         <PanelActionButton
-          type="button"
-          onClick={onSubmit}
+          onClick={submit}
           disabled={!canSubmit}
           active={canSubmit}
-          title={singleLine ? undefined : `${submitButtonText} (Ctrl+Enter)`}
+          title={
+            props.singleLine
+              ? undefined
+              : `${props.submitButtonText} (Ctrl+Enter)`
+          }
         >
-          {submitButtonText}
+          {props.submitButtonText}
         </PanelActionButton>
       </div>
     </div>
   );
-};
+}

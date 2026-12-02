@@ -153,42 +153,6 @@ export const ellipseToPolygon = (
   return points;
 };
 
-export const lineToPolygon = (
-  start: [number, number],
-  end: [number, number],
-  lineWidth: number = 3,
-): [number, number][] => {
-  const [startX, startY] = start;
-  const [endX, endY] = end;
-
-  const dx = endX - startX;
-  const dy = endY - startY;
-  const length = Math.sqrt(dx * dx + dy * dy);
-
-  if (length === 0) {
-    const halfWidth = lineWidth / 2;
-    return [
-      [startX - halfWidth, startY - halfWidth],
-      [startX + halfWidth, startY - halfWidth],
-      [startX + halfWidth, startY + halfWidth],
-      [startX - halfWidth, startY + halfWidth],
-      [startX - halfWidth, startY - halfWidth],
-    ];
-  }
-
-  const nx = -dy / length;
-  const ny = dx / length;
-  const halfWidth = lineWidth / 2;
-
-  return [
-    [startX + nx * halfWidth, startY + ny * halfWidth],
-    [endX + nx * halfWidth, endY + ny * halfWidth],
-    [endX - nx * halfWidth, endY - ny * halfWidth],
-    [startX - nx * halfWidth, startY - ny * halfWidth],
-    [startX + nx * halfWidth, startY + ny * halfWidth],
-  ];
-};
-
 export const textToPolygon = (
   position: [number, number],
   text: string,

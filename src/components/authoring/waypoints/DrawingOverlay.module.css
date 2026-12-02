@@ -1,4 +1,6 @@
-.errorToast {
+/* At the window's bottom center. */
+.errorToast,
+.hintBar {
   position: fixed;
   bottom: 16px;
   left: 50%;
@@ -7,35 +9,18 @@
   color: var(--minerva-ink);
   padding: 8px 16px;
   border: 1px solid var(--minerva-edge);
-  border-radius: 0;
   font-family: var(--minerva-font);
   font-size: 14px;
   z-index: 1000;
 }
 
 .hintBar {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: var(--minerva-paper);
-  color: var(--minerva-ink);
   padding: 8px 20px;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  font-family: var(--minerva-font);
   font-size: 13px;
-  z-index: 1000;
   display: flex;
   gap: 16px;
   align-items: center;
   white-space: nowrap;
-}
-
-.hintAdd,
-.hintRemove,
-.hintConfirm {
-  color: var(--minerva-ink);
 }
 
 .hintCancel,
@@ -56,7 +41,6 @@
   background-color: var(--minerva-paper);
   border: 1px solid var(--minerva-edge);
   padding: 12px;
-  border-radius: 0;
   z-index: 1001;
   max-width: 90vw;
 }
