@@ -27,18 +27,10 @@
   box-sizing: border-box;
 }
 
-.addWrap {
-  position: relative;
+/* The "+" menu's button, quiet until under the pointer or open. */
+.add {
   display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  align-self: center;
-}
-
-.addWrap .addMenu {
-  top: 100%;
-  left: 0;
-  right: auto;
+  flex: none;
 }
 
 .intakeRow {
@@ -49,31 +41,6 @@
   flex: 1 1 auto;
   min-width: 0;
   padding: 2px 0 4px;
-}
-
-.addTrigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: var(--minerva-quiet);
-  box-shadow: none;
-}
-
-.addTrigger:hover:not(:disabled) {
-  color: var(--minerva-ink);
-  background: var(--minerva-wash);
-}
-
-.addTrigger:disabled {
-  opacity: 0.45;
-  cursor: wait;
 }
 
 .tagline {

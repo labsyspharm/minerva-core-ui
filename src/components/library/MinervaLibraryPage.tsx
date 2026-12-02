@@ -3,6 +3,7 @@ import { cx } from "@/components/shared/cx";
 import InfoIcon from "@/components/shared/icons/info.svg?react";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { TruncatedName } from "@/components/shared/TruncatedName";
@@ -269,9 +270,7 @@ export function MinervaLibraryPage() {
   const [summaries, setSummaries] = React.useState<StorySummary[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [busyId, setBusyId] = React.useState<string | null>(null);
-  const [addOpen, setAddOpen] = React.useState(false);
   const [shelfBusy, setShelfBusy] = React.useState(false);
-  const addRef = React.useRef<HTMLDivElement>(null);
 
   const refresh = React.useCallback(() => {
     setError(null);
@@ -293,8 +292,6 @@ export function MinervaLibraryPage() {
   React.useEffect(() => {
     document.title = `${APP_TAB_TITLE_PREFIX} | Library`;
   }, []);
-
-  useClickOutside(addOpen, () => setAddOpen(false), [addRef]);
 
   /**
    * Show the story `id` (already the active story). From the shelf: a new
@@ -335,7 +332,6 @@ export function MinervaLibraryPage() {
   }, [createStory]);
 
   const handleNew = React.useCallback(async () => {
-    setAddOpen(false);
     setShelfBusy(true);
     setError(null);
     try {
@@ -369,7 +365,6 @@ export function MinervaLibraryPage() {
 
   const handleImport = React.useCallback(
     async (importStory: () => Promise<string>) => {
-      setAddOpen(false);
       setShelfBusy(true);
       setError(null);
       try {
@@ -483,59 +478,37 @@ export function MinervaLibraryPage() {
         <div className={styles.shelfBay}>
           <div className={styles.bayContent}>
             <div className={styles.intakeRow}>
-              <div className={styles.addWrap} ref={addRef}>
-                <button
-                  type="button"
-                  className={cx(minervaTheme.focusRing, styles.addTrigger)}
-                  disabled={shelfBusy}
-                  aria-label="New story"
+              <div className={cx(styles.add, minervaTheme.quietRow)}>
+                <MoreMenu
+                  name="Library"
                   title="New story"
-                  aria-expanded={addOpen}
-                  aria-haspopup="menu"
-                  onClick={() => setAddOpen((v) => !v)}
-                >
-                  <PlusIcon width={14} height={14} aria-hidden />
-                </button>
-                {addOpen ? (
-                  <div
-                    className={cx(minervaTheme.menu, styles.addMenu)}
-                    role="menu"
-                  >
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className={minervaTheme.menuItem}
-                      disabled={shelfBusy}
-                      onClick={() => void handleNew()}
-                    >
-                      New story
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className={minervaTheme.menuItem}
-                      disabled={shelfBusy}
-                      onClick={() =>
-                        void handleImport(importStoryJsonFromPicker)
-                      }
-                    >
-                      Import story
-                    </button>
-                    {hasDirectoryPickerAccess() ? (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        className={minervaTheme.menuItem}
-                        disabled={shelfBusy}
-                        onClick={() =>
-                          void handleImport(importStoryFolderFromPicker)
-                        }
-                      >
-                        Import folder
-                      </button>
-                    ) : null}
-                  </div>
-                ) : null}
+                  icon={<PlusIcon aria-hidden />}
+                  align="start"
+                  disabled={shelfBusy}
+                  items={[
+                    {
+                      label: "New story",
+                      disabled: shelfBusy,
+                      onSelect: () => void handleNew(),
+                    },
+                    {
+                      label: "Import story",
+                      disabled: shelfBusy,
+                      onSelect: () =>
+                        void handleImport(importStoryJsonFromPicker),
+                    },
+                    ...(hasDirectoryPickerAccess()
+                      ? [
+                          {
+                            label: "Import folder",
+                            disabled: shelfBusy,
+                            onSelect: () =>
+                              void handleImport(importStoryFolderFromPicker),
+                          },
+                        ]
+                      : []),
+                  ]}
+                />
               </div>
               <Upload
                 row
