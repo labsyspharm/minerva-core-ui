@@ -1,8 +1,9 @@
-import { StoryAuthorOverflowMenu } from "@/components/authoring/StoryAuthorOverflowMenu";
 import { cx } from "@/components/shared/cx";
+import MenuIcon from "@/components/shared/icons/menu.svg?react";
 import PlayIcon from "@/components/shared/icons/play.svg?react";
 import RedoIcon from "@/components/shared/icons/redo.svg?react";
 import UndoIcon from "@/components/shared/icons/undo.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { StorySpines } from "@/components/shared/StorySpines";
@@ -15,6 +16,7 @@ import {
   useCanDocumentRedo,
   useCanDocumentUndo,
 } from "@/lib/stores/documentUndo";
+import { validateDocumentData } from "@/lib/stores/validateDocument";
 import styles from "./StoryTitleBar.module.css";
 
 export type StoryTitleBarProps = {
@@ -23,6 +25,20 @@ export type StoryTitleBarProps = {
   onEnterPlaybackPreview: () => void;
   playbackPreviewDisabled?: boolean;
 };
+
+/** Downloads the story as the document.json that Import story reads. */
+function downloadStory(): void {
+  const data = useDocumentStore.getState().toDocumentData();
+  const doc = validateDocumentData(JSON.parse(JSON.stringify(data)));
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "document.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 /**
  * The author's bar: menu, wordmark, undo and redo, the story's title (a
@@ -34,6 +50,7 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
   const setMetadata = useDocumentStore((s) => s.setMetadata);
   const canUndo = useCanDocumentUndo();
   const canRedo = useCanDocumentRedo();
+  const hasWaypoints = useDocumentStore((s) => s.waypoints.length > 0);
 
   return (
     <section
@@ -41,10 +58,26 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
       aria-label="Story title"
     >
       <div className={styles.leading}>
-        <StoryAuthorOverflowMenu
-          onReturnToLibrary={props.onReturnToLibrary}
-          onExport={props.onExport}
+        <MoreMenu
+          name="Story"
+          title="Menu"
+          icon={<MenuIcon aria-hidden />}
+          variant="header"
+          align="start"
           triggerClassName={styles.leadingButton}
+          items={[
+            { label: "Back to library", onSelect: props.onReturnToLibrary },
+            {
+              label: "Export story",
+              disabled: !hasWaypoints,
+              onSelect: props.onExport,
+            },
+            {
+              label: "Download story",
+              disabled: !hasWaypoints,
+              onSelect: downloadStory,
+            },
+          ]}
         />
         <span className={cx(minervaTheme.wordmark, styles.wordmark)}>
           Minerva

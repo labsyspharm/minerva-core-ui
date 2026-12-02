@@ -32,6 +32,8 @@ export function MoreMenu(props: {
   /** Right edges lined up (the default), or left ("start") at a left edge. */
   align?: "start" | "end";
   disabled?: boolean;
+  /** The button's class. */
+  triggerClassName?: string;
 }) {
   const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
   // The button; set as it opens the menu.
@@ -55,6 +57,7 @@ export function MoreMenu(props: {
     <>
       <PanelIconButton
         variant={props.variant ?? "row"}
+        className={props.triggerClassName}
         disabled={props.disabled}
         title={props.title ?? "More"}
         aria-label={props.title ?? `More for ${props.name}`}
