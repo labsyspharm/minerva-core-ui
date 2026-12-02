@@ -176,6 +176,7 @@ function ChannelColorButton(props: {
     <PanelIconButton
       variant="row"
       className={busy ? minervaTheme.busyOverlay : undefined}
+      style={{ color: "#fff" }}
       title={busy ? "Optimizing color…" : "Change color"}
       aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
