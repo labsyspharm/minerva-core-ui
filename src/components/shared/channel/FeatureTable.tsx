@@ -1,6 +1,7 @@
 import { fileOpen } from "browser-fs-access";
 import {
   type ReactNode,
+  type RefObject,
   useCallback,
   useEffect,
   useId,
@@ -9,17 +10,16 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import {
-  ColorPickerPopover,
-  colorPickerAnchorPosition,
-} from "@/components/shared/ColorPickerPopover";
+import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
-import { TrashIcon } from "@/components/shared/common/TrashIcon";
+import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
-import FolderIcon from "@/components/shared/icons/folder.svg?react";
+import TableIcon from "@/components/shared/icons/table.svg?react";
+import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import {
   classColorsFor,
   classViewFor,
@@ -62,7 +62,8 @@ import {
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
 import styles from "./FeatureTable.module.css";
 
-const ROW_H = 22;
+/** A class row's height: its eye's. */
+const ROW_H = 24;
 const WINDOW = 80;
 
 type FeatureTableRow = {
@@ -91,29 +92,6 @@ export async function pickFeatureCsv(
     if (e instanceof Error && e.name === "AbortError") return undefined;
     throw e;
   }
-}
-
-function TableIcon() {
-  return (
-    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden="true">
-      <rect
-        x="1"
-        y="1"
-        width="10"
-        height="10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-      <rect x="1" y="1" width="10" height="3" fill="currentColor" />
-      <path
-        d="M1 7h10M5 4v7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-    </svg>
-  );
 }
 
 function TableLoading() {
@@ -277,7 +255,7 @@ export function FeatureCsvColumnPick(props: {
     <label>
       {label}
       <select
-        className={styles.field}
+        className={cx(minervaTheme.input, styles.field)}
         value={value}
         aria-label={`${label} column`}
         onChange={(e) => onChange(e.target.value)}
@@ -300,75 +278,38 @@ export function FeatureCsvColumnPick(props: {
   );
 }
 
-export function featureTableRowExtras(
-  sourceChannelId: string,
-  featureTables: { id?: string; sourceChannelId?: string }[],
-) {
-  const featureTableId = featureTables.find(
-    (c) => c.sourceChannelId === sourceChannelId,
-  )?.id;
-  return {
-    maskAction: featureTableId ? (
-      <FeatureTableMaskAction featureTableId={featureTableId} />
-    ) : (
-      <FeatureTableAttach sourceChannelId={sourceChannelId} />
-    ),
-    maskFooter: featureTableId ? (
-      <FeatureTableListBody featureTableId={featureTableId} />
-    ) : undefined,
-  };
-}
-
-function FeatureTableGlyph(props: {
-  wait?: boolean;
-  folder?: boolean;
-  title?: string;
-  ariaLabel: string;
-  onClick?: () => void;
-}) {
-  const { wait, folder, title, ariaLabel, onClick } = props;
+/** A mask line's table button, in its color column: attach, or loading. */
+function FeatureTableGlyph(props: { wait?: boolean; onClick?: () => void }) {
+  const { wait, onClick } = props;
+  const label = wait ? "Loading feature table…" : "Attach feature table";
   return (
-    <div className={styles.attach}>
-      <button
-        type="button"
-        className={`${minervaTheme.focusRing} ${styles.attachBtn}${
-          wait ? ` ${minervaTheme.busyOverlay}` : ""
-        }`}
-        disabled={wait || onClick == null}
-        title={title}
-        aria-label={ariaLabel}
-        aria-busy={wait || undefined}
-        onClick={onClick}
-      >
-        {folder ? (
-          <FolderIcon width={12} height={12} aria-hidden />
-        ) : (
-          <TableIcon />
-        )}
-      </button>
-      <span className={styles.attachLabel}>Class table</span>
-    </div>
+    <PanelIconButton
+      variant="row"
+      className={wait ? minervaTheme.busyOverlay : undefined}
+      disabled={wait || onClick == null}
+      title={label}
+      aria-label={label}
+      aria-busy={wait || undefined}
+      onClick={onClick}
+    >
+      <TableIcon aria-hidden />
+    </PanelIconButton>
   );
 }
 
-function FeatureTableMaskAction(props: { featureTableId: string }) {
+/** A mask line's table button with a table attached: loading, then gone. */
+export function FeatureTableMaskAction(props: { featureTableId: string }) {
   const { featureTableId } = props;
   const ingestEpoch = useFeatureTableIngestEpoch();
   const access = useFeatureTableAccess();
   void ingestEpoch;
   if (hasIngestedFeatureTable(featureTableId)) return null;
   if (access.missingTableIds.includes(featureTableId)) return null;
-  return (
-    <FeatureTableGlyph
-      wait
-      folder
-      title="Loading feature table…"
-      ariaLabel="Loading feature table…"
-    />
-  );
+  return <FeatureTableGlyph wait />;
 }
 
-function FeatureTableAttach(props: { sourceChannelId: string }) {
+/** A mask line's table button with none attached: picks a CSV to attach. */
+export function FeatureTableAttach(props: { sourceChannelId: string }) {
   const pendingIds = useSyncExternalStore(
     subscribeFeatureTablePending,
     getFeatureTablePendingSourceIds,
@@ -381,8 +322,6 @@ function FeatureTableAttach(props: { sourceChannelId: string }) {
     <>
       <FeatureTableGlyph
         wait={wait}
-        title="Attach feature table"
-        ariaLabel={wait ? "Loading feature table…" : "Attach feature table"}
         onClick={() => void pickFeatureCsv().then((f) => f && setFile(f))}
       />
       {file ? (
@@ -455,7 +394,7 @@ export function FeatureCsvAttachDialog(props: {
           <label>
             Mask
             <select
-              className={styles.field}
+              className={cx(minervaTheme.input, styles.field)}
               value={maskId}
               aria-label="Mask"
               onChange={(e) => setMaskId(e.target.value)}
@@ -489,8 +428,6 @@ export function FeatureCsvAttachDialog(props: {
 function ClassViewList(props: {
   featureTableId: string;
   waypoint: Waypoint | undefined;
-  /** Show the waypoint's view without editing it. */
-  readOnly?: boolean;
   /** Extra controls at the end of the filter row. */
   tools?: ReactNode;
   /** Covers the rows, e.g. a prompt to choose the file again. */
@@ -502,10 +439,9 @@ function ClassViewList(props: {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [picker, setPicker] = useState<{
     name: string;
-    hex: string;
+    color: Color;
+    anchor: RefObject<HTMLElement>;
     pending?: Color;
-    top: number;
-    left: number;
   } | null>(null);
   const pickerRef = useRef(picker);
   pickerRef.current = picker;
@@ -524,6 +460,10 @@ function ClassViewList(props: {
     }
     clearClassColorPreview(previewOwner);
   };
+  const closePicker = () => {
+    commitRef.current();
+    setPicker(null);
+  };
 
   useEffect(() => {
     if (waypointIdRef.current === waypointId) return;
@@ -535,12 +475,7 @@ function ClassViewList(props: {
 
   const showBusy = list.loading && list.rows.length === 0;
   const fadeColors = list.fadeColors;
-  const readOnly = props.readOnly === true || waypointId == null;
-  const toggle = (name: string) => {
-    if (waypointId && !readOnly) {
-      toggleClassVisible(waypointId, featureTableId, name);
-    }
-  };
+  const readOnly = waypointId == null;
 
   useEffect(() => () => commitRef.current(), []);
 
@@ -554,7 +489,7 @@ function ClassViewList(props: {
     <>
       <div className={styles.toolbar}>
         <input
-          className={styles.field}
+          className={cx(minervaTheme.input, styles.field)}
           type="text"
           value={list.filter}
           placeholder="Filter classes"
@@ -566,23 +501,19 @@ function ClassViewList(props: {
         />
         <button
           type="button"
-          className={`${minervaTheme.focusRing} ${styles.textBtn}`}
+          className={cx(minervaTheme.focusRing, styles.textBtn)}
           disabled={readOnly}
-          onClick={() => {
-            if (waypointId && !readOnly)
-              setAllClassesVisible(waypointId, featureTableId, true);
-          }}
+          onClick={() => setAllClassesVisible(waypointId, featureTableId, true)}
         >
           Show all
         </button>
         <button
           type="button"
-          className={`${minervaTheme.focusRing} ${styles.textBtn}`}
+          className={cx(minervaTheme.focusRing, styles.textBtn)}
           disabled={readOnly}
-          onClick={() => {
-            if (waypointId && !readOnly)
-              setAllClassesVisible(waypointId, featureTableId, false);
-          }}
+          onClick={() =>
+            setAllClassesVisible(waypointId, featureTableId, false)
+          }
         >
           Hide all
         </button>
@@ -590,7 +521,7 @@ function ClassViewList(props: {
       </div>
       <div
         ref={scrollerRef}
-        className={`${styles.scroller} ${panel.thinScrollbar}`}
+        className={cx(styles.scroller, panel.thinScrollbar)}
         onScroll={() => {
           const el = scrollerRef.current;
           if (!el) return;
@@ -605,79 +536,68 @@ function ClassViewList(props: {
             position: "relative",
           }}
         >
-          {list.rows.map((row, i) => (
-            <div
-              key={row.name}
-              className={styles.row}
-              style={{ top: (list.loadedOffset + i) * ROW_H }}
-            >
-              <ChannelVisibilitySwatch
-                visible={row.visible}
-                title={row.visible ? `Hide ${row.name}` : `Show ${row.name}`}
-                ariaLabel={`${row.visible ? "Hide" : "Show"} ${row.name}`}
-                disabled={readOnly}
-                onClick={() => toggle(row.name)}
-              />
-              {row.color ? (
-                <button
-                  type="button"
-                  className={`${minervaTheme.focusRing} ${styles.swatch}`}
-                  // `row.color` already carries the open picker's preview.
-                  style={{ backgroundColor: `#${rgbToHex(row.color)}` }}
-                  aria-label={`Change color of ${row.name}`}
-                  disabled={fadeColors || readOnly}
-                  onClick={(e) => {
-                    const color = row.color;
-                    if (!color) return;
-                    const pos = colorPickerAnchorPosition(
-                      e.currentTarget.getBoundingClientRect(),
-                    );
-                    setPicker({
-                      name: row.name,
-                      hex: rgbToHex(color),
-                      ...pos,
-                    });
-                  }}
-                />
-              ) : (
-                <button
-                  type="button"
-                  className={`${styles.swatch} ${styles.swatchPending} ${minervaTheme.busyOverlay}`}
-                  aria-label={`Assigning color for ${row.name}…`}
-                  disabled
-                />
-              )}
-              <button
-                type="button"
-                className={`${minervaTheme.focusRing} ${styles.name}`}
-                title={row.visible ? `Hide ${row.name}` : `Show ${row.name}`}
-                aria-pressed={row.visible}
-                disabled={readOnly}
-                onClick={() => toggle(row.name)}
+          {list.rows.map((row, i) => {
+            const name = row.name.trim() ? row.name : "Unnamed";
+            const verb = row.visible ? "Hide" : "Show";
+            return (
+              <div
+                key={row.name}
+                className={cx(styles.row, minervaTheme.quietRow)}
+                style={{ top: (list.loadedOffset + i) * ROW_H }}
               >
-                {row.name.trim() ? row.name : "Unnamed"}
-              </button>
-            </div>
-          ))}
+                {row.color ? (
+                  <button
+                    type="button"
+                    className={cx(minervaTheme.focusRing, styles.swatch)}
+                    // `row.color` already carries the open picker's preview.
+                    style={{ backgroundColor: `#${rgbToHex(row.color)}` }}
+                    title="Change color"
+                    aria-label={`Change color of ${name}`}
+                    disabled={fadeColors || readOnly}
+                    onClick={(e) => {
+                      // A second click closes it.
+                      if (picker) closePicker();
+                      else {
+                        const anchor = { current: e.currentTarget };
+                        setPicker({ name: row.name, color: row.color, anchor });
+                      }
+                    }}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    className={cx(
+                      styles.swatch,
+                      styles.swatchPending,
+                      minervaTheme.busyOverlay,
+                    )}
+                    aria-label={`Assigning color for ${name}…`}
+                    disabled
+                  />
+                )}
+                <TruncatedName name={name} className={styles.name} />
+                <ChannelVisibilitySwatch
+                  visible={row.visible}
+                  title={verb}
+                  ariaLabel={`${verb} ${name}`}
+                  disabled={readOnly}
+                  onClick={() =>
+                    toggleClassVisible(waypointId, featureTableId, row.name)
+                  }
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
       {picker ? (
         <ColorPickerPopover
-          position={{ top: picker.top, left: picker.left }}
-          onClose={() => {
-            commitRef.current();
-            setPicker(null);
-          }}
-          color={`#${picker.hex}`}
-          showAlpha={false}
-          onChange={(c) => {
-            const raw = c.hex.replace(/^#/, "").slice(0, 6);
-            const r = Number.parseInt(raw.slice(0, 2), 16);
-            const g = Number.parseInt(raw.slice(2, 4), 16);
-            const b = Number.parseInt(raw.slice(4, 6), 16);
-            if ([r, g, b].some((n) => Number.isNaN(n))) return;
-            const color = { r, g, b };
-            if (waypointId && !readOnly) {
+          anchor={picker.anchor}
+          align="start"
+          color={picker.color}
+          onClose={closePicker}
+          onChange={(color) => {
+            if (waypointId) {
               previewClassColor(
                 previewOwner,
                 waypointId,
@@ -686,7 +606,7 @@ function ClassViewList(props: {
                 color,
               );
             }
-            setPicker((p) => (p ? { ...p, hex: raw, pending: color } : p));
+            setPicker((p) => (p ? { ...p, pending: color } : p));
           }}
         />
       ) : null}
@@ -706,7 +626,7 @@ function ClassViewReset(props: { featureTableId: string; waypoint: Waypoint }) {
   return (
     <button
       type="button"
-      className={`${minervaTheme.focusRing} ${styles.textBtn}`}
+      className={cx(minervaTheme.focusRing, styles.textBtn)}
       disabled={!hasView}
       onClick={() => resetClassView(waypoint.id, featureTableId)}
     >
@@ -715,8 +635,8 @@ function ClassViewReset(props: { featureTableId: string; waypoint: Waypoint }) {
   );
 }
 
-/** Channel panel: the class list under a mask row edits the waypoint on screen. */
-function FeatureTableListBody(props: { featureTableId: string }) {
+/** Images tab: the class list under a mask line edits the waypoint on screen. */
+export function FeatureTableListBody(props: { featureTableId: string }) {
   const { featureTableId } = props;
   const waypoint = useActiveWaypoint();
   const sourceChannelId = useDocumentStore(
@@ -776,14 +696,14 @@ function FeatureTableListBody(props: { featureTableId: string }) {
               if (sourceChannelId) void detachFeatureTable(sourceChannelId);
             }}
           >
-            <TrashIcon size={14} />
+            <TrashIcon aria-hidden />
           </PanelIconButton>
         }
         overlay={
           needsReselect ? (
             <button
               type="button"
-              className={`${minervaTheme.focusRing} ${styles.textBtn}`}
+              className={cx(minervaTheme.focusRing, styles.textBtn)}
               onClick={() => void restoreFile()}
             >
               Choose file again
@@ -797,15 +717,14 @@ function FeatureTableListBody(props: { featureTableId: string }) {
 
 /**
  * Waypoint detail view: the listed tables as this waypoint shows them.
- * Attaching, deleting, and re-choosing tables stay in the channel panel.
+ * Attaching, deleting, and re-choosing tables stay in the Images tab.
  */
 export function WaypointClassViews(props: {
   waypoint: Waypoint;
   /** Tables whose mask is in the waypoint's channel group. */
   featureTables: readonly FeatureTable[];
-  readOnly?: boolean;
 }) {
-  const { waypoint, featureTables, readOnly } = props;
+  const { waypoint, featureTables } = props;
   const images = useDocumentStore((s) => s.images);
   const ingestEpoch = useFeatureTableIngestEpoch();
   const maskNames = useMemo(
@@ -831,7 +750,7 @@ export function WaypointClassViews(props: {
               <span className={styles.viewTitle} title={label}>
                 {label}
               </span>
-              {loaded && !readOnly ? (
+              {loaded ? (
                 <ClassViewReset
                   featureTableId={featureTable.id}
                   waypoint={waypoint}
@@ -842,11 +761,10 @@ export function WaypointClassViews(props: {
               <ClassViewList
                 featureTableId={featureTable.id}
                 waypoint={waypoint}
-                readOnly={readOnly}
               />
             ) : (
               <span className={styles.readOnlyNote}>
-                Table not loaded. Choose the file again in the channel panel.
+                Table not loaded. Choose the file again in the Images tab.
               </span>
             )}
           </div>

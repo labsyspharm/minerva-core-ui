@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import * as React from "react";
+import { cx } from "@/components/shared/cx";
+import panel from "@/components/shared/panel/panelShared.module.css";
 import { classViewFor, shownClassRows } from "@/lib/featureTable";
 import {
   useFeatureTableIngestEpoch,
@@ -9,8 +11,6 @@ import {
   applyStackVisibilities,
   isStackVisible,
   sourceChannelInAnyGroup,
-  visibilitiesForRgbUnit,
-  withGroupRowVisible,
 } from "@/lib/imaging/channelCompositor";
 import {
   DEFAULT_VISIBLE_INTENSITY_CHANNELS,
@@ -19,16 +19,22 @@ import {
   isRgbDisplayChannel,
 } from "@/lib/imaging/channelKind";
 import {
+  canShowChannel,
+  channelActions,
+  useChannelState,
+} from "@/lib/imaging/channelState";
+import {
   effectiveMaskVisualizationForSource,
   rgbToHex,
 } from "@/lib/imaging/sourceChannelStyle";
 import { legendClassKey, useAppStore } from "@/lib/stores/appStore";
-import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
+import type { Image } from "@/lib/stores/documentStore";
 import {
   findSourceChannel,
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
 import { ChannelGroups } from "./ChannelGroups";
 import {
@@ -40,22 +46,21 @@ import {
   type LegendSection,
   legendChannelFromLayer,
   legendChannelFromSource,
-  legendLabelForImage,
 } from "./ChannelLegend";
+import legend from "./ChannelLegend.module.css";
 import styles from "./ChannelPanel.module.css";
 
 export type ChannelPanelProps = {
   children: ReactNode;
   /** The legend; false slides it out of view. */
   shown: boolean;
+  /** No image open: no legend at all. */
   noLoader: boolean;
-  /** Playback override so the legend matches export colors without writing the document. */
-  images?: Image[];
+  /** The viewer's images (export colors while presenting, see useViewerLayers). */
+  images: Image[];
 };
 
 export const ChannelPanel = (props: ChannelPanelProps) => {
-  const hide = !props.shown;
-  const hidden = props.noLoader;
   const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
   const setActiveChannelGroup = useAppStore((s) => s.setActiveChannelGroup);
   const channelVisibilities = useAppStore((s) => s.channelVisibilities);
@@ -66,18 +71,20 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
   const setChannelGroupRowVisibilities = useAppStore(
     (s) => s.setChannelGroupRowVisibilities,
   );
-  const docChannelGroups = useDocumentStore((s) => s.channelGroups);
-  const storeImages = useDocumentStore((s) => s.images);
-  const images = props.images ?? storeImages;
+  const groups = useDocumentStore((s) => s.channelGroups);
+  const { images } = props;
+  const channelState = useChannelState();
   const sourceChannels = React.useMemo(
     () => flattenImageChannelsInDocumentOrder(images),
     [images],
   );
   const legendSections = React.useMemo((): LegendSection[] => {
     const activeGroup = activeChannelGroupId
-      ? docChannelGroups.find((g) => g.id === activeChannelGroupId)
+      ? groups.find((g) => g.id === activeChannelGroupId)
       : undefined;
     const hasStackVisibilityMap = Object.keys(channelVisibilities).length > 0;
+    // As the Images tab names them ("X (2)" for a second "X").
+    const imageLabels = uniqueImageDisplayLabels(images);
     const sections: LegendSection[] = [];
 
     for (const im of images) {
@@ -98,7 +105,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
         const overlayChannels: LegendChannel[] = [];
         if (hasStackVisibilityMap) {
           for (const sc of imageSources) {
-            if (sourceChannelInAnyGroup(docChannelGroups, sc.id)) continue;
+            if (sourceChannelInAnyGroup(groups, sc.id)) continue;
             if (!isStackVisible(channelVisibilities, sc.id)) continue;
             overlayChannels.push(legendChannelFromSource(sc, sourceChannels));
           }
@@ -132,7 +139,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       if (entries.length === 0) continue;
       sections.push({
         imageId: im.id,
-        label: im.label?.trim() || legendLabelForImage(im.basename ?? ""),
+        label: imageLabels.get(im.id) ?? "Image",
         entries,
       });
     }
@@ -140,7 +147,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
   }, [
     images,
     sourceChannels,
-    docChannelGroups,
+    groups,
     activeChannelGroupId,
     channelVisibilities,
   ]);
@@ -152,8 +159,8 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
   const clearLegendClasses = useAppStore((s) => s.clearLegendClasses);
   // Legend toggles are for the playback session; authoring hides the legend.
   React.useEffect(() => {
-    if (hide) clearLegendClasses();
-  }, [hide, clearLegendClasses]);
+    if (!props.shown) clearLegendClasses();
+  }, [props.shown, clearLegendClasses]);
   const ingestEpoch = useFeatureTableIngestEpoch();
   const lutEpoch = useFeatureTableLutEpoch();
   const classSections = React.useMemo((): ClassLegendSection[] => {
@@ -176,7 +183,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       if (!sc || !isMaskChannel(sc)) continue;
       const viz = effectiveMaskVisualizationForSource(
         sc,
-        docChannelGroups,
+        groups,
         activeChannelGroupId,
       );
       const rows = shownClassRows(
@@ -205,7 +212,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
     legendSections,
     featureTables,
     sourceChannels,
-    docChannelGroups,
+    groups,
     activeChannelGroupId,
     activeWaypoint,
     hiddenLegendClasses,
@@ -213,19 +220,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
     lutEpoch,
   ]);
 
-  const groups = useDocumentStore((s) => s.channelGroups);
   const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
-  const setGroupNames = useAppStore((s) => s.setGroupNames);
-
-  const syncGroupState = React.useCallback(
-    (newGroups: ChannelGroup[]) => {
-      setChannelGroups(newGroups);
-      setGroupNames(
-        Object.fromEntries(newGroups.map(({ name, id }) => [id, name])),
-      );
-    },
-    [setChannelGroups, setGroupNames],
-  );
 
   const updateChannel = React.useCallback(
     (groupId, channelId, newChannel) => {
@@ -247,7 +242,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       });
 
       if (is_copied(group)) {
-        syncGroupState(
+        setChannelGroups(
           groups.map((g) => (g.id === group.id ? withColor(g) : g)),
         );
         setActiveChannelGroup(group.id);
@@ -269,94 +264,64 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
         id: crypto.randomUUID(),
         channels,
       };
-      syncGroupState([...groups, new_group]);
+      setChannelGroups([...groups, new_group]);
       setChannelGroupRowVisibilities(nextVis);
       setActiveChannelGroup(new_group.id);
     },
     [
       groups,
-      syncGroupState,
+      setChannelGroups,
       setActiveChannelGroup,
       setChannelGroupRowVisibilities,
     ],
   );
 
+  // Group rows and H&E use channelActions, as the Images tab does (the
+  // channel limit; H&E planes as one). Other rows just flip their channel's
+  // eye: channelActions would pick a color to show one.
   const toggleChannel = (c: LegendChannel) => {
-    const stackVisibilities =
+    if (c.group_uuid) {
+      channelActions.toggleRowShown(c.group_uuid, c.source_uuid);
+      return;
+    }
+    const stack =
       Object.keys(channelVisibilities).length > 0
         ? channelVisibilities
         : applyStackVisibilities(
             sourceChannels,
             {},
             { kind: "fresh" },
-            docChannelGroups.length > 0,
+            groups.length > 0,
           );
+    const shown = !isStackVisible(stack, c.source_uuid);
     const sc = findSourceChannel(sourceChannels, c.source_uuid);
     if (sc && isRgbDisplayChannel(sc, sourceChannels)) {
-      const nextVisible =
-        c.group_uuid && c.channel_uuid
-          ? !(channelGroupRowVisibilities[c.channel_uuid] ?? true)
-          : !isStackVisible(stackVisibilities, c.source_uuid);
-      const next = visibilitiesForRgbUnit({
-        rgbChannels: sourceChannels.filter(
-          (ch) => ch.imageId === sc.imageId && isImageChannel(ch),
-        ),
-        channelGroups: docChannelGroups,
-        groupRowVisibilities: channelGroupRowVisibilities,
-        stackVisibilities: channelVisibilities,
-        visible: nextVisible,
-        groupId: c.group_uuid,
-      });
-      setChannelGroupRowVisibilities(next.channelGroupRowVisibilities);
-      setChannelVisibilities(next.channelVisibilities);
-      return;
+      channelActions.setChannelShown(sc.id, shown);
+    } else {
+      setChannelVisibilities({ ...stack, [c.source_uuid]: shown });
     }
-    if (c.group_uuid && c.channel_uuid) {
-      const nextVisible = !(
-        channelGroupRowVisibilities[c.channel_uuid] ?? true
-      );
-      setChannelGroupRowVisibilities(
-        withGroupRowVisible(
-          channelGroupRowVisibilities,
-          docChannelGroups,
-          c.channel_uuid,
-          nextVisible,
-        ),
-      );
-      return;
-    }
-    const nextVisible = !isStackVisible(stackVisibilities, c.source_uuid);
-    setChannelVisibilities({
-      ...stackVisibilities,
-      [c.source_uuid]: nextVisible,
-    });
   };
 
-  const hideClass = [hide ? styles.hide : "", styles.core].join(" ");
-
-  const allGroups =
-    docChannelGroups.length > 0 ? (
-      <>
-        <div className={styles.overlaySectionLabel}>Channel groups</div>
-        <ChannelGroups
-          channelGroups={docChannelGroups.map((g) => ({
-            id: g.id,
-            name: g.name,
-          }))}
-        />
-      </>
-    ) : null;
-
   const channelMenu = (
-    <div className={hideClass}>
+    <div className={cx(styles.core, !props.shown && styles.hide)}>
       <div className={styles.wrapContent}>
-        <div className={styles.wrapCore}>
-          {allGroups}
+        <div className={cx(styles.wrapCore, panel.thinScrollbar)}>
+          {groups.length > 0 ? (
+            <>
+              <div
+                className={cx(legend.sectionLabel, styles.overlaySectionLabel)}
+              >
+                Channel groups
+              </div>
+              <ChannelGroups />
+            </>
+          ) : null}
           <ChannelLegend
             sections={legendSections}
             channelVisibilities={channelVisibilities}
             channelGroupRowVisibilities={channelGroupRowVisibilities}
             toggleChannel={toggleChannel}
+            canShow={(c) => canShowChannel(channelState, c.source_uuid)}
             updateChannel={updateChannel}
           />
           <ClassLegend
@@ -373,7 +338,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
   return (
     <div className={styles.textWrap}>
       {props.children}
-      {hidden ? "" : channelMenu}
+      {props.noLoader ? null : channelMenu}
     </div>
   );
 };

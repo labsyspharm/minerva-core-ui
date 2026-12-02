@@ -1,84 +1,62 @@
 import * as React from "react";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { useAppStore } from "@/lib/stores/appStore";
-import {
-  type ChannelGroup,
-  useDocumentStore,
-} from "@/lib/stores/documentStore";
+import { useDocumentStore } from "@/lib/stores/documentStore";
 import styles from "./ChannelGroups.module.css";
 
-const GroupRow = (props: { group: ChannelGroup }) => {
-  const { group } = props;
+/**
+ * The selected channel group in a box. With others, the box opens a list of
+ * them; picking one shows only it. Only rendered when there is a group.
+ */
+export const ChannelGroups = () => {
+  const groups = useDocumentStore((s) => s.channelGroups);
+  const activeId = useAppStore((s) => s.activeChannelGroupId);
   const showOnlyChannelGroup = useAppStore((s) => s.showOnlyChannelGroup);
-
-  return (
-    <button
-      type="button"
-      className={`${minervaTheme.focusRing} ${styles.groupAltRow}`}
-      onClick={() => showOnlyChannelGroup(group.id)}
-    >
-      {group.name}
-    </button>
-  );
-};
-
-export const ChannelGroups = (props: {
-  channelGroups: { id: string; name: string }[];
-}) => {
-  const { channelGroups } = props;
   const [expanded, setExpanded] = React.useState(false);
+  // Another group selected (from the list or a waypoint) closes the list.
+  const [seenActive, setSeenActive] = React.useState(activeId);
+  if (seenActive !== activeId) {
+    setSeenActive(activeId);
+    setExpanded(false);
+  }
+  const active = groups.find((g) => g.id === activeId) ?? groups[0];
+  const others = groups.filter((g) => g !== active);
+  const name = <span className={styles.ellipsis}>{active.name}</span>;
 
-  const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
-  const docChannelGroups = useDocumentStore((s) => s.channelGroups);
-  const activeGroup = React.useMemo(
-    () =>
-      docChannelGroups.find(({ id }) => id === activeChannelGroupId) ||
-      docChannelGroups[0],
-    [docChannelGroups, activeChannelGroupId],
-  );
-
-  const prevGroupId = React.useRef(activeChannelGroupId);
-  React.useEffect(() => {
-    if (prevGroupId.current !== activeChannelGroupId) {
-      prevGroupId.current = activeChannelGroupId;
-      setExpanded(false);
-    }
-  });
-
-  const activeGroupName = activeGroup?.name || "No group";
-
-  if (channelGroups.length <= 1) {
+  if (others.length === 0) {
     return (
-      <div className={styles.wrapRows}>
-        <div className={styles.activeHeader} title={activeGroupName}>
-          <span className={styles.ellipsis}>{activeGroupName}</span>
-        </div>
+      <div className={styles.box} title={active.name}>
+        {name}
       </div>
     );
   }
-
-  const otherGroups = expanded
-    ? docChannelGroups.filter((g) => g.id !== activeGroup?.id)
-    : [];
-
   return (
     <div className={styles.wrapRows}>
       <button
         type="button"
-        className={`${minervaTheme.focusRing} ${styles.activeGroupTrigger}`}
+        className={cx(minervaTheme.focusRing, styles.box)}
         aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
       >
-        <span className={styles.chevronWrap} aria-hidden>
-          <ChevronIcon direction={expanded ? "up" : "down"} />
-        </span>
-        <span className={styles.triggerLabel}>{activeGroupName}</span>
+        <ChevronIcon
+          direction={expanded ? "up" : "down"}
+          className={styles.chevron}
+        />
+        {name}
       </button>
-      {otherGroups.length > 0 ? (
+      {expanded ? (
         <div className={styles.alternateList}>
-          {otherGroups.map((group) => (
-            <GroupRow key={group.id} group={group} />
+          {others.map((group) => (
+            <button
+              key={group.id}
+              type="button"
+              className={minervaTheme.menuItem}
+              onClick={() => showOnlyChannelGroup(group.id)}
+            >
+              {group.name}
+            </button>
           ))}
         </div>
       ) : null}

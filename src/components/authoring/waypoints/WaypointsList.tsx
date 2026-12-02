@@ -952,7 +952,6 @@ const WaypointsList = (props: WaypointsListProps) => {
                 <WaypointClassViews
                   waypoint={detailStory}
                   featureTables={classTables}
-                  readOnly={!canEdit}
                 />
               </DetailSection>
             ) : null}

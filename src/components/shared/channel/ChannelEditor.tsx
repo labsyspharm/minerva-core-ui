@@ -1,17 +1,17 @@
-import { rgbaToHsva } from "@uiw/color-convert";
 import * as React from "react";
-import {
-  ColorPickerPopover,
-  colorPickerAnchorPosition,
-} from "@/components/shared/ColorPickerPopover";
-import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
+import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
 import {
   ChannelContrastEditor,
   contrastEditorPropsForGroupRow,
   contrastEditorPropsForSource,
   renderingForSource,
 } from "@/components/shared/channel/ChannelContrastEditor";
-import { featureTableRowExtras } from "@/components/shared/channel/FeatureTable";
+import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
+import {
+  FeatureTableAttach,
+  FeatureTableListBody,
+  FeatureTableMaskAction,
+} from "@/components/shared/channel/FeatureTable";
 import { cx } from "@/components/shared/cx";
 import ColorIcon from "@/components/shared/icons/annotation-color.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
@@ -150,17 +150,11 @@ function ChannelColorPicker(props: {
 }) {
   const { target } = props;
   React.useEffect(() => () => commitChannelColor(target), [target]);
-  const [position] = React.useState(() =>
-    props.anchor.current
-      ? colorPickerAnchorPosition(props.anchor.current.getBoundingClientRect())
-      : null,
-  );
-  const { r = 0, g = 0, b = 0 } = props.color;
   return (
     <ColorPickerPopover
-      position={position}
-      color={rgbaToHsva({ r, g, b, a: 1 })}
-      onChange={(c) => previewLiveColor(target, c.rgb)}
+      anchor={props.anchor}
+      color={props.color}
+      onChange={(rgb) => previewLiveColor(target, rgb)}
       onClose={props.onClose}
     />
   );
@@ -363,7 +357,6 @@ export function ChannelEditor(props: {
 
   const rgbDisplay = isRgbDisplayChannel(sc, sourceChannels);
   const mask = !rgbDisplay && isMaskChannel(sc);
-  const table = mask ? featureTableRowExtras(sc.id, featureTables) : null;
   const tableId = mask
     ? featureTables.find((t) => t.sourceChannelId === sc.id)?.id
     : undefined;
@@ -452,8 +445,12 @@ export function ChannelEditor(props: {
             ) : null}
           </div>
           {/* A mask's table button takes the color button's column. */}
-          {table ? (
-            table.maskAction
+          {mask ? (
+            tableId ? (
+              <FeatureTableMaskAction featureTableId={tableId} />
+            ) : (
+              <FeatureTableAttach sourceChannelId={sc.id} />
+            )
           ) : rgbDisplay ? null : (
             <ChannelColorButton
               busy={palettePendingIds.includes(sc.id)}
@@ -466,8 +463,10 @@ export function ChannelEditor(props: {
           )}
           <div className={styles.channelRowTrailing}>{props.actions}</div>
         </div>
-        {table?.maskFooter ? (
-          <div className={styles.maskControlsPanel}>{table.maskFooter}</div>
+        {tableId ? (
+          <div className={styles.maskControlsPanel}>
+            <FeatureTableListBody featureTableId={tableId} />
+          </div>
         ) : null}
       </div>
       {picking ? (

@@ -783,7 +783,6 @@ export interface AppStore {
   /** Per group-row uuid; independent of stack visibility in All Channels. */
   channelGroupRowVisibilities: Record<string, boolean>;
   setChannelGroupRowVisibilities: (vis: Record<string, boolean>) => void;
-  setGroupNames: (l: Record<string, string>) => void;
   /** See {@link ChannelRendering}; folded into Viv settings in ImageViewer until cleared. */
   channelRendering: ChannelRendering | null;
   setChannelRendering: (rendering: ChannelRendering) => void;
@@ -798,7 +797,6 @@ export interface AppStore {
   arrangeImageId: string | null;
   setArrangeImageId: (imageId: string | null) => void;
   channelVisibilities: Record<string, boolean>;
-  groupNames: Record<string, string>;
   /**
    * Classes turned off from the playback legend, by `legendClassKey`.
    * Session only: the waypoint's class view is not changed.
@@ -962,7 +960,6 @@ const overlayInitialState = {
   arrangeImageId: null,
   channelVisibilities: {},
   channelGroupRowVisibilities: {},
-  groupNames: {},
   hiddenLegendClasses: {} as Record<string, string[]>,
   targetWaypointCamera: null,
   authoringWaypointEditorOpen: false,
@@ -2156,9 +2153,6 @@ export const useAppStore = create<AppStore>()(
           }
           return { activeStoryIndex: newActiveStoryIndex };
         });
-      },
-      setGroupNames: (o: Record<string, string>) => {
-        set({ groupNames: o });
       },
 
       setSam2ImageFetcher: (fetcher) => {

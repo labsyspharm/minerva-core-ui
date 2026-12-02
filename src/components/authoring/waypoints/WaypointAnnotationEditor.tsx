@@ -1,11 +1,8 @@
-import { rgbaToHsva } from "@uiw/react-color";
+import { hsvaToRgba, rgbaToHsva } from "@uiw/react-color";
 import * as React from "react";
 import { LayersPanel } from "@/components/authoring/LayersPanel";
 import { ToolSubmenu } from "@/components/authoring/ToolSubmenu";
-import {
-  ColorPickerPopover,
-  colorPickerAnchorPosition,
-} from "@/components/shared/ColorPickerPopover";
+import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
 import ArrowIcon from "@/components/shared/icons/arrow-tool.svg?react";
 import BrushIcon from "@/components/shared/icons/brush.svg?react";
 import CopyAnnotationsIcon from "@/components/shared/icons/copy-annotations.svg?react";
@@ -173,10 +170,13 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
     return () => setAuthoringWaypointShapesIndex(null);
   }, [embeddedInScrollParent, storyIndex, setAuthoringWaypointShapesIndex]);
 
+  // Where the picker opened from: the picker anchors to a point there.
   const [colorPickerPos, setColorPickerPos] = React.useState<{
     top: number;
     left: number;
+    height: number;
   } | null>(null);
+  const colorAnchorRef = React.useRef<HTMLSpanElement>(null);
   const [pickerHsva, setPickerHsva] = React.useState(() =>
     rgbaToHsva({ r: 255, g: 255, b: 255, a: 1 }),
   );
@@ -197,7 +197,11 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
         a: globalColor[3] / 255,
       }),
     );
-    setColorPickerPos(colorPickerAnchorPosition(anchor));
+    setColorPickerPos({
+      top: anchor.top,
+      left: anchor.left,
+      height: anchor.height,
+    });
   };
 
   const handleOpenAnnotationColorPicker = (
@@ -214,7 +218,11 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
         a: rgba[3] / 255,
       }),
     );
-    setColorPickerPos(colorPickerAnchorPosition(anchor));
+    setColorPickerPos({
+      top: anchor.top,
+      left: anchor.left,
+      height: anchor.height,
+    });
   };
 
   const waypointClipboardActions = (
@@ -344,28 +352,42 @@ const WaypointAnnotationEditor: React.FC<WaypointAnnotationEditorProps> = ({
         ) : null}
       </div>
 
-      <ColorPickerPopover
-        position={colorPickerPos}
-        onClose={closeColorPicker}
-        color={pickerHsva}
-        showAlpha
-        onChange={(c) => {
-          setPickerHsva(c.hsva);
-          const { r, g, b, a } = c.rgba;
-          const newColor: [number, number, number, number] = [
-            Math.round(r),
-            Math.round(g),
-            Math.round(b),
-            Math.round(a * 255),
-          ];
-          const targetId = colorPickerTargetIdRef.current;
-          if (targetId) {
-            applyWaypointPickerColor(targetId, newColor);
-          } else {
-            setGlobalColor(newColor);
-          }
-        }}
-      />
+      {colorPickerPos ? (
+        <>
+          <span
+            ref={colorAnchorRef}
+            aria-hidden
+            style={{
+              position: "fixed",
+              top: colorPickerPos.top,
+              left: colorPickerPos.left,
+              height: colorPickerPos.height,
+              width: 0,
+            }}
+          />
+          <ColorPickerPopover
+            anchor={colorAnchorRef}
+            align="start"
+            color={hsvaToRgba(pickerHsva)}
+            onClose={closeColorPicker}
+            onChange={({ r = 0, g = 0, b = 0 }) => {
+              setPickerHsva(rgbaToHsva({ r, g, b, a: 1 }));
+              const newColor: [number, number, number, number] = [
+                Math.round(r),
+                Math.round(g),
+                Math.round(b),
+                255,
+              ];
+              const targetId = colorPickerTargetIdRef.current;
+              if (targetId) {
+                applyWaypointPickerColor(targetId, newColor);
+              } else {
+                setGlobalColor(newColor);
+              }
+            }}
+          />
+        </>
+      ) : null}
     </div>
   );
 };

@@ -1,45 +1,3 @@
-.attach {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  flex: 0 0 auto;
-}
-
-.attachBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  background: var(--minerva-wash);
-  color: var(--minerva-quiet);
-  cursor: pointer;
-}
-
-.attachBtn:hover:not(:disabled) {
-  color: var(--minerva-ink);
-  background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
-}
-
-.attachBtn:disabled {
-  cursor: default;
-}
-
-.attachLabel {
-  font-size: 10px;
-  line-height: 1;
-  color: var(--minerva-quiet);
-  user-select: none;
-  text-align: center;
-  white-space: nowrap;
-}
-
 .root {
   display: flex;
   flex-direction: column;
@@ -80,26 +38,14 @@
   color: var(--minerva-quiet);
 }
 
+/* On minervaTheme.input. */
 .field {
   flex: 1 1 auto;
   min-width: 0;
   height: 22px;
   padding: 0 6px;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
   background: var(--minerva-wash);
-  color: var(--minerva-ink);
-  font: inherit;
   appearance: none;
-}
-
-.field::placeholder {
-  color: var(--minerva-quiet);
-}
-
-.field:focus {
-  outline: none;
-  border-color: var(--minerva-ink);
 }
 
 .textBtn {
@@ -107,7 +53,6 @@
   height: 22px;
   padding: 0 6px;
   border: none;
-  border-radius: 0;
   background: transparent;
   color: var(--minerva-ink);
   font: inherit;
@@ -148,7 +93,8 @@
 
 .scroller {
   position: relative;
-  max-height: 176px;
+  /* Eight rows. */
+  max-height: 192px;
   overflow: auto;
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-wash);
@@ -178,11 +124,12 @@
   color: var(--minerva-quiet);
 }
 
+/* ROW_H tall (FeatureTable.tsx). */
 .row {
   position: absolute;
   left: 0;
   right: 0;
-  height: 22px;
+  height: 24px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -210,21 +157,9 @@
   background: var(--minerva-wash);
 }
 
+/* A class's name (TruncatedName), its peek as tall as the row. */
 .name {
-  flex: 1 1 auto;
+  flex: 1;
+  align-self: stretch;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: left;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.name:disabled {
-  cursor: default;
 }
