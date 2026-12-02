@@ -481,7 +481,7 @@ export function MinervaLibraryPage() {
               <div className={cx(styles.add, minervaTheme.quietRow)}>
                 <MoreMenu
                   name="Library"
-                  title="New story"
+                  title="Add story"
                   icon={<PlusIcon aria-hidden />}
                   align="start"
                   disabled={shelfBusy}
