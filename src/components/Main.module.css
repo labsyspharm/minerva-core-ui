@@ -7,22 +7,10 @@
   flex-direction: column;
 }
 
-.full {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
 .retrieving {
   height: 100%;
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-  justify-items: center;
-  align-items: center;
+  place-items: center;
 }
 
 .viewerHost {
@@ -31,18 +19,8 @@
   min-height: 0;
 }
 
+/* Blocks the canvas while an image opens. */
 .importLoadingOverlay {
-  position: absolute;
-  inset: 0;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  align-items: center;
-  justify-content: center;
-  background: color-mix(in srgb, var(--minerva-paper) 88%, transparent);
   pointer-events: all;
-  color: var(--minerva-quiet);
-  font-family: var(--minerva-font);
-  font-size: 15px;
 }

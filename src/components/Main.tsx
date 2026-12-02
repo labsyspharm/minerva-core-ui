@@ -9,6 +9,7 @@ import {
 } from "@/components/library/MinervaLibraryPage";
 import { PlaybackModeView } from "@/components/playback/PlaybackModeView";
 import { ChannelEditingProvider } from "@/components/shared/channel/ChannelEditing";
+import { cx } from "@/components/shared/cx";
 import { Dialog } from "@/components/shared/Dialog";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import type {
@@ -1549,7 +1550,13 @@ const Content = () => {
         />
       )}
       {isLoadingImage ? (
-        <output className={styles.importLoadingOverlay} aria-busy="true">
+        <output
+          className={cx(
+            minervaTheme.loadingOverlay,
+            styles.importLoadingOverlay,
+          )}
+          aria-busy="true"
+        >
           <div className={minervaTheme.spinner} />
           <span>Loading…</span>
         </output>
@@ -1557,13 +1564,11 @@ const Content = () => {
     </div>
   );
   const imager = (
-    <div className={styles.full}>
-      <PlaybackModeView
-        {...routerProps}
-        viewer={viewer}
-        imagesPanel={imagesPanel}
-      />
-    </div>
+    <PlaybackModeView
+      {...routerProps}
+      viewer={viewer}
+      imagesPanel={imagesPanel}
+    />
   );
 
   return (

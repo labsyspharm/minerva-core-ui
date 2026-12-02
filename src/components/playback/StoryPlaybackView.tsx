@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MadeWithMinerva } from "@/components/playback/MadeWithMinerva";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { ImageViewer } from "@/components/shared/viewer/ImageViewer";
 import {
@@ -60,7 +61,10 @@ export function StoryPlaybackView(
       />
       <MadeWithMinerva />
       {props.imagesLoading ? (
-        <output className={styles.imageLoading} aria-busy="true">
+        <output
+          className={cx(minervaTheme.loadingOverlay, styles.imageLoading)}
+          aria-busy="true"
+        >
           <div className={minervaTheme.spinner} />
         </output>
       ) : null}
