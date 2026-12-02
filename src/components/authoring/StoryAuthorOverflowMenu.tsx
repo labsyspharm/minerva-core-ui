@@ -1,4 +1,5 @@
 import * as React from "react";
+import { cx } from "@/components/shared/cx";
 import MenuIcon from "@/components/shared/icons/menu.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
@@ -91,7 +92,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
               <button
                 type="button"
                 role="menuitem"
-                className={`${minervaTheme.menuItem} ${styles.exportChoice}`}
+                className={cx(minervaTheme.menuItem, styles.exportChoice)}
                 onClick={(e) => {
                   e.stopPropagation();
                   close();
@@ -103,7 +104,7 @@ export function StoryAuthorOverflowMenu(props: StoryAuthorOverflowMenuProps) {
               <button
                 type="button"
                 role="menuitem"
-                className={`${minervaTheme.menuItem} ${styles.exportChoice}`}
+                className={cx(minervaTheme.menuItem, styles.exportChoice)}
                 onClick={(e) => {
                   e.stopPropagation();
                   close();

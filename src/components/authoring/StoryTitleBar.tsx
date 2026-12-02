@@ -1,124 +1,104 @@
-import * as React from "react";
-import { DocumentUndoControls } from "@/components/authoring/DocumentUndoControls";
 import { StoryAuthorOverflowMenu } from "@/components/authoring/StoryAuthorOverflowMenu";
+import { cx } from "@/components/shared/cx";
 import PlayIcon from "@/components/shared/icons/play.svg?react";
+import RedoIcon from "@/components/shared/icons/redo.svg?react";
+import UndoIcon from "@/components/shared/icons/undo.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { StorySpines } from "@/components/shared/StorySpines";
-import {
-  saveStoryDocument,
-  UNTITLED_STORY,
-} from "@/lib/persistence/storyPersistence";
+import { TruncatedName } from "@/components/shared/TruncatedName";
+import { UNTITLED_STORY } from "@/lib/persistence/storyPersistence";
 import { useDocumentStore } from "@/lib/stores/documentStore";
+import {
+  documentRedo,
+  documentUndo,
+  useCanDocumentRedo,
+  useCanDocumentUndo,
+} from "@/lib/stores/documentUndo";
 import styles from "./StoryTitleBar.module.css";
 
 export type StoryTitleBarProps = {
   onReturnToLibrary: () => void;
-  onExport?: () => void;
-  onEnterPlaybackPreview?: () => void;
+  onExport: () => void;
+  onEnterPlaybackPreview: () => void;
   playbackPreviewDisabled?: boolean;
 };
 
+/**
+ * The author's bar: menu, wordmark, undo and redo, the story's title (a
+ * name: a click, its pencil or F2 renames it; autosave keeps it) and Preview.
+ */
 export function StoryTitleBar(props: StoryTitleBarProps) {
-  const {
-    onReturnToLibrary,
-    onExport,
-    onEnterPlaybackPreview,
-    playbackPreviewDisabled,
-  } = props;
-  const titleText = useDocumentStore((s) => s.metadata.title ?? "");
+  const title = useDocumentStore((s) => s.metadata.title ?? "");
+  const untitled = !title.trim();
   const setMetadata = useDocumentStore((s) => s.setMetadata);
-  const fieldId = React.useId();
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const [editing, setEditing] = React.useState(false);
-  const [draftTitle, setDraftTitle] = React.useState("");
-
-  React.useEffect(() => {
-    if (!editing) return;
-    const el = inputRef.current;
-    if (!el) return;
-    el.focus();
-    const n = el.value.length;
-    el.setSelectionRange(n, n);
-  }, [editing]);
+  const canUndo = useCanDocumentUndo();
+  const canRedo = useCanDocumentRedo();
 
   return (
     <section
-      className={`${minervaTheme.bar} ${styles.banner}`}
+      className={cx(minervaTheme.bar, styles.banner)}
       aria-label="Story title"
     >
       <div className={styles.leading}>
-        {onExport ? (
-          <StoryAuthorOverflowMenu
-            onReturnToLibrary={onReturnToLibrary}
-            onExport={onExport}
-          />
-        ) : null}
-        <span className={`${minervaTheme.wordmark} ${styles.wordmark}`}>
+        <StoryAuthorOverflowMenu
+          onReturnToLibrary={props.onReturnToLibrary}
+          onExport={props.onExport}
+        />
+        <span className={cx(minervaTheme.wordmark, styles.wordmark)}>
           Minerva
         </span>
-        <DocumentUndoControls />
-      </div>
-      <label
-        className={styles.titleFieldWrap}
-        htmlFor={editing ? fieldId : undefined}
-      >
-        <StorySpines />
-        {editing ? (
-          <input
-            ref={inputRef}
-            id={fieldId}
-            className={`${minervaTheme.field} ${styles.titleInput}`}
-            type="text"
-            value={draftTitle}
-            placeholder={UNTITLED_STORY}
-            aria-label="Story title"
-            onChange={(e) => setDraftTitle(e.target.value)}
-            onBlur={(e) => {
-              setEditing(false);
-              const trimmed = e.target.value.trim();
-              if (trimmed !== titleText) {
-                setMetadata({ title: trimmed });
-              }
-              void (async () => {
-                const s = useDocumentStore.getState();
-                const id = s.activeStoryId;
-                if (!id) return;
-                await saveStoryDocument(id, s.toDocumentData());
-              })();
-            }}
-            autoComplete="off"
-            spellCheck={false}
-          />
-        ) : (
-          <button
-            type="button"
-            className={`${minervaTheme.field} ${styles.titleDisplay}`}
-            aria-label="Story title"
-            onClick={() => {
-              setDraftTitle(titleText);
-              setEditing(true);
-            }}
-          >
-            {titleText.trim() ? (
-              titleText
-            ) : (
-              <span className={styles.titlePlaceholder}>{UNTITLED_STORY}</span>
-            )}
-          </button>
-        )}
-      </label>
-      {onEnterPlaybackPreview ? (
         <PanelIconButton
-          className={styles.play}
-          onClick={onEnterPlaybackPreview}
-          disabled={playbackPreviewDisabled}
-          title="Preview story"
-          aria-label="Preview story"
+          onClick={() => documentUndo()}
+          disabled={!canUndo}
+          title="Undo"
+          aria-label="Undo"
         >
-          <PlayIcon aria-hidden />
+          <UndoIcon aria-hidden />
         </PanelIconButton>
-      ) : null}
+        <PanelIconButton
+          onClick={() => documentRedo()}
+          disabled={!canRedo}
+          title="Redo"
+          aria-label="Redo"
+        >
+          <RedoIcon aria-hidden />
+        </PanelIconButton>
+      </div>
+      <div className={styles.titleRow}>
+        <StorySpines />
+        <TruncatedName
+          name={untitled ? UNTITLED_STORY : title}
+          className={styles.title}
+          boxClassName={styles.titleBox}
+          // Cleared, an untitled story stays so.
+          onRenamed={(next) => next !== title && setMetadata({ title: next })}
+        >
+          {(text, id, rename) => (
+            <button
+              type="button"
+              id={id}
+              className={cx(
+                minervaTheme.field,
+                styles.titleDisplay,
+                untitled && styles.untitled,
+              )}
+              onClick={rename}
+            >
+              {text}
+            </button>
+          )}
+        </TruncatedName>
+      </div>
+      <PanelIconButton
+        className={styles.play}
+        onClick={props.onEnterPlaybackPreview}
+        disabled={props.playbackPreviewDisabled}
+        title="Preview story"
+        aria-label="Preview story"
+      >
+        <PlayIcon aria-hidden />
+      </PanelIconButton>
     </section>
   );
 }

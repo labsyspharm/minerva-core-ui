@@ -38,7 +38,7 @@
   font-size: var(--minerva-wordmark-size);
 }
 
-.titleFieldWrap {
+.titleRow {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -46,33 +46,31 @@
   justify-content: center;
   gap: 10px;
   height: 100%;
-  cursor: text;
 }
 
-.titleDisplay,
-.titleInput {
-  appearance: none;
-  min-width: 0;
+/* The title (TruncatedName): "…" past its room, whole on hover. Its size
+   is its whole-name and rename boxes' too. */
+.title {
   max-width: min(42rem, calc(100% - 2.5rem));
   font-size: var(--minerva-title-size);
-  text-align: center;
-  white-space: nowrap;
+}
+
+/* Those boxes' text where the title's starts (after the field's 0.25em),
+   no wider than the title: a long one wraps down rather than running off
+   the window over Preview. */
+.titleBox {
+  --peek-left: calc(0.25em - 7px);
+  max-width: calc(anchor-size(width) - var(--peek-left));
+  height: auto;
+  min-height: anchor-size(height);
+  white-space: normal;
 }
 
 .titleDisplay {
-  overflow: visible;
+  min-width: 0;
   cursor: text;
 }
 
-.titlePlaceholder {
+.untitled {
   color: var(--minerva-quiet);
-}
-
-.titleInput {
-  /* Padding must sit outside the text: border-box + field-sizing clips italic glyphs. */
-  box-sizing: content-box;
-  width: auto;
-  max-width: 100%;
-  field-sizing: content;
-  overflow-x: auto;
 }
