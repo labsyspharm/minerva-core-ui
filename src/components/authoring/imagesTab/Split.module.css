@@ -295,17 +295,6 @@
   background: var(--minerva-paper);
 }
 
-/* An image line's eye: last, right after its trash (over the grid's gap),
-   as on a group line. */
-.imageEyeCell {
-  display: flex;
-  grid-row: 1;
-  grid-column: 5;
-  align-items: center;
-  height: 22px;
-  margin-left: -6px;
-}
-
 /* An image line's chips: under the name, to the line's end. */
 .imageBody {
   grid-row: 2;

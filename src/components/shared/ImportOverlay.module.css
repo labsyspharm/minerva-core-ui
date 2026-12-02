@@ -1,0 +1,60 @@
+/* The import dialog (a modal <dialog>, on minervaTheme.surface). */
+/* Only when open, so a closed dialog keeps the UA display: none. */
+.dialog[open] {
+  display: flex;
+}
+
+.dialog {
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 10px 12px;
+  overflow: auto;
+  font-size: var(--minerva-size);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--minerva-paper, #111) 88%, transparent);
+}
+
+/* The file or URL being imported. */
+.file {
+  color: var(--minerva-quiet);
+  font-size: var(--minerva-size-note);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.error {
+  color: var(--minerva-ink);
+  font-size: var(--minerva-size-note);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--minerva-edge);
+}
+
+.import {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--minerva-blue);
+}

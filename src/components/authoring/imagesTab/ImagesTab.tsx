@@ -210,37 +210,31 @@ export function ImagesTab(props: {
           ) : null}
         </>
       ) : null,
-    // Its channel search (Escape clears it, or with it empty ends adding),
-    // then its eye.
-    renderImageHeaderExtra: (image) => (
-      <>
-        {unitsOf(image).length > 1 ? (
-          <input
-            ref={image.id === state.images[0]?.id ? firstSearch : undefined}
-            type="search"
-            className={cx(minervaTheme.input, styles.imageSearch)}
-            placeholder="Search channels"
-            aria-label={`Search ${label(image)} channels`}
-            value={queries.get(image.id) ?? ""}
-            onChange={(e) => setQuery(image.id, e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key !== "Escape") return;
-              e.preventDefault();
-              if (e.currentTarget.value) setQuery(image.id, "");
-              else setAdding(null);
-            }}
-          />
-        ) : null}
-        <span className={styles.imageEyeCell}>
-          {addingGroup ? null : (
-            <ImageEye
-              image={image}
-              label={label(image)}
-              drawn={isImageDrawn(state, unitsOf(image))}
-            />
-          )}
-        </span>
-      </>
+    // Its channel search: Escape clears it, or with it empty ends adding.
+    renderImageHeaderExtra: (image) =>
+      unitsOf(image).length > 1 ? (
+        <input
+          ref={image.id === state.images[0]?.id ? firstSearch : undefined}
+          type="search"
+          className={cx(minervaTheme.input, styles.imageSearch)}
+          placeholder="Search channels"
+          aria-label={`Search ${label(image)} channels`}
+          value={queries.get(image.id) ?? ""}
+          onChange={(e) => setQuery(image.id, e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return;
+            e.preventDefault();
+            if (e.currentTarget.value) setQuery(image.id, "");
+            else setAdding(null);
+          }}
+        />
+      ) : null,
+    renderImageHeaderEnd: (image) => (
+      <ImageEye
+        image={image}
+        label={label(image)}
+        drawn={isImageDrawn(state, unitsOf(image))}
+      />
     ),
     renderImageBody: (image) => (
       <ImageChips

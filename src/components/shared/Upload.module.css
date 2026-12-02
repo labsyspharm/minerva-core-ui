@@ -1,13 +1,3 @@
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
-  padding: 10px var(--minerva-inset);
-  box-sizing: border-box;
-}
-
 /* The add strip in the Images section while there are no images. */
 .addDock {
   padding: 8px var(--minerva-inset);
@@ -248,57 +238,6 @@
   font-style: italic;
 }
 
-.typeOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  box-sizing: border-box;
-  pointer-events: all;
-}
-
-.typeOverlayBackdrop {
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--minerva-paper, #111) 88%, transparent);
-}
-
-.typeOverlayCard {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  width: 100%;
-  max-width: min(30rem, calc(100vw - 2rem));
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: calc(100vh - 2rem);
-  overflow: auto;
-}
-
-.typeOverlayFields {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.typeOverlayFile {
-  min-width: 0;
-  font-size: var(--minerva-size-note);
-  color: var(--minerva-quiet);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .typeRow {
   display: flex;
   flex-wrap: nowrap;
@@ -330,22 +269,6 @@
   background: var(--minerva-wash);
 }
 
-.typeFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 4px;
-  border-top: 1px solid var(--minerva-edge);
-}
-
-.typeImport {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--minerva-blue);
-}
-
 .typeSection {
   display: flex;
   flex-direction: column;
@@ -354,15 +277,48 @@
   border-top: 1px solid var(--minerva-edge);
 }
 
-.imageCard {
-  position: relative;
+/*
+ * One grid line per image, like a group line: spacer, name, a cell for
+ * `renderImageHeaderExtra`'s search, then Arrange / Replace / Delete and
+ * `renderImageHeaderEnd`'s eye. The body goes underneath.
+ */
+.imageRow {
+  display: grid;
+  /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
+  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto;
+  column-gap: 6px;
+  align-items: start;
+  /* Its end as a group line's (.acts), so trashes and eyes line up. */
+  padding: 2px 2px 2px 0;
+  border-top: 1px solid var(--minerva-edge);
+}
+
+/* Its name (TruncatedName: "…" at rest, whole with its pencil on hover). */
+.imageName {
+  grid-row: 1;
+  grid-column: 2;
+  height: 22px;
+  color: var(--minerva-ink);
+  font-size: 13px;
+}
+
+/* No gap before the eye, as on a group line. */
+.imageActions {
   display: flex;
-  flex-direction: column;
-  gap: 0;
-  background: transparent;
-  border: 1px solid var(--minerva-edge);
-  overflow: hidden;
-  min-width: 0;
+  grid-row: 1;
+  grid-column: 4;
+  align-items: center;
+  height: 22px;
+}
+
+/*
+ * Its buttons (on minervaTheme.quietRow) also ink with the pointer or
+ * keyboard anywhere on its line or tiles, but not on the channel lines under
+ * them (the body's rest), which have their own, as a group's.
+ */
+.imageRow:hover:not(:has(> .imageActions + * ~ :hover)) > .imageActions,
+.imageRow:has(> :not(.imageActions + * ~ *) :focus-visible) > .imageActions {
+  --control-ink: var(--minerva-ink);
 }
 
 /* A file to allow or locate: the whole row, its name then its actions
@@ -373,7 +329,7 @@
   align-items: center;
   gap: 8px;
   min-height: 34px;
-  margin: -2px -6px -2px 0;
+  margin: -2px -2px -2px 0;
   padding: 0 8px;
   background: color-mix(
     in srgb,
@@ -401,120 +357,9 @@
   background: var(--minerva-danger-wash);
 }
 
-.pointBackdrop {
+/* The add / locate / replace fly-out (an AnchoredPopover): its add strip. */
+.popup {
   position: fixed;
-  inset: 0;
-  z-index: 9998;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: default;
-}
-
-.pointPopup {
-  position: fixed;
-  z-index: 9999;
+  z-index: var(--minerva-z-menu);
   width: 320px;
-  overflow-y: auto;
-  background: var(--minerva-paper);
-}
-
-.imageCardHeader {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-}
-
-.imageCardText {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  flex: 1;
-}
-
-.imageCardTitle {
-  font-size: inherit;
-  font-weight: 400;
-  line-height: 1.3;
-  word-break: break-word;
-  color: var(--minerva-ink);
-}
-
-.imageCardMeta {
-  font-size: var(--minerva-size-note);
-  line-height: 1.45;
-  color: var(--minerva-quiet);
-}
-
-.imageCardActions {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.imageCardTextCompact {
-  grid-row: 1;
-  grid-column: 2;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  height: 22px;
-  white-space: nowrap;
-}
-
-/* An image's name (TruncatedName: "…" at rest, whole with its pencil on hover). */
-.imageCardTitleCompact {
-  height: 100%;
-  color: var(--minerva-ink);
-}
-
-/* Images as lines, not cards. */
-.stackLines {
-  gap: 0;
-  padding: 0;
-}
-
-/*
- * One grid line per image, like a group line: spacer, name, a cell for
- * `renderImageHeaderExtra`'s search, Arrange / Replace / Delete, then its
- * eye last (column 5). The body goes underneath.
- */
-.imageCardRow {
-  display: grid;
-  /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
-  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto auto;
-  column-gap: 6px;
-  align-items: start;
-  /* Its end as a group line's (.acts), so trashes and eyes line up. */
-  padding: 2px 2px 2px 0;
-  border: 0;
-  border-top: 1px solid var(--minerva-edge);
-  overflow: visible;
-}
-
-.imageCardRow > .imageCardHeader {
-  display: contents;
-}
-
-.imageCardRow .imageCardActions {
-  grid-row: 1;
-  grid-column: 4;
-  height: 22px;
-}
-
-/*
- * Its line's buttons (minervaTheme.quietRow on the header) also ink anywhere
- * on the line or its chips, but not over the channel lines under them (the
- * body's rest), which have their own, as a group's.
- */
-.imageCardRow:hover:not(:has(> .imageCardHeader + * ~ :hover))
-> .imageCardHeader {
-  --control-ink: var(--minerva-ink);
 }

@@ -1,11 +1,13 @@
 import {
   type ReactNode,
+  type RefObject,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import {
   FeatureCsvAttachDialog,
   FeatureCsvColumnPick,
@@ -77,15 +79,6 @@ import styles from "./Upload.module.css";
 
 export type { OmeImportResult };
 
-/** How the current viewport image was sourced (for Images tab summary). */
-export type LoadedSourceSummary = {
-  /** Primary display name (filename, series list, URL basename, etc.) */
-  label: string;
-  width: number;
-  height: number;
-  channelCount: number;
-};
-
 export type OmeImportRequest = {
   /** Intensity stack vs label / segmentation file. */
   role: OmeImageImportRole;
@@ -101,20 +94,23 @@ export type OmeImportRequest = {
 /**
  * Hooks for the author Images tab. Each image is a grid line: its name
  * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange /
- * Replace / Delete (quiet at rest); `renderImageBody` goes under it.
+ * Replace / Delete and `renderImageHeaderEnd` (quiet at rest);
+ * `renderImageBody` goes under it.
  */
 export type UploadSlots = {
   /** Under each image's line (its channels). */
   renderImageBody?: (image: Image) => ReactNode;
   /** Cells on each image's line, before Arrange / Replace / Delete. */
   renderImageHeaderExtra?: (image: Image) => ReactNode;
+  /** Last on each image's line, after Delete (its eye). */
+  renderImageHeaderEnd?: (image: Image) => ReactNode;
   /** Above the scrolling body, outside it (the channel groups). */
   dockAfter?: ReactNode;
   /**
    * Inside the scrolling body, above the images; `addImage` opens the add
    * fly-out under the element it's given (e.g. a header "+").
    */
-  bodyBefore?: (addImage: (anchor: Element) => void) => ReactNode;
+  bodyBefore?: (addImage: (anchor: HTMLElement) => void) => ReactNode;
   /**
    * `dockAfter` and the body each take the height their content needs, up to
    * half, each scrolling on its own. A folded one (`false`) keeps only its
@@ -122,7 +118,7 @@ export type UploadSlots = {
    * the room.
    */
   split?: { dock: boolean; body: boolean };
-  /** Picking channels for a group: each image's rename and actions are off. */
+  /** Picking channels for a group: each image's rename, actions and end are off. */
   picking?: boolean;
   /** On the scrolling body (e.g. a frame while picking). */
   bodyClassName?: string;
@@ -138,13 +134,6 @@ type UploadProps = UploadSlots & {
   onImportStory?: (file: File) => void | Promise<void>;
   /** Bumps after a successful image import; clears pending add state. */
   importRevision?: number;
-  /** True when the viewer has image data (same idea as `!noLoader` in main). */
-  imageLoaded?: boolean;
-  /** Present when `imageLoaded`; dimensions may be 0 briefly while metadata arrives. */
-  loadedSource?: LoadedSourceSummary;
-  /** Viewer label for the primary loaded stack (local filename or URL basename). */
-  fileName?: string;
-  lastOmeTiffUrl?: string | null;
   onImportOme?: (
     req: OmeImportRequest,
   ) => Promise<OmeImportResult | undefined> | OmeImportResult | undefined;
@@ -226,13 +215,6 @@ function FormatChip({
   );
 }
 
-const formatDims = (w: number, h: number, c: number) => {
-  const dims =
-    w > 0 && h > 0 ? `${w.toLocaleString()} × ${h.toLocaleString()} px` : null;
-  const ch = c > 0 ? `${c} channel${c === 1 ? "" : "s"}` : null;
-  return [dims, ch].filter(Boolean).join(" · ") || null;
-};
-
 function sourceFileReference(im: Image): string | null {
   const src = im.source;
   if (src?.kind === "url" || src?.kind === "jpeg") {
@@ -243,11 +225,7 @@ function sourceFileReference(im: Image): string | null {
   return base || null;
 }
 
-function imageDisplayLabel(
-  im: Image,
-  index: number,
-  opts: { fileName: string; lastOmeTiffUrl: string | null },
-): string {
+function imageDisplayLabel(im: Image, index: number): string {
   const given = im.label?.trim();
   if (given) return given;
   const base = im.basename.trim();
@@ -260,29 +238,15 @@ function imageDisplayLabel(
   if (src?.kind === "dicomWeb") {
     return src.modality || "DICOMweb";
   }
-  if (index === 0 && opts.fileName.trim()) return opts.fileName.trim();
-  if (index === 0 && opts.lastOmeTiffUrl) {
-    const u = opts.lastOmeTiffUrl;
-    return u.split("/").pop() || u;
-  }
   return `Image ${index + 1}`;
 }
 
-/** Prefer Mask when selected, or when the file/URL name clearly looks like one. */
-function resolveImportRole(
-  selected: OmeImageImportRole,
-  pathOrName: string,
-): OmeImageImportRole {
-  if (selected === "segmentation") return "segmentation";
+/** A file or URL whose name clearly says it's a mask. */
+function looksLikeMask(pathOrName: string): boolean {
   const leaf = (pathOrName.split(/[\\/]/).pop() ?? pathOrName).toLowerCase();
-  if (
-    /(?:^|[^a-z0-9])(?:masks?|labels?|labelmap|segmentation|segs?)(?:[^a-z0-9]|$)/.test(
-      leaf,
-    )
-  ) {
-    return "segmentation";
-  }
-  return selected;
+  return /(?:^|[^a-z0-9])(?:masks?|labels?|labelmap|segmentation|segs?)(?:[^a-z0-9]|$)/.test(
+    leaf,
+  );
 }
 
 function inferFormat(pending: PendingSource): OverlayFormat {
@@ -295,54 +259,20 @@ function pendingLabel(pending: PendingSource): string {
   return pending.url;
 }
 
-type PopupAt = { top: number; left: number; maxHeight: number };
-
-type PointTarget = PopupAt & {
-  imageId: string;
-  mode: "locate" | "replace";
-};
-
 /**
- * Below the clicked control, clamped on-screen. Matches `.pointPopup` width;
- * `maxHeight` keeps it inside the window, scrolling when the space is short.
+ * The fly-out under the control that opened it: add an image (a header "+"),
+ * or a file or URL for one image (locate its missing file, or replace it).
  */
-function pointPopupPosition(el: Element): PopupAt {
-  const rect = el.getBoundingClientRect();
-  const top = Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - 200));
-  return {
-    top,
-    left: Math.max(8, Math.min(rect.left, window.innerWidth - 328)),
-    maxHeight: window.innerHeight - top - 8,
-  };
-}
-
-/**
- * The add fly-out: under its "+", right-aligned to the panel's edge, so it
- * stays over the panel and off the viewer.
- */
-function besidePanel(el: Element, panelEl: Element | null): PopupAt {
-  const at = pointPopupPosition(el);
-  if (!panelEl) return at;
-  const right = panelEl.getBoundingClientRect().right;
-  return { ...at, left: Math.max(8, right - 328) };
-}
-
-/** What the panel strip shows while the popup owns the shared strip state. */
-const IDLE_STRIP = {
-  draft: "",
-  dropError: null,
-  urlError: null,
-} as const;
+type Popup = { anchor: RefObject<HTMLElement | null> } & (
+  | { mode: "add" }
+  | { mode: "locate" | "replace"; imageId: string }
+);
 
 const Upload = (props: UploadProps) => {
   const {
     onAllow,
     onImportStory,
     importRevision = 0,
-    imageLoaded = false,
-    loadedSource,
-    fileName = "",
-    lastOmeTiffUrl = null,
     onImportOme,
     onImportDicomWeb,
     needsFileAccess = false,
@@ -358,6 +288,7 @@ const Upload = (props: UploadProps) => {
     disabled = false,
     renderImageBody,
     renderImageHeaderExtra,
+    renderImageHeaderEnd,
     dockAfter,
     bodyBefore,
     split = { dock: true, body: true },
@@ -365,75 +296,40 @@ const Upload = (props: UploadProps) => {
     bodyClassName,
   } = props;
 
-  const [pointTarget, setPointTarget] = useState<PointTarget | null>(null);
-  // The add fly-out (once there are images, the inline strip gives way to it).
-  const [addAt, setAddAt] = useState<PopupAt | null>(null);
-  const toggleAdd = (el: Element) => {
-    setPointTarget(null);
-    setAddAt(
-      addAt ? null : besidePanel(el, el.closest(`.${panel.authorPanel}`)),
-    );
-    setUrlDraft("");
-    setImportError(null);
-  };
-  const togglePoint = (
-    imageId: string,
-    mode: PointTarget["mode"],
-    el: Element,
-  ) => {
-    setAddAt(null);
-    setPointTarget(
-      pointTarget?.imageId === imageId && pointTarget.mode === mode
-        ? null
-        : { imageId, mode, ...pointPopupPosition(el) },
-    );
-    // The popup and the panel strip share one draft; each starts empty.
+  const images = useDocumentStore((s) => s.images);
+  // Once there are images, the inline strip gives way to the add fly-out.
+  const [popup, setPopup] = useState<Popup | null>(null);
+  // Locating or replacing: the image a file or URL goes to.
+  const pointTarget = popup && popup.mode !== "add" ? popup : null;
+  // Its image deleted, it has nowhere to go.
+  if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
+    setPopup(null);
+  }
+  // Its control again closes it. It and the inline strip share one draft;
+  // each starts empty.
+  const togglePopup = (next: Popup) => {
+    const same =
+      popup?.mode === next.mode && popup.anchor.current === next.anchor.current;
+    setPopup(same ? null : next);
     setUrlDraft("");
     setImportError(null);
   };
 
-  const images = useDocumentStore((s) => s.images);
-  // The image whose name is being edited (its pencil).
-  /** `shown`: the name on screen before editing (the file's, if unnamed). */
-  const renameImage = (imageId: string, value: string, shown: string) => {
+  // A cleared name goes back to the file's.
+  const renameImage = (imageId: string, name: string) => {
     const doc = useDocumentStore.getState();
-    const label = value.trim();
-    const im = doc.images.find((i) => i.id === imageId);
-    if (!im || (im.label ?? "") === label) return;
-    // Left as the file's own name: nothing to save.
-    if (!im.label && label === shown) return;
     doc.setImages(
-      doc.images.map((i) =>
-        i.id === imageId ? { ...i, label: label || undefined } : i,
+      doc.images.map((im) =>
+        im.id === imageId ? { ...im, label: name || undefined } : im,
       ),
     );
   };
 
-  useEffect(() => {
-    if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
-      setPointTarget(null);
-      return;
-    }
-    if (!pointTarget && !addAt) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setPointTarget(null);
-      setAddAt(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [images, pointTarget, addAt]);
   const arrangeImageId = useAppStore((s) => s.arrangeImageId);
   const setArrangeImageId = useAppStore((s) => s.setArrangeImageId);
-  const hasImages =
-    images.length > 0 || (!!imageLoaded && loadedSource != null);
 
   const [urlDraft, setUrlDraft] = useState("");
   const [pending, setPending] = useState<PendingSource | null>(null);
-  // The import dialog takes over from the add fly-out.
-  useEffect(() => {
-    if (pending) setAddAt(null);
-  }, [pending]);
   const [overlayRole, setOverlayRole] =
     useState<OmeImageImportRole>("intensity");
   const [overlayFormat, setOverlayFormat] = useState<OverlayFormat>("ome-tiff");
@@ -602,9 +498,12 @@ const Upload = (props: UploadProps) => {
       formatChosenByUserRef.current = false;
       roleChosenByUserRef.current = false;
       rgbDisplayChosenByUserRef.current = false;
-      const role = resolveImportRole("intensity", pendingLabel(next));
-      let format = inferFormat(next);
-      if (role === "segmentation") format = "ome-tiff";
+      const role: OmeImageImportRole = looksLikeMask(pendingLabel(next))
+        ? "segmentation"
+        : "intensity";
+      const format = role === "segmentation" ? "ome-tiff" : inferFormat(next);
+      // The import dialog takes over from the add fly-out.
+      setPopup(null);
       setPending(next);
       setOverlayRole(role);
       setOverlayFormat(format);
@@ -711,7 +610,7 @@ const Upload = (props: UploadProps) => {
   const applyPointedSource = useCallback(
     async (source: OmeImageSource): Promise<boolean> => {
       if (!pointTarget) return false;
-      setPointTarget(null);
+      setPopup(null);
       const apply =
         pointTarget.mode === "replace" ? onReplaceImage : onLocateImage;
       await apply?.(pointTarget.imageId, source);
@@ -776,7 +675,7 @@ const Upload = (props: UploadProps) => {
           ? "Choose an image file."
           : onImportStory
             ? "Open a story to add this file."
-            : "Import story files from the Library.",
+            : "Import story files from the library.",
       );
       return;
     }
@@ -820,19 +719,26 @@ const Upload = (props: UploadProps) => {
 
   const acceptUrlDraft = useCallback(() => {
     if (disabled) return;
-    const url = urlDraft.trim();
-    if (!/^https?:\/\/.+/.test(url)) {
+    if (!urlReady) {
       setStripErrorAt("url");
       setImportError("Enter a valid http(s) URL.");
       return;
     }
+    const url = urlDraft.trim();
     if (pointTarget) {
       setUrlDraft("");
       void applyPointedSource({ kind: "url", url });
       return;
     }
     openPending({ kind: "url", url });
-  }, [applyPointedSource, disabled, openPending, pointTarget, urlDraft]);
+  }, [
+    applyPointedSource,
+    disabled,
+    openPending,
+    pointTarget,
+    urlDraft,
+    urlReady,
+  ]);
 
   acceptDroppedFilesRef.current = async (dt) => {
     if (disabled) return;
@@ -867,7 +773,7 @@ const Upload = (props: UploadProps) => {
         }
         if (!isDicomWebSeriesUrl(pending.url)) {
           setImportError(
-            "DICOMweb URL must include /studies/…/series/… (instance or frame paths are OK).",
+            "DICOMweb URL must include a /studies/{id}/series/{id} path.",
           );
           return;
         }
@@ -925,7 +831,7 @@ const Upload = (props: UploadProps) => {
         : null;
       const result = await onImportOme({
         role,
-        append: hasImages,
+        append: images.length > 0,
         rgbDisplay,
         channelNames,
         source:
@@ -958,10 +864,8 @@ const Upload = (props: UploadProps) => {
     }
   };
 
-  const labelOpts = { fileName, lastOmeTiffUrl };
-
-  const renderImageCard = (im: Image, index: number) => {
-    const title = imageDisplayLabel(im, index, labelOpts);
+  const renderImageRow = (im: Image, index: number) => {
+    const title = imageDisplayLabel(im, index);
     const localKey =
       im.source?.kind === "local" ? im.source.handleKey : undefined;
     const needsReselect =
@@ -1006,7 +910,7 @@ const Upload = (props: UploadProps) => {
         <PanelIconButton
           variant="row"
           className={className}
-          title={`Delete ${title}`}
+          title="Delete image"
           aria-label={`Delete ${title}`}
           onClick={removeImage}
         >
@@ -1014,10 +918,7 @@ const Upload = (props: UploadProps) => {
         </PanelIconButton>
       ) : null;
     return (
-      <article
-        key={im.id}
-        className={cx(styles.imageCard, styles.imageCardRow)}
-      >
+      <article key={im.id} className={styles.imageRow}>
         {/* A file to allow or locate shows only that and Delete: its
             channels, arranging and replacing wait until it opens. */}
         {showAccessRow ? (
@@ -1038,7 +939,11 @@ const Upload = (props: UploadProps) => {
               onClick={(e) => {
                 if (needsStoryDir) void onReconnectStoryRoot?.();
                 else if (needsReselect || needsLocateFile) {
-                  togglePoint(im.id, "locate", e.currentTarget);
+                  togglePopup({
+                    mode: "locate",
+                    imageId: im.id,
+                    anchor: { current: e.currentTarget },
+                  });
                 } else void onRequestFileAccess?.();
               }}
             >
@@ -1052,54 +957,52 @@ const Upload = (props: UploadProps) => {
           </div>
         ) : (
           <>
-            <div className={cx(styles.imageCardHeader, minervaTheme.quietRow)}>
-              <div className={styles.imageCardTextCompact}>
-                <TruncatedName
-                  name={title}
-                  className={styles.imageCardTitleCompact}
-                  onRenamed={
-                    picking
-                      ? undefined
-                      : // Back to the file's name when cleared.
-                        (name) => renameImage(im.id, name, title)
+            <TruncatedName
+              name={title}
+              className={styles.imageName}
+              onRenamed={
+                picking ? undefined : (name) => renameImage(im.id, name)
+              }
+            />
+            {renderImageHeaderExtra?.(im)}
+            {picking ? null : (
+              <div className={cx(styles.imageActions, minervaTheme.quietRow)}>
+                <PanelIconButton
+                  variant="row"
+                  title="Arrange"
+                  aria-label={`Arrange ${title}`}
+                  aria-pressed={arrangeImageId === im.id}
+                  active={arrangeImageId === im.id}
+                  onClick={() =>
+                    setArrangeImageId(arrangeImageId === im.id ? null : im.id)
                   }
-                />
-              </div>
-              {renderImageHeaderExtra?.(im)}
-              {picking ? null : (
-                <div className={styles.imageCardActions}>
+                >
+                  <MoveIcon aria-hidden />
+                </PanelIconButton>
+                {onReplaceImage &&
+                im.source?.kind !== "jpeg" &&
+                im.source?.kind !== "dicomWeb" ? (
                   <PanelIconButton
                     variant="row"
-                    title="Arrange"
-                    aria-label={`Arrange ${title}`}
-                    aria-pressed={arrangeImageId === im.id}
-                    active={arrangeImageId === im.id}
-                    onClick={() =>
-                      setArrangeImageId(arrangeImageId === im.id ? null : im.id)
+                    title="Replace image"
+                    aria-label={`Replace ${title}`}
+                    aria-pressed={pointing === "replace"}
+                    active={pointing === "replace"}
+                    onClick={(e) =>
+                      togglePopup({
+                        mode: "replace",
+                        imageId: im.id,
+                        anchor: { current: e.currentTarget },
+                      })
                     }
                   >
-                    <MoveIcon aria-hidden />
+                    <SearchIcon aria-hidden />
                   </PanelIconButton>
-                  {onReplaceImage &&
-                  im.source?.kind !== "jpeg" &&
-                  im.source?.kind !== "dicomWeb" ? (
-                    <PanelIconButton
-                      variant="row"
-                      title="Replace image"
-                      aria-label={`Replace ${title}`}
-                      aria-pressed={pointing === "replace"}
-                      active={pointing === "replace"}
-                      onClick={(e) =>
-                        togglePoint(im.id, "replace", e.currentTarget)
-                      }
-                    >
-                      <SearchIcon aria-hidden />
-                    </PanelIconButton>
-                  ) : null}
-                  {deleteButton()}
-                </div>
-              )}
-            </div>
+                ) : null}
+                {deleteButton()}
+                {renderImageHeaderEnd?.(im)}
+              </div>
+            )}
             {renderImageBody?.(im)}
           </>
         )}
@@ -1107,105 +1010,73 @@ const Upload = (props: UploadProps) => {
     );
   };
 
-  const imageCards =
-    images.length > 0
-      ? images.map((im, i) => renderImageCard(im, i))
-      : imageLoaded && loadedSource
-        ? [
-            <article key="loaded-source" className={styles.imageCard}>
-              <div className={styles.imageCardHeader}>
-                <div className={styles.imageCardText}>
-                  <div className={styles.imageCardTitle}>
-                    {loadedSource.label}
-                  </div>
-                  <div className={styles.imageCardMeta}>
-                    {formatDims(
-                      loadedSource.width,
-                      loadedSource.height,
-                      loadedSource.channelCount,
-                    ) ?? "Loading dimensions…"}
-                  </div>
-                </div>
-              </div>
-            </article>,
-          ]
-        : [];
+  const imageRows = images.map(renderImageRow);
 
   const stripError = importError && !pending ? importError : null;
-  const liveStrip = {
-    draft: urlDraft,
-    dropError: stripErrorAt === "drop" ? stripError : null,
-    urlError: stripErrorAt === "url" ? stripError : null,
-  };
-  const renderAddStrip = (popup: boolean) => {
-    // While the popup is open it owns the shared draft and errors.
-    const strip = popup || !pointTarget ? liveStrip : IDLE_STRIP;
-    return (
-      <div className={cx(styles.addStrip, !popup && styles.addStripRow)}>
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.dropZone)}
-          disabled={disabled}
-          aria-invalid={strip.dropError ? true : undefined}
-          onClick={() => void browseLocal()}
+  const dropError = stripErrorAt === "drop" ? stripError : null;
+  const urlError = stripErrorAt === "url" ? stripError : null;
+  // Stacked in the fly-out; a row inline (no images yet, or the library).
+  const renderAddStrip = (inPopup: boolean) => (
+    <div className={cx(styles.addStrip, !inPopup && styles.addStripRow)}>
+      <button
+        type="button"
+        className={cx(minervaTheme.focusRing, styles.dropZone)}
+        disabled={disabled}
+        aria-invalid={dropError ? true : undefined}
+        onClick={() => void browseLocal()}
+      >
+        <span
+          className={cx(styles.dropZoneTitle, dropError && styles.importError)}
+          role={dropError ? "alert" : notice ? "status" : undefined}
         >
-          <span
-            className={cx(
-              styles.dropZoneTitle,
-              strip.dropError && styles.importError,
-            )}
-            role={strip.dropError ? "alert" : notice ? "status" : undefined}
-          >
-            {strip.dropError ??
-              (popup && pointTarget
-                ? "Drop or browse image file"
-                : (notice ?? "Drop or browse file"))}
-          </span>
-        </button>
-        <div className={styles.orDivider}>
-          <span>or</span>
-        </div>
-        <div className={styles.urlRow}>
-          <div className={styles.urlField}>
-            <input
-              id={popup ? undefined : "upload-add-url"}
-              type="url"
-              className={cx(minervaTheme.input, styles.urlInput)}
-              placeholder="Image URL"
-              aria-label="Image URL"
-              aria-invalid={strip.urlError ? true : undefined}
-              value={strip.draft}
-              disabled={disabled}
-              onChange={(e) => {
-                setUrlDraft(e.target.value);
-                setImportError(null);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  acceptUrlDraft();
-                }
-              }}
-            />
-            {strip.draft.trim() ? (
-              <PanelActionButton
-                className={styles.urlAdd}
-                disabled={disabled || !urlReady}
-                onClick={acceptUrlDraft}
-              >
-                Add
-              </PanelActionButton>
-            ) : null}
-          </div>
-          {strip.urlError ? (
-            <div className={styles.importError} role="alert">
-              {strip.urlError}
-            </div>
+          {dropError ??
+            (pointTarget
+              ? "Drop or browse image file"
+              : (notice ?? "Drop or browse file"))}
+        </span>
+      </button>
+      <div className={styles.orDivider}>
+        <span>or</span>
+      </div>
+      <div className={styles.urlRow}>
+        <div className={styles.urlField}>
+          <input
+            type="url"
+            className={cx(minervaTheme.input, styles.urlInput)}
+            placeholder="Image URL"
+            aria-label="Image URL"
+            aria-invalid={urlError ? true : undefined}
+            value={urlDraft}
+            disabled={disabled}
+            onChange={(e) => {
+              setUrlDraft(e.target.value);
+              setImportError(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                acceptUrlDraft();
+              }
+            }}
+          />
+          {urlDraft.trim() ? (
+            <PanelActionButton
+              className={styles.urlAdd}
+              disabled={disabled || !urlReady}
+              onClick={acceptUrlDraft}
+            >
+              Add
+            </PanelActionButton>
           ) : null}
         </div>
+        {urlError ? (
+          <div className={styles.importError} role="alert">
+            {urlError}
+          </div>
+        ) : null}
       </div>
-    );
-  };
+    </div>
+  );
 
   let overlayBusyLabel = "Importing…";
   if (detecting) overlayBusyLabel = "Detecting…";
@@ -1214,7 +1085,6 @@ const Upload = (props: UploadProps) => {
   }
 
   const addStrip = renderAddStrip(false);
-  const popupAt = pointTarget ?? addAt;
 
   return (
     <>
@@ -1226,40 +1096,23 @@ const Upload = (props: UploadProps) => {
             document.body,
           )
         : null}
-      {popupAt
-        ? createPortal(
-            <>
-              <button
-                type="button"
-                className={styles.pointBackdrop}
-                aria-label="Close"
-                onClick={() => {
-                  setPointTarget(null);
-                  setAddAt(null);
-                }}
-              />
-              <div
-                className={styles.pointPopup}
-                style={{
-                  top: popupAt.top,
-                  left: popupAt.left,
-                  maxHeight: popupAt.maxHeight,
-                }}
-                role="dialog"
-                aria-label={
-                  !pointTarget
-                    ? "Add image"
-                    : pointTarget.mode === "locate"
-                      ? "Locate image file or URL"
-                      : "Replace image with a file or URL"
-                }
-              >
-                {renderAddStrip(true)}
-              </div>
-            </>,
-            document.body,
-          )
-        : null}
+      {popup ? (
+        <AnchoredPopover
+          role="dialog"
+          aria-label={
+            !pointTarget
+              ? "Add image"
+              : pointTarget.mode === "locate"
+                ? "Locate image file or URL"
+                : "Replace image with a file or URL"
+          }
+          anchor={popup.anchor}
+          className={styles.popup}
+          onClose={() => setPopup(null)}
+        >
+          {renderAddStrip(true)}
+        </AnchoredPopover>
+      ) : null}
       {row ? (
         addStrip
       ) : (
@@ -1283,14 +1136,12 @@ const Upload = (props: UploadProps) => {
                 bodyClassName,
               )}
             >
-              {bodyBefore?.(toggleAdd)}
-              {split.body && imageCards.length > 0 ? (
-                <div className={cx(styles.stack, styles.stackLines)}>
-                  {imageCards}
-                </div>
-              ) : null}
+              {bodyBefore?.((el) =>
+                togglePopup({ mode: "add", anchor: { current: el } }),
+              )}
+              {split.body ? imageRows : null}
               {/* With no images yet, inline; after that, the header's "+". */}
-              {imageCards.length === 0 ? (
+              {imageRows.length === 0 ? (
                 <div className={styles.addDock}>{addStrip}</div>
               ) : null}
             </div>
@@ -1300,7 +1151,6 @@ const Upload = (props: UploadProps) => {
       {pending ? (
         <ImportOverlay
           title={pendingLabel(pending)}
-          titleId="image-import-dialog-title"
           error={importError}
           busy={importBusy || detecting}
           busyLabel={overlayBusyLabel}
