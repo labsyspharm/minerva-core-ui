@@ -1,18 +1,16 @@
 import type { CSSProperties } from "react";
 import * as React from "react";
 import { ColorPickerPopover } from "@/components/shared/ColorPickerPopover";
-import { CursorHint } from "@/components/shared/channel/ChannelVisibilitySwatch";
+import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import {
   isGroupRowVisible,
   isStackVisible,
 } from "@/lib/imaging/channelCompositor";
-import {
-  isMaskChannel,
-  VIEWER_INTENSITY_LIMIT_HINT,
-} from "@/lib/imaging/channelKind";
+import { isMaskChannel } from "@/lib/imaging/channelKind";
 import {
   getStackPalettePendingIds,
   subscribeStackPalettePending,
@@ -80,6 +78,7 @@ export function legendChannelFromSource(
   };
 }
 
+/** [swatch][name][eye]: hidden, the eye is shut and quiet. */
 function LegendRow(props: {
   channel: LegendChannel;
   visible: boolean;
@@ -89,65 +88,46 @@ function LegendRow(props: {
   onToggle: () => void;
   onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
-  const { channel, visible, blocked, colorPending } = props;
+  const { channel, visible, colorPending } = props;
   const name = channel.name;
-  const swatchLabel = colorPending
-    ? `Optimizing color of ${name}…`
-    : `Change color of ${name}`;
-  const toggleLabel = `${visible ? "Hide" : "Show"} ${name}`;
+  const verb = visible ? "Hide" : "Show";
   return (
-    <div className={styles.legendRowWrap}>
-      <div
-        className={styles.rowClickArea}
-        style={{ opacity: visible ? 1 : 0.55 }}
-      >
-        {channel.mask ? null : (
-          <button
-            type="button"
-            className={cx(
-              minervaTheme.focusRing,
-              styles.swatchButton,
-              colorPending && minervaTheme.busyOverlay,
-            )}
-            onClick={props.onColorClick}
-            title={swatchLabel}
-            aria-label={swatchLabel}
-            aria-busy={colorPending || undefined}
-          >
-            <div
-              className={cx(
-                styles.swatch,
-                channel.color && visible && styles.swatchFilled,
-              )}
-              style={
-                {
-                  "--swatch-color": channel.color
-                    ? `#${channel.color}`
-                    : "#fff",
-                } as CSSProperties
-              }
-            />
-          </button>
-        )}
-        <CursorHint
-          enabled={blocked}
-          label={VIEWER_INTENSITY_LIMIT_HINT}
-          className={styles.nameHint}
+    <div className={cx(styles.row, minervaTheme.quietRow)}>
+      {channel.mask ? null : (
+        <button
+          type="button"
+          className={cx(
+            minervaTheme.focusRing,
+            styles.swatchButton,
+            colorPending && minervaTheme.busyOverlay,
+          )}
+          onClick={props.onColorClick}
+          title={colorPending ? "Optimizing color…" : "Change color"}
+          aria-label={
+            colorPending
+              ? `Optimizing color of ${name}…`
+              : `Change color of ${name}`
+          }
+          aria-busy={colorPending || undefined}
         >
-          <button
-            type="button"
-            className={cx(minervaTheme.focusRing, styles.nameButton)}
-            onClick={() => {
-              if (!blocked) props.onToggle();
-            }}
-            title={blocked ? undefined : toggleLabel}
-            aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : toggleLabel}
-            aria-disabled={blocked || undefined}
-          >
-            <span className={styles.nameSlot}>{name}</span>
-          </button>
-        </CursorHint>
-      </div>
+          <div
+            className={cx(styles.swatch, channel.color && styles.swatchFilled)}
+            style={
+              {
+                "--swatch-color": channel.color ? `#${channel.color}` : "#fff",
+              } as CSSProperties
+            }
+          />
+        </button>
+      )}
+      <TruncatedName name={name} className={styles.name} />
+      <ChannelVisibilitySwatch
+        visible={visible}
+        blocked={props.blocked}
+        title={verb}
+        ariaLabel={`${verb} ${name}`}
+        onClick={props.onToggle}
+      />
     </div>
   );
 }
@@ -210,7 +190,7 @@ export const ChannelLegend = (props: {
             setLegendOpen((open) => !open);
           }}
         >
-          <ChevronIcon direction={legendOpen ? "up" : "down"} />
+          <ChevronIcon direction={legendOpen ? "down" : "right"} />
           <span className={styles.sectionLabel}>Channels</span>
         </button>
         <div className={cx(styles.sectionLabel, styles.sectionLabelStatic)}>
@@ -220,9 +200,10 @@ export const ChannelLegend = (props: {
       <div className={styles.legendBody}>
         {sections.map((section) => (
           <div className={styles.imageSection} key={section.imageId}>
-            <div className={styles.imageSectionLabel} title={section.label}>
-              {section.label}
-            </div>
+            <TruncatedName
+              name={section.label}
+              className={styles.imageSectionLabel}
+            />
             <div className={styles.channelList}>
               {section.entries.map((entry, entryIdx) => {
                 if (entry.type === "divider") {
@@ -306,52 +287,50 @@ function ClassLegendList({
       : section.rows.slice(0, CLASS_LEGEND_ROWS);
   return (
     <div className={styles.imageSection}>
-      <div className={styles.imageSectionLabel} title={section.label}>
-        {section.label}
-      </div>
+      <TruncatedName
+        name={section.label}
+        className={styles.imageSectionLabel}
+      />
       <div className={styles.channelList}>
         {rows.map((row) => {
           const label = row.name.trim() ? row.name : "Unnamed";
+          const verb = row.hidden ? "Show" : "Hide";
           return (
-            <div className={styles.legendRowWrap} key={row.name}>
-              <div
-                className={styles.rowClickArea}
-                style={{ opacity: row.hidden ? 0.55 : 1 }}
-              >
-                <button
-                  type="button"
-                  className={cx(minervaTheme.focusRing, styles.nameButton)}
-                  onClick={() => onToggle(section.channelId, row.name)}
-                  title={row.hidden ? `Show ${label}` : `Hide ${label}`}
-                  aria-pressed={!row.hidden}
-                >
-                  {section.showSwatches ? (
-                    <div
-                      className={cx(
-                        styles.swatch,
-                        !row.hidden && styles.swatchFilled,
-                      )}
-                      style={
-                        { "--swatch-color": `#${row.color}` } as CSSProperties
-                      }
-                    />
-                  ) : null}
-                  <span className={styles.nameSlot}>{label}</span>
-                </button>
-              </div>
+            <div
+              className={cx(styles.row, minervaTheme.quietRow)}
+              key={row.name}
+            >
+              {section.showSwatches ? (
+                <div
+                  className={cx(styles.swatch, styles.swatchFilled)}
+                  style={{ "--swatch-color": `#${row.color}` } as CSSProperties}
+                />
+              ) : null}
+              <TruncatedName name={label} className={styles.name} />
+              <ChannelVisibilitySwatch
+                visible={!row.hidden}
+                title={verb}
+                ariaLabel={`${verb} ${label}`}
+                onClick={() => onToggle(section.channelId, row.name)}
+              />
             </div>
           );
         })}
-        {more > 0 && !expanded ? (
-          <div className={styles.legendRowWrap}>
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.nameButton)}
-              onClick={() => setExpanded(true)}
-            >
-              <span className={styles.nameSlot}>+{more} more</span>
-            </button>
-          </div>
+        {/* One button, so focus stays on it: "+N" opens, the chevron closes. */}
+        {more > 0 ? (
+          <button
+            type="button"
+            className={cx(
+              minervaTheme.focusRing,
+              minervaTheme.bare,
+              styles.more,
+            )}
+            title={expanded ? "Show fewer" : "Show all"}
+            aria-label={expanded ? "Show fewer" : undefined}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? <ChevronIcon direction="up" /> : `+${more}`}
+          </button>
         ) : null}
       </div>
     </div>
@@ -360,7 +339,7 @@ function ClassLegendList({
 
 /**
  * Classes the active waypoint shows, one list per mask with a table.
- * Clicking a class hides or shows it for this session.
+ * A class's eye hides or shows it for this session.
  */
 export const ClassLegend = ({
   sections,

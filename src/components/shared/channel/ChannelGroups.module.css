@@ -4,7 +4,8 @@
   gap: 3px;
 }
 
-/* The selected group; with others to pick from, a button listing them. */
+/* The selected group (a TruncatedName); with others to pick from, a button
+   listing them. */
 .box {
   all: unset;
   display: flex;
@@ -27,6 +28,16 @@ button.box:hover {
   background: var(--minerva-wash);
 }
 
+/* Its whole-name box (TruncatedName's, text 7px in) lines up with the name:
+   8px in (border, padding), then past the button's chevron and gap. */
+.single {
+  --peek-left: 1px;
+}
+
+.trigger {
+  --peek-left: 20px;
+}
+
 .chevron {
   opacity: 0.72;
 }
@@ -39,12 +50,4 @@ button.box:hover {
   padding: 3px;
   background: var(--minerva-paper);
   border: 1px solid var(--minerva-edge);
-}
-
-.ellipsis {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }

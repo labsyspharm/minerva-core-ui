@@ -2,6 +2,7 @@ import * as React from "react";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import styles from "./ChannelGroups.module.css";
@@ -23,29 +24,34 @@ export const ChannelGroups = () => {
   }
   const active = groups.find((g) => g.id === activeId) ?? groups[0];
   const others = groups.filter((g) => g !== active);
-  const name = <span className={styles.ellipsis}>{active.name}</span>;
 
   if (others.length === 0) {
     return (
-      <div className={styles.box} title={active.name}>
-        {name}
-      </div>
+      <TruncatedName
+        name={active.name}
+        className={cx(styles.box, styles.single)}
+      />
     );
   }
   return (
     <div className={styles.wrapRows}>
-      <button
-        type="button"
-        className={cx(minervaTheme.focusRing, styles.box)}
-        aria-expanded={expanded}
-        onClick={() => setExpanded(!expanded)}
-      >
-        <ChevronIcon
-          direction={expanded ? "up" : "down"}
-          className={styles.chevron}
-        />
-        {name}
-      </button>
+      <TruncatedName name={active.name} className={styles.trigger}>
+        {(text, id) => (
+          <button
+            type="button"
+            id={id}
+            className={cx(minervaTheme.focusRing, styles.box)}
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            <ChevronIcon
+              direction={expanded ? "down" : "right"}
+              className={styles.chevron}
+            />
+            {text}
+          </button>
+        )}
+      </TruncatedName>
       {expanded ? (
         <div className={styles.alternateList}>
           {others.map((group) => (

@@ -42,16 +42,16 @@
   border-top: 1px solid var(--minerva-edge);
 }
 
+/* An image's or mask's name (TruncatedName); its whole-name box's text
+   lines up with it (past the 4px padding). */
 .imageSectionLabel {
+  --peek-left: -3px;
   padding: 1px 4px 2px;
   font-size: 9px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.02em;
   color: var(--minerva-quiet);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .channelList {
@@ -59,57 +59,34 @@
   flex-direction: column;
 }
 
-.legendRowWrap {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  width: 100%;
-  min-height: 18px;
-  padding: 1px 3px;
-  box-sizing: border-box;
-}
-
-.legendRowWrap:is(:hover, :has(:focus-visible)) {
-  background: var(--minerva-wash);
-}
-
-.rowClickArea {
-  color: var(--minerva-ink);
+/* [swatch][name][eye], as tall as the eye. */
+.row {
   display: flex;
   align-items: center;
   gap: 5px;
-  flex: 1;
-  min-width: 0;
-}
-
-.swatchButton,
-.nameButton {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
+  min-height: 24px;
+  padding-left: 3px;
+  color: var(--minerva-ink);
 }
 
 .swatchButton {
+  all: unset;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   flex-shrink: 0;
   padding: 2px;
   margin: -2px;
+  cursor: pointer;
 }
 
-.nameButton {
-  display: flex;
-  align-items: center;
+/* A channel's or class's name (TruncatedName), its whole-name box as tall as
+   the row. */
+.name {
   flex: 1;
-  gap: 5px;
+  align-self: stretch;
   min-width: 0;
-  text-align: left;
-}
-
-/* The name's CursorHint host takes the row's room (over its flex-shrink: 0). */
-.rowClickArea > .nameHint {
-  flex: 1;
-  min-width: 0;
+  font-size: 11px;
 }
 
 .swatch {
@@ -125,17 +102,22 @@
   background-color: var(--swatch-color);
 }
 
+/* "+N", or open, the "show fewer" chevron (on minervaTheme.bare). */
+.more {
+  align-self: flex-start;
+  min-width: 14px;
+  margin-left: 3px;
+  font-size: 11px;
+}
+
+.more svg {
+  width: 10px;
+  height: 10px;
+}
+
 .legendDivider {
   margin: 3px 2px 2px;
   border-top: 1px solid var(--minerva-edge);
-}
-
-/* A block, so a long name breaks to fit. */
-.nameSlot {
-  flex: 1;
-  min-width: 0;
-  font-size: 11px;
-  line-height: 1.2;
 }
 
 /**

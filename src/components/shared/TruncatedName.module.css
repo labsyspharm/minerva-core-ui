@@ -44,6 +44,9 @@
   display: none;
   align-items: center;
   gap: 2px;
+  /* Past the window's right edge (a name in the reader legend), it ends at
+     its host's end instead. */
+  position-try-fallbacks: flip-inline;
 }
 
 /* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */
