@@ -1,17 +1,13 @@
 import * as React from "react";
 import AxisBreakIcon from "@/components/shared/icons/axis-break.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { writeContrastRange } from "@/lib/imaging/channelColorTools";
 import { sourceDtypeMax } from "@/lib/imaging/channelKind";
 import { channelFloatRange } from "@/lib/imaging/floatRange";
 import { resolveHistogramChartView } from "@/lib/imaging/histogramChartView";
 import { type ChannelRendering, useAppStore } from "@/lib/stores/appStore";
 import type { SourceDistributionData } from "@/lib/stores/documentSchema";
 import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
-import { useDocumentStore } from "@/lib/stores/documentStore";
-import {
-  applyGroupChannelRange,
-  applySourceChannelRange,
-} from "@/lib/stores/storeUtils";
 import styles from "./ChannelContrastEditor.module.css";
 
 /** Internal slider resolution; not tied to histogram bin count so handles move smoothly. */
@@ -150,6 +146,11 @@ export type ChannelContrastEditorProps = {
   sourceDataTypeId?: string;
   /** Finite sample span for a float plane. Absent for integer dtypes. */
   floatRange?: { min: number; max: number } | null;
+  /**
+   * `inline` (Images tab): quiet limits and a taller plot, on one line.
+   * `compact`: the same, with a plot no taller than a chip.
+   */
+  look?: "inline" | "compact";
 };
 
 export function renderingForSource<K extends ChannelRendering["kind"]>(
@@ -219,9 +220,6 @@ export function contrastEditorPropsForGroupRow(
 }
 
 export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
-  const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
-  const setImages = useDocumentStore((s) => s.setImages);
-
   const dist = props.distribution ?? EMPTY_DIST;
 
   const [expanded, setExpanded] = React.useState(false);
@@ -317,25 +315,13 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
       return;
     }
     lastCommittedRangeRef.current = [lo, hi];
-    // Read document slices at commit time — avoid stale closures from drag start.
-    const doc = useDocumentStore.getState();
-    if (props.groupId) {
-      setChannelGroups(
-        applyGroupChannelRange(doc.channelGroups, {
-          LowerRange: lo,
-          UpperRange: hi,
-          group_uuid: props.groupId,
-          channel_uuid: props.channelId,
-        }),
-      );
-    } else {
-      // Keep gmmContrastLimits in sync: stack/ungrouped display uses
-      // effectiveSourceLimits → gmm when present.
-      setImages(
-        applySourceChannelRange(doc.images, props.sourceChannelId, lo, hi),
-      );
-    }
-    useAppStore.getState().clearChannelRendering();
+    writeContrastRange(
+      props.groupId
+        ? { groupId: props.groupId, rowId: props.channelId }
+        : { sourceId: props.sourceChannelId },
+      lo,
+      hi,
+    );
   };
 
   React.useEffect(() => {
@@ -352,8 +338,9 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
   }, [props.sourceChannelId]);
 
   const syncFromSliders = (loStep: number, hiStep: number, commit: boolean) => {
-    const lo = snapContrastLimit(scale.fromSlider(loStep), fractional);
-    const hi = snapContrastLimit(scale.fromSlider(hiStep), fractional);
+    const active = scaleRef.current;
+    const lo = snapContrastLimit(active.fromSlider(loStep), fractional);
+    const hi = snapContrastLimit(active.fromSlider(hiStep), fractional);
     setMinInput(formatContrastLimit(lo, range));
     setMaxInput(formatContrastLimit(hi, range));
     if (commit) {
@@ -363,12 +350,75 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
     }
   };
 
+  const trimmedRef = React.useRef(false);
+  const distRef = React.useRef(dist);
+  trimmedRef.current = chart.startBin > 0;
+  distRef.current = dist;
+
   const onMinSlider = (e: React.ChangeEvent<HTMLInputElement>) => {
     editingLimitRef.current = true;
     const v = Math.min(Number(e.target.value), sliderMaxRef.current);
     sliderMinRef.current = v;
     setSliderMin(v);
     syncFromSliders(v, sliderMaxRef.current, false);
+  };
+
+  const onMinPointerDown = (e: React.PointerEvent<HTMLInputElement>) => {
+    if (e.button !== 0) return;
+    const pointerId = e.pointerId;
+    // Already on the cut: only a further leftward drag opens it. A click does not.
+    let markX: number | null = sliderMinRef.current <= 0 ? e.clientX : null;
+    const stop = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+    const openPastCut = () => {
+      editingLimitRef.current = true;
+      const active = scaleRef.current;
+      const lo = active.fromSlider(sliderMinRef.current);
+      const hi = active.fromSlider(sliderMaxRef.current);
+      const full = buildContrastScale(
+        resolveHistogramChartView(distRef.current, {
+          floatRange: range,
+          dtypeMax,
+          expanded: true,
+          lowerLimit: lo,
+        }).scaleInput,
+      );
+      const loStep = full.toSlider(lo);
+      const hiStep = full.toSlider(hi);
+      scaleRef.current = full;
+      sliderMinRef.current = loStep;
+      sliderMaxRef.current = hiStep;
+      setSliderMin(loStep);
+      setSliderMax(hiStep);
+      setMinInput(
+        formatContrastLimit(snapContrastLimit(lo, fractional), range),
+      );
+      setMaxInput(
+        formatContrastLimit(snapContrastLimit(hi, fractional), range),
+      );
+      setExpanded(true);
+    };
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointerId || !trimmedRef.current) return;
+      if (sliderMinRef.current > 0) {
+        markX = null;
+        return;
+      }
+      if (markX == null) markX = ev.clientX;
+      if (markX - ev.clientX < 4) return;
+      stop();
+      openPastCut();
+    };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointerId) return;
+      stop();
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
   };
 
   const onMaxSlider = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -436,9 +486,18 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
   const trimmed = chart.startBin > 0;
 
   return (
-    <div className={styles.wrap}>
+    <div
+      className={[
+        styles.wrap,
+        props.look ? styles.wrapInline : null,
+        props.look === "compact" ? styles.wrapCompact : null,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <input
-        type="number"
+        type="text"
+        inputMode="numeric"
         className={`${minervaTheme.input} ${styles.limitInput}`}
         value={minInput}
         aria-label={`${props.channelLabel} contrast minimum value`}
@@ -529,7 +588,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
             className={`${styles.histogramLoading}${
               props.histogramLoading ? ` ${styles.histogramLoadingVisible}` : ""
             }`}
-            title="Loading histogram"
+            title="Loading histogram…"
           >
             <div className={minervaTheme.spinnerSm} />
           </div>
@@ -541,6 +600,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
               max={scale.sliderSteps}
               value={sliderMin}
               onChange={onMinSlider}
+              onPointerDown={onMinPointerDown}
               onMouseUp={onSliderCommit}
               onTouchEnd={onSliderCommit}
               onKeyUp={onSliderCommit}
@@ -572,7 +632,8 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
         </div>
       </div>
       <input
-        type="number"
+        type="text"
+        inputMode="numeric"
         className={`${minervaTheme.input} ${styles.limitInput}`}
         value={maxInput}
         aria-label={`${props.channelLabel} contrast maximum value`}

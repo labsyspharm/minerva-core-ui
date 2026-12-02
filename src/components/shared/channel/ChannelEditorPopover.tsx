@@ -12,17 +12,6 @@ import {
 import { ChannelRow } from "@/components/shared/channel/ChannelRow";
 import { featureTableRowExtras } from "@/components/shared/channel/FeatureTable";
 import {
-  applyGroupRowVisibilities,
-  applyStackVisibilities,
-  isGroupRowVisible,
-  isStackVisible,
-  type VivIntensityCapVis,
-  visibilitiesForRgbUnit,
-  visibilityKindForMap,
-  vivIntensityCapExceeded,
-  withGroupRowVisible,
-} from "@/lib/imaging/channelCompositor";
-import {
   isImageChannel,
   isMaskChannel,
   isRgbDisplayChannel,
@@ -36,7 +25,6 @@ import {
   subscribeStackPalettePending,
 } from "@/lib/imaging/psudoPalette";
 import {
-  assignedDisplayHex,
   effectiveDisplayColor,
   effectiveMaskVisualization,
   effectiveSourceColor,
@@ -52,17 +40,20 @@ import {
 } from "@/lib/stores/documentStore";
 import { patchSourceChannelOnImages } from "@/lib/stores/storeUtils";
 
-export type ChannelColorTarget =
+type ChannelColorTarget =
   | { scope: "source"; sourceId: string }
   | { scope: "group"; groupId: string; rowId: string };
 
-export function commitChannelColorTarget(target: ChannelColorTarget | null) {
-  if (!target) return;
+/** Writes a picked color to the document; true when there was one. */
+function commitChannelColorTarget(target: ChannelColorTarget | null): boolean {
+  if (!target) return false;
+  let picked = false;
   const live = useAppStore.getState().channelRendering;
   const doc = useDocumentStore.getState();
   if (target.scope === "source") {
     const colorLive = renderingForSource(live, target.sourceId, "color");
     if (colorLive) {
+      picked = true;
       doc.setImages(
         patchSourceChannelOnImages(doc.images, target.sourceId, {
           color: { r: colorLive.r, g: colorLive.g, b: colorLive.b },
@@ -77,6 +68,7 @@ export function commitChannelColorTarget(target: ChannelColorTarget | null) {
       ? renderingForSource(live, groupRow.channelId, "color")
       : null;
     if (colorLive) {
+      picked = true;
       doc.setChannelGroups(
         doc.channelGroups.map((g) =>
           g.id !== target.groupId
@@ -101,6 +93,7 @@ export function commitChannelColorTarget(target: ChannelColorTarget | null) {
     }
   }
   useAppStore.getState().clearChannelRendering();
+  return picked;
 }
 
 function hexForColorTarget(
@@ -151,12 +144,15 @@ function previewLiveColor(target: ChannelColorTarget, hex: string) {
   });
 }
 
-export function ChannelColorPicker(props: {
+function ChannelColorPicker(props: {
   target: ChannelColorTarget | null;
   position: { top: number; left: number } | null;
+  commit: (target: ChannelColorTarget | null) => void;
   onDismiss: () => void;
 }) {
   const { target, position, onDismiss } = props;
+  const commitRef = React.useRef(props.commit);
+  commitRef.current = props.commit;
   const images = useDocumentStore((s) => s.images);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const channelRendering = useAppStore((s) => s.channelRendering);
@@ -173,13 +169,13 @@ export function ChannelColorPicker(props: {
 
   React.useEffect(
     () => () => {
-      commitChannelColorTarget(targetRef.current);
+      commitRef.current(targetRef.current);
     },
     [],
   );
 
   const close = () => {
-    commitChannelColorTarget(target);
+    props.commit(target);
     targetRef.current = null;
     onDismiss();
   };
@@ -198,26 +194,27 @@ export function ChannelColorPicker(props: {
   );
 }
 
-export function ChannelEditor(props: { chip: ImageChannelChip }) {
+export function ChannelEditor(props: {
+  /** The chip it opens from. */
+  chip: ImageChannelChip;
+  /** See `ChannelRow`'s `look`. */
+  look?: "inline" | "compact";
+  /** Extra controls at the row's end (e.g. a "⋯" with Reset to auto limits). */
+  actions?: React.ReactNode;
+  /** The row's name slot; see `ChannelRow`'s `label`. */
+  label?: React.ReactNode;
+  /** A color was picked for a group's row (e.g. to lock it). */
+  onGroupColorPicked?: (groupId: string, rowId: string) => void;
+}) {
   const { chip } = props;
   const nav = useAuthorChannelNav();
   const images = useDocumentStore((s) => s.images);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const featureTables = useDocumentStore((s) => s.featureTables);
-  const setImages = useDocumentStore((s) => s.setImages);
   const setImagesAndChannelGroups = useDocumentStore(
     (s) => s.setImagesAndChannelGroups,
   );
-  const storedStackVisibilities = useAppStore((s) => s.channelVisibilities);
-  const storedGroupRowVisibilities = useAppStore(
-    (s) => s.channelGroupRowVisibilities,
-  );
   const channelRendering = useAppStore((s) => s.channelRendering);
-  const setChannelVisibilities = useAppStore((s) => s.setChannelVisibilities);
-  const setChannelGroupRowVisibilities = useAppStore(
-    (s) => s.setChannelGroupRowVisibilities,
-  );
-  const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
   const palettePendingIds = React.useSyncExternalStore(
     subscribeStackPalettePending,
     getStackPalettePendingIds,
@@ -234,29 +231,9 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
     top: number;
     left: number;
   } | null>(null);
-  const [histogramLoading, setHistogramLoading] = React.useState(false);
-
   const sourceChannels = React.useMemo(
     () => flattenImageChannelsInDocumentOrder(images),
     [images],
-  );
-  const stackVisibilities = React.useMemo(
-    () =>
-      applyStackVisibilities(
-        sourceChannels,
-        storedStackVisibilities,
-        visibilityKindForMap(storedStackVisibilities),
-      ),
-    [sourceChannels, storedStackVisibilities],
-  );
-  const groupRowVisibilities = React.useMemo(
-    () =>
-      applyGroupRowVisibilities(
-        channelGroups,
-        storedGroupRowVisibilities,
-        visibilityKindForMap(storedGroupRowVisibilities),
-      ),
-    [channelGroups, storedGroupRowVisibilities],
   );
   const sc = findSourceChannel(sourceChannels, chip.sourceId);
   const gc =
@@ -266,15 +243,22 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
           ?.channels.find((ch) => ch.id === chip.groupRowId) ?? null)
       : null;
   const distLen = sc ? sourceDistributionYValuesLength(sc) : 0;
+  const contrastEditable = nav?.contrastEditable !== false;
 
+  // A boolean, so a document change elsewhere doesn't re-request it. Without
+  // a way to load, it never loads (and its handles show).
+  const loadable = Boolean(
+    nav?.ensureChannelHistograms &&
+      sc &&
+      isImageChannel(sc) &&
+      !isRgbDisplayChannel(sc, sourceChannels),
+  );
+  // Loading from the first paint, so the handles never show before it.
+  const [histogramLoading, setHistogramLoading] = React.useState(
+    () => contrastEditable && loadable && distLen === 0,
+  );
   React.useEffect(() => {
-    if (
-      !chip.sourceId ||
-      !sc ||
-      !isImageChannel(sc) ||
-      distLen > 0 ||
-      isRgbDisplayChannel(sc, sourceChannels)
-    ) {
+    if (!contrastEditable || !chip.sourceId || !loadable || distLen > 0) {
       setHistogramLoading(false);
       return;
     }
@@ -289,108 +273,18 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
     return () => {
       cancelled = true;
     };
-  }, [nav, chip.sourceId, distLen, sc, sourceChannels]);
-
-  React.useEffect(
-    () => () => {
-      useAppStore.getState().setMaskVisualizationPreview(null);
-    },
-    [],
-  );
+  }, [nav, contrastEditable, chip.sourceId, distLen, loadable]);
 
   if (!sc) return null;
 
   const rgbDisplay = isRgbDisplayChannel(sc, sourceChannels);
-  const visible = gc
-    ? isGroupRowVisible(groupRowVisibilities, gc.id)
-    : isStackVisible(stackVisibilities, sc.id);
   const color = effectiveDisplayColor(sc, sourceChannels, gc);
-  const hex = assignedDisplayHex(sc, sourceChannels, gc, channelRendering);
   const palettePending = palettePendingIds.includes(sc.id);
-  const showHistogram = isImageChannel(sc) && !rgbDisplay;
+  const showHistogram = contrastEditable && isImageChannel(sc) && !rgbDisplay;
   const colorTargetForRow: ChannelColorTarget =
     gc && chip.groupId
       ? { scope: "group", groupId: chip.groupId, rowId: gc.id }
       : { scope: "source", sourceId: sc.id };
-
-  const capVis: VivIntensityCapVis = {
-    channels: sourceChannels,
-    activeGroup: channelGroups.find((g) => g.id === activeChannelGroupId),
-    channelGroups,
-    stackVisibilities,
-    groupRowVisibilities,
-  };
-  const fits = (
-    next: Partial<
-      Pick<VivIntensityCapVis, "stackVisibilities" | "groupRowVisibilities">
-    >,
-  ) => !vivIntensityCapExceeded(sc.imageId, { ...capVis, ...next });
-
-  const rgbUnit = rgbDisplay
-    ? visibilitiesForRgbUnit({
-        rgbChannels: sourceChannels.filter(
-          (c) => c.imageId === sc.imageId && isImageChannel(c),
-        ),
-        channelGroups,
-        groupRowVisibilities,
-        stackVisibilities,
-        visible: !visible,
-        groupId: chip.groupId ?? undefined,
-      })
-    : null;
-  const nextGroupVis = gc
-    ? withGroupRowVisible(groupRowVisibilities, channelGroups, gc.id, !visible)
-    : null;
-  const nextStackVis = {
-    ...stackVisibilities,
-    [sc.id]: !visible,
-  };
-
-  const toggleVisible = () => {
-    if (rgbUnit) {
-      if (
-        !visible &&
-        !fits({
-          stackVisibilities: rgbUnit.channelVisibilities,
-          groupRowVisibilities: rgbUnit.channelGroupRowVisibilities,
-        })
-      ) {
-        return;
-      }
-      setChannelGroupRowVisibilities(rgbUnit.channelGroupRowVisibilities);
-      setChannelVisibilities(rgbUnit.channelVisibilities);
-      return;
-    }
-    if (nextGroupVis) {
-      if (!visible && !fits({ groupRowVisibilities: nextGroupVis })) return;
-      setChannelGroupRowVisibilities(nextGroupVis);
-      return;
-    }
-    if (!visible && !fits({ stackVisibilities: nextStackVis })) return;
-    setChannelVisibilities(nextStackVis);
-  };
-
-  const showBlocked = Boolean(
-    rgbUnit
-      ? !visible &&
-          !fits({
-            stackVisibilities: rgbUnit.channelVisibilities,
-            groupRowVisibilities: rgbUnit.channelGroupRowVisibilities,
-          })
-      : isImageChannel(sc) &&
-          !visible &&
-          !fits(
-            nextGroupVis
-              ? { groupRowVisibilities: nextGroupVis }
-              : { stackVisibilities: nextStackVis },
-          ),
-  );
-
-  const rename = (value: string) => {
-    const trimmed = value.trim();
-    if (!trimmed || trimmed === sc.name) return;
-    setImages(patchSourceChannelOnImages(images, sc.id, { name: trimmed }));
-  };
 
   const syncMask = (viz: MaskVisualization) => {
     const nextImages = patchSourceChannelOnImages(images, sc.id, {
@@ -410,11 +304,16 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
       }),
     }));
     setImagesAndChannelGroups(nextImages, nextGroups);
-    useAppStore.getState().setMaskVisualizationPreview(null);
+  };
+
+  const commitColor = (target: ChannelColorTarget | null) => {
+    if (commitChannelColorTarget(target) && target?.scope === "group") {
+      props.onGroupColorPicked?.(target.groupId, target.rowId);
+    }
   };
 
   const openColor = (el: HTMLButtonElement) => {
-    commitChannelColorTarget(colorTarget);
+    commitColor(colorTarget);
     setColorTarget(colorTargetForRow);
     setColorPos(colorPickerAnchorPosition(el.getBoundingClientRect()));
   };
@@ -444,18 +343,10 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
   return (
     <>
       <ChannelRow
-        visible={visible}
         fitting={gmmPendingIds.includes(sc.id)}
-        visibilityTitle={visible ? `Hide ${sc.name}` : `Show ${sc.name}`}
-        visibilityAriaLabel={`Toggle visibility for ${sc.name}`}
-        visibilityBlocked={showBlocked}
-        onToggleVisibility={toggleVisible}
-        name={{
-          mode: "editable",
-          name: sc.name,
-          meta: `Index ${sc.index}`,
-          onBlur: rename,
-        }}
+        look={props.look}
+        label={props.label}
+        trailing={props.actions}
         contrast={contrast}
         {...(!rgbDisplay && isMaskChannel(sc)
           ? {
@@ -464,19 +355,11 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
               maskAriaLabel: `Mask display for ${sc.name}`,
               ...featureTableRowExtras(sc.id, featureTables),
               onMaskVisualizationChange: syncMask,
-              onMaskVisualizationPreview: (viz: MaskVisualization | null) => {
-                useAppStore
-                  .getState()
-                  .setMaskVisualizationPreview(
-                    viz ? { sourceChannelId: sc.id, visualization: viz } : null,
-                  );
-              },
             }
           : !rgbDisplay
             ? {
                 busy: palettePending,
-                colorHex: hex,
-                colorTitle: `Pick color for ${sc.name}`,
+                colorAriaLabel: `Change color of ${sc.name}`,
                 onColorClick: (e: React.MouseEvent<HTMLButtonElement>) => {
                   e.stopPropagation();
                   openColor(e.currentTarget);
@@ -488,6 +371,7 @@ export function ChannelEditor(props: { chip: ImageChannelChip }) {
         <ChannelColorPicker
           target={colorTarget}
           position={colorPos}
+          commit={commitColor}
           onDismiss={() => {
             setColorTarget(null);
             setColorPos(null);

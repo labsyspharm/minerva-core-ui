@@ -51,9 +51,3 @@
   gap: 8px;
   justify-content: flex-end;
 }
-
-.hint {
-  margin-top: 10px;
-  font-size: var(--minerva-size-note);
-  color: var(--minerva-quiet);
-}

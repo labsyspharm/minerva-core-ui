@@ -129,7 +129,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       if (entries.length === 0) continue;
       sections.push({
         imageId: im.id,
-        label: legendLabelForImage(im.basename ?? ""),
+        label: im.label?.trim() || legendLabelForImage(im.basename ?? ""),
         entries,
       });
     }
@@ -283,7 +283,12 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
     const stackVisibilities =
       Object.keys(channelVisibilities).length > 0
         ? channelVisibilities
-        : applyStackVisibilities(sourceChannels, {}, { kind: "fresh" });
+        : applyStackVisibilities(
+            sourceChannels,
+            {},
+            { kind: "fresh" },
+            docChannelGroups.length > 0,
+          );
     const next = visibilitiesForLegendRow({
       sourceChannels,
       channelGroups: docChannelGroups,

@@ -336,8 +336,10 @@ export function classColorsFor(
 ): Map<string, Color> {
   const colors = new Map(featureTable.nameColors.map((c) => [c.name, c.color]));
   for (const c of view?.colors ?? []) colors.set(c.name, c.color);
+  // No preview, or no waypoint: `undefined === undefined` must not match.
   if (
-    classColorPreview?.waypointId === waypointId &&
+    classColorPreview &&
+    classColorPreview.waypointId === waypointId &&
     classColorPreview.featureTableId === featureTable.id
   ) {
     colors.set(classColorPreview.name, classColorPreview.color);
@@ -508,7 +510,9 @@ export async function ingestFeatureCsvFile(
     return {
       ok: false,
       error:
-        e instanceof Error ? e.message : "Could not index feature table CSV",
+        e instanceof Error && e.message
+          ? `Couldn't read the feature table: ${e.message.replace(/\.$/, "")}.`
+          : "Couldn't read the feature table.",
     };
   }
 }

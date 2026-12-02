@@ -5,7 +5,10 @@ import PlayIcon from "@/components/shared/icons/play.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { StorySpines } from "@/components/shared/StorySpines";
-import { saveStoryDocument } from "@/lib/persistence/storyPersistence";
+import {
+  saveStoryDocument,
+  UNTITLED_STORY,
+} from "@/lib/persistence/storyPersistence";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import styles from "./StoryTitleBar.module.css";
 
@@ -68,7 +71,7 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
             className={`${minervaTheme.field} ${styles.titleInput}`}
             type="text"
             value={draftTitle}
-            placeholder="Untitled story"
+            placeholder={UNTITLED_STORY}
             aria-label="Story title"
             onChange={(e) => setDraftTitle(e.target.value)}
             onBlur={(e) => {
@@ -100,7 +103,7 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
             {titleText.trim() ? (
               titleText
             ) : (
-              <span className={styles.titlePlaceholder}>Untitled story</span>
+              <span className={styles.titlePlaceholder}>{UNTITLED_STORY}</span>
             )}
           </button>
         )}
@@ -110,16 +113,8 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
           className={styles.play}
           onClick={onEnterPlaybackPreview}
           disabled={playbackPreviewDisabled}
-          title={
-            playbackPreviewDisabled
-              ? "Add a waypoint to preview"
-              : "Preview playback"
-          }
-          aria-label={
-            playbackPreviewDisabled
-              ? "Add a waypoint to preview"
-              : "Preview playback"
-          }
+          title="Preview story"
+          aria-label="Preview story"
         >
           <PlayIcon aria-hidden />
         </PanelIconButton>

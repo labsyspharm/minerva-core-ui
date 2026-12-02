@@ -18,6 +18,14 @@ export type LoadStoryDocumentResult = {
   dicomIndexList: DicomIndex[];
 };
 
+/**
+ * A published story: a `document.json` URL, or its contents plus the URL that
+ * relative image / tile / sidecar paths resolve against (defaults to the page URL).
+ */
+export type StoryDocumentInput =
+  | string
+  | { document: unknown; baseUrl?: string };
+
 function seedPlaybackSession(data: DocumentData) {
   const app = useAppStore.getState();
   // Drop the previous story's waypoint / selection state when reloading.
@@ -33,29 +41,16 @@ function seedPlaybackSession(data: DocumentData) {
   );
 }
 
-/**
- * A published story: a `document.json` URL, or its contents plus the URL that
- * relative image / tile / sidecar paths resolve against (defaults to the page URL).
- */
-export type StoryDocumentInput =
-  | string
-  | { document: unknown; baseUrl?: string };
-
-async function readStoryDocument(
-  input: StoryDocumentInput,
+/** Fetch and validate a story's `document.json`. */
+export async function fetchStoryDocument(
+  documentUrl: string,
   signal?: AbortSignal,
-): Promise<{ data: DocumentData; documentUrl: string }> {
-  if (typeof input !== "string") {
-    return {
-      data: validateDocumentData(input.document),
-      documentUrl: new URL(input.baseUrl ?? "", window.location.href).href,
-    };
-  }
-  const res = await fetch(input, { signal });
+): Promise<DocumentData> {
+  const res = await fetch(documentUrl, { signal });
   if (!res.ok) {
-    throw new Error(`Failed to load ${input} (${res.status})`);
+    throw new Error(`Couldn't load ${documentUrl} (${res.status}).`);
   }
-  return { data: validateDocumentData(await res.json()), documentUrl: input };
+  return validateDocumentData(await res.json());
 }
 
 /**
@@ -65,7 +60,12 @@ async function readStoryDocument(
  */
 export async function loadStoryDocument(
   input: StoryDocumentInput,
-  opts?: { onDocument?: () => void; signal?: AbortSignal },
+  opts?: {
+    onDocument?: () => void;
+    /** Images ready so far, while the rest are still opening. */
+    onImages?: (ready: LoadStoryDocumentResult) => void;
+    signal?: AbortSignal;
+  },
 ): Promise<LoadStoryDocumentResult> {
   const signal = opts?.signal;
   const { data, documentUrl } = await readStoryDocument(input, signal);
@@ -82,7 +82,7 @@ export async function loadStoryDocument(
     (e) => console.error("[featureTable] player hydrate failed", e),
   );
 
-  // CDN IIFE build inlines decoder workers as blob URLs (vite.bundle.config).
+  // The CDN bundle inlines decoder workers as blob URLs (vite.bundle.config).
   const omePool = data.images.some((im) => im.source?.kind === "url")
     ? sharedOmeDecodePool()
     : null;
@@ -93,8 +93,26 @@ export async function loadStoryDocument(
       pool: omePool,
       includeLocal: false,
       imageSource: data.metadata.imageSource,
+      ...(opts?.onImages ? { onLoaders: opts.onImages } : {}),
     });
 
   signal?.throwIfAborted();
   return { jpegLoaderEntries, omeLoaderEntries, dicomIndexList };
+}
+
+async function readStoryDocument(
+  input: StoryDocumentInput,
+  signal?: AbortSignal,
+): Promise<{ data: DocumentData; documentUrl: string }> {
+  if (typeof input !== "string") {
+    signal?.throwIfAborted();
+    return {
+      data: validateDocumentData(input.document),
+      documentUrl: new URL(input.baseUrl ?? "", window.location.href).href,
+    };
+  }
+  return {
+    data: await fetchStoryDocument(input, signal),
+    documentUrl: input,
+  };
 }

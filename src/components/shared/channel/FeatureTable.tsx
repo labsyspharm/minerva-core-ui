@@ -95,8 +95,7 @@ export async function pickFeatureCsv(
 
 function TableIcon() {
   return (
-    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden>
-      <title>Table</title>
+    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden="true">
       <rect
         x="1"
         y="1"
@@ -347,7 +346,7 @@ function FeatureTableGlyph(props: {
           <TableIcon />
         )}
       </button>
-      <span className={styles.attachLabel}>Table</span>
+      <span className={styles.attachLabel}>Class table</span>
     </div>
   );
 }
@@ -363,8 +362,8 @@ function FeatureTableMaskAction(props: { featureTableId: string }) {
     <FeatureTableGlyph
       wait
       folder
-      title="Loading feature table"
-      ariaLabel="Loading feature table"
+      title="Loading feature table…"
+      ariaLabel="Loading feature table…"
     />
   );
 }
@@ -375,84 +374,112 @@ function FeatureTableAttach(props: { sourceChannelId: string }) {
     getFeatureTablePendingSourceIds,
     getFeatureTablePendingSourceIds,
   );
-  const [busy, setBusy] = useState(false);
-  const wait = busy || pendingIds.includes(props.sourceChannelId);
-  const [pendingCsv, setPendingCsv] = useState<{
-    file: File;
-    headers: string[];
-    id: string;
-    name: string;
-  } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const closePending = () => {
-    setPendingCsv(null);
-    setError(null);
-  };
-
-  const attachFile = async (
-    file: File,
-    columns?: { id: string; name: string },
-  ) => {
-    setPendingCsv(null);
-    setError(null);
-    setBusy(true);
-    try {
-      const result = await completeFeatureTableIngest(
-        props.sourceChannelId,
-        ingestFeatureCsvFile(file, columns),
-      );
-      if (result.ok === false) setError(result.error);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const pickAndAttach = async () => {
-    const file = await pickFeatureCsv();
-    if (!file) return;
-    const peek = await peekFeatureCsv(file);
-    setError(null);
-    setPendingCsv({
-      file,
-      headers: peek?.headers ?? [],
-      id: peek?.id ?? "",
-      name: peek?.name ?? "",
-    });
-  };
-
-  const columns =
-    pendingCsv && pendingCsv.headers.length >= 2
-      ? { id: pendingCsv.id, name: pendingCsv.name }
-      : undefined;
+  const [file, setFile] = useState<File | null>(null);
+  const wait = pendingIds.includes(props.sourceChannelId);
 
   return (
     <>
       <FeatureTableGlyph
         wait={wait}
-        title={error ?? "Attach feature table"}
-        ariaLabel={wait ? "Loading feature table" : "Attach feature table"}
-        onClick={() => void pickAndAttach()}
+        title="Attach feature table"
+        ariaLabel={wait ? "Loading feature table…" : "Attach feature table"}
+        onClick={() => void pickFeatureCsv().then((f) => f && setFile(f))}
       />
-      {pendingCsv ? (
-        <ImportOverlay
-          title={pendingCsv.file.name}
-          titleId="feature-table-import-dialog-title"
-          onCancel={closePending}
-          onImport={() => void attachFile(pendingCsv.file, columns)}
-        >
-          {pendingCsv.headers.length >= 2 ? (
-            <FeatureCsvColumnPick
-              headers={pendingCsv.headers}
-              id={pendingCsv.id}
-              name={pendingCsv.name}
-              onId={(id) => setPendingCsv({ ...pendingCsv, id })}
-              onName={(name) => setPendingCsv({ ...pendingCsv, name })}
-            />
-          ) : null}
-        </ImportOverlay>
+      {file ? (
+        <FeatureCsvAttachDialog
+          file={file}
+          masks={[{ id: props.sourceChannelId }]}
+          onClose={() => setFile(null)}
+        />
       ) : null}
     </>
+  );
+}
+
+/** Attach a feature-table CSV to a mask: pick the mask (if several) and columns. */
+export function FeatureCsvAttachDialog(props: {
+  file: File;
+  masks: { id: string; name?: string }[];
+  onClose: () => void;
+  onAttached?: () => void;
+}) {
+  const { file, masks, onClose, onAttached } = props;
+  const [maskId, setMaskId] = useState(masks[0]?.id ?? "");
+  const [cols, setCols] = useState<{
+    headers: string[];
+    id: string;
+    name: string;
+  } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    void peekFeatureCsv(file).then(setCols);
+  }, [file]);
+
+  const attach = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await completeFeatureTableIngest(
+        maskId,
+        ingestFeatureCsvFile(
+          file,
+          cols ? { id: cols.id, name: cols.name } : undefined,
+        ),
+      );
+      if (result.ok === false) {
+        setError(result.error);
+        return;
+      }
+      onAttached?.();
+      onClose();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <ImportOverlay
+      title={file.name}
+      titleId="feature-table-import-dialog-title"
+      error={error}
+      busy={busy}
+      busyLabel="Loading feature table…"
+      cancelDisabled={busy}
+      importDisabled={busy}
+      onCancel={onClose}
+      onImport={() => void attach()}
+    >
+      {masks.length > 1 ? (
+        <div className={styles.colPick}>
+          <label>
+            Mask
+            <select
+              className={styles.field}
+              value={maskId}
+              aria-label="Mask"
+              onChange={(e) => setMaskId(e.target.value)}
+            >
+              {masks.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name || "Mask"}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      ) : null}
+      {cols ? (
+        <FeatureCsvColumnPick
+          headers={cols.headers}
+          id={cols.id}
+          name={cols.name}
+          onId={(id) => setCols({ ...cols, id })}
+          onName={(name) => setCols({ ...cols, name })}
+        />
+      ) : null}
+    </ImportOverlay>
   );
 }
 
@@ -531,7 +558,7 @@ function ClassViewList(props: {
           className={styles.field}
           type="text"
           value={list.filter}
-          placeholder="Filter classes…"
+          placeholder="Filter classes"
           aria-label="Filter classes by name"
           onChange={(e) => {
             list.setFilter(e.target.value);
@@ -588,7 +615,7 @@ function ClassViewList(props: {
               <ChannelVisibilitySwatch
                 visible={row.visible}
                 title={row.visible ? `Hide ${row.name}` : `Show ${row.name}`}
-                ariaLabel={`Toggle visibility for ${row.name}`}
+                ariaLabel={`${row.visible ? "Hide" : "Show"} ${row.name}`}
                 disabled={readOnly}
                 onClick={() => toggle(row.name)}
               />
@@ -598,7 +625,7 @@ function ClassViewList(props: {
                   className={`${minervaTheme.focusRing} ${styles.swatch}`}
                   // `row.color` already carries the open picker's preview.
                   style={{ backgroundColor: `#${rgbToHex(row.color)}` }}
-                  aria-label={`Color for ${row.name}`}
+                  aria-label={`Change color of ${row.name}`}
                   disabled={fadeColors || readOnly}
                   onClick={(e) => {
                     const color = row.color;
@@ -617,7 +644,7 @@ function ClassViewList(props: {
                 <button
                   type="button"
                   className={`${styles.swatch} ${styles.swatchPending} ${minervaTheme.busyOverlay}`}
-                  aria-label={`Assigning color for ${row.name}`}
+                  aria-label={`Assigning color for ${row.name}…`}
                   disabled
                 />
               )}
@@ -733,8 +760,8 @@ function FeatureTableListBody(props: { featureTableId: string }) {
         ) : (
           <span className={styles.readOnlyNote}>
             {waypointCount === 0
-              ? "Add a waypoint to customize classes"
-              : "Select a waypoint to customize classes"}
+              ? "Add a waypoint to customize classes."
+              : "Select a waypoint to customize classes."}
           </span>
         )}
       </div>
@@ -750,7 +777,7 @@ function FeatureTableListBody(props: { featureTableId: string }) {
               if (sourceChannelId) void detachFeatureTable(sourceChannelId);
             }}
           >
-            <TrashIcon title="Delete table" size={14} />
+            <TrashIcon size={14} />
           </PanelIconButton>
         }
         overlay={

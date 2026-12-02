@@ -3,6 +3,8 @@ import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import svgr from "vite-plugin-svgr";
+import topLevelAwait from "vite-plugin-top-level-await";
+import wasm from "vite-plugin-wasm";
 import { gitSha } from "./vite.gitSha.js";
 
 /**
@@ -37,44 +39,39 @@ function inlineWorkersForCdn(): Plugin {
 }
 
 /**
- * Viv's default geotiff pool builds its worker from `new URL(…, import.meta.url)`,
- * which bypasses the `?worker` hook above and is emitted as `/assets/*.js`.
- * Rewrite it to an inline worker so the default pool also works from a CDN or
- * a consumer's bundle. Fails the build if viv changes shape.
+ * Browsers refuse a cross-origin worker URL, and from a CDN every
+ * `new Worker(new URL(..., import.meta.url))` is one (psudo's pool, geotiff's
+ * decoder pool). Shadow `Worker` in those modules with SameOriginWorker; Vite
+ * still bundles each worker from the unchanged call.
  */
-function inlineVivDecoderWorker(): Plugin {
-  const pattern =
-    /new Worker\(new URL\("\.\/tiff\/lib\/decoder\.worker\.mjs", import\.meta\.url\), \{\s*type: "module"\s*\}\)/;
+function sameOriginWorkers(): Plugin {
+  const shim = path.resolve(__dirname, "src/player/sameOriginWorker.ts");
+  const workerFromUrl = /\bnew\s+Worker\s*\(\s*new\s+URL\s*\(/;
   return {
-    name: "minerva-inline-viv-decoder-worker",
+    name: "minerva-same-origin-workers",
     enforce: "pre",
     transform(code, id) {
-      if (!id.includes("@vivjs/loaders") || !code.includes("decoder.worker")) {
-        return null;
-      }
-      if (!pattern.test(code)) {
-        this.error("@vivjs/loaders: default decoder worker not found");
-      }
-      return `import __MinervaVivDecoderWorker from "./tiff/lib/decoder.worker.mjs?worker&inline";\n${code.replace(
-        pattern,
-        "new __MinervaVivDecoderWorker()",
-      )}`;
+      if (id === shim || !workerFromUrl.test(code)) return null;
+      return {
+        code: `import { SameOriginWorker as Worker } from ${JSON.stringify(shim)};\n${code}`,
+        map: null,
+      };
     },
   };
 }
 
 /**
- * Single browser build of the app for CDN import (unpkg / jsDelivr).
- * Output: bundle/minerva.js → global `MinervaStory` with `.play(...)`.
+ * Single browser build of the player and the author app for CDN import
+ * (unpkg / jsDelivr), so a published story can switch to editing in place.
+ * Output: bundle/minerva.js, an ES module exporting `play(...)`.
  *
- * Omits wasm/top-level-await plugins (incompatible with lib IIFE).
- * Authoring-only pieces are stubbed: SAM2/ONNX and psudo (GMM/palette WASM).
- * Feature-table DuckDB WASM loads from jsDelivr. `vite.lib.config.ts` reuses
- * all of this.
+ * ES, not IIFE: authoring needs top-level await (wasm) and `import.meta.url`.
+ * DuckDB loads from jsDelivr; SAM2/ONNX stays stubbed. The React library
+ * build (`vite.lib.config.ts`) reuses this and stubs `psudo`.
  */
 export default defineConfig({
   define: {
-    // Lib IIFE does not auto-inject this; React / deps still reference it.
+    // Lib builds do not auto-inject this; React / deps still reference it.
     "process.env.NODE_ENV": JSON.stringify("production"),
     __BUILD_TIME_ISO__: JSON.stringify(
       process.env.VITE_APP_BUILD_TIME ?? new Date().toISOString(),
@@ -84,7 +81,9 @@ export default defineConfig({
   plugins: [
     writeBundleManifest(),
     inlineWorkersForCdn(),
-    inlineVivDecoderWorker(),
+    sameOriginWorkers(),
+    wasm(),
+    topLevelAwait(),
     react(),
     svgr({
       svgrOptions: {
@@ -111,13 +110,6 @@ export default defineConfig({
         ),
       },
       {
-        find: /^psudo$/,
-        replacement: path.resolve(
-          __dirname,
-          "./src/lib/imaging/cdnStubs/psudo.ts",
-        ),
-      },
-      {
         find: "@",
         replacement: path.resolve(__dirname, "./src"),
       },
@@ -125,8 +117,15 @@ export default defineConfig({
   },
   // Do not copy `public/` (demo tiles, wasm, etc.) into the CDN artifact.
   publicDir: false,
+  // Worker and asset URLs resolve beside minerva.js (a CDN folder or the
+  // story's `bundle/`), not the site root. `base` stays default: the author
+  // app reads BASE_URL for its router.
+  experimental: {
+    renderBuiltUrl: () => ({ relative: true }),
+  },
   worker: {
     format: "es",
+    plugins: () => [wasm(), topLevelAwait()],
     rollupOptions: {
       output: {
         inlineDynamicImports: true,
@@ -138,8 +137,7 @@ export default defineConfig({
     outDir: "bundle",
     lib: {
       entry: path.resolve(__dirname, "src/player/entry.tsx"),
-      name: "MinervaStory",
-      formats: ["iife"],
+      formats: ["es"],
       fileName: () => "minerva.js",
     },
     rollupOptions: {

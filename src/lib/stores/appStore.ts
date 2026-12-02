@@ -6,15 +6,7 @@ import {
   applyStackVisibilities,
   visibilitiesShowingOnlyGroup,
 } from "../imaging/channelCompositor";
-import type { MaskVisualization } from "../imaging/channelKind";
-import { DEFAULT_MASK_VISUALIZATION } from "../imaging/channelKind";
 import type { ImageOpacityPreview } from "../imaging/imageOpacity";
-import {
-  type ImageSelectionMask,
-  polygonRingFromShape,
-  rasterizePolygonToImageMask,
-  SELECTION_MASK_CHANNEL_KEY,
-} from "../imaging/maskLayers";
 import { effectiveWorldFrame, type WorldFrame } from "../imaging/worldFrame";
 import { buildBrushHull } from "../shapes/brushHull";
 import { polygonDifference, polygonUnion } from "../shapes/polygonClipping";
@@ -596,11 +588,6 @@ export type ChannelRendering =
       b: number;
     };
 
-type MaskVisualizationPreview = {
-  sourceChannelId: string;
-  visualization: MaskVisualization;
-};
-
 /** In-flight image placement while dragging on the canvas; committed on pointerup. */
 export type ImageOrientationPreview = {
   imageId: string;
@@ -634,20 +621,6 @@ export interface AppStore {
   brushEditTargetId: string | null;
   brushEditMode: "add" | "subtract" | null;
 
-  /**
-   * Binary mask for spatial selection (from waypoint annotation or future sources).
-   * Shown as a virtual "Selection" row in the channel list; clips image layers when visible.
-   */
-  imageSelectionMask: ImageSelectionMask | null;
-  setImageSelectionMaskVisualization: (viz: MaskVisualization) => void;
-  setImageSelectionMaskFromShape: (shape: Shape) => boolean;
-  /** Prefer `preferredShapeIds` (e.g. layers panel selection), else first maskable shape in `shapeIds`. */
-  setImageSelectionMaskFromWaypoint: (
-    shapeIds: string[],
-    preferredShapeIds?: string[],
-  ) => boolean;
-  clearImageSelectionMask: () => void;
-
   activeStoryIndex: number | null;
 
   /** Ephemeral camera / UI-state per waypoint, keyed by waypoint id. */
@@ -659,6 +632,13 @@ export interface AppStore {
    */
   authoringWaypointShapesIndex: number | null;
   setAuthoringWaypointShapesIndex: (index: number | null) => void;
+
+  /**
+   * Waypoint open in the Story tab's detail view. Unlike `authoringWaypointShapesIndex` it
+   * survives switching tabs (a file drag jumps to Images), so imports can target it.
+   */
+  openWaypointId: string | null;
+  setOpenWaypointId: (waypointId: string | null) => void;
 
   activeChannelGroupId: string | null;
 
@@ -672,6 +652,12 @@ export interface AppStore {
   /** Authoring: viewer annotation pick/hover/drag only while a waypoint detail editor is open. */
   authoringWaypointEditorOpen: boolean;
   setAuthoringWaypointEditorOpen: (open: boolean) => void;
+  /**
+   * One-shot: the editor opens this waypoint on the Story tab (set by the player's "Edit this
+   * story" and by annotation import).
+   */
+  editWaypointOnOpen: string | null;
+  setEditWaypointOnOpen: (waypointId: string | null) => void;
 
   /** Layers panel: selected annotation ids (multi-select) for copy / keyboard shortcuts. */
   layersPanelSelectedShapeIds: string[];
@@ -772,6 +758,9 @@ export interface AppStore {
   setViewerViewportSize: (size: ViewportSize) => void;
   viewerWorldFrame: WorldFrame | null;
   setViewerWorldFrame: (frame: WorldFrame | null) => void;
+  /** One frame per loaded image, tagged with its `sourceImageId` (ROI file placement). */
+  viewerImageFrames: WorldFrame[];
+  setViewerImageFrames: (frames: WorldFrame[]) => void;
   /** True when OME-TIFF / DICOM tile stack layers all report `isLoaded` (see ImageViewer). */
   viewerImageLayersLoaded: boolean;
   setViewerImageLayersLoaded: (loaded: boolean) => void;
@@ -787,6 +776,13 @@ export interface AppStore {
 
   // Channel group and channel actions
   setActiveChannelGroup: (channelGroupId: string) => void;
+  /**
+   * Select no group (the Images tab's channels then show and edit their own
+   * styles). Stays so until a group is selected or the story is reset.
+   */
+  clearActiveChannelGroup: () => void;
+  /** True after `clearActiveChannelGroup`: don't re-select a group for it. */
+  channelGroupCleared: boolean;
   /** Select a group and show only its channels. */
   showOnlyChannelGroup: (channelGroupId: string) => void;
   setChannelVisibilities: (vis: Record<string, boolean>) => void;
@@ -798,11 +794,6 @@ export interface AppStore {
   channelRendering: ChannelRendering | null;
   setChannelRendering: (rendering: ChannelRendering) => void;
   clearChannelRendering: () => void;
-  /** In-flight mask styling; committed values live in the document store. */
-  maskVisualizationPreview: MaskVisualizationPreview | null;
-  setMaskVisualizationPreview: (
-    preview: MaskVisualizationPreview | null,
-  ) => void;
   /** In-flight move / resize / rotate; committed on pointerup. */
   imageOrientationPreview: ImageOrientationPreview | null;
   setImageOrientationPreview: (preview: ImageOrientationPreview | null) => void;
@@ -965,13 +956,13 @@ const overlayInitialState = {
   selectedShapeId: null as string | null,
   brushEditTargetId: null as string | null,
   brushEditMode: null as "add" | "subtract" | null,
-  imageSelectionMask: null as ImageSelectionMask | null,
   activeStoryIndex: null,
   waypointAuthoring: new Map<string, AuthoringWaypointExtra>(),
   authoringWaypointShapesIndex: null as number | null,
+  openWaypointId: null as string | null,
   activeChannelGroupId: null, // No channel group initially
+  channelGroupCleared: false,
   channelRendering: null,
-  maskVisualizationPreview: null,
   imageOrientationPreview: null,
   imageOpacityPreview: null,
   arrangeImageId: null,
@@ -981,6 +972,7 @@ const overlayInitialState = {
   hiddenLegendClasses: {} as Record<string, string[]>,
   targetWaypointCamera: null,
   authoringWaypointEditorOpen: false,
+  editWaypointOnOpen: null,
   layersPanelSelectedShapeIds: [] as string[],
   layersPanelSelectedGroupId: null as string | null,
   layersPanelSelectionFlash: null,
@@ -993,6 +985,7 @@ const overlayInitialState = {
   viewerViewState: null,
   viewerViewportSize: null,
   viewerWorldFrame: null,
+  viewerImageFrames: [],
   viewerImageLayersLoaded: false,
   squareViewportThumbnailCapture: null,
   editingViewstateWaypointIndex: null,
@@ -1249,9 +1242,8 @@ export const useAppStore = create<AppStore>()(
       },
 
       resetStoryViewerSession: () => {
-        const vis = { ...get().channelVisibilities };
-        delete vis[SELECTION_MASK_CHANNEL_KEY];
         set({
+          channelGroupCleared: false,
           shapes: [],
           shapeGroups: [],
           hiddenShapeIds: new Set<string>(),
@@ -1261,13 +1253,11 @@ export const useAppStore = create<AppStore>()(
           brushMask: null,
           brushMaskVersion: 0,
           brushLastScreenCoord: null,
-          imageSelectionMask: null,
-          maskVisualizationPreview: null,
-          channelVisibilities: vis,
           hiddenLegendClasses: {},
           activeStoryIndex: null,
           waypointAuthoring: new Map(),
           authoringWaypointShapesIndex: null,
+          openWaypointId: null,
           authoringWaypointEditorOpen: false,
           targetWaypointCamera: null,
           layersPanelSelectedShapeIds: [],
@@ -1575,78 +1565,6 @@ export const useAppStore = create<AppStore>()(
 
       clearBrushMask: () => {
         set({ brushMask: null, brushMaskVersion: 0 });
-      },
-
-      setImageSelectionMaskFromShape: (shape: Shape) => {
-        const frame = referenceWorldFrameForActions(get);
-        if (frame.worldWidth <= 0 || frame.worldHeight <= 0) return false;
-        const ring = polygonRingFromShape(shape);
-        if (!ring) return false;
-        const mask = rasterizePolygonToImageMask(
-          ring,
-          frame.worldWidth,
-          frame.worldHeight,
-          {
-            sourceShapeId: shape.id,
-            sourceShapeLabel: shape.metadata?.label,
-          },
-        );
-        if (!mask) return false;
-        const vis = { ...get().channelVisibilities };
-        vis[SELECTION_MASK_CHANNEL_KEY] = true;
-        set({
-          imageSelectionMask: {
-            ...mask,
-            maskVisualization: DEFAULT_MASK_VISUALIZATION,
-          },
-          channelVisibilities: vis,
-        });
-        return true;
-      },
-
-      setImageSelectionMaskVisualization: (viz) => {
-        const mask = get().imageSelectionMask;
-        if (!mask) return;
-        set({ imageSelectionMask: { ...mask, maskVisualization: viz } });
-      },
-
-      clearImageSelectionMask: () => {
-        const vis = { ...get().channelVisibilities };
-        delete vis[SELECTION_MASK_CHANNEL_KEY];
-        set({
-          imageSelectionMask: null,
-          maskVisualizationPreview: null,
-          channelVisibilities: vis,
-        });
-      },
-
-      setImageSelectionMaskFromWaypoint: (shapeIds, preferredShapeIds) => {
-        if (shapeIds.length === 0) return false;
-        const docShapes = documentShapes(useDocumentStore.getState());
-        const viewerShapes = get().shapes;
-        const tryIds = [
-          ...(preferredShapeIds ?? []),
-          ...shapeIds.filter((id) => !preferredShapeIds?.includes(id)),
-        ];
-        const frame = referenceWorldFrameForActions(get);
-        const apply = get().setImageSelectionMaskFromShape;
-        for (const id of tryIds) {
-          const live = viewerShapes.find((s) => s.id === id);
-          if (live && apply(live)) return true;
-          const persisted = docShapes.find((s) => s.id === id);
-          if (
-            persisted &&
-            apply(
-              storyShapeToViewer(persisted, {
-                imageWidth: frame.worldWidth,
-                imageHeight: frame.worldHeight,
-              }),
-            )
-          ) {
-            return true;
-          }
-        }
-        return false;
       },
 
       brushPaintStart: (screenCoord: [number, number]) => {
@@ -2005,8 +1923,16 @@ export const useAppStore = create<AppStore>()(
         }
       },
 
+      setEditWaypointOnOpen: (waypointId) => {
+        set({ editWaypointOnOpen: waypointId });
+      },
+
       setAuthoringWaypointShapesIndex: (index: number | null) => {
         set({ authoringWaypointShapesIndex: index });
+      },
+
+      setOpenWaypointId: (waypointId) => {
+        set({ openWaypointId: waypointId });
       },
 
       setLayersPanelSelectedShapeIds: (ids: string[]) => {
@@ -2176,7 +2102,13 @@ export const useAppStore = create<AppStore>()(
         const doc = useDocumentStore.getState();
         const removedId = doc.waypoints[index]?.id;
         if (index >= 0 && index < doc.waypoints.length) {
-          doc.setWaypoints(doc.waypoints.filter((_, i) => i !== index));
+          // Shapes live only on waypoints: keep those another waypoint still lists.
+          const waypoints = doc.waypoints.filter((_, i) => i !== index);
+          const listed = new Set(waypoints.flatMap((w) => w.shapeIds ?? []));
+          doc.setWaypointsAndShapes(
+            waypoints,
+            documentShapes(doc).filter((s) => listed.has(s.id)),
+          );
         }
         set((state) => {
           const next = new Map(state.waypointAuthoring);
@@ -2268,6 +2200,10 @@ export const useAppStore = create<AppStore>()(
         set({ viewerWorldFrame: frame });
       },
 
+      setViewerImageFrames: (frames) => {
+        set({ viewerImageFrames: frames });
+      },
+
       setViewerImageLayersLoaded: (loaded) => {
         set({ viewerImageLayersLoaded: loaded });
       },
@@ -2287,12 +2223,13 @@ export const useAppStore = create<AppStore>()(
       },
 
       setChannelVisibilities: (vis: Record<string, boolean>) => {
-        const { images } = useDocumentStore.getState();
+        const { images, channelGroups } = useDocumentStore.getState();
         set({
           channelVisibilities: applyStackVisibilities(
             flattenImageChannelsInDocumentOrder(images),
             vis,
             { kind: Object.keys(vis).length === 0 ? "fresh" : "sync" },
+            channelGroups.length > 0,
           ),
         });
       },
@@ -2307,10 +2244,6 @@ export const useAppStore = create<AppStore>()(
 
       clearChannelRendering: () => {
         set({ channelRendering: null });
-      },
-
-      setMaskVisualizationPreview: (preview) => {
-        set({ maskVisualizationPreview: preview });
       },
 
       setImageOrientationPreview: (preview) => {
@@ -2449,7 +2382,14 @@ export const useAppStore = create<AppStore>()(
       },
 
       setActiveChannelGroup: (channelGroupId: string) => {
-        set({ activeChannelGroupId: channelGroupId });
+        set({
+          activeChannelGroupId: channelGroupId,
+          channelGroupCleared: false,
+        });
+      },
+
+      clearActiveChannelGroup: () => {
+        set({ activeChannelGroupId: null, channelGroupCleared: true });
       },
 
       showOnlyChannelGroup: (channelGroupId: string) => {
@@ -2465,6 +2405,7 @@ export const useAppStore = create<AppStore>()(
         });
         set({
           activeChannelGroupId: group.id,
+          channelGroupCleared: false,
           channelVisibilities: next.channelVisibilities,
           channelGroupRowVisibilities: next.channelGroupRowVisibilities,
         });

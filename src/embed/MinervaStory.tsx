@@ -49,6 +49,8 @@ export type MinervaStoryProps = {
 
   /** Show the document title ribbon (default true). */
   showDocumentTitle?: boolean;
+  /** Info-panel "Edit this story" (the CDN player uses this to open the author app). */
+  onEdit?: () => Promise<void>;
   /** Every state change: status, waypoint, channel group, visibility, camera. */
   onStateChange?: (state: MinervaState) => void;
   /** Each time a document is shown (its images may still be opening). */
@@ -253,6 +255,7 @@ export function MinervaStoryView(
         request={request}
         showDocumentTitle={props.showDocumentTitle}
         onStatusChange={onStatusChange}
+        onEdit={props.onEdit}
       />
     </div>
   );

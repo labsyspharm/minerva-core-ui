@@ -8,19 +8,30 @@ import type {
 import { Upload } from "@/components/shared/Upload";
 import { useClickOutside } from "@/components/shared/useClickOutside";
 import { hasDirectoryPickerAccess, toFile } from "@/lib/imaging/filesystem";
-import { getDemoDocumentTitle } from "@/lib/persistence/demo";
 import { listStorySummaries } from "@/lib/persistence/storyPersistence";
 import type { StorySummary } from "@/lib/persistence/types";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import {
   importStoryFolderFromPicker,
+  importStoryFromUrl,
+  importStoryJsonFile,
   importStoryJsonFromPicker,
 } from "@/lib/storyExport/importStoryFolder";
-import { rootRouteApi } from "@/router/appRouter";
+import { buildStamp } from "@/lib/version/buildStamp";
+import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
+import { rootRouteApi, useUrlSrc } from "@/router/appRouter";
 import styles from "./MinervaLibraryPage.module.css";
 
-const APP_TAB_TITLE_PREFIX = getDemoDocumentTitle();
+const APP_TAB_TITLE_PREFIX = "Minerva";
+const BUILD_STAMP = buildStamp();
+
+/**
+ * s3://lsp-private-data/Minerva/CRC01/document.json
+ * HTTPS so `?src=` fetches it like any other story config.
+ */
+const DEMO_STORY_URL =
+  "https://lsp-private-data.s3.amazonaws.com/Minerva/CRC01/document.json";
 
 /** One-shot handoff: library stash → story page consumes after navigate. */
 type PendingLibraryImport =
@@ -28,6 +39,11 @@ type PendingLibraryImport =
   | { kind: "dicomWeb"; url: string };
 
 let pendingLibraryImport: PendingLibraryImport | null = null;
+/**
+ * One open per `?src=` value. Cleared when that param leaves, so View example
+ * can be opened again. React Strict Mode remounts the library effect.
+ */
+let claimedLaunchUrl: string | null = null;
 
 export function hasPendingLibraryImport(): boolean {
   return pendingLibraryImport != null;
@@ -219,8 +235,39 @@ function buildBays(summaries: StorySummary[] | null): BaySlot[] {
   return out;
 }
 
+function LibraryBuildInfo() {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  useClickOutside(open, () => setOpen(false), [ref]);
+  if (!BUILD_STAMP) return null;
+  return (
+    <div className={styles.buildInfo} ref={ref}>
+      {open ? (
+        <div className={styles.buildInfoStamp} title={BUILD_STAMP.title}>
+          {BUILD_STAMP.text}
+        </div>
+      ) : null}
+      <button
+        type="button"
+        className={`${minervaTheme.focusRing} ${styles.buildInfoButton}`}
+        aria-label="Build information"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeLinecap="round">
+            <circle cx="8" cy="8" r="6.25" strokeWidth="1.25" />
+            <path d="M8 7.2v4.2M8 4.6v.6" strokeWidth="1.4" />
+          </g>
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export function MinervaLibraryPage() {
   const navigate = rootRouteApi.useNavigate();
+  const launchUrl = useUrlSrc();
   const switchStory = useDocumentStore((s) => s.switchStory);
   const createStory = useDocumentStore((s) => s.createStory);
   const deleteStory = useDocumentStore((s) => s.deleteStory);
@@ -238,29 +285,35 @@ export function MinervaLibraryPage() {
       .then(setSummaries)
       .catch((e: unknown) => {
         setSummaries([]);
-        setError(e instanceof Error ? e.message : "Failed to load stories");
+        setError(e instanceof Error ? e.message : "Couldn't load stories.");
       });
   }, []);
 
+  // Leaving a story lands here before it is saved and closed; list once it
+  // is, so its title and thumbnail are current.
+  const storyOpen = useDocumentStore((s) => s.activeStoryId !== null);
   React.useEffect(() => {
-    refresh();
-  }, [refresh]);
+    if (!storyOpen) refresh();
+  }, [storyOpen, refresh]);
 
   React.useEffect(() => {
-    document.title = `${APP_TAB_TITLE_PREFIX} | Minerva Library`;
+    document.title = `${APP_TAB_TITLE_PREFIX} | Library`;
   }, []);
 
   useClickOutside(addOpen, () => setAddOpen(false), [addRef]);
 
+  /**
+   * Show the story `id` (already the active story). From the shelf: a new
+   * entry, so Back returns here. From `?src=`: the same entry and address,
+   * with the story it opened as in history state (a reload reopens it).
+   */
   const goToStory = React.useCallback(
-    (id: string) => {
-      navigate({
-        search: (prev: { storyid?: string }) => ({
-          ...prev,
-          storyid: id,
-        }),
-        replace: true,
-      } as never);
+    (id: string, src?: string) => {
+      navigate(
+        (src
+          ? { search: { src }, state: { srcStoryId: id }, replace: true }
+          : { search: { storyid: id } }) as never,
+      );
     },
     [navigate],
   );
@@ -274,7 +327,7 @@ export function MinervaLibraryPage() {
         await switchStory(id);
         goToStory(id);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : "Could not open story");
+        setError(e instanceof Error ? e.message : "Couldn't open story.");
       } finally {
         setBusyId(null);
       }
@@ -294,22 +347,25 @@ export function MinervaLibraryPage() {
     try {
       goToStory(await openNewStory());
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Could not create story");
+      setError(e instanceof Error ? e.message : "Couldn't create story.");
     } finally {
       setShelfBusy(false);
     }
   }, [goToStory, openNewStory]);
 
   const startStoryWithPendingImport = React.useCallback(
-    async (pending: PendingLibraryImport): Promise<OmeImportResult> => {
+    async (
+      pending: PendingLibraryImport,
+      src?: string,
+    ): Promise<OmeImportResult> => {
       setError(null);
       try {
         const id = await openNewStory();
         pendingLibraryImport = pending;
-        goToStory(id);
+        goToStory(id, src);
         return { ok: true };
       } catch (e: unknown) {
-        const error = e instanceof Error ? e.message : "Could not create story";
+        const error = e instanceof Error ? e.message : "Couldn't create story.";
         setError(error);
         return { ok: false, error };
       }
@@ -328,7 +384,7 @@ export function MinervaLibraryPage() {
       } catch (e: unknown) {
         // AbortError = user cancelled the picker; finally still clears busy.
         if (!(e instanceof DOMException && e.name === "AbortError")) {
-          setError(e instanceof Error ? e.message : "Could not import story");
+          setError(e instanceof Error ? e.message : "Couldn't import story.");
         }
       } finally {
         setShelfBusy(false);
@@ -337,9 +393,41 @@ export function MinervaLibraryPage() {
     [goToStory],
   );
 
+  React.useEffect(() => {
+    if (!launchUrl) {
+      claimedLaunchUrl = null;
+      return;
+    }
+    if (claimedLaunchUrl === launchUrl) return;
+    claimedLaunchUrl = launchUrl;
+    const launch = classifyViewerLaunchUrl(launchUrl);
+    if (!launch) return;
+    if (launch.kind === "story") {
+      void (async () => {
+        try {
+          useAppStore.getState().resetStoryViewerSession();
+          goToStory(await importStoryFromUrl(launch.url), launchUrl);
+        } catch (e: unknown) {
+          setError(e instanceof Error ? e.message : "Couldn't open story.");
+        }
+      })();
+      return;
+    }
+    void startStoryWithPendingImport(
+      launch.kind === "dicomWeb"
+        ? { kind: "dicomWeb", url: launch.url }
+        : {
+            kind: "ome",
+            role: "intensity",
+            source: { kind: "url", url: launch.url },
+          },
+      launchUrl,
+    );
+  }, [launchUrl, goToStory, startStoryWithPendingImport]);
+
   const handleDelete = React.useCallback(
     (id: string, title: string) => {
-      if (!window.confirm(`Remove “${title}” from the shelf?`)) return;
+      if (!window.confirm(`Delete “${title}”?`)) return;
       setBusyId(id);
       setError(null);
       void (async () => {
@@ -347,7 +435,7 @@ export function MinervaLibraryPage() {
           await deleteStory(id);
           refresh();
         } catch (e: unknown) {
-          setError(e instanceof Error ? e.message : "Could not delete");
+          setError(e instanceof Error ? e.message : "Couldn't delete story.");
         } finally {
           setBusyId(null);
         }
@@ -357,21 +445,47 @@ export function MinervaLibraryPage() {
   );
 
   const bays = React.useMemo(() => buildBays(summaries), [summaries]);
+  const openingLaunch = Boolean(launchUrl) && error === null;
 
   return (
     <div className={styles.root}>
       {error ? <p className={styles.error}>{error}</p> : null}
 
-      <header className={styles.masthead}>
-        <h1
-          className={`${minervaTheme.wordmark} ${minervaTheme.wordmarkDisplay}`}
-        >
-          Minerva
-        </h1>
-        <p className={styles.tagline}>a microscopy viewer for non-experts</p>
-      </header>
-
-      <section className={styles.bookcase} aria-label="Library">
+      {openingLaunch ? null : (
+        <header className={styles.masthead}>
+          <h1
+            className={`${minervaTheme.wordmark} ${minervaTheme.wordmarkDisplay}`}
+          >
+            Minerva
+          </h1>
+          <p className={styles.tagline}>a microscopy viewer for non-experts</p>
+          <a
+            className={`${minervaTheme.focusRing} ${styles.exampleLink}`}
+            href={`?src=${DEMO_STORY_URL}`}
+            onClick={(event) => {
+              if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
+              event.preventDefault();
+              navigate({
+                search: () => ({ src: DEMO_STORY_URL }),
+              } as never);
+            }}
+          >
+            View example
+          </a>
+        </header>
+      )}
+      <section
+        className={styles.bookcase}
+        aria-label="Library"
+        hidden={openingLaunch}
+      >
         <div className={styles.bookcaseInner}>
           <div className={styles.shelfBay}>
             <div className={styles.bayContent}>
@@ -381,8 +495,8 @@ export function MinervaLibraryPage() {
                     type="button"
                     className={`${minervaTheme.focusRing} ${styles.addTrigger}`}
                     disabled={shelfBusy}
-                    aria-label="Add story"
-                    title="New or import story"
+                    aria-label="New story"
+                    title="New story"
                     aria-expanded={addOpen}
                     aria-haspopup="menu"
                     onClick={() => setAddOpen((v) => !v)}
@@ -434,6 +548,9 @@ export function MinervaLibraryPage() {
                   row
                   onAllow={toFile}
                   disabled={shelfBusy}
+                  onImportStory={(file) =>
+                    handleImport(() => importStoryJsonFile(file))
+                  }
                   onImportOme={(req) =>
                     startStoryWithPendingImport({ ...req, kind: "ome" })
                   }
@@ -464,7 +581,7 @@ export function MinervaLibraryPage() {
                     <GhostBooks bayIndex={index} />
                   ) : null}
                   {bay.kind === "loading" ? (
-                    <p className={styles.whisper}>Opening the stacks…</p>
+                    <p className={styles.whisper}>Loading stories…</p>
                   ) : null}
                   {bay.kind === "story" ? (
                     <div className={styles.storyRow}>
@@ -498,7 +615,8 @@ export function MinervaLibraryPage() {
                         type="button"
                         className={`${minervaTheme.focusRing} ${styles.scrap}`}
                         disabled={busyId === bay.story.id}
-                        aria-label={`Remove ${bay.story.title}`}
+                        aria-label={`Delete ${bay.story.title}`}
+                        title="Delete story"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleDelete(bay.story.id, bay.story.title);
@@ -515,6 +633,7 @@ export function MinervaLibraryPage() {
           })}
         </div>
       </section>
+      <LibraryBuildInfo />
     </div>
   );
 }

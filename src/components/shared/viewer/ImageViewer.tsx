@@ -1,13 +1,20 @@
 import { OrthographicView, type OrthographicViewState } from "@deck.gl/core";
 import Deck, { type DeckGLRef } from "@deck.gl/react";
 import { ScaleBarLayer } from "@hms-dbmi/viv";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import "@deck.gl/widgets/stylesheet.css";
 
 import type { Layer } from "@deck.gl/core";
-import { MaskExtension } from "@deck.gl/extensions";
-import { BitmapLayer, PolygonLayer } from "@deck.gl/layers";
+import { PolygonLayer } from "@deck.gl/layers";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
 import { LoadingWidget } from "@/components/shared/viewer/layers/LoadingWidget";
 import {
@@ -17,22 +24,13 @@ import {
 } from "@/lib/featureTable";
 import { useFeatureTableLutEpoch } from "@/lib/featureTable/hooks";
 import { isMaskSourceRendered } from "@/lib/imaging/channelCompositor";
-import {
-  DEFAULT_MASK_VISUALIZATION,
-  isMaskChannel,
-} from "@/lib/imaging/channelKind";
+import { isMaskChannel } from "@/lib/imaging/channelKind";
 import { opacityForImage } from "@/lib/imaging/imageOpacity";
 import { orientationForImage } from "@/lib/imaging/imageOrientation";
 import type { LoaderList } from "@/lib/imaging/loaderEntries";
-import {
-  IMAGE_SELECTION_MASK_LAYER_ID,
-  SELECTION_MASK_CHANNEL_KEY,
-  selectionMaskBinaryImageData,
-  selectionMaskDisplayImageData,
-} from "@/lib/imaging/maskLayers";
 import { createMaskTileLayer } from "@/lib/imaging/maskTileLayer";
 import { effectiveMaskVisualizationForSource } from "@/lib/imaging/sourceChannelStyle";
-import { type Loader, TILE_CACHE_PROPS } from "@/lib/imaging/viv";
+import type { Loader } from "@/lib/imaging/viv";
 import {
   viewStateToWorld,
   WORLD_MICRON,
@@ -48,7 +46,7 @@ import {
 } from "@/lib/stores/documentStore";
 import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
-import { isMobileDevice } from "@/lib/viewer/isMobileDevice";
+import { buildStamp } from "@/lib/version/buildStamp";
 import {
   getViewerViewportSnapshotFromDeck,
   orthographicZoomToNumber,
@@ -74,34 +72,8 @@ const CAMERA_IDLE_COMMIT_MS = 160;
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
-function utcShort(iso: string): string | null {
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return null;
-  return new Date(t).toISOString().replace("T", " ").slice(0, 16);
-}
-
-function buildStamp(): { text: string; title: string } | null {
-  const iso = typeof __BUILD_TIME_ISO__ === "string" ? __BUILD_TIME_ISO__ : "";
-  const sha = typeof __BUILD_GIT_SHA__ === "string" ? __BUILD_GIT_SHA__ : "";
-  const label = utcShort(iso);
-  const short = sha.slice(0, 7);
-  const text = [label ? `Updated ${label} UTC` : "", short]
-    .filter(Boolean)
-    .join(" · ");
-  if (!text) return null;
-  return { text, title: [iso, sha].filter(Boolean).join("\n") };
-}
-
-/** Device class and the tile cache it gets, for the info box. */
-function deviceLabel(): string {
-  const mb = TILE_CACHE_PROPS.maxCacheByteSize / 2 ** 20;
-  const cache = mb > 0 ? `${mb} MB` : "off";
-  return `${isMobileDevice() ? "Mobile" : "Desktop"} · tile cache ${cache}`;
-}
-
-// Both are fixed for the life of the page.
+// Fixed for the life of the page.
 const BUILD_STAMP = buildStamp();
-const DEVICE_LABEL = deviceLabel();
 
 function planeWidth(plane: Loader["data"][number]): number {
   const i = plane.labels.indexOf("x");
@@ -439,6 +411,8 @@ export type ImageViewerProps = {
    * extra full-canvas copy each frame on mobile GPUs.
    */
   preserveDrawingBuffer?: boolean;
+  /** Last row of the info panel (the published player's Edit link). */
+  infoFooter?: ReactNode;
 };
 
 const _isElement = (x = {}): x is HTMLElement => {
@@ -474,27 +448,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
     (s) => s.authoringWaypointEditorOpen,
   );
   // Live contrast/color preview is folded in `useViewerLayers`, not here.
-  const imageSelectionMask = useAppStore((s) => s.imageSelectionMask);
-  const maskVisualizationPreview = useAppStore(
-    (s) => s.maskVisualizationPreview,
-  );
   const imageOrientationPreview = useAppStore((s) => s.imageOrientationPreview);
   const imageOpacityPreview = useAppStore((s) => s.imageOpacityPreview);
   const arrangeImageId = useAppStore((s) => s.arrangeImageId);
-  const selectionMaskVisualizationPreview =
-    maskVisualizationPreview?.sourceChannelId === SELECTION_MASK_CHANNEL_KEY
-      ? maskVisualizationPreview.visualization
-      : null;
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const images = useDocumentStore((s) => s.images);
   const featureTables = useDocumentStore((s) => s.featureTables);
   const activeWaypoint = useActiveWaypoint();
   const hiddenLegendClasses = useAppStore((s) => s.hiddenLegendClasses);
   const featureTableLutEpoch = useFeatureTableLutEpoch();
-  const selectionMaskActive =
-    imageSelectionMask != null &&
-    (channelVisibilities[SELECTION_MASK_CHANNEL_KEY] ?? true);
-  const maskExtension = useMemo(() => new MaskExtension(), []);
   useShapeLayers(authoringWaypointEditorOpen);
   const [viewportSize, setViewportSize] = useState(windowSize);
   /** False until the viewer element reports its size; the window size is only a guess. */
@@ -529,6 +491,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   }, []);
 
   const setViewerWorldFrame = useAppStore((s) => s.setViewerWorldFrame);
+  const setViewerImageFrames = useAppStore((s) => s.setViewerImageFrames);
 
   const firstLoader = useMemo(
     () => (loaderList.length > 0 ? loaderList[0] : null),
@@ -580,6 +543,16 @@ export const ImageViewer = (props: ImageViewerProps) => {
     return () => setViewerWorldFrame(null);
   }, [frame, setViewerWorldFrame]);
 
+  useEffect(() => {
+    setViewerImageFrames(
+      loaderList.map((item) => ({
+        ...worldFrameFromLoader(item.loader),
+        sourceImageId: item.sourceImageId,
+      })),
+    );
+    return () => setViewerImageFrames([]);
+  }, [loaderList, setViewerImageFrames]);
+
   const maskDisplayLayers = useMemo(() => {
     void featureTableLutEpoch;
     if (omeLoaderEntries.length === 0) return [];
@@ -598,14 +571,11 @@ export const ImageViewer = (props: ImageViewerProps) => {
         (e) => e.sourceImageId === sc.imageId,
       );
       if (!entry?.loader) continue;
-      const visualization =
-        maskVisualizationPreview?.sourceChannelId === sc.id
-          ? maskVisualizationPreview.visualization
-          : effectiveMaskVisualizationForSource(
-              sc,
-              channelGroups,
-              activeChannelGroupId,
-            );
+      const visualization = effectiveMaskVisualizationForSource(
+        sc,
+        channelGroups,
+        activeChannelGroupId,
+      );
       const imageOpacity = opacityForImage(
         images,
         sc.imageId,
@@ -658,7 +628,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
     channelGroupRowVisibilities,
     activeChannelGroupId,
     channelGroups,
-    maskVisualizationPreview,
     imageOpacityPreview,
     imageOrientationPreview,
     featureTables,
@@ -763,6 +732,16 @@ export const ImageViewer = (props: ImageViewerProps) => {
     () => deckViewStates(orthoSeed, viewportSize.width, viewportSize.height),
     [orthoSeed, viewportSize.width, viewportSize.height],
   );
+  // A waypoint fly seeds Deck directly. Until orthoSeed commits, renders pass
+  // that same seed: Deck resets to any other initialViewState, so a render with
+  // the old seed would fly back toward the previous waypoint first.
+  const flySeedViewsRef = useRef<ReturnType<typeof deckViewStates> | null>(
+    null,
+  );
+  // biome-ignore lint/correctness/useExhaustiveDependencies: orthoSeed commit ends the override
+  useLayoutEffect(() => {
+    flySeedViewsRef.current = null;
+  }, [orthoSeed]);
 
   const targetWaypointCamera = useAppStore(
     (state) => state.targetWaypointCamera,
@@ -956,12 +935,13 @@ export const ImageViewer = (props: ImageViewerProps) => {
 
     inTransitionRef.current = true;
     isCameraBusyRef.current = true;
-    const setViews = (ortho: OrthographicViewState) =>
+    const setViews = (views: ReturnType<typeof deckViewStates>) =>
       deck.setProps({
-        initialViewState: deckViewStates(ortho, viewportW, viewportH),
+        initialViewState: views,
       } as unknown as Parameters<typeof deck.setProps>[0]);
-    setViews(from);
-    setViews(next);
+    setViews(deckViewStates(from, viewportW, viewportH));
+    flySeedViewsRef.current = deckViewStates(next, viewportW, viewportH);
+    setViews(flySeedViewsRef.current);
     setOrthoSeed(next);
     clearTargetWaypointCamera();
   }, [
@@ -1022,59 +1002,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
     });
   }, [frame]);
 
-  const selectionMaskDeckLayers = useMemo(() => {
-    if (!imageSelectionMask) return [] as Layer[];
-    const [minX, minY, maxX, maxY] = imageSelectionMask.bounds;
-    const bounds: [number, number, number, number] = [minX, minY, maxX, maxY];
-    const visualization =
-      selectionMaskVisualizationPreview ??
-      imageSelectionMask.maskVisualization ??
-      DEFAULT_MASK_VISUALIZATION;
-    const layers: Layer[] = [
-      new BitmapLayer({
-        id: IMAGE_SELECTION_MASK_LAYER_ID,
-        operation: "mask",
-        bounds,
-        image: selectionMaskBinaryImageData(imageSelectionMask),
-        pickable: false,
-      }),
-    ];
-    if (selectionMaskActive) {
-      layers.push(
-        new BitmapLayer({
-          id: "image-selection-display",
-          bounds,
-          image: selectionMaskDisplayImageData({
-            ...imageSelectionMask,
-            maskVisualization: visualization,
-          }),
-          opacity: visualization.opacity,
-          pickable: false,
-        }),
-      );
-    }
-    return layers;
-  }, [
-    imageSelectionMask,
-    selectionMaskActive,
-    selectionMaskVisualizationPreview,
-  ]);
-
-  const clippedImageLayers = useMemo(() => {
-    if (!selectionMaskActive || !imageSelectionMask) return imageLayers;
-    return imageLayers.map((layer) =>
-      layer.clone({
-        extensions: [maskExtension],
-        maskId: IMAGE_SELECTION_MASK_LAYER_ID,
-      } as Parameters<typeof layer.clone>[0]),
-    );
-  }, [imageLayers, selectionMaskActive, imageSelectionMask, maskExtension]);
-
   const allLayers = useMemo(() => {
     const layers: AnyLayer[] = [
       worldPickSurfaceLayer,
-      ...selectionMaskDeckLayers,
-      ...clippedImageLayers,
+      ...imageLayers,
       ...maskDisplayLayers,
       ...overlayLayers,
     ];
@@ -1082,8 +1013,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     return layers;
   }, [
     worldPickSurfaceLayer,
-    selectionMaskDeckLayers,
-    clippedImageLayers,
+    imageLayers,
     maskDisplayLayers,
     overlayLayers,
     scaleBarLayer,
@@ -1429,7 +1359,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
             preserveDrawingBuffer,
           },
         }}
-        initialViewState={deckInitialViewState}
+        initialViewState={flySeedViewsRef.current ?? deckInitialViewState}
         onViewStateChange={handleViewStateChange}
         onInteractionStateChange={handleInteractionStateChange}
         onClick={handleClick}
@@ -1488,8 +1418,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
                 .join("\n")}
             >
               {BUILD_STAMP ? <div>{BUILD_STAMP.text}</div> : null}
-              <div>{DEVICE_LABEL}</div>
             </div>
+            {props.infoFooter ? (
+              <div className={styles.viewerInfoFooter}>{props.infoFooter}</div>
+            ) : null}
           </div>
         ) : null}
         <button
@@ -1499,22 +1431,14 @@ export const ImageViewer = (props: ImageViewerProps) => {
           aria-expanded={pyramidInfoOpen}
           onClick={() => setPyramidInfoOpen((open) => !open)}
         >
+          {/* A dark disc just past the ring, drawn here so the global button
+              radius cannot square it: reads on light and dark images. */}
           <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle
-              cx="8"
-              cy="8"
-              r="6.25"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.25"
-            />
-            <path
-              d="M8 7.2v4.2M8 4.6v.6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
+            <circle cx="8" cy="8" r="8" fill="#000" fillOpacity="0.55" />
+            <g fill="none" stroke="#fff" strokeLinecap="round">
+              <circle cx="8" cy="8" r="6.25" strokeWidth="1.25" />
+              <path d="M8 7.2v4.2M8 4.6v.6" strokeWidth="1.4" />
+            </g>
           </svg>
         </button>
       </div>

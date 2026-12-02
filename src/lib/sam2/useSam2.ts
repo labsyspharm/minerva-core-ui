@@ -217,13 +217,13 @@ export function useSam2() {
     };
 
     const onError = (e: ErrorEvent) => {
-      setError(e.message || "Worker error");
+      setError(e.message || "Couldn't run the magic wand.");
       setIsLoading(false);
       setIsProcessing(false);
       useAppStore.getState().setSam2Processing(false);
 
       // Reject any pending operations so callers don't proceed to decode.
-      const err = new Error(e.message || "Worker error");
+      const err = new Error(e.message || "Couldn't run the magic wand.");
       encodeWaiterRef.current?.reject(err);
       encodeWaiterRef.current = null;
       resolveDecodeRef.current = null;
@@ -248,12 +248,14 @@ export function useSam2() {
     return new Promise((resolve, reject) => {
       const worker = workerRef.current;
       if (!worker) {
-        reject(new Error("Worker not ready"));
+        reject(new Error("Couldn't start the magic wand."));
         return;
       }
       const timeout = setTimeout(() => {
         worker.removeEventListener("message", handler);
-        reject(new Error("SAM2 load timeout (2 min)"));
+        reject(
+          new Error("Couldn't load the magic wand model within 2 minutes."),
+        );
       }, 120_000);
       const handler = (e: MessageEvent<WorkerMessage>) => {
         if (e.data.type === "pong" && e.data.success) {
@@ -278,7 +280,7 @@ export function useSam2() {
     return new Promise<void>((res, rej) => {
       const t = setTimeout(() => {
         encodeWaiterRef.current = null;
-        rej(new Error("Encode timeout"));
+        rej(new Error("Couldn't analyze the image in time."));
       }, 60_000);
       encodeWaiterRef.current = {
         resolve: () => {
@@ -302,7 +304,9 @@ export function useSam2() {
     try {
       await ensureReady();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "SAM2 load failed");
+      setError(
+        e instanceof Error ? e.message : "Couldn't load the magic wand model.",
+      );
     } finally {
       setIsLoading(false);
       useAppStore.getState().setSam2Processing(false);
@@ -335,7 +339,7 @@ export function useSam2() {
       setTimeout(() => {
         if (resolveDecodeRef.current) {
           resolveDecodeRef.current = null;
-          rej(new Error("Decode timeout"));
+          rej(new Error("Couldn't find an object in time."));
         }
       }, 30_000);
     });
@@ -348,7 +352,7 @@ export function useSam2() {
       previousMask: Float32Array | null,
     ) => {
       const worker = workerRef.current;
-      if (!worker) throw new Error("Worker not ready");
+      if (!worker) throw new Error("Couldn't start the magic wand.");
 
       const samPoints = points.map((p) => {
         const [sx, sy] = samTransform.imageToSam([p.x, p.y]);
@@ -387,13 +391,15 @@ export function useSam2() {
   const startSession = React.useCallback(
     async (clickX: number, clickY: number): Promise<boolean> => {
       if (!sam2ImageFetcher || !workerRef.current) {
-        setError("No image loaded or worker not ready");
+        setError(
+          "Couldn't start the magic wand. Check that an image is loaded.",
+        );
         return false;
       }
 
       const { sam2ViewState, sam2ViewportSize } = useAppStore.getState();
       if (!sam2ViewState || !sam2ViewportSize) {
-        setError("Viewer state not available");
+        setError("Couldn't read the current view.");
         return false;
       }
 
@@ -434,7 +440,11 @@ export function useSam2() {
         try {
           await ensureReady();
         } catch (e) {
-          setError(e instanceof Error ? e.message : "SAM2 load failed");
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Couldn't load the magic wand model.",
+          );
           return false;
         }
 
@@ -460,7 +470,7 @@ export function useSam2() {
           console.log(
             `[SAM2] Rejected initial mask: IoU ${iou.toFixed(3)} < ${MIN_IOU}`,
           );
-          setError("No clear object detected at click location");
+          setError("No clear object found at that point.");
           return false;
         }
         const MAX_AREA = 0.7;
@@ -469,7 +479,7 @@ export function useSam2() {
           console.log(
             `[SAM2] Rejected initial mask: area ${area.toFixed(3)} > ${MAX_AREA}`,
           );
-          setError("No clear object detected at click location");
+          setError("No clear object found at that point.");
           return false;
         }
 

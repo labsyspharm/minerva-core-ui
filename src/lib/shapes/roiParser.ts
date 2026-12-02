@@ -7,10 +7,9 @@ import type {
   Shape,
   TextShape,
 } from "./shapeModel";
-import { lineToPolygon, rectangleToPolygon } from "./shapeModel";
 
 // Type definitions for ROI shapes from loader metadata (OME-XML compatible)
-interface Transform {
+export interface Transform {
   A00: number;
   A01: number;
   A02: number;
@@ -25,9 +24,6 @@ interface BaseRoiShape {
   FillColor?: [number, number, number, number];
   StrokeColor?: [number, number, number, number];
   StrokeWidth?: number;
-  TheC?: number;
-  TheT?: number;
-  TheZ?: number;
   Text?: string;
   Transform?: Transform;
 }
@@ -54,6 +50,8 @@ interface RoiLineShape extends BaseRoiShape {
   Y1: number;
   X2: number;
   Y2: number;
+  MarkerStart?: string; // OME Marker enum: "Arrow"
+  MarkerEnd?: string;
 }
 
 interface RoiPointShape extends BaseRoiShape {
@@ -78,16 +76,6 @@ interface RoiLabelShape extends BaseRoiShape {
   Y: number;
   Text: string;
 }
-
-type Group = {
-  id: string;
-  name: string;
-  shapeIds: string[];
-  isExpanded: boolean;
-  metadata?: {
-    createdAt?: Date;
-  };
-};
 
 export type RoiShape =
   | RoiRectangleShape
@@ -175,6 +163,17 @@ const getColors = (
   };
 };
 
+/** Rectangle corners, each passed through the shape transform (which may rotate or shear). */
+const rectangleCorners = (shape: RoiRectangleShape): [number, number][] => {
+  const { X, Y, Width, Height, Transform } = shape;
+  return [
+    applyTransform(X, Y, Transform),
+    applyTransform(X + Width, Y, Transform),
+    applyTransform(X + Width, Y + Height, Transform),
+    applyTransform(X, Y + Height, Transform),
+  ];
+};
+
 /**
  * Convert ROI rectangle shape to a closed polygon (same layer path as other regions).
  */
@@ -182,12 +181,10 @@ const rectangleShapeToViewerShape = (
   shape: RoiRectangleShape,
   roi: Roi,
 ): PolygonShape => {
-  const { X, Y, Width, Height, Transform, ID, Text, Name } = shape;
+  const { ID, Text, Name } = shape;
 
-  const topLeft = applyTransform(X, Y, Transform);
-  const bottomRight = applyTransform(X + Width, Y + Height, Transform);
-
-  const polygon = rectangleToPolygon(topLeft, bottomRight);
+  const corners = rectangleCorners(shape);
+  const polygon = [...corners, corners[0]];
 
   const colors = getColors(shape, [255, 0, 0, 50], [255, 0, 0, 255]);
 
@@ -233,6 +230,11 @@ const ellipseShapeToViewerShape = (
   };
 };
 
+const isArrowMarker = (marker?: string) => marker?.toLowerCase() === "arrow";
+
+const lineHasArrowHead = (shape: RoiLineShape) =>
+  isArrowMarker(shape.MarkerStart) || isArrowMarker(shape.MarkerEnd);
+
 /**
  * Convert ROI line shape to LineShape
  */
@@ -243,7 +245,11 @@ const lineShapeToViewerShape = (shape: RoiLineShape, roi: Roi): LineShape => {
   const end = applyTransform(X2, Y2, Transform);
 
   const lineWidth = shape.StrokeWidth || 3;
-  const polygon = lineToPolygon(start, end, lineWidth);
+  const hasArrowHead = lineHasArrowHead(shape);
+  // Viewer arrows point at polygon[1], so a start-only marker flips the line.
+  const tipAtStart =
+    isArrowMarker(shape.MarkerStart) && !isArrowMarker(shape.MarkerEnd);
+  const polygon: [number, number][] = tipAtStart ? [end, start] : [start, end];
 
   const lineColor = shape.StrokeColor || [0, 255, 255, 255];
   const fillColor = shape.FillColor || [0, 255, 255, 255];
@@ -252,7 +258,7 @@ const lineShapeToViewerShape = (shape: RoiLineShape, roi: Roi): LineShape => {
     id: `roi-${roi.ID}-${ID}`,
     type: "line",
     polygon,
-    hasArrowHead: false, // lineToPolygon creates rectangular geometry; arrows expect degenerate polygon
+    hasArrowHead,
     style: {
       fillColor,
       lineColor,
@@ -260,7 +266,8 @@ const lineShapeToViewerShape = (shape: RoiLineShape, roi: Roi): LineShape => {
     },
     text: Text, // Include text if present
     metadata: {
-      label: Name || ID,
+      // An arrow's caption falls back to this label, so never the bare shape ID.
+      label: hasArrowHead ? Name : Name || ID,
       description: `Imported from ROI ${roi.Name || roi.ID}, Shape ${ID}`,
       isImported: true,
     },
@@ -391,15 +398,8 @@ const labelShapeToViewerShape = (shape: RoiLabelShape, roi: Roi): TextShape => {
 function collectRoiShapeWorldPoints(shape: RoiShape): [number, number][] {
   const T = shape.Transform;
   switch (shape.type) {
-    case "rectangle": {
-      const { X, Y, Width, Height } = shape;
-      return [
-        applyTransform(X, Y, T),
-        applyTransform(X + Width, Y, T),
-        applyTransform(X + Width, Y + Height, T),
-        applyTransform(X, Y + Height, T),
-      ];
-    }
+    case "rectangle":
+      return rectangleCorners(shape);
     case "ellipse":
       return ellipseToPolygon(
         shape.X,
@@ -448,7 +448,8 @@ function importRoiCentroidPosition(roi: Roi): [number, number] | null {
   return [(minX + maxX) / 2, (minY + maxY) / 2];
 }
 
-function importRoiCentroidLabelText(roi: Roi): string {
+/** ROI name, else first line of its description; null for an unnamed ROI (no label). */
+function importRoiCentroidLabelText(roi: Roi): string | null {
   const name = roi.Name?.trim();
   if (name) return name;
   const desc = roi.Description?.trim();
@@ -456,19 +457,14 @@ function importRoiCentroidLabelText(roi: Roi): string {
     const line = desc.split(/\r?\n/)[0]?.trim() ?? "";
     if (line) return line.length > 120 ? `${line.slice(0, 117)}…` : line;
   }
-  const id = roi.ID.trim();
-  if (id.includes(":")) {
-    const tail = id.split(":").pop();
-    if (tail) return tail;
-  }
-  return id || "ROI";
+  return null;
 }
 
 function makeImportCentroidTextShape(
   roi: Roi,
+  text: string,
   position: [number, number],
 ): TextShape {
-  const text = importRoiCentroidLabelText(roi);
   return {
     id: `roi-${roi.ID}__import-centroid-label`,
     type: "text",
@@ -486,27 +482,16 @@ function makeImportCentroidTextShape(
 /** Convert structured ROI data (e.g. from OME-XML or Viv metadata) to viewer shapes. */
 export const parseRoisFromRoiList = (
   rois: Roi[] | null | undefined,
-): { shapes: Shape[]; groups: Group[] } => {
+): Shape[] => {
   const shapes: Shape[] = [];
-  const groups: Group[] = [];
 
   if (!rois || rois.length === 0) {
-    return { shapes, groups };
+    return shapes;
   }
 
-  console.log(`Found ${rois.length} ROIs in ROI list`);
-
-  // Process each ROI
   rois.forEach((roi) => {
-    console.log(
-      `Processing ROI ${roi.ID} (${roi.Name || "unnamed"}) with ${roi.shapes.length} shapes`,
-    );
+    let drewShape = false;
 
-    // Create a group for this ROI
-    const groupId = `roi-group-${roi.ID}`;
-    const roiShapeIds: string[] = [];
-
-    // Process each shape in the ROI
     roi.shapes.forEach((shape) => {
       try {
         let viewerShape: Shape | null = null;
@@ -514,37 +499,30 @@ export const parseRoisFromRoiList = (
         switch (shape.type) {
           case "rectangle":
             viewerShape = rectangleShapeToViewerShape(shape, roi);
-            console.log(`Created rectangle shape: ${viewerShape.id}`);
             break;
 
           case "ellipse":
             viewerShape = ellipseShapeToViewerShape(shape, roi);
-            console.log(`Created ellipse shape: ${viewerShape.id}`);
             break;
 
           case "line":
             viewerShape = lineShapeToViewerShape(shape, roi);
-            console.log(`Created line shape: ${viewerShape.id}`);
             break;
 
           case "point":
             viewerShape = pointShapeToViewerShape(shape, roi);
-            console.log(`Created point shape: ${viewerShape.id}`);
             break;
 
           case "polygon":
             viewerShape = polygonShapeToViewerShape(shape, roi);
-            console.log(`Created polygon shape: ${viewerShape.id}`);
             break;
 
           case "polyline":
             viewerShape = polylineShapeToViewerShape(shape, roi);
-            console.log(`Created polyline shape: ${viewerShape.id}`);
             break;
 
           case "label":
             viewerShape = labelShapeToViewerShape(shape, roi);
-            console.log(`Created text shape: ${viewerShape.id}`);
             break;
 
           default:
@@ -553,7 +531,7 @@ export const parseRoisFromRoiList = (
 
         if (viewerShape) {
           shapes.push(viewerShape);
-          roiShapeIds.push(viewerShape.id);
+          drewShape = true;
         }
       } catch (error) {
         console.error(
@@ -565,45 +543,32 @@ export const parseRoisFromRoiList = (
 
     const labelOnlyRoi =
       roi.shapes.length > 0 && roi.shapes.every((s) => s.type === "label");
-    if (roiShapeIds.length > 0 && !labelOnlyRoi) {
+    // Captioned arrows draw their own text; a centroid label would repeat it.
+    const captionedArrowRoi = roi.shapes.every(
+      (s) =>
+        s.type === "line" && lineHasArrowHead(s) && Boolean(s.Text || s.Name),
+    );
+    const labelText = importRoiCentroidLabelText(roi);
+    if (drewShape && !labelOnlyRoi && !captionedArrowRoi && labelText) {
       const centroidPos = importRoiCentroidPosition(roi);
       if (centroidPos) {
-        const centroidShape = makeImportCentroidTextShape(roi, centroidPos);
-        shapes.push(centroidShape);
-        roiShapeIds.push(centroidShape.id);
+        shapes.push(makeImportCentroidTextShape(roi, labelText, centroidPos));
       }
-    }
-
-    // Create a group for this ROI if it has any shapes
-    if (roiShapeIds.length > 0) {
-      const group = {
-        id: groupId,
-        name: roi.Name || `ROI ${roi.ID}`,
-        shapeIds: roiShapeIds,
-        isExpanded: true,
-      };
-      groups.push(group);
-      console.log(
-        `Created group for ROI ${roi.ID} with ${roiShapeIds.length} shapes`,
-      );
     }
   });
 
-  console.log(`Total shapes created from ROIs: ${shapes.length}`);
-  console.log(`Total groups created from ROIs: ${groups.length}`);
-  return { shapes, groups };
+  return shapes;
 };
 
 /**
- * Parse ROIs from loader metadata and convert to viewer shapes and groups.
+ * Parse ROIs from loader metadata and convert to viewer shapes.
  * Accepts a structural loader shape so this module does not import viv (cycle).
  */
 export const parseRoisFromLoader = (
   loader: { metadata?: { ROIs?: Roi[] | null } } | null | undefined,
-): { shapes: Shape[]; groups: Group[] } => {
+): Shape[] => {
   if (!loader || !loader.metadata || !loader.metadata.ROIs) {
-    console.log("No ROIs found in loader metadata");
-    return { shapes: [], groups: [] };
+    return [];
   }
   return parseRoisFromRoiList(loader.metadata.ROIs);
 };

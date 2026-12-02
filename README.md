@@ -8,6 +8,9 @@ First, run `pnpm install`. Then run locally or build.
 pnpm demo
 ```
 
+Starts the dev server and opens the CRC01 example story with `?src=`, the same
+story as https://demo.minerva.im/?src=https://lsp-private-data.s3.amazonaws.com/Minerva/CRC01/document.json
+
 ## Building demo
 
 ```
@@ -70,13 +73,15 @@ await ref.current.setView({ bounds: { x0: 9000, y0: 9000, x1: 13000, y1: 12000 }
   and whenever they change. Readers can still navigate in between; follow along
   with `onStateChange`.
 - React 18.2+ or 19 is a peer dependency. Everything else is bundled.
+  The library build stubs SAM2 and palette optimization (`psudo`). The CDN
+  bundle includes the author app, so a published story can switch to editing
+  in place.
 - Browser-only (WebGL): in Next.js, load it with
   `dynamic(() => import(…), { ssr: false })`.
 - Viewer state lives in module-level stores, so use one Minerva view per page.
 - It adds the DM Sans stylesheet from Google Fonts, like the CDN player.
-- Like the CDN player, it omits authoring-only pieces (SAM2, palette
-  optimization). Stories with feature tables (waypoint cell classes) load
-  DuckDB-Wasm from jsDelivr when needed.
+- Stories with feature tables (waypoint cell classes) load DuckDB-Wasm from
+  jsDelivr when needed.
 
 To work on the component, run `pnpm dev` and open `/story.html` (CRC demo
 story, or `/story.html?document=<url>`). The handle is `window.minerva` in the
@@ -85,7 +90,14 @@ console.
 ### CDN
 
 ```js
-const story = MinervaStory.play({ documentUrl: "document.json", root, waypoint: 2 });
+import { play } from "./bundle/minerva.js";
+
+const story = play({
+  documentUrl: "document.json",
+  editable: true,
+  root,
+  waypoint: 2,
+});
 await story.whenReady();
 await story.goToWaypoint("Introduction");
 story.destroy();

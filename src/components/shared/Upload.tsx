@@ -1,12 +1,16 @@
-import type { DragEvent as ReactDragEvent } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { OpacitySlider } from "@/components/shared/channel/ChannelRow";
 import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
+import {
+  FeatureCsvAttachDialog,
   FeatureCsvColumnPick,
   pickFeatureCsv,
 } from "@/components/shared/channel/FeatureTable";
-import { ImageChannelOverviewCard } from "@/components/shared/channel/ImageChannelOverview";
 import { TrashIcon } from "@/components/shared/common/TrashIcon";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
 import MoveIcon from "@/components/shared/icons/move.svg?react";
@@ -16,15 +20,13 @@ import {
   PanelIconButton,
 } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
+import { ScrollName } from "@/components/shared/ScrollName";
 import {
   completeFeatureTableIngest,
   ingestFeatureCsvFile,
   peekFeatureCsv,
 } from "@/lib/featureTable";
-import {
-  isMaskChannel,
-  resolveImageContentRole,
-} from "@/lib/imaging/channelKind";
+import { isMaskChannel } from "@/lib/imaging/channelKind";
 import { detectUrlImageFormat } from "@/lib/imaging/detectImageUrl";
 import {
   isDicomWebSeriesUrl,
@@ -35,7 +37,11 @@ import {
   fileHandleFromDataTransferItem,
   findFile,
 } from "@/lib/imaging/filesystem";
-import { clampImageOpacity } from "@/lib/imaging/imageOpacity";
+import {
+  dragHasFiles,
+  type ImportFileKind,
+  importFileKind,
+} from "@/lib/imaging/importFileKind";
 import {
   isRelativeOmeTiffUrl,
   jpegSourceNeedsLocalRoot,
@@ -55,28 +61,29 @@ import {
   detectOmeTiffRgbLayout,
 } from "@/lib/imaging/omeTiff";
 import { urlFileName } from "@/lib/imaging/sourceUrl";
+import {
+  applyOmeRoisFromAnnotationXmlString,
+  applyRoisFromGeoJsonString,
+} from "@/lib/shapes/applyOmeRoisToDocument";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Image } from "@/lib/stores/documentStore";
 import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
-import { setImageOpacity } from "@/lib/stores/storeUtils";
 import styles from "./Upload.module.css";
 
 export type { OmeImportResult };
 
-function BrowseIcon({ title, size = 14 }: { title?: string; size?: number }) {
-  const label = title ?? "Browse for image";
+function BrowseIcon() {
   return (
     <svg
-      aria-hidden={title ? undefined : true}
-      width={size}
-      height={size}
+      aria-hidden="true"
+      width={14}
+      height={14}
       viewBox="0 0 24 24"
       fill="currentColor"
     >
-      <title>{label}</title>
       <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
     </svg>
   );
@@ -103,8 +110,44 @@ export type OmeImportRequest = {
   channelNames?: ReadonlyMap<number, string>;
 };
 
-type UploadProps = {
-  onAllow: () => Promise<Handle.File[]>;
+/**
+ * Hooks for the author Images tab. Each image is a grid line: its name
+ * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange /
+ * Replace / Delete (shown on hover or focus); `renderImageBody` goes under it.
+ */
+export type UploadSlots = {
+  /** Under each image's line (its channels). */
+  renderImageBody?: (image: Image) => ReactNode;
+  /** Cells on each image's line, before Arrange / Replace / Delete. */
+  renderImageHeaderExtra?: (image: Image) => ReactNode;
+  /** Above the scrolling body, outside it (the channel groups). */
+  dockAfter?: ReactNode;
+  /**
+   * Inside the scrolling body, above the images; `addImage` opens the add
+   * fly-out under the element it's given (e.g. a header "+").
+   */
+  bodyBefore?: (addImage: (anchor: Element) => void) => ReactNode;
+  /**
+   * `dockAfter` and the body each take the height their content needs, up to
+   * half, each scrolling on its own. A folded one (`false`) keeps only its
+   * header (the body then leaves the images out) and the other may take all
+   * the room.
+   */
+  split?: { dock: boolean; body: boolean };
+  /** Picking channels for a group: each image's rename and actions are off. */
+  picking?: boolean;
+  /** On the scrolling body (e.g. a frame while picking). */
+  bodyClassName?: string;
+};
+
+type UploadProps = UploadSlots & {
+  onAllow: (kinds: readonly ImportFileKind[]) => Promise<Handle.File[]>;
+  /**
+   * Drop / Browse route by extension. Images open the import dialog. With this
+   * (Library), `.json` stories are accepted; without it (a story), `.xml` OME
+   * and `.geojson` ROIs attach to the story and `.csv` feature tables to a mask.
+   */
+  onImportStory?: (file: File) => void | Promise<void>;
   /** Bumps after a successful image import; clears pending add state. */
   importRevision?: number;
   /** True when the viewer has image data (same idea as `!noLoader` in main). */
@@ -148,7 +191,6 @@ type UploadProps = {
     imageId: string,
     source: OmeImageSource,
   ) => void | Promise<void>;
-  /** Library strip (horizontal); default is the Images panel stack. */
   row?: boolean;
   disabled?: boolean;
 };
@@ -221,6 +263,8 @@ function imageDisplayLabel(
   index: number,
   opts: { fileName: string; lastOmeTiffUrl: string | null },
 ): string {
+  const given = im.label?.trim();
+  if (given) return given;
   const base = im.basename.trim();
   if (base) return base;
   const src = im.source;
@@ -238,19 +282,6 @@ function imageDisplayLabel(
   }
   return `Image ${index + 1}`;
 }
-
-const roleBadgeLabel = (
-  role: ReturnType<typeof resolveImageContentRole>,
-): string | null => {
-  switch (role) {
-    case "segmentation":
-      return "Mask";
-    case "mixed":
-      return "Mixed roles";
-    default:
-      return null;
-  }
-};
 
 /** Prefer Mask when selected, or when the file/URL name clearly looks like one. */
 function resolveImportRole(
@@ -279,23 +310,18 @@ function pendingLabel(pending: PendingSource): string {
   return pending.url;
 }
 
-type PointTarget = {
+type PopupAt = { top: number; left: number; maxHeight: number };
+
+type PointTarget = PopupAt & {
   imageId: string;
   mode: "locate" | "replace";
-  top: number;
-  left: number;
-  maxHeight: number;
 };
 
 /**
  * Below the clicked control, clamped on-screen. Matches `.pointPopup` width;
  * `maxHeight` keeps it inside the window, scrolling when the space is short.
  */
-function pointPopupPosition(el: Element): {
-  top: number;
-  left: number;
-  maxHeight: number;
-} {
+function pointPopupPosition(el: Element): PopupAt {
   const rect = el.getBoundingClientRect();
   const top = Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - 200));
   return {
@@ -305,17 +331,28 @@ function pointPopupPosition(el: Element): {
   };
 }
 
+/**
+ * The add fly-out: under its "+", right-aligned to the panel's edge, so it
+ * stays over the panel and off the viewer.
+ */
+function besidePanel(el: Element, panelEl: Element | null): PopupAt {
+  const at = pointPopupPosition(el);
+  if (!panelEl) return at;
+  const right = panelEl.getBoundingClientRect().right;
+  return { ...at, left: Math.max(8, right - 328) };
+}
+
 /** What the panel strip shows while the popup owns the shared strip state. */
 const IDLE_STRIP = {
   draft: "",
   dropError: null,
   urlError: null,
-  dragging: false,
 } as const;
 
 const Upload = (props: UploadProps) => {
   const {
     onAllow,
+    onImportStory,
     importRevision = 0,
     imageLoaded = false,
     loadedSource,
@@ -334,14 +371,32 @@ const Upload = (props: UploadProps) => {
     onReplaceImage,
     row = false,
     disabled = false,
+    renderImageBody,
+    renderImageHeaderExtra,
+    dockAfter,
+    bodyBefore,
+    split = { dock: true, body: true },
+    picking = false,
+    bodyClassName,
   } = props;
 
   const [pointTarget, setPointTarget] = useState<PointTarget | null>(null);
+  // The add fly-out (once there are images, the inline strip gives way to it).
+  const [addAt, setAddAt] = useState<PopupAt | null>(null);
+  const toggleAdd = (el: Element) => {
+    setPointTarget(null);
+    setAddAt(
+      addAt ? null : besidePanel(el, el.closest(`.${panel.authorPanel}`)),
+    );
+    setUrlDraft("");
+    setImportError(null);
+  };
   const togglePoint = (
     imageId: string,
     mode: PointTarget["mode"],
     el: Element,
   ) => {
+    setAddAt(null);
     setPointTarget(
       pointTarget?.imageId === imageId && pointTarget.mode === mode
         ? null
@@ -353,19 +408,37 @@ const Upload = (props: UploadProps) => {
   };
 
   const images = useDocumentStore((s) => s.images);
+  // The image whose name is being edited (its pencil).
+  const [renamingImageId, setRenamingImageId] = useState<string | null>(null);
+  /** `shown`: the name on screen before editing (the file's, if unnamed). */
+  const renameImage = (imageId: string, value: string, shown: string) => {
+    const doc = useDocumentStore.getState();
+    const label = value.trim();
+    const im = doc.images.find((i) => i.id === imageId);
+    if (!im || (im.label ?? "") === label) return;
+    // Left as the file's own name: nothing to save.
+    if (!im.label && label === shown) return;
+    doc.setImages(
+      doc.images.map((i) =>
+        i.id === imageId ? { ...i, label: label || undefined } : i,
+      ),
+    );
+  };
 
   useEffect(() => {
-    if (!pointTarget) return;
-    if (!images.some((im) => im.id === pointTarget.imageId)) {
+    if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
       setPointTarget(null);
       return;
     }
+    if (!pointTarget && !addAt) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPointTarget(null);
+      if (e.key !== "Escape") return;
+      setPointTarget(null);
+      setAddAt(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [images, pointTarget]);
+  }, [images, pointTarget, addAt]);
   const arrangeImageId = useAppStore((s) => s.arrangeImageId);
   const setArrangeImageId = useAppStore((s) => s.setArrangeImageId);
   const hasImages =
@@ -373,6 +446,10 @@ const Upload = (props: UploadProps) => {
 
   const [urlDraft, setUrlDraft] = useState("");
   const [pending, setPending] = useState<PendingSource | null>(null);
+  // The import dialog takes over from the add fly-out.
+  useEffect(() => {
+    if (pending) setAddAt(null);
+  }, [pending]);
   const [overlayRole, setOverlayRole] =
     useState<OmeImageImportRole>("intensity");
   const [overlayFormat, setOverlayFormat] = useState<OverlayFormat>("ome-tiff");
@@ -422,9 +499,78 @@ const Upload = (props: UploadProps) => {
       cancel = true;
     };
   }, [featureCsvFile, overlayRole]);
+  const [csvDrop, setCsvDrop] = useState<{
+    file: File;
+    masks: { id: string; name?: string }[];
+  } | null>(null);
+  /** Brief success line in the drop zone (annotations / feature table). */
+  const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [notice]);
   const [dragging, setDragging] = useState(false);
-  const dragDepthRef = useRef(0);
+  const acceptDroppedFilesRef = useRef<(dt: DataTransfer) => Promise<void>>(
+    async () => {},
+  );
   const localPickInFlightRef = useRef(false);
+
+  useEffect(() => {
+    let depth = 0;
+    let hideTimer = 0;
+    const end = () => {
+      window.clearTimeout(hideTimer);
+      depth = 0;
+      setDragging(false);
+    };
+    const onDragEnter = (e: DragEvent) => {
+      if (!dragHasFiles(e) || disabled) return;
+      e.preventDefault();
+      depth += 1;
+      setDragging(true);
+    };
+    const onDragLeave = (e: DragEvent) => {
+      if (!dragHasFiles(e) || disabled) return;
+      depth = Math.max(0, depth - 1);
+      if (depth === 0) setDragging(false);
+    };
+    const onDragOver = (e: DragEvent) => {
+      if (!dragHasFiles(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.dataTransfer) {
+        e.dataTransfer.dropEffect = disabled ? "none" : "copy";
+      }
+      if (disabled) return;
+      // A drag that began before mount (another tab) never sent us dragenter.
+      depth = Math.max(depth, 1);
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(end, 1000);
+      setDragging(true);
+    };
+    const onDrop = (e: DragEvent) => {
+      if (!dragHasFiles(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      end();
+      if (disabled || !e.dataTransfer) return;
+      void acceptDroppedFilesRef.current(e.dataTransfer);
+    };
+    window.addEventListener("dragenter", onDragEnter, true);
+    window.addEventListener("dragleave", onDragLeave, true);
+    window.addEventListener("dragover", onDragOver, true);
+    window.addEventListener("drop", onDrop, true);
+    window.addEventListener("dragend", end, true);
+    return () => {
+      end();
+      window.removeEventListener("dragenter", onDragEnter, true);
+      window.removeEventListener("dragleave", onDragLeave, true);
+      window.removeEventListener("dragover", onDragOver, true);
+      window.removeEventListener("drop", onDrop, true);
+      window.removeEventListener("dragend", end, true);
+    };
+  }, [disabled]);
   const prevImportRev = useRef(importRevision);
   const formatDetectAbortRef = useRef<AbortController | null>(null);
   const formatChosenByUserRef = useRef(false);
@@ -590,42 +736,103 @@ const Upload = (props: UploadProps) => {
     [pointTarget, onReplaceImage, onLocateImage],
   );
 
-  const acceptLocalHandles = useCallback(
-    async (handles: Handle.File[]) => {
-      if (handles.length === 0) return;
-      const handle = handles[0];
-      if (!(await ensureFileHandlePermission(handle))) {
-        setStripErrorAt("drop");
-        setImportError("Allow file access to load this image.");
-        return;
-      }
-      if (!(await findFile({ handle }))) {
-        setStripErrorAt("drop");
-        setImportError("Could not read the selected file.");
-        return;
-      }
-      if (await applyPointedSource({ kind: "local", handle })) return;
-      openPending({
-        kind: "local",
-        handles: [handle],
-        label: handle.name || "image.ome.tif",
-      });
-    },
-    [applyPointedSource, openPending],
-  );
+  const acceptedKinds: ImportFileKind[] = pointTarget
+    ? ["image"]
+    : onImportStory
+      ? ["image", "story"]
+      : ["image", "annotations", "featureTable"];
 
-  const browseLocal = useCallback(async () => {
+  const failDrop = (message: string) => {
+    setStripErrorAt("drop");
+    setImportError(message);
+  };
+
+  const importOtherFile = async (kind: ImportFileKind, file: File) => {
+    if (kind === "story") {
+      await onImportStory?.(file);
+    } else if (kind === "annotations") {
+      const text = await file.text();
+      // XML never starts with `{` or `[`; GeoJSON always does.
+      const r = /^\s*[{[]/.test(text)
+        ? applyRoisFromGeoJsonString(text, file.name)
+        : applyOmeRoisFromAnnotationXmlString(text);
+      if (r.success === false) failDrop(r.error);
+      else {
+        const n = r.shapeCount;
+        setNotice(`Imported ${n} annotation${n === 1 ? "" : "s"}.`);
+        // Show them: the Story tab opens the waypoint they were added to.
+        useAppStore.getState().setEditWaypointOnOpen(r.waypointId);
+      }
+    } else {
+      const doc = useDocumentStore.getState();
+      const hasTable = new Set(doc.featureTables.map((t) => t.sourceChannelId));
+      const masks = flattenImageChannelsInDocumentOrder(doc.images).filter(
+        isMaskChannel,
+      );
+      const free = masks.flatMap(({ id, name }) =>
+        id && !hasTable.has(id) ? [{ id, name }] : [],
+      );
+      if (free.length > 0) setCsvDrop({ file, masks: free });
+      else
+        failDrop(
+          masks.length > 0
+            ? "Every mask already has a feature table."
+            : "Add a segmentation mask before attaching a feature table.",
+        );
+    }
+  };
+
+  const acceptLocalHandle = async (handle: Handle.File) => {
+    setImportError(null);
+    setNotice(null);
+    const kind = importFileKind(handle.name);
+    if (!acceptedKinds.includes(kind)) {
+      failDrop(
+        pointTarget
+          ? "Choose an image file."
+          : onImportStory
+            ? "Open a story to add this file."
+            : "Import story files from the Library.",
+      );
+      return;
+    }
+    if (!(await ensureFileHandlePermission(handle))) {
+      failDrop("Allow file access to read this file.");
+      return;
+    }
+    if (!(await findFile({ handle }))) {
+      failDrop("Couldn't read the selected file.");
+      return;
+    }
+    if (kind !== "image") {
+      try {
+        await importOtherFile(kind, await handle.getFile());
+      } catch (e: unknown) {
+        failDrop(
+          e instanceof Error ? e.message : "Couldn't read the selected file.",
+        );
+      }
+      return;
+    }
+    if (await applyPointedSource({ kind: "local", handle })) return;
+    openPending({
+      kind: "local",
+      handles: [handle],
+      label: handle.name || "image.ome.tif",
+    });
+  };
+
+  const browseLocal = async () => {
     if (disabled || localPickInFlightRef.current) return;
     localPickInFlightRef.current = true;
     setImportError(null);
     try {
-      const picked = await onAllow();
-      if (picked.length === 0) return;
-      await acceptLocalHandles(picked);
+      const [handle] = await onAllow(acceptedKinds);
+      if (handle) await acceptLocalHandle(handle);
     } finally {
       localPickInFlightRef.current = false;
     }
-  }, [acceptLocalHandles, disabled, onAllow]);
+  };
 
   const acceptUrlDraft = useCallback(() => {
     if (disabled) return;
@@ -643,47 +850,19 @@ const Upload = (props: UploadProps) => {
     openPending({ kind: "url", url });
   }, [applyPointedSource, disabled, openPending, pointTarget, urlDraft]);
 
-  const onDragEnter = (e: ReactDragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    dragDepthRef.current += 1;
-    if (e.dataTransfer.types.includes("Files")) setDragging(true);
-  };
-
-  const onDragLeave = (e: ReactDragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
-    if (dragDepthRef.current === 0) setDragging(false);
-  };
-
-  const onDragOver = (e: ReactDragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.dataTransfer.types.includes("Files")) {
-      e.dataTransfer.dropEffect = "copy";
-    }
-  };
-
-  const onDrop = async (e: ReactDragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    dragDepthRef.current = 0;
-    setDragging(false);
+  acceptDroppedFilesRef.current = async (dt) => {
     if (disabled) return;
-    const items = [...e.dataTransfer.items].filter((i) => i.kind === "file");
+    const items = [...dt.items].filter((i) => i.kind === "file");
     if (items.length === 0) {
-      setStripErrorAt("drop");
-      setImportError("Drop an image file to add it.");
+      failDrop("Drop a file to add it.");
       return;
     }
     const handle = await fileHandleFromDataTransferItem(items[0]);
     if (!handle) {
-      setStripErrorAt("drop");
-      setImportError("Could not read the dropped file.");
+      failDrop("Couldn't read the dropped file.");
       return;
     }
-    await acceptLocalHandles([handle]);
+    await acceptLocalHandle(handle);
   };
 
   const runImport = async () => {
@@ -723,7 +902,8 @@ const Upload = (props: UploadProps) => {
         return;
       }
       const rgbDisplay =
-        detectedRgbDisplay != null && role === "intensity"
+        role === "intensity" &&
+        (detectedRgbDisplay != null || rgbDisplayChosenByUserRef.current)
           ? overlayRgbDisplay
           : undefined;
       const attachCsv = role === "segmentation" ? featureCsvFile : null;
@@ -798,16 +978,6 @@ const Upload = (props: UploadProps) => {
 
   const renderImageCard = (im: Image, index: number) => {
     const title = imageDisplayLabel(im, index, labelOpts);
-    const role = roleBadgeLabel(
-      resolveImageContentRole({
-        contentRole: im.contentRole,
-        channels: im.channels ?? [],
-      }),
-    );
-    const metaParts = [
-      role,
-      formatDims(im.sizeX, im.sizeY, im.sizeC ?? im.channels.length),
-    ].filter(Boolean);
     const localKey =
       im.source?.kind === "local" ? im.source.handleKey : undefined;
     const needsReselect =
@@ -833,76 +1003,40 @@ const Upload = (props: UploadProps) => {
       !!onReconnectStoryRoot &&
       im.source?.kind === "jpeg" &&
       jpegSourceNeedsLocalRoot(im.source.url);
-    const showAccessOverlay =
+    const showAccessRow =
       needsReselect || needsLocateFile || needsPermission || needsStoryDir;
-    const fileReference = showAccessOverlay ? sourceFileReference(im) : null;
+    const fileReference = showAccessRow ? sourceFileReference(im) : null;
 
     const pointing = pointTarget?.imageId === im.id ? pointTarget.mode : null;
+    const removeImage = () => {
+      if (
+        !window.confirm(
+          `Delete “${title}”? Its channels are also removed from any channel groups.`,
+        )
+      )
+        return;
+      void onRemoveImage?.(im.id);
+    };
+    const deleteButton = (className?: string) =>
+      onRemoveImage ? (
+        <PanelIconButton
+          className={className}
+          title={`Delete ${title}`}
+          aria-label={`Delete ${title}`}
+          onClick={removeImage}
+        >
+          <TrashIcon size={14} />
+        </PanelIconButton>
+      ) : null;
     return (
-      <article key={im.id} className={styles.imageCard}>
-        <div className={styles.imageCardHeader}>
-          <div className={styles.imageCardText}>
-            <div className={styles.imageCardTitle} title={title}>
-              {title}
-            </div>
-            <div className={styles.imageCardMeta}>{metaParts.join(" · ")}</div>
-          </div>
-          <div className={styles.imageCardActions}>
-            <PanelIconButton
-              title="Arrange"
-              aria-label={`Arrange ${title}`}
-              aria-pressed={arrangeImageId === im.id}
-              active={arrangeImageId === im.id}
-              onClick={() =>
-                setArrangeImageId(arrangeImageId === im.id ? null : im.id)
-              }
-            >
-              <MoveIcon aria-hidden />
-            </PanelIconButton>
-            {onReplaceImage &&
-            im.source?.kind !== "jpeg" &&
-            im.source?.kind !== "dicomWeb" ? (
-              <PanelIconButton
-                title={`Browse for an image to replace ${title}`}
-                aria-label={`Browse for an image to replace ${title}`}
-                aria-pressed={pointing === "replace"}
-                active={pointing === "replace"}
-                onClick={(e) => togglePoint(im.id, "replace", e.currentTarget)}
-              >
-                <BrowseIcon title="Browse for image" size={14} />
-              </PanelIconButton>
-            ) : null}
-            {onRemoveImage ? (
-              <PanelIconButton
-                title={`Delete ${title}`}
-                aria-label={`Delete ${title}`}
-                onClick={() => void onRemoveImage(im.id)}
-              >
-                <TrashIcon title="Delete" size={14} />
-              </PanelIconButton>
-            ) : null}
-          </div>
-        </div>
-        <OpacitySlider
-          className={styles.imageOpacity}
-          value={clampImageOpacity(im.opacity)}
-          ariaLabel={title}
-          onPreview={(opacity) => {
-            const app = useAppStore.getState();
-            if (opacity !== null) {
-              app.setImageOpacityPreview({ imageId: im.id, opacity });
-            } else if (app.imageOpacityPreview?.imageId === im.id) {
-              app.setImageOpacityPreview(null);
-            }
-          }}
-          onCommit={(opacity) => {
-            const doc = useDocumentStore.getState();
-            doc.setImages(setImageOpacity(doc.images, im.id, opacity));
-          }}
-        />
-        <ImageChannelOverviewCard image={im} />
-        {showAccessOverlay ? (
-          <div className={styles.fileAccessOverlay}>
+      <article
+        key={im.id}
+        className={`${styles.imageCard} ${styles.imageCardRow}`}
+      >
+        {/* A file to allow or locate shows only that and Delete: its
+            channels, arranging and replacing wait until it opens. */}
+        {showAccessRow ? (
+          <div className={styles.fileAccessRow}>
             {fileReference ? (
               <div className={styles.fileAccessName} title={fileReference}>
                 {fileReference}
@@ -930,8 +1064,80 @@ const Upload = (props: UploadProps) => {
                   ? "Locate file"
                   : "Allow file access"}
             </PanelActionButton>
+            {deleteButton(styles.fileAccessAction)}
           </div>
-        ) : null}
+        ) : (
+          <>
+            <div className={styles.imageCardHeader}>
+              <div className={styles.imageCardTextCompact}>
+                {renamingImageId === im.id ? (
+                  <input
+                    // biome-ignore lint/a11y/noAutofocus: opened by its pencil.
+                    autoFocus
+                    className={styles.imageCardRename}
+                    defaultValue={im.label?.trim() || title}
+                    aria-label="Image name"
+                    onFocus={(e) => e.currentTarget.select()}
+                    onBlur={(e) => {
+                      // Back to the file's name when cleared.
+                      renameImage(im.id, e.currentTarget.value, title);
+                      setRenamingImageId(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.currentTarget.value = im.label?.trim() || title;
+                      }
+                      if (e.key === "Enter" || e.key === "Escape") {
+                        e.currentTarget.blur();
+                      }
+                    }}
+                  />
+                ) : (
+                  <ScrollName
+                    name={title}
+                    className={styles.imageCardTitleCompact}
+                    onRename={
+                      picking ? undefined : () => setRenamingImageId(im.id)
+                    }
+                  />
+                )}
+              </div>
+              {renderImageHeaderExtra?.(im)}
+              {picking ? null : (
+                <div className={styles.imageCardActions}>
+                  <PanelIconButton
+                    title="Arrange"
+                    aria-label={`Arrange ${title}`}
+                    aria-pressed={arrangeImageId === im.id}
+                    active={arrangeImageId === im.id}
+                    onClick={() =>
+                      setArrangeImageId(arrangeImageId === im.id ? null : im.id)
+                    }
+                  >
+                    <MoveIcon aria-hidden />
+                  </PanelIconButton>
+                  {onReplaceImage &&
+                  im.source?.kind !== "jpeg" &&
+                  im.source?.kind !== "dicomWeb" ? (
+                    <PanelIconButton
+                      title="Replace image"
+                      aria-label={`Replace ${title}`}
+                      aria-pressed={pointing === "replace"}
+                      active={pointing === "replace"}
+                      onClick={(e) =>
+                        togglePoint(im.id, "replace", e.currentTarget)
+                      }
+                    >
+                      <BrowseIcon />
+                    </PanelIconButton>
+                  ) : null}
+                  {deleteButton()}
+                </div>
+              )}
+            </div>
+            {renderImageBody?.(im)}
+          </>
+        )}
       </article>
     );
   };
@@ -960,39 +1166,24 @@ const Upload = (props: UploadProps) => {
           ]
         : [];
 
-  const dropHandlers = {
-    onDragEnter,
-    onDragLeave,
-    onDragOver,
-    onDrop: (e: ReactDragEvent) => void onDrop(e),
-  };
   const stripError = importError && !pending ? importError : null;
   const liveStrip = {
     draft: urlDraft,
     dropError: stripErrorAt === "drop" ? stripError : null,
     urlError: stripErrorAt === "url" ? stripError : null,
-    dragging,
   };
   const renderAddStrip = (popup: boolean) => {
-    // While the popup is open it owns the shared draft, errors, and drag state.
+    // While the popup is open it owns the shared draft and errors.
     const strip = popup || !pointTarget ? liveStrip : IDLE_STRIP;
     return (
       <div
-        className={[
-          styles.addStrip,
-          row && !popup ? styles.addStripRow : "",
-          (row || popup) && strip.dragging ? styles.panelDropActive : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        {...(row || popup ? dropHandlers : {})}
+        className={
+          popup ? styles.addStrip : `${styles.addStrip} ${styles.addStripRow}`
+        }
       >
         <button
           type="button"
-          className={[
-            styles.dropZone,
-            strip.dragging ? styles.dropZoneActive : "",
-          ].join(" ")}
+          className={styles.dropZone}
           disabled={disabled}
           aria-invalid={strip.dropError ? true : undefined}
           onClick={() => void browseLocal()}
@@ -1004,9 +1195,12 @@ const Upload = (props: UploadProps) => {
             ]
               .filter(Boolean)
               .join(" ")}
-            role={strip.dropError ? "alert" : undefined}
+            role={strip.dropError ? "alert" : notice ? "status" : undefined}
           >
-            {strip.dropError ?? "Drop or Browse Image File"}
+            {strip.dropError ??
+              (popup && pointTarget
+                ? "Drop or browse image file"
+                : (notice ?? "Drop or browse file"))}
           </span>
         </button>
         <div className={styles.orDivider}>
@@ -1018,7 +1212,7 @@ const Upload = (props: UploadProps) => {
               id={popup ? undefined : "upload-add-url"}
               type="url"
               className={`${minervaTheme.input} ${styles.urlInput}`}
-              placeholder="Image URL (OME-TIFF or DICOMweb)"
+              placeholder="Image URL"
               aria-label="Image URL"
               aria-invalid={strip.urlError ? true : undefined}
               value={strip.draft}
@@ -1062,30 +1256,44 @@ const Upload = (props: UploadProps) => {
   }
 
   const addStrip = renderAddStrip(false);
+  const popupAt = pointTarget ?? addAt;
 
   return (
     <>
-      {pointTarget
+      {dragging
+        ? createPortal(
+            <output className={styles.windowDrop}>
+              {pointTarget ? "Drop image file" : "Drop file"}
+            </output>,
+            document.body,
+          )
+        : null}
+      {popupAt
         ? createPortal(
             <>
               <button
                 type="button"
                 className={styles.pointBackdrop}
                 aria-label="Close"
-                onClick={() => setPointTarget(null)}
+                onClick={() => {
+                  setPointTarget(null);
+                  setAddAt(null);
+                }}
               />
               <div
                 className={styles.pointPopup}
                 style={{
-                  top: pointTarget.top,
-                  left: pointTarget.left,
-                  maxHeight: pointTarget.maxHeight,
+                  top: popupAt.top,
+                  left: popupAt.left,
+                  maxHeight: popupAt.maxHeight,
                 }}
                 role="dialog"
                 aria-label={
-                  pointTarget.mode === "locate"
-                    ? "Locate image file or URL"
-                    : "Replace image with a file or URL"
+                  !pointTarget
+                    ? "Add image"
+                    : pointTarget.mode === "locate"
+                      ? "Locate image file or URL"
+                      : "Replace image with a file or URL"
                 }
               >
                 {renderAddStrip(true)}
@@ -1097,19 +1305,35 @@ const Upload = (props: UploadProps) => {
       {row ? (
         addStrip
       ) : (
-        <div
-          className={[
-            panel.authorPanel,
-            dragging ? styles.panelDropActive : "",
-          ].join(" ")}
-          {...dropHandlers}
-        >
-          <div
-            className={[panel.authorPanelBody, panel.thinScrollbar].join(" ")}
-          >
-            <div className={styles.stack}>
-              {imageCards}
-              {addStrip}
+        <div className={panel.authorPanel}>
+          <div className={styles.splitArea}>
+            {dockAfter != null ? (
+              <div
+                className={`${styles.splitTop} ${
+                  split.dock ? styles.splitGrow : styles.splitFixed
+                }`}
+              >
+                {dockAfter}
+              </div>
+            ) : null}
+            <div
+              className={[
+                panel.authorPanelBody,
+                panel.thinScrollbar,
+                split.body ? styles.splitGrow : styles.splitFixed,
+                bodyClassName,
+              ].join(" ")}
+            >
+              {bodyBefore?.(toggleAdd)}
+              {split.body && imageCards.length > 0 ? (
+                <div className={`${styles.stack} ${styles.stackLines}`}>
+                  {imageCards}
+                </div>
+              ) : null}
+              {/* With no images yet, inline; after that, the header's "+". */}
+              {imageCards.length === 0 ? (
+                <div className={styles.addDock}>{addStrip}</div>
+              ) : null}
             </div>
           </div>
         </div>
@@ -1127,7 +1351,7 @@ const Upload = (props: UploadProps) => {
           onImport={() => void runImport()}
         >
           <div className={styles.typeRow}>
-            <span className={styles.fieldLabel}>Image Type</span>
+            <span className={styles.fieldLabel}>Image type</span>
             <FormatChip
               label="Fluorescence"
               selected={overlayRole === "intensity" && !overlayRgbDisplay}
@@ -1157,7 +1381,7 @@ const Upload = (props: UploadProps) => {
               />
             ) : null}
             <FormatChip
-              label="Segmentation Mask"
+              label="Segmentation mask"
               selected={overlayRole === "segmentation"}
               suggested={overlayRole === "segmentation"}
               onClick={() => {
@@ -1208,7 +1432,7 @@ const Upload = (props: UploadProps) => {
                   })();
                 }}
               >
-                {featureCsvFile ? featureCsvFile.name : "Optional CSV…"}
+                {featureCsvFile ? featureCsvFile.name : "Optional CSV"}
               </PanelActionButton>
             </div>
           ) : null}
@@ -1234,6 +1458,14 @@ const Upload = (props: UploadProps) => {
             />
           ) : null}
         </ImportOverlay>
+      ) : null}
+      {csvDrop ? (
+        <FeatureCsvAttachDialog
+          file={csvDrop.file}
+          masks={csvDrop.masks}
+          onClose={() => setCsvDrop(null)}
+          onAttached={() => setNotice("Attached feature table.")}
+        />
       ) : null}
     </>
   );

@@ -10,16 +10,14 @@ import {
   fileInDirectory,
   hasDirectoryPickerAccess,
 } from "@/lib/imaging/filesystem";
+import { importFilePickerOptions } from "@/lib/imaging/importFileKind";
 import type { JpegTileFetcher } from "@/lib/imaging/jpegImage";
-import {
-  folderByChannelIndexFromGroup,
-  JPEG_BAKED_CONTRAST_LIMIT,
-  jpegPyramidFolderName,
-} from "@/lib/imaging/jpegPyramid";
+import { jpegPyramidFolderName } from "@/lib/imaging/jpegPyramid";
 import {
   isRelativeOmeTiffUrl,
   jpegSourceNeedsLocalRoot,
 } from "@/lib/imaging/loadJpegFromDocument";
+import { jpegPyramidExportChannels } from "@/lib/imaging/omeTiffExport";
 import { isAbsoluteUrl } from "@/lib/imaging/sourceUrl";
 import { putBlob } from "@/lib/persistence/db";
 import { getFileHandle, putFileHandle } from "@/lib/persistence/fileHandles";
@@ -32,7 +30,10 @@ import {
 import type { DocumentData } from "@/lib/stores/documentSchema";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
+import { fetchStoryDocument } from "@/lib/story/loadStoryDocument";
 import { withPortableJpegSources } from "./storyBundle";
+
+const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
 
 export { jpegSourceNeedsLocalRoot };
 
@@ -108,15 +109,34 @@ export function tileFetcherForDirectory(
 }
 
 /**
- * Folder names jpeg-pyramid export would write. Prefer channel groups; if none
- * contribute folders, fall back to image-level channels (same as import checks).
+ * Folder names jpeg-pyramid export would write. With images, this matches
+ * `jpegPyramidExportChannels` (per-image transfer, including ungrouped RGB).
  */
-export async function neededJpegPyramidFolderNames(
+async function neededJpegPyramidFolderNames(
   channelGroups: ReadonlyArray<DocumentData["channelGroups"][number]>,
   images?: DocumentData["images"],
   transfer: JpegExportTransfer = "contrast",
 ): Promise<Set<string>> {
   const names = new Set<string>();
+  if (images && images.length > 0) {
+    const exported = jpegPyramidExportChannels(
+      images,
+      [...channelGroups],
+      transfer,
+    );
+    await Promise.all(
+      exported.map(async (ch) => {
+        names.add(
+          await jpegPyramidFolderName(
+            ch.channelId,
+            ch.lowerLimit,
+            ch.upperLimit,
+          ),
+        );
+      }),
+    );
+    return names;
+  }
   await Promise.all(
     channelGroups.flatMap((g) =>
       g.channels.map(async (ch) => {
@@ -131,26 +151,6 @@ export async function neededJpegPyramidFolderNames(
       }),
     ),
   );
-  if (names.size === 0 && images) {
-    for (const im of images) {
-      if (im.source?.kind !== "jpeg" && im.source?.kind !== "local") continue;
-      const channelIndexById = Object.fromEntries(
-        im.channels.map((ch) => [ch.id, ch.index]),
-      );
-      const folders = await folderByChannelIndexFromGroup({
-        channels: im.channels.map((ch) => {
-          const { lowerLimit, upperLimit } = folderLimitsForTransfer(
-            transfer,
-            ch.lowerLimit ?? JPEG_BAKED_CONTRAST_LIMIT[0],
-            ch.upperLimit ?? JPEG_BAKED_CONTRAST_LIMIT[1],
-          );
-          return { channelId: ch.id, lowerLimit, upperLimit };
-        }),
-        channelIndexById,
-      });
-      for (const name of Object.values(folders)) names.add(name);
-    }
-  }
   return names;
 }
 
@@ -204,7 +204,7 @@ async function assertPyramidFoldersExist(
   const missing = [...needed].filter((name) => !existing.has(name));
   if (missing.length > 0) {
     throw new Error(
-      "Missing JPEG pyramid folders. Pick the folder created by Export (document.json plus channel directories).",
+      "Couldn't find the story's image folders. Choose the folder the story was exported to.",
     );
   }
 }
@@ -217,12 +217,34 @@ async function readDocumentJson(
     fh = await root.getFileHandle("document.json");
   } catch (e) {
     if (e instanceof DOMException && e.name === "NotFoundError") {
-      throw new Error("Pick the export folder that contains document.json.");
+      throw new Error(
+        "Couldn't find document.json. Choose the folder the story was exported to.",
+      );
     }
     throw e;
   }
   const file = await fh.getFile();
-  return validateDocumentData(JSON.parse(await file.text()) as unknown);
+  const raw = JSON.parse(await file.text()) as unknown;
+  if (!looksLikeStoryJson(raw)) {
+    throw new Error(
+      "Couldn't import story. This document.json isn't a Minerva story.",
+    );
+  }
+  return validateDocumentData(raw);
+}
+
+/**
+ * Image sources as an imported story reads them. Remote-URL exports keep
+ * `kind: "url"`. JPEG-pyramid bundles rewrite to `{ kind: "jpeg", url: "." }`.
+ * JPEG OME-TIFF bundles use relative `.ome.tif` URLs (bound to local handles
+ * when the story folder is known).
+ */
+function portableImportImages(data: DocumentData): DocumentData["images"] {
+  const keep =
+    data.metadata.imageSource === "remote-url" ||
+    data.images.some((im) => im.source?.kind === "local") ||
+    isJpegOmeTiffImageSource(data.metadata.imageSource);
+  return keep ? data.images : withPortableJpegSources(data.images);
 }
 
 async function persistImportedStory(
@@ -231,18 +253,9 @@ async function persistImportedStory(
   root?: FileSystemDirectoryHandle,
 ): Promise<string> {
   const title =
-    data.metadata.title?.trim() || titleFallback || "Imported Story";
+    data.metadata.title?.trim() || titleFallback || "Imported story";
   const hasLocalSources = data.images.some((im) => im.source?.kind === "local");
-  const omeTiffBundle = isJpegOmeTiffImageSource(data.metadata.imageSource);
-  // Remote-URL exports keep `kind: "url"`. JPEG-pyramid bundles rewrite to
-  // `{ kind: "jpeg", url: "." }`. JPEG OME-TIFF bundles use relative `.ome.tif`
-  // URLs (bound to local handles below when `root` is set).
-  const imagesBase =
-    data.metadata.imageSource === "remote-url" ||
-    hasLocalSources ||
-    omeTiffBundle
-      ? data.images
-      : withPortableJpegSources(data.images);
+  const imagesBase = portableImportImages(data);
   const rec = await createStoryRecord(title);
   let images = hasLocalSources
     ? imagesBase.map((im) => {
@@ -317,15 +330,103 @@ async function persistImportedStory(
 /** Pick a story JSON and open it. Image files are located from the story, one at a time. */
 export async function importStoryJsonFromPicker(): Promise<string> {
   const file = await fileOpen({
-    description: "Minerva story JSON",
-    mimeTypes: ["application/json"],
-    extensions: [".json"],
+    ...importFilePickerOptions(["story"]),
     multiple: false,
   });
-  const data = validateDocumentData(JSON.parse(await file.text()) as unknown);
+  return importStoryJsonFile(file);
+}
+
+/** Story arrays `validateDocumentData` reads; it defaults every missing one. */
+const STORY_JSON_KEYS = [
+  "waypoints",
+  "shapes",
+  "images",
+  "channelGroups",
+  "groups",
+  "channels",
+];
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+/**
+ * A Minerva story has `version` 1 or 2, a `metadata` object, or at least one
+ * story array that contains an object. An empty array is not enough.
+ */
+function looksLikeStoryJson(raw: unknown): boolean {
+  if (!isPlainObject(raw)) return false;
+  if (raw.version === "1" || raw.version === "2") return true;
+  if (isPlainObject(raw.metadata)) return true;
+  return STORY_JSON_KEYS.some((key) => {
+    const value = raw[key];
+    return Array.isArray(value) && value.some(isPlainObject);
+  });
+}
+
+/** Open a story JSON (picked or dropped) and return the new story id. */
+export async function importStoryJsonFile(file: File): Promise<string> {
+  const raw = JSON.parse(await file.text()) as unknown;
+  if (!looksLikeStoryJson(raw)) {
+    throw new Error(
+      `Couldn't import story. “${file.name}” isn't a Minerva story.`,
+    );
+  }
+  const data = validateDocumentData(raw);
   const base = file.name.replace(/\.json$/i, "").trim();
-  const fallback = /^(document|story)$/i.test(base) ? "Imported Story" : base;
+  const fallback = /^(document|story)$/i.test(base) ? "Imported story" : base;
   return persistImportedStory(data, fallback);
+}
+
+/**
+ * Point every relative pixel and feature-table path at the published copy
+ * beside `documentUrl`, so the story keeps reading the hosted files.
+ * Absolute URLs stay; `//host` takes the document's scheme.
+ */
+function withHostedSources(
+  data: DocumentData,
+  documentUrl: string,
+): DocumentData {
+  const hosted = (url: string) => new URL(url.trim() || ".", documentUrl).href;
+  return {
+    ...data,
+    images: data.images.map((im) => {
+      const source = im.source;
+      if (source?.kind === "jpeg") {
+        // The pyramid root is a folder; loaders join tile paths onto it.
+        const url = hosted(source.url).replace(/\/$/, "");
+        return { ...im, source: { kind: "jpeg" as const, url } };
+      }
+      if (source?.kind === "url") {
+        const url = hosted(source.url);
+        return { ...im, source: { kind: "url" as const, url } };
+      }
+      return im;
+    }),
+    featureTables: data.featureTables.map((table) =>
+      table.source.kind === "url"
+        ? {
+            ...table,
+            source: { kind: "url" as const, url: hosted(table.source.url) },
+          }
+        : table,
+    ),
+  };
+}
+
+/**
+ * Copy the published story at `documentUrl` (absolute) into the library.
+ * Pixels and feature tables stay on the host. Returns the new story id.
+ */
+export async function importStoryFromUrl(documentUrl: string): Promise<string> {
+  const data = await fetchStoryDocument(documentUrl);
+  // Normalize first so legacy sources become the story-root pyramid, then
+  // point every relative path at the host.
+  const hosted = withHostedSources(
+    { ...data, images: portableImportImages(data) },
+    documentUrl,
+  );
+  return persistImportedStory(hosted, "");
 }
 
 /**
@@ -335,9 +436,7 @@ export async function importStoryJsonFromPicker(): Promise<string> {
  */
 export async function importStoryFolderFromPicker(): Promise<string> {
   if (!hasDirectoryPickerAccess()) {
-    throw new Error(
-      "Importing a story folder needs the File System Access API (Chrome or Edge).",
-    );
+    throw new Error(NO_FOLDER_ACCESS);
   }
   const root = await window.showDirectoryPicker({
     id: "minerva-story-import",
@@ -352,9 +451,7 @@ export async function reconnectStoryRootFromPicker(
   storyId: string,
 ): Promise<FileSystemDirectoryHandle> {
   if (!hasDirectoryPickerAccess()) {
-    throw new Error(
-      "Reconnecting a story folder needs the File System Access API (Chrome or Edge).",
-    );
+    throw new Error(NO_FOLDER_ACCESS);
   }
   const root = await window.showDirectoryPicker({
     id: "minerva-story-import",

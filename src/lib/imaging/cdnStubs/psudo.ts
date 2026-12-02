@@ -1,6 +1,6 @@
 /**
  * Story-player stub: `psudo` (GMM / palette WASM) is authoring-only.
- * Aliased over `psudo` in `vite.bundle.config.ts` so player builds never
+ * Aliased over `psudo` in `vite.lib.config.ts` so the React library build never
  * bundle or reference it; callers already fall back when it throws.
  */
 

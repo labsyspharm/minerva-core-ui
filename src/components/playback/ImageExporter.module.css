@@ -72,22 +72,6 @@
   text-align: center;
 }
 
-.exportHint {
-  margin-top: 0.35em;
-  font-size: 0.9em;
-  color: var(--minerva-quiet);
-}
-
-.transferToggle {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35em 0.75em;
-  font-size: 0.9em;
-  cursor: pointer;
-}
-
 .confirmActions {
   display: flex;
   gap: 0.5em;

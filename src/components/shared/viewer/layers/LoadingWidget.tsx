@@ -22,7 +22,7 @@ type LoadingWidgetProps = {
 export const LoadingWidget = React.forwardRef<
   { onRedraw: (params: { layers: Layer[] }) => void },
   LoadingWidgetProps
->(({ placement = "top-left", label = "Loading layer data" }, ref) => {
+>(({ placement = "top-left", label = "Loading…" }, ref) => {
   const [loading, setLoading] = React.useState(false);
 
   const onRedraw = React.useCallback(({ layers }: { layers: Layer[] }) => {

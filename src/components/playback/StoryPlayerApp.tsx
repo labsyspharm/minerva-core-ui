@@ -7,13 +7,14 @@ import type {
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
 import {
+  type LoadStoryDocumentResult,
   loadStoryDocument,
   type StoryDocumentInput,
 } from "@/lib/story/loadStoryDocument";
 import styles from "./StoryPlayerApp.module.css";
 
 const NO_SOURCES_MESSAGE =
-  "No image sources in document.json. Re-export the story from Minerva Author.";
+  "This story has no images. Export it again from Minerva Author.";
 
 export type StoryPlayerStatus =
   | { status: "loading" }
@@ -33,6 +34,8 @@ export type StoryPlayerAppProps = {
    * still be opening, and a later "error" can follow if none load.
    */
   onStatusChange?: (status: StoryPlayerStatus) => void;
+  /** Info-panel "Edit this story": switch this page to the author app. */
+  onEdit?: () => Promise<void>;
 };
 
 /**
@@ -43,6 +46,7 @@ export function StoryPlayerApp({
   request,
   showDocumentTitle = true,
   onStatusChange,
+  onEdit,
 }: StoryPlayerAppProps) {
   // The request whose document is in the stores. Compared by identity rather
   // than a boolean so a reload whose `onDocument` lands in the same render
@@ -51,6 +55,8 @@ export function StoryPlayerApp({
     null,
   );
   const documentReady = shownRequest === request;
+  /** First images handed to the viewer; others may still be opening. */
+  const [imagesShown, setImagesShown] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [jpegLoaderEntries, setJpegLoaderEntries] = useState<JpegLoaderEntry[]>(
@@ -72,24 +78,35 @@ export function StoryPlayerApp({
     const { signal } = load;
     const report = (status: StoryPlayerStatus) =>
       onStatusChangeRef.current?.(status);
+    let jpegShown = false;
     // The new story renders while its images open; never under the old ones.
     setJpegLoaderEntries([]);
     setOmeLoaderEntries([]);
     setDicomIndexList([]);
+    setImagesShown(false);
     setImagesReady(false);
     setError(null);
     report({ status: "loading" });
+    const show = (ready: LoadStoryDocumentResult) => {
+      if (signal.aborted) return;
+      // JPEG entries are complete from the first call, and the viewer swaps
+      // their folders afterwards: setting them again would undo that.
+      if (!jpegShown) setJpegLoaderEntries(ready.jpegLoaderEntries);
+      jpegShown = true;
+      setOmeLoaderEntries(ready.omeLoaderEntries);
+      setDicomIndexList(ready.dicomIndexList);
+      setImagesShown(true);
+    };
     void loadStoryDocument(request.input, {
       signal,
       onDocument: () => {
         if (!signal.aborted) setShownRequest(request);
       },
+      onImages: show,
     })
       .then((result) => {
         if (signal.aborted) return;
-        setJpegLoaderEntries(result.jpegLoaderEntries);
-        setOmeLoaderEntries(result.omeLoaderEntries);
-        setDicomIndexList(result.dicomIndexList);
+        show(result);
         setImagesReady(true);
       })
       .catch((e) => {
@@ -134,7 +151,8 @@ export function StoryPlayerApp({
         setJpegLoaderEntries={setJpegLoaderEntries}
         omeLoaderEntries={omeLoaderEntries}
         dicomIndexList={dicomIndexList}
-        imagesLoading={!imagesReady}
+        imagesLoading={!imagesShown}
+        onEdit={onEdit}
       />
     </Presentation>
   );

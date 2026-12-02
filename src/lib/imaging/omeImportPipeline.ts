@@ -7,7 +7,6 @@ import {
 import { loadOmeLoaderForRole } from "@/lib/imaging/filesystem";
 import type { DecodePool } from "@/lib/imaging/omeDecodePool";
 import type { Loader } from "@/lib/imaging/viv";
-import type { ConfigGroup } from "@/lib/legacy/exhibit";
 import type { Image } from "@/lib/stores/documentSchema";
 import type { Channel, ChannelGroup } from "@/lib/stores/documentStore";
 import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore";
@@ -71,7 +70,6 @@ export function buildOmeImportSlice(args: {
   basename: string;
   sourceImageId: string;
   existingImages: Image[];
-  relevantGroups?: ConfigGroup[];
   /** Persist when import dialog asked RGB vs separate channels. */
   rgbDisplay?: boolean;
   /** 0-based channel index → marker name from an optional markers.csv. */
@@ -83,7 +81,6 @@ export function buildOmeImportSlice(args: {
     basename,
     sourceImageId,
     existingImages,
-    relevantGroups = [],
     rgbDisplay,
     channelNames,
   } = args;
@@ -91,7 +88,6 @@ export function buildOmeImportSlice(args: {
   const extracted = extractChannels(
     loader,
     "Colorimetric",
-    relevantGroups,
     sourceImageId,
     defaultKind,
   );
@@ -101,13 +97,11 @@ export function buildOmeImportSlice(args: {
     basename,
     existingImages,
   );
-  let extractedGroups = extracted.ChannelGroups;
   if (role === "intensity" && rgbDisplay === false) {
     sourceChannels = namePackedRgbIfChannels(sourceChannels);
     sourceChannels = sourceChannels.map((c, i) =>
       c.name === "H&E" ? { ...c, name: `Channel ${i + 1}` } : c,
     );
-    extractedGroups = [];
   }
   if (role === "segmentation") {
     sourceChannels = seedMaskSourceChannelStyles(sourceChannels);
@@ -115,7 +109,7 @@ export function buildOmeImportSlice(args: {
   if (role === "intensity" && channelNames && channelNames.size > 0) {
     const renamed = renameChannelsFromMarkers(sourceChannels, channelNames);
     if (renamed.applied === 0) {
-      throw new Error("Markers CSV did not match any channel.");
+      throw new Error("Couldn't match the markers CSV to any channel.");
     }
     sourceChannels = renamed.channels;
   }
@@ -136,30 +130,9 @@ export function buildOmeImportSlice(args: {
     taggedForRgb,
     persistRgbDisplay,
   );
-  if (
-    role === "intensity" &&
-    extractedGroups.length === 0 &&
-    isRgbDisplaySource(taggedForRgb)
-  ) {
-    const intensity = sourceChannels.filter(isImageChannel);
-    extractedGroups = [
-      {
-        id: crypto.randomUUID(),
-        expanded: true,
-        name: "Hematoxylin & Eosin",
-        channels: intensity.map((channel) => ({
-          id: crypto.randomUUID(),
-          channelId: channel.id,
-          color: { r: 204, g: 0, b: 255 },
-          lowerLimit: 0,
-          upperLimit: 255,
-        })),
-      },
-    ];
-  }
   return {
     sourceChannels: taggedForRgb,
-    extractedGroups,
+    extractedGroups: extracted.ChannelGroups,
     nextImages,
   };
 }
@@ -255,7 +228,7 @@ export async function replaceOmeImageInDocument(args: {
     return {
       ok: false,
       reason: "error",
-      error: "Replacement image was not created.",
+      error: "Couldn't create the replacement image.",
     };
   }
 
