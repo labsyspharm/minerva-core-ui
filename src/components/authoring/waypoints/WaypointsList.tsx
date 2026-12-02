@@ -90,35 +90,24 @@ function SortableRow(props: {
   );
 }
 
-/** A box in the waypoint detail: its header folds it away. */
+/**
+ * A section of the waypoint detail: its SectionHead folds it away (each
+ * waypoint opens with its sections open).
+ */
 function DetailSection(props: {
   title: string;
   count?: number;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = React.useState(true);
+  const [folded, setFolded] = React.useState(false);
   return (
-    <div className={cx(styles.detailCollapsible, minervaTheme.surface)}>
-      <button
-        type="button"
-        className={cx(minervaTheme.focusRing, styles.detailCollapsibleHeader)}
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        <ChevronIcon className={styles.detailCollapsibleChevron} />
-        <span className={styles.detailCollapsibleTitle}>
-          {props.title}
-          {props.count === undefined ? null : (
-            <>
-              {" "}
-              <span className={styles.detailCollapsibleCount}>
-                ({props.count})
-              </span>
-            </>
-          )}
-        </span>
-      </button>
-      {open ? props.children : null}
+    <div className={styles.detailSection}>
+      <SectionHead
+        label={props.title}
+        count={props.count}
+        fold={{ folded, onToggle: () => setFolded(!folded) }}
+      />
+      {folded ? null : props.children}
     </div>
   );
 }

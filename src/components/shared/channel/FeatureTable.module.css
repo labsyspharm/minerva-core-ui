@@ -6,11 +6,11 @@
   font-size: var(--minerva-size-note);
 }
 
+/* Under the waypoint detail's "Classes" head, in line with it. */
 .waypointClasses {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 8px 10px;
   font-size: var(--minerva-size-note);
 }
 

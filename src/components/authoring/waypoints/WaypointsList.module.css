@@ -146,62 +146,12 @@
   box-sizing: border-box;
 }
 
-/* ---- Collapsible detail sections ---- */
-
-.detailCollapsible {
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.detailCollapsibleHeader {
+/* A detail section (DetailSection): its SectionHead, then what it folds. */
+.detailSection {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 6px 10px;
-  box-sizing: border-box;
-  border: none;
-  border-bottom: 1px solid var(--minerva-edge);
-  background-color: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  line-height: 1.2;
-  text-align: left;
-  cursor: pointer;
-  user-select: none;
-}
-
-.detailCollapsibleHeader:hover {
-  background-color: var(--minerva-wash);
-}
-
-.detailCollapsibleHeader:focus-visible {
-  outline-offset: -2px;
-}
-
-.detailCollapsibleHeader[aria-expanded="false"] {
-  border-bottom-color: transparent;
-}
-
-.detailCollapsibleChevron {
-  color: var(--minerva-quiet);
-  transform: rotate(-90deg);
-  transition: transform 0.15s ease;
-}
-
-.detailCollapsibleHeader[aria-expanded="true"] .detailCollapsibleChevron {
-  transform: rotate(0deg);
-}
-
-.detailCollapsibleTitle {
-  flex: 1;
-  min-width: 0;
-}
-
-.detailCollapsibleCount {
-  color: var(--minerva-quiet);
-  font-variant-numeric: tabular-nums;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
 }
 
 /* ---- Channel group field (waypoint detail; ChannelGroupPicker) ---- */
