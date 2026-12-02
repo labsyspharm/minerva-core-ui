@@ -2,7 +2,7 @@ import MDEditor from "@uiw/react-md-editor";
 import "@uiw/react-md-editor/markdown-editor.css";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Waypoint } from "@/lib/stores/documentStore";
-import "./WaypointContentEditor.global.css";
+import styles from "./WaypointContentEditor.module.css";
 
 /**
  * A waypoint's markdown, as tall as its text: the waypoint detail scrolls,
@@ -15,7 +15,7 @@ export function WaypointContentEditor(props: {
 }) {
   const updateStory = useAppStore((state) => state.updateStory);
   return (
-    <div data-color-mode="dark" className="waypointMarkdownEditorDetail">
+    <div data-color-mode="dark" className={styles.editor}>
       <MDEditor
         value={props.story.content ?? ""}
         onChange={(value) =>
