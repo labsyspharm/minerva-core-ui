@@ -146,7 +146,8 @@
   box-sizing: border-box;
 }
 
-/* A detail section (DetailSection): its SectionHead, then what it folds. */
+/* A detail block (DetailSection, the channel group field): a head over its
+   content. */
 .detailSection {
   display: flex;
   flex: none;
@@ -154,15 +155,3 @@
   gap: 2px;
 }
 
-/* ---- Channel group field (waypoint detail; ChannelGroupPicker) ---- */
-
-.groupField {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px 10px 10px;
-}
-
-.groupFieldLabel {
-  line-height: 1.2;
-}

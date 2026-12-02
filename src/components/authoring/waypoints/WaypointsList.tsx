@@ -724,10 +724,13 @@ const WaypointsList = () => {
           className={cx(styles.detailBody, panel.thinScrollbar)}
         >
           {group ? (
-            <div className={cx(minervaTheme.surface, styles.groupField)}>
-              <label className={styles.groupFieldLabel} htmlFor={groupPickerId}>
-                Channel group
-              </label>
+            <div className={styles.detailSection}>
+              {/* Its label looks like the sections' heads under it. */}
+              <div className={panel.sectionHead}>
+                <label className={panel.sectionLabel} htmlFor={groupPickerId}>
+                  Channel group
+                </label>
+              </div>
               <ChannelGroupPicker
                 id={groupPickerId}
                 groups={channelGroups}
