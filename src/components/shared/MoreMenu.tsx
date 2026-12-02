@@ -27,6 +27,11 @@ export function MoreMenu(props: {
   /** The button's icon and name, when not "⋯" and "More" (e.g. "+"). */
   icon?: ReactNode;
   title?: string;
+  /** The button's size: a row's (the default) or a bar's ("header"). */
+  variant?: "header" | "row";
+  /** Right edges lined up (the default), or left ("start") at a left edge. */
+  align?: "start" | "end";
+  disabled?: boolean;
 }) {
   const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
   // The button; set as it opens the menu.
@@ -42,13 +47,15 @@ export function MoreMenu(props: {
   };
   const surface = {
     anchor,
+    align: props.align,
     onClose: () => close(),
     className: minervaTheme.menuFixed,
   };
   return (
     <>
       <PanelIconButton
-        variant="row"
+        variant={props.variant ?? "row"}
+        disabled={props.disabled}
         title={props.title ?? "More"}
         aria-label={props.title ?? `More for ${props.name}`}
         aria-haspopup={panel ? "dialog" : "menu"}
