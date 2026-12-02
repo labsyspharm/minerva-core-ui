@@ -180,7 +180,7 @@ function ChannelGroupPicker(props: {
           role="listbox"
           aria-label="Channel groups"
           className={cx(
-            minervaTheme.menuFixed,
+            minervaTheme.menu,
             panel.thinScrollbar,
             styles.groupMenu,
           )}

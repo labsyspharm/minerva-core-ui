@@ -39,7 +39,7 @@ export function ToolSubmenu(props: {
           align="start"
           role="menu"
           aria-label={props.parentTitle}
-          className={cx(minervaTheme.menuFixed, styles.menu)}
+          className={cx(minervaTheme.menu, styles.menu)}
           onClose={() => setOpen(false)}
         >
           {props.items.map((item) => (

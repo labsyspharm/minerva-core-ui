@@ -54,7 +54,7 @@ export function MoreMenu(props: {
     anchor,
     align: props.align,
     onClose: () => close(),
-    className: minervaTheme.menuFixed,
+    className: minervaTheme.menu,
   };
   return (
     <>
