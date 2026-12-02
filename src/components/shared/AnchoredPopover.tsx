@@ -8,7 +8,31 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useClickOutside } from "@/components/shared/useClickOutside";
-import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
+
+const VIEWPORT_MARGIN = 8;
+
+/**
+ * Where a fixed popover goes: below `anchor` when it fits, else above, else
+ * clamped on-screen; "end" lines up right edges instead of left.
+ */
+function placeBy(
+  anchor: DOMRect,
+  pop: { width: number; height: number },
+  align: "start" | "end",
+): { top: number; left: number } {
+  const gap = 4;
+  const maxTop = window.innerHeight - VIEWPORT_MARGIN - pop.height;
+  const below = anchor.bottom + gap;
+  const above = anchor.top - gap - pop.height;
+  const top =
+    below <= maxTop ? below : above >= VIEWPORT_MARGIN ? above : maxTop;
+  const left = align === "end" ? anchor.right - pop.width : anchor.left;
+  const maxLeft = window.innerWidth - VIEWPORT_MARGIN - pop.width;
+  return {
+    top: Math.max(VIEWPORT_MARGIN, top),
+    left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft)),
+  };
+}
 
 /**
  * A fixed popover under `anchor`, right edges lined up (`align` "end", the
@@ -44,11 +68,7 @@ export function AnchoredPopover({
     if (!a || !pop) return;
     const place = () =>
       setAt(
-        anchoredMenuPosition(
-          a.getBoundingClientRect(),
-          pop.getBoundingClientRect(),
-          { align },
-        ),
+        placeBy(a.getBoundingClientRect(), pop.getBoundingClientRect(), align),
       );
     place();
     // Again whenever its content resizes it.
