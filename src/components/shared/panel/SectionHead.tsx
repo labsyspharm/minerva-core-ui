@@ -27,11 +27,7 @@ export function SectionHead(props: {
         {fold ? (
           <button
             type="button"
-            className={cx(
-              minervaTheme.focusRing,
-              minervaTheme.bare,
-              panel.sectionFold,
-            )}
+            className={cx(minervaTheme.bare, panel.sectionFold)}
             aria-expanded={!fold.folded}
             onClick={fold.onToggle}
           >

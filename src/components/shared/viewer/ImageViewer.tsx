@@ -1258,7 +1258,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
       <button
         ref={infoButtonRef}
         type="button"
-        className={cx(minervaTheme.focusRing, styles.viewerInfoButton)}
+        className={styles.viewerInfoButton}
         aria-label="Image list and resolution"
         aria-expanded={pyramidInfoOpen}
         onClick={() => setPyramidInfoOpen((open) => !open)}
@@ -1278,11 +1278,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
             {/* The control the panel focuses on opening, so Escape reaches it. */}
             <button
               type="button"
-              className={cx(
-                minervaTheme.focusRing,
-                minervaTheme.bare,
-                styles.viewerInfoClose,
-              )}
+              className={cx(minervaTheme.bare, styles.viewerInfoClose)}
               aria-label="Close image list"
               onClick={() => {
                 setPyramidInfoOpen(false);

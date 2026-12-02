@@ -579,7 +579,7 @@ function ClassViewList(props: {
                 {row.color ? (
                   <button
                     type="button"
-                    className={cx(minervaTheme.focusRing, styles.swatch)}
+                    className={styles.swatch}
                     // `row.color` already carries the open picker's preview.
                     style={{ backgroundColor: `#${rgbToHex(row.color)}` }}
                     title="Change color"

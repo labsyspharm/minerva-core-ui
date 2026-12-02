@@ -449,7 +449,7 @@ export function MinervaLibraryPage() {
           </h1>
           <p className={styles.tagline}>a microscopy viewer for non-experts</p>
           <a
-            className={cx(minervaTheme.focusRing, styles.exampleLink)}
+            className={styles.exampleLink}
             href={`?src=${DEMO_STORY_URL}`}
             onClick={(event) => {
               if (
@@ -556,7 +556,7 @@ export function MinervaLibraryPage() {
                         <button
                           type="button"
                           id={id}
-                          className={cx(minervaTheme.focusRing, styles.rowOpen)}
+                          className={styles.rowOpen}
                           disabled={busyId === bay.story.id}
                           onClick={() => void openStory(bay.story.id)}
                         >

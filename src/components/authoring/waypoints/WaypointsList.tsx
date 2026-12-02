@@ -630,11 +630,7 @@ const WaypointsList = () => {
                           <button
                             type="button"
                             id={id}
-                            className={cx(
-                              minervaTheme.focusRing,
-                              minervaTheme.bare,
-                              styles.nameButton,
-                            )}
+                            className={cx(minervaTheme.bare, styles.nameButton)}
                             onClick={() => activateStoryIndex(index, true)}
                           >
                             {text}
@@ -706,11 +702,7 @@ const WaypointsList = () => {
               <button
                 type="button"
                 id={id}
-                className={cx(
-                  minervaTheme.focusRing,
-                  minervaTheme.bare,
-                  styles.nameButton,
-                )}
+                className={cx(minervaTheme.bare, styles.nameButton)}
                 onClick={rename}
               >
                 {text}

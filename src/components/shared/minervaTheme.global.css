@@ -47,3 +47,15 @@
 :is(#react-output, .minerva-seal) :is(button, input, textarea, select) {
   border-radius: var(--minerva-radius);
 }
+
+/*
+ * The keyboard focus ring, for every control. The id is matched as an
+ * attribute to keep this at class weight (0,2,0): it beats a control's own
+ * reset (all: unset, outline: none), and a control's own :focus-visible rule
+ * (an inset offset, or no ring), loaded later, beats it. Popovers and
+ * dialogs portaled to <body> carry .minerva-portal.
+ */
+:is([id="react-output"], .minerva-seal, .minerva-portal) :focus-visible {
+  outline: var(--minerva-focus-width) solid var(--minerva-ink);
+  outline-offset: var(--minerva-focus-offset);
+}

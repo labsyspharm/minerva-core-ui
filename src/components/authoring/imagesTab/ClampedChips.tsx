@@ -134,11 +134,7 @@ export function ClampedChips(props: {
         props.onClose ? (
           <button
             type="button"
-            className={cx(
-              minervaTheme.focusRing,
-              minervaTheme.bare,
-              styles.less,
-            )}
+            className={cx(minervaTheme.bare, styles.less)}
             title="Show fewer"
             aria-label="Show fewer"
             onClick={() => {
@@ -152,7 +148,7 @@ export function ClampedChips(props: {
       ) : (
         <button
           type="button"
-          className={cx(minervaTheme.focusRing, minervaTheme.bare, styles.more)}
+          className={cx(minervaTheme.bare, styles.more)}
           style={{ left: fit.left, top: fit.top }}
           title="Show all"
           onClick={() => {

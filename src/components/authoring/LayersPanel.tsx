@@ -534,7 +534,7 @@ function RowMain(props: {
             <button
               type="button"
               id={id}
-              className={cx(minervaTheme.focusRing, styles.select)}
+              className={styles.select}
               onClick={props.onSelect}
             >
               {text}

@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { cx } from "@/components/shared/cx";
 import { useClickOutside } from "@/components/shared/useClickOutside";
 
 const VIEWPORT_MARGIN = 8;
@@ -49,6 +50,7 @@ export function AnchoredPopover({
   align = "end",
   onClose,
   role,
+  className,
   style,
   onKeyDown,
   ...rest
@@ -116,6 +118,8 @@ export function AnchoredPopover({
       role={role}
       tabIndex={-1}
       {...rest}
+      // minerva-portal: in the focus ring's scope, though on <body>.
+      className={cx("minerva-portal", className)}
       style={{ ...style, ...(at ?? { top: 0, left: 0, visibility: "hidden" }) }}
       onKeyDown={(e) => {
         onKeyDown?.(e);

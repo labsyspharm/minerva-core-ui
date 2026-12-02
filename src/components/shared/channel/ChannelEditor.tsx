@@ -187,7 +187,6 @@ function MaskVizButton(props: {
     <button
       type="button"
       className={cx(
-        minervaTheme.focusRing,
         styles.maskVizOption,
         props.active && styles.maskVizOptionActive,
       )}

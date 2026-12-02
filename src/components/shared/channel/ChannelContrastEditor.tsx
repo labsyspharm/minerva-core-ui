@@ -476,7 +476,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
           {trimmed ? (
             <button
               type="button"
-              className={cx(minervaTheme.focusRing, styles.axisBreak)}
+              className={styles.axisBreak}
               title="Full range"
               aria-label={`${props.channelLabel} full histogram range`}
               onClick={() => setExpanded(true)}

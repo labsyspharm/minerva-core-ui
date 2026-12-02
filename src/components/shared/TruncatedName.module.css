@@ -61,8 +61,12 @@
   padding-right: calc(var(--peek-pad, 6px) + 16px);
   field-sizing: content;
   font: inherit;
-  outline: none;
   cursor: text;
+}
+
+/* Its border shows the focus: no ring. */
+.rename:focus-visible {
+  outline: none;
 }
 
 /* The name clicks the control it's cut off in. */

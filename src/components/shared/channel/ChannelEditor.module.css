@@ -129,7 +129,7 @@
   background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
 }
 
-/* Its ring (minervaTheme.focusRing) inside its toggle's border. */
+/* Its focus ring inside its toggle's border. */
 .maskVizOption:focus-visible {
   outline-offset: -2px;
 }

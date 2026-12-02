@@ -80,3 +80,10 @@
 .editor :global(.w-md-editor-show-edit) :global(.w-md-editor-input) {
   width: 100%;
 }
+
+/* The library's own focus looks (the caret, the toolbar's highlight), not
+   the app's focus ring. */
+.waypointMarkdownEditorDetail .w-md-editor-text-input:focus-visible,
+.waypointMarkdownEditorDetail .w-md-editor-toolbar button:focus-visible {
+  outline: none;
+}

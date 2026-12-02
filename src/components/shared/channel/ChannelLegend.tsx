@@ -153,7 +153,7 @@ export const ChannelLegend = (props: {
       <div className={styles.channelsSectionHeader}>
         <button
           type="button"
-          className={cx(minervaTheme.focusRing, styles.collapseToggle)}
+          className={styles.collapseToggle}
           aria-expanded={legendOpen}
           onClick={() => setLegendOpen((open) => !open)}
         >
@@ -261,11 +261,7 @@ function ClassLegendList({
         {more > 0 ? (
           <button
             type="button"
-            className={cx(
-              minervaTheme.focusRing,
-              minervaTheme.bare,
-              styles.more,
-            )}
+            className={cx(minervaTheme.bare, styles.more)}
             title={expanded ? "Show fewer" : "Show all"}
             aria-label={expanded ? "Show fewer" : undefined}
             onClick={() => setExpanded(!expanded)}

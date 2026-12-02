@@ -209,11 +209,7 @@ function Group(props: Board & { group: ChannelGroup }) {
           <button
             type="button"
             id={id}
-            className={cx(
-              minervaTheme.focusRing,
-              minervaTheme.bare,
-              styles.name,
-            )}
+            className={cx(minervaTheme.bare, styles.name)}
             aria-expanded={open}
             onClick={open ? collapse : expand}
           >
@@ -316,11 +312,7 @@ function Group(props: Board & { group: ChannelGroup }) {
             <div className={styles.chLine}>
               <button
                 type="button"
-                className={cx(
-                  minervaTheme.focusRing,
-                  minervaTheme.bare,
-                  styles.addChip,
-                )}
+                className={cx(minervaTheme.bare, styles.addChip)}
                 title="Add channels"
                 aria-label={`Add channels to ${group.name}`}
                 onClick={() => props.setAdding(group.id)}

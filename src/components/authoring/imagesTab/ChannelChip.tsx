@@ -9,7 +9,6 @@ import { CursorHint } from "@/components/shared/channel/ChannelVisibilitySwatch"
 import { cx } from "@/components/shared/cx";
 import CheckIcon from "@/components/shared/icons/check.svg?react";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
-import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { TruncatedName } from "@/components/shared/TruncatedName";
 import { VIEWER_INTENSITY_LIMIT_HINT } from "@/lib/imaging/channelKind";
 import {
@@ -113,7 +112,7 @@ export function ChannelChip(props: {
         <button
           type="button"
           id={id}
-          className={cx(minervaTheme.focusRing, styles.button)}
+          className={styles.button}
           aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
           aria-pressed={props.pressed}
           aria-disabled={blocked || added || undefined}

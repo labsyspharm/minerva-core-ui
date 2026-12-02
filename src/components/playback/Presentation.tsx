@@ -93,7 +93,6 @@ function NavButton(props: {
   return (
     <button
       type="button"
-      className={minervaTheme.focusRing}
       title={props.dir === "left" ? "Previous waypoint" : "Next waypoint"}
       disabled={props.disabled}
       onClick={props.onClick}
@@ -275,12 +274,7 @@ export function PresentationNav() {
   return (
     <div className={styles.navPane}>
       <div className={styles.toolbar}>
-        <button
-          type="button"
-          className={minervaTheme.focusRing}
-          title="Table of contents"
-          onClick={() => go(0)}
-        >
+        <button type="button" title="Table of contents" onClick={() => go(0)}>
           <TocIcon aria-hidden />
         </button>
         <NavButton dir="left" disabled={first} onClick={() => go(index - 1)} />
@@ -324,11 +318,7 @@ export function PresentationNav() {
             <ol>
               {waypoints.map((wp, i) => (
                 <li key={wp.id}>
-                  <button
-                    type="button"
-                    className={minervaTheme.focusRing}
-                    onClick={() => go(i)}
-                  >
+                  <button type="button" onClick={() => go(i)}>
                     {wp.title}
                   </button>
                 </li>

@@ -964,11 +964,7 @@ const Upload = (props: UploadProps) => {
                     <button
                       type="button"
                       id={id}
-                      className={cx(
-                        minervaTheme.focusRing,
-                        minervaTheme.bare,
-                        styles.imageNameButton,
-                      )}
+                      className={cx(minervaTheme.bare, styles.imageNameButton)}
                       onClick={rename}
                     >
                       {text}
@@ -1030,7 +1026,7 @@ const Upload = (props: UploadProps) => {
     <div className={cx(styles.addStrip, !inPopup && styles.addStripRow)}>
       <button
         type="button"
-        className={cx(minervaTheme.focusRing, styles.dropZone)}
+        className={styles.dropZone}
         disabled={disabled}
         aria-invalid={dropError ? true : undefined}
         onClick={() => void browseLocal()}

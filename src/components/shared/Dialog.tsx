@@ -74,7 +74,8 @@ export function Dialog(props: {
   return createPortal(
     <dialog
       ref={ref}
-      className={cx(minervaTheme.surface, styles.dialog)}
+      // minerva-portal: in the focus ring's scope, though on <body>.
+      className={cx("minerva-portal", minervaTheme.surface, styles.dialog)}
       aria-busy={busy}
       aria-labelledby={titleId}
       onCancel={(e) => {

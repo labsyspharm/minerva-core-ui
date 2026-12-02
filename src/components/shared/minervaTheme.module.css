@@ -56,10 +56,6 @@
   color: var(--minerva-quiet);
 }
 
-.field:focus {
-  outline: none;
-}
-
 .input {
   box-sizing: border-box;
   margin: 0;
@@ -68,7 +64,6 @@
   background: transparent;
   color: var(--minerva-ink);
   font: inherit;
-  outline: none;
 }
 
 .input::placeholder {
@@ -257,17 +252,8 @@
   border-bottom-color: var(--minerva-ink);
 }
 
-.field:focus-visible,
-.input:focus-visible,
-.menuItem:focus-visible,
-:is(.control, .controlRow):focus-visible,
-.focusRing:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
+/* The focus ring (minervaTheme.global.css), inside the strip. */
 .tab:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 

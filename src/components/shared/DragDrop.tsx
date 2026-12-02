@@ -33,11 +33,7 @@ import styles from "./DragDrop.module.css";
 export const draggingClass = styles.dragging;
 
 /** A row's "⋮⋮" grip, which drags it. */
-export const dragHandleClass = cx(
-  minervaTheme.focusRing,
-  minervaTheme.bare,
-  styles.handle,
-);
+export const dragHandleClass = cx(minervaTheme.bare, styles.handle);
 
 /** A sortable list's rows move only along it. */
 const alongList: Modifier = ({ transform }) => ({ ...transform, x: 0 });

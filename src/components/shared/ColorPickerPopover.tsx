@@ -38,11 +38,7 @@ export function ColorPicker(props: {
       <div className={styles.hueRow}>
         <button
           type="button"
-          className={cx(
-            minervaTheme.bare,
-            minervaTheme.focusRing,
-            styles.iconButton,
-          )}
+          className={cx(minervaTheme.bare, styles.iconButton)}
           aria-expanded={expanded}
           title={expanded ? "Fewer colors" : "More colors"}
           onClick={() => setExpanded(!expanded)}
@@ -59,7 +55,7 @@ export function ColorPicker(props: {
         />
         <button
           type="button"
-          className={cx(minervaTheme.focusRing, styles.whiteSwatch)}
+          className={styles.whiteSwatch}
           aria-pressed={s < 1 && v > 99}
           aria-label="White"
           title="White"
@@ -69,11 +65,7 @@ export function ColorPicker(props: {
           type="button"
           title="Close"
           aria-label="Close color picker"
-          className={cx(
-            minervaTheme.bare,
-            minervaTheme.focusRing,
-            styles.iconButton,
-          )}
+          className={cx(minervaTheme.bare, styles.iconButton)}
           onClick={props.onClose}
         >
           <CloseIcon aria-hidden className={styles.closeIcon} />

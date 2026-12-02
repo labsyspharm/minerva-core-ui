@@ -72,8 +72,8 @@
   background: var(--minerva-paper);
 }
 
-/* Its buttons: no box, in the text's ink, quiet when disabled; their ring is
-   minervaTheme.focusRing. */
+/* Its buttons: no box, in the text's ink, quiet when disabled. The global
+   focus ring outranks this reset. */
 .navPane button {
   all: unset;
   box-sizing: border-box;

@@ -7,7 +7,6 @@ import {
 } from "react";
 import { cx } from "@/components/shared/cx";
 import PencilIcon from "@/components/shared/icons/pencil.svg?react";
-import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import styles from "./TruncatedName.module.css";
 
 /**
@@ -117,7 +116,7 @@ export function TruncatedName(props: {
           {onRenamed ? (
             <button
               type="button"
-              className={cx(minervaTheme.focusRing, styles.pencil)}
+              className={styles.pencil}
               title="Rename (F2)"
               aria-label={`Rename ${props.name}`}
               onClick={() => setRenaming(true)}
