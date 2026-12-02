@@ -8,7 +8,7 @@ import { loadOmeLoaderForRole } from "@/lib/imaging/filesystem";
 import type { DecodePool } from "@/lib/imaging/omeDecodePool";
 import type { Loader } from "@/lib/imaging/viv";
 import type { Image } from "@/lib/stores/documentSchema";
-import type { Channel, ChannelGroup } from "@/lib/stores/documentStore";
+import type { Channel } from "@/lib/stores/documentStore";
 import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore";
 import {
   applySourceChannelsToImages,
@@ -21,10 +21,7 @@ import {
   type OmeImageImportRole,
   prepareImportedSourceChannels,
 } from "./omeImport";
-import {
-  applySharedImportPaletteToChannelGroups,
-  applySharedImportPaletteToSourceChannels,
-} from "./psudoPalette";
+import { applySharedImportPaletteToSourceChannels } from "./psudoPalette";
 import { seedMaskSourceChannelStyles } from "./sourceChannelStyle";
 import { urlFileName } from "./sourceUrl";
 
@@ -52,17 +49,10 @@ function namePackedRgbIfChannels(channels: Channel[]): Channel[] {
   });
 }
 
-export type BuiltOmeImportSlice = {
-  sourceChannels: Channel[];
-  /** Groups extracted from the loader (may be empty for flat imports). */
-  extractedGroups: ChannelGroup[];
-  nextImages: Image[];
-};
-
 /**
  * Pure core for one OME image: extract channels, prepare names/styles, merge
- * into the image list. Callers own loader creation, palette, sources/handles,
- * store writes, and ROI attach.
+ * into the image list (returned). Callers own loader creation, palette,
+ * sources/handles, store writes, and ROI attach.
  */
 export function buildOmeImportSlice(args: {
   loader: Loader;
@@ -74,7 +64,7 @@ export function buildOmeImportSlice(args: {
   rgbDisplay?: boolean;
   /** 0-based channel index → marker name from an optional markers.csv. */
   channelNames?: ReadonlyMap<number, string>;
-}): BuiltOmeImportSlice {
+}): Image[] {
   const {
     loader,
     role,
@@ -121,7 +111,7 @@ export function buildOmeImportSlice(args: {
     role === "intensity"
       ? (rgbDisplay ?? (isRgbDisplaySource(taggedForRgb) ? true : undefined))
       : undefined;
-  const nextImages = mergeExtractedChannelsIntoImages(
+  return mergeExtractedChannelsIntoImages(
     existingImages,
     sourceImageId,
     loader,
@@ -130,27 +120,6 @@ export function buildOmeImportSlice(args: {
     taggedForRgb,
     persistRgbDisplay,
   );
-  return {
-    sourceChannels: taggedForRgb,
-    extractedGroups: extracted.ChannelGroups,
-    nextImages,
-  };
-}
-
-/**
- * After appending intensity groups onto an existing group list, re-run the
- * shared palette across the merged document channel set.
- */
-export async function finalizeAppendedIntensityGroups(args: {
-  mergedGroups: ChannelGroup[];
-  newIntensityGroups: ChannelGroup[];
-  nextImages: Image[];
-}): Promise<ChannelGroup[]> {
-  const { mergedGroups, newIntensityGroups, nextImages } = args;
-  if (newIntensityGroups.length === 0) return mergedGroups;
-  const withNew = [...mergedGroups, ...newIntensityGroups];
-  const flat = flattenImageChannelsInDocumentOrder(nextImages);
-  return applySharedImportPaletteToChannelGroups(withNew, flat);
 }
 
 /** Re-apply source-channel palette into images (fresh replace, no groups). */
@@ -216,14 +185,13 @@ export async function replaceOmeImageInDocument(args: {
   });
   const newImageId = crypto.randomUUID();
   const withoutOld = images.filter((im) => im.id !== imageId);
-  const slice = buildOmeImportSlice({
+  const incoming = buildOmeImportSlice({
     loader,
     role,
     basename,
     sourceImageId: newImageId,
     existingImages: withoutOld,
-  });
-  const incoming = slice.nextImages.find((im) => im.id === newImageId);
+  }).find((im) => im.id === newImageId);
   if (!incoming) {
     return {
       ok: false,

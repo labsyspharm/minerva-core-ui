@@ -77,7 +77,6 @@ import { sharedOmeDecodePool } from "@/lib/imaging/omeDecodePool";
 import {
   applyPaletteToFlatImportImages,
   buildOmeImportSlice,
-  finalizeAppendedIntensityGroups,
   type OmeImageSource,
   replaceOmeImageInDocument,
 } from "@/lib/imaging/omeImportPipeline";
@@ -720,8 +719,8 @@ const Content = () => {
     [clearRemovedImageState, publishChannelState],
   );
 
-  /** Bumps on each OME-TIFF-URL load so a stale loader cannot commit after a newer URL starts. */
-  const omeTiffUrlLoadGenerationRef = React.useRef(0);
+  /** Bumps on each OME import so an older one can't commit after a newer one starts. */
+  const omeImportGenerationRef = React.useRef(0);
   const [importRevision, setImportRevision] = useState(0);
   const [isLoadingImage, setIsLoadingImage] = useState(() =>
     hasPendingLibraryImport(),
@@ -875,112 +874,61 @@ const Content = () => {
     }
   }, [setShowSquareViewportOverlay]);
 
-  const onStartOmeTiff = async (
-    in_f: string,
-    handles: Handle.File[],
-    role: OmeImportRequest["role"] = "intensity",
-    rgbDisplay?: boolean,
-    channelNames?: ReadonlyMap<number, string>,
-  ) => {
-    if (handles.length === 0) return;
-    clearOmeDerivedCaches();
-    setDicomIndexList([]);
-    let nextImages: Image[] = [];
-    const entries: OmeLoaderEntry[] = [];
-
-    for (let i = 0; i < handles.length; i++) {
-      const handle = handles[i];
-      const loader = await loadOmeLoaderForRole(role, {
-        kind: "local",
-        handle,
-        pool: sharedOmeDecodePool(),
-        rgbDisplay,
-      });
-      const sourceImageId = crypto.randomUUID();
-      const basename = i === 0 ? in_f : handle.name;
-      const slice = buildOmeImportSlice({
-        loader,
-        role,
-        basename,
-        sourceImageId,
-        existingImages: nextImages,
-        rgbDisplay,
-        channelNames,
-      });
-      nextImages = slice.nextImages;
-      entries.push({ loader, sourceImageId });
+  /**
+   * Opens OME-TIFFs (local files or one URL) and starts the story with them,
+   * or appends them. One rule for every source: intensity channels take the
+   * shared palette, and channel groups stay the author's. Resolves undefined
+   * when the story changed while it opened.
+   */
+  const openOmeImport = async (
+    req: OmeImportRequest,
+  ): Promise<OmeImportResult | undefined> => {
+    const { role, append, rgbDisplay, channelNames, source } = req;
+    const sources: { source: OmeImageSource; basename: string }[] =
+      source.kind === "local"
+        ? source.handles.map((handle, i) => ({
+            source: { kind: "local", handle },
+            basename: i === 0 ? source.path : handle.name,
+          }))
+        : [
+            {
+              source: { kind: "url", url: source.url },
+              basename: source.url.split("/").pop() || "remote.ome.tif",
+            },
+          ];
+    if (sources.length === 0) {
+      return { ok: false, error: "Choose a file first." };
     }
-
+    const generation = ++omeImportGenerationRef.current;
     const storyId = useDocumentStore.getState().activeStoryId;
-    for (let i = 0; i < entries.length; i++) {
-      const { sourceImageId } = entries[i];
-      nextImages = await persistLocalImageHandle({
-        storyId,
-        imageId: sourceImageId,
-        handle: handles[i],
-        images: nextImages,
-      });
-    }
+    const storyChanged = () =>
+      useDocumentStore.getState().activeStoryId !== storyId;
+    const superseded = () =>
+      storyChanged() || generation !== omeImportGenerationRef.current;
+    // After a story switch there is no one to tell.
+    const supersededResult = (): OmeImportResult | undefined =>
+      storyChanged()
+        ? undefined
+        : { ok: false, error: "A newer import replaced this one." };
 
-    // Fresh local replace: flat channels + shared palette; user creates groups in the panel.
-    const ChannelGroups: ChannelGroup[] = [];
-    if (role !== "segmentation") {
-      nextImages = await applyPaletteToFlatImportImages(nextImages);
-    }
-    skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries(entries);
-    setDeniedHandleKeys([]);
-    setMissingHandleKeys([]);
-    publishChannelState(nextImages, ChannelGroups, {
-      resetActiveGroup: true,
-      transition: { kind: "fresh" },
-    });
-    afterImageImportDocumentEffects();
-    // Mask OME-XML is often not well-formed (copied metadata); skip ROI scrape.
-    if (role !== "segmentation") {
-      for (let i = 0; i < entries.length; i++) {
-        const entry = entries[i];
-        const handle = handles[i];
-        if (!entry || !handle) continue;
-        const { loader, sourceImageId } = entry;
-        const file = await handle.getFile();
-        const omeXml = await getOmeTiffImageDescriptionOmeXml(file);
-        applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
-      }
-    }
-  };
-
-  /** Add another local OME-TIFF without replacing the primary image stack. */
-  const onAppendLocalOmeTiff = async (
-    in_f: string,
-    handles: Handle.File[],
-    role: OmeImportRequest["role"],
-    rgbDisplay?: boolean,
-    channelNames?: ReadonlyMap<number, string>,
-  ): Promise<OmeImportResult> => {
-    if (handles.length === 0) {
-      return { ok: false, error: "Choose a mask file first." };
-    }
     clearOmeDerivedCaches();
-    const doc = useDocumentStore.getState();
-    const flatBefore = flattenImageChannelsInDocumentOrder(doc.images);
-    const mergedGroups = [...doc.channelGroups];
-    let nextImages = [...doc.images];
-    const newEntries: OmeLoaderEntry[] = [];
-    const newIntensityGroups: ChannelGroup[] = [];
-
-    for (let i = 0; i < handles.length; i++) {
-      const handle = handles[i];
-      const basename = i === 0 ? in_f : handle.name;
-
+    if (!append) setDicomIndexList([]);
+    const opened: ((typeof sources)[number] & OmeLoaderEntry)[] = [];
+    for (const entry of sources) {
       const loader = await loadOmeLoaderForRole(role, {
-        kind: "local",
-        handle,
+        ...entry.source,
         pool: sharedOmeDecodePool(),
         rgbDisplay,
       });
-      const sourceImageId = crypto.randomUUID();
-      const slice = buildOmeImportSlice({
+      opened.push({ ...entry, loader, sourceImageId: crypto.randomUUID() });
+    }
+    if (superseded()) return supersededResult();
+
+    const doc = useDocumentStore.getState();
+    const imagesBefore = append ? doc.images : [];
+    let nextImages = imagesBefore;
+    for (const { loader, sourceImageId, source: from, basename } of opened) {
+      nextImages = buildOmeImportSlice({
         loader,
         role,
         basename,
@@ -989,216 +937,66 @@ const Content = () => {
         rgbDisplay,
         channelNames,
       });
-      nextImages = slice.nextImages;
-      newEntries.push({ loader, sourceImageId });
-
-      const storyId = useDocumentStore.getState().activeStoryId;
-      nextImages = await persistLocalImageHandle({
-        storyId,
-        imageId: sourceImageId,
-        handle,
-        images: nextImages,
-      });
-
-      if (role !== "segmentation") {
-        if (slice.extractedGroups.length > 0) {
-          newIntensityGroups.push(...slice.extractedGroups);
-        } else {
-          nextImages = await applyPaletteToFlatImportImages(nextImages);
-        }
-      }
+      nextImages =
+        from.kind === "local"
+          ? await persistLocalImageHandle({
+              storyId,
+              imageId: sourceImageId,
+              handle: from.handle,
+              images: nextImages,
+            })
+          : setImageSource(nextImages, sourceImageId, from);
     }
+    if (role !== "segmentation") {
+      nextImages = await applyPaletteToFlatImportImages(nextImages);
+    }
+    if (superseded()) return supersededResult();
 
-    const liveEntries = newEntries.filter((entry) =>
-      nextImages.some((im) => im.id === entry.sourceImageId),
+    const entries = opened.map(({ loader, sourceImageId }) => ({
+      loader,
+      sourceImageId,
+    }));
+    const channelGroups = append ? doc.channelGroups : [];
+    const newChannelIds = diffChannelIds(
+      flattenImageChannelsInDocumentOrder(imagesBefore),
+      flattenImageChannelsInDocumentOrder(nextImages),
     );
-    const ChannelGroups = await finalizeAppendedIntensityGroups({
-      mergedGroups,
-      newIntensityGroups: role === "intensity" ? newIntensityGroups : [],
-      nextImages,
-    });
-    const flatAfter = flattenImageChannelsInDocumentOrder(nextImages);
-    const newChannelIds = diffChannelIds(flatBefore, flatAfter);
-    const newGroupRowIds = diffGroupRowIds(doc.channelGroups, ChannelGroups);
-    const visibilityTransition: VisibilityTransition =
-      role === "segmentation"
-        ? { kind: "appendMask", newChannelIds }
-        : { kind: "appendIntensity", newChannelIds, newGroupRowIds };
     skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries((prev) => [...prev, ...liveEntries]);
-    const activeId = useAppStore.getState().activeChannelGroupId;
-    publishChannelState(nextImages, ChannelGroups, {
-      resetActiveGroup: !ChannelGroups.some((g) => g.id === activeId),
-      transition: visibilityTransition,
-    });
-    maybeDefaultStoryTitleFromFirstImage();
-    if (role !== "segmentation") {
-      for (let i = 0; i < newEntries.length; i++) {
-        const entry = newEntries[i];
-        const handle = handles[i];
-        if (
-          !entry ||
-          !handle ||
-          !nextImages.some((im) => im.id === entry.sourceImageId)
-        ) {
-          continue;
-        }
-        const file = await handle.getFile();
-        const omeXml = await getOmeTiffImageDescriptionOmeXml(file);
-        applyOmeRoisFromLoaderToWaypoint(
-          entry.loader,
-          entry.sourceImageId,
-          omeXml,
-        );
-      }
-    }
-    return { ok: true };
-  };
-
-  const onStartOmeTiffUrl = async (
-    url: string,
-    role: OmeImportRequest["role"] = "intensity",
-    rgbDisplay?: boolean,
-    channelNames?: ReadonlyMap<number, string>,
-  ) => {
-    omeTiffUrlLoadGenerationRef.current += 1;
-    const loadGeneration = omeTiffUrlLoadGenerationRef.current;
-    const storyIdAtStart = useDocumentStore.getState().activeStoryId;
-    const superseded = () =>
-      loadGeneration !== omeTiffUrlLoadGenerationRef.current ||
-      useDocumentStore.getState().activeStoryId !== storyIdAtStart;
-    clearOmeDerivedCaches();
-    setDicomIndexList([]);
-    const loader = await loadOmeLoaderForRole(role, {
-      kind: "url",
-      url,
-      pool: sharedOmeDecodePool(),
-      rgbDisplay,
-    });
-    if (superseded()) return;
-    const sourceImageId = crypto.randomUUID();
-    const basename = url.split("/").pop() || "remote.ome.tif";
-    const slice = buildOmeImportSlice({
-      loader,
-      role,
-      basename,
-      sourceImageId,
-      existingImages: [],
-      rgbDisplay,
-      channelNames,
-    });
-    let nextImages = slice.nextImages;
-    let ChannelGroups: ChannelGroup[];
-    if (role === "segmentation") {
-      ChannelGroups = [];
-    } else if (slice.extractedGroups.length > 0) {
-      ChannelGroups = await applySharedImportPaletteToChannelGroups(
-        slice.extractedGroups,
-        slice.sourceChannels,
-      );
+    if (append) {
+      setOmeLoaderEntries((prev) => [...prev, ...entries]);
     } else {
-      nextImages = await applyPaletteToFlatImportImages(nextImages);
-      ChannelGroups = [];
+      setOmeLoaderEntries(entries);
+      setDeniedHandleKeys([]);
+      setMissingHandleKeys([]);
     }
-    nextImages = setImageSource(nextImages, sourceImageId, {
-      kind: "url",
-      url,
-    });
-    if (superseded()) return;
-    skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries([{ loader, sourceImageId }]);
-    setDeniedHandleKeys([]);
-    publishChannelState(nextImages, ChannelGroups, {
-      resetActiveGroup: true,
-      transition: { kind: "fresh" },
-    });
-    afterImageImportDocumentEffects();
-    if (role !== "segmentation") {
-      const omeXml = await getOmeTiffImageDescriptionOmeXml(url);
-      if (superseded()) return;
-      applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
-    }
-  };
-
-  const onAppendOmeTiffUrl = async (
-    url: string,
-    role: OmeImportRequest["role"],
-    rgbDisplay?: boolean,
-    channelNames?: ReadonlyMap<number, string>,
-  ): Promise<OmeImportResult> => {
-    omeTiffUrlLoadGenerationRef.current += 1;
-    const loadGeneration = omeTiffUrlLoadGenerationRef.current;
-    clearOmeDerivedCaches();
-    const loader = await loadOmeLoaderForRole(role, {
-      kind: "url",
-      url,
-      pool: sharedOmeDecodePool(),
-      rgbDisplay,
-    });
-    if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
-      return { ok: false, error: "A newer import replaced this one." };
-    }
-    const basename = url.split("/").pop() || "remote.ome.tif";
-    const doc = useDocumentStore.getState();
-    const flatBefore = flattenImageChannelsInDocumentOrder(doc.images);
-    const mergedGroups = doc.channelGroups;
-    let nextImages = doc.images;
-    const sourceImageId = crypto.randomUUID();
-    const slice = buildOmeImportSlice({
-      loader,
-      role,
-      basename,
-      sourceImageId,
-      existingImages: nextImages,
-      rgbDisplay,
-      channelNames,
-    });
-    nextImages = slice.nextImages;
-    nextImages = setImageSource(nextImages, sourceImageId, {
-      kind: "url",
-      url,
-    });
-    if (role !== "segmentation" && slice.extractedGroups.length === 0) {
-      nextImages = await applyPaletteToFlatImportImages(nextImages);
-    }
-    const ChannelGroups = await finalizeAppendedIntensityGroups({
-      mergedGroups,
-      newIntensityGroups: role !== "segmentation" ? slice.extractedGroups : [],
-      nextImages,
-    });
-    const flatAfter = flattenImageChannelsInDocumentOrder(nextImages);
-    const newChannelIds = diffChannelIds(flatBefore, flatAfter);
-    const newGroupRowIds = diffGroupRowIds(doc.channelGroups, ChannelGroups);
-    const visibilityTransition: VisibilityTransition =
-      role === "segmentation"
-        ? { kind: "appendMask", newChannelIds }
-        : { kind: "appendIntensity", newChannelIds, newGroupRowIds };
-    if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
-      return { ok: false, error: "A newer import replaced this one." };
-    }
-    skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries((prev) => [...prev, { loader, sourceImageId }]);
     const activeId = useAppStore.getState().activeChannelGroupId;
-    publishChannelState(nextImages, ChannelGroups, {
-      resetActiveGroup: !ChannelGroups.some((g) => g.id === activeId),
-      transition: visibilityTransition,
+    publishChannelState(nextImages, channelGroups, {
+      resetActiveGroup:
+        !append || !channelGroups.some((g) => g.id === activeId),
+      transition: !append
+        ? { kind: "fresh" }
+        : role === "segmentation"
+          ? { kind: "appendMask", newChannelIds }
+          : { kind: "appendIntensity", newChannelIds, newGroupRowIds: [] },
     });
-    maybeDefaultStoryTitleFromFirstImage();
-    if (role !== "segmentation") {
-      const omeXml = await getOmeTiffImageDescriptionOmeXml(url);
-      if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) {
-        return {
-          ok: false,
-          error: "A newer import replaced this one.",
-        };
-      }
+    if (append) {
+      maybeDefaultStoryTitleFromFirstImage();
+    } else {
+      afterImageImportDocumentEffects();
+    }
+    // Mask OME-XML is often not well-formed (copied metadata); skip ROI scrape.
+    if (role === "segmentation") return { ok: true };
+    for (const { loader, sourceImageId, source: from } of opened) {
+      const omeXml = await getOmeTiffImageDescriptionOmeXml(
+        from.kind === "local" ? await from.handle.getFile() : from.url,
+      );
+      if (superseded()) break;
       applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
     }
     return { ok: true };
   };
-
-  const onStartOmeTiffRef = React.useRef(onStartOmeTiff);
-  onStartOmeTiffRef.current = onStartOmeTiff;
+  const openOmeImportRef = React.useRef(openOmeImport);
+  openOmeImportRef.current = openOmeImport;
 
   /**
    * Loader state from a hydrate. With `expectedIds` (the document's image
@@ -1366,7 +1164,11 @@ const Content = () => {
         return;
       }
       const file = await restored.getFile();
-      await onStartOmeTiffRef.current(file.name, [restored]);
+      await openOmeImportRef.current({
+        role: "intensity",
+        append: false,
+        source: { kind: "local", path: file.name, handles: [restored] },
+      });
       setImportRevision((r) => r + 1);
     },
     [applyHydratedLoaders, withImageLoading],
@@ -1756,77 +1558,39 @@ const Content = () => {
     onRestoredOmeHandle,
   );
 
+  /** After an import: save the story now and close the import dialog. */
+  const saveImportedStory = async () => {
+    const storyId = useDocumentStore.getState().activeStoryId;
+    if (storyId) {
+      await saveStoryDocument(
+        storyId,
+        useDocumentStore.getState().toDocumentData(),
+      );
+    }
+    setImportRevision((r) => r + 1);
+  };
+
   const importOme = async (req: OmeImportRequest): Promise<OmeImportResult> => {
     try {
-      if (req.append) {
-        const doc = useDocumentStore.getState();
-        if (req.source.kind === "local") {
-          for (const handle of req.source.handles) {
-            const duplicate = await findDuplicateImportTarget(doc.images, {
-              kind: "local",
+      const doc = useDocumentStore.getState();
+      const pending =
+        req.source.kind === "local"
+          ? req.source.handles.map((handle) => ({
+              kind: "local" as const,
               handle,
-            });
-            if (duplicate) {
-              return {
-                ok: false,
-                error: duplicateImportError(duplicate),
-              };
-            }
-          }
-        } else {
-          const duplicate = await findDuplicateImportTarget(doc.images, {
-            kind: "url",
-            url: req.source.url,
-            dicomWeb: false,
-          });
-          if (duplicate) {
-            return { ok: false, error: duplicateImportError(duplicate) };
-          }
+            }))
+          : [{ kind: "url" as const, url: req.source.url, dicomWeb: false }];
+      for (const source of pending) {
+        const duplicate = await findDuplicateImportTarget(doc.images, source);
+        if (duplicate) {
+          return { ok: false, error: duplicateImportError(duplicate) };
         }
       }
-      if (req.source.kind === "local") {
-        if (req.append) {
-          const result = await onAppendLocalOmeTiff(
-            req.source.path,
-            req.source.handles,
-            req.role,
-            req.rgbDisplay,
-            req.channelNames,
-          );
-          if (!result.ok) return result;
-        } else {
-          await onStartOmeTiff(
-            req.source.path,
-            req.source.handles,
-            req.role,
-            req.rgbDisplay,
-            req.channelNames,
-          );
-        }
-      } else if (req.append) {
-        const result = await onAppendOmeTiffUrl(
-          req.source.url,
-          req.role,
-          req.rgbDisplay,
-          req.channelNames,
-        );
-        if (!result.ok) return result;
-      } else {
-        await onStartOmeTiffUrl(
-          req.source.url,
-          req.role,
-          req.rgbDisplay,
-          req.channelNames,
-        );
-      }
-      const storyId = useDocumentStore.getState().activeStoryId;
-      if (storyId) {
-        await saveStoryDocument(
-          storyId,
-          useDocumentStore.getState().toDocumentData(),
-        );
-      }
-      setImportRevision((r) => r + 1);
+      const result = await openOmeImport(req);
+      // The story changed while it opened: nothing of it to save.
+      if (!result) return { ok: true };
+      if (!result.ok) return result;
+      await saveImportedStory();
       return { ok: true };
     } catch (e) {
       return {
@@ -1849,14 +1613,7 @@ const Content = () => {
         return { ok: false, error: duplicateImportError(duplicate) };
       }
       await onStartDicomWeb([[series, ""]]);
-      const storyId = useDocumentStore.getState().activeStoryId;
-      if (storyId) {
-        await saveStoryDocument(
-          storyId,
-          useDocumentStore.getState().toDocumentData(),
-        );
-      }
-      setImportRevision((r) => r + 1);
+      await saveImportedStory();
       return { ok: true };
     } catch (e) {
       return {
