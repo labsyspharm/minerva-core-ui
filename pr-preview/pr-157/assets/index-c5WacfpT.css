@@ -186,9 +186,10 @@ body {
  * Shared recipes. Tokens live in minervaTheme.global.css.
  *
  * Control modifiers: .control (28) / .controlRow (24) / .controlText / .controlActive
+ * A row of .controlRow buttons: .quietRow. A button with no box: .bare
  */
 
-._bar_68zcf_7 {
+._bar_1uwcw_5 {
   flex-shrink: 0;
   width: 100%;
   box-sizing: border-box;
@@ -201,7 +202,7 @@ body {
   border-bottom: 1px solid var(--minerva-blue);
 }
 
-._wordmark_68zcf_20 {
+._wordmark_1uwcw_21 {
   flex-shrink: 0;
   margin: 0;
   font-size: var(--minerva-wordmark-size);
@@ -213,18 +214,18 @@ body {
   white-space: nowrap;
 }
 
-._wordmarkDisplay_68zcf_32 {
+._wordmarkDisplay_1uwcw_33 {
   font-size: var(--minerva-wordmark-display);
 }
 
-._title_68zcf_36,
-._field_68zcf_37 {
+._title_1uwcw_37,
+._field_1uwcw_38 {
   font-size: var(--minerva-title-size);
   font-weight: 400;
   line-height: 1.2;
 }
 
-._field_68zcf_37 {
+._field_1uwcw_38 {
   box-sizing: border-box;
   margin: 0;
   padding: 0 0.55em 0 0.25em;
@@ -235,15 +236,15 @@ body {
   height: auto;
 }
 
-._field_68zcf_37::placeholder {
+._field_1uwcw_38::placeholder {
   color: var(--minerva-quiet);
 }
 
-._field_68zcf_37:focus {
+._field_1uwcw_38:focus {
   outline: none;
 }
 
-._input_68zcf_62 {
+._input_1uwcw_63 {
   box-sizing: border-box;
   margin: 0;
   border: 1px solid var(--minerva-edge);
@@ -254,28 +255,28 @@ body {
   outline: none;
 }
 
-._input_68zcf_62::placeholder {
+._input_1uwcw_63::placeholder {
   color: var(--minerva-quiet);
 }
 
-._input_68zcf_62:focus {
+._input_1uwcw_63:focus {
   outline: none;
   border-color: var(--minerva-ink);
 }
 
-._surface_68zcf_82 {
+._surface_1uwcw_83 {
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-paper);
   border-radius: var(--minerva-radius);
   color: var(--minerva-ink);
 }
 
-._selectLeft_68zcf_89 {
+._selectLeft_1uwcw_90 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-ink);
 }
 
-:is(._control_68zcf_4, ._controlRow_68zcf_4) {
+:is(._control_1uwcw_4, ._controlRow_1uwcw_4) {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -287,37 +288,38 @@ body {
   height: var(--minerva-control);
   border: none;
   background: transparent;
-  color: var(--minerva-ink);
+  /* A row may quiet its controls at rest (--control-ink). */
+  color: var(--control-ink, var(--minerva-ink));
   font-family: inherit;
   line-height: 0;
   cursor: pointer;
 }
 
-:is(._control_68zcf_4, ._controlRow_68zcf_4):hover:not(:disabled) {
+:is(._control_1uwcw_4, ._controlRow_1uwcw_4):hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-:is(._control_68zcf_4, ._controlRow_68zcf_4):disabled {
+:is(._control_1uwcw_4, ._controlRow_1uwcw_4):disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-:is(._control_68zcf_4, ._controlRow_68zcf_4):disabled:hover {
+:is(._control_1uwcw_4, ._controlRow_1uwcw_4):disabled:hover {
   background: transparent;
 }
 
-:is(._control_68zcf_4, ._controlRow_68zcf_4) svg {
+:is(._control_1uwcw_4, ._controlRow_1uwcw_4) svg {
   display: block;
   width: var(--minerva-icon-size);
   height: var(--minerva-icon-size);
 }
 
-._controlActive_68zcf_4 {
+._controlActive_1uwcw_4 {
   background: var(--minerva-wash);
   box-shadow: inset 0 -1px 0 var(--minerva-ink);
 }
 
-._controlText_68zcf_4 {
+._controlText_1uwcw_4 {
   width: auto;
   min-width: var(--minerva-control);
   padding: 0 var(--minerva-gap);
@@ -326,13 +328,44 @@ body {
   line-height: 1;
 }
 
-._controlRow_68zcf_4 {
+._controlRow_1uwcw_4 {
   width: 24px;
   height: 24px;
 }
 
-._menu_68zcf_150,
-._menuFixed_68zcf_151 {
+/*
+ * A row's buttons show at rest, quiet; in ink on the row under the pointer
+ * or keyboard, or with its menu (portaled out of it) open.
+ */
+._quietRow_1uwcw_5 {
+  --control-ink: var(--minerva-quiet);
+}
+
+._quietRow_1uwcw_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
+  --control-ink: var(--minerva-ink);
+}
+
+/* No box: quiet, in ink under the pointer or keyboard. */
+._bare_1uwcw_5 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+
+._bare_1uwcw_5:is(:hover, :focus-visible):not(:disabled) {
+  color: var(--minerva-ink);
+}
+
+._menu_1uwcw_183,
+._menuFixed_1uwcw_184 {
   position: absolute;
   z-index: var(--minerva-z-menu);
   top: calc(100% + 4px);
@@ -346,7 +379,7 @@ body {
   font-weight: 400;
 }
 
-._menuItem_68zcf_165 {
+._menuItem_1uwcw_198 {
   display: block;
   width: 100%;
   margin: 0;
@@ -361,22 +394,22 @@ body {
   cursor: pointer;
 }
 
-._menuItem_68zcf_165:hover:not(:disabled) {
+._menuItem_1uwcw_198:hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-._menuItem_68zcf_165:disabled {
+._menuItem_1uwcw_198:disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-._menuFixed_68zcf_151 {
+._menuFixed_1uwcw_184 {
   position: fixed;
   top: auto;
   left: auto;
 }
 
-._strip_68zcf_195 {
+._strip_1uwcw_228 {
   display: flex;
   align-items: stretch;
   min-width: 0;
@@ -384,14 +417,14 @@ body {
   background: var(--minerva-paper);
 }
 
-._tabList_68zcf_203 {
+._tabList_1uwcw_236 {
   display: flex;
   flex: 1;
   min-width: 0;
   align-items: stretch;
 }
 
-._tab_68zcf_203 {
+._tab_1uwcw_236 {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -408,62 +441,62 @@ body {
   text-overflow: ellipsis;
 }
 
-._tab_68zcf_203:hover,
-._tabActive_68zcf_228 {
+._tab_1uwcw_236:hover,
+._tabActive_1uwcw_261 {
   color: var(--minerva-ink);
 }
 
-._tabActive_68zcf_228 {
+._tabActive_1uwcw_261 {
   border-bottom-color: var(--minerva-ink);
 }
 
-._field_68zcf_37:focus-visible,
-._input_68zcf_62:focus-visible,
-._menuItem_68zcf_165:focus-visible,
-:is(._control_68zcf_4, ._controlRow_68zcf_4):focus-visible,
-._focusRing_68zcf_240:focus-visible {
+._field_1uwcw_38:focus-visible,
+._input_1uwcw_63:focus-visible,
+._menuItem_1uwcw_198:focus-visible,
+:is(._control_1uwcw_4, ._controlRow_1uwcw_4):focus-visible,
+._focusRing_1uwcw_273:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._tab_68zcf_203:focus-visible {
+._tab_1uwcw_236:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 
-@keyframes _minerva-spin_68zcf_1 {
+@keyframes _minerva-spin_1uwcw_1 {
   to {
     transform: rotate(360deg);
   }
 }
 
-._spinner_68zcf_256 {
+._spinner_1uwcw_289 {
   box-sizing: border-box;
   width: 36px;
   height: 36px;
   border: 3px solid var(--minerva-edge);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_68zcf_1 0.9s linear infinite;
+  animation: _minerva-spin_1uwcw_1 0.9s linear infinite;
 }
 
-._spinnerMd_68zcf_266 {
+._spinnerMd_1uwcw_299 {
   width: 24px;
   height: 24px;
 }
 
-._spinnerSm_68zcf_272 {
+._spinnerSm_1uwcw_305 {
   width: 14px;
   height: 14px;
   border-width: 2px;
 }
 
-._busyOverlay_68zcf_279 {
+._busyOverlay_1uwcw_312 {
   position: relative;
   overflow: hidden;
 }
 
-._busyOverlay_68zcf_279::before {
+._busyOverlay_1uwcw_312::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -472,7 +505,7 @@ body {
   z-index: 1;
 }
 
-._busyOverlay_68zcf_279::after {
+._busyOverlay_1uwcw_312::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -484,37 +517,35 @@ body {
   border: 1.5px solid color-mix(in srgb, var(--minerva-ink) 22%, transparent);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_68zcf_1 0.9s linear infinite;
+  animation: _minerva-spin_1uwcw_1 0.9s linear infinite;
   pointer-events: none;
   z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ._spinner_68zcf_256,
-  ._spinnerMd_68zcf_266,
-  ._spinnerSm_68zcf_272 {
+  ._spinner_1uwcw_289,
+  ._spinnerMd_1uwcw_299,
+  ._spinnerSm_1uwcw_305 {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
 
-  ._busyOverlay_68zcf_279::after {
+  ._busyOverlay_1uwcw_312::after {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
 }
-._wrap_16rb9_1 {
-  --range-input-width: 3.25rem;
+/* On one line: quiet limits (until hovered or focused) either side of a plot
+   no taller than a chip (22px), its handles and axis break on its baseline. */
+._wrap_h9ja8_3 {
   display: grid;
-  grid-template-columns:
-    var(--range-input-width)
-    minmax(0, 1fr)
-    var(--range-input-width);
+  grid-template-columns: 3.5em minmax(0, 1fr) 3.5em;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   width: 100%;
 }
 
-._histogramHost_16rb9_13 {
+._histogramHost_h9ja8_11 {
   width: 100%;
   min-width: 0;
   padding-right: 8px;
@@ -523,49 +554,48 @@ body {
   --handle-max: url("./histogram-handle-max-CwFVdUGP.svg");
 }
 
-._histogramPlot_16rb9_22 {
+._histogramPlot_h9ja8_20 {
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: 28px;
-  padding-top: 5px;
+  height: 22px;
+  padding-top: 2px;
 }
 
-._histogramPlotTrimmed_16rb9_30 {
+._histogramPlotTrimmed_h9ja8_28 {
   width: calc(100% - 32px);
   margin-left: 32px;
 }
 
-._histogramLoading_16rb9_35 {
+._histogramLoading_h9ja8_33 {
   display: none;
   position: absolute;
   inset: 0;
   align-items: center;
   justify-content: center;
   background: transparent;
-  border-radius: 0;
   z-index: 3;
   pointer-events: none;
 }
 
-._histogramLoadingVisible_16rb9_47 {
+._histogramLoadingVisible_h9ja8_44 {
   display: flex;
 }
 
 /* No handles until the histogram they sit on has loaded. */
-._histogramLoadingVisible_16rb9_47 ~ ._sliderRow_16rb9_52 {
+._histogramLoadingVisible_h9ja8_44 ~ ._sliderRow_h9ja8_49 {
   visibility: hidden;
 }
 
-._histogramSvg_16rb9_56 {
+._histogramSvg_h9ja8_53 {
   background: transparent;
   width: 100%;
-  height: 18px;
+  height: 15px;
   display: block;
   overflow: visible;
 }
 
-._axisBreak_16rb9_64 {
+._axisBreak_h9ja8_61 {
   position: absolute;
   left: -32px;
   bottom: 0.5px;
@@ -579,34 +609,34 @@ body {
   appearance: none;
   line-height: 0;
   background: transparent;
-  color: #fff;
+  color: var(--minerva-ink);
   cursor: pointer;
 }
 
-._axisBreak_16rb9_64 svg {
+._axisBreak_h9ja8_61 svg {
   display: block;
   width: 100%;
   height: 100%;
   cursor: pointer;
 }
 
-._histogramFill_16rb9_89 {
+._histogramFill_h9ja8_86 {
   fill: var(--histogram-color, none);
   stroke: none;
 }
 
-._histogramLine_16rb9_94 {
+._histogramLine_h9ja8_91 {
   fill: none;
   stroke: var(--minerva-ink);
   stroke-width: 0.7;
   stroke-linejoin: round;
 }
 
-._histogramOutOfRange_16rb9_101 {
+._histogramOutOfRange_h9ja8_98 {
   opacity: 0.25;
 }
 
-._sliderRow_16rb9_52 {
+._sliderRow_h9ja8_49 {
   position: absolute;
   right: 0;
   bottom: 5px;
@@ -619,7 +649,7 @@ body {
   z-index: 7;
 }
 
-._rangeInput_16rb9_118 {
+._rangeInput_h9ja8_115 {
   position: absolute;
   left: calc(var(--handle-width) / -2);
   top: 0;
@@ -633,7 +663,7 @@ body {
   pointer-events: none;
 }
 
-._rangeInput_16rb9_118::-webkit-slider-thumb {
+._rangeInput_h9ja8_115::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: var(--handle-width);
@@ -644,21 +674,21 @@ body {
   pointer-events: auto;
 }
 
-._rangeInputMin_16rb9_143::-webkit-slider-thumb {
+._rangeInputMin_h9ja8_140::-webkit-slider-thumb {
   margin-left: calc(var(--handle-width) / -2);
   background-color: var(--minerva-ink);
   -webkit-mask: var(--handle-min) center / 100% 100% no-repeat;
   mask: var(--handle-min) center / 100% 100% no-repeat;
 }
 
-._rangeInputMax_16rb9_150::-webkit-slider-thumb {
+._rangeInputMax_h9ja8_147::-webkit-slider-thumb {
   margin-left: calc(var(--handle-width) / 2);
   background-color: var(--minerva-ink);
   -webkit-mask: var(--handle-max) center / 100% 100% no-repeat;
   mask: var(--handle-max) center / 100% 100% no-repeat;
 }
 
-._rangeInput_16rb9_118::-moz-range-thumb {
+._rangeInput_h9ja8_115::-moz-range-thumb {
   width: var(--handle-width);
   height: var(--handle-width);
   border: none;
@@ -667,194 +697,66 @@ body {
   pointer-events: auto;
 }
 
-._rangeInputMin_16rb9_143::-moz-range-thumb {
+._rangeInputMin_h9ja8_140::-moz-range-thumb {
   margin-left: calc(var(--handle-width) / -2);
   background-color: var(--minerva-ink);
   mask: var(--handle-min) center / 100% 100% no-repeat;
 }
 
-._rangeInputMax_16rb9_150::-moz-range-thumb {
+._rangeInputMax_h9ja8_147::-moz-range-thumb {
   margin-left: calc(var(--handle-width) / 2);
   background-color: var(--minerva-ink);
   mask: var(--handle-max) center / 100% 100% no-repeat;
 }
 
-._rangeInput_16rb9_118::-webkit-slider-runnable-track {
+._rangeInput_h9ja8_115::-webkit-slider-runnable-track {
   height: var(--handle-width);
   background: transparent;
 }
 
-._rangeInput_16rb9_118::-moz-range-track {
+._rangeInput_h9ja8_115::-moz-range-track {
   height: var(--handle-width);
   background: transparent;
 }
 
-._limitInput_16rb9_188 {
+/* On minervaTheme.input. */
+._limitInput_h9ja8_186 {
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
-  padding: 2px 3px;
-  font-size: 13px;
+  padding: 1px 2px;
+  border-color: transparent;
+  color: var(--minerva-quiet);
+  font-size: 12px;
   line-height: 1.2;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-/* look "inline" (Images tab): limits read as quiet numbers until hovered or
- * focused; the plot is taller. */
-._wrapInline_16rb9_201 {
-  --range-input-width: 3.5em;
-  gap: 4px;
-}
-
-._wrapInline_16rb9_201 ._limitInput_16rb9_188 {
-  padding: 1px 2px;
-  border-color: transparent;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-}
-
-._wrapInline_16rb9_201 ._limitInput_16rb9_188:hover,
-._wrapInline_16rb9_201 ._limitInput_16rb9_188:focus {
+._limitInput_h9ja8_186:hover,
+._limitInput_h9ja8_186:focus {
   border-color: var(--minerva-edge);
   color: var(--minerva-ink);
 }
-
-._wrapInline_16rb9_201 ._histogramPlot_16rb9_22 {
-  height: 34px;
+/* The eye, hidden or dim: quiet, even on its row under the pointer. */
+._quiet_mc5no_2 {
+  --control-ink: var(--minerva-quiet);
 }
 
-._wrapInline_16rb9_201 ._histogramSvg_16rb9_56 {
-  height: 24px;
-}
-
-/* look "compact": the plot fits a chip's height (22px), handles and the
-   axis break kept on its baseline. */
-._wrapCompact_16rb9_230 ._histogramPlot_16rb9_22 {
-  height: 22px;
-  padding-top: 2px;
-}
-
-._wrapCompact_16rb9_230 ._histogramSvg_16rb9_56 {
-  height: 15px;
-}
-/* Channel row — story look. */
-
-._channelRowMain_1rnhu_3 {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-._channelRowTitle_1rnhu_10 {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
-  flex: 0 0 10ch;
-  width: 10ch;
-  min-width: 0;
-}
-
-._channelRowMid_1rnhu_20 {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-._channelRowMainMask_1rnhu_28 {
-  align-items: flex-start;
-}
-
-._channelRowMainMask_1rnhu_28 ._channelRowMid_1rnhu_20 {
-  flex: 0 0 auto;
-  margin-left: auto;
-}
-
-._channelNameSlot_1rnhu_37 {
-  flex: 0 0 10ch;
-  min-width: 0;
-  overflow: hidden;
-}
-
-._channelNameSlot_1rnhu_37 > * {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._channelRowTrailing_1rnhu_52 {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  /* one row button's width; keeps swatches aligned when a row has none */
-  flex: 0 0 25px;
-  width: 25px;
-  min-width: 25px;
-}
-
-._channelRowMainMask_1rnhu_28 ._channelRowTrailing_1rnhu_52 {
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 0;
-}
-
-._maskModeControls_1rnhu_68 {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-  width: 100%;
-}
-
-._maskModeGroup_1rnhu_77 {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
-  flex: 0 0 auto;
-  min-width: 0;
-}
-
-._maskModeGroupLabel_1rnhu_86 {
-  font-size: 10px;
-  line-height: 1;
+/* Beside the eye (an image's "70%"). */
+._note_mc5no_7 {
+  align-self: center;
+  margin-right: 2px;
   color: var(--minerva-quiet);
-  user-select: none;
-  text-align: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 
-._maskControlsPanel_1rnhu_94 {
-  min-width: 0;
-  padding-left: 26px;
-}
-
-._maskVizToggle_1rnhu_99 {
-  display: inline-flex;
-  flex: 0 0 auto;
-  margin: 0;
-  padding: 0;
-  min-inline-size: 0;
-  border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  background: var(--minerva-wash);
-  gap: 2px;
-}
-
-._cursorHintHost_1rnhu_111 {
+._cursorHintHost_mc5no_15 {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-._cursorHint_1rnhu_111 {
+._cursorHint_mc5no_15 {
   position: fixed;
   left: 0;
   top: 0;
@@ -875,184 +777,7 @@ body {
   line-height: 1.2;
   white-space: nowrap;
 }
-
-._channelVisibilityButton_1rnhu_138 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  flex-shrink: 0;
-  background: none;
-  border: none;
-  border-radius: 0;
-  color: var(--minerva-ink);
-  cursor: pointer;
-}
-
-._channelVisibilityButton_1rnhu_138:hover {
-  background: var(--minerva-wash);
-}
-
-._channelVisibilityButton_1rnhu_138:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: var(--minerva-focus-offset);
-}
-
-._channelVisibilityButtonHidden_1rnhu_162 {
-  color: var(--minerva-quiet);
-}
-
-/* Flat, square swatch (no button bevel). */
-._maskVizOption_1rnhu_167 {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-}
-
-._maskVizOption_1rnhu_167:hover {
-  color: var(--minerva-ink);
-  background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
-}
-
-._maskVizOption_1rnhu_167:focus-visible {
-  outline: var(--minerva-focus-width) solid var(--minerva-ink);
-  outline-offset: -2px;
-}
-
-._maskVizOptionActive_1rnhu_192 {
-  background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
-  color: var(--minerva-ink);
-}
-
-._maskVizIconOutline_1rnhu_197,
-._maskVizIconFull_1rnhu_198,
-._maskVizSwatchWhite_1rnhu_199,
-._maskVizSwatchRandom_1rnhu_200 {
-  display: block;
-  width: 9px;
-  height: 9px;
-  border-radius: 0;
-  box-sizing: border-box;
-}
-
-._maskVizIconOutline_1rnhu_197 {
-  border: 1.5px solid currentColor;
-  background: transparent;
-}
-
-._maskVizIconFull_1rnhu_198 {
-  background: currentColor;
-}
-
-._maskVizSwatchWhite_1rnhu_199 {
-  border: 1px solid var(--minerva-quiet);
-  background: var(--minerva-ink);
-}
-
-._maskVizSwatchRandom_1rnhu_200 {
-  background: conic-gradient(
-    from 45deg,
-    #ff6b6b,
-    #ffd93d,
-    #6bcb77,
-    #4d96ff,
-    #ff6b6b
-  );
-}
-
-._channelRow_1rnhu_3 {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  padding: 4px 0 2px;
-  min-height: 0;
-}
-
-/* look "inline" (Images tab): a narrow name slot. */
-._lookInline_1rnhu_243 ._channelRowTitle_1rnhu_10,
-._lookInline_1rnhu_243 ._channelNameSlot_1rnhu_37 {
-  flex: 0 0 8ch;
-  width: 8ch;
-}
-
-._lookInline_1rnhu_243 ._channelRowTrailing_1rnhu_52 {
-  flex: none;
-  width: auto;
-  min-width: 0;
-  gap: 2px;
-}
-
-._lookInline_1rnhu_243 ._channelRowTrailing_1rnhu_52:empty {
-  display: none;
-}
-
-._lookInline_1rnhu_243 {
-  padding-block: 0;
-}
-
-._lookInline_1rnhu_243 ._channelRowMain_1rnhu_3 {
-  gap: 8px;
-}
-
-/*
- * look "compact" (a group's channel lines): the row and its main line take
- * the caller's grid columns (subgrid), whose first is as wide as its widest
- * label; each label (a chip) keeps its own width and every row's plot,
- * swatch and actions line up. The row keeps its box (its busy overlay).
- */
-._lookCompact_1rnhu_274,
-._lookCompact_1rnhu_274 ._channelRowMain_1rnhu_3 {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-}
-
-._lookCompact_1rnhu_274 ._channelRowTitle_1rnhu_10 {
-  grid-column: 1;
-  flex: none;
-  width: auto;
-  max-width: 160px;
-}
-
-._lookCompact_1rnhu_274 ._channelNameSlot_1rnhu_37 {
-  flex: none;
-  width: auto;
-  max-width: 100%;
-}
-
-._lookCompact_1rnhu_274 ._labelSlot_1rnhu_295 ._channelNameSlot_1rnhu_37 > * {
-  width: fit-content;
-  max-width: 100%;
-}
-
-._lookCompact_1rnhu_274 ._channelRowMid_1rnhu_20 {
-  grid-column: 2;
-}
-
-/* The caller's last column sizes the end controls; they line up by it. */
-._lookCompact_1rnhu_274 ._channelRowTrailing_1rnhu_52 {
-  flex: none;
-  width: auto;
-  min-width: 0;
-}
-
-._lookCompact_1rnhu_274 ._maskControlsPanel_1rnhu_94 {
-  grid-column: 1 / -1;
-}
-._stack_19jmf_1 {
+._stack_1q8j0_1 {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1063,7 +788,7 @@ body {
 }
 
 /* The add strip in the Images section while there are no images. */
-._addDock_19jmf_12 {
+._addDock_1q8j0_12 {
   padding: 8px var(--minerva-inset);
 }
 
@@ -1072,14 +797,14 @@ body {
  * their content needs, up to half of it, and scroll past that. A folded one
  * (`splitFixed`) keeps only its header and the other may take all the room.
  */
-._splitArea_19jmf_21 {
+._splitArea_1q8j0_21 {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   min-height: 0;
 }
 
-._splitTop_19jmf_28 {
+._splitTop_1q8j0_28 {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1089,25 +814,25 @@ body {
 }
 
 /* Chained to .splitTop to beat the panel body's own `flex: 1`. */
-._splitTop_19jmf_28._splitGrow_19jmf_38,
-._splitTop_19jmf_28 ~ ._splitGrow_19jmf_38 {
+._splitTop_1q8j0_28._splitGrow_1q8j0_38,
+._splitTop_1q8j0_28 ~ ._splitGrow_1q8j0_38 {
   flex: 0 1 auto;
   box-sizing: border-box;
   min-height: 0;
   max-height: 50%;
 }
 
-._splitTop_19jmf_28._splitFixed_19jmf_46 ~ ._splitGrow_19jmf_38,
-._splitTop_19jmf_28._splitGrow_19jmf_38:has(~ ._splitFixed_19jmf_46) {
+._splitTop_1q8j0_28._splitFixed_1q8j0_46 ~ ._splitGrow_1q8j0_38,
+._splitTop_1q8j0_28._splitGrow_1q8j0_38:has(~ ._splitFixed_1q8j0_46) {
   max-height: none;
 }
 
-._splitTop_19jmf_28._splitFixed_19jmf_46,
-._splitTop_19jmf_28 ~ ._splitFixed_19jmf_46 {
+._splitTop_1q8j0_28._splitFixed_1q8j0_46,
+._splitTop_1q8j0_28 ~ ._splitFixed_1q8j0_46 {
   flex: none;
 }
 
-._addStrip_19jmf_56 {
+._addStrip_1q8j0_56 {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1118,7 +843,7 @@ body {
 }
 
 /* Same strip, horizontal. */
-._addStripRow_19jmf_67 {
+._addStripRow_1q8j0_67 {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1132,7 +857,7 @@ body {
   min-width: 0;
 }
 
-._addStripRow_19jmf_67 ._dropZone_19jmf_81 {
+._addStripRow_1q8j0_67 ._dropZone_1q8j0_81 {
   width: auto;
   min-width: 0;
   min-height: 32px;
@@ -1142,24 +867,24 @@ body {
   box-sizing: border-box;
 }
 
-._addStripRow_19jmf_67 ._dropZoneTitle_19jmf_91 {
+._addStripRow_1q8j0_67 ._dropZoneTitle_1q8j0_91 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-._addStripRow_19jmf_67 ._orDivider_19jmf_97 {
+._addStripRow_1q8j0_67 ._orDivider_1q8j0_97 {
   flex: 0 0 auto;
   gap: 0;
   align-self: center;
 }
 
-._addStripRow_19jmf_67 ._orDivider_19jmf_97::before,
-._addStripRow_19jmf_67 ._orDivider_19jmf_97::after {
+._addStripRow_1q8j0_67 ._orDivider_1q8j0_97::before,
+._addStripRow_1q8j0_67 ._orDivider_1q8j0_97::after {
   display: none;
 }
 
-._addStripRow_19jmf_67 ._urlRow_19jmf_108 {
+._addStripRow_1q8j0_67 ._urlRow_1q8j0_108 {
   flex-direction: column;
   flex-wrap: nowrap;
   width: auto;
@@ -1168,13 +893,13 @@ body {
   align-items: stretch;
 }
 
-._addStripRow_19jmf_67 ._urlField_19jmf_117 {
+._addStripRow_1q8j0_67 ._urlField_1q8j0_117 {
   min-height: 32px;
   flex: 1 1 auto;
   gap: 0;
 }
 
-._addStripRow_19jmf_67 ._urlInput_19jmf_123 {
+._addStripRow_1q8j0_67 ._urlInput_1q8j0_123 {
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -1182,18 +907,18 @@ body {
   box-sizing: border-box;
 }
 
-._addStripRow_19jmf_67 ._urlField_19jmf_117:has(._urlAdd_19jmf_131) ._urlInput_19jmf_123 {
+._addStripRow_1q8j0_67 ._urlField_1q8j0_117:has(._urlAdd_1q8j0_131) ._urlInput_1q8j0_123 {
   padding-right: 3.25rem;
 }
 
-._addStripRow_19jmf_67 ._urlAdd_19jmf_131 {
+._addStripRow_1q8j0_67 ._urlAdd_1q8j0_131 {
   position: absolute;
   right: 4px;
   top: 50%;
   transform: translateY(-50%);
 }
 
-._dropZone_19jmf_81 {
+._dropZone_1q8j0_81 {
   appearance: none;
   width: 100%;
   box-sizing: border-box;
@@ -1211,12 +936,12 @@ body {
   justify-content: center;
 }
 
-._dropZone_19jmf_81:hover {
+._dropZone_1q8j0_81:hover {
   border-width: 2px;
   border-color: var(--minerva-ink);
 }
 
-._windowDrop_19jmf_165 {
+._windowDrop_1q8j0_165 {
   position: fixed;
   inset: 0;
   z-index: 10000;
@@ -1232,12 +957,12 @@ body {
   background: color-mix(in srgb, var(--minerva-paper, #000) 72%, transparent);
 }
 
-._dropZoneTitle_19jmf_91 {
+._dropZoneTitle_1q8j0_91 {
   font-size: var(--minerva-size);
   color: var(--minerva-ink);
 }
 
-._orDivider_19jmf_97 {
+._orDivider_1q8j0_97 {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1245,19 +970,19 @@ body {
   font-size: var(--minerva-size-note);
 }
 
-._orDivider_19jmf_97::before,
-._orDivider_19jmf_97::after {
+._orDivider_1q8j0_97::before,
+._orDivider_1q8j0_97::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--minerva-edge);
 }
 
-._orDivider_19jmf_97 span {
+._orDivider_1q8j0_97 span {
   flex-shrink: 0;
 }
 
-._urlRow_19jmf_108 {
+._urlRow_1q8j0_108 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1266,7 +991,7 @@ body {
   min-width: 0;
 }
 
-._urlField_19jmf_117 {
+._urlField_1q8j0_117 {
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -1275,11 +1000,11 @@ body {
   gap: 8px;
 }
 
-._urlRow_19jmf_108 ._importError_19jmf_224 {
+._urlRow_1q8j0_108 ._importError_1q8j0_224 {
   flex: 1 1 100%;
 }
 
-._urlInput_19jmf_123 {
+._urlInput_1q8j0_123 {
   flex: 1;
   min-width: 120px;
   min-height: 2.75rem;
@@ -1288,21 +1013,21 @@ body {
   font-size: var(--minerva-size);
 }
 
-._fieldLabel_19jmf_237 {
+._fieldLabel_1q8j0_237 {
   font-size: var(--minerva-size-note);
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--minerva-quiet);
 }
 
-._importError_19jmf_224 {
+._importError_1q8j0_224 {
   font-size: var(--minerva-size-note);
   line-height: 1.4;
   color: var(--minerva-ink);
   font-style: italic;
 }
 
-._typeOverlay_19jmf_251 {
+._typeOverlay_1q8j0_251 {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -1314,13 +1039,13 @@ body {
   pointer-events: all;
 }
 
-._typeOverlayBackdrop_19jmf_263 {
+._typeOverlayBackdrop_1q8j0_263 {
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--minerva-paper, #111) 88%, transparent);
 }
 
-._typeOverlayCard_19jmf_269 {
+._typeOverlayCard_1q8j0_269 {
   position: relative;
   z-index: 1;
   margin: 0;
@@ -1334,7 +1059,7 @@ body {
   overflow: auto;
 }
 
-._typeOverlayFields_19jmf_283 {
+._typeOverlayFields_1q8j0_283 {
   margin: 0;
   padding: 0;
   border: 0;
@@ -1344,7 +1069,7 @@ body {
   gap: 10px;
 }
 
-._typeOverlayFile_19jmf_293 {
+._typeOverlayFile_1q8j0_293 {
   min-width: 0;
   font-size: var(--minerva-size-note);
   color: var(--minerva-quiet);
@@ -1353,7 +1078,7 @@ body {
   white-space: nowrap;
 }
 
-._typeRow_19jmf_302 {
+._typeRow_1q8j0_302 {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -1361,30 +1086,30 @@ body {
   min-width: 0;
 }
 
-._typeChipActive_19jmf_310 {
+._typeChipActive_1q8j0_310 {
   background: var(--minerva-wash);
 }
 
-._typeChipSuggested_19jmf_314 {
+._typeChipSuggested_1q8j0_314 {
   box-shadow: inset 0 -2px 0 var(--minerva-blue);
   color: var(--minerva-ink);
 }
 
-._typeChipMuted_19jmf_319 {
+._typeChipMuted_1q8j0_319 {
   color: var(--minerva-ink);
   background: color-mix(in srgb, var(--minerva-ink) 5%, transparent);
 }
 
-._typeChipActive_19jmf_310._typeChipMuted_19jmf_319 {
+._typeChipActive_1q8j0_310._typeChipMuted_1q8j0_319 {
   background: var(--minerva-wash);
 }
 
-._typeChipMuted_19jmf_319:hover,
-._typeChipMuted_19jmf_319:focus-visible {
+._typeChipMuted_1q8j0_319:hover,
+._typeChipMuted_1q8j0_319:focus-visible {
   background: var(--minerva-wash);
 }
 
-._typeFooter_19jmf_333 {
+._typeFooter_1q8j0_333 {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1393,14 +1118,14 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._typeImport_19jmf_342 {
+._typeImport_1q8j0_342 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   color: var(--minerva-blue);
 }
 
-._typeSection_19jmf_349 {
+._typeSection_1q8j0_349 {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1408,12 +1133,11 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._imageCard_19jmf_357 {
+._imageCard_1q8j0_357 {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-radius: 0;
   background: transparent;
   border: 1px solid var(--minerva-edge);
   overflow: hidden;
@@ -1422,7 +1146,7 @@ body {
 
 /* A file to allow or locate: the whole row, its name then its actions
    (filling the row's padding too). */
-._fileAccessRow_19jmf_371 {
+._fileAccessRow_1q8j0_370 {
   display: flex;
   grid-column: 1 / -1;
   align-items: center;
@@ -1438,7 +1162,7 @@ body {
   border: 1px solid var(--minerva-danger-border);
 }
 
-._fileAccessName_19jmf_387 {
+._fileAccessName_1q8j0_386 {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -1448,15 +1172,15 @@ body {
   white-space: nowrap;
 }
 
-._fileAccessAction_19jmf_397 {
+._fileAccessAction_1q8j0_396 {
   color: var(--minerva-danger);
 }
 
-._fileAccessAction_19jmf_397:hover:not(:disabled) {
+._fileAccessAction_1q8j0_396:hover:not(:disabled) {
   background: var(--minerva-danger-wash);
 }
 
-._pointBackdrop_19jmf_405 {
+._pointBackdrop_1q8j0_404 {
   position: fixed;
   inset: 0;
   z-index: 9998;
@@ -1467,7 +1191,7 @@ body {
   cursor: default;
 }
 
-._pointPopup_19jmf_416 {
+._pointPopup_1q8j0_415 {
   position: fixed;
   z-index: 9999;
   width: 320px;
@@ -1475,7 +1199,7 @@ body {
   background: var(--minerva-paper);
 }
 
-._imageCardHeader_19jmf_424 {
+._imageCardHeader_1q8j0_423 {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -1483,7 +1207,7 @@ body {
   padding: 10px 12px;
 }
 
-._imageCardText_19jmf_432 {
+._imageCardText_1q8j0_431 {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1491,7 +1215,7 @@ body {
   flex: 1;
 }
 
-._imageCardTitle_19jmf_440 {
+._imageCardTitle_1q8j0_439 {
   font-size: inherit;
   font-weight: 400;
   line-height: 1.3;
@@ -1499,13 +1223,13 @@ body {
   color: var(--minerva-ink);
 }
 
-._imageCardMeta_19jmf_448 {
+._imageCardMeta_1q8j0_447 {
   font-size: var(--minerva-size-note);
   line-height: 1.45;
   color: var(--minerva-quiet);
 }
 
-._imageCardActions_19jmf_454 {
+._imageCardActions_1q8j0_453 {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
@@ -1514,7 +1238,7 @@ body {
   gap: 2px;
 }
 
-._imageCardTextCompact_19jmf_463 {
+._imageCardTextCompact_1q8j0_462 {
   grid-row: 1;
   grid-column: 2;
   display: flex;
@@ -1524,66 +1248,54 @@ body {
   white-space: nowrap;
 }
 
-/* An image's name (ScrollName: "…" at rest, its pencil and slide on hover). */
-._imageCardTitleCompact_19jmf_474 {
+/* An image's name (TruncatedName: "…" at rest, whole with its pencil on hover). */
+._imageCardTitleCompact_1q8j0_473 {
   height: 100%;
   color: var(--minerva-ink);
 }
 
 /* Images as lines, not cards. */
-._stackLines_19jmf_480 {
+._stackLines_1q8j0_479 {
   gap: 0;
   padding: 0;
 }
 
 /*
- * One grid line per image, like a group line: spacer, name, two cells for
- * `renderImageHeaderExtra`, then Arrange / Replace / Delete, which show on
- * hover or focus but keep their room (nothing shifts, and nothing lands
- * under the pointer). The body goes underneath.
+ * One grid line per image, like a group line: spacer, name, a cell for
+ * `renderImageHeaderExtra`'s search, Arrange / Replace / Delete, then its
+ * eye last (column 5). The body goes underneath.
  */
-._imageCardRow_19jmf_491 {
+._imageCardRow_1q8j0_489 {
   display: grid;
   /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
   grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto auto;
   column-gap: 6px;
   align-items: start;
-  padding: 2px 6px 2px 0;
+  /* Its end as a group line's (.acts), so trashes and eyes line up. */
+  padding: 2px 2px 2px 0;
   border: 0;
   border-top: 1px solid var(--minerva-edge);
   overflow: visible;
 }
 
-._imageCardRow_19jmf_491 > ._imageCardHeader_19jmf_424 {
+._imageCardRow_1q8j0_489 > ._imageCardHeader_1q8j0_423 {
   display: contents;
 }
 
-._imageCardRow_19jmf_491 ._imageCardActions_19jmf_454 {
+._imageCardRow_1q8j0_489 ._imageCardActions_1q8j0_453 {
   grid-row: 1;
-  grid-column: 5;
+  grid-column: 4;
   height: 22px;
 }
 
-._imageCardRow_19jmf_491:not(:hover, :focus-within)
-  ._imageCardActions_19jmf_454:not(:has([aria-pressed="true"])) {
-  opacity: 0;
-  pointer-events: none;
-}
-
-._imageCardRename_19jmf_519 {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 22px;
-  margin-left: -7px;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
+/*
+ * Its line's buttons (minervaTheme.quietRow on the header) also ink anywhere
+ * on the line or its chips, but not over the channel lines under them (the
+ * body's rest), which have their own, as a group's.
+ */
+._imageCardRow_1q8j0_489:hover:not(:has(> ._imageCardHeader_1q8j0_423 + * ~ :hover))
+> ._imageCardHeader_1q8j0_423 {
+  --control-ink: var(--minerva-ink);
 }
 /* Shared authoring-panel layout. Type and color come from the story look. */
 
@@ -1860,64 +1572,274 @@ body {
 ._name_1qjry_213:disabled {
   cursor: default;
 }
-/* The row being dragged (DragDrop.tsx): above the rows it passes. */
-._dragging_cd5lz_2 {
+/*
+ * A channel's one-line editor. The row and its main line take the caller's
+ * grid columns (subgrid), whose first is as wide as its widest label; each
+ * label (a chip) keeps its own width and every row's plot, swatch and
+ * actions line up. The row keeps its box (its busy overlay).
+ */
+._channelRow_maphm_7,
+._channelRowMain_maphm_8 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+._channelRow_maphm_7 {
+  gap: 4px;
+  min-height: 0;
+}
+
+._channelRowMain_maphm_8 {
+  gap: 8px;
+  min-width: 0;
+}
+
+._channelRowTitle_maphm_25 {
+  display: flex;
+  grid-column: 1;
+  align-items: center;
+  min-width: 0;
+  max-width: 160px;
+}
+
+/* The label (a chip) cuts its own name off. */
+._channelRowTitle_maphm_25 > * {
+  display: block;
+  flex: none;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+._channelRowMid_maphm_43 {
+  display: flex;
+  grid-column: 2;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+._channelRowMainMask_maphm_51 ._channelRowMid_maphm_43 {
+  margin-left: auto;
+}
+
+/* The caller's last column sizes the end controls; they line up by it. */
+._channelRowTrailing_maphm_56 {
+  grid-column: -2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+._channelRowTrailing_maphm_56:empty {
+  display: none;
+}
+
+._maskModeControls_maphm_69 {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+._maskModeGroup_maphm_78 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+._maskModeGroupLabel_maphm_87 {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--minerva-quiet);
+  user-select: none;
+  text-align: center;
+}
+
+._maskControlsPanel_maphm_95 {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-left: 26px;
+}
+
+._maskVizToggle_maphm_101 {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--minerva-edge);
+  background: var(--minerva-wash);
+  gap: 2px;
+}
+
+/* Flat, square swatch (no button bevel). */
+._maskVizOption_maphm_113 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  border: none;
+  cursor: pointer;
+}
+
+._maskVizOption_maphm_113:hover {
+  color: var(--minerva-ink);
+  background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
+}
+
+/* Its ring (minervaTheme.focusRing) inside its toggle's border. */
+._maskVizOption_maphm_113:focus-visible {
+  outline-offset: -2px;
+}
+
+._maskVizOptionActive_maphm_137 {
+  background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
+  color: var(--minerva-ink);
+}
+
+._maskVizIconOutline_maphm_142,
+._maskVizIconFull_maphm_143,
+._maskVizSwatchWhite_maphm_144,
+._maskVizSwatchRandom_maphm_145 {
+  display: block;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+}
+
+._maskVizIconOutline_maphm_142 {
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+
+._maskVizIconFull_maphm_143 {
+  background: currentColor;
+}
+
+._maskVizSwatchWhite_maphm_144 {
+  border: 1px solid var(--minerva-quiet);
+  background: var(--minerva-ink);
+}
+
+._maskVizSwatchRandom_maphm_145 {
+  background: conic-gradient(
+    from 45deg,
+    #ff6b6b,
+    #ffd93d,
+    #6bcb77,
+    #4d96ff,
+    #ff6b6b
+  );
+}
+/* A row's "⋮⋮" grip (on minervaTheme.bare). */
+._handle_d3k8g_2 {
+  width: 14px;
+  align-self: center;
+  cursor: grab;
+  user-select: none;
+  font-size: 10px;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}
+
+._handle_d3k8g_2:active {
+  cursor: grabbing;
+}
+
+/* The row being dragged: above the rows it passes. */
+._dragging_d3k8g_17 {
   position: relative;
   z-index: 1;
   opacity: 0.5;
   cursor: grabbing;
 }
 /*
- * A name that ends in "…" at rest. On hover or focus of its host, a pencil
- * (`.trailing`) shows at the host's right edge and the name slides over (by
- * --shift, set by `revealName`) to show its end, then back. `.host` lays
- * nothing out (a chip's grid keeps its own); `.box` is ScrollName's row.
+ * A name cut off with "…" at rest. On hover or keyboard focus of its host,
+ * the whole of it (`.peek`) shows over its line, ending where the name ends,
+ * with the rename pencil after it; a rename box (`.rename`) takes the same
+ * box, growing with its text. A user sets --peek-left (how far left of the
+ * host the box starts, so its text lines up; -7px by default), --peek-pad,
+ * and --peek-edge, --peek-fill and --peek-ink (its border, background and
+ * text).
  */
-._host_15iwo_4 {
-  min-width: 0;
-}
-
-._box_15iwo_5 {
+._host_1clqs_10 {
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
-._clip_15iwo_16 {
-  flex: 0 1 auto;
+._text_1clqs_16 {
+  display: block;
   min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-._text_15iwo_23 {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  vertical-align: top;
-  transition: transform 200ms ease-out;
+/* Fixed on its host (anchor positioning): its box is the side panel's, so
+   the panel's edge and its scrolls don't cut it off. */
+._box_1clqs_26 {
+  position: fixed;
+  top: anchor(top);
+  left: calc(anchor(left) + var(--peek-left, -7px));
+  z-index: 3;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: calc(anchor-size(width) - var(--peek-left, -7px));
+  height: anchor-size(height);
+  margin: 0;
+  padding: 0 var(--peek-pad, 6px);
+  border: 1px solid var(--peek-edge, var(--minerva-ink));
+  background: var(--peek-fill, var(--minerva-paper));
+  color: var(--peek-ink, var(--minerva-ink));
+  white-space: nowrap;
 }
 
-._host_15iwo_4:is(:hover, :focus-within) ._text_15iwo_23 {
-  max-width: none;
-  overflow: visible;
-  transform: translateX(calc(-1 * var(--shift, 0px)));
-  transition: transform var(--slide, 300ms) linear 250ms;
-}
-
-._trailing_15iwo_3 {
+._peek_1clqs_3 {
   display: none;
+  align-items: center;
+  gap: 2px;
 }
 
-._host_15iwo_4:is(:hover, :focus-within) ._trailing_15iwo_3 {
+/* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */
+._host_1clqs_10:is(:hover, :has(:focus-visible)) > ._peek_1clqs_3 {
   display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
+}
+
+/* Room where the peek's pencil was (its 14px and the 2px gap), so a click on
+   the pencil opens it at the peek's size, still under the pointer. */
+/* Its own cursor, not a clickable or draggable row's. */
+._rename_1clqs_4 {
+  padding-right: calc(var(--peek-pad, 6px) + 16px);
+  field-sizing: content;
+  font: inherit;
+  outline: none;
+  cursor: text;
+}
+
+/* The name clicks the control it's cut off in. */
+._peek_1clqs_3 label[for] {
+  cursor: pointer;
 }
 
 /* The rename pencil: takes its host's ink. */
-._pencil_15iwo_51 {
+._pencil_1clqs_71 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1931,18 +1853,28 @@ body {
   opacity: 0.75;
 }
 
-._pencil_15iwo_51:hover {
+._pencil_1clqs_71:hover {
   opacity: 1;
 }
 
-._pencil_15iwo_51 svg {
+._pencil_1clqs_71 svg {
   width: 11px;
   height: 11px;
 }
 /* The author Images tab's channel chips and tiles. */
 
+/* A chip (ChannelChip's wrapper): its name and rename boxes take its size. */
+._chip_1xh44_4 {
+  font-size: 13px;
+}
+
+/* Chips drag onto groups (drops in ImagesTab). */
+._draggable_1xh44_9 {
+  cursor: grab;
+}
+
 /* One size for every channel chip: group lines, channel lines, image tiles. */
-._cell_1rysa_4 {
+._cell_1xh44_14 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   flex: none;
@@ -1950,45 +1882,45 @@ body {
   min-width: 0;
   height: 22px;
   box-sizing: border-box;
-  border: 1px solid #fff;
-  background: transparent;
-  color: var(--minerva-quiet);
+  border: 1px solid var(--chip-edge);
+  background: var(--chip-fill, transparent);
+  color: var(--chip-ink);
 }
 
-._on_1rysa_17 {
-  border-color: var(--ch);
-  background: var(--ch);
-  color: var(--ch-ink, #000);
+/* Tones (one always set): on the chip (or its cell), so its name's peek
+   takes its edge, fill and ink too. */
+._on_1xh44_29 {
+  --chip-edge: var(--ch);
+  --chip-fill: var(--ch);
+  --chip-ink: var(--ch-ink, #000);
 }
 
-._faded_1rysa_23 {
-  border-color: color-mix(in srgb, var(--ch) 45%, transparent);
-  background: color-mix(in srgb, var(--ch) 28%, transparent);
-  color: var(--minerva-ink);
+._faded_1xh44_35 {
+  --chip-edge: color-mix(in srgb, var(--ch) 45%, transparent);
+  --chip-fill: color-mix(in srgb, var(--ch) 28%, transparent);
+  --chip-ink: var(--minerva-ink);
 }
 
-._outlined_1rysa_29 {
-  border-color: var(--ch);
-  color: var(--minerva-ink);
+._outlined_1xh44_41 {
+  --chip-edge: var(--ch);
+  --chip-ink: var(--minerva-ink);
 }
 
-._unassigned_1rysa_34 {
-  border-color: #fff;
-  color: var(--minerva-ink);
+._unassigned_1xh44_46 {
+  --chip-edge: #fff;
+  --chip-ink: var(--minerva-ink);
 }
 
-._neutral_1rysa_39 {
-  border-color: var(--minerva-edge);
-  color: var(--minerva-quiet);
+._neutral_1xh44_51 {
+  --chip-edge: var(--minerva-edge);
+  --chip-ink: var(--minerva-quiet);
 }
 
-._hint_1rysa_44 {
-  grid-column: 1;
-  grid-row: 1;
+._hint_1xh44_56 {
   min-width: 0;
 }
 
-._button_1rysa_50 {
+._button_1xh44_60 {
   appearance: none;
   margin: 0;
   border: none;
@@ -2010,25 +1942,23 @@ body {
   text-align: center;
 }
 
-/* A chip with a trailing control: its column while shown (ScrollName's
-   styles show it and slide the name). */
-._scrolls_1rysa_74:is(:hover, :focus-within) {
-  grid-template-columns: minmax(0, 1fr) 14px;
-}
-
-._trailing_1rysa_78 {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-._scrolls_1rysa_74:is(:hover, :focus-within) ._button_1rysa_50 {
-  padding-right: 2px;
-  text-overflow: clip;
+/* Its whole name on hover (TruncatedName), and its rename box: the chip
+   itself, only wider. */
+._peek_1xh44_84 {
+  --peek-left: 0px;
+  --peek-pad: 6px;
+  --peek-edge: var(--chip-edge);
+  /* Its fill over the panel's ground, which the box may leave. */
+  --peek-fill:
+    linear-gradient(var(--chip-fill, transparent) 0 0), var(--minerva-paper);
+  --peek-ink: var(--chip-ink);
+  justify-content: center;
+  text-align: center;
 }
 
 /* In a group's add list: the name and its check (already in it) or plus,
    centered together. */
-._marked_1rysa_90 ._button_1rysa_50 {
+._marked_1xh44_98 ._button_1xh44_60 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2036,45 +1966,81 @@ body {
   padding: 0 3px;
 }
 
-._marked_1rysa_90 ._button_1rysa_50[aria-disabled="true"] {
+._marked_1xh44_98 ._button_1xh44_60[aria-disabled="true"] {
   cursor: default;
 }
 
-._markText_1rysa_102 {
+._markText_1xh44_110 {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-._mark_1rysa_90 {
+._mark_1xh44_98 {
   flex: none;
   display: flex;
 }
 
-._mark_1rysa_90 svg {
+._mark_1xh44_98 svg {
   width: 10px;
   height: 10px;
 }
-._bare_1ws3y_1 {
+/*
+ * Chips clamped to `--rows` rows of 22px; past the fit they stay laid out but
+ * unseen, so they can be measured. Open, they all wrap.
+ */
+._clamp_1629x_5 {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  min-height: 22px;
+}
+
+._clamp_1629x_5:not(._open_1629x_14) {
+  max-height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px);
+  overflow: hidden;
+}
+
+._clamp_1629x_5._open_1629x_14 {
+  padding-bottom: 2px;
+}
+
+/* Chips keep their one width (ChannelChip's cell). */
+._clamp_1629x_5 > div {
   flex: none;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font: inherit;
-  cursor: pointer;
+  min-width: 0;
 }
 
-._bare_1ws3y_1:hover:not(:disabled) {
-  color: var(--minerva-ink);
+/* "+N" (on minervaTheme.bare, as "show fewer"): over the row's end, where
+   the chips it stands for are hidden. No side padding, so its room
+   (ClampedChips' `reserve`) is just its text; the ::after keeps the click
+   target wider. */
+._more_1629x_33 {
+  position: absolute;
+  font-size: 12px;
+  line-height: 22px;
 }
 
+._more_1629x_33::after {
+  position: absolute;
+  inset: 0 -4px 0 -6px;
+  content: "";
+}
+
+/* Closes an opened line (when `onClose` is given): after the last chip, on
+   the bottom row. */
+._less_1629x_47 {
+  width: 14px;
+}
+
+._less_1629x_47 svg {
+  width: 10px;
+  height: 10px;
+}
 /* Section headers: chevron and label fold the section; actions at the end. */
-._head_1ws3y_20 {
+._head_aniji_2 {
   display: flex;
   flex: none;
   align-items: center;
@@ -2082,7 +2048,7 @@ body {
   height: 24px;
 }
 
-._sectionLabel_1ws3y_28 {
+._sectionLabel_aniji_10 {
   flex: 0 1 auto;
   min-width: 0;
   margin: 0 auto 0 0;
@@ -2095,25 +2061,22 @@ body {
   white-space: nowrap;
 }
 
-._fold_1ws3y_41 {
+._fold_aniji_23 {
   gap: 6px;
-  letter-spacing: inherit;
-  text-transform: inherit;
 }
 
-._fold_1ws3y_41 svg {
+/* A section's chevron, and a group's (in its name). */
+:is(._fold_aniji_23, ._name_aniji_28) svg {
   width: 10px;
   height: 10px;
 }
 
-._count_1ws3y_52 {
-  color: var(--minerva-quiet);
-  font-size: 12px;
+._count_aniji_33 {
   font-weight: 400;
 }
 
 /* Channel groups: the dock's growing half; the list scrolls inside it. */
-._groups_1ws3y_59 {
+._groups_aniji_38 {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
@@ -2125,13 +2088,16 @@ body {
  * One grid for every group line, so the names share a column as wide as the
  * longest (up to a cap) and every chip line starts at the same x.
  */
-._list_1ws3y_71 {
+._list_aniji_50 {
   display: grid;
   flex: 0 1 auto;
-  /* 36px indent + 6px gap, as image lines (Upload.module.css). */
-  grid-template-columns: 36px fit-content(130px) minmax(0, 1fr) auto;
+  /* Names start at 42px (a 36px indent + 6px gap), as image lines
+     (Upload.module.css). Names up to 116px, and the other gaps each cell's
+     own, kept tight so a chip line fits four chips and its "+N" beside the
+     trash and eye. */
+  grid-template-columns: 42px fit-content(116px) minmax(0, 1fr) auto;
   align-content: start;
-  column-gap: 6px;
+  column-gap: 0;
   min-height: 0;
   margin: 2px calc(-1 * var(--minerva-inset)) -8px;
   padding: 0;
@@ -2139,7 +2105,7 @@ body {
   list-style: none;
 }
 
-._group_1ws3y_59 {
+._group_aniji_38 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -2148,24 +2114,20 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._group_1ws3y_59:not(._active_1ws3y_94):hover {
+._group_aniji_38:not(._active_aniji_76):hover {
   background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
 }
 
-._active_1ws3y_94 {
+._active_aniji_76 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
-._group_1ws3y_59._over_1ws3y_103 {
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  box-shadow: inset 0 0 0 1px var(--minerva-blue);
-}
-
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
-._addingBar_1ws3y_109 {
+._addingBar_aniji_86 {
   position: sticky;
-  top: 24px;
+  /* The header's height: its 24px line and 8px top padding. */
+  top: 32px;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -2183,7 +2145,7 @@ body {
     inset -2px 0 0 var(--minerva-blue);
 }
 
-._addingText_1ws3y_129 {
+._addingText_aniji_107 {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -2193,178 +2155,136 @@ body {
 
 /* While adding, a frame ties the group being added to and the images; the
    other groups dim. */
-._addingFrame_1ws3y_139 {
+._addingFrame_aniji_117 {
   outline: 2px solid var(--minerva-blue);
   outline-offset: -2px;
   padding-bottom: 8px;
 }
 
-._addingDim_1ws3y_145 {
+._addingDim_aniji_123 {
   opacity: 0.35;
 }
 
-/*
- * The line's first column indents it under the section title; the expand /
- * collapse chevron sits at its end, under the title's text.
- */
-._disclose_1ws3y_153 {
-  justify-self: end;
-  width: 12px;
-}
-
-._disclose_1ws3y_153 svg {
-  width: 10px;
-  height: 10px;
-}
-
-/* A group's name (ScrollName: "…" at rest, its pencil and slide on hover). */
-._nameBox_1ws3y_164 {
+/* A group's name (TruncatedName: "…" at rest, whole with its pencil on
+   hover), after the line's first column, which indents it. */
+._nameBox_aniji_129 {
+  grid-column: 2;
   height: 22px;
+  font-size: 13px;
 }
 
-._name_1ws3y_164 {
+/* Its button, which expands or collapses the group. */
+._name_aniji_28 {
+  position: relative;
   display: block;
   flex: 0 1 auto;
   min-width: 0;
-  overflow: hidden;
   color: var(--minerva-ink);
-  font-size: 13px;
   text-align: left;
-  white-space: nowrap;
 }
 
-._active_1ws3y_94 ._name_1ws3y_164 {
+/* Its chevron: out in the indent, under the section title's text (as a
+   channel line's "⋮⋮" grip). */
+._name_aniji_28 svg {
+  position: absolute;
+  top: 6px;
+  right: calc(100% + 7px);
+}
+
+._active_aniji_76 ._name_aniji_28 {
   font-weight: 600;
 }
 
-._rename_1ws3y_183 {
-  min-width: 0;
-  height: 22px;
-  margin-left: -7px;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
+/* A closed group's chips: 4px after the name, 2px apart. */
+._group_aniji_38 ._line_aniji_158 {
+  column-gap: 2px;
+  margin-left: 4px;
 }
 
-._acts_1ws3y_197 {
+/* No gap before the eye: its button's own padding spaces it. */
+._acts_aniji_164 {
   display: flex;
   /* Its own column, even when an open group leaves the chip line empty. */
   grid-column: 4;
   align-items: center;
   height: 22px;
-  padding-right: 6px;
+  padding-right: 2px;
 }
 
-/* A group's trash: only while its own line (not its channels') is hovered
-   or focused. */
-._group_1ws3y_59:not(:hover, :focus-within) ._groupTrash_1ws3y_208,
-._group_1ws3y_59:has(._chLines_1ws3y_209:hover) ._groupTrash_1ws3y_208,
-._group_1ws3y_59:has(._chLines_1ws3y_209:focus-within) ._groupTrash_1ws3y_208 {
-  opacity: 0;
+/* The open group's "⋯": in its chip line's place, before the trash. */
+._groupActs_aniji_174 {
+  display: flex;
+  grid-column: 3;
+  justify-self: end;
+  align-items: center;
+  height: 22px;
 }
 
-/* Its "⋯": always for the open group, else on hover or focus (or while its
-   menu, portaled out of the line, is open). */
-._group_1ws3y_59:not(._active_1ws3y_94, :hover, :focus-within)
-._groupMore_1ws3y_217:not(:has([aria-expanded="true"])) {
-  opacity: 0;
-}
-
-._moreWrap_1ws3y_221 {
-  display: inline-flex;
-}
-
-._moreMenu_1ws3y_225 {
-  min-width: 10rem;
+/*
+ * A group line's buttons (trash and eye, and the open one's "⋯"; on
+ * minervaTheme.quietRow, as each channel line's) also ink with the pointer
+ * or keyboard anywhere on the group line, but not on its channel lines,
+ * which have their own.
+ */
+._group_aniji_38:hover:not(:has(._chLines_aniji_188:hover)) :is(._acts_aniji_164, ._groupActs_aniji_174),
+._group_aniji_38:has(> :not(._chLines_aniji_188) :focus-visible) :is(._acts_aniji_164, ._groupActs_aniji_174) {
+  --control-ink: var(--minerva-ink);
 }
 
 /*
  * An opened group: a line per channel under the name, from the names' column
  * to the end, its chip as the label beside its histogram and color.
  */
-._chLines_1ws3y_209 {
+._chLines_aniji_188 {
   display: grid;
   grid-column: 2 / -1;
   grid-template-columns: max-content minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 2px 8px;
-  /* Right edge as the group line's actions (.acts), so the ends line up. */
-  padding: 0 6px 4px 0;
+  /* Right edge as the group line's (.acts), so each line's "⋯", trash and
+     eye sit under the open group's. */
+  padding: 0 2px 4px 0;
 }
 
-/* Each line spans the grid above and passes its columns on (subgrid; see
-   ChannelRow's compact look). */
-._chLine_1ws3y_209 {
+/* Each line spans the grid above and passes its columns on to its
+   ChannelEditor (subgrid). */
+._chLine_aniji_188 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
 }
 
-/* A line with no histogram (H&E): just its chip. */
-._chLabel_1ws3y_253 {
-  grid-column: 1;
+/* A line's chip, its "⋮⋮" grip out in the indent (under the group's
+   chevron), so the chips still line up with the group's name. */
+._lineLabel_aniji_219 {
+  position: relative;
 }
 
-/* A line's end: its "⋯" slot (kept when empty), then trash. */
-._lineActs_1ws3y_258 {
+._lineHandle_aniji_223 {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 6px);
+}
+
+/* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
+._lineActs_aniji_230 {
   display: flex;
   align-items: center;
 }
 
-._chLine_1ws3y_209 > ._lineActs_1ws3y_258 {
-  grid-column: -2;
-  justify-self: end;
-}
-
-/* A channel line's trash and "⋯": only on hover or focus (or while its
-   menu, portaled out of the line, is open), so lines show no buttons at rest. */
-._chLine_1ws3y_209:not(:hover, :focus-within, :has([aria-expanded="true"])) ._lineActs_1ws3y_258 {
-  opacity: 0;
-}
-
-._moreSlot_1ws3y_274 {
+._moreSlot_aniji_235 {
   display: flex;
   justify-content: center;
   width: 24px;
 }
 
-/* A chip that renames: its pencil shows on hover or focus (ChannelChip's
-   `trailing`) and its rename box overlays it. */
-._renameHost_1ws3y_282 {
-  position: relative;
-}
-
-/* The rename box, over the chip and on along its line (width set inline). */
-._chipRename_1ws3y_287 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  box-sizing: border-box;
-  width: 12rem;
-  height: 22px;
-  padding: 0 4px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
 /* An image's channels drawn in their own style, under its tiles. */
-._imageLines_1ws3y_306 {
+._imageLines_aniji_242 {
   padding: 0 0 4px;
 }
 
-._chImage_1ws3y_310 {
+._chImage_aniji_246 {
   grid-column: 1 / -1;
   overflow: hidden;
   color: var(--minerva-quiet);
@@ -2374,22 +2294,17 @@ body {
   white-space: nowrap;
 }
 
-._chImage_1ws3y_310:not(:first-child) {
+._chImage_aniji_246:not(:first-child) {
   margin-top: 4px;
 }
 
-/* Chips drag onto groups (ChannelChip; drops in ImagesTab). */
-._draggable_1ws3y_325 {
-  cursor: grab;
-}
-
-/* In no group. */
-._imageBody_1ws3y_330 > ._unused_1ws3y_330 > div {
+/* In no group (its cell and its name's hover box, in its TruncatedName). */
+._imageBody_aniji_261 > ._unused_aniji_261 > span > :is(div, span) {
   border-style: dashed;
 }
 
 /* Between a closed group line's images. */
-._sepRule_1ws3y_335 {
+._sepRule_aniji_266 {
   align-self: center;
   width: 1px;
   height: 14px;
@@ -2397,8 +2312,8 @@ body {
   background: var(--minerva-edge);
 }
 
-/* The dashed "+" chip ending an open group's lines (on .bare). */
-._addChip_1ws3y_344 {
+/* The dashed "+" chip ending an open group's lines (on minervaTheme.bare). */
+._addChip_aniji_275 {
   grid-column: 1;
   box-sizing: border-box;
   width: 60px;
@@ -2406,37 +2321,41 @@ body {
   font-size: 13px;
 }
 
-._addChip_1ws3y_344:hover {
+._addChip_aniji_275:hover {
   border-color: var(--minerva-ink);
 }
 
 /* Images: the body's half; its header stays put while the images scroll. */
-._imagesHead_1ws3y_357 {
+._imagesHead_aniji_288 {
   position: sticky;
   top: 0;
-  /* Above rows scrolled under it (their actions stack). */
+  /* Above rows scrolled under it. */
   z-index: 3;
   height: auto;
   padding: 8px var(--minerva-inset) 0;
   background: var(--minerva-paper);
 }
 
-/* An image line's eye: after the search, before the hover actions. */
-._imageEyeCell_1ws3y_368 {
+/* An image line's eye: last, right after its trash (over the grid's gap),
+   as on a group line. */
+._imageEyeCell_aniji_300 {
   display: flex;
   grid-row: 1;
-  grid-column: 4;
+  grid-column: 5;
+  align-items: center;
+  height: 22px;
+  margin-left: -6px;
 }
 
 /* An image line's chips: under the name, to the line's end. */
-._imageBody_1ws3y_330 {
+._imageBody_aniji_261 {
   grid-row: 2;
   grid-column: 2 / -1;
   min-height: 22px;
 }
 
 /* An image's channels: even tiles on their own line under the name. */
-._imageBody_1ws3y_330._tiles_1ws3y_382 {
+._imageBody_aniji_261._tiles_aniji_317 {
   display: grid;
   /* As many chip-wide columns as fit (ChannelChip's one width). */
   grid-template-columns: repeat(auto-fill, 60px);
@@ -2444,46 +2363,49 @@ body {
   font-size: 11px;
 }
 
-._noMatch_1ws3y_390 {
+._noMatch_aniji_325 {
   grid-column: 1 / -1;
   color: var(--minerva-quiet);
   font-size: 12px;
   line-height: 22px;
 }
 
-/* An image's channel search, beside its name. */
-._imageSearchCell_1ws3y_398 {
-  display: flex;
+/* An image's channel search (on minervaTheme.input), beside its name. */
+._imageSearch_aniji_333 {
   grid-row: 1;
   grid-column: 3;
+  width: 100%;
   min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
 }
 
 /* A one-channel image's chip: on its name line, in the search's cell. */
-._imageBody_1ws3y_330._imageBodyInline_1ws3y_406 {
+._imageBody_aniji_261._imageBodyInline_aniji_344 {
   grid-row: 1;
   grid-column: 3;
 }
 
 /* Optimize colors: lock chips to keep, Optimize recolors the rest. */
-._optPanel_1ws3y_412 {
+._optPanel_aniji_350 {
   width: 15rem;
   padding: 8px;
 }
 
-._optHead_1ws3y_417 {
+._optHead_aniji_355 {
   color: var(--minerva-ink);
   font-weight: 500;
 }
 
-._optHint_1ws3y_422 {
+._optHint_aniji_360 {
   margin: 2px 0 8px;
   color: var(--minerva-quiet);
   font-size: 12px;
   line-height: 1.35;
 }
 
-._optRows_1ws3y_429 {
+._optRows_aniji_367 {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -2496,7 +2418,7 @@ body {
 }
 
 /* On minervaTheme.menuItem: a chip, its lock, "Locked". */
-._optRow_1ws3y_429 {
+._optRow_aniji_367 {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2505,17 +2427,17 @@ body {
   font-size: 12px;
 }
 
-._optRow_1ws3y_429[aria-pressed="true"] {
+._optRow_aniji_367[aria-pressed="true"] {
   color: var(--minerva-ink);
 }
 
-._optLock_1ws3y_455 {
+._optLock_aniji_393 {
   flex: none;
   width: 12px;
   height: 12px;
 }
 
-._optFoot_1ws3y_461 {
+._optFoot_aniji_399 {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
@@ -2523,115 +2445,42 @@ body {
 }
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
-._draggedChip_1ws3y_469 {
+._draggedChip_aniji_407 {
+  /* Only the chip's width, though a line's drag box is the whole line. */
+  width: max-content;
   /* The panel's ground under it, so an outlined chip reads over the image. */
   background: var(--minerva-paper);
   cursor: grabbing;
+  /* Tilted a little: picked up, not in place. */
+  transform: rotate(-3deg);
 }
 
-/* A group's chip dragged out: a drop here would remove it from the group. */
-._groups_1ws3y_59 [data-leaving],
-._draggedChip_1ws3y_469[data-leaving] {
+/*
+ * A line dragged out of its group, where a drop would remove it: the chip
+ * under the cursor fades, and a blank row holds the line's place.
+ */
+._draggedChip_aniji_407._leaving_aniji_421 {
   opacity: 0.45;
 }
-/* On minervaTheme.input. */
-._search_jypkg_2 {
-  width: 100%;
-  min-width: 0;
+
+._chLine_aniji_188._leaving_aniji_421 {
+  opacity: 1;
+  outline: 1px dashed var(--minerva-danger);
+  outline-offset: -1px;
+  background: var(--minerva-danger-wash);
+}
+
+._chLine_aniji_188._leaving_aniji_421 > * {
+  visibility: hidden;
+}
+
+/* In the open group, where a chip that adds would land. */
+._dropGap_aniji_437 {
+  grid-column: 1 / -1;
   height: 22px;
-  padding: 0 6px;
-  font-size: 12px;
-}
-/*
- * Chips clamped to `--rows` rows of 22px; past the fit they stay laid out but
- * unseen, so they can be measured. Open, they all wrap.
- */
-._clamp_12u14_5 {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  min-width: 0;
-  min-height: 22px;
-}
-
-._clamp_12u14_5:not(._open_12u14_14) {
-  max-height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px);
-  overflow: hidden;
-}
-
-._clamp_12u14_5._open_12u14_14 {
-  padding-bottom: 2px;
-}
-
-/* Chips keep their one width (ChannelChip's cell). */
-._clamp_12u14_5 > div {
-  flex: none;
-  min-width: 0;
-}
-
-._more_12u14_29,
-._less_12u14_30 {
-  position: absolute;
-  height: 22px;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  cursor: pointer;
-}
-
-._more_12u14_29:hover,
-._less_12u14_30:hover {
-  color: var(--minerva-ink);
-}
-
-._more_12u14_29 {
-  padding: 0 4px;
-  font: inherit;
-  font-size: 12px;
-  line-height: 22px;
-}
-
-/* Closes an opened line (when `onClose` is given). */
-._less_12u14_30 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  padding: 0;
-}
-
-._less_12u14_30 svg {
-  width: 10px;
-  height: 10px;
-}
-._eye_16wgf_1 {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  height: 22px;
-  min-width: 22px;
-  padding: 0 4px;
-  border: 0;
-  background: transparent;
-  color: var(--minerva-ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-._eye_16wgf_1:hover {
-  background: var(--minerva-wash);
-}
-
-._off_16wgf_20 {
-  color: var(--minerva-quiet);
-}
-
-._pct_16wgf_24 {
-  color: var(--minerva-quiet);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  border: 1px dashed var(--minerva-blue);
+  background: color-mix(in srgb, var(--minerva-blue) 12%, transparent);
 }
 ._clusterFieldset_18uri_1 {
   display: contents;
