@@ -29,8 +29,8 @@ export type PlaybackModeViewProps = {
   dicomIndexList: DicomIndex[];
   omeLoaderEntries: OmeLoaderEntry[];
   exportMode?: StoryExportMode;
-  /** When set, JPEG confirm UI can write document.json without re-encoding. */
-  onDocumentOnlyUpdate?: () => Promise<void>;
+  /** Offer "Update story only": rewrite the story files, not the images. */
+  canUpdateStoryOnly?: boolean;
   /** When set, ask where to write before starting the exporter. */
   exportFolderPrompt?: {
     folderName: string;
@@ -145,7 +145,7 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
             omeLoaderEntries={props.omeLoaderEntries}
             directory_handle={props.directory_handle}
             exportMode={props.exportMode}
-            onDocumentOnlyUpdate={props.onDocumentOnlyUpdate}
+            canUpdateStoryOnly={props.canUpdateStoryOnly}
           />
         </div>
       ) : null}

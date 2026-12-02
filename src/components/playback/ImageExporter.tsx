@@ -8,7 +8,6 @@ import {
   imageSourceFromJpegTransfer,
   imageSourceFromOmeTiffTransfer,
   type JpegExportTransfer,
-  jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import { exportJpegOmeTiffStory } from "@/lib/imaging/exportJpegOmeTiff";
@@ -304,8 +303,8 @@ export type ImageExporterProps = {
   omeLoaderEntries: OmeLoaderEntry[];
   /** Default: JPEG OME-TIFF. `remote-url` writes sidecars only. Folder pyramids remain in code but are not selectable from the UI. */
   exportMode?: StoryExportMode;
-  /** When set, offer a document.json-only update (current transfer only). */
-  onDocumentOnlyUpdate?: () => Promise<void>;
+  /** Offer "Update story only": rewrite the story files, not the images. */
+  canUpdateStoryOnly?: boolean;
 };
 
 export const ImageExporter = (props: ImageExporterProps) => {
@@ -348,19 +347,14 @@ export const ImageExporter = (props: ImageExporterProps) => {
     props.exportMode === "remote-url" ? "remote-url" : "jpeg-ome-tiff"
   ) as StoryExportMode;
   const [exportArmed, setExportArmed] = useState(false);
+  /** "Update story only" was picked: write the sidecars, not the images. */
+  const [storyOnly, setStoryOnly] = useState(false);
+  const sidecarsOnly = mode === "remote-url" || storyOnly;
   /** Frozen at Start so post-export store updates cannot re-trigger the job. */
   const armedSnapshotRef = React.useRef<{
     omeLoaderEntries: OmeLoaderEntry[];
     dicomIndexList: DicomIndex[];
   } | null>(null);
-
-  const docTransfer = jpegTransferFromImageSource(
-    useDocumentStore((s) => s.metadata.imageSource),
-  );
-  const canUpdateDocumentOnly =
-    !!props.onDocumentOnlyUpdate &&
-    mode === "jpeg-ome-tiff" &&
-    jpegTransfer === docTransfer;
 
   const armExport = () => {
     armedSnapshotRef.current = { omeLoaderEntries, dicomIndexList };
@@ -411,9 +405,9 @@ export const ImageExporter = (props: ImageExporterProps) => {
     return null;
   }, [cRange, mode, exportArmed]);
 
+  // Sidecars only: linked remote images, or "Update story only".
   React.useEffect(() => {
-    if (mode !== "remote-url") return;
-    if (exportError) return;
+    if (!sidecarsOnly || exportError) return;
     let cancelled = false;
     setProgress({ completed: 0, total: 1, done: false });
     void (async () => {
@@ -428,7 +422,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
               doc.channelGroups,
             ),
           },
-          { mode: "remote-url" },
+          { mode },
         );
         if (cancelled) return;
         setSkippedTables(written.skippedFeatureTables);
@@ -444,7 +438,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     return () => {
       cancelled = true;
     };
-  }, [mode, directory_handle, exportError]);
+  }, [sidecarsOnly, mode, directory_handle, exportError]);
 
   React.useEffect(() => {
     if (mode !== "jpeg-ome-tiff" || !exportArmed || exportError) return;
@@ -733,7 +727,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
             Dismiss
           </button>
         </div>
-      ) : mode === "remote-url" ? (
+      ) : sidecarsOnly ? (
         <div className={styles.exportStatus}>
           <div className={styles.exportMessage}>
             {done ? "Story saved." : "Saving story…"}
@@ -760,17 +754,11 @@ export const ImageExporter = (props: ImageExporterProps) => {
             >
               Start export
             </button>
-            {canUpdateDocumentOnly ? (
+            {props.canUpdateStoryOnly ? (
               <button
                 type="button"
                 className={cx(minervaTheme.focusRing, styles.dismissButton)}
-                onClick={() => {
-                  void props
-                    .onDocumentOnlyUpdate?.()
-                    .catch((e) =>
-                      setExportError(failText(e, "Couldn't save story.")),
-                    );
-                }}
+                onClick={() => setStoryOnly(true)}
               >
                 Update story only
               </button>

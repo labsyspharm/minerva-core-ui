@@ -31,8 +31,8 @@ import {
 } from "@/lib/imaging/channelCompositor";
 import { isGmmEligible, isImageChannel } from "@/lib/imaging/channelKind";
 import {
-  isJpegOmeTiffImageSource,
   JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE,
+  JPEG_OME_TIFF_IMAGE_SOURCE,
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
 import {
@@ -140,7 +140,6 @@ import {
   canExportWithRemoteUrls,
   LINKED_EXPORT_NEEDS_URLS,
   type StoryExportMode,
-  writeStoryBundleSidecars,
 } from "@/lib/storyExport/storyBundle";
 import { ensureDefaultWaypoint } from "@/lib/waypoints/ensureDefaultWaypoint";
 import {
@@ -479,7 +478,6 @@ const Content = () => {
   const [ioState, setIoState] = useState("IDLE");
   const [exportMode, setExportMode] =
     useState<StoryExportMode>("jpeg-ome-tiff");
-  const [exportAllowDocumentOnly, setExportAllowDocumentOnly] = useState(false);
   const [viewerRemountKey, setViewerRemountKey] = useState(0);
   const [directory_handle, setDirectoryHandle] = useState(
     null as Handle.Dir | null,
@@ -496,13 +494,7 @@ const Content = () => {
     mode: StoryExportMode,
     dirHandle: FileSystemDirectoryHandle,
   ) => {
-    const doc = useDocumentStore.getState();
-    const storyId = doc.activeStoryId;
-    // Document-only when pixels are already JPEG OME-TIFF (rewrite sidecars).
-    setExportAllowDocumentOnly(
-      mode === "jpeg-ome-tiff" &&
-        isJpegOmeTiffImageSource(doc.metadata.imageSource),
-    );
+    const storyId = useDocumentStore.getState().activeStoryId;
     if (storyId) {
       try {
         await setStoryRootHandle(storyId, dirHandle);
@@ -1654,25 +1646,10 @@ const Content = () => {
     directory_handle,
     ioState,
     exportMode,
-    onDocumentOnlyUpdate: exportAllowDocumentOnly
-      ? async () => {
-          const handle = directory_handle;
-          if (!handle) {
-            throw new Error("No export folder selected.");
-          }
-          const written = await writeStoryBundleSidecars(
-            handle,
-            useDocumentStore.getState().toDocumentData(),
-            { mode: "jpeg-ome-tiff" },
-          );
-          stopExport();
-          if (written.skippedFeatureTables.length > 0) {
-            window.alert(
-              `Story updated. Some feature tables weren't loaded and were left out: ${written.skippedFeatureTables.join(", ")}.`,
-            );
-          }
-        }
-      : undefined,
+    // The images are already cube-root JPEG OME-TIFF; rewrite only the story files.
+    canUpdateStoryOnly:
+      exportMode === "jpeg-ome-tiff" &&
+      storyImageSource === JPEG_OME_TIFF_IMAGE_SOURCE,
     presenting,
     stopExport,
     exportFolderPrompt: exportFolderPrompt
