@@ -21,12 +21,7 @@ import {
   computeSamTransform,
   type SamTransform,
 } from "@/lib/viewer/samViewport";
-import {
-  maskFloatToCanvas,
-  maskToPolygon,
-  saveEncodedImageForDebug,
-  sliceTensorMask,
-} from "./imageUtils";
+import { maskToPolygon, sliceTensorMask } from "./imageUtils";
 
 type WorkerMessage =
   | { type: "loadingInProgress" }
@@ -111,10 +106,6 @@ function countForegroundRatio(
   return fg / contentPixels;
 }
 
-const isDebug = () =>
-  typeof localStorage !== "undefined" &&
-  localStorage.getItem("sam2_debug") === "1";
-
 // Shared singleton worker to avoid repeated model/session loads if the hook
 // is ever remounted (e.g. due to parent subtree remounting).
 let sharedSam2Worker: Worker | null = null;
@@ -153,7 +144,6 @@ export function useSam2() {
   const sam2ImageFetcher = useAppStore((s) => s.sam2ImageFetcher);
   const finalizeLasso = useAppStore((s) => s.finalizeLasso);
   const setSam2Processing = useAppStore((s) => s.setSam2Processing);
-  const setSam2DebugImages = useAppStore((s) => s.setSam2DebugImages);
   const docImageWidth = useDocumentStore((s) => s.images[0]?.sizeX ?? 0);
   const docImageHeight = useDocumentStore((s) => s.images[0]?.sizeY ?? 0);
   const viewerWorldFrame = useAppStore((s) => s.viewerWorldFrame);
@@ -354,20 +344,9 @@ export function useSam2() {
       const mask256 = sliceTensorMask(result.masks, idx);
       const polygon = maskToImagePolygon(mask256, samTransform);
 
-      if (isDebug()) {
-        const maskCanvas = maskFloatToCanvas(mask256, MASK_SIZE, MASK_SIZE);
-        setSam2DebugImages({
-          encoded: useAppStore.getState().sam2DebugImages?.encoded ?? "",
-          mask: maskCanvas.toDataURL("image/png"),
-        });
-        console.log(
-          `[SAM2 debug] IoU=${score.toFixed(3)} area=${countForegroundRatio(mask256, samTransform).toFixed(3)} pts=${points.length}`,
-        );
-      }
-
       return { mask256, polygon, iou: score };
     },
-    [waitForDecode, setSam2DebugImages],
+    [waitForDecode],
   );
 
   // ------- Session API -------
@@ -407,19 +386,6 @@ export function useSam2() {
           float32Array: Float32Array;
           shape: [number, number, number, number];
         };
-
-        if (isDebug()) {
-          const canvas = saveEncodedImageForDebug(
-            float32Array,
-            shape,
-            clickX,
-            clickY,
-          );
-          setSam2DebugImages({
-            encoded: canvas.toDataURL("image/png"),
-            mask: "",
-          });
-        }
 
         try {
           await ensureReady();
@@ -490,7 +456,6 @@ export function useSam2() {
       decodeMask,
       waitForEncode,
       setSam2Processing,
-      setSam2DebugImages,
     ],
   );
 
@@ -536,14 +501,12 @@ export function useSam2() {
       finalizeLasso(session.previewPolygon);
     }
     setSession(null);
-    if (!isDebug()) setSam2DebugImages(null);
-  }, [session, finalizeLasso, setSam2DebugImages]);
+  }, [session, finalizeLasso]);
 
   const cancelSession = React.useCallback(() => {
     setSession(null);
     setError(null);
-    if (!isDebug()) setSam2DebugImages(null);
-  }, [setSam2DebugImages]);
+  }, []);
 
   return {
     session,

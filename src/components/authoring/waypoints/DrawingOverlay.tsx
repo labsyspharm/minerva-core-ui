@@ -74,7 +74,6 @@ export function DrawingOverlay() {
   const brushMask = useAppStore((s) => s.brushMask);
   const brushMaskVersion = useAppStore((s) => s.brushMaskVersion);
   const brushViewBounds = useAppStore((s) => s.brushViewBounds);
-  const sam2DebugImages = useAppStore((s) => s.sam2DebugImages);
   const sam2 = useSam2();
 
   // Points placed by clicks: a two-click shape's first, or a lasso's corners.
@@ -484,36 +483,6 @@ export function DrawingOverlay() {
               ? "1 point"
               : `${sam2.session.points.length} points`}
           </span>
-        </div>
-      ) : null}
-
-      {/* The wand's model input and output, with localStorage sam2_debug=1. */}
-      {sam2DebugImages ? (
-        <div className={styles.debugOverlay}>
-          {sam2DebugImages.encoded ? (
-            <div>
-              <div className={styles.debugLabel}>Encoded (1024×1024)</div>
-              <img
-                src={sam2DebugImages.encoded}
-                alt="SAM2 encoded"
-                className={styles.debugImage}
-                title="Right-click → Save image as"
-              />
-            </div>
-          ) : null}
-          {sam2DebugImages.mask ? (
-            <div>
-              <div className={styles.debugLabel}>Mask (256×256)</div>
-              <img
-                src={sam2DebugImages.mask}
-                alt="SAM2 mask"
-                className={styles.debugImage}
-                title="Right-click → Save image as"
-              />
-            </div>
-          ) : (
-            <div className={styles.debugWaiting}>Mask: waiting for decode…</div>
-          )}
         </div>
       ) : null}
 

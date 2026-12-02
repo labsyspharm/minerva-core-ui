@@ -713,8 +713,6 @@ export interface AppStore {
   ) => void;
   sam2Processing: boolean;
   setSam2Processing: (v: boolean) => void;
-  sam2DebugImages: { encoded: string; mask: string } | null;
-  setSam2DebugImages: (v: { encoded: string; mask: string } | null) => void;
   viewerViewState: OrthographicViewState | null;
   setViewerViewState: (vs: OrthographicViewState) => void;
   viewerViewportSize: ViewportSize | null;
@@ -940,7 +938,6 @@ const overlayInitialState = {
   editWaypointOnOpen: null,
   sam2ImageFetcher: null,
   sam2Processing: false,
-  sam2DebugImages: null,
   viewerViewState: null,
   viewerViewportSize: null,
   viewerWorldFrame: null,
@@ -1989,10 +1986,6 @@ export const useAppStore = create<AppStore>()(
 
       setSam2Processing: (v) => {
         set({ sam2Processing: v });
-      },
-
-      setSam2DebugImages: (v) => {
-        set({ sam2DebugImages: v });
       },
 
       setViewerViewState: (vs) => {

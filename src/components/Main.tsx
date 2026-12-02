@@ -783,18 +783,6 @@ const Content = () => {
     [clearRemovedImageState, publishChannelState, withImageLoading],
   );
 
-  const setShowSquareViewportOverlay = useAppStore(
-    (state) => state.setShowSquareViewportOverlay,
-  );
-
-  useEffect(() => {
-    const enabledFromConfig =
-      localStorage.getItem("square_viewport_overlay") === "1";
-    if (enabledFromConfig) {
-      setShowSquareViewportOverlay(true);
-    }
-  }, [setShowSquareViewportOverlay]);
-
   /**
    * Opens OME-TIFFs (local files or one URL) and starts the story with them,
    * or appends them. One rule for every source: intensity channels take the
