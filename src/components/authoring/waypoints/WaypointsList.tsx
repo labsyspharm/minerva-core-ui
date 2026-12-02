@@ -2,6 +2,7 @@ import type { Active, Over } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
+import { useShallow } from "zustand/react/shallow";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import { WaypointClassViews } from "@/components/shared/channel/FeatureTable";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
@@ -233,6 +234,7 @@ const WaypointsList = () => {
   );
   const imageWidth = frame.pixelWidth;
   const imageHeight = frame.pixelHeight;
+  // Only what this list uses, so other app-store changes don't re-render it.
   const {
     activeStoryIndex,
     setActiveStory,
@@ -251,7 +253,27 @@ const WaypointsList = () => {
     handleToolChange,
     editWaypointOnOpen,
     setEditWaypointOnOpen,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({
+      activeStoryIndex: s.activeStoryIndex,
+      setActiveStory: s.setActiveStory,
+      showOnlyChannelGroup: s.showOnlyChannelGroup,
+      addStory: s.addStory,
+      updateStory: s.updateStory,
+      reorderStories: s.reorderStories,
+      persistImportedShapesToStory: s.persistImportedShapesToStory,
+      setTargetWaypointCamera: s.setTargetWaypointCamera,
+      captureSquareViewportThumbnail: s.captureSquareViewportThumbnail,
+      removeStory: s.removeStory,
+      setShowSquareViewportOverlay: s.setShowSquareViewportOverlay,
+      setAuthoringWaypointEditorOpen: s.setAuthoringWaypointEditorOpen,
+      setAuthoringWaypointShapesIndex: s.setAuthoringWaypointShapesIndex,
+      setOpenWaypointId: s.setOpenWaypointId,
+      handleToolChange: s.handleToolChange,
+      editWaypointOnOpen: s.editWaypointOnOpen,
+      setEditWaypointOnOpen: s.setEditWaypointOnOpen,
+    })),
+  );
 
   const previousDetailStoryIdRef = React.useRef<string | null>(null);
 
