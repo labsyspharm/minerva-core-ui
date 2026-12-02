@@ -99,19 +99,16 @@ function AuthorSidebar(props: { imagesPanel: ReactNode; expanded: boolean }) {
 export type AuthorViewProps = {
   imagesPanel: ReactNode;
   viewer: ReactNode;
-  /** Story preview pane shown instead of the sidebar; the viewer stays mounted. */
-  previewNav?: ReactNode;
   /**
-   * Keep `previewNav` mounted (playback effects) but show the sidebar.
-   * Used when the pane renders nothing, e.g. one waypoint and no content.
+   * Story preview pane shown instead of the sidebar; the viewer stays mounted.
+   * When it renders nothing the viewer fills the frame, as in the player.
    */
-  previewNavHidden?: boolean;
+  previewNav?: ReactNode;
 };
 
 export function AuthorView(props: AuthorViewProps) {
   const [expanded, setExpanded] = useState(true);
-  const hasPreview = props.previewNav != null;
-  const previewing = hasPreview && !props.previewNavHidden;
+  const previewing = props.previewNav != null;
 
   return (
     <div
@@ -121,14 +118,9 @@ export function AuthorView(props: AuthorViewProps) {
         previewing && styles.viewportPreview,
       )}
     >
-      {hasPreview ? (
-        <div
-          className={previewing ? styles.previewNav : styles.previewNavParked}
-        >
-          {props.previewNav}
-        </div>
-      ) : null}
-      {previewing ? null : (
+      {previewing ? (
+        <div className={styles.previewNav}>{props.previewNav}</div>
+      ) : (
         <>
           <AuthorSidebar imagesPanel={props.imagesPanel} expanded={expanded} />
           <PanelIconButton

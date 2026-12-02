@@ -29,13 +29,6 @@ function waypointGroup(groups: ChannelGroup[], waypoint?: Waypoint) {
   return (gid && groups.find((g) => g.id === gid)) || groups[0];
 }
 
-/** One waypoint and no markdown: the nav has nothing to show. */
-export function usePresentationNavHidden() {
-  return useDocumentStore(
-    (s) => s.waypoints.length === 1 && !(s.waypoints[0]?.content ?? "").trim(),
-  );
-}
-
 /** Same element whether active or not, so children (the Deck) stay mounted. */
 export function PresentationFrame(props: {
   active: boolean;
@@ -274,8 +267,10 @@ export function PresentationNav() {
     return { processedContent: content, channelColors: colors };
   }, [story_content, activeChannelGroupId, channelGroups, sourceChannels]);
 
-  const hideNavPane = usePresentationNavHidden();
-  if (hideNavPane) return null;
+  // One waypoint and no markdown: nothing to show, so the viewer fills the frame.
+  const navEmpty =
+    waypoints.length === 1 && !(waypoints[0]?.content ?? "").trim();
+  if (navEmpty) return null;
 
   return (
     <div className={styles.navPane}>

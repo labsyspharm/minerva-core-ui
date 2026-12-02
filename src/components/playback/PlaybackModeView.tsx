@@ -6,7 +6,6 @@ import {
   PresentationFrame,
   PresentationNav,
   PresentationRibbon,
-  usePresentationNavHidden,
 } from "@/components/playback/Presentation";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
 import { cx } from "@/components/shared/cx";
@@ -53,7 +52,6 @@ export type PlaybackModeViewProps = {
  */
 export const PlaybackModeView = (props: PlaybackModeViewProps) => {
   const { presenting } = props;
-  const hideNavPane = usePresentationNavHidden();
   const exporting = props.ioState === "EXPORTING";
   const folderPrompt = props.exportFolderPrompt;
   const sourcePrompt = props.exportSourcePrompt;
@@ -76,7 +74,6 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
           <AuthorView
             imagesPanel={props.imagesPanel}
             previewNav={presenting ? <PresentationNav /> : undefined}
-            previewNavHidden={hideNavPane}
             viewer={
               <ChannelPanel
                 shown={presenting}
