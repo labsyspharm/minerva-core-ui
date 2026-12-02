@@ -82,13 +82,11 @@ class WorkerWrapper {
  */
 export class JpegExportPool {
   private workerWrappers: Promise<WorkerWrapper[]> | null = null;
-  readonly size: number;
 
   constructor(
     size = defaultPoolSize,
     createWorker: () => Worker = () => new JpegExportWorker(),
   ) {
-    this.size = size;
     if (size) {
       this.workerWrappers = (async () => {
         const wrappers: WorkerWrapper[] = [];
@@ -245,11 +243,4 @@ export async function encodeTileJpeg(
     transfer,
     padTileSize,
   );
-}
-
-/** In-flight tile count for parallel export (matches encode pool size). */
-export function jpegExportConcurrency(): number {
-  const pool = getJpegExportPool();
-  if (pool) return pool.size;
-  return defaultPoolSize;
 }

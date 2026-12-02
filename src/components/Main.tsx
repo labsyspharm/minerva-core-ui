@@ -71,10 +71,7 @@ import type {
   JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
-import {
-  isRelativeOmeTiffUrl,
-  jpegLoaderEntriesFromImages,
-} from "@/lib/imaging/loadJpegFromDocument";
+import { isRelativeOmeTiffUrl } from "@/lib/imaging/loadJpegFromDocument";
 import { sharedOmeDecodePool } from "@/lib/imaging/omeDecodePool";
 import {
   applyPaletteToFlatImportImages,
@@ -515,7 +512,7 @@ const Content = () => {
     }
     const storyId = doc.activeStoryId;
     const storedRoot =
-      (mode === "jpeg-pyramid" || mode === "jpeg-ome-tiff") && storyId
+      mode === "jpeg-ome-tiff" && storyId
         ? await getStoryRootHandle(storyId, {
             requestPermission: true,
             mode: "readwrite",
@@ -536,40 +533,7 @@ const Content = () => {
   const stopExport = () => {
     setIoState("IDLE");
     const modeAtStop = exportMode;
-    const directoryAtStop = directory_handle;
-    const activeGroupIdAtStop = useAppStore.getState().activeChannelGroupId;
     void (async () => {
-      if (modeAtStop === "jpeg-pyramid") {
-        try {
-          const doc = useDocumentStore.getState();
-          const storedRoot =
-            directoryAtStop ??
-            (doc.activeStoryId
-              ? await getStoryRootHandle(doc.activeStoryId, {
-                  requestPermission: true,
-                  mode: "read",
-                })
-              : undefined);
-          const root =
-            storedRoot && (await isStoryRootHandleUsable(storedRoot))
-              ? storedRoot
-              : undefined;
-          if (root && doc.images.some((im) => im.source?.kind === "jpeg")) {
-            const entries = await jpegLoaderEntriesFromImages({
-              images: doc.images,
-              channelGroups: doc.channelGroups,
-              documentUrl: window.location.href,
-              activeGroupId: activeGroupIdAtStop,
-              fetchTile: tileFetcherForDirectory(root),
-              existingPyramidFolders: await listExistingPyramidFolders(root),
-              transfer: jpegTransferFromImageSource(doc.metadata.imageSource),
-            });
-            if (entries.length > 0) setJpegLoaderEntries(entries);
-          }
-        } catch (e) {
-          console.warn("[minerva] post-export jpeg refresh failed", e);
-        }
-      }
       const doc = useDocumentStore.getState();
       if (
         modeAtStop === "jpeg-ome-tiff" &&

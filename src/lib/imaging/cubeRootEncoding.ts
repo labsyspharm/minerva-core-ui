@@ -46,12 +46,6 @@ export function jpegTransferFromImageSource(
   return "contrast";
 }
 
-export function imageSourceFromJpegTransfer(
-  transfer: JpegExportTransfer,
-): string {
-  return transfer === "cube-root" ? "jpeg-pyramid-cube-root" : "jpeg-pyramid";
-}
-
 export function imageSourceFromOmeTiffTransfer(
   transfer: JpegExportTransfer,
 ): string {

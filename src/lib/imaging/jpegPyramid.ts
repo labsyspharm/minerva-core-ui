@@ -1,14 +1,14 @@
 import hash from "stable-hash";
 
-/** Default tile size written by {@link ImageExporter} / read by the JPEG loader. */
+/** Tile size of folder JPEG pyramids (from earlier exports) read by the JPEG loader. */
 export const JPEG_PYRAMID_TILE_SIZE = 1024;
 
 /** Contrast is baked into exported JPEGs; Viv should not re-window. */
 export const JPEG_BAKED_CONTRAST_LIMIT: [number, number] = [0, 65535];
 
 /**
- * Folder name under the story root for one exported channel+contrast combo.
- * Must stay in sync with {@link ImageExporter} pyramid folder naming.
+ * Folder name under the story root for one exported channel+contrast combo,
+ * as written by earlier folder-pyramid exports.
  */
 export async function jpegPyramidFolderName(
   channelId: string,

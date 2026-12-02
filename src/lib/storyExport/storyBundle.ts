@@ -63,7 +63,7 @@ function playerAssetUrls(version: string): { js: string; css: string } {
 }
 
 /** How pixel data is referenced in an exported story folder. */
-export type StoryExportMode = "jpeg-pyramid" | "jpeg-ome-tiff" | "remote-url";
+export type StoryExportMode = "jpeg-ome-tiff" | "remote-url";
 
 /** Why a linked export can't run when images aren't all URLs. */
 export const LINKED_EXPORT_NEEDS_URLS =
@@ -105,13 +105,8 @@ function toExportedStoryDocument(
   data: DocumentData,
   mode: StoryExportMode,
 ): DocumentData {
-  let images = data.images;
-  if (mode === "jpeg-pyramid") {
-    images = withPortableJpegSources(data.images);
-  }
   return validateDocumentData({
     ...data,
-    images,
     metadata: {
       ...data.metadata,
       minervaVersion: MINERVA_VERSION,
@@ -130,12 +125,9 @@ function imageSourceForExportMode(
       ? current
       : "remote-url";
   }
-  if (mode === "jpeg-ome-tiff") {
-    // Preserve contrast vs cube-root variant set by the exporter.
-    if (current && isJpegOmeTiffImageSource(current)) return current;
-    return JPEG_OME_TIFF_IMAGE_SOURCE;
-  }
-  return current ?? "jpeg-pyramid";
+  // Preserve contrast vs cube-root variant set by the exporter.
+  if (current && isJpegOmeTiffImageSource(current)) return current;
+  return JPEG_OME_TIFF_IMAGE_SOURCE;
 }
 
 function storyIndexHtml(title?: string, version = MINERVA_VERSION): string {
@@ -272,7 +264,7 @@ async function copyHostedPlayer(
 }
 
 export type WriteStoryBundleOptions = {
-  mode?: StoryExportMode;
+  mode: StoryExportMode;
 };
 
 export type WriteStoryBundleResult = {
@@ -288,9 +280,9 @@ export type WriteStoryBundleResult = {
 export async function writeStoryBundleSidecars(
   directory: FileSystemDirectoryHandle,
   data: DocumentData,
-  opts?: WriteStoryBundleOptions,
+  opts: WriteStoryBundleOptions,
 ): Promise<WriteStoryBundleResult> {
-  const mode = opts?.mode ?? "jpeg-pyramid";
+  const { mode } = opts;
   if (mode === "remote-url" && !canExportWithRemoteUrls(data.images)) {
     throw new Error(LINKED_EXPORT_NEEDS_URLS);
   }
