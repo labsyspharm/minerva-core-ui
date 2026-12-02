@@ -4,7 +4,7 @@ import { MadeWithMinerva } from "@/components/playback/MadeWithMinerva";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { ImageViewer } from "@/components/shared/viewer/ImageViewer";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import type {
   JpegLoaderEntry,
   OmeLoaderEntry,
@@ -25,7 +25,7 @@ export type StoryPlaybackLoaders = {
   jpegLoaderEntries: JpegLoaderEntry[];
   setJpegLoaderEntries: Dispatch<SetStateAction<JpegLoaderEntry[]>>;
   omeLoaderEntries: OmeLoaderEntry[];
-  dicomIndexList: DicomIndex[];
+  dicomLoaderEntries: DicomLoaderEntry[];
   /** True while image metadata is still opening. The channel list can render. */
   imagesLoading?: boolean;
 };
@@ -36,7 +36,7 @@ function useStoryPlaybackLayers(
     jpegLoaderEntries,
     setJpegLoaderEntries,
     omeLoaderEntries,
-    dicomIndexList,
+    dicomLoaderEntries,
   }: StoryPlaybackLoaders,
   images: Image[],
 ) {
@@ -60,7 +60,7 @@ function useStoryPlaybackLayers(
   );
 
   return useViewerLayers({
-    dicomIndexList,
+    dicomLoaderEntries,
     omeLoaderEntries,
     jpegLoaderEntries,
     sourceChannels,

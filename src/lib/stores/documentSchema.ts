@@ -179,12 +179,6 @@ export const ImageSchema = z.object({
   sizeX: z.number().int().positive(),
   sizeY: z.number().int().positive(),
   sizeC: z.number().int().nonnegative(),
-  omero: z
-    .object({
-      omeroServerName: z.string(),
-      imageIdentifier: z.number().int(),
-    })
-    .optional(),
   omeXmlHash: z.string(),
   /** The file's name; matching (e.g. OME ROI import) and exports use it. */
   basename: z.string(),

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Presentation } from "@/components/playback/Presentation";
 import { StoryPlaybackView } from "@/components/playback/StoryPlaybackView";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import type {
   JpegLoaderEntry,
   OmeLoaderEntry,
@@ -32,7 +32,9 @@ export function StoryPlayerApp({
   const [omeLoaderEntries, setOmeLoaderEntries] = useState<OmeLoaderEntry[]>(
     [],
   );
-  const [dicomIndexList, setDicomIndexList] = useState<DicomIndex[]>([]);
+  const [dicomLoaderEntries, setDicomLoaderEntries] = useState<
+    DicomLoaderEntry[]
+  >([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -48,7 +50,7 @@ export function StoryPlayerApp({
       if (!jpegShown) setJpegLoaderEntries(ready.jpegLoaderEntries);
       jpegShown = true;
       setOmeLoaderEntries(ready.omeLoaderEntries);
-      setDicomIndexList(ready.dicomIndexList);
+      setDicomLoaderEntries(ready.dicomLoaderEntries);
       setImagesShown(true);
     };
     void loadStoryDocument(documentUrl, {
@@ -73,7 +75,9 @@ export function StoryPlayerApp({
   }, [documentUrl]);
 
   const sourceCount =
-    jpegLoaderEntries.length + omeLoaderEntries.length + dicomIndexList.length;
+    jpegLoaderEntries.length +
+    omeLoaderEntries.length +
+    dicomLoaderEntries.length;
 
   if (error) return <div className={styles.status}>{error}</div>;
   if (!documentReady)
@@ -92,7 +96,7 @@ export function StoryPlayerApp({
         jpegLoaderEntries={jpegLoaderEntries}
         setJpegLoaderEntries={setJpegLoaderEntries}
         omeLoaderEntries={omeLoaderEntries}
-        dicomIndexList={dicomIndexList}
+        dicomLoaderEntries={dicomLoaderEntries}
         imagesLoading={!imagesShown}
         onEdit={onEdit}
       />

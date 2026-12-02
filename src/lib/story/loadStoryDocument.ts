@@ -1,5 +1,5 @@
 import { hydrateFeatureTables } from "@/lib/featureTable";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import { hydrateDocumentLoaders } from "@/lib/imaging/hydrateDocumentLoaders";
 import type {
   JpegLoaderEntry,
@@ -15,7 +15,7 @@ import { validateDocumentData } from "@/lib/stores/validateDocument";
 export type LoadStoryDocumentResult = {
   jpegLoaderEntries: JpegLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
-  dicomIndexList: DicomIndex[];
+  dicomLoaderEntries: DicomLoaderEntry[];
 };
 
 function seedPlaybackSession(data: DocumentData) {
@@ -68,7 +68,7 @@ export async function loadStoryDocument(
   const omePool = data.images.some((im) => im.source?.kind === "url")
     ? sharedOmeDecodePool()
     : null;
-  const { jpegLoaderEntries, omeLoaderEntries, dicomIndexList } =
+  const { jpegLoaderEntries, omeLoaderEntries, dicomLoaderEntries } =
     await hydrateDocumentLoaders(data.images, {
       channelGroups: data.channelGroups,
       documentUrl,
@@ -78,5 +78,5 @@ export async function loadStoryDocument(
       ...(opts?.onImages ? { onLoaders: opts.onImages } : {}),
     });
 
-  return { jpegLoaderEntries, omeLoaderEntries, dicomIndexList };
+  return { jpegLoaderEntries, omeLoaderEntries, dicomLoaderEntries };
 }

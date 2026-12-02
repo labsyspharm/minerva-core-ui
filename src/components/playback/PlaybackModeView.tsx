@@ -9,7 +9,7 @@ import {
   usePresentationNavHidden,
 } from "@/components/playback/Presentation";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentStore";
 import type { StoryExportMode } from "@/lib/storyExport/storyBundle";
@@ -29,7 +29,7 @@ export type PlaybackModeViewProps = {
   viewerImages: Image[];
   directory_handle: FileSystemDirectoryHandle;
   exitPlaybackPreview?: () => void;
-  dicomIndexList: DicomIndex[];
+  dicomLoaderEntries: DicomLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
   exportMode?: StoryExportMode;
   /** When set, JPEG confirm UI can write document.json without re-encoding. */
@@ -62,7 +62,7 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
   const overlayOpen = exporting || !!folderPrompt || !!sourcePrompt;
   const exporterProps = {
     stopExport: props.stopExport,
-    dicomIndexList: props.dicomIndexList,
+    dicomLoaderEntries: props.dicomLoaderEntries,
     omeLoaderEntries: props.omeLoaderEntries,
     directory_handle: props.directory_handle,
     exportMode: props.exportMode,

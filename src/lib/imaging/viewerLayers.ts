@@ -26,7 +26,7 @@ import type {
 import { buildImageViewerSignature } from "@/lib/viewer/imageViewerSignature";
 import type { JpegExportTransfer } from "./cubeRootEncoding";
 import { createTileLayers } from "./dicom.js";
-import type { DicomIndex } from "./dicomIndex";
+import type { DicomLoaderEntry } from "./dicomIndex";
 import { orientationForImage } from "./imageOrientation";
 import { createJpegLayers } from "./jpeg.js";
 import { JPEG_BAKED_CONTRAST_LIMIT } from "./jpegPyramid";
@@ -71,7 +71,7 @@ function applyChannelRendering<S extends MainSettings>(
 }
 
 type ViewerLoaderSources = {
-  dicomIndexList?: DicomIndex[];
+  dicomLoaderEntries?: DicomLoaderEntry[];
   omeLoaderEntries?: OmeLoaderEntry[];
   jpegLoaderEntries?: JpegLoaderEntry[];
 };
@@ -79,12 +79,12 @@ type ViewerLoaderSources = {
 /** Loader-list rows in paint order: DICOM → OME → encoded pyramids. */
 function loaderListFromEntries(sources: ViewerLoaderSources): LoaderList {
   const {
-    dicomIndexList = [],
+    dicomLoaderEntries = [],
     omeLoaderEntries = [],
     jpegLoaderEntries = [],
   } = sources;
   const list = [
-    ...dicomIndexList.map(({ sourceImageId, loader, modality }) => ({
+    ...dicomLoaderEntries.map(({ sourceImageId, loader, modality }) => ({
       sourceImageId,
       loader,
       modality,
@@ -105,7 +105,7 @@ function loaderListFromEntries(sources: ViewerLoaderSources): LoaderList {
 }
 
 function createDicomTileLayer(args: {
-  entry: DicomIndex;
+  entry: DicomLoaderEntry;
   settings: unknown;
   remountKey?: string | number;
   orientation?: ImageOrientation | null;
@@ -203,7 +203,7 @@ function createEncodedImageLayer(args: {
 }
 
 function buildImageLayers(args: {
-  dicomIndexList?: DicomIndex[];
+  dicomLoaderEntries?: DicomLoaderEntry[];
   omeLoaderEntries?: OmeLoaderEntry[];
   jpegLoaderEntries?: JpegLoaderEntry[];
   dicomSettingsList?: unknown[];
@@ -214,7 +214,7 @@ function buildImageLayers(args: {
   orientationPreview?: ImageOrientationPreview | null;
   opacityPreview?: ImageOpacityPreview | null;
 }): Layer[] {
-  const dicomIndexList = args.dicomIndexList ?? [];
+  const dicomLoaderEntries = args.dicomLoaderEntries ?? [];
   const omeLoaderEntries = args.omeLoaderEntries ?? [];
   const jpegLoaderEntries = args.jpegLoaderEntries ?? [];
   const dicomSettingsList = args.dicomSettingsList ?? [];
@@ -226,7 +226,7 @@ function buildImageLayers(args: {
 
   let omeVisiblePainted = 0;
   return [
-    ...dicomIndexList.flatMap((entry, i) => {
+    ...dicomLoaderEntries.flatMap((entry, i) => {
       const settings = dicomSettingsList[i] as MainSettings | undefined;
       if (!settings?.selections?.length) return [];
       const layer = createDicomTileLayer({
@@ -288,7 +288,7 @@ function buildImageLayers(args: {
 
 /** Settings, loader list, and layers for document-backed playback / authoring. */
 export function useViewerLayers(args: {
-  dicomIndexList?: DicomIndex[];
+  dicomLoaderEntries?: DicomLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
   jpegLoaderEntries: JpegLoaderEntry[];
   sourceChannels: Channel[];
@@ -308,7 +308,7 @@ export function useViewerLayers(args: {
   remountKey?: string | number;
 }) {
   const {
-    dicomIndexList = [],
+    dicomLoaderEntries = [],
     omeLoaderEntries,
     jpegLoaderEntries,
     sourceChannels,
@@ -346,11 +346,11 @@ export function useViewerLayers(args: {
   const loaderList = useMemo(
     () =>
       loaderListFromEntries({
-        dicomIndexList,
+        dicomLoaderEntries,
         omeLoaderEntries,
         jpegLoaderEntries,
       }),
-    [dicomIndexList, omeLoaderEntries, jpegLoaderEntries],
+    [dicomLoaderEntries, omeLoaderEntries, jpegLoaderEntries],
   );
 
   const { dicomSettingsList, omeSettingsList, jpegSettingsList } =
@@ -370,7 +370,7 @@ export function useViewerLayers(args: {
         ) as MainSettings;
 
       return {
-        dicomSettingsList: dicomIndexList.map(
+        dicomSettingsList: dicomLoaderEntries.map(
           ({ loader, modality, sourceImageId }) =>
             settingsFor(modality, loader, sourceImageId || undefined),
         ),
@@ -382,7 +382,7 @@ export function useViewerLayers(args: {
         ),
       };
     }, [
-      dicomIndexList,
+      dicomLoaderEntries,
       omeLoaderEntries,
       jpegLoaderEntries,
       toDocSettings,
@@ -427,7 +427,7 @@ export function useViewerLayers(args: {
   const imageLayers = useMemo(
     () =>
       buildImageLayers({
-        dicomIndexList,
+        dicomLoaderEntries,
         omeLoaderEntries,
         jpegLoaderEntries,
         // Live rendering must reach layers (not only mainSettingsList props).
@@ -440,7 +440,7 @@ export function useViewerLayers(args: {
         opacityPreview,
       }),
     [
-      dicomIndexList,
+      dicomLoaderEntries,
       omeLoaderEntries,
       jpegLoaderEntries,
       dicomSettingsWithLive,

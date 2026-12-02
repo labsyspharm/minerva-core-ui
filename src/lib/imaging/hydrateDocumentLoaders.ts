@@ -1,6 +1,6 @@
 import { resolveImageContentRole } from "@/lib/imaging/channelKind";
 import { loadDicomWeb, parseDicomWeb } from "@/lib/imaging/dicom.js";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoader, DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import {
   ensureFileHandlePermission,
   findFile,
@@ -30,7 +30,7 @@ import { wrapOmeLoaderJpegExport } from "./wrapOmeLoaderCubeRoot";
 export type HydrateDocumentLoadersResult = {
   jpegLoaderEntries: JpegLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
-  dicomIndexList: DicomIndex[];
+  dicomLoaderEntries: DicomLoaderEntry[];
   deniedHandleKeys: string[];
   /** Local source present but no handle in IDB/session (typical after Firefox refresh). */
   missingHandleKeys: string[];
@@ -70,7 +70,7 @@ export type HydrateDocumentLoadersOpts = {
 
 type ReadyDocumentLoaders = Pick<
   HydrateDocumentLoadersResult,
-  "jpegLoaderEntries" | "omeLoaderEntries" | "dicomIndexList"
+  "jpegLoaderEntries" | "omeLoaderEntries" | "dicomLoaderEntries"
 >;
 
 const omeLoaderRole = (im: Image): "intensity" | "segmentation" =>
@@ -119,7 +119,7 @@ export async function hydrateDocumentLoaders(
   opts: HydrateDocumentLoadersOpts = {},
 ): Promise<HydrateDocumentLoadersResult> {
   const jpegLoaderEntries: JpegLoaderEntry[] = [];
-  const dicomIndexList: DicomIndex[] = [];
+  const dicomLoaderEntries: DicomLoaderEntry[] = [];
   const deniedHandleKeys: string[] = [];
   const missingHandleKeys: string[] = [];
   const loaderErrors: string[] = [];
@@ -169,7 +169,11 @@ export async function hydrateDocumentLoaders(
     const ready = readyOme();
     if (ready.length === publishedCount) return;
     publishedCount = ready.length;
-    onLoaders({ jpegLoaderEntries, omeLoaderEntries: ready, dicomIndexList });
+    onLoaders({
+      jpegLoaderEntries,
+      omeLoaderEntries: ready,
+      dicomLoaderEntries,
+    });
   };
 
   const openOme = async (
@@ -271,14 +275,10 @@ export async function hydrateDocumentLoaders(
           calibrated,
           little_endian: true,
         });
-        // TODO --- fix types
-        dicomIndexList.push({
+        dicomLoaderEntries.push({
           series,
           modality,
-          loader: {
-            ...loader,
-            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
-          },
+          loader,
           sourceImageId: im.id,
         });
         break;
@@ -294,7 +294,7 @@ export async function hydrateDocumentLoaders(
   return {
     jpegLoaderEntries,
     omeLoaderEntries: readyOme(),
-    dicomIndexList,
+    dicomLoaderEntries,
     deniedHandleKeys,
     missingHandleKeys,
     loaderErrors,

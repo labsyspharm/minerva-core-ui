@@ -41,7 +41,7 @@ import {
   normalizeDicomWebSeriesUrl,
   parseDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoader, DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -411,7 +411,9 @@ const Content = (props: Props) => {
   const [omeLoaderEntries, setOmeLoaderEntries] = useState<OmeLoaderEntry[]>(
     [],
   );
-  const [dicomIndexList, setDicomIndexList] = useState([] as DicomIndex[]);
+  const [dicomLoaderEntries, setDicomLoaderEntries] = useState(
+    [] as DicomLoaderEntry[],
+  );
   const [deniedHandleKeys, setDeniedHandleKeys] = useState<string[]>([]);
   const [missingHandleKeys, setMissingHandleKeys] = useState<string[]>([]);
   const [missingStoryRoot, setMissingStoryRoot] = useState(false);
@@ -461,7 +463,7 @@ const Content = (props: Props) => {
     const shown = visibleGmmIds(liveImages);
     const loaderEntries: LoaderEntry[] = [].concat(
       omeLoaderEntries,
-      dicomIndexList,
+      dicomLoaderEntries,
     );
     reconcileGmm({
       loaderEntries,
@@ -470,7 +472,7 @@ const Content = (props: Props) => {
     });
     prevGmmShownRef.current = shown;
     void ensureInitPalette(activeStoryId);
-  }, [activeStoryId, omeLoaderEntries, gmmChannelKey, dicomIndexList]);
+  }, [activeStoryId, omeLoaderEntries, gmmChannelKey, dicomLoaderEntries]);
   React.useEffect(() => {
     if (!activeStoryId) return;
     void channelGroups;
@@ -570,7 +572,7 @@ const Content = (props: Props) => {
       return;
     }
     if (mode === "jpeg-ome-tiff") {
-      if (omeLoaderEntries.length === 0 && dicomIndexList.length === 0) {
+      if (omeLoaderEntries.length === 0 && dicomLoaderEntries.length === 0) {
         window.alert(
           "Couldn't export images. Load the original OME-TIFF or DICOM images first.",
         );
@@ -784,7 +786,7 @@ const Content = (props: Props) => {
       setJpegLoaderEntries((prev) =>
         prev.filter((e) => e.sourceImageId !== imageId),
       );
-      setDicomIndexList((prev) =>
+      setDicomLoaderEntries((prev) =>
         prev.filter((d) => d.sourceImageId !== imageId),
       );
 
@@ -902,7 +904,7 @@ const Content = (props: Props) => {
         setJpegLoaderEntries((prev) =>
           prev.filter((e) => e.sourceImageId !== prep.oldImageId),
         );
-        setDicomIndexList((prev) =>
+        setDicomLoaderEntries((prev) =>
           prev.filter((d) => d.sourceImageId !== prep.oldImageId),
         );
         setDeniedHandleKeys([]);
@@ -979,7 +981,7 @@ const Content = (props: Props) => {
   ) => {
     if (handles.length === 0) return;
     clearOmeDerivedCaches();
-    setDicomIndexList([]);
+    setDicomLoaderEntries([]);
     setLastOmeTiffUrl(null);
     let nextImages: Image[] = [];
     const entries: OmeLoaderEntry[] = [];
@@ -1159,7 +1161,7 @@ const Content = (props: Props) => {
   const onStartJpegUrl = async (url: string) => {
     jpegUrlLoadGenerationRef.current += 1;
     const loadGeneration = jpegUrlLoadGenerationRef.current;
-    setDicomIndexList([]);
+    setDicomLoaderEntries([]);
     setOmeLoaderEntries([]);
     const storyRoot = url.replace(/\/$/, "");
     const documentUrl = `${storyRoot}/document.json`;
@@ -1219,7 +1221,7 @@ const Content = (props: Props) => {
       loadGeneration !== omeTiffUrlLoadGenerationRef.current ||
       useDocumentStore.getState().activeStoryId !== storyIdAtStart;
     clearOmeDerivedCaches();
-    setDicomIndexList([]);
+    setDicomLoaderEntries([]);
     const loader = await loadOmeLoaderForRole(role, {
       kind: "url",
       url,
@@ -1357,7 +1359,7 @@ const Content = (props: Props) => {
     (result: Awaited<ReturnType<typeof hydrateLoadersFromImages>>) => {
       setJpegLoaderEntries(result.jpegLoaderEntries);
       setOmeLoaderEntries(result.omeLoaderEntries);
-      setDicomIndexList(result.dicomIndexList);
+      setDicomLoaderEntries(result.dicomLoaderEntries);
       setDeniedHandleKeys(result.deniedHandleKeys);
       setMissingHandleKeys(result.missingHandleKeys);
       setMissingStoryRoot(result.missingStoryRoot);
@@ -1436,7 +1438,7 @@ const Content = (props: Props) => {
       if (
         result.omeLoaderEntries.length +
           result.jpegLoaderEntries.length +
-          result.dicomIndexList.length >
+          result.dicomLoaderEntries.length >
         0
       ) {
         syncRegistryFromDocument();
@@ -1677,15 +1679,11 @@ const Content = (props: Props) => {
           calibrated: true,
           little_endian: true,
         });
-        // TODO --- fix types
         return {
           series,
           modality,
           displayName: label,
-          loader: {
-            ...loader,
-            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
-          },
+          loader,
           sourceImageId: crypto.randomUUID(),
         };
       }),
@@ -1795,7 +1793,7 @@ const Content = (props: Props) => {
     setJpegLoaderEntries((prev) =>
       prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
     );
-    setDicomIndexList((prev) => [
+    setDicomLoaderEntries((prev) => [
       ...prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
       ...indexList,
     ]);
@@ -1813,7 +1811,7 @@ const Content = (props: Props) => {
   useEffect(() => {
     const expectedIds = new Set(images.map((im) => im.id));
     const loadedIds = new Set(
-      [...jpegLoaderEntries, ...omeLoaderEntries, ...dicomIndexList]
+      [...jpegLoaderEntries, ...omeLoaderEntries, ...dicomLoaderEntries]
         .filter((entry) => expectedIds.has(entry.sourceImageId))
         .map((entry) => entry.sourceImageId),
     );
@@ -1823,7 +1821,9 @@ const Content = (props: Props) => {
     if (missingImages.length === 0) {
       setJpegLoaderEntries((prev) => reconcileLoaderEntries(prev, expectedIds));
       setOmeLoaderEntries((prev) => reconcileLoaderEntries(prev, expectedIds));
-      setDicomIndexList((prev) => reconcileLoaderEntries(prev, expectedIds));
+      setDicomLoaderEntries((prev) =>
+        reconcileLoaderEntries(prev, expectedIds),
+      );
       skipLoaderHydrateRef.current = false;
       return;
     }
@@ -1850,8 +1850,8 @@ const Content = (props: Props) => {
         setOmeLoaderEntries((prev) =>
           reconcileLoaderEntries(prev, expectedIds, result.omeLoaderEntries),
         );
-        setDicomIndexList((prev) =>
-          reconcileLoaderEntries(prev, expectedIds, result.dicomIndexList),
+        setDicomLoaderEntries((prev) =>
+          reconcileLoaderEntries(prev, expectedIds, result.dicomLoaderEntries),
         );
         setDeniedHandleKeys(result.deniedHandleKeys);
         setMissingHandleKeys(result.missingHandleKeys);
@@ -1877,7 +1877,7 @@ const Content = (props: Props) => {
     images,
     jpegLoaderEntries,
     omeLoaderEntries,
-    dicomIndexList,
+    dicomLoaderEntries,
     beginImageLoading,
     endImageLoading,
   ]);
@@ -1885,7 +1885,7 @@ const Content = (props: Props) => {
   const noLoader =
     jpegLoaderEntries.length === 0 &&
     omeLoaderEntries.length === 0 &&
-    dicomIndexList.length === 0;
+    dicomLoaderEntries.length === 0;
 
   useSyncJpegChannelFolders(
     jpegLoaderEntries,
@@ -1902,15 +1902,15 @@ const Content = (props: Props) => {
     if (omeLoaderEntries.length > 0) {
       return `${fileName || "ome-tiff"}\0${omeLoaderEntries.map((e) => e.sourceImageId).join("\0")}`;
     }
-    if (dicomIndexList.length > 0) {
-      return dicomIndexList.map((d) => d.series).join("|");
+    if (dicomLoaderEntries.length > 0) {
+      return dicomLoaderEntries.map((d) => d.series).join("|");
     }
     return "";
-  }, [jpegLoaderEntries, omeLoaderEntries, fileName, dicomIndexList]);
+  }, [jpegLoaderEntries, omeLoaderEntries, fileName, dicomLoaderEntries]);
 
   const onEnsureChannelHistograms = React.useCallback(
     async (channelIds: string[]) => {
-      const loaderEntries = [...omeLoaderEntries, ...dicomIndexList];
+      const loaderEntries = [...omeLoaderEntries, ...dicomLoaderEntries];
       if (loaderEntries.length === 0 || channelIds.length === 0) return;
       const imageKey = viewerImageKey;
       if (!imageKey) return;
@@ -1975,7 +1975,7 @@ const Content = (props: Props) => {
       if (next === prevChNow) return;
       docNow.setImages(applySourceChannelsToImages(docNow.images, next));
     },
-    [omeLoaderEntries, dicomIndexList, viewerImageKey],
+    [omeLoaderEntries, dicomLoaderEntries, viewerImageKey],
   );
 
   const storyImageSource = useDocumentStore((s) => s.metadata.imageSource);
@@ -1983,7 +1983,7 @@ const Content = (props: Props) => {
   const contrastEditable =
     storyImageSource !== JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE &&
     (omeLoaderEntries.length > 0 ||
-      dicomIndexList.length > 0 ||
+      dicomLoaderEntries.length > 0 ||
       jpegTransferFromImageSource(storyImageSource) === "cube-root");
   const channelProps = {
     hiddenChannel: true,
@@ -2074,7 +2074,7 @@ const Content = (props: Props) => {
   );
 
   const { loaderList, mainSettingsList, imageLayers } = useViewerLayers({
-    dicomIndexList,
+    dicomLoaderEntries,
     omeLoaderEntries,
     jpegLoaderEntries,
     sourceChannels: viewerSourceChannels,
@@ -2219,10 +2219,10 @@ const Content = (props: Props) => {
           const h = img?.sizeY ?? 0;
           const ch = img?.sizeC ?? 0;
           let label: string;
-          if (dicomIndexList.length > 0) {
+          if (dicomLoaderEntries.length > 0) {
             label =
               fileName ||
-              dicomIndexList
+              dicomLoaderEntries
                 .map((d) =>
                   d.modality ? `${d.series} (${d.modality})` : `${d.series}`,
                 )
@@ -2370,9 +2370,11 @@ const Content = (props: Props) => {
           onRequestFileAccess: requestLoaderFileAccess,
           missingHandleKeys,
           loadedImageIds: new Set(
-            [...omeLoaderEntries, ...jpegLoaderEntries, ...dicomIndexList].map(
-              (entry) => entry.sourceImageId,
-            ),
+            [
+              ...omeLoaderEntries,
+              ...jpegLoaderEntries,
+              ...dicomLoaderEntries,
+            ].map((entry) => entry.sourceImageId),
           ),
           onLocateImage: locateImage,
           needsStoryRootReconnect: missingStoryRoot,
@@ -2383,7 +2385,7 @@ const Content = (props: Props) => {
         const routerProps = {
           ...mainProps,
           noLoader,
-          dicomIndexList,
+          dicomLoaderEntries,
           omeLoaderEntries,
           exitPlaybackPreview,
           viewerImages,
@@ -2440,7 +2442,7 @@ const Content = (props: Props) => {
                     void startExport("jpeg-ome-tiff");
                   } else if (
                     omeLoaderEntries.length > 0 ||
-                    dicomIndexList.length > 0
+                    dicomLoaderEntries.length > 0
                   ) {
                     setExportSourcePrompt(true);
                   } else {

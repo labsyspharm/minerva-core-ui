@@ -1,14 +1,22 @@
 import type { JpegExportTransfer } from "./cubeRootEncoding";
 import type { Loader } from "./viv";
 
-export type LoaderFeatures = {
-  exportable: boolean;
-};
-
 export type LoaderEntry = {
   loader: Loader;
-  sourceImageId: string;
-  loaderFeatures?: LoaderFeatures;
+  imageId: string;
+  remote: boolean;
+  metadata: {
+    version: number;
+    lossy: boolean;
+    sizeX: number;
+    sizeY: number;
+    sizeC: number;
+    sizeZ: number;
+    sizeT: number;
+    pixelDataType: string;
+    umPerPixel: number;
+    channelNames: string[];
+  };
 };
 
 /** One OME-TIFF pyramid + the document `Image.id` carried on flat source channels. */
@@ -36,7 +44,7 @@ export type JpegLoaderEntry = LoaderEntry & {
 export type LoaderListItem = {
   loader: Loader;
   modality: string;
-  sourceImageId?: string;
+  imageId?: string;
 };
 export type LoaderList = LoaderListItem[];
 

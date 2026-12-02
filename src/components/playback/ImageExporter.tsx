@@ -8,7 +8,7 @@ import {
   type JpegExportTransfer,
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import { exportJpegOmeTiffStory } from "@/lib/imaging/exportJpegOmeTiff";
 import {
   encodeTileJpeg,
@@ -292,7 +292,7 @@ function isFullState(o: Partial<FullState>): o is FullState {
 export type ImageExporterProps = {
   directory_handle: Handle.Dir;
   stopExport: () => void;
-  dicomIndexList: DicomIndex[];
+  dicomLoaderEntries: DicomLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
   /** Default: JPEG OME-TIFF. `remote-url` writes sidecars only. Folder pyramids remain in code but are not selectable from the UI. */
   exportMode?: StoryExportMode;
@@ -301,7 +301,7 @@ export type ImageExporterProps = {
 };
 
 export const ImageExporter = (props: ImageExporterProps) => {
-  const { omeLoaderEntries, dicomIndexList } = props;
+  const { omeLoaderEntries, dicomLoaderEntries } = props;
   const { directory_handle } = props;
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const images = useDocumentStore((s) => s.images);
@@ -311,13 +311,13 @@ export const ImageExporter = (props: ImageExporterProps) => {
       const data = e.loader.data as LoaderPlane[] | undefined;
       if (data?.length && e.sourceImageId) m.set(e.sourceImageId, data);
     }
-    for (const d of dicomIndexList) {
+    for (const d of dicomLoaderEntries) {
       if (d.sourceImageId && d.loader.data?.length && !m.has(d.sourceImageId)) {
         m.set(d.sourceImageId, d.loader.data as unknown as LoaderPlane[]);
       }
     }
     return m;
-  }, [omeLoaderEntries, dicomIndexList]);
+  }, [omeLoaderEntries, dicomLoaderEntries]);
   const [progress, setProgress] = useState<Progress>({
     completed: 0,
     total: 0,
@@ -342,7 +342,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
   /** Frozen at Start so post-export store updates cannot re-trigger the job. */
   const armedSnapshotRef = React.useRef<{
     omeLoaderEntries: OmeLoaderEntry[];
-    dicomIndexList: DicomIndex[];
+    dicomLoaderEntries: DicomLoaderEntry[];
   } | null>(null);
 
   const docTransfer = jpegTransferFromImageSource(
@@ -354,7 +354,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     jpegTransfer === docTransfer;
 
   const armExport = () => {
-    armedSnapshotRef.current = { omeLoaderEntries, dicomIndexList };
+    armedSnapshotRef.current = { omeLoaderEntries, dicomLoaderEntries };
     setExportArmed(true);
   };
 
@@ -458,7 +458,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     const loaderEntries: OmeLoaderEntry[] =
       snap.omeLoaderEntries.length > 0
         ? snap.omeLoaderEntries
-        : snap.dicomIndexList
+        : snap.dicomLoaderEntries
             .filter((d) => d.sourceImageId)
             .map((d) => ({
               loader: d.loader as OmeLoaderEntry["loader"],
