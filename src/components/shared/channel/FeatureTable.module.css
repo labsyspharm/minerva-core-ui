@@ -14,58 +14,31 @@
   font-size: var(--minerva-size-note);
 }
 
-.toolbar {
+/* A table's one line: its name (or note), "⋯", trash, eye. */
+.head {
   display: flex;
   align-items: center;
-  gap: 2px;
   min-width: 0;
 }
 
-.viewTitle,
-.readOnlyNote {
-  flex: 1 1 auto;
+.title {
+  flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.viewTitle {
+  height: 22px;
   color: var(--minerva-ink);
 }
 
-.readOnlyNote {
+.note {
   color: var(--minerva-quiet);
 }
 
-/* On minervaTheme.input. */
-.field {
-  flex: 1 1 auto;
+/* On minervaTheme.input, as the Images tab's channel search. */
+.search {
+  width: 100%;
   min-width: 0;
   height: 22px;
   padding: 0 6px;
-  background: var(--minerva-wash);
-  appearance: none;
-}
-
-.textBtn {
-  flex: 0 0 auto;
-  height: 22px;
-  padding: 0 6px;
-  border: none;
-  background: transparent;
-  color: var(--minerva-ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.textBtn:hover:not(:disabled) {
-  background: var(--minerva-wash);
-}
-
-.textBtn:disabled {
-  color: var(--minerva-quiet);
-  cursor: default;
+  font-size: 12px;
 }
 
 .colPick {
@@ -87,6 +60,7 @@
 
 .colPick select {
   flex: 1 1 8ch;
+  height: 22px;
   min-width: 8ch;
   max-width: 16ch;
 }

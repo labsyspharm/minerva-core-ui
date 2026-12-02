@@ -15,8 +15,12 @@ import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisi
 import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
+import {
+  PanelActionButton,
+  PanelIconButton,
+} from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
 import { TruncatedName } from "@/components/shared/TruncatedName";
 import {
@@ -217,6 +221,7 @@ function useFeatureTableList(
 
   return {
     rows,
+    view,
     total: usingCache ? rows.length : total,
     filter,
     loadedOffset: usingCache ? 0 : loadedOffset,
@@ -254,7 +259,7 @@ export function FeatureCsvColumnPick(props: {
     <label>
       {label}
       <select
-        className={cx(minervaTheme.input, styles.field)}
+        className={minervaTheme.input}
         value={value}
         aria-label={`${label} column`}
         onChange={(e) => onChange(e.target.value)}
@@ -381,7 +386,7 @@ export function FeatureCsvAttachDialog(props: {
           <label>
             Mask
             <select
-              className={cx(minervaTheme.input, styles.field)}
+              className={minervaTheme.input}
               value={maskId}
               aria-label="Mask"
               onChange={(e) => setMaskId(e.target.value)}
@@ -409,18 +414,21 @@ export function FeatureCsvAttachDialog(props: {
 }
 
 /**
- * One table's classes as `waypoint` shows them. Edits write that waypoint's
- * class view; with no waypoint the list is read-only.
+ * One table's classes as `waypoint` shows them, under one line: `title`,
+ * "⋯" (Reset classes), `onDelete`'s trash and an eye for every class; then
+ * a search. Edits write that waypoint's class view; with no waypoint the
+ * list is read-only (`title` is then a quiet note).
  */
 function ClassViewList(props: {
   featureTableId: string;
   waypoint: Waypoint | undefined;
-  /** Extra controls at the end of the filter row. */
-  tools?: ReactNode;
+  title: string;
+  /** Deletes the table: a trash before the eye. */
+  onDelete?: () => void;
   /** Covers the rows, e.g. a prompt to choose the file again. */
   overlay?: ReactNode;
 }) {
-  const { featureTableId, waypoint, tools, overlay } = props;
+  const { featureTableId, waypoint, overlay } = props;
   const list = useFeatureTableList(featureTableId, waypoint);
   const previewOwner = useId();
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -472,40 +480,69 @@ function ClassViewList(props: {
     setPicker(null);
   }, [fadeColors, readOnly]);
 
+  // Open unless every class is off.
+  const vis = list.view?.visibility;
+  const anyShown = !(vis?.mode === "show" && vis.names.length === 0);
+  const search = (q: string) => {
+    list.setFilter(q);
+    scrollerRef.current?.scrollTo(0, 0);
+  };
+
   return (
     <>
-      <div className={styles.toolbar}>
-        <input
-          className={cx(minervaTheme.input, styles.field)}
-          type="text"
-          value={list.filter}
-          placeholder="Filter classes"
-          aria-label="Filter classes by name"
-          onChange={(e) => {
-            list.setFilter(e.target.value);
-            scrollerRef.current?.scrollTo(0, 0);
-          }}
+      <div className={cx(styles.head, minervaTheme.quietRow)}>
+        <TruncatedName
+          name={props.title}
+          className={cx(styles.title, readOnly && styles.note)}
         />
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.textBtn)}
-          disabled={readOnly}
-          onClick={() => setAllClassesVisible(waypointId, featureTableId, true)}
-        >
-          Show all
-        </button>
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.textBtn)}
+        <MoreMenu
+          name="Classes"
+          items={[
+            {
+              label: "Reset classes",
+              // Nothing to reset: no view (none without a waypoint).
+              disabled: !list.view,
+              onSelect: () => {
+                if (waypointId) resetClassView(waypointId, featureTableId);
+              },
+            },
+          ]}
+        />
+        {props.onDelete ? (
+          <PanelIconButton
+            variant="row"
+            title="Delete table"
+            aria-label="Delete table"
+            onClick={props.onDelete}
+          >
+            <TrashIcon aria-hidden />
+          </PanelIconButton>
+        ) : null}
+        <ChannelVisibilitySwatch
+          visible={anyShown}
+          title={anyShown ? "Hide all" : "Show all"}
+          ariaLabel={`${anyShown ? "Hide" : "Show"} all classes`}
           disabled={readOnly}
           onClick={() =>
-            setAllClassesVisible(waypointId, featureTableId, false)
+            setAllClassesVisible(waypointId, featureTableId, !anyShown)
           }
-        >
-          Hide all
-        </button>
-        {tools}
+        />
       </div>
+      {/* Escape clears it; empty, Escape is the page's. */}
+      <input
+        type="search"
+        className={cx(minervaTheme.input, styles.search)}
+        value={list.filter}
+        placeholder="Search classes"
+        aria-label="Search classes"
+        onChange={(e) => search(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key !== "Escape" || !e.currentTarget.value) return;
+          e.preventDefault();
+          e.stopPropagation();
+          search("");
+        }}
+      />
       <div
         ref={scrollerRef}
         className={cx(styles.scroller, panel.thinScrollbar)}
@@ -601,27 +638,6 @@ function ClassViewList(props: {
   );
 }
 
-function ClassViewReset(props: { featureTableId: string; waypoint: Waypoint }) {
-  const { featureTableId, waypoint } = props;
-  const hasView = useDocumentStore((s) => {
-    const featureTable = s.featureTables.find((c) => c.id === featureTableId);
-    return (
-      featureTable != null &&
-      classViewFor(waypoint, featureTable.sourceChannelId) != null
-    );
-  });
-  return (
-    <button
-      type="button"
-      className={cx(minervaTheme.focusRing, styles.textBtn)}
-      disabled={!hasView}
-      onClick={() => resetClassView(waypoint.id, featureTableId)}
-    >
-      Reset
-    </button>
-  );
-}
-
 /** Images tab: the class list under a mask line edits the waypoint on screen. */
 export function FeatureTableListBody(props: { featureTableId: string }) {
   const { featureTableId } = props;
@@ -652,49 +668,24 @@ export function FeatureTableListBody(props: { featureTableId: string }) {
 
   return (
     <div className={styles.root}>
-      <div className={styles.toolbar}>
-        {waypoint ? (
-          <>
-            <span className={styles.viewTitle} title={waypoint.title}>
-              {waypoint.title.trim() || "Untitled waypoint"}
-            </span>
-            <ClassViewReset
-              featureTableId={featureTableId}
-              waypoint={waypoint}
-            />
-          </>
-        ) : (
-          <span className={styles.readOnlyNote}>
-            {waypointCount === 0
-              ? "Add a waypoint to customize classes."
-              : "Select a waypoint to customize classes."}
-          </span>
-        )}
-      </div>
       <ClassViewList
         featureTableId={featureTableId}
         waypoint={waypoint}
-        tools={
-          <PanelIconButton
-            variant="row"
-            title="Delete table"
-            aria-label="Delete table"
-            onClick={() => {
-              if (sourceChannelId) void detachFeatureTable(sourceChannelId);
-            }}
-          >
-            <TrashIcon aria-hidden />
-          </PanelIconButton>
+        title={
+          waypoint
+            ? waypoint.title.trim() || "Untitled waypoint"
+            : waypointCount === 0
+              ? "Add a waypoint to customize classes."
+              : "Select a waypoint to customize classes."
         }
+        onDelete={() => {
+          if (sourceChannelId) void detachFeatureTable(sourceChannelId);
+        }}
         overlay={
           needsReselect ? (
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.textBtn)}
-              onClick={() => void restoreFile()}
-            >
+            <PanelActionButton onClick={() => void restoreFile()}>
               Choose file again
-            </button>
+            </PanelActionButton>
           ) : null
         }
       />
@@ -733,26 +724,21 @@ export function WaypointClassViews(props: {
         const loaded = hasIngestedFeatureTable(featureTable.id);
         return (
           <div key={featureTable.id} className={styles.root}>
-            <div className={styles.toolbar}>
-              <span className={styles.viewTitle} title={label}>
-                {label}
-              </span>
-              {loaded ? (
-                <ClassViewReset
-                  featureTableId={featureTable.id}
-                  waypoint={waypoint}
-                />
-              ) : null}
-            </div>
             {loaded ? (
               <ClassViewList
                 featureTableId={featureTable.id}
                 waypoint={waypoint}
+                title={label}
               />
             ) : (
-              <span className={styles.readOnlyNote}>
-                Table not loaded. Choose the file again in the Images tab.
-              </span>
+              <>
+                <div className={styles.head}>
+                  <TruncatedName name={label} className={styles.title} />
+                </div>
+                <span className={styles.note}>
+                  Table not loaded. Choose the file again in the Images tab.
+                </span>
+              </>
             )}
           </div>
         );
