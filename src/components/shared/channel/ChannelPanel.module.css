@@ -15,11 +15,19 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  transition: transform 0.5s ease 0s;
+  transition:
+    transform 0.5s ease 0s,
+    visibility 0s linear 0s;
 }
 
+/* Slid out past the viewer's edge, then hidden once there: its controls
+   can't take focus, which would scroll the viewer to show them. */
 .textWrap > div.core.hide {
   transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.5s ease 0s,
+    visibility 0s linear 0.5s;
 }
 
 .wrapContent {
