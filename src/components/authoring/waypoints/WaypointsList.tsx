@@ -600,7 +600,11 @@ const WaypointsList = (props: WaypointsListProps) => {
   const handleReorder = (dragged: Active, over: Over | null) => {
     if (!over) return;
     const indexOf = (id: unknown) => waypoints.findIndex((s) => s.id === id);
-    reorderStories(indexOf(dragged.id), indexOf(over.id));
+    const fromIndex = indexOf(dragged.id);
+    const toIndex = indexOf(over.id);
+    // Gone between pickup and drop (undo): splice treats -1 as the last row.
+    if (fromIndex === -1 || toIndex === -1) return;
+    reorderStories(fromIndex, toIndex);
   };
 
   const listHeader = (
