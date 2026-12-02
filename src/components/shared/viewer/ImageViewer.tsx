@@ -732,9 +732,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
     setViewerViewState(flat);
   }, [viewState, setViewportZoom, setViewerViewState]);
 
+  // Only a measured size: the window's is a guess (the store stays null).
   useEffect(() => {
-    setViewerViewportSize(viewportSize);
-  }, [viewportSize, setViewerViewportSize]);
+    if (viewportMeasured) setViewerViewportSize(viewportSize);
+  }, [viewportSize, viewportMeasured, setViewerViewportSize]);
 
   // Magic wand reads the visible region through this fetcher. Pixel size, not
   // world microns: the click path converts the view rect before calling it.
