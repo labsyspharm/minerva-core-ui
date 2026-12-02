@@ -17,6 +17,7 @@
 import type { ConfigWaypoint } from "../authoring/config";
 import { clampImageOpacity } from "../imaging/imageOpacity";
 import { effectiveOrientation } from "../imaging/imageOrientation";
+import { urlFileName } from "../imaging/sourceUrl";
 import { type Loader, loaderPixelSizeXY } from "../imaging/viv";
 import {
   importedLineStyle,
@@ -346,48 +347,37 @@ export function basenameImportLabel(basename: string): string {
 }
 
 /**
- * Display name suitable for a story title from the first document image
- * (OME-TIFF basename without extension, DICOMweb display basename, or URL leaf).
+ * An image's file name without its TIFF extension: its basename, else its
+ * URL's last segment, else its DICOMweb modality; null when it has none.
  */
+function imageFileLabel(im: Image): string | null {
+  const src = im.source;
+  const file =
+    (im.basename ?? "").trim() ||
+    (src?.kind === "url" ? urlFileName(src.url) : "");
+  if (file) return basenameImportLabel(file).trim() || file;
+  return src?.kind === "dicomWeb" ? src.modality.trim() || null : null;
+}
+
+/** A story title from the first document image's file name. */
 export function firstImageNameForStoryTitle(
   images: readonly Image[],
 ): string | null {
-  const im = images[0];
-  if (!im) return null;
-  const base = im.basename.trim();
-  if (base) {
-    const label = basenameImportLabel(base);
-    return label.trim() || base;
-  }
-  const src = im.source;
-  if (src?.kind === "dicomWeb") {
-    const modality = src.modality.trim();
-    if (modality) return modality;
-  }
-  if (src?.kind === "url") {
-    const leaf = src.url.split("/").pop()?.trim();
-    if (leaf) {
-      const label = basenameImportLabel(leaf);
-      return label.trim() || leaf;
-    }
-  }
-  return null;
+  return images[0] ? imageFileLabel(images[0]) : null;
 }
 
-/** Short per-image labels; identical basenames become `name`, `name (2)`, … */
+/**
+ * Each image's one name, wherever it shows (Images tab, viewer, legend): its
+ * label, else its file name without the extension; identical names become
+ * `name`, `name (2)`, …
+ */
 export function uniqueImageDisplayLabels(
   images: readonly Image[],
 ): Map<string, string> {
-  const rows = images.map((im) => {
-    const given = im.label?.trim();
-    if (given) return { id: im.id, base: given };
-    const trimmed = (im.basename ?? "").trim();
-    const base = trimmed
-      ? trimmed.replace(/\.ome\.tiff?$/i, "").replace(/\.tiff?$/i, "") ||
-        "Image"
-      : "Image";
-    return { id: im.id, base };
-  });
+  const rows = images.map((im) => ({
+    id: im.id,
+    base: im.label?.trim() || imageFileLabel(im) || "Image",
+  }));
   const counts = new Map<string, number>();
   for (const { base } of rows) counts.set(base, (counts.get(base) ?? 0) + 1);
   const seen = new Map<string, number>();

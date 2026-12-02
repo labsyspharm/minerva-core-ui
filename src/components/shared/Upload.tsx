@@ -75,6 +75,7 @@ import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import styles from "./Upload.module.css";
 
 export type { OmeImportResult };
@@ -223,22 +224,6 @@ function sourceFileReference(im: Image): string | null {
   }
   const base = im.basename.trim();
   return base || null;
-}
-
-function imageDisplayLabel(im: Image, index: number): string {
-  const given = im.label?.trim();
-  if (given) return given;
-  const base = im.basename.trim();
-  if (base) return base;
-  const src = im.source;
-  if (src?.kind === "url") {
-    const u = src.url;
-    return u.split("/").pop() || u;
-  }
-  if (src?.kind === "dicomWeb") {
-    return src.modality || "DICOMweb";
-  }
-  return `Image ${index + 1}`;
 }
 
 /** A file or URL whose name clearly says it's a mask. */
@@ -864,8 +849,10 @@ const Upload = (props: UploadProps) => {
     }
   };
 
-  const renderImageRow = (im: Image, index: number) => {
-    const title = imageDisplayLabel(im, index);
+  // As the viewer and legend name them ("X (2)" for a second "X").
+  const imageLabels = uniqueImageDisplayLabels(images);
+  const renderImageRow = (im: Image) => {
+    const title = imageLabels.get(im.id) ?? "Image";
     const localKey =
       im.source?.kind === "local" ? im.source.handleKey : undefined;
     const needsReselect =
