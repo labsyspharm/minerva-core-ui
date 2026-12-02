@@ -41,5 +41,4 @@
 
 .thinScrollbar::-webkit-scrollbar-thumb {
   background-color: var(--minerva-quiet);
-  border-radius: 0;
 }
