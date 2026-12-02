@@ -5,7 +5,9 @@ import {
   ScatterplotLayer,
 } from "@deck.gl/layers";
 import * as React from "react";
+import { cx } from "@/components/shared/cx";
 import ArrowDrawingIconUrl from "@/components/shared/icons/arrow-annotation-drawing.svg?url";
+import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { TextEditPanel } from "@/components/shared/tools/TextEditPanel";
 import { useSam2 } from "@/lib/sam2/useSam2";
 import { arrowLineDegeneratePolygon } from "@/lib/shapes/shapeGeometry";
@@ -464,26 +466,23 @@ export function DrawingOverlay() {
   return (
     <>
       {sam2.error && wand && !sam2.session ? (
-        <div className={styles.errorToast}>{sam2.error}</div>
+        <div className={cx(minervaTheme.surface, styles.notice)}>
+          {sam2.error}
+        </div>
       ) : null}
 
       {sam2.session && wand ? (
-        <div className={styles.hintBar}>
-          <span>
-            <strong>Click</strong> to add
-          </span>
-          <span>
-            <strong>Shift+Click</strong> to remove
-          </span>
-          <span>
-            <strong>Enter</strong> to confirm
-          </span>
-          <span>
-            <strong className={styles.hintCancel}>Esc</strong> to cancel
-          </span>
+        <div
+          className={cx(minervaTheme.surface, styles.notice, styles.hintBar)}
+        >
+          <span>Add (click)</span>
+          <span>Remove (Shift+click)</span>
+          <span>Confirm (Enter)</span>
+          <span>Cancel (Esc)</span>
           <span className={styles.hintCount}>
-            ({sam2.session.points.length} point
-            {sam2.session.points.length !== 1 ? "s" : ""})
+            {sam2.session.points.length === 1
+              ? "1 point"
+              : `${sam2.session.points.length} points`}
           </span>
         </div>
       ) : null}
