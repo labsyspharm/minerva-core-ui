@@ -192,7 +192,8 @@ function Group(props: Board & { group: ChannelGroup }) {
       ref={drop.setNodeRef}
       className={cx(
         styles.group,
-        open && styles.active,
+        // The open group: the shared selected-row look; .active only marks it.
+        open && cx(styles.active, minervaTheme.selectLeft),
         // While adding: the group being added to is framed, the rest dim.
         props.adding && (adding ? styles.addingFrame : styles.addingDim),
       )}

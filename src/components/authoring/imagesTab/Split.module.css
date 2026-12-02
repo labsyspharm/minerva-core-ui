@@ -77,11 +77,6 @@
   background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
 }
 
-.active {
-  background: var(--minerva-wash);
-  box-shadow: inset 2px 0 0 var(--minerva-blue);
-}
-
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
 .addingBar {
   position: sticky;
