@@ -6,12 +6,12 @@ function utcShort(iso: string): string | null {
 
 /**
  * Colophon from `__BUILD_TIME_ISO__` and `__BUILD_GIT_SHA__`: `text` is both
- * ("Updated … UTC · abc1234"), `label` the time part and `sha` the full sha.
+ * ("Updated … UTC · abc1234"), `updated` the time part and `sha` the full sha.
  */
 export function buildStamp(): {
   text: string;
   title: string;
-  label: string;
+  updated: string;
   sha: string;
 } | null {
   const iso = typeof __BUILD_TIME_ISO__ === "string" ? __BUILD_TIME_ISO__ : "";
@@ -24,7 +24,7 @@ export function buildStamp(): {
   return {
     text,
     title: [iso, sha].filter(Boolean).join("\n"),
-    label: updated,
+    updated,
     sha,
   };
 }
