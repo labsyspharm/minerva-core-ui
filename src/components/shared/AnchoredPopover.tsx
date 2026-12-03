@@ -8,7 +8,10 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "@/components/shared/cx";
-import { useClickOutside } from "@/components/shared/useClickOutside";
+import {
+  isInColorPicker,
+  useClickOutside,
+} from "@/components/shared/useClickOutside";
 
 const VIEWPORT_MARGIN = 8;
 
@@ -103,6 +106,7 @@ export function AnchoredPopover({
   useEffect(() => {
     const onScroll = (e: Event) => {
       if (e.target instanceof Node && ref.current?.contains(e.target)) return;
+      if (isInColorPicker(e.target)) return;
       closeRef.current();
     };
     const onResize = () => closeRef.current();

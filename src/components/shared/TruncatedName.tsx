@@ -4,10 +4,19 @@ import {
   useId,
   useRef,
   useState,
+  type WheelEvent,
 } from "react";
 import { cx } from "@/components/shared/cx";
 import PencilIcon from "@/components/shared/icons/pencil.svg?react";
 import styles from "./TruncatedName.module.css";
+
+/** Scrolls up or down: overflow that scrolls, with more than fits. */
+function scrolls(el: HTMLElement) {
+  return (
+    el.scrollHeight > el.clientHeight &&
+    /auto|scroll/.test(getComputedStyle(el).overflowY)
+  );
+}
 
 /**
  * A rename input in the peek's box, growing with the name. Enter or a click
@@ -77,12 +86,47 @@ export function TruncatedName(props: {
     setOwn(on);
     props.onRenaming?.(on);
   };
-  const text = <span className={styles.text}>{props.name}</span>;
+  const hostRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  // Before the peek shows: where the name's first letter sits on its line,
+  // so the peek draws the whole name from that same spot (centered in a
+  // chip, or before the "…") with the pencil after it.
+  const placePeek = () => {
+    const host = hostRef.current;
+    const text = textRef.current;
+    if (!host || !text || renaming) return;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const glyphs = range.getBoundingClientRect();
+    if (glyphs.width === 0) host.style.removeProperty("--peek-x");
+    else {
+      const x = glyphs.left - host.getBoundingClientRect().left;
+      host.style.setProperty("--peek-x", `${x}px`);
+    }
+  };
+  // The peek and rename box are fixed, so their containing block is the
+  // sidebar (its transform), not the list they sit in, and the wheel over
+  // them would scroll nothing: they hand it to that list.
+  const scrollList = (e: WheelEvent<HTMLSpanElement>) => {
+    if (!(e.target as Element).closest(`.${styles.box}`)) return;
+    let list = hostRef.current?.parentElement;
+    while (list && !scrolls(list)) list = list.parentElement;
+    list?.scrollBy(0, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+  };
+  const text = (
+    <span ref={textRef} className={styles.text}>
+      {props.name}
+    </span>
+  );
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: F2 from its control or pencil.
     <span
+      ref={hostRef}
       className={cx(styles.host, props.className)}
       style={{ anchorName } as CSSProperties}
+      onPointerEnter={placePeek}
+      onFocus={placePeek}
+      onWheel={scrollList}
       onKeyDown={(e) => {
         if (e.key !== "F2" || !onRenamed || renaming) return;
         e.preventDefault();

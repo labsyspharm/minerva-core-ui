@@ -84,6 +84,7 @@ function commitChannelColor(target: ChannelColorTarget) {
                           g: colorLive.g,
                           b: colorLive.b,
                         },
+                        awaitingColor: undefined,
                       }
                     : gc,
                 ),
@@ -137,19 +138,37 @@ function previewLiveColor(target: ChannelColorTarget, { r, g, b }: Color) {
   });
 }
 
-/** Previews each pick; the color is written when it closes (or the line goes). */
-function ChannelColorPicker(props: {
+/**
+ * Previews each pick, starting from the color `target` shows; the color is
+ * written when it closes (or the line goes), and a group's row, picked, locks.
+ */
+export function ChannelColorPicker(props: {
   target: ChannelColorTarget;
-  anchor: React.RefObject<HTMLElement>;
-  color: Color;
+  anchor: HTMLElement;
   onClose: () => void;
 }) {
   const { target } = props;
+  // The color it opens on; the picker keeps its own from there.
+  const [color] = React.useState(() => {
+    const doc = useDocumentStore.getState();
+    return colorOfTarget(
+      target,
+      useAppStore.getState().channelRendering,
+      flattenImageChannelsInDocumentOrder(doc.images),
+      doc.channelGroups,
+    );
+  });
   React.useEffect(() => () => commitChannelColor(target), [target]);
+  // The picker places itself on a ref; this one stays put while it's open.
+  const anchor = React.useMemo(
+    () => ({ current: props.anchor }),
+    [props.anchor],
+  );
+  if (!color) return null;
   return (
     <ColorPickerPopover
-      anchor={props.anchor}
-      color={props.color}
+      anchor={anchor}
+      color={color}
       onChange={(rgb) => previewLiveColor(target, rgb)}
       onClose={props.onClose}
     />
@@ -166,7 +185,6 @@ function ChannelColorButton(props: {
     <PanelIconButton
       variant="row"
       className={busy ? minervaTheme.busyOverlay : undefined}
-      style={{ color: "#fff" }}
       title={busy ? "Optimizing color…" : "Change color"}
       aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
@@ -301,8 +319,7 @@ export function ChannelEditor(props: {
   );
   const [picking, setPicking] = React.useState<{
     target: ChannelColorTarget;
-    anchor: React.RefObject<HTMLElement>;
-    color: Color;
+    anchor: HTMLElement;
   } | null>(null);
   const sourceChannels = React.useMemo(
     () => flattenImageChannelsInDocumentOrder(images),
@@ -384,19 +401,8 @@ export function ChannelEditor(props: {
   };
 
   // Opens the picker on the color button; a second click closes it.
-  const toggleColor = (el: HTMLElement) => {
-    const shown = colorOfTarget(
-      colorTargetForRow,
-      channelRendering,
-      sourceChannels,
-      channelGroups,
-    );
-    setPicking(
-      !picking && shown
-        ? { target: colorTargetForRow, anchor: { current: el }, color: shown }
-        : null,
-    );
-  };
+  const toggleColor = (el: HTMLElement) =>
+    setPicking(picking ? null : { target: colorTargetForRow, anchor: el });
 
   const contrast = !showHistogram
     ? null
@@ -439,18 +445,21 @@ export function ChannelEditor(props: {
               />
             ) : null}
           </div>
-          {/* A mask's table is attached from its "⋯" (`actions`). */}
-          {mask || rgbDisplay ? null : (
-            <ChannelColorButton
-              busy={palettePendingIds.includes(sc.id)}
-              ariaLabel={`Change color of ${sc.name}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleColor(e.currentTarget);
-              }}
-            />
-          )}
-          <div className={styles.channelRowTrailing}>{props.actions}</div>
+          {/* Palette leads the end icons, so it spaces like them; a mask's
+              table is attached from its "⋯" (`actions`). */}
+          <div className={styles.channelRowTrailing}>
+            {mask || rgbDisplay ? null : (
+              <ChannelColorButton
+                busy={palettePendingIds.includes(sc.id)}
+                ariaLabel={`Change color of ${sc.name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleColor(e.currentTarget);
+                }}
+              />
+            )}
+            {props.actions}
+          </div>
         </div>
         {tableId ? (
           <div className={styles.maskControlsPanel}>

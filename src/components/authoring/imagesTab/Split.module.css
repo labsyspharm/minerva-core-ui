@@ -111,7 +111,8 @@
   right: calc(100% + 7px);
 }
 
-.active .name {
+/* On the name's box, so its peek is as bold as the name. */
+.active .nameBox {
   font-weight: 600;
 }
 
@@ -158,7 +159,7 @@
 .chLines {
   display: grid;
   grid-column: 2 / -1;
-  grid-template-columns: max-content minmax(0, 1fr) auto auto;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
   gap: 2px 8px;
   /* Right edge as the group line's (.acts), so each line's "⋯", trash and
@@ -223,6 +224,14 @@
 .imageBody > .unused > div,
 .imageBody > .unused > span > :is(div, span) {
   border-style: dashed;
+}
+
+/* Hovered, its edge goes solid, as every chip's hover edge (ChannelChip):
+   dashes under that edge's inner line read as noise. */
+.imageBody > .unused:not(:has([aria-disabled="true"])):hover
+  > span
+  > :is(div, span) {
+  border-style: solid;
 }
 
 /* Between a closed group line's images. */
@@ -298,22 +307,16 @@
   grid-column: 3;
 }
 
-/* Optimize colors: lock chips to keep, Optimize recolors the rest. */
+/* Optimize colors: a chip, palette and lock per channel. Its dialog
+   (MoreMenu's panel className) is only as wide as the rows, without the
+   menu's own minimum. */
+.optDialog[role="dialog"] {
+  min-width: 0;
+  width: max-content;
+}
+
 .optPanel {
-  width: 15rem;
-  padding: 8px;
-}
-
-.optHead {
-  color: var(--minerva-ink);
-  font-weight: 500;
-}
-
-.optHint {
-  margin: 2px 0 8px;
-  color: var(--minerva-quiet);
-  font-size: 12px;
-  line-height: 1.35;
+  padding: 6px;
 }
 
 .optRows {
@@ -327,32 +330,37 @@
   overflow-y: auto;
   list-style: none;
 }
-
-/* On minervaTheme.menuItem: a chip, its lock, "Locked". */
 .optRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 2px 4px;
-  color: var(--minerva-quiet);
-  font-size: 12px;
+  gap: 4px;
+  font-size: 13px;
 }
-
-.optRow[aria-pressed="true"] {
+/* On minervaTheme.bare: a compact icon, quiet until its row is hovered. */
+.optRow .optIcon {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.optIcon svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+.optRow:hover .optIcon:not(:disabled),
+.optIcon[aria-expanded="true"],
+.optIcon[aria-pressed="true"] {
   color: var(--minerva-ink);
 }
-
-.optLock {
-  flex: none;
-  width: 12px;
-  height: 12px;
+.optIcon:disabled {
+  cursor: default;
 }
-
 .optFoot {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-top: 8px;
+  margin-top: 6px;
+}
+.optGo {
+  width: 100%;
+  justify-content: center;
 }
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
