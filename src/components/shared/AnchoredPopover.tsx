@@ -15,9 +15,9 @@ import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
  * A fixed popover under `anchor`, right edges lined up (`align` "end", the
  * default) or left ("start"), or above it near the window's bottom; rendered
  * only while open. Placed before paint (hidden until then), it then focuses
- * its first control. Escape closes it and refocuses the anchor (or the button in it); a
- * click elsewhere, a scroll outside it or a resize closes it too. New content
- * (a menu becoming a panel) wants a new `key`, to be focused again.
+ * its first control. Escape closes it and refocuses the anchor (or the button
+ * in it); a click elsewhere, a scroll outside it or a resize closes it too. New
+ * content (a menu becoming a panel) wants a new `key`, to be focused again.
  */
 export function AnchoredPopover({
   anchor,
@@ -31,7 +31,7 @@ export function AnchoredPopover({
   anchor: RefObject<HTMLElement | null>;
   align?: "start" | "end";
   onClose: () => void;
-  role: "menu" | "listbox" | "dialog";
+  role: "menu" | "dialog";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState<{ top: number; left: number } | null>(null);
@@ -90,7 +90,7 @@ export function AnchoredPopover({
   }, []);
 
   return createPortal(
-    // biome-ignore lint/a11y/noStaticElementInteractions: role is the caller's (menu, listbox or dialog).
+    // biome-ignore lint/a11y/noStaticElementInteractions: role is the caller's (menu or dialog).
     <div
       ref={ref}
       role={role}

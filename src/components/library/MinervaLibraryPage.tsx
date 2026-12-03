@@ -245,8 +245,8 @@ function LibraryBuildInfo() {
     <div className={cx(styles.buildInfo, minervaTheme.quietRow)} ref={ref}>
       {open ? (
         <div className={styles.buildInfoStamp} title={BUILD_STAMP.title}>
-          {BUILD_STAMP.label}
-          {BUILD_STAMP.label && BUILD_STAMP.sha ? " · " : null}
+          {BUILD_STAMP.updated}
+          {BUILD_STAMP.updated && BUILD_STAMP.sha ? " · " : null}
           {BUILD_STAMP.sha ? (
             <a
               className={minervaTheme.focusRing}
