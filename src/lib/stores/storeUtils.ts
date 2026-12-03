@@ -340,7 +340,7 @@ export function removeImageFromDocument(
 }
 
 /** Strip the OME-TIFF extension to derive a short import label from a basename. */
-export function basenameImportLabel(basename: string): string {
+function basenameImportLabel(basename: string): string {
   const trimmed = basename.trim();
   if (!trimmed) return "Mask";
   return trimmed.replace(/\.ome\.tiff?$/i, "").replace(/\.tiff?$/i, "");
@@ -350,20 +350,13 @@ export function basenameImportLabel(basename: string): string {
  * An image's file name without its TIFF extension: its basename, else its
  * URL's last segment, else its DICOMweb modality; null when it has none.
  */
-function imageFileLabel(im: Image): string | null {
+export function imageFileLabel(im: Image): string | null {
   const src = im.source;
   const file =
     (im.basename ?? "").trim() ||
     (src?.kind === "url" ? urlFileName(src.url) : "");
   if (file) return basenameImportLabel(file).trim() || file;
   return src?.kind === "dicomWeb" ? src.modality.trim() || null : null;
-}
-
-/** A story title from the first document image's file name. */
-export function firstImageNameForStoryTitle(
-  images: readonly Image[],
-): string | null {
-  return images[0] ? imageFileLabel(images[0]) : null;
 }
 
 /**

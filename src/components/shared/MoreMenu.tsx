@@ -1,10 +1,4 @@
-import {
-  Fragment,
-  type ReactNode,
-  type RefObject,
-  useRef,
-  useState,
-} from "react";
+import { Fragment, type ReactNode, useRef, useState } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
@@ -15,11 +9,8 @@ type MenuPick = {
   label: string;
   title?: string;
   disabled?: boolean;
-  /**
-   * Runs on a pick, which closes the menu; `anchor` (its button) can anchor
-   * a fly-out, e.g. Replace image.
-   */
-  onSelect?: (anchor: RefObject<HTMLButtonElement | null>) => void;
+  /** Runs on a pick, which closes the menu. */
+  onSelect?: () => void;
 };
 
 type MoreMenuItem = MenuPick & {
@@ -94,7 +85,7 @@ export function MoreMenu(props: {
   );
   const pick = (item: MenuPick) => () => {
     close();
-    item.onSelect?.(anchor);
+    item.onSelect?.();
   };
   return (
     <>

@@ -28,7 +28,6 @@ import {
   rgbToHex,
 } from "@/lib/imaging/sourceChannelStyle";
 import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
-import { basenameImportLabel } from "@/lib/stores/storeUtils";
 import { isMobileDevice } from "@/lib/viewer/isMobileDevice";
 import styles from "./ChannelLegend.module.css";
 
@@ -104,12 +103,6 @@ export function legendChannelFromSource(
     channel_uuid: sc.id,
     mask: isMaskChannel(sc),
   };
-}
-
-export function legendLabelForImage(basename: string): string {
-  const trimmed = basename.trim();
-  if (!trimmed) return "Image";
-  return basenameImportLabel(trimmed) || trimmed;
 }
 
 function legendRowVisible(

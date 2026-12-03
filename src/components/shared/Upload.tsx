@@ -16,8 +16,8 @@ import {
 import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
 import MoveIcon from "@/components/shared/icons/move.svg?react";
+import SearchIcon from "@/components/shared/icons/search.svg?react";
 import TrashIcon from "@/components/shared/icons/trash.svg?react";
-import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
@@ -94,14 +94,14 @@ export type OmeImportRequest = {
 
 /**
  * Hooks for the author Images tab. Each image is a grid line: its name
- * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange,
- * "⋯" (Replace image), Delete and `renderImageHeaderEnd` (quiet at rest);
+ * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange /
+ * Replace / Delete and `renderImageHeaderEnd` (quiet at rest);
  * `renderImageBody` goes under it.
  */
 export type UploadSlots = {
   /** Under each image's line (its channels). */
   renderImageBody?: (image: Image) => ReactNode;
-  /** Cells on each image's line, before Arrange, "⋯" and Delete. */
+  /** Cells on each image's line, before Arrange / Replace / Delete. */
   renderImageHeaderExtra?: (image: Image) => ReactNode;
   /** Last on each image's line, after Delete (its eye). */
   renderImageHeaderEnd?: (image: Image) => ReactNode;
@@ -290,17 +290,12 @@ const Upload = (props: UploadProps) => {
   if (pointTarget && !images.some((im) => im.id === pointTarget.imageId)) {
     setPopup(null);
   }
-  // It and the inline strip share one draft; each starts empty.
-  const openPopup = (next: Popup | null) => {
-    setPopup(next);
+  // Its control again closes it. It and the inline strip share one draft;
+  // each starts empty.
+  const togglePopup = (next: Popup) => {
+    setPopup(popup?.anchor.current === next.anchor.current ? null : next);
     setUrlDraft("");
     setImportError(null);
-  };
-  // Its control again closes it.
-  const togglePopup = (next: Popup) => {
-    const same =
-      popup?.mode === next.mode && popup.anchor.current === next.anchor.current;
-    openPopup(same ? null : next);
   };
 
   // A cleared name goes back to the file's.
@@ -705,7 +700,7 @@ const Upload = (props: UploadProps) => {
     }
   };
 
-  const acceptUrlDraft = useCallback(() => {
+  const acceptUrlDraft = useCallback(async () => {
     if (disabled) return;
     if (!urlReady) {
       setStripErrorAt("url");
@@ -713,20 +708,9 @@ const Upload = (props: UploadProps) => {
       return;
     }
     const url = urlDraft.trim();
-    if (pointTarget) {
-      setUrlDraft("");
-      void applyPointedSource({ kind: "url", url });
-      return;
-    }
+    if (await applyPointedSource({ kind: "url", url })) return;
     openPending({ kind: "url", url });
-  }, [
-    applyPointedSource,
-    disabled,
-    openPending,
-    pointTarget,
-    urlDraft,
-    urlReady,
-  ]);
+  }, [applyPointedSource, disabled, openPending, urlDraft, urlReady]);
 
   acceptDroppedFilesRef.current = async (dt) => {
     if (disabled) return;
@@ -858,32 +842,47 @@ const Upload = (props: UploadProps) => {
     const title = imageLabels.get(im.id) ?? "Image";
     const localKey =
       im.source?.kind === "local" ? im.source.handleKey : undefined;
-    const needsReselect =
-      !!localKey && missingHandleKeys.includes(localKey) && !!onLocateImage;
+    const missingFile = !!localKey && missingHandleKeys.includes(localKey);
     const unloaded = !loadedImageIds?.has(im.id);
     const relativeUnloaded =
       im.source?.kind === "url" &&
       isRelativeOmeTiffUrl(im.source.url) &&
       unloaded;
-    // Files that may only need permission again (after a reload) ask for it
-    // first; a relative TIFF still unloaded after that is located. An open
-    // image needs nothing, whatever other files are waiting on.
-    const needsPermission =
-      needsFileAccess &&
-      !!onRequestFileAccess &&
-      (im.source?.kind === "local"
-        ? !needsReselect && unloaded
-        : relativeUnloaded);
-    const needsLocateFile =
-      !!onLocateImage && relativeUnloaded && !needsPermission;
-    const needsStoryDir =
+    // What an unopened image needs first. Files that may only need permission
+    // again (after a reload) ask for it; a file still missing after that is
+    // located. An open image needs nothing, whatever other files wait on.
+    let access: { label: string; run: (el: HTMLElement) => void } | null = null;
+    if (
       needsStoryRootReconnect &&
-      !!onReconnectStoryRoot &&
       im.source?.kind === "jpeg" &&
-      jpegSourceNeedsLocalRoot(im.source.url);
-    const showAccessRow =
-      needsReselect || needsLocateFile || needsPermission || needsStoryDir;
-    const fileReference = showAccessRow ? sourceFileReference(im) : null;
+      jpegSourceNeedsLocalRoot(im.source.url)
+    ) {
+      access = {
+        label: "Choose story folder",
+        run: () => void onReconnectStoryRoot?.(),
+      };
+    } else if (
+      needsFileAccess &&
+      (im.source?.kind === "local"
+        ? !missingFile && unloaded
+        : relativeUnloaded)
+    ) {
+      access = {
+        label: "Allow file access",
+        run: () => void onRequestFileAccess?.(),
+      };
+    } else if (missingFile || relativeUnloaded) {
+      access = {
+        label: "Locate file",
+        run: (el) =>
+          togglePopup({
+            mode: "locate",
+            imageId: im.id,
+            anchor: { current: el },
+          }),
+      };
+    }
+    const fileReference = access ? sourceFileReference(im) : null;
 
     const pointing = pointTarget?.imageId === im.id ? pointTarget.mode : null;
     const removeImage = () => {
@@ -911,7 +910,7 @@ const Upload = (props: UploadProps) => {
       <article key={im.id} className={styles.imageRow}>
         {/* A file to allow or locate shows only that and Delete: its
             channels, arranging and replacing wait until it opens. */}
-        {showAccessRow ? (
+        {access ? (
           <div className={styles.fileAccessRow}>
             {fileReference ? (
               <div className={styles.fileAccessName} title={fileReference}>
@@ -922,26 +921,13 @@ const Upload = (props: UploadProps) => {
               className={styles.fileAccessAction}
               active={pointing === "locate"}
               aria-pressed={
-                needsReselect || needsLocateFile
+                access.label === "Locate file"
                   ? pointing === "locate"
                   : undefined
               }
-              onClick={(e) => {
-                if (needsStoryDir) void onReconnectStoryRoot?.();
-                else if (needsReselect || needsLocateFile) {
-                  togglePopup({
-                    mode: "locate",
-                    imageId: im.id,
-                    anchor: { current: e.currentTarget },
-                  });
-                } else void onRequestFileAccess?.();
-              }}
+              onClick={(e) => access.run(e.currentTarget)}
             >
-              {needsStoryDir
-                ? "Choose story folder"
-                : needsReselect || needsLocateFile
-                  ? "Locate file"
-                  : "Allow file access"}
+              {access.label}
             </PanelActionButton>
             {deleteButton(styles.fileAccessAction)}
           </div>
@@ -988,24 +974,24 @@ const Upload = (props: UploadProps) => {
                 >
                   <MoveIcon aria-hidden />
                 </PanelIconButton>
-                {onReplaceImage &&
-                im.source?.kind !== "jpeg" &&
+                {im.source?.kind !== "jpeg" &&
                 im.source?.kind !== "dicomWeb" ? (
-                  <MoreMenu
-                    name={title}
-                    items={[
-                      {
-                        label: "Replace image",
-                        // Its fly-out opens under the "⋯".
-                        onSelect: (anchor) =>
-                          openPopup({
-                            mode: "replace",
-                            imageId: im.id,
-                            anchor,
-                          }),
-                      },
-                    ]}
-                  />
+                  <PanelIconButton
+                    variant="row"
+                    title="Replace image"
+                    aria-label={`Replace ${title}`}
+                    aria-pressed={pointing === "replace"}
+                    active={pointing === "replace"}
+                    onClick={(e) =>
+                      togglePopup({
+                        mode: "replace",
+                        imageId: im.id,
+                        anchor: { current: e.currentTarget },
+                      })
+                    }
+                  >
+                    <SearchIcon aria-hidden />
+                  </PanelIconButton>
                 ) : null}
                 {deleteButton()}
                 {renderImageHeaderEnd?.(im)}
@@ -1063,7 +1049,7 @@ const Upload = (props: UploadProps) => {
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
-                acceptUrlDraft();
+                void acceptUrlDraft();
               }
             }}
           />

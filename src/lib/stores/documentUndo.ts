@@ -12,10 +12,6 @@ export function syncAppStoreChannelMirrorsFromDocument(): void {
   const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
   const groups = doc.channelGroups;
 
-  const groupNames = Object.fromEntries(
-    groups.map(({ name, id }) => [id, name]),
-  );
-
   const app = useAppStore.getState();
   const visibility = applyVisibilityTransition(
     sourceChannels,
@@ -37,7 +33,6 @@ export function syncAppStoreChannelMirrorsFromDocument(): void {
         : (groups[0]?.id ?? null);
 
   useAppStore.setState({
-    groupNames,
     channelVisibilities,
     channelGroupRowVisibilities: visibility.channelGroupRowVisibilities,
     activeChannelGroupId: nextActiveId,

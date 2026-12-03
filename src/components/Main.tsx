@@ -46,6 +46,7 @@ import {
   hasAuthorShellSupport,
   hasDirectoryPickerAccess,
   loadOmeLoaderForRole,
+  toFile,
 } from "@/lib/imaging/filesystem";
 import { channelFloatRange } from "@/lib/imaging/floatRange";
 import {
@@ -103,7 +104,6 @@ import {
   UNTITLED_STORY,
 } from "@/lib/persistence/storyPersistence";
 import { useStoryAutoSave } from "@/lib/persistence/useAutoSave";
-import { useImageFileHandle } from "@/lib/persistence/useImageFileHandle";
 import { applyOmeRoisFromLoaderToWaypoint } from "@/lib/shapes/applyOmeRoisToDocument";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Image } from "@/lib/stores/documentSchema";
@@ -119,7 +119,7 @@ import { syncAppStoreChannelMirrorsFromDocument } from "@/lib/stores/documentUnd
 import {
   applyLoaderPixelSizeToImage,
   applySourceChannelsToImages,
-  firstImageNameForStoryTitle,
+  imageFileLabel,
   removeImageFromDocument,
   setImageBasename,
   setImageContentRole,
@@ -159,7 +159,7 @@ import styles from "./Main.module.css";
 function maybeDefaultStoryTitleFromFirstImage(): void {
   const doc = useDocumentStore.getState();
   if (!isBlankOrUntitledStoryTitle(doc.metadata.title)) return;
-  const name = firstImageNameForStoryTitle(doc.images);
+  const name = doc.images[0] ? imageFileLabel(doc.images[0]) : null;
   if (!name) return;
   doc.setMetadata({ title: name });
 }
@@ -731,22 +731,10 @@ const Content = () => {
     hasPendingLibraryImport(),
   );
   /**
-   * Only the latest `beginImageLoading` epoch may clear the overlay. Prevents a
-   * finished hydrate from hiding loading for a newer import.
+   * Only the latest load's epoch may clear the overlay. Prevents a finished
+   * hydrate from hiding loading for a newer import.
    */
   const imageLoadEpochRef = React.useRef(0);
-
-  const beginImageLoading = React.useCallback(() => {
-    const epoch = ++imageLoadEpochRef.current;
-    setIsLoadingImage(true);
-    return epoch;
-  }, []);
-
-  const endImageLoading = React.useCallback((epoch: number) => {
-    if (epoch === imageLoadEpochRef.current) {
-      setIsLoadingImage(false);
-    }
-  }, []);
 
   /** Force-clear (cancel / demo already loaded) and invalidate in-flight owners. */
   const clearImageLoading = React.useCallback(() => {
@@ -761,7 +749,8 @@ const Content = () => {
    */
   const withImageLoading = React.useCallback(
     async (load: () => Promise<void>, failure?: string) => {
-      const loadEpoch = beginImageLoading();
+      const loadEpoch = ++imageLoadEpochRef.current;
+      setIsLoadingImage(true);
       try {
         await load();
       } catch (e) {
@@ -769,10 +758,10 @@ const Content = () => {
         console.error("[minerva] image load failed", e);
         if (failure) window.alert(e instanceof Error ? e.message : failure);
       } finally {
-        endImageLoading(loadEpoch);
+        if (loadEpoch === imageLoadEpochRef.current) setIsLoadingImage(false);
       }
     },
-    [beginImageLoading, endImageLoading],
+    [],
   );
 
   /**
@@ -1201,9 +1190,6 @@ const Content = () => {
     return { ok: true };
   };
 
-  const onStartOmeTiffRef = React.useRef(onStartOmeTiff);
-  onStartOmeTiffRef.current = onStartOmeTiff;
-
   /**
    * Loader state from a hydrate. With `expectedIds` (the document's image
    * ids), its loaders join the ones already open for those images instead of
@@ -1352,27 +1338,6 @@ const Content = () => {
           setImportRevision((r) => r + 1);
         }
       }, "Couldn't load image."),
-    [applyHydratedLoaders, withImageLoading],
-  );
-
-  /** The story's saved image file, reopened on mount (see useImageFileHandle). */
-  const onRestoredOmeHandle = React.useCallback(
-    async (restored: Handle.File) => {
-      useAppStore.getState().clearOverlayLayers();
-      const doc = useDocumentStore.getState();
-      if (doc.images.some((im) => im.source)) {
-        // Its permission was already granted.
-        await withImageLoading(async () => {
-          applyHydratedLoaders(await hydrateLoadersFromImages(doc.images));
-          syncAppStoreChannelMirrorsFromDocument();
-          setImportRevision((r) => r + 1);
-        });
-        return;
-      }
-      const file = await restored.getFile();
-      await onStartOmeTiffRef.current(file.name, [restored]);
-      setImportRevision((r) => r + 1);
-    },
     [applyHydratedLoaders, withImageLoading],
   );
 
@@ -1788,11 +1753,6 @@ const Content = () => {
     });
   }, []);
 
-  const onAllow = useImageFileHandle(
-    activeStoryId ? `story:${activeStoryId}:img-1` : undefined,
-    onRestoredOmeHandle,
-  );
-
   const importOme = async (req: OmeImportRequest): Promise<OmeImportResult> => {
     try {
       if (req.append) {
@@ -1905,7 +1865,7 @@ const Content = () => {
   };
 
   const uploadProps = {
-    onAllow,
+    onAllow: toFile,
     importRevision,
     onImportOme: importOme,
     onImportDicomWeb: importDicomWeb,

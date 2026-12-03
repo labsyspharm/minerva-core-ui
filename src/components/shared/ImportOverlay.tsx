@@ -12,10 +12,10 @@ import styles from "./ImportOverlay.module.css";
  */
 export function ImportOverlay(props: {
   title: string;
-  children?: ReactNode;
+  children: ReactNode;
   error?: string | null;
   busy?: boolean;
-  busyLabel?: string;
+  busyLabel: string;
   cancelDisabled?: boolean;
   importDisabled?: boolean;
   onCancel: () => void;
@@ -54,11 +54,9 @@ export function ImportOverlay(props: {
       <div id={titleId} className={styles.file}>
         <TruncatedName name={props.title} />
       </div>
-      {props.children != null ? (
-        <fieldset disabled={props.importDisabled} className={styles.fields}>
-          {props.children}
-        </fieldset>
-      ) : null}
+      <fieldset disabled={props.importDisabled} className={styles.fields}>
+        {props.children}
+      </fieldset>
       {props.error ? (
         <div className={styles.error} role="alert">
           {props.error}
@@ -79,7 +77,7 @@ export function ImportOverlay(props: {
           {busy ? (
             <>
               <span className={minervaTheme.spinnerSm} aria-hidden="true" />
-              {props.busyLabel ?? "Importing…"}
+              {props.busyLabel}
             </>
           ) : (
             "Import"
