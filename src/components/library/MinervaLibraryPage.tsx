@@ -484,7 +484,6 @@ export function MinervaLibraryPage() {
                   title="New story"
                   icon={<PlusIcon aria-hidden />}
                   align="start"
-                  disabled={shelfBusy}
                   items={[
                     {
                       label: "New story",

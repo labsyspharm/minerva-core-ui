@@ -1,16 +1,21 @@
-import { type ReactNode, useRef, useState } from "react";
+import { Fragment, type ReactNode, useRef, useState } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 
-type MoreMenuItem = {
+type MenuPick = {
   label: string;
   title?: string;
   disabled?: boolean;
   /** Runs on a pick, which closes the menu. */
   onSelect?: () => void;
+};
+
+type MoreMenuItem = MenuPick & {
+  /** Shown under it, indented, on a pick (which keeps the menu open). */
+  submenu?: MenuPick[];
   /** Opened in the menu's place on a pick (a dialog), e.g. Optimize colors. */
   panel?: {
     label: string;
@@ -33,22 +38,23 @@ export function MoreMenu(props: {
   /** The button's icon and name, when not "⋯" and "More" (e.g. "+"). */
   icon?: ReactNode;
   title?: string;
-  /** The button's size: a row's (the default) or a bar's ("header"). */
-  variant?: "header" | "row";
   /** Right edges lined up (the default), or left ("start") at a left edge. */
   align?: "start" | "end";
-  disabled?: boolean;
   /** The button's class. */
   triggerClassName?: string;
 }) {
-  const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
+  // Shut, the menu (with the item whose submenu shows), or an item's panel.
+  const [view, setView] = useState<
+    null | { expanded: string | null } | { panelOf: string }
+  >(null);
   // The button; set as it opens the menu.
   const anchor = useRef<HTMLButtonElement | null>(null);
   const panel =
-    view && view !== "menu"
+    view && "panelOf" in view
       ? props.items.find((item) => item.label === view.panelOf)?.panel
       : undefined;
-  const open = view === "menu" || panel !== undefined;
+  const menu = view && "expanded" in view ? view : null;
+  const open = menu !== null || panel !== undefined;
   const close = (refocus = false) => {
     setView(null);
     if (refocus) anchor.current?.focus();
@@ -59,12 +65,33 @@ export function MoreMenu(props: {
     onClose: () => close(),
     className: minervaTheme.menuFixed,
   };
+  const pickButton = (
+    item: MenuPick,
+    onClick: () => void,
+    extra?: { className?: string; expanded?: boolean },
+  ) => (
+    <button
+      key={item.label}
+      type="button"
+      role="menuitem"
+      className={cx(minervaTheme.menuItem, extra?.className)}
+      disabled={item.disabled}
+      title={item.title}
+      aria-expanded={extra?.expanded}
+      onClick={onClick}
+    >
+      {item.label}
+    </button>
+  );
+  const pick = (item: MenuPick) => () => {
+    close();
+    item.onSelect?.();
+  };
   return (
     <>
       <PanelIconButton
-        variant={props.variant ?? "row"}
+        variant="row"
         className={props.triggerClassName}
-        disabled={props.disabled}
         title={props.title ?? "More"}
         aria-label={props.title ?? `More for ${props.name}`}
         aria-haspopup={panel ? "dialog" : "menu"}
@@ -72,7 +99,7 @@ export function MoreMenu(props: {
         onClick={(e) => {
           anchor.current = e.currentTarget;
           if (open) close();
-          else setView("menu");
+          else setView({ expanded: null });
         }}
       >
         {props.icon ?? <MoreIcon aria-hidden />}
@@ -87,7 +114,7 @@ export function MoreMenu(props: {
         >
           {panel.render(() => close(true))}
         </AnchoredPopover>
-      ) : view === "menu" ? (
+      ) : menu ? (
         <AnchoredPopover
           key="menu"
           role="menu"
@@ -95,24 +122,30 @@ export function MoreMenu(props: {
           {...surface}
         >
           {props.items.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              role="menuitem"
-              className={minervaTheme.menuItem}
-              disabled={item.disabled}
-              title={item.title}
-              onClick={() => {
-                if (item.panel) {
-                  setView({ panelOf: item.label });
-                  return;
-                }
-                close();
-                item.onSelect?.();
-              }}
-            >
-              {item.label}
-            </button>
+            <Fragment key={item.label}>
+              {pickButton(
+                item,
+                item.submenu
+                  ? () =>
+                      setView({
+                        expanded:
+                          menu.expanded === item.label ? null : item.label,
+                      })
+                  : item.panel
+                    ? () => setView({ panelOf: item.label })
+                    : pick(item),
+                item.submenu
+                  ? { expanded: menu.expanded === item.label }
+                  : undefined,
+              )}
+              {item.submenu && menu.expanded === item.label
+                ? item.submenu.map((sub) =>
+                    pickButton(sub, pick(sub), {
+                      className: minervaTheme.menuSubItem,
+                    }),
+                  )
+                : null}
+            </Fragment>
           ))}
         </AnchoredPopover>
       ) : null}
