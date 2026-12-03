@@ -1278,7 +1278,7 @@ body {
 }
 /* Shared authoring-panel layout. Type and color come from the story look. */
 
-._authorPanel_1qf5z_3 {
+._authorPanel_1boc5_3 {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1289,14 +1289,14 @@ body {
   box-sizing: border-box;
 }
 
-._authorPanelBody_1qf5z_14 {
+._authorPanelBody_1boc5_14 {
   flex: 1;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
 }
 
-._emptyMessage_1qf5z_21 {
+._emptyMessage_1boc5_21 {
   padding: 16px;
   text-align: center;
   color: var(--minerva-quiet);
@@ -1304,21 +1304,11 @@ body {
   font-style: italic;
 }
 
-._thinScrollbar_1qf5z_29 {
-  scrollbar-color: var(--minerva-quiet) transparent;
+/* Keep the bar's space while the list is short, so trailing eyes stay put. */
+._thinScrollbar_1boc5_30 {
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
-}
-
-._thinScrollbar_1qf5z_29::-webkit-scrollbar {
-  width: 8px;
-}
-
-._thinScrollbar_1qf5z_29::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-._thinScrollbar_1qf5z_29::-webkit-scrollbar-thumb {
-  background-color: var(--minerva-quiet);
+  scrollbar-color: var(--minerva-quiet) transparent;
 }
 ._attach_jtb6j_1 {
   display: flex;
