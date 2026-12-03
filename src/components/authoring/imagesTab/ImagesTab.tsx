@@ -100,10 +100,14 @@ export function ImagesTab(props: {
     if (adding) setAdding(null);
   }
   if (adding && !addingGroup) setAdding(null);
+  // Adding unfolds the images, so their search is there to focus.
+  const setAddingTo = (groupId: string | null) => {
+    if (groupId) setImagesFolded(false);
+    setAdding(groupId);
+  };
   const firstSearch = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!adding) return;
-    setImagesFolded(false);
     firstSearch.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       // The search box's own Escape (clearing it) comes first.
@@ -112,7 +116,7 @@ export function ImagesTab(props: {
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [adding]);
-  const shared: Shared = { state, onWarm, adding, setAdding };
+  const shared: Shared = { state, onWarm, adding, setAdding: setAddingTo };
   const showGroups = state.images.length > 0 || state.groups.length > 0;
   const label = (image: Image) => state.imageLabels.get(image.id) ?? "Image";
   const units = new Map(
@@ -377,7 +381,7 @@ function addLooks(
 /**
  * An image's channels in document order: tiles under its name, two rows
  * until opened ("+N"), or one chip on the name line for a one-channel image.
- * Drag one onto any group line to add it. As a group's add list (`addTo`)
+ * Drag one onto the open group to add it. As a group's add list (`addTo`)
  * all of them show and a click adds one. Under the tiles, a line per channel
  * drawn in its own style (on, but not through a group): its chip beside its
  * histogram and color, ending in its "⋯" and eye, as a group's lines do

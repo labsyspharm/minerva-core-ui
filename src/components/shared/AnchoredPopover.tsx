@@ -95,8 +95,11 @@ export function AnchoredPopover({
   }, [placed]);
 
   useClickOutside(true, onClose, [anchor, ref]);
+  // The latest onClose, for the listeners below (set after render, not in it).
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  useLayoutEffect(() => {
+    closeRef.current = onClose;
+  });
   useEffect(() => {
     const onScroll = (e: Event) => {
       if (e.target instanceof Node && ref.current?.contains(e.target)) return;
