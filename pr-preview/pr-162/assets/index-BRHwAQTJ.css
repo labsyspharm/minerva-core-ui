@@ -169,7 +169,7 @@ body {
  * A row of .controlRow buttons: .quietRow. A button with no box: .bare
  */
 
-._bar_1q27j_5 {
+._bar_1i3k3_5 {
   flex-shrink: 0;
   width: 100%;
   box-sizing: border-box;
@@ -182,7 +182,7 @@ body {
   border-bottom: 1px solid var(--minerva-blue);
 }
 
-._wordmark_1q27j_21 {
+._wordmark_1i3k3_21 {
   flex-shrink: 0;
   margin: 0;
   font-size: var(--minerva-wordmark-size);
@@ -194,18 +194,18 @@ body {
   white-space: nowrap;
 }
 
-._wordmarkDisplay_1q27j_33 {
+._wordmarkDisplay_1i3k3_33 {
   font-size: var(--minerva-wordmark-display);
 }
 
-._title_1q27j_37,
-._field_1q27j_38 {
+._title_1i3k3_37,
+._field_1i3k3_38 {
   font-size: var(--minerva-title-size);
   font-weight: 400;
   line-height: 1.2;
 }
 
-._field_1q27j_38 {
+._field_1i3k3_38 {
   box-sizing: border-box;
   margin: 0;
   padding: 0 0.55em 0 0.25em;
@@ -216,15 +216,15 @@ body {
   height: auto;
 }
 
-._field_1q27j_38::placeholder {
+._field_1i3k3_38::placeholder {
   color: var(--minerva-quiet);
 }
 
-._field_1q27j_38:focus {
+._field_1i3k3_38:focus {
   outline: none;
 }
 
-._input_1q27j_63 {
+._input_1i3k3_63 {
   box-sizing: border-box;
   margin: 0;
   border: 1px solid var(--minerva-edge);
@@ -235,27 +235,27 @@ body {
   outline: none;
 }
 
-._input_1q27j_63::placeholder {
+._input_1i3k3_63::placeholder {
   color: var(--minerva-quiet);
 }
 
-._input_1q27j_63:focus {
+._input_1i3k3_63:focus {
   border-color: var(--minerva-ink);
 }
 
-._surface_1q27j_82 {
+._surface_1i3k3_82 {
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-paper);
   border-radius: var(--minerva-radius);
   color: var(--minerva-ink);
 }
 
-._selectLeft_1q27j_89 {
+._selectLeft_1i3k3_89 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-ink);
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4) {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4) {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -274,31 +274,31 @@ body {
   cursor: pointer;
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4):hover:not(:disabled) {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4):disabled {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4):disabled:hover {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):disabled:hover {
   background: transparent;
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4) svg {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4) svg {
   display: block;
   width: var(--minerva-icon-size);
   height: var(--minerva-icon-size);
 }
 
-._controlActive_1q27j_4 {
+._controlActive_1i3k3_4 {
   background: var(--minerva-wash);
   box-shadow: inset 0 -1px 0 var(--minerva-ink);
 }
 
-._controlText_1q27j_4 {
+._controlText_1i3k3_4 {
   width: auto;
   min-width: var(--minerva-control);
   padding: 0 var(--minerva-gap);
@@ -307,7 +307,7 @@ body {
   line-height: 1;
 }
 
-._controlRow_1q27j_4 {
+._controlRow_1i3k3_4 {
   width: 24px;
   height: 24px;
 }
@@ -316,16 +316,16 @@ body {
  * A row's buttons show at rest, quiet; in ink on the row under the pointer
  * or keyboard, or with its menu (portaled out of it) open.
  */
-._quietRow_1q27j_5 {
+._quietRow_1i3k3_5 {
   --control-ink: var(--minerva-quiet);
 }
 
-._quietRow_1q27j_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
+._quietRow_1i3k3_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
   --control-ink: var(--minerva-ink);
 }
 
 /* No box: quiet, in ink under the pointer or keyboard. */
-._bare_1q27j_5 {
+._bare_1i3k3_5 {
   display: flex;
   flex: none;
   align-items: center;
@@ -339,12 +339,12 @@ body {
   cursor: pointer;
 }
 
-._bare_1q27j_5:is(:hover, :focus-visible):not(:disabled) {
+._bare_1i3k3_5:is(:hover, :focus-visible):not(:disabled) {
   color: var(--minerva-ink);
 }
 
-._menu_1q27j_182,
-._menuFixed_1q27j_183 {
+._menu_1i3k3_182,
+._menuFixed_1i3k3_183 {
   position: absolute;
   z-index: var(--minerva-z-menu);
   top: calc(100% + 4px);
@@ -358,7 +358,7 @@ body {
   font-weight: 400;
 }
 
-._menuItem_1q27j_197 {
+._menuItem_1i3k3_197 {
   display: block;
   width: 100%;
   margin: 0;
@@ -373,22 +373,27 @@ body {
   cursor: pointer;
 }
 
-._menuItem_1q27j_197:hover:not(:disabled) {
+._menuItem_1i3k3_197:hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-._menuItem_1q27j_197:disabled {
+._menuItem_1i3k3_197:disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-._menuFixed_1q27j_183 {
+/* An item of a submenu, shown indented under its parent item. */
+._menuItem_1i3k3_197._menuSubItem_1i3k3_222 {
+  padding-left: 1.7em;
+}
+
+._menuFixed_1i3k3_183 {
   position: fixed;
   top: auto;
   left: auto;
 }
 
-._strip_1q27j_227 {
+._strip_1i3k3_232 {
   display: flex;
   align-items: stretch;
   min-width: 0;
@@ -396,14 +401,14 @@ body {
   background: var(--minerva-paper);
 }
 
-._tabList_1q27j_235 {
+._tabList_1i3k3_240 {
   display: flex;
   flex: 1;
   min-width: 0;
   align-items: stretch;
 }
 
-._tab_1q27j_235 {
+._tab_1i3k3_240 {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -420,62 +425,62 @@ body {
   text-overflow: ellipsis;
 }
 
-._tab_1q27j_235:hover,
-._tabActive_1q27j_260 {
+._tab_1i3k3_240:hover,
+._tabActive_1i3k3_265 {
   color: var(--minerva-ink);
 }
 
-._tabActive_1q27j_260 {
+._tabActive_1i3k3_265 {
   border-bottom-color: var(--minerva-ink);
 }
 
-._field_1q27j_38:focus-visible,
-._input_1q27j_63:focus-visible,
-._menuItem_1q27j_197:focus-visible,
-:is(._control_1q27j_4, ._controlRow_1q27j_4):focus-visible,
-._focusRing_1q27j_272:focus-visible {
+._field_1i3k3_38:focus-visible,
+._input_1i3k3_63:focus-visible,
+._menuItem_1i3k3_197:focus-visible,
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):focus-visible,
+._focusRing_1i3k3_277:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._tab_1q27j_235:focus-visible {
+._tab_1i3k3_240:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 
-@keyframes _minerva-spin_1q27j_1 {
+@keyframes _minerva-spin_1i3k3_1 {
   to {
     transform: rotate(360deg);
   }
 }
 
-._spinner_1q27j_288 {
+._spinner_1i3k3_293 {
   box-sizing: border-box;
   width: 36px;
   height: 36px;
   border: 3px solid var(--minerva-edge);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_1q27j_1 0.9s linear infinite;
+  animation: _minerva-spin_1i3k3_1 0.9s linear infinite;
 }
 
-._spinnerMd_1q27j_298 {
+._spinnerMd_1i3k3_303 {
   width: 24px;
   height: 24px;
 }
 
-._spinnerSm_1q27j_304 {
+._spinnerSm_1i3k3_309 {
   width: 14px;
   height: 14px;
   border-width: 2px;
 }
 
-._busyOverlay_1q27j_311 {
+._busyOverlay_1i3k3_316 {
   position: relative;
   overflow: hidden;
 }
 
-._busyOverlay_1q27j_311::before {
+._busyOverlay_1i3k3_316::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -484,7 +489,7 @@ body {
   z-index: 1;
 }
 
-._busyOverlay_1q27j_311::after {
+._busyOverlay_1i3k3_316::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -496,20 +501,20 @@ body {
   border: 1.5px solid color-mix(in srgb, var(--minerva-ink) 22%, transparent);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_1q27j_1 0.9s linear infinite;
+  animation: _minerva-spin_1i3k3_1 0.9s linear infinite;
   pointer-events: none;
   z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ._spinner_1q27j_288,
-  ._spinnerMd_1q27j_298,
-  ._spinnerSm_1q27j_304 {
+  ._spinner_1i3k3_293,
+  ._spinnerMd_1i3k3_303,
+  ._spinnerSm_1i3k3_309 {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
 
-  ._busyOverlay_1q27j_311::after {
+  ._busyOverlay_1i3k3_316::after {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
@@ -2495,14 +2500,14 @@ body {
   display: block;
   width: 6px;
 }
-._banner_1d4uq_1 {
+._banner_yz2hm_1 {
   position: relative;
   z-index: 20;
   padding-left: 4px;
   gap: 14px;
 }
 
-._leading_1d4uq_8 {
+._leading_yz2hm_8 {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -2511,7 +2516,7 @@ body {
 }
 
 /* Its icon buttons: the wordmark's size, so their icons match it. */
-._leading_1d4uq_8 ._leadingButton_1d4uq_17 {
+._leading_yz2hm_8 ._leadingButton_yz2hm_17 {
   font-size: var(--minerva-wordmark-size);
   width: auto;
   min-width: var(--minerva-control);
@@ -2519,24 +2524,26 @@ body {
   padding: 0 6px;
 }
 
-._leading_1d4uq_8 ._leadingButton_1d4uq_17 svg,
-._play_1d4uq_26 svg {
+._leading_yz2hm_8 ._leadingButton_yz2hm_17 svg,
+._play_yz2hm_26 svg {
   width: 1em;
   height: 1em;
 }
 
-._wordmark_1d4uq_31 {
+._wordmark_yz2hm_31 {
   display: inline-flex;
   align-items: center;
   height: var(--minerva-control);
   padding: 0 8px;
 }
 
-._play_1d4uq_26 {
+/* Where the title's whole-name and rename boxes stop. */
+._play_yz2hm_26 {
+  anchor-name: --story-preview;
   font-size: var(--minerva-wordmark-size);
 }
 
-._titleRow_1d4uq_42 {
+._titleRow_yz2hm_44 {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -2548,28 +2555,49 @@ body {
 
 /* The title (TruncatedName): "…" past its room, whole on hover. Its size
    is its whole-name and rename boxes' too. */
-._title_1d4uq_42 {
+._title_yz2hm_44 {
   max-width: min(42rem, calc(100% - 2.5rem));
   font-size: var(--minerva-title-size);
 }
 
 /* Those boxes' text where the title's starts (after the field's 0.25em),
-   no wider than the title: a long one wraps down rather than running off
-   the window over Preview. */
-._titleBox_1d4uq_62 {
+   on the title's one line: a long name runs right as far as Preview and is
+   cut with "…" there (the rename box scrolls), never down into the viewer. */
+._titleBox_yz2hm_64 {
   --peek-left: calc(0.25em - 7px);
-  max-width: calc(anchor-size(width) - var(--peek-left));
-  height: auto;
-  min-height: anchor-size(height);
-  white-space: normal;
+  right: calc(anchor(--story-preview left, 8px) + 8px);
+  width: fit-content;
 }
 
-._titleDisplay_1d4uq_70 {
+._title_yz2hm_44 ._titleBox_yz2hm_64 label[for] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: center;
+}
+
+/* Its pencil at the title's size (TruncatedName's is a row's), and the
+   rename box's room for it to match. */
+._title_yz2hm_44 ._titleBox_yz2hm_64 > button {
+  width: 1.05em;
+}
+
+._title_yz2hm_44 ._titleBox_yz2hm_64 > button svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+._title_yz2hm_44 input._titleBox_yz2hm_64 {
+  padding-right: calc(6px + 1.05em + 2px);
+}
+
+._titleDisplay_yz2hm_93 {
   min-width: 0;
   cursor: text;
 }
 
-._untitled_1d4uq_75 {
+._untitled_yz2hm_98 {
   color: var(--minerva-quiet);
 }
 /**

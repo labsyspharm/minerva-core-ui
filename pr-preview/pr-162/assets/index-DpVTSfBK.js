@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-7AjU2ykW.js","./pako.esm-KbdoS3Oq.js","./lerc-CqB7oNBr.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DuOXE39c.js","./pako.esm-KbdoS3Oq.js","./lerc-DKN79cah.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -17699,32 +17699,33 @@ let __tla = (async () => {
     strokeWidth: 6,
     strokeLinejoin: "miter"
   }));
-  const bar = "_bar_1q27j_5";
-  const wordmark$1 = "_wordmark_1q27j_21";
-  const wordmarkDisplay = "_wordmarkDisplay_1q27j_33";
-  const title$3 = "_title_1q27j_37";
-  const field$3 = "_field_1q27j_38";
-  const input$2 = "_input_1q27j_63";
-  const surface = "_surface_1q27j_82";
-  const selectLeft = "_selectLeft_1q27j_89";
-  const control = "_control_1q27j_4";
-  const controlRow = "_controlRow_1q27j_4";
-  const controlActive = "_controlActive_1q27j_4";
-  const controlText = "_controlText_1q27j_4";
-  const quietRow = "_quietRow_1q27j_5";
-  const bare = "_bare_1q27j_5";
-  const menu$1 = "_menu_1q27j_182";
-  const menuFixed = "_menuFixed_1q27j_183";
-  const menuItem$1 = "_menuItem_1q27j_197";
-  const strip = "_strip_1q27j_227";
-  const tabList = "_tabList_1q27j_235";
-  const tab$1 = "_tab_1q27j_235";
-  const tabActive = "_tabActive_1q27j_260";
-  const focusRing = "_focusRing_1q27j_272";
-  const spinner = "_spinner_1q27j_288";
-  const spinnerMd = "_spinnerMd_1q27j_298 _spinner_1q27j_288";
-  const spinnerSm = "_spinnerSm_1q27j_304 _spinner_1q27j_288";
-  const busyOverlay = "_busyOverlay_1q27j_311";
+  const bar = "_bar_1i3k3_5";
+  const wordmark$1 = "_wordmark_1i3k3_21";
+  const wordmarkDisplay = "_wordmarkDisplay_1i3k3_33";
+  const title$3 = "_title_1i3k3_37";
+  const field$3 = "_field_1i3k3_38";
+  const input$2 = "_input_1i3k3_63";
+  const surface = "_surface_1i3k3_82";
+  const selectLeft = "_selectLeft_1i3k3_89";
+  const control = "_control_1i3k3_4";
+  const controlRow = "_controlRow_1i3k3_4";
+  const controlActive = "_controlActive_1i3k3_4";
+  const controlText = "_controlText_1i3k3_4";
+  const quietRow = "_quietRow_1i3k3_5";
+  const bare = "_bare_1i3k3_5";
+  const menu$1 = "_menu_1i3k3_182";
+  const menuFixed = "_menuFixed_1i3k3_183";
+  const menuItem$1 = "_menuItem_1i3k3_197";
+  const menuSubItem = "_menuSubItem_1i3k3_222";
+  const strip = "_strip_1i3k3_232";
+  const tabList = "_tabList_1i3k3_240";
+  const tab$1 = "_tab_1i3k3_240";
+  const tabActive = "_tabActive_1i3k3_265";
+  const focusRing = "_focusRing_1i3k3_277";
+  const spinner = "_spinner_1i3k3_293";
+  const spinnerMd = "_spinnerMd_1i3k3_303 _spinner_1i3k3_293";
+  const spinnerSm = "_spinnerSm_1i3k3_309 _spinner_1i3k3_293";
+  const busyOverlay = "_busyOverlay_1i3k3_316";
   const minervaTheme = {
     bar,
     wordmark: wordmark$1,
@@ -17743,6 +17744,7 @@ let __tla = (async () => {
     menu: menu$1,
     menuFixed,
     menuItem: menuItem$1,
+    menuSubItem,
     strip,
     tabList,
     tab: tab$1,
@@ -22779,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "63932346d1fcc6af527cf5f02a99b4c7fb93c668",
+    "VITE_APP_GIT_SHA": "5e35b4361855299aa0ed9a641793e303b0455aab",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82853,26 +82855,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-cODuIaXa.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CwsCAYgR.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DxTlA97W.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-KCNUKlvB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-L6MfC66G.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-BgP5Yyhp.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-7AjU2ykW.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-Q13obTxU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CqB7oNBr.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DuOXE39c.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-D4vKfLF7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DKN79cah.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-E9gTaWZq.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Cos7-X8q.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DYlL4vEw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DWDUA9ij.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101916,12 +101918,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function MoreMenu(props) {
     var _a2;
     const [view, setView] = reactExports.useState(null);
+    const [expanded, setExpanded] = reactExports.useState(null);
     const anchor = reactExports.useRef(null);
     const panel2 = view && view !== "menu" ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
     const open2 = view === "menu" || panel2 !== void 0;
     const close = (refocus = false) => {
       var _a3;
       setView(null);
+      setExpanded(null);
       if (refocus) (_a3 = anchor.current) == null ? void 0 : _a3.focus();
     };
     const surface2 = {
@@ -101959,24 +101963,46 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           role: "menu",
           "aria-label": `${props.name} actions`,
           ...surface2,
-          children: props.items.map((item2) => jsxRuntimeExports.jsx("button", {
-            type: "button",
-            role: "menuitem",
-            className: minervaTheme.menuItem,
-            disabled: item2.disabled,
-            title: item2.title,
-            onClick: () => {
-              var _a3;
-              if (item2.panel) {
-                setView({
-                  panelOf: item2.label
-                });
-                return;
-              }
-              close();
-              (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
-            },
-            children: item2.label
+          children: props.items.map((item2) => jsxRuntimeExports.jsxs(reactExports.Fragment, {
+            children: [
+              jsxRuntimeExports.jsx("button", {
+                type: "button",
+                role: "menuitem",
+                className: minervaTheme.menuItem,
+                disabled: item2.disabled,
+                title: item2.title,
+                "aria-expanded": item2.submenu ? expanded === item2.label : void 0,
+                onClick: () => {
+                  var _a3;
+                  if (item2.submenu) {
+                    setExpanded((v2) => v2 === item2.label ? null : item2.label);
+                    return;
+                  }
+                  if (item2.panel) {
+                    setView({
+                      panelOf: item2.label
+                    });
+                    return;
+                  }
+                  close();
+                  (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
+                },
+                children: item2.label
+              }),
+              item2.submenu && expanded === item2.label ? item2.submenu.map((sub2) => jsxRuntimeExports.jsx("button", {
+                type: "button",
+                role: "menuitem",
+                className: cx(minervaTheme.menuItem, minervaTheme.menuSubItem),
+                disabled: sub2.disabled,
+                title: sub2.title,
+                onClick: () => {
+                  var _a3;
+                  close();
+                  (_a3 = sub2.onSelect) == null ? void 0 : _a3.call(sub2);
+                },
+                children: sub2.label
+              }, sub2.label)) : null
+            ]
           }, item2.label))
         }, "menu") : null
       ]
@@ -103124,16 +103150,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function useCanDocumentRedo() {
     return useStore(useDocumentStore.temporal, (s2) => s2.futureStates.length > 0);
   }
-  const banner = "_banner_1d4uq_1";
-  const leading = "_leading_1d4uq_8";
-  const leadingButton = "_leadingButton_1d4uq_17";
-  const play = "_play_1d4uq_26";
-  const wordmark = "_wordmark_1d4uq_31";
-  const titleRow = "_titleRow_1d4uq_42";
-  const title$2 = "_title_1d4uq_42";
-  const titleBox = "_titleBox_1d4uq_62";
-  const titleDisplay = "_titleDisplay_1d4uq_70";
-  const untitled = "_untitled_1d4uq_75";
+  const banner = "_banner_yz2hm_1";
+  const leading = "_leading_yz2hm_8";
+  const leadingButton = "_leadingButton_yz2hm_17";
+  const play = "_play_yz2hm_26";
+  const wordmark = "_wordmark_yz2hm_31";
+  const titleRow = "_titleRow_yz2hm_44";
+  const title$2 = "_title_yz2hm_44";
+  const titleBox = "_titleBox_yz2hm_64";
+  const titleDisplay = "_titleDisplay_yz2hm_93";
+  const untitled = "_untitled_yz2hm_98";
   const styles$n = {
     banner,
     leading,
@@ -103191,12 +103217,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 {
                   label: "Export story",
                   disabled: !hasWaypoints,
-                  onSelect: props.onExport
-                },
-                {
-                  label: "Download story",
-                  disabled: !hasWaypoints,
-                  onSelect: downloadStory
+                  submenu: [
+                    {
+                      label: "Full export",
+                      onSelect: props.onExport
+                    },
+                    {
+                      label: "Save config JSON",
+                      onSelect: downloadStory
+                    }
+                  ]
                 }
               ]
             }),
@@ -177811,8 +177841,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-03T17:17:12.155Z";
-    const sha = "63932346d1fcc6af527cf5f02a99b4c7fb93c668";
+    const iso = "2026-12-03T17:28:03.206Z";
+    const sha = "5e35b4361855299aa0ed9a641793e303b0455aab";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
