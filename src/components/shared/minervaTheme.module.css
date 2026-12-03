@@ -218,6 +218,11 @@
   cursor: default;
 }
 
+/* An item of a submenu, shown indented under its parent item. */
+.menuItem.menuSubItem {
+  padding-left: 1.7em;
+}
+
 .menuFixed {
   position: fixed;
   top: auto;

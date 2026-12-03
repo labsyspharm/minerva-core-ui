@@ -35,7 +35,9 @@
   padding: 0 8px;
 }
 
+/* Where the title's whole-name and rename boxes stop. */
 .play {
+  anchor-name: --story-preview;
   font-size: var(--minerva-wordmark-size);
 }
 
@@ -57,14 +59,14 @@
 }
 
 /* Those boxes' text where the title's starts (after the field's 0.25em),
-   no wider than the title: a long one wraps down rather than running off
-   the window over Preview. */
+   on the title's one line: a long name runs right as far as Preview and is
+   cut with "…" there (the rename box scrolls), never down into the viewer. */
 .titleBox {
   --peek-left: calc(0.25em - 7px);
-  max-width: calc(anchor-size(width) - var(--peek-left));
-  height: auto;
-  min-height: anchor-size(height);
-  white-space: normal;
+  /* Its pencil at the title's size, not a row's. */
+  --peek-pencil: 1.05em;
+  right: calc(anchor(--story-preview left, 8px) + 8px);
+  width: fit-content;
 }
 
 .titleDisplay {

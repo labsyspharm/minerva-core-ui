@@ -140,13 +140,15 @@
   background: var(--minerva-edge);
 }
 
-/* A story's title (TruncatedName) around its open button; the whole-title box
-   starts at the title, past the 34px thumbnail and the 10px gap. */
-.rowName {
-  flex: 1 1 auto;
-  --peek-left: 37px;
+/* Cut off with "…"; its tooltip has the whole title. */
+.rowTitle {
+  min-width: 0;
   font-size: 1rem;
   letter-spacing: 0.01em;
+  color: var(--minerva-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rowOpen {
@@ -231,6 +233,15 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
+}
+
+.buildInfoStamp a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.buildInfoStamp a:hover {
+  color: var(--minerva-ink);
 }
 
 .buildInfoStamp {

@@ -23,13 +23,12 @@ export type StoryTitleBarProps = {
   onReturnToLibrary: () => void;
   onExport: () => void;
   onEnterPlaybackPreview: () => void;
-  playbackPreviewDisabled?: boolean;
 };
 
 /** Downloads the story as the document.json that Import story reads. */
 function downloadStory(): void {
   const data = useDocumentStore.getState().toDocumentData();
-  const doc = validateDocumentData(JSON.parse(JSON.stringify(data)));
+  const doc = validateDocumentData(structuredClone(data));
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" }),
   );
@@ -62,7 +61,6 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
           name="Story"
           title="Menu"
           icon={<MenuIcon aria-hidden />}
-          variant="header"
           align="start"
           triggerClassName={styles.leadingButton}
           items={[
@@ -70,12 +68,10 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
             {
               label: "Export story",
               disabled: !hasWaypoints,
-              onSelect: props.onExport,
-            },
-            {
-              label: "Download story",
-              disabled: !hasWaypoints,
-              onSelect: downloadStory,
+              submenu: [
+                { label: "Full export", onSelect: props.onExport },
+                { label: "Save config JSON", onSelect: downloadStory },
+              ],
             },
           ]}
         />
@@ -129,7 +125,7 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
       <PanelIconButton
         className={styles.play}
         onClick={props.onEnterPlaybackPreview}
-        disabled={props.playbackPreviewDisabled}
+        disabled={!hasWaypoints}
         title="Preview story"
         aria-label="Preview story"
       >
