@@ -169,7 +169,7 @@ body {
  * A row of .controlRow buttons: .quietRow. A button with no box: .bare
  */
 
-._bar_1q27j_5 {
+._bar_1i3k3_5 {
   flex-shrink: 0;
   width: 100%;
   box-sizing: border-box;
@@ -182,7 +182,7 @@ body {
   border-bottom: 1px solid var(--minerva-blue);
 }
 
-._wordmark_1q27j_21 {
+._wordmark_1i3k3_21 {
   flex-shrink: 0;
   margin: 0;
   font-size: var(--minerva-wordmark-size);
@@ -194,18 +194,18 @@ body {
   white-space: nowrap;
 }
 
-._wordmarkDisplay_1q27j_33 {
+._wordmarkDisplay_1i3k3_33 {
   font-size: var(--minerva-wordmark-display);
 }
 
-._title_1q27j_37,
-._field_1q27j_38 {
+._title_1i3k3_37,
+._field_1i3k3_38 {
   font-size: var(--minerva-title-size);
   font-weight: 400;
   line-height: 1.2;
 }
 
-._field_1q27j_38 {
+._field_1i3k3_38 {
   box-sizing: border-box;
   margin: 0;
   padding: 0 0.55em 0 0.25em;
@@ -216,15 +216,15 @@ body {
   height: auto;
 }
 
-._field_1q27j_38::placeholder {
+._field_1i3k3_38::placeholder {
   color: var(--minerva-quiet);
 }
 
-._field_1q27j_38:focus {
+._field_1i3k3_38:focus {
   outline: none;
 }
 
-._input_1q27j_63 {
+._input_1i3k3_63 {
   box-sizing: border-box;
   margin: 0;
   border: 1px solid var(--minerva-edge);
@@ -235,27 +235,27 @@ body {
   outline: none;
 }
 
-._input_1q27j_63::placeholder {
+._input_1i3k3_63::placeholder {
   color: var(--minerva-quiet);
 }
 
-._input_1q27j_63:focus {
+._input_1i3k3_63:focus {
   border-color: var(--minerva-ink);
 }
 
-._surface_1q27j_82 {
+._surface_1i3k3_82 {
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-paper);
   border-radius: var(--minerva-radius);
   color: var(--minerva-ink);
 }
 
-._selectLeft_1q27j_89 {
+._selectLeft_1i3k3_89 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-ink);
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4) {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4) {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -274,31 +274,31 @@ body {
   cursor: pointer;
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4):hover:not(:disabled) {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4):disabled {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4):disabled:hover {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):disabled:hover {
   background: transparent;
 }
 
-:is(._control_1q27j_4, ._controlRow_1q27j_4) svg {
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4) svg {
   display: block;
   width: var(--minerva-icon-size);
   height: var(--minerva-icon-size);
 }
 
-._controlActive_1q27j_4 {
+._controlActive_1i3k3_4 {
   background: var(--minerva-wash);
   box-shadow: inset 0 -1px 0 var(--minerva-ink);
 }
 
-._controlText_1q27j_4 {
+._controlText_1i3k3_4 {
   width: auto;
   min-width: var(--minerva-control);
   padding: 0 var(--minerva-gap);
@@ -307,7 +307,7 @@ body {
   line-height: 1;
 }
 
-._controlRow_1q27j_4 {
+._controlRow_1i3k3_4 {
   width: 24px;
   height: 24px;
 }
@@ -316,16 +316,16 @@ body {
  * A row's buttons show at rest, quiet; in ink on the row under the pointer
  * or keyboard, or with its menu (portaled out of it) open.
  */
-._quietRow_1q27j_5 {
+._quietRow_1i3k3_5 {
   --control-ink: var(--minerva-quiet);
 }
 
-._quietRow_1q27j_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
+._quietRow_1i3k3_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
   --control-ink: var(--minerva-ink);
 }
 
 /* No box: quiet, in ink under the pointer or keyboard. */
-._bare_1q27j_5 {
+._bare_1i3k3_5 {
   display: flex;
   flex: none;
   align-items: center;
@@ -339,12 +339,12 @@ body {
   cursor: pointer;
 }
 
-._bare_1q27j_5:is(:hover, :focus-visible):not(:disabled) {
+._bare_1i3k3_5:is(:hover, :focus-visible):not(:disabled) {
   color: var(--minerva-ink);
 }
 
-._menu_1q27j_182,
-._menuFixed_1q27j_183 {
+._menu_1i3k3_182,
+._menuFixed_1i3k3_183 {
   position: absolute;
   z-index: var(--minerva-z-menu);
   top: calc(100% + 4px);
@@ -358,7 +358,7 @@ body {
   font-weight: 400;
 }
 
-._menuItem_1q27j_197 {
+._menuItem_1i3k3_197 {
   display: block;
   width: 100%;
   margin: 0;
@@ -373,22 +373,27 @@ body {
   cursor: pointer;
 }
 
-._menuItem_1q27j_197:hover:not(:disabled) {
+._menuItem_1i3k3_197:hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-._menuItem_1q27j_197:disabled {
+._menuItem_1i3k3_197:disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-._menuFixed_1q27j_183 {
+/* An item of a submenu, shown indented under its parent item. */
+._menuItem_1i3k3_197._menuSubItem_1i3k3_222 {
+  padding-left: 1.7em;
+}
+
+._menuFixed_1i3k3_183 {
   position: fixed;
   top: auto;
   left: auto;
 }
 
-._strip_1q27j_227 {
+._strip_1i3k3_232 {
   display: flex;
   align-items: stretch;
   min-width: 0;
@@ -396,14 +401,14 @@ body {
   background: var(--minerva-paper);
 }
 
-._tabList_1q27j_235 {
+._tabList_1i3k3_240 {
   display: flex;
   flex: 1;
   min-width: 0;
   align-items: stretch;
 }
 
-._tab_1q27j_235 {
+._tab_1i3k3_240 {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -420,62 +425,62 @@ body {
   text-overflow: ellipsis;
 }
 
-._tab_1q27j_235:hover,
-._tabActive_1q27j_260 {
+._tab_1i3k3_240:hover,
+._tabActive_1i3k3_265 {
   color: var(--minerva-ink);
 }
 
-._tabActive_1q27j_260 {
+._tabActive_1i3k3_265 {
   border-bottom-color: var(--minerva-ink);
 }
 
-._field_1q27j_38:focus-visible,
-._input_1q27j_63:focus-visible,
-._menuItem_1q27j_197:focus-visible,
-:is(._control_1q27j_4, ._controlRow_1q27j_4):focus-visible,
-._focusRing_1q27j_272:focus-visible {
+._field_1i3k3_38:focus-visible,
+._input_1i3k3_63:focus-visible,
+._menuItem_1i3k3_197:focus-visible,
+:is(._control_1i3k3_4, ._controlRow_1i3k3_4):focus-visible,
+._focusRing_1i3k3_277:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._tab_1q27j_235:focus-visible {
+._tab_1i3k3_240:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 
-@keyframes _minerva-spin_1q27j_1 {
+@keyframes _minerva-spin_1i3k3_1 {
   to {
     transform: rotate(360deg);
   }
 }
 
-._spinner_1q27j_288 {
+._spinner_1i3k3_293 {
   box-sizing: border-box;
   width: 36px;
   height: 36px;
   border: 3px solid var(--minerva-edge);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_1q27j_1 0.9s linear infinite;
+  animation: _minerva-spin_1i3k3_1 0.9s linear infinite;
 }
 
-._spinnerMd_1q27j_298 {
+._spinnerMd_1i3k3_303 {
   width: 24px;
   height: 24px;
 }
 
-._spinnerSm_1q27j_304 {
+._spinnerSm_1i3k3_309 {
   width: 14px;
   height: 14px;
   border-width: 2px;
 }
 
-._busyOverlay_1q27j_311 {
+._busyOverlay_1i3k3_316 {
   position: relative;
   overflow: hidden;
 }
 
-._busyOverlay_1q27j_311::before {
+._busyOverlay_1i3k3_316::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -484,7 +489,7 @@ body {
   z-index: 1;
 }
 
-._busyOverlay_1q27j_311::after {
+._busyOverlay_1i3k3_316::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -496,20 +501,20 @@ body {
   border: 1.5px solid color-mix(in srgb, var(--minerva-ink) 22%, transparent);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_1q27j_1 0.9s linear infinite;
+  animation: _minerva-spin_1i3k3_1 0.9s linear infinite;
   pointer-events: none;
   z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ._spinner_1q27j_288,
-  ._spinnerMd_1q27j_298,
-  ._spinnerSm_1q27j_304 {
+  ._spinner_1i3k3_293,
+  ._spinnerMd_1i3k3_303,
+  ._spinnerSm_1i3k3_309 {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
 
-  ._busyOverlay_1q27j_311::after {
+  ._busyOverlay_1i3k3_316::after {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
@@ -1745,16 +1750,17 @@ body {
  * with the rename pencil after it; a rename box (`.rename`) takes the same
  * box, growing with its text. A user sets --peek-left (how far left of the
  * host the box starts, so its text lines up; -7px by default), --peek-pad,
- * and --peek-edge, --peek-fill and --peek-ink (its border, background and
- * text).
+ * --peek-pencil (the pencil's width; 14px), and --peek-edge, --peek-fill and
+ * --peek-ink (its border, background and text). A box kept narrower than
+ * the name (a right or max-width) cuts it with "…".
  */
-._host_2hwwz_10 {
+._host_3w5k5_11 {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-._text_2hwwz_16 {
+._text_3w5k5_17 {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -1764,7 +1770,7 @@ body {
 
 /* Fixed on its host (anchor positioning): its box is the side panel's, so
    the panel's edge and its scrolls don't cut it off. */
-._box_2hwwz_26 {
+._box_3w5k5_27 {
   position: fixed;
   top: anchor(top);
   left: calc(anchor(left) + var(--peek-left, -7px));
@@ -1784,7 +1790,7 @@ body {
 /* The name starts where it starts on its line (--peek-x, from the host's
    left edge, measured on hover or focus), so hovering moves no letters; the
    box grows rightward only as far as the whole name and pencil need. */
-._peek_2hwwz_3 {
+._peek_3w5k5_3 {
   display: none;
   align-items: center;
   gap: 2px;
@@ -1794,20 +1800,20 @@ body {
   );
 }
 
-._peek_2hwwz_3:has(._pencil_2hwwz_56) {
+._peek_3w5k5_3:has(._pencil_3w5k5_57) {
   padding-right: 2px;
 }
 
 /* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */
-._host_2hwwz_10:is(:hover, :has(:focus-visible)) > ._peek_2hwwz_3 {
+._host_3w5k5_11:is(:hover, :has(:focus-visible)) > ._peek_3w5k5_3 {
   display: flex;
 }
 
 /* Room where the peek's pencil was (its 14px and the 2px gap), so a click on
    the pencil opens it at the peek's size, still under the pointer. */
 /* Its own cursor, not a clickable or draggable row's. */
-._rename_2hwwz_4 {
-  padding-right: calc(var(--peek-pad, 6px) + 16px);
+._rename_3w5k5_4 {
+  padding-right: calc(var(--peek-pad, 6px) + var(--peek-pencil, 14px) + 2px);
   field-sizing: content;
   font: inherit;
   outline: none;
@@ -1817,7 +1823,11 @@ body {
 /* The name clicks the control it's cut off in. */
 /* Its label fills the box up to the pencil, so a click anywhere on the box
    (which covers the line) reaches the name's control. */
-._peek_2hwwz_3 label[for] {
+._peek_3w5k5_3 label {
+  min-width: 0;
+}
+
+._peek_3w5k5_3 label[for] {
   display: flex;
   flex: 1;
   align-items: center;
@@ -1826,11 +1836,11 @@ body {
 }
 
 /* The rename pencil: takes its host's ink. */
-._pencil_2hwwz_56 {
+._pencil_3w5k5_57 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
+  width: var(--peek-pencil, 14px);
   height: 100%;
   padding: 0;
   border: 0;
@@ -1840,13 +1850,13 @@ body {
   opacity: 0.75;
 }
 
-._pencil_2hwwz_56:hover {
+._pencil_3w5k5_57:hover {
   opacity: 1;
 }
 
-._pencil_2hwwz_56 svg {
-  width: 11px;
-  height: 11px;
+._pencil_3w5k5_57 svg {
+  width: calc(var(--peek-pencil, 14px) * 0.78);
+  height: calc(var(--peek-pencil, 14px) * 0.78);
 }
 /* The author Images tab's channel chips and tiles. */
 
@@ -2483,23 +2493,6 @@ body {
   border: 1px dashed var(--minerva-blue);
   background: color-mix(in srgb, var(--minerva-blue) 12%, transparent);
 }
-._clusterFieldset_18uri_1 {
-  display: contents;
-  border: none;
-  margin: 0;
-  padding: 0;
-}
-._menuWrap_doy1a_1 {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  height: var(--minerva-control);
-}
-
-button._exportChoice_doy1a_9 {
-  padding-left: 1.7em;
-}
 ._volume_drqkm_1 {
   display: inline-flex;
   align-items: flex-end;
@@ -2512,14 +2505,14 @@ button._exportChoice_doy1a_9 {
   display: block;
   width: 6px;
 }
-._banner_1juq2_1 {
+._banner_sod4l_1 {
   position: relative;
   z-index: 20;
   padding-left: 4px;
   gap: 14px;
 }
 
-._leading_1juq2_8 {
+._leading_sod4l_8 {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -2527,7 +2520,8 @@ button._exportChoice_doy1a_9 {
   gap: 8px;
 }
 
-._leading_1juq2_8 button[data-icon-button] {
+/* Its icon buttons: the wordmark's size, so their icons match it. */
+._leading_sod4l_8 ._leadingButton_sod4l_17 {
   font-size: var(--minerva-wordmark-size);
   width: auto;
   min-width: var(--minerva-control);
@@ -2535,24 +2529,26 @@ button._exportChoice_doy1a_9 {
   padding: 0 6px;
 }
 
-._banner_1juq2_1 ._leading_1juq2_8 button[data-icon-button] svg,
-._play_1juq2_25 svg {
+._leading_sod4l_8 ._leadingButton_sod4l_17 svg,
+._play_sod4l_26 svg {
   width: 1em;
   height: 1em;
 }
 
-._wordmark_1juq2_30 {
+._wordmark_sod4l_31 {
   display: inline-flex;
   align-items: center;
   height: var(--minerva-control);
   padding: 0 8px;
 }
 
-._play_1juq2_25 {
+/* Where the title's whole-name and rename boxes stop. */
+._play_sod4l_26 {
+  anchor-name: --story-preview;
   font-size: var(--minerva-wordmark-size);
 }
 
-._titleFieldWrap_1juq2_41 {
+._titleRow_sod4l_44 {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -2560,35 +2556,33 @@ button._exportChoice_doy1a_9 {
   justify-content: center;
   gap: 10px;
   height: 100%;
-  cursor: text;
 }
 
-._titleDisplay_1juq2_52,
-._titleInput_1juq2_53 {
-  appearance: none;
-  min-width: 0;
+/* The title (TruncatedName): "…" past its room, whole on hover. Its size
+   is its whole-name and rename boxes' too. */
+._title_sod4l_44 {
   max-width: min(42rem, calc(100% - 2.5rem));
   font-size: var(--minerva-title-size);
-  text-align: center;
-  white-space: nowrap;
 }
 
-._titleDisplay_1juq2_52 {
-  overflow: visible;
+/* Those boxes' text where the title's starts (after the field's 0.25em),
+   on the title's one line: a long name runs right as far as Preview and is
+   cut with "…" there (the rename box scrolls), never down into the viewer. */
+._titleBox_sod4l_64 {
+  --peek-left: calc(0.25em - 7px);
+  /* Its pencil at the title's size, not a row's. */
+  --peek-pencil: 1.05em;
+  right: calc(anchor(--story-preview left, 8px) + 8px);
+  width: fit-content;
+}
+
+._titleDisplay_sod4l_72 {
+  min-width: 0;
   cursor: text;
 }
 
-._titlePlaceholder_1juq2_67 {
+._untitled_sod4l_77 {
   color: var(--minerva-quiet);
-}
-
-._titleInput_1juq2_53 {
-  /* Padding must sit outside the text: border-box + field-sizing clips italic glyphs. */
-  box-sizing: content-box;
-  width: auto;
-  max-width: 100%;
-  field-sizing: content;
-  overflow-x: auto;
 }
 /**
  * Minerva Library — story look with the prior abstract bookshelf:
