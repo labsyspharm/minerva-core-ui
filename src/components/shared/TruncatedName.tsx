@@ -4,11 +4,20 @@ import {
   useId,
   useRef,
   useState,
+  type WheelEvent,
 } from "react";
 import { cx } from "@/components/shared/cx";
 import PencilIcon from "@/components/shared/icons/pencil.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import styles from "./TruncatedName.module.css";
+
+/** Scrolls up or down: overflow that scrolls, with more than fits. */
+function scrolls(el: HTMLElement) {
+  return (
+    el.scrollHeight > el.clientHeight &&
+    /auto|scroll/.test(getComputedStyle(el).overflowY)
+  );
+}
 
 /**
  * A rename input in the peek's box, growing with the name. Enter or a click
@@ -96,6 +105,15 @@ export function TruncatedName(props: {
       host.style.setProperty("--peek-x", `${x}px`);
     }
   };
+  // The peek and rename box are fixed, so their containing block is the
+  // sidebar (its transform), not the list they sit in, and the wheel over
+  // them would scroll nothing: they hand it to that list.
+  const scrollList = (e: WheelEvent<HTMLSpanElement>) => {
+    if (!(e.target as Element).closest(`.${styles.box}`)) return;
+    let list = hostRef.current?.parentElement;
+    while (list && !scrolls(list)) list = list.parentElement;
+    list?.scrollBy(0, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+  };
   const text = (
     <span ref={textRef} className={styles.text}>
       {props.name}
@@ -109,6 +127,7 @@ export function TruncatedName(props: {
       style={{ anchorName } as CSSProperties}
       onPointerEnter={placePeek}
       onFocus={placePeek}
+      onWheel={scrollList}
       onKeyDown={(e) => {
         if (e.key !== "F2" || !onRenamed || renaming) return;
         e.preventDefault();

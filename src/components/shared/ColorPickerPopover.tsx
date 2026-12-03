@@ -43,11 +43,15 @@ export function ColorPickerPopover({
 }: ColorPickerPopoverProps) {
   React.useEffect(() => {
     if (!position) return;
+    // Escape is ours first (capture), as the top layer: whatever opened it
+    // (a menu, a dialog) stays open.
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      onClose();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [position, onClose]);
 
   const currentColor = color(pickerProps.color);
