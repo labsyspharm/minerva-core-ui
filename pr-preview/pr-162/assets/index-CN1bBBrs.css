@@ -1750,16 +1750,17 @@ body {
  * with the rename pencil after it; a rename box (`.rename`) takes the same
  * box, growing with its text. A user sets --peek-left (how far left of the
  * host the box starts, so its text lines up; -7px by default), --peek-pad,
- * and --peek-edge, --peek-fill and --peek-ink (its border, background and
- * text).
+ * --peek-pencil (the pencil's width; 14px), and --peek-edge, --peek-fill and
+ * --peek-ink (its border, background and text). A box kept narrower than
+ * the name (a right or max-width) cuts it with "…".
  */
-._host_2hwwz_10 {
+._host_3w5k5_11 {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-._text_2hwwz_16 {
+._text_3w5k5_17 {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -1769,7 +1770,7 @@ body {
 
 /* Fixed on its host (anchor positioning): its box is the side panel's, so
    the panel's edge and its scrolls don't cut it off. */
-._box_2hwwz_26 {
+._box_3w5k5_27 {
   position: fixed;
   top: anchor(top);
   left: calc(anchor(left) + var(--peek-left, -7px));
@@ -1789,7 +1790,7 @@ body {
 /* The name starts where it starts on its line (--peek-x, from the host's
    left edge, measured on hover or focus), so hovering moves no letters; the
    box grows rightward only as far as the whole name and pencil need. */
-._peek_2hwwz_3 {
+._peek_3w5k5_3 {
   display: none;
   align-items: center;
   gap: 2px;
@@ -1799,20 +1800,20 @@ body {
   );
 }
 
-._peek_2hwwz_3:has(._pencil_2hwwz_56) {
+._peek_3w5k5_3:has(._pencil_3w5k5_57) {
   padding-right: 2px;
 }
 
 /* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */
-._host_2hwwz_10:is(:hover, :has(:focus-visible)) > ._peek_2hwwz_3 {
+._host_3w5k5_11:is(:hover, :has(:focus-visible)) > ._peek_3w5k5_3 {
   display: flex;
 }
 
 /* Room where the peek's pencil was (its 14px and the 2px gap), so a click on
    the pencil opens it at the peek's size, still under the pointer. */
 /* Its own cursor, not a clickable or draggable row's. */
-._rename_2hwwz_4 {
-  padding-right: calc(var(--peek-pad, 6px) + 16px);
+._rename_3w5k5_4 {
+  padding-right: calc(var(--peek-pad, 6px) + var(--peek-pencil, 14px) + 2px);
   field-sizing: content;
   font: inherit;
   outline: none;
@@ -1822,7 +1823,11 @@ body {
 /* The name clicks the control it's cut off in. */
 /* Its label fills the box up to the pencil, so a click anywhere on the box
    (which covers the line) reaches the name's control. */
-._peek_2hwwz_3 label[for] {
+._peek_3w5k5_3 label {
+  min-width: 0;
+}
+
+._peek_3w5k5_3 label[for] {
   display: flex;
   flex: 1;
   align-items: center;
@@ -1831,11 +1836,11 @@ body {
 }
 
 /* The rename pencil: takes its host's ink. */
-._pencil_2hwwz_56 {
+._pencil_3w5k5_57 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
+  width: var(--peek-pencil, 14px);
   height: 100%;
   padding: 0;
   border: 0;
@@ -1845,13 +1850,13 @@ body {
   opacity: 0.75;
 }
 
-._pencil_2hwwz_56:hover {
+._pencil_3w5k5_57:hover {
   opacity: 1;
 }
 
-._pencil_2hwwz_56 svg {
-  width: 11px;
-  height: 11px;
+._pencil_3w5k5_57 svg {
+  width: calc(var(--peek-pencil, 14px) * 0.78);
+  height: calc(var(--peek-pencil, 14px) * 0.78);
 }
 /* The author Images tab's channel chips and tiles. */
 
@@ -2500,14 +2505,14 @@ body {
   display: block;
   width: 6px;
 }
-._banner_yz2hm_1 {
+._banner_sod4l_1 {
   position: relative;
   z-index: 20;
   padding-left: 4px;
   gap: 14px;
 }
 
-._leading_yz2hm_8 {
+._leading_sod4l_8 {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -2516,7 +2521,7 @@ body {
 }
 
 /* Its icon buttons: the wordmark's size, so their icons match it. */
-._leading_yz2hm_8 ._leadingButton_yz2hm_17 {
+._leading_sod4l_8 ._leadingButton_sod4l_17 {
   font-size: var(--minerva-wordmark-size);
   width: auto;
   min-width: var(--minerva-control);
@@ -2524,13 +2529,13 @@ body {
   padding: 0 6px;
 }
 
-._leading_yz2hm_8 ._leadingButton_yz2hm_17 svg,
-._play_yz2hm_26 svg {
+._leading_sod4l_8 ._leadingButton_sod4l_17 svg,
+._play_sod4l_26 svg {
   width: 1em;
   height: 1em;
 }
 
-._wordmark_yz2hm_31 {
+._wordmark_sod4l_31 {
   display: inline-flex;
   align-items: center;
   height: var(--minerva-control);
@@ -2538,12 +2543,12 @@ body {
 }
 
 /* Where the title's whole-name and rename boxes stop. */
-._play_yz2hm_26 {
+._play_sod4l_26 {
   anchor-name: --story-preview;
   font-size: var(--minerva-wordmark-size);
 }
 
-._titleRow_yz2hm_44 {
+._titleRow_sod4l_44 {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -2555,7 +2560,7 @@ body {
 
 /* The title (TruncatedName): "…" past its room, whole on hover. Its size
    is its whole-name and rename boxes' too. */
-._title_yz2hm_44 {
+._title_sod4l_44 {
   max-width: min(42rem, calc(100% - 2.5rem));
   font-size: var(--minerva-title-size);
 }
@@ -2563,41 +2568,20 @@ body {
 /* Those boxes' text where the title's starts (after the field's 0.25em),
    on the title's one line: a long name runs right as far as Preview and is
    cut with "…" there (the rename box scrolls), never down into the viewer. */
-._titleBox_yz2hm_64 {
+._titleBox_sod4l_64 {
   --peek-left: calc(0.25em - 7px);
+  /* Its pencil at the title's size, not a row's. */
+  --peek-pencil: 1.05em;
   right: calc(anchor(--story-preview left, 8px) + 8px);
   width: fit-content;
 }
 
-._title_yz2hm_44 ._titleBox_yz2hm_64 label[for] {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  align-self: center;
-}
-
-/* Its pencil at the title's size (TruncatedName's is a row's), and the
-   rename box's room for it to match. */
-._title_yz2hm_44 ._titleBox_yz2hm_64 > button {
-  width: 1.05em;
-}
-
-._title_yz2hm_44 ._titleBox_yz2hm_64 > button svg {
-  width: 0.8em;
-  height: 0.8em;
-}
-
-._title_yz2hm_44 input._titleBox_yz2hm_64 {
-  padding-right: calc(6px + 1.05em + 2px);
-}
-
-._titleDisplay_yz2hm_93 {
+._titleDisplay_sod4l_72 {
   min-width: 0;
   cursor: text;
 }
 
-._untitled_yz2hm_98 {
+._untitled_sod4l_77 {
   color: var(--minerva-quiet);
 }
 /**

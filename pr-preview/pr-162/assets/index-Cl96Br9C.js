@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DuOXE39c.js","./pako.esm-KbdoS3Oq.js","./lerc-DKN79cah.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CcpMDIDV.js","./pako.esm-KbdoS3Oq.js","./lerc-BBQMTZi7.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "5e35b4361855299aa0ed9a641793e303b0455aab",
+    "VITE_APP_GIT_SHA": "4d7d4aeb7f9cecf8a16b9ac4905322a56e3fbc30",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82855,26 +82855,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-DxTlA97W.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-KCNUKlvB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-Bia45yo1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-BrpVjogU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BgP5Yyhp.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-gc4hHsDP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DuOXE39c.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-D4vKfLF7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DKN79cah.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-CcpMDIDV.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BiztsQ8a.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BBQMTZi7.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Cos7-X8q.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BGEXbbwU.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DWDUA9ij.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-RiqlEuBq.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101502,12 +101502,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
   }));
-  const host = "_host_2hwwz_10";
-  const text$a = "_text_2hwwz_16";
-  const box = "_box_2hwwz_26";
-  const peek$1 = "_peek_2hwwz_3";
-  const pencil = "_pencil_2hwwz_56";
-  const rename = "_rename_2hwwz_4";
+  const host = "_host_3w5k5_11";
+  const text$a = "_text_3w5k5_17";
+  const box = "_box_3w5k5_27";
+  const peek$1 = "_peek_3w5k5_3";
+  const pencil = "_pencil_3w5k5_57";
+  const rename = "_rename_3w5k5_4";
   const styles$s = {
     host,
     text: text$a,
@@ -101615,7 +101615,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             jsxRuntimeExports.jsx("label", {
               htmlFor: props.children ? id2 : void 0,
               "aria-hidden": true,
-              children: props.name
+              children: jsxRuntimeExports.jsx("span", {
+                className: styles$s.text,
+                children: props.name
+              })
             }),
             onRenamed ? jsxRuntimeExports.jsx("button", {
               type: "button",
@@ -101918,14 +101921,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function MoreMenu(props) {
     var _a2;
     const [view, setView] = reactExports.useState(null);
-    const [expanded, setExpanded] = reactExports.useState(null);
     const anchor = reactExports.useRef(null);
-    const panel2 = view && view !== "menu" ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
-    const open2 = view === "menu" || panel2 !== void 0;
+    const panel2 = view && "panelOf" in view ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
+    const menu2 = view && "expanded" in view ? view : null;
+    const open2 = menu2 !== null || panel2 !== void 0;
     const close = (refocus = false) => {
       var _a3;
       setView(null);
-      setExpanded(null);
       if (refocus) (_a3 = anchor.current) == null ? void 0 : _a3.focus();
     };
     const surface2 = {
@@ -101934,12 +101936,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onClose: () => close(),
       className: minervaTheme.menuFixed
     };
+    const pickButton = (item2, onClick, extra) => jsxRuntimeExports.jsx("button", {
+      type: "button",
+      role: "menuitem",
+      className: cx(minervaTheme.menuItem, extra == null ? void 0 : extra.className),
+      disabled: item2.disabled,
+      title: item2.title,
+      "aria-expanded": extra == null ? void 0 : extra.expanded,
+      onClick,
+      children: item2.label
+    }, item2.label);
+    const pick = (item2) => () => {
+      var _a3;
+      close();
+      (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
+    };
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(PanelIconButton, {
-          variant: props.variant ?? "row",
+          variant: "row",
           className: props.triggerClassName,
-          disabled: props.disabled,
           title: props.title ?? "More",
           "aria-label": props.title ?? `More for ${props.name}`,
           "aria-haspopup": panel2 ? "dialog" : "menu",
@@ -101947,7 +101963,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           onClick: (e2) => {
             anchor.current = e2.currentTarget;
             if (open2) close();
-            else setView("menu");
+            else setView({
+              expanded: null
+            });
           },
           children: props.icon ?? jsxRuntimeExports.jsx(SvgMore, {
             "aria-hidden": true
@@ -101959,49 +101977,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           ...surface2,
           className: cx(surface2.className, panel2.className),
           children: panel2.render(() => close(true))
-        }, panel2.label) : view === "menu" ? jsxRuntimeExports.jsx(AnchoredPopover, {
+        }, panel2.label) : menu2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
           role: "menu",
           "aria-label": `${props.name} actions`,
           ...surface2,
           children: props.items.map((item2) => jsxRuntimeExports.jsxs(reactExports.Fragment, {
             children: [
-              jsxRuntimeExports.jsx("button", {
-                type: "button",
-                role: "menuitem",
-                className: minervaTheme.menuItem,
-                disabled: item2.disabled,
-                title: item2.title,
-                "aria-expanded": item2.submenu ? expanded === item2.label : void 0,
-                onClick: () => {
-                  var _a3;
-                  if (item2.submenu) {
-                    setExpanded((v2) => v2 === item2.label ? null : item2.label);
-                    return;
-                  }
-                  if (item2.panel) {
-                    setView({
-                      panelOf: item2.label
-                    });
-                    return;
-                  }
-                  close();
-                  (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
-                },
-                children: item2.label
-              }),
-              item2.submenu && expanded === item2.label ? item2.submenu.map((sub2) => jsxRuntimeExports.jsx("button", {
-                type: "button",
-                role: "menuitem",
-                className: cx(minervaTheme.menuItem, minervaTheme.menuSubItem),
-                disabled: sub2.disabled,
-                title: sub2.title,
-                onClick: () => {
-                  var _a3;
-                  close();
-                  (_a3 = sub2.onSelect) == null ? void 0 : _a3.call(sub2);
-                },
-                children: sub2.label
-              }, sub2.label)) : null
+              pickButton(item2, item2.submenu ? () => setView({
+                expanded: menu2.expanded === item2.label ? null : item2.label
+              }) : item2.panel ? () => setView({
+                panelOf: item2.label
+              }) : pick(item2), item2.submenu ? {
+                expanded: menu2.expanded === item2.label
+              } : void 0),
+              item2.submenu && menu2.expanded === item2.label ? item2.submenu.map((sub2) => pickButton(sub2, pick(sub2), {
+                className: minervaTheme.menuSubItem
+              })) : null
             ]
           }, item2.label))
         }, "menu") : null
@@ -103150,16 +103141,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function useCanDocumentRedo() {
     return useStore(useDocumentStore.temporal, (s2) => s2.futureStates.length > 0);
   }
-  const banner = "_banner_yz2hm_1";
-  const leading = "_leading_yz2hm_8";
-  const leadingButton = "_leadingButton_yz2hm_17";
-  const play = "_play_yz2hm_26";
-  const wordmark = "_wordmark_yz2hm_31";
-  const titleRow = "_titleRow_yz2hm_44";
-  const title$2 = "_title_yz2hm_44";
-  const titleBox = "_titleBox_yz2hm_64";
-  const titleDisplay = "_titleDisplay_yz2hm_93";
-  const untitled = "_untitled_yz2hm_98";
+  const banner = "_banner_sod4l_1";
+  const leading = "_leading_sod4l_8";
+  const leadingButton = "_leadingButton_sod4l_17";
+  const play = "_play_sod4l_26";
+  const wordmark = "_wordmark_sod4l_31";
+  const titleRow = "_titleRow_sod4l_44";
+  const title$2 = "_title_sod4l_44";
+  const titleBox = "_titleBox_sod4l_64";
+  const titleDisplay = "_titleDisplay_sod4l_72";
+  const untitled = "_untitled_sod4l_77";
   const styles$n = {
     banner,
     leading,
@@ -103174,7 +103165,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   function downloadStory() {
     const data2 = useDocumentStore.getState().toDocumentData();
-    const doc = validateDocumentData(JSON.parse(JSON.stringify(data2)));
+    const doc = validateDocumentData(structuredClone(data2));
     const url = URL.createObjectURL(new Blob([
       JSON.stringify(doc, null, 2)
     ], {
@@ -103206,7 +103197,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               icon: jsxRuntimeExports.jsx(SvgMenu, {
                 "aria-hidden": true
               }),
-              variant: "header",
               align: "start",
               triggerClassName: styles$n.leadingButton,
               items: [
@@ -103280,7 +103270,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         jsxRuntimeExports.jsx(PanelIconButton, {
           className: styles$n.play,
           onClick: props.onEnterPlaybackPreview,
-          disabled: props.playbackPreviewDisabled,
+          disabled: !hasWaypoints,
           title: "Preview story",
           "aria-label": "Preview story",
           children: jsxRuntimeExports.jsx(SvgPlay, {
@@ -177841,8 +177831,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-03T17:28:03.206Z";
-    const sha = "5e35b4361855299aa0ed9a641793e303b0455aab";
+    const iso = "2026-12-03T18:09:15.711Z";
+    const sha = "4d7d4aeb7f9cecf8a16b9ac4905322a56e3fbc30";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -265284,8 +265274,7 @@ uniform classStyleUniforms {
                   void startExport("remote-url");
                 }
               },
-              onEnterPlaybackPreview: enterPlaybackPreview,
-              playbackPreviewDisabled: _waypoints.length === 0
+              onEnterPlaybackPreview: enterPlaybackPreview
             }) : null,
             imager
           ]
