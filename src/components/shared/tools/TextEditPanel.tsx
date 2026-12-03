@@ -7,7 +7,7 @@ import styles from "./TextEditPanel.module.css";
 /**
  * A box to type an annotation's text in (with a font size field when given
  * `fontSize`), centered on the screen. It keeps its own draft: the submit
- * button or Ctrl+Enter hands it to `onSubmit`; Escape cancels.
+ * button hands it to `onSubmit`; Escape cancels.
  */
 export function TextEditPanel(props: {
   title: string;
@@ -62,7 +62,6 @@ export function TextEditPanel(props: {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Escape") props.onCancel();
-          else if (e.key === "Enter" && e.ctrlKey) submit();
         }}
       />
 
@@ -72,7 +71,6 @@ export function TextEditPanel(props: {
           onClick={submit}
           disabled={!canSubmit}
           active={canSubmit}
-          title={`${props.submitButtonText} (Ctrl+Enter)`}
         >
           {props.submitButtonText}
         </PanelActionButton>
