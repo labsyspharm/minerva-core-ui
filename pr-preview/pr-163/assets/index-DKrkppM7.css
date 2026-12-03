@@ -2589,7 +2589,7 @@ body {
  * wordmark, ink hairline case/shelves, cloth spines.
  */
 
-._root_192ih_6 {
+._root_cxtp0_6 {
   box-sizing: border-box;
   min-height: 100dvh;
   max-height: 100dvh;
@@ -2602,7 +2602,7 @@ body {
   font-family: var(--minerva-font);
 }
 
-._masthead_192ih_19 {
+._masthead_cxtp0_19 {
   display: flex;
   align-items: baseline;
   flex-wrap: nowrap;
@@ -2614,12 +2614,12 @@ body {
 }
 
 /* The "+" menu's button, quiet until under the pointer or open. */
-._add_192ih_31 {
+._add_cxtp0_31 {
   display: flex;
   flex: none;
 }
 
-._intakeRow_192ih_36 {
+._intakeRow_cxtp0_36 {
   position: relative;
   display: flex;
   align-items: center;
@@ -2629,7 +2629,7 @@ body {
   padding: 2px 0 4px;
 }
 
-._tagline_192ih_46 {
+._tagline_cxtp0_46 {
   margin: 0;
   font-size: var(--minerva-size);
   font-weight: 400;
@@ -2637,7 +2637,7 @@ body {
   color: var(--minerva-quiet);
 }
 
-._exampleLink_192ih_54 {
+._exampleLink_cxtp0_54 {
   margin-left: auto;
   flex-shrink: 0;
   font-size: var(--minerva-size);
@@ -2647,11 +2647,11 @@ body {
   text-underline-offset: 0.15em;
 }
 
-._exampleLink_192ih_54:hover {
+._exampleLink_cxtp0_54:hover {
   color: var(--minerva-ink);
 }
 
-._error_192ih_68 {
+._error_cxtp0_68 {
   max-width: 52rem;
   margin: 0 auto 16px;
   padding: 8px 0;
@@ -2660,7 +2660,7 @@ body {
   border-bottom: 1px solid var(--minerva-ink);
 }
 
-._whisper_192ih_77 {
+._whisper_cxtp0_77 {
   margin: 0;
   padding: 4px 6px 4px 0;
   font-size: 1rem;
@@ -2668,7 +2668,7 @@ body {
   color: var(--minerva-quiet);
 }
 
-._bookcase_192ih_85 {
+._bookcase_cxtp0_85 {
   position: relative;
   max-width: 52rem;
   margin: 0 auto;
@@ -2678,23 +2678,23 @@ body {
   border: 1px solid var(--minerva-edge);
 }
 
-._shelfBay_192ih_95 {
+._shelfBay_cxtp0_95 {
   display: flex;
   flex-direction: column;
 }
 
-._bayContent_192ih_100 {
+._bayContent_cxtp0_100 {
   position: relative;
   display: flex;
   align-items: stretch;
   min-height: 2.5rem;
 }
 
-._bayContentEmpty_192ih_107 {
+._bayContentEmpty_cxtp0_107 {
   min-height: 44px;
 }
 
-._ghostShelf_192ih_111 {
+._ghostShelf_cxtp0_111 {
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-end;
@@ -2706,11 +2706,11 @@ body {
   overflow: hidden;
 }
 
-._ghostBook_192ih_123 {
+._ghostBook_cxtp0_123 {
   flex: 0 0 auto;
 }
 
-._storyRow_192ih_127 {
+._storyRow_cxtp0_127 {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -2719,23 +2719,25 @@ body {
   padding: 6px 0 4px;
 }
 
-._shelfBoard_192ih_136 {
+._shelfBoard_cxtp0_136 {
   flex: 0 0 auto;
   height: 1px;
   width: 100%;
   background: var(--minerva-edge);
 }
 
-/* A story's title (TruncatedName) around its open button; the whole-title box
-   starts at the title, past the 34px thumbnail and the 10px gap. */
-._rowName_192ih_145 {
-  flex: 1 1 auto;
-  --peek-left: 37px;
+/* Cut off with "…"; its tooltip has the whole title. */
+._rowTitle_cxtp0_144 {
+  min-width: 0;
   font-size: 1rem;
   letter-spacing: 0.01em;
+  color: var(--minerva-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-._rowOpen_192ih_152 {
+._rowOpen_cxtp0_154 {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
@@ -2750,16 +2752,16 @@ body {
   color: inherit;
 }
 
-._rowOpen_192ih_152:hover:not(:disabled) {
+._rowOpen_cxtp0_154:hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-._rowOpen_192ih_152:disabled {
+._rowOpen_cxtp0_154:disabled {
   opacity: 0.45;
   cursor: wait;
 }
 
-._rowThumb_192ih_176 {
+._rowThumb_cxtp0_178 {
   flex: 0 0 auto;
   width: 32px;
   height: 32px;
@@ -2767,7 +2769,7 @@ body {
   border: 1px solid var(--minerva-ink);
 }
 
-._rowThumbImg_192ih_184 {
+._rowThumbImg_cxtp0_186 {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2775,14 +2777,14 @@ body {
   display: block;
 }
 
-._rowThumbBlank_192ih_192 {
+._rowThumbBlank_cxtp0_194 {
   display: block;
   width: 100%;
   height: 100%;
   background: var(--minerva-wash);
 }
 
-._rowText_192ih_199 {
+._rowText_cxtp0_201 {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
@@ -2791,7 +2793,7 @@ body {
   gap: 10px;
 }
 
-._rowDate_192ih_208 {
+._rowDate_cxtp0_210 {
   flex: 0 0 auto;
   font-size: 0.8rem;
   font-style: italic;
@@ -2801,14 +2803,14 @@ body {
 }
 
 @media (max-width: 540px) {
-  ._rowText_192ih_199 {
+  ._rowText_cxtp0_201 {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
 }
 
-._buildInfo_192ih_225 {
+._buildInfo_cxtp0_227 {
   position: fixed;
   right: 8px;
   bottom: 8px;
@@ -2819,7 +2821,16 @@ body {
   gap: 6px;
 }
 
-._buildInfoStamp_192ih_236 {
+._buildInfoStamp_cxtp0_238 a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+._buildInfoStamp_cxtp0_238 a:hover {
+  color: var(--minerva-ink);
+}
+
+._buildInfoStamp_cxtp0_238 {
   margin: 0;
   padding: 4px 8px;
   border: 1px solid var(--minerva-edge);

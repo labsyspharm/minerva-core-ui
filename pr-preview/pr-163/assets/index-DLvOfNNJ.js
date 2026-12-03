@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DGr2z_LT.js","./pako.esm-KbdoS3Oq.js","./lerc-_a-JJnSj.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BvESAK_x.js","./pako.esm-KbdoS3Oq.js","./lerc-BetcUZnU.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "ff37792a13e84883b2a111889014379bcde215d4",
+    "VITE_APP_GIT_SHA": "4a4b1b58ce2fab7c6d227d5b24dd0d3ac11550e6",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82855,26 +82855,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-xtOwmseH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DNEYdiz7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-BzYFyDTp.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-D39rire-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-B_kVaFbc.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DIMLHJP2.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DGr2z_LT.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DcTBNkDS.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-_a-JJnSj.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BvESAK_x.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-qBuUzoi_.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BetcUZnU.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BaMGC6kb.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CsFrgawM.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-BnNQyQ6a.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-HGR9tXy1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101874,25 +101874,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       },
       onKeyDown: (e2) => {
-        var _a2, _b2;
+        var _a2;
         onKeyDown == null ? void 0 : onKeyDown(e2);
         if (e2.defaultPrevented) return;
-        if (role !== "dialog" && (e2.key === "ArrowDown" || e2.key === "ArrowUp")) {
-          e2.preventDefault();
-          const items = [
-            ...e2.currentTarget.querySelectorAll("button:not(:disabled)")
-          ];
-          const i2 = items.indexOf(document.activeElement);
-          const step = e2.key === "ArrowDown" ? 1 : -1;
-          (_a2 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _a2.focus();
-          return;
-        }
         if (e2.key !== "Escape") return;
         e2.preventDefault();
         e2.stopPropagation();
         onClose();
         const a2 = anchor.current;
-        (_b2 = (a2 == null ? void 0 : a2.matches("button")) ? a2 : a2 == null ? void 0 : a2.querySelector("button")) == null ? void 0 : _b2.focus();
+        (_a2 = (a2 == null ? void 0 : a2.matches("button")) ? a2 : a2 == null ? void 0 : a2.querySelector("button")) == null ? void 0 : _a2.focus();
       }
     }), document.body);
   }
@@ -177841,12 +177831,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-03T18:13:31.435Z";
-    const sha = "ff37792a13e84883b2a111889014379bcde215d4";
+    const iso = "2026-12-03T18:18:41.115Z";
+    const sha = "4a4b1b58ce2fab7c6d227d5b24dd0d3ac11550e6";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
+    const updated = label2 ? `Updated ${label2} UTC` : "";
     const text2 = [
-      label2 ? `Updated ${label2} UTC` : "",
+      updated,
       short
     ].filter(Boolean).join(" \xB7 ");
     if (!text2) return null;
@@ -177855,34 +177846,36 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       title: [
         iso,
         sha
-      ].filter(Boolean).join("\n")
+      ].filter(Boolean).join("\n"),
+      label: updated,
+      sha
     };
   }
-  const root$8 = "_root_192ih_6";
-  const masthead = "_masthead_192ih_19";
-  const add$1 = "_add_192ih_31";
-  const intakeRow = "_intakeRow_192ih_36";
-  const tagline = "_tagline_192ih_46";
-  const exampleLink = "_exampleLink_192ih_54";
-  const error = "_error_192ih_68";
-  const whisper = "_whisper_192ih_77";
-  const bookcase = "_bookcase_192ih_85";
-  const shelfBay = "_shelfBay_192ih_95";
-  const bayContent = "_bayContent_192ih_100";
-  const bayContentEmpty = "_bayContentEmpty_192ih_107";
-  const ghostShelf = "_ghostShelf_192ih_111";
-  const ghostBook = "_ghostBook_192ih_123";
-  const storyRow = "_storyRow_192ih_127";
-  const shelfBoard = "_shelfBoard_192ih_136";
-  const rowName = "_rowName_192ih_145";
-  const rowOpen = "_rowOpen_192ih_152";
-  const rowThumb = "_rowThumb_192ih_176";
-  const rowThumbImg = "_rowThumbImg_192ih_184";
-  const rowThumbBlank = "_rowThumbBlank_192ih_192";
-  const rowText = "_rowText_192ih_199";
-  const rowDate = "_rowDate_192ih_208";
-  const buildInfo = "_buildInfo_192ih_225";
-  const buildInfoStamp = "_buildInfoStamp_192ih_236";
+  const root$8 = "_root_cxtp0_6";
+  const masthead = "_masthead_cxtp0_19";
+  const add$1 = "_add_cxtp0_31";
+  const intakeRow = "_intakeRow_cxtp0_36";
+  const tagline = "_tagline_cxtp0_46";
+  const exampleLink = "_exampleLink_cxtp0_54";
+  const error = "_error_cxtp0_68";
+  const whisper = "_whisper_cxtp0_77";
+  const bookcase = "_bookcase_cxtp0_85";
+  const shelfBay = "_shelfBay_cxtp0_95";
+  const bayContent = "_bayContent_cxtp0_100";
+  const bayContentEmpty = "_bayContentEmpty_cxtp0_107";
+  const ghostShelf = "_ghostShelf_cxtp0_111";
+  const ghostBook = "_ghostBook_cxtp0_123";
+  const storyRow = "_storyRow_cxtp0_127";
+  const shelfBoard = "_shelfBoard_cxtp0_136";
+  const rowTitle$1 = "_rowTitle_cxtp0_144";
+  const rowOpen = "_rowOpen_cxtp0_154";
+  const rowThumb = "_rowThumb_cxtp0_178";
+  const rowThumbImg = "_rowThumbImg_cxtp0_186";
+  const rowThumbBlank = "_rowThumbBlank_cxtp0_194";
+  const rowText = "_rowText_cxtp0_201";
+  const rowDate = "_rowDate_cxtp0_210";
+  const buildInfo = "_buildInfo_cxtp0_227";
+  const buildInfoStamp = "_buildInfoStamp_cxtp0_238";
   const styles$m = {
     root: root$8,
     masthead,
@@ -177900,7 +177893,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ghostBook,
     storyRow,
     shelfBoard,
-    rowName,
+    rowTitle: rowTitle$1,
     rowOpen,
     rowThumb,
     rowThumbImg,
@@ -177912,6 +177905,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   };
   const APP_TAB_TITLE_PREFIX$1 = "Minerva";
   const BUILD_STAMP$1 = buildStamp();
+  const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
   const DEMO_STORY_URL = "https://lsp-private-data.s3.amazonaws.com/Minerva/CRC01/document.json";
   let pendingLibraryImport = null;
   let claimedLaunchUrl = null;
@@ -178073,10 +178067,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       className: cx(styles$m.buildInfo, minervaTheme.quietRow),
       ref,
       children: [
-        open2 ? jsxRuntimeExports.jsx("div", {
+        open2 ? jsxRuntimeExports.jsxs("div", {
           className: styles$m.buildInfoStamp,
           title: BUILD_STAMP$1.title,
-          children: BUILD_STAMP$1.text
+          children: [
+            BUILD_STAMP$1.label,
+            BUILD_STAMP$1.label && BUILD_STAMP$1.sha ? " \xB7 " : null,
+            BUILD_STAMP$1.sha ? jsxRuntimeExports.jsx("a", {
+              className: minervaTheme.focusRing,
+              href: `${REPO_URL}/commit/${BUILD_STAMP$1.sha}`,
+              target: "_blank",
+              rel: "noreferrer",
+              children: BUILD_STAMP$1.sha.slice(0, 7)
+            }) : null
+          ]
         }) : null,
         jsxRuntimeExports.jsx(PanelIconButton, {
           variant: "row",
@@ -178383,39 +178387,38 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       bay.kind === "story" ? jsxRuntimeExports.jsxs("div", {
                         className: cx(styles$m.storyRow, minervaTheme.quietRow),
                         children: [
-                          jsxRuntimeExports.jsx(TruncatedName, {
-                            name: bay.story.title,
-                            className: styles$m.rowName,
-                            children: (title7, id2) => jsxRuntimeExports.jsxs("button", {
-                              type: "button",
-                              id: id2,
-                              className: cx(minervaTheme.focusRing, styles$m.rowOpen),
-                              disabled: busyId === bay.story.id,
-                              onClick: () => void openStory(bay.story.id),
-                              children: [
-                                jsxRuntimeExports.jsx("span", {
-                                  className: styles$m.rowThumb,
-                                  "aria-hidden": true,
-                                  children: bay.story.thumbnail ? jsxRuntimeExports.jsx("img", {
-                                    src: bay.story.thumbnail,
-                                    alt: "",
-                                    className: styles$m.rowThumbImg
-                                  }) : jsxRuntimeExports.jsx("span", {
-                                    className: styles$m.rowThumbBlank
-                                  })
-                                }),
-                                jsxRuntimeExports.jsxs("span", {
-                                  className: styles$m.rowText,
-                                  children: [
-                                    title7,
-                                    jsxRuntimeExports.jsx("span", {
-                                      className: styles$m.rowDate,
-                                      children: formatShortDate(bay.story.modifiedAt)
-                                    })
-                                  ]
+                          jsxRuntimeExports.jsxs("button", {
+                            type: "button",
+                            className: cx(minervaTheme.focusRing, styles$m.rowOpen),
+                            disabled: busyId === bay.story.id,
+                            onClick: () => void openStory(bay.story.id),
+                            children: [
+                              jsxRuntimeExports.jsx("span", {
+                                className: styles$m.rowThumb,
+                                "aria-hidden": true,
+                                children: bay.story.thumbnail ? jsxRuntimeExports.jsx("img", {
+                                  src: bay.story.thumbnail,
+                                  alt: "",
+                                  className: styles$m.rowThumbImg
+                                }) : jsxRuntimeExports.jsx("span", {
+                                  className: styles$m.rowThumbBlank
                                 })
-                              ]
-                            })
+                              }),
+                              jsxRuntimeExports.jsxs("span", {
+                                className: styles$m.rowText,
+                                children: [
+                                  jsxRuntimeExports.jsx("span", {
+                                    className: styles$m.rowTitle,
+                                    title: bay.story.title,
+                                    children: bay.story.title
+                                  }),
+                                  jsxRuntimeExports.jsx("span", {
+                                    className: styles$m.rowDate,
+                                    children: formatShortDate(bay.story.modifiedAt)
+                                  })
+                                ]
+                              })
+                            ]
                           }),
                           jsxRuntimeExports.jsx(PanelIconButton, {
                             variant: "row",
