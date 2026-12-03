@@ -84,20 +84,17 @@
   border: none;
 }
 
+/* Whole, wrapping where it must (a long name has no spaces to break at). */
 .viewerInfoList div {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
+/* On BuildStamp's own type. */
 .viewerInfoStamp {
   margin-top: 2px;
   padding-top: 4px;
   border-top: 1px solid var(--minerva-edge);
-  color: var(--minerva-quiet);
-  font-size: 11px;
-  white-space: nowrap;
 }
 
 /* Styled like the stamp: a colophon line, not a call to action. */

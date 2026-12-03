@@ -1,4 +1,6 @@
 import * as React from "react";
+import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
+import { BuildStamp, hasBuildStamp } from "@/components/shared/BuildStamp";
 import { cx } from "@/components/shared/cx";
 import InfoIcon from "@/components/shared/icons/info.svg?react";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
@@ -11,7 +13,6 @@ import type {
   OmeImportResult,
 } from "@/components/shared/Upload";
 import { Upload } from "@/components/shared/Upload";
-import { useClickOutside } from "@/components/shared/useClickOutside";
 import { hasDirectoryPickerAccess, toFile } from "@/lib/imaging/filesystem";
 import { listStorySummaries } from "@/lib/persistence/storyPersistence";
 import type { StorySummary } from "@/lib/persistence/types";
@@ -23,14 +24,11 @@ import {
   importStoryJsonFile,
   importStoryJsonFromPicker,
 } from "@/lib/storyExport/importStoryFolder";
-import { buildStamp } from "@/lib/version/buildStamp";
 import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
 import { rootRouteApi, useUrlSrc } from "@/router/appRouter";
 import styles from "./MinervaLibraryPage.module.css";
 
 const APP_TAB_TITLE_PREFIX = "Minerva";
-const BUILD_STAMP = buildStamp();
-const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
 
 /**
  * s3://lsp-private-data/Minerva/CRC01/document.json
@@ -236,29 +234,13 @@ function buildBays(summaries: StorySummary[] | null): BaySlot[] {
   return out;
 }
 
+/** The build stamp in a popover, like the viewer's info panel. */
 function LibraryBuildInfo() {
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
-  useClickOutside(open, () => setOpen(false), [ref]);
-  if (!BUILD_STAMP) return null;
+  if (!hasBuildStamp) return null;
   return (
     <div className={cx(styles.buildInfo, minervaTheme.quietRow)} ref={ref}>
-      {open ? (
-        <div className={styles.buildInfoStamp} title={BUILD_STAMP.title}>
-          {BUILD_STAMP.updated}
-          {BUILD_STAMP.updated && BUILD_STAMP.sha ? " · " : null}
-          {BUILD_STAMP.sha ? (
-            <a
-              className={minervaTheme.focusRing}
-              href={`${REPO_URL}/commit/${BUILD_STAMP.sha}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {BUILD_STAMP.sha.slice(0, 7)}
-            </a>
-          ) : null}
-        </div>
-      ) : null}
       <PanelIconButton
         variant="row"
         aria-label="Build information"
@@ -267,6 +249,17 @@ function LibraryBuildInfo() {
       >
         <InfoIcon aria-hidden />
       </PanelIconButton>
+      {open ? (
+        <AnchoredPopover
+          role="dialog"
+          aria-label="Build information"
+          anchor={ref}
+          onClose={() => setOpen(false)}
+          className={cx(minervaTheme.surface, styles.buildInfoPanel)}
+        >
+          <BuildStamp />
+        </AnchoredPopover>
+      ) : null}
     </div>
   );
 }

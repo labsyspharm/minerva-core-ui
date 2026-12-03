@@ -327,6 +327,13 @@
   z-index: 1;
 }
 
+/* One spinner per busy region: the overlay's hides any inside it (a
+   histogram loading, a nested busy button), which would sit just off it. */
+.busyOverlay .spinner,
+.busyOverlay .busyOverlay::after {
+  visibility: hidden;
+}
+
 .busyOverlay::after {
   content: "";
   position: absolute;

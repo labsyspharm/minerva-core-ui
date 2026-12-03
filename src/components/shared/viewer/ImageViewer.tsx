@@ -18,6 +18,7 @@ import {
   useState,
 } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
+import { BuildStamp } from "@/components/shared/BuildStamp";
 import { cx } from "@/components/shared/cx";
 import CloseIcon from "@/components/shared/icons/close.svg?react";
 import InfoIcon from "@/components/shared/icons/info.svg?react";
@@ -56,7 +57,6 @@ import {
 } from "@/lib/stores/documentStore";
 import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
-import { buildStamp } from "@/lib/version/buildStamp";
 import {
   getViewerViewportSnapshotFromDeck,
   orthographicZoomToNumber,
@@ -81,9 +81,6 @@ const WAYPOINT_FLY_MS = 1400;
 const CAMERA_IDLE_COMMIT_MS = 160;
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-
-// Fixed for the life of the page.
-const BUILD_STAMP = buildStamp();
 
 /** The square overlay, the waypoint thumbnail's frame: 90% of the short side. */
 const squareSide = (width: number, height: number) =>
@@ -1295,20 +1292,14 @@ export const ImageViewer = (props: ImageViewerProps) => {
           {pyramidHud.length > 0 ? (
             <output className={styles.viewerInfoList}>
               {pyramidHud.map((line) => (
-                <div key={line.key} title={line.text}>
-                  {line.text}
-                </div>
+                <div key={line.key}>{line.text}</div>
               ))}
             </output>
           ) : null}
-          <div
+          <BuildStamp
             className={styles.viewerInfoStamp}
-            title={[BUILD_STAMP?.title, navigator.userAgent]
-              .filter(Boolean)
-              .join("\n")}
-          >
-            {BUILD_STAMP ? <div>{BUILD_STAMP.text}</div> : null}
-          </div>
+            title={navigator.userAgent}
+          />
           {props.infoFooter ? (
             <div className={styles.viewerInfoFooter}>{props.infoFooter}</div>
           ) : null}

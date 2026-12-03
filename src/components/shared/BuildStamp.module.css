@@ -1,0 +1,16 @@
+.stamp {
+  color: var(--minerva-quiet);
+  font-size: 11px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stamp a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.stamp a:hover {
+  color: var(--minerva-ink);
+}
