@@ -83,7 +83,7 @@
 
 /* The library's own focus looks (the caret, the toolbar's highlight), not
    the app's focus ring. */
-.waypointMarkdownEditorDetail .w-md-editor-text-input:focus-visible,
-.waypointMarkdownEditorDetail .w-md-editor-toolbar button:focus-visible {
+.editor :global(.w-md-editor-text-input):focus-visible,
+.editor :global(.w-md-editor-toolbar) button:focus-visible {
   outline: none;
 }
