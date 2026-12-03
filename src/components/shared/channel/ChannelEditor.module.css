@@ -1,0 +1,175 @@
+/*
+ * A channel's one-line editor. The row and its main line take the caller's
+ * grid columns (subgrid), whose first is as wide as its widest label; each
+ * label (a chip) keeps its own width and every row's plot, swatch and
+ * actions line up. The row keeps its box (its busy overlay).
+ */
+.channelRow,
+.channelRowMain {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.channelRow {
+  gap: 4px;
+  min-height: 0;
+}
+
+.channelRowMain {
+  gap: 8px;
+  min-width: 0;
+}
+
+.channelRowTitle {
+  display: flex;
+  grid-column: 1;
+  align-items: center;
+  min-width: 0;
+  max-width: 160px;
+}
+
+/* The label (a chip) cuts its own name off. */
+.channelRowTitle > * {
+  display: block;
+  flex: none;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.channelRowMid {
+  display: flex;
+  grid-column: 2;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.channelRowMainMask .channelRowMid {
+  margin-left: auto;
+}
+
+/* The caller's last column: palette, then the row's own icons, flush, so
+   those buttons share one spacing. */
+.channelRowTrailing {
+  grid-column: -2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.channelRowTrailing:empty {
+  display: none;
+}
+
+.maskModeControls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.maskModeGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.maskModeGroupLabel {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--minerva-quiet);
+  user-select: none;
+  text-align: center;
+}
+
+.maskControlsPanel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-left: 26px;
+}
+
+.maskVizToggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--minerva-edge);
+  background: var(--minerva-wash);
+  gap: 2px;
+}
+
+/* Flat, square swatch (no button bevel). */
+.maskVizOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  border: none;
+  cursor: pointer;
+}
+
+.maskVizOption:hover {
+  color: var(--minerva-ink);
+  background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
+}
+
+/* Its ring (minervaTheme.focusRing) inside its toggle's border. */
+.maskVizOption:focus-visible {
+  outline-offset: -2px;
+}
+
+.maskVizOptionActive {
+  background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
+  color: var(--minerva-ink);
+}
+
+.maskVizIconOutline,
+.maskVizIconFull,
+.maskVizSwatchWhite,
+.maskVizSwatchRandom {
+  display: block;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+}
+
+.maskVizIconOutline {
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+
+.maskVizIconFull {
+  background: currentColor;
+}
+
+.maskVizSwatchWhite {
+  border: 1px solid var(--minerva-quiet);
+  background: var(--minerva-ink);
+}
+
+.maskVizSwatchRandom {
+  background: conic-gradient(
+    from 45deg,
+    #ff6b6b,
+    #ffd93d,
+    #6bcb77,
+    #4d96ff,
+    #ff6b6b
+  );
+}

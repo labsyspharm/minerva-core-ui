@@ -1,10 +1,9 @@
-import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
+import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
+import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
-import { AnchoredPopover } from "./AnchoredPopover";
-import { cx } from "./cx";
-import styles from "./Split.module.css";
 
 type MoreMenuItem = {
   label: string;
@@ -13,22 +12,31 @@ type MoreMenuItem = {
   /** Runs on a pick, which closes the menu. */
   onSelect?: () => void;
   /** Opened in the menu's place on a pick (a dialog), e.g. Optimize colors. */
-  panel?: { label: string; render: (done: () => void) => ReactNode };
+  panel?: {
+    label: string;
+    render: (done: () => void) => ReactNode;
+    /** On the panel's box, with the menu's own. */
+    className?: string;
+  };
 };
 
 /**
- * A "⋯" button and its menu. The menu (or the panel an item opens in its
- * place) sits under the button, or above it when the window has no room
- * below, and closes on Escape, a click elsewhere or a scroll; the menu also
- * on a pick. The button stays shown while open (`aria-expanded`).
+ * A "⋯" button (or `icon`) and its menu. The menu (or the panel an item
+ * opens in its place) sits under the button, or above it when the window has
+ * no room below, and closes on Escape, a click elsewhere or a scroll; the
+ * menu also on a pick. The button stays shown while open (`aria-expanded`).
  */
 export function MoreMenu(props: {
   /** What it's for, e.g. a group's name: "More for {name}", "{name} actions". */
   name: string;
   items: MoreMenuItem[];
+  /** The button's icon and name, when not "⋯" and "More" (e.g. "+"). */
+  icon?: ReactNode;
+  title?: string;
 }) {
   const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
-  const anchor = useRef<HTMLSpanElement>(null);
+  // The button; set as it opens the menu.
+  const anchor = useRef<HTMLButtonElement | null>(null);
   const panel =
     view && view !== "menu"
       ? props.items.find((item) => item.label === view.panelOf)?.panel
@@ -36,46 +44,36 @@ export function MoreMenu(props: {
   const open = view === "menu" || panel !== undefined;
   const close = (refocus = false) => {
     setView(null);
-    if (refocus) anchor.current?.querySelector("button")?.focus();
+    if (refocus) anchor.current?.focus();
   };
   const surface = {
     anchor,
     onClose: () => close(),
     className: minervaTheme.menuFixed,
   };
-  // Up and down step through the menu's items.
-  const onArrow = (e: KeyboardEvent<HTMLElement>) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    e.preventDefault();
-    const items = [
-      ...e.currentTarget.querySelectorAll<HTMLButtonElement>(
-        "button:not(:disabled)",
-      ),
-    ];
-    const i = items.indexOf(document.activeElement as HTMLButtonElement);
-    const step = e.key === "ArrowDown" ? 1 : -1;
-    items[(i + step + items.length) % items.length]?.focus();
-  };
   return (
     <>
-      <span ref={anchor} className={styles.moreWrap}>
-        <PanelIconButton
-          variant="row"
-          title="More"
-          aria-label={`More for ${props.name}`}
-          aria-haspopup={panel ? "dialog" : "menu"}
-          aria-expanded={open}
-          onClick={() => (open ? close() : setView("menu"))}
-        >
-          <MoreIcon aria-hidden />
-        </PanelIconButton>
-      </span>
+      <PanelIconButton
+        variant="row"
+        title={props.title ?? "More"}
+        aria-label={props.title ?? `More for ${props.name}`}
+        aria-haspopup={panel ? "dialog" : "menu"}
+        aria-expanded={open}
+        onClick={(e) => {
+          anchor.current = e.currentTarget;
+          if (open) close();
+          else setView("menu");
+        }}
+      >
+        {props.icon ?? <MoreIcon aria-hidden />}
+      </PanelIconButton>
       {panel ? (
         <AnchoredPopover
           key={panel.label}
           role="dialog"
           aria-label={panel.label}
           {...surface}
+          className={cx(surface.className, panel.className)}
         >
           {panel.render(() => close(true))}
         </AnchoredPopover>
@@ -85,8 +83,6 @@ export function MoreMenu(props: {
           role="menu"
           aria-label={`${props.name} actions`}
           {...surface}
-          className={cx(surface.className, styles.moreMenu)}
-          onKeyDown={onArrow}
         >
           {props.items.map((item) => (
             <button

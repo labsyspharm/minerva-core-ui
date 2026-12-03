@@ -7,18 +7,24 @@ import {
   useState,
 } from "react";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import styles from "./ClampedChips.module.css";
-import { cx } from "./cx";
 
-/** Room kept at the last row's end for its "+N". */
-const MORE_W = 30;
+/** Space between the last chip and its "+N". */
+const MORE_GAP = 6;
+/** A 12px "+" or digit's width, with slack (`.more`). */
+const MORE_CH = 7.5;
+
+/** Room kept at the last row's end for "+`hidden`", sized to its digits. */
+const reserve = (hidden: number) =>
+  MORE_GAP + MORE_CH * (1 + String(hidden).length);
 
 /**
  * Chips (each a `div` child; separators marked `data-sep`, extras such as
  * a "No matches." note `data-aux`) clamped to `rows` rows, the last ending in a
- * "+N" that calls `onOpen`; all of them wrap when `open`, its "show fewer"
- * taking the "+N"'s place. `sig` changes when the set of chips does; a chip
+ * "+N" that calls `onOpen`; all of them wrap when `open`, a "show fewer"
+ * after the last one. `sig` changes when the set of chips does; a chip
  * that only changes size is re-measured on its own. Focus follows: "+N"
  * moves it to the first chip it revealed, "show fewer" back to the "+N".
  */
@@ -34,7 +40,8 @@ export function ClampedChips(props: {
 }) {
   const { rows, open, sig } = props;
   const ref = useRef<HTMLDivElement>(null);
-  // The "+N" (open, "show fewer") spot and count; null when none is cut off.
+  // The "+N"'s spot and count (open: what clamping would cut off); null
+  // when none is.
   const [fit, setFit] = useState<{
     hidden: number;
     left: number;
@@ -43,8 +50,6 @@ export function ClampedChips(props: {
   // Where focus goes once an open or close has rendered.
   const focusNext = useRef<number | "more" | null>(null);
   const firstHidden = useRef(0);
-  // The "+N"'s spot, kept clear while open when "show fewer" takes it.
-  const keepSpot = !open || Boolean(props.onClose);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `sig` re-measures when chips come or go, open or not.
   useLayoutEffect(() => {
@@ -57,11 +62,7 @@ export function ClampedChips(props: {
       ];
       const end = (c: HTMLElement) => c.offsetLeft + c.offsetWidth;
       const isSep = (c?: HTMLElement) => c?.dataset.sep !== undefined;
-      const clamped = !open;
-      for (const c of list) {
-        c.style.marginRight = "";
-        c.style.gridColumnStart = "";
-      }
+      const cut = (k: number) => list.slice(k).filter((c) => !isSep(c)).length;
       let n = list.length;
       const tops = [...new Set(list.map((c) => c.offsetTop))].sort(
         (a, b) => a - b,
@@ -69,36 +70,28 @@ export function ClampedChips(props: {
       if (tops.length > rows) {
         const lastTop = tops[rows - 1];
         n = list.findIndex((c) => c.offsetTop > lastTop);
-        const room = el.clientWidth - MORE_W;
+        // Each chip given up grows the count, so its room is re-sized.
         while (
           n > 0 &&
           (isSep(list[n - 1]) ||
-            (list[n - 1].offsetTop === lastTop && end(list[n - 1]) > room))
+            (list[n - 1].offsetTop === lastTop &&
+              end(list[n - 1]) > el.clientWidth - reserve(cut(n))))
         ) {
           n--;
         }
       }
-      // Chips past the fit stay laid out (unseen), so they can be measured.
+      // Chips past the fit stay laid out (unseen, under the "+N"), so they
+      // can be measured.
       for (const [i, c] of list.entries()) {
-        c.style.visibility = clamped && i >= n ? "hidden" : "";
+        c.style.visibility = !open && i >= n ? "hidden" : "";
       }
-      // Open, this counts what clamping would cut off.
-      const hidden = list.slice(n).filter((c) => !isSep(c)).length;
+      const hidden = cut(n);
       firstHidden.current = n;
       const last = list[n - 1];
-      // Chips past the spot wrap after it, so opening moves none under it:
-      // a gap after the last chip, or (tiles) the next one on a new row.
-      if (last && hidden && keepSpot) {
-        if (getComputedStyle(el).display === "grid") {
-          list[n].style.gridColumnStart = "1";
-        } else {
-          last.style.marginRight = `${MORE_W}px`;
-        }
-      }
-      const left = last ? end(last) + 4 : 0;
+      const left = last ? end(last) + MORE_GAP : 0;
       const top = last ? last.offsetTop : 0;
       setFit((f) =>
-        !hidden || !keepSpot
+        !hidden
           ? null
           : f?.hidden === hidden && f.left === left && f.top === top
             ? f
@@ -112,7 +105,7 @@ export function ClampedChips(props: {
     ro.observe(el);
     for (const c of el.querySelectorAll(":scope > div")) ro.observe(c);
     return () => ro.disconnect();
-  }, [open, sig, rows, keepSpot]);
+  }, [open, sig, rows]);
 
   useEffect(() => {
     const el = ref.current;
@@ -137,24 +130,29 @@ export function ClampedChips(props: {
       style={{ "--rows": rows } as CSSProperties}
     >
       {props.children}
-      {fit && open ? (
+      {!fit ? null : open ? (
+        props.onClose ? (
+          <button
+            type="button"
+            className={cx(
+              minervaTheme.focusRing,
+              minervaTheme.bare,
+              styles.less,
+            )}
+            title="Show fewer"
+            aria-label="Show fewer"
+            onClick={() => {
+              focusNext.current = "more";
+              props.onClose?.();
+            }}
+          >
+            <ChevronIcon direction="up" />
+          </button>
+        ) : null
+      ) : (
         <button
           type="button"
-          className={cx(minervaTheme.focusRing, styles.less)}
-          style={{ left: fit.left, top: fit.top }}
-          title="Show fewer"
-          aria-label="Show fewer"
-          onClick={() => {
-            focusNext.current = "more";
-            props.onClose?.();
-          }}
-        >
-          <ChevronIcon direction="up" />
-        </button>
-      ) : fit ? (
-        <button
-          type="button"
-          className={cx(minervaTheme.focusRing, styles.more)}
+          className={cx(minervaTheme.focusRing, minervaTheme.bare, styles.more)}
           style={{ left: fit.left, top: fit.top }}
           title="Show all"
           onClick={() => {
@@ -164,7 +162,7 @@ export function ClampedChips(props: {
         >
           {`+${fit.hidden}`}
         </button>
-      ) : null}
+      )}
     </div>
   );
 }

@@ -56,6 +56,15 @@ importers:
       '@deck.gl/widgets':
         specifier: 9.3.3
         version: 9.3.3(@deck.gl/core@9.3.3)(@luma.gl/core@9.3.3)
+      '@dnd-kit/core':
+        specifier: 6.3.1
+        version: 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@dnd-kit/sortable':
+        specifier: 10.0.0
+        version: 10.0.0(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+      '@dnd-kit/utilities':
+        specifier: 3.2.2
+        version: 3.2.2(react@18.3.1)
       '@duckdb/duckdb-wasm':
         specifier: 1.32.0
         version: 1.32.0
@@ -485,6 +494,28 @@ packages:
     peerDependencies:
       '@deck.gl/core': 9.3.3
       '@luma.gl/core': 9.3.3
+
+  '@dnd-kit/accessibility@3.1.1':
+    resolution: {integrity: sha512-2P+YgaXF+gRsIihwwY1gCsQSYnu9Zyj2py8kY5fFvUM1qm2WA2u639R6YNVfU4GWr+ZM5mqEsfHZZLoRONbemw==}
+    peerDependencies:
+      react: '>=16.8.0'
+
+  '@dnd-kit/core@6.3.1':
+    resolution: {integrity: sha512-xkGBRQQab4RLwgXxoqETICr6S5JlogafbhNsidmrkVv2YRs5MLwpjoF2qpiGjQt8S9AoxtIV603s0GIUpY5eYQ==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+
+  '@dnd-kit/sortable@10.0.0':
+    resolution: {integrity: sha512-+xqhmIIzvAYMGfBYYnbKuNicfSsk4RksY2XdmJhT+HAC01nix6fHCztU68jooFiMUB01Ky3F0FyOvhG/BZrWkg==}
+    peerDependencies:
+      '@dnd-kit/core': ^6.3.0
+      react: '>=16.8.0'
+
+  '@dnd-kit/utilities@3.2.2':
+    resolution: {integrity: sha512-+MKAJEOfaBe5SmV6t34p80MMKhjvUz0vRrvVJbPT0WElzaOJ/1xs+D+KDv+tD/NE5ujfrChEcshd4fLn0wpiqg==}
+    peerDependencies:
+      react: '>=16.8.0'
 
   '@duckdb/duckdb-wasm@1.32.0':
     resolution: {integrity: sha512-IewXTNYEjsZCPE9weUWgtjGxUlMRo7qhX0GF6tq/KjK8bnY+RAl4cyUdYUfcdzbyb4b9ZxPC+FOsCcxgaKFWMg==}
@@ -1699,7 +1730,7 @@ packages:
       '@luma.gl/shadertools': 9.3.3
 
   '@vivjs/layers@https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/layers':
-    resolution: {gitHosted: true, path: packages/layers, integrity: sha512-UhUJV90d2j732ZbLh/sSV1gXaBnmqIiuO7RmZhC97M40QCEfpdc8w4HWJTs1R+OgviJsFNRLfC8qp0W573D96Q==, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059}
+    resolution: {gitHosted: true, path: packages/layers, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059}
     version: 0.22.1
     peerDependencies:
       '@deck.gl/core': 9.3.3
@@ -1712,7 +1743,7 @@ packages:
       '@luma.gl/webgl': 9.3.3
 
   '@vivjs/loaders@https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/loaders':
-    resolution: {gitHosted: true, path: packages/loaders, integrity: sha512-UhUJV90d2j732ZbLh/sSV1gXaBnmqIiuO7RmZhC97M40QCEfpdc8w4HWJTs1R+OgviJsFNRLfC8qp0W573D96Q==, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059}
+    resolution: {gitHosted: true, path: packages/loaders, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059}
     version: 0.22.1
 
   '@vivjs/types@0.22.1':
@@ -4298,6 +4329,31 @@ snapshots:
       '@floating-ui/dom': 1.8.0
       '@luma.gl/core': 9.3.3
       preact: 10.27.2
+
+  '@dnd-kit/accessibility@3.1.1(react@18.3.1)':
+    dependencies:
+      react: 18.3.1
+      tslib: 2.8.1
+
+  '@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@dnd-kit/accessibility': 3.1.1(react@18.3.1)
+      '@dnd-kit/utilities': 3.2.2(react@18.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      tslib: 2.8.1
+
+  '@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@dnd-kit/utilities': 3.2.2(react@18.3.1)
+      react: 18.3.1
+      tslib: 2.8.1
+
+  '@dnd-kit/utilities@3.2.2(react@18.3.1)':
+    dependencies:
+      react: 18.3.1
+      tslib: 2.8.1
 
   '@duckdb/duckdb-wasm@1.32.0':
     dependencies:

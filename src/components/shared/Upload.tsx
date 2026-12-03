@@ -11,16 +11,18 @@ import {
   FeatureCsvColumnPick,
   pickFeatureCsv,
 } from "@/components/shared/channel/FeatureTable";
-import { TrashIcon } from "@/components/shared/common/TrashIcon";
+import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
 import MoveIcon from "@/components/shared/icons/move.svg?react";
+import SearchIcon from "@/components/shared/icons/search.svg?react";
+import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
   PanelIconButton,
 } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
-import { ScrollName } from "@/components/shared/ScrollName";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import {
   completeFeatureTableIngest,
   ingestFeatureCsvFile,
@@ -75,20 +77,6 @@ import styles from "./Upload.module.css";
 
 export type { OmeImportResult };
 
-function BrowseIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width={14}
-      height={14}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-    >
-      <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-    </svg>
-  );
-}
-
 /** How the current viewport image was sourced (for Images tab summary). */
 export type LoadedSourceSummary = {
   /** Primary display name (filename, series list, URL basename, etc.) */
@@ -113,7 +101,7 @@ export type OmeImportRequest = {
 /**
  * Hooks for the author Images tab. Each image is a grid line: its name
  * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange /
- * Replace / Delete (shown on hover or focus); `renderImageBody` goes under it.
+ * Replace / Delete (quiet at rest); `renderImageBody` goes under it.
  */
 export type UploadSlots = {
   /** Under each image's line (its channels). */
@@ -225,15 +213,12 @@ function FormatChip({
 }) {
   return (
     <PanelActionButton
-      type="button"
       aria-pressed={selected}
-      className={[
-        selected ? styles.typeChipActive : null,
-        suggested ? styles.typeChipSuggested : null,
-        muted ? styles.typeChipMuted : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={cx(
+        selected && styles.typeChipActive,
+        suggested && styles.typeChipSuggested,
+        muted && styles.typeChipMuted,
+      )}
       onClick={onClick}
     >
       {label}
@@ -409,7 +394,6 @@ const Upload = (props: UploadProps) => {
 
   const images = useDocumentStore((s) => s.images);
   // The image whose name is being edited (its pencil).
-  const [renamingImageId, setRenamingImageId] = useState<string | null>(null);
   /** `shown`: the name on screen before editing (the file's, if unnamed). */
   const renameImage = (imageId: string, value: string, shown: string) => {
     const doc = useDocumentStore.getState();
@@ -1020,18 +1004,19 @@ const Upload = (props: UploadProps) => {
     const deleteButton = (className?: string) =>
       onRemoveImage ? (
         <PanelIconButton
+          variant="row"
           className={className}
           title={`Delete ${title}`}
           aria-label={`Delete ${title}`}
           onClick={removeImage}
         >
-          <TrashIcon size={14} />
+          <TrashIcon aria-hidden />
         </PanelIconButton>
       ) : null;
     return (
       <article
         key={im.id}
-        className={`${styles.imageCard} ${styles.imageCardRow}`}
+        className={cx(styles.imageCard, styles.imageCardRow)}
       >
         {/* A file to allow or locate shows only that and Delete: its
             channels, arranging and replacing wait until it opens. */}
@@ -1043,7 +1028,6 @@ const Upload = (props: UploadProps) => {
               </div>
             ) : null}
             <PanelActionButton
-              type="button"
               className={styles.fileAccessAction}
               active={pointing === "locate"}
               aria-pressed={
@@ -1068,44 +1052,24 @@ const Upload = (props: UploadProps) => {
           </div>
         ) : (
           <>
-            <div className={styles.imageCardHeader}>
+            <div className={cx(styles.imageCardHeader, minervaTheme.quietRow)}>
               <div className={styles.imageCardTextCompact}>
-                {renamingImageId === im.id ? (
-                  <input
-                    // biome-ignore lint/a11y/noAutofocus: opened by its pencil.
-                    autoFocus
-                    className={styles.imageCardRename}
-                    defaultValue={im.label?.trim() || title}
-                    aria-label="Image name"
-                    onFocus={(e) => e.currentTarget.select()}
-                    onBlur={(e) => {
-                      // Back to the file's name when cleared.
-                      renameImage(im.id, e.currentTarget.value, title);
-                      setRenamingImageId(null);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Escape") {
-                        e.currentTarget.value = im.label?.trim() || title;
-                      }
-                      if (e.key === "Enter" || e.key === "Escape") {
-                        e.currentTarget.blur();
-                      }
-                    }}
-                  />
-                ) : (
-                  <ScrollName
-                    name={title}
-                    className={styles.imageCardTitleCompact}
-                    onRename={
-                      picking ? undefined : () => setRenamingImageId(im.id)
-                    }
-                  />
-                )}
+                <TruncatedName
+                  name={title}
+                  className={styles.imageCardTitleCompact}
+                  onRenamed={
+                    picking
+                      ? undefined
+                      : // Back to the file's name when cleared.
+                        (name) => renameImage(im.id, name, title)
+                  }
+                />
               </div>
               {renderImageHeaderExtra?.(im)}
               {picking ? null : (
                 <div className={styles.imageCardActions}>
                   <PanelIconButton
+                    variant="row"
                     title="Arrange"
                     aria-label={`Arrange ${title}`}
                     aria-pressed={arrangeImageId === im.id}
@@ -1120,6 +1084,7 @@ const Upload = (props: UploadProps) => {
                   im.source?.kind !== "jpeg" &&
                   im.source?.kind !== "dicomWeb" ? (
                     <PanelIconButton
+                      variant="row"
                       title="Replace image"
                       aria-label={`Replace ${title}`}
                       aria-pressed={pointing === "replace"}
@@ -1128,7 +1093,7 @@ const Upload = (props: UploadProps) => {
                         togglePoint(im.id, "replace", e.currentTarget)
                       }
                     >
-                      <BrowseIcon />
+                      <SearchIcon aria-hidden />
                     </PanelIconButton>
                   ) : null}
                   {deleteButton()}
@@ -1176,25 +1141,19 @@ const Upload = (props: UploadProps) => {
     // While the popup is open it owns the shared draft and errors.
     const strip = popup || !pointTarget ? liveStrip : IDLE_STRIP;
     return (
-      <div
-        className={
-          popup ? styles.addStrip : `${styles.addStrip} ${styles.addStripRow}`
-        }
-      >
+      <div className={cx(styles.addStrip, !popup && styles.addStripRow)}>
         <button
           type="button"
-          className={styles.dropZone}
+          className={cx(minervaTheme.focusRing, styles.dropZone)}
           disabled={disabled}
           aria-invalid={strip.dropError ? true : undefined}
           onClick={() => void browseLocal()}
         >
           <span
-            className={[
+            className={cx(
               styles.dropZoneTitle,
-              strip.dropError ? styles.importError : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
+              strip.dropError && styles.importError,
+            )}
             role={strip.dropError ? "alert" : notice ? "status" : undefined}
           >
             {strip.dropError ??
@@ -1211,7 +1170,7 @@ const Upload = (props: UploadProps) => {
             <input
               id={popup ? undefined : "upload-add-url"}
               type="url"
-              className={`${minervaTheme.input} ${styles.urlInput}`}
+              className={cx(minervaTheme.input, styles.urlInput)}
               placeholder="Image URL"
               aria-label="Image URL"
               aria-invalid={strip.urlError ? true : undefined}
@@ -1230,7 +1189,6 @@ const Upload = (props: UploadProps) => {
             />
             {strip.draft.trim() ? (
               <PanelActionButton
-                type="button"
                 className={styles.urlAdd}
                 disabled={disabled || !urlReady}
                 onClick={acceptUrlDraft}
@@ -1309,24 +1267,25 @@ const Upload = (props: UploadProps) => {
           <div className={styles.splitArea}>
             {dockAfter != null ? (
               <div
-                className={`${styles.splitTop} ${
-                  split.dock ? styles.splitGrow : styles.splitFixed
-                }`}
+                className={cx(
+                  styles.splitTop,
+                  split.dock ? styles.splitGrow : styles.splitFixed,
+                )}
               >
                 {dockAfter}
               </div>
             ) : null}
             <div
-              className={[
+              className={cx(
                 panel.authorPanelBody,
                 panel.thinScrollbar,
                 split.body ? styles.splitGrow : styles.splitFixed,
                 bodyClassName,
-              ].join(" ")}
+              )}
             >
               {bodyBefore?.(toggleAdd)}
               {split.body && imageCards.length > 0 ? (
-                <div className={`${styles.stack} ${styles.stackLines}`}>
+                <div className={cx(styles.stack, styles.stackLines)}>
                   {imageCards}
                 </div>
               ) : null}
@@ -1419,7 +1378,6 @@ const Upload = (props: UploadProps) => {
                 {overlayRole === "segmentation" ? "Feature table" : "Markers"}
               </span>
               <PanelActionButton
-                type="button"
                 onClick={() => {
                   void (async () => {
                     const file = await pickFeatureCsv(

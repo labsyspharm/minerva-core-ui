@@ -320,8 +320,8 @@ export function shownHex(state: ChannelState, sourceId: string): string {
 }
 
 /**
- * A chip for `ChannelEditor` (the full single-channel editor from
- * `shared/channel/ChannelEditorPopover`): contrast, color, mask display and
+ * A chip for `ChannelEditor` (the full single-channel editor in
+ * `shared/channel/ChannelEditor`): contrast, color, mask display and
  * feature-table classes. With `groupId`, it edits that group's row;
  * without, the row it is drawn through, else its own style.
  */
@@ -718,11 +718,11 @@ export const channelActions = {
   },
 
   /**
-   * Add a channel to a group (H&E: every plane of its image). It is shown
-   * when the group is active or the channel is already on, unless that would
-   * pass the limit.
+   * Add a channel to a group (H&E: every plane of its image): last, or just
+   * before channel `before`. It is shown when the group is active or the
+   * channel is already on, unless that would pass the limit.
    */
-  addToGroup(groupId: string, sourceId: string) {
+  addToGroup(groupId: string, sourceId: string, before?: string) {
     const state = getChannelState();
     const group = state.groups.find((g) => g.id === groupId);
     if (!group) return;
@@ -743,7 +743,11 @@ export const channelActions = {
           ]
         : [];
     });
-    const nextGroup = { ...group, channels: [...group.channels, ...newRows] };
+    const beforeIds = new Set(before ? unitSourceIds(state, before) : []);
+    const at = group.channels.findIndex((r) => beforeIds.has(r.channelId));
+    const channels = [...group.channels];
+    channels.splice(at < 0 ? channels.length : at, 0, ...newRows);
+    const nextGroup = { ...group, channels };
     // A channel on screen keeps the color it's drawn in. Any other gets an
     // optimized color, with none shown until then (alone in the group, which
     // can't be optimized, its seed color): never one copied from another group.
@@ -789,6 +793,36 @@ export const channelActions = {
     }
     commitVis(next);
     if (optimize) colorAwaitingRows(groupId);
+  },
+
+  /**
+   * Move a channel (H&E: every plane of its image) to where channel `to` is
+   * in its group, the channels between shifting over (a list's reorder).
+   */
+  moveInGroup(groupId: string, sourceId: string, to: string) {
+    const state = getChannelState();
+    const group = state.groups.find((g) => g.id === groupId);
+    if (!group) return;
+    const moving = new Set(unitSourceIds(state, sourceId));
+    const target = new Set(unitSourceIds(state, to));
+    const isMoving = (r: { channelId?: string }) => moving.has(r.channelId);
+    const isTarget = (r: { channelId?: string }) => target.has(r.channelId);
+    const from = group.channels.findIndex(isMoving);
+    const toIndex = group.channels.findIndex(isTarget);
+    if (from < 0 || toIndex < 0 || from === toIndex) return;
+    const rows = group.channels.filter(isMoving);
+    const rest = group.channels.filter((r) => !isMoving(r));
+    // Moved down, it lands after `to`; up, before it.
+    const at =
+      from < toIndex
+        ? rest.findLastIndex(isTarget) + 1
+        : rest.findIndex(isTarget);
+    rest.splice(at, 0, ...rows);
+    commitGroups(
+      state.groups.map((g) =>
+        g.id === groupId ? { ...g, channels: rest } : g,
+      ),
+    );
   },
 
   /** Remove a channel from a group (H&E: every plane of its image). */
