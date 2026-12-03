@@ -1,5 +1,6 @@
 import { type ReactNode, useRef, useState } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
+import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
@@ -11,7 +12,12 @@ type MoreMenuItem = {
   /** Runs on a pick, which closes the menu. */
   onSelect?: () => void;
   /** Opened in the menu's place on a pick (a dialog), e.g. Optimize colors. */
-  panel?: { label: string; render: (done: () => void) => ReactNode };
+  panel?: {
+    label: string;
+    render: (done: () => void) => ReactNode;
+    /** On the panel's box, with the menu's own. */
+    className?: string;
+  };
 };
 
 /**
@@ -67,6 +73,7 @@ export function MoreMenu(props: {
           role="dialog"
           aria-label={panel.label}
           {...surface}
+          className={cx(surface.className, panel.className)}
         >
           {panel.render(() => close(true))}
         </AnchoredPopover>
