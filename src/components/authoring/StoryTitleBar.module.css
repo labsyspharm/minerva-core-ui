@@ -35,7 +35,9 @@
   padding: 0 8px;
 }
 
+/* Where the title's whole-name and rename boxes stop. */
 .play {
+  anchor-name: --story-preview;
   font-size: var(--minerva-wordmark-size);
 }
 
@@ -57,14 +59,35 @@
 }
 
 /* Those boxes' text where the title's starts (after the field's 0.25em),
-   no wider than the title: a long one wraps down rather than running off
-   the window over Preview. */
+   on the title's one line: a long name runs right as far as Preview and is
+   cut with "…" there (the rename box scrolls), never down into the viewer. */
 .titleBox {
   --peek-left: calc(0.25em - 7px);
-  max-width: calc(anchor-size(width) - var(--peek-left));
-  height: auto;
-  min-height: anchor-size(height);
-  white-space: normal;
+  right: calc(anchor(--story-preview left, 8px) + 8px);
+  width: fit-content;
+}
+
+.title .titleBox label[for] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: center;
+}
+
+/* Its pencil at the title's size (TruncatedName's is a row's), and the
+   rename box's room for it to match. */
+.title .titleBox > button {
+  width: 1.05em;
+}
+
+.title .titleBox > button svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.title input.titleBox {
+  padding-right: calc(6px + 1.05em + 2px);
 }
 
 .titleDisplay {

@@ -70,12 +70,10 @@ export function StoryTitleBar(props: StoryTitleBarProps) {
             {
               label: "Export story",
               disabled: !hasWaypoints,
-              onSelect: props.onExport,
-            },
-            {
-              label: "Download story",
-              disabled: !hasWaypoints,
-              onSelect: downloadStory,
+              submenu: [
+                { label: "Full export", onSelect: props.onExport },
+                { label: "Save config JSON", onSelect: downloadStory },
+              ],
             },
           ]}
         />

@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from "react";
+import { Fragment, type ReactNode, useRef, useState } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import { cx } from "@/components/shared/cx";
 import MoreIcon from "@/components/shared/icons/more.svg?react";
@@ -11,6 +11,8 @@ type MoreMenuItem = {
   disabled?: boolean;
   /** Runs on a pick, which closes the menu. */
   onSelect?: () => void;
+  /** Shown under it, indented, on a pick (which then keeps the menu open). */
+  submenu?: MoreMenuItem[];
   /** Opened in the menu's place on a pick (a dialog), e.g. Optimize colors. */
   panel?: {
     label: string;
@@ -42,6 +44,8 @@ export function MoreMenu(props: {
   triggerClassName?: string;
 }) {
   const [view, setView] = useState<"menu" | { panelOf: string } | null>(null);
+  // The item whose submenu shows.
+  const [expanded, setExpanded] = useState<string | null>(null);
   // The button; set as it opens the menu.
   const anchor = useRef<HTMLButtonElement | null>(null);
   const panel =
@@ -51,6 +55,7 @@ export function MoreMenu(props: {
   const open = view === "menu" || panel !== undefined;
   const close = (refocus = false) => {
     setView(null);
+    setExpanded(null);
     if (refocus) anchor.current?.focus();
   };
   const surface = {
@@ -95,24 +100,53 @@ export function MoreMenu(props: {
           {...surface}
         >
           {props.items.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              role="menuitem"
-              className={minervaTheme.menuItem}
-              disabled={item.disabled}
-              title={item.title}
-              onClick={() => {
-                if (item.panel) {
-                  setView({ panelOf: item.label });
-                  return;
+            <Fragment key={item.label}>
+              <button
+                type="button"
+                role="menuitem"
+                className={minervaTheme.menuItem}
+                disabled={item.disabled}
+                title={item.title}
+                aria-expanded={
+                  item.submenu ? expanded === item.label : undefined
                 }
-                close();
-                item.onSelect?.();
-              }}
-            >
-              {item.label}
-            </button>
+                onClick={() => {
+                  if (item.submenu) {
+                    setExpanded((v) => (v === item.label ? null : item.label));
+                    return;
+                  }
+                  if (item.panel) {
+                    setView({ panelOf: item.label });
+                    return;
+                  }
+                  close();
+                  item.onSelect?.();
+                }}
+              >
+                {item.label}
+              </button>
+              {item.submenu && expanded === item.label
+                ? item.submenu.map((sub) => (
+                    <button
+                      key={sub.label}
+                      type="button"
+                      role="menuitem"
+                      className={cx(
+                        minervaTheme.menuItem,
+                        minervaTheme.menuSubItem,
+                      )}
+                      disabled={sub.disabled}
+                      title={sub.title}
+                      onClick={() => {
+                        close();
+                        sub.onSelect?.();
+                      }}
+                    >
+                      {sub.label}
+                    </button>
+                  ))
+                : null}
+            </Fragment>
           ))}
         </AnchoredPopover>
       ) : null}
