@@ -1,17 +1,23 @@
 import type { JpegExportTransfer } from "./cubeRootEncoding";
 import type { Loader } from "./viv";
 
-/** One OME-TIFF pyramid + the document `Image.id` carried on flat source channels. */
-export type OmeLoaderEntry = {
+export type LoaderFeatures = {
+  exportable: boolean;
+};
+
+export type LoaderEntry = {
   loader: Loader;
   sourceImageId: string;
+  loaderFeatures?: LoaderFeatures;
+};
+
+/** One OME-TIFF pyramid + the document `Image.id` carried on flat source channels. */
+export type OmeLoaderEntry = LoaderEntry & {
   /** Set when loader wraps a Minerva JPEG OME-TIFF export. */
   transfer?: JpegExportTransfer;
 };
 
-export type JpegLoaderEntry = {
-  loader: Loader;
-  sourceImageId: string;
+export type JpegLoaderEntry = LoaderEntry & {
   /** OME channel index → pyramid folder (map mutated in place; entry shell replaced to re-render). */
   channelFolders?: Record<number, string>;
   imagePath?: string;
