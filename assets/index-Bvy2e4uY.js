@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DhVG3eyh.js","./pako.esm-KbdoS3Oq.js","./lerc-CcrAf5MA.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CAGCXFT1.js","./pako.esm-KbdoS3Oq.js","./lerc-B3AxfrM8.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -13401,7 +13401,7 @@ let __tla = (async () => {
       });
     };
   }
-  const add$7 = createAdjustmentFn(1);
+  const add$8 = createAdjustmentFn(1);
   const subtract$3 = createAdjustmentFn(-1);
   function hasViewportRelativeCoordinates(event) {
     return "clientX" in event && "clientY" in event;
@@ -14183,7 +14183,7 @@ let __tla = (async () => {
   }
   function getScrollOffsets(scrollableAncestors) {
     return scrollableAncestors.reduce((acc, node2) => {
-      return add$7(acc, getScrollCoordinates(node2));
+      return add$8(acc, getScrollCoordinates(node2));
     }, defaultCoordinates);
   }
   function getScrollXOffset(scrollableAncestors) {
@@ -14495,7 +14495,7 @@ let __tla = (async () => {
               break;
             }
           }
-          this.handleMove(event, add$7(subtract$3(newCoordinates, this.referenceCoordinates), scrollDelta));
+          this.handleMove(event, add$8(subtract$3(newCoordinates, this.referenceCoordinates), scrollDelta));
         }
       }
     }
@@ -15303,7 +15303,7 @@ let __tla = (async () => {
     ]);
     return reactExports.useMemo(() => {
       if (elements.length) {
-        return scrollCoordinates ? Array.from(scrollCoordinates.values()).reduce((acc, coordinates) => add$7(acc, coordinates), defaultCoordinates) : getScrollOffsets(elements);
+        return scrollCoordinates ? Array.from(scrollCoordinates.values()).reduce((acc, coordinates) => add$8(acc, coordinates), defaultCoordinates) : getScrollOffsets(elements);
       }
       return defaultCoordinates;
     }, [
@@ -15887,13 +15887,13 @@ let __tla = (async () => {
       scrollableAncestorRects,
       windowRect
     });
-    const pointerCoordinates = activationCoordinates ? add$7(activationCoordinates, translate2) : null;
+    const pointerCoordinates = activationCoordinates ? add$8(activationCoordinates, translate2) : null;
     const scrollOffsets = useScrollOffsets(scrollableAncestors);
     const scrollAdjustment = useScrollOffsetsDelta(scrollOffsets);
     const activeNodeScrollDelta = useScrollOffsetsDelta(scrollOffsets, [
       activeNodeRect
     ]);
-    const scrollAdjustedTranslate = add$7(modifiedTranslate, scrollAdjustment);
+    const scrollAdjustedTranslate = add$8(modifiedTranslate, scrollAdjustment);
     const collisionRect = draggingNodeRect ? getAdjustedRect(draggingNodeRect, modifiedTranslate) : null;
     const collisions = active2 && collisionRect ? collisionDetection({
       active: active2,
@@ -15904,7 +15904,7 @@ let __tla = (async () => {
     }) : null;
     const overId = getFirstCollision(collisions, "id");
     const [over, setOver] = reactExports.useState(null);
-    const appliedTranslate = usesDragOverlay ? modifiedTranslate : add$7(modifiedTranslate, activeNodeScrollDelta);
+    const appliedTranslate = usesDragOverlay ? modifiedTranslate : add$8(modifiedTranslate, activeNodeScrollDelta);
     const transform = adjustScale(appliedTranslate, (_over$rect = over == null ? void 0 : over.rect) != null ? _over$rect : null, activeNodeRect);
     const activeSensorRef = reactExports.useRef(null);
     const instantiateSensor = reactExports.useCallback((event, _ref2) => {
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "74d243ccad067ea253cf0279775bdce254a721c0"
+    "VITE_APP_GIT_SHA": "b6e166f0db12f4c5ac2b86b98397e7efd0f7d3bd"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -23409,7 +23409,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  function add$6(out, a2, b2) {
+  function add$7(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     return out;
@@ -25021,7 +25021,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  function add$5(out, a2, b2) {
+  function add$6(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     out[2] = a2[2] + b2[2];
@@ -25801,7 +25801,7 @@ let __tla = (async () => {
     }
     return out;
   }
-  const add$4 = add$5;
+  const add$5 = add$6;
   const scale$1 = scale$2;
   const dot$3 = dot$4;
   const lerp$2 = lerp$3;
@@ -25952,7 +25952,7 @@ let __tla = (async () => {
       return this.check();
     }
     add(a2) {
-      add$4(this, this, a2);
+      add$5(this, this, a2);
       return this.check();
     }
     calculateW() {
@@ -41736,8 +41736,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     panByPosition(coords, pixel, startPixel) {
       const fromLocation = pixelsToWorld(pixel, this.pixelUnprojectionMatrix);
       const toLocation = this.projectFlat(coords);
-      const translate2 = add$6([], toLocation, negate$2([], fromLocation));
-      const newCenter = add$6([], this.center, translate2);
+      const translate2 = add$7([], toLocation, negate$2([], fromLocation));
+      const newCenter = add$7([], this.center, translate2);
       const [longitude, latitude] = this.unprojectFlat(newCenter);
       return {
         longitude,
@@ -56512,7 +56512,7 @@ ${source2}`;
       Infinity
     ]
   ];
-  function add$3(rangeList, range2) {
+  function add$4(rangeList, range2) {
     if (rangeList === FULL) {
       return rangeList;
     }
@@ -56633,7 +56633,7 @@ ${source2}`;
       this.setNeedsRedraw(reason2);
       if (dataRange) {
         const { startRow = 0, endRow = Infinity } = dataRange;
-        this.state.updateRanges = add$3(this.state.updateRanges, [
+        this.state.updateRanges = add$4(this.state.updateRanges, [
           startRow,
           endRow
         ]);
@@ -60110,8 +60110,8 @@ void main(void) {
     panByPosition(coords, pixel, startPixel) {
       const fromLocation = pixelsToWorld(pixel, this.pixelUnprojectionMatrix);
       const toLocation = this.projectFlat(coords);
-      const translate2 = add$6([], toLocation, negate$2([], fromLocation));
-      const newCenter = add$6([], this.center, translate2);
+      const translate2 = add$7([], toLocation, negate$2([], fromLocation));
+      const newCenter = add$7([], this.center, translate2);
       return {
         target: this.unprojectFlat(newCenter)
       };
@@ -79176,7 +79176,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
   if (_Dexie.semVer !== Dexie.semVer) {
     throw new Error(`Two different versions of Dexie loaded in the same app: ${_Dexie.semVer} and ${Dexie.semVer}`);
   }
-  const { liveQuery, mergeRanges, rangesOverlap, RangeSet, cmp, Entity, PropModification, replacePrefix, add: add$2, remove, DexieYProvider } = Dexie;
+  const { liveQuery, mergeRanges, rangesOverlap, RangeSet, cmp, Entity, PropModification, replacePrefix, add: add$3, remove, DexieYProvider } = Dexie;
   class MinervaStoriesDB extends Dexie {
     constructor() {
       super("minerva-stories");
@@ -82854,26 +82854,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-bS_CABHR.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-BCPvLS2k.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-HxRabGY3.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-PmbVe5jY.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Dz3pdqBB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-IOlZlrZL.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DhVG3eyh.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-C-zx0-HK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CcrAf5MA.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-CAGCXFT1.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DxkDQpvd.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-B3AxfrM8.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-QL89svWu.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-DIy4FR1f.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-vRxrDO5l.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-k2ybXZXZ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101873,25 +101873,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       },
       onKeyDown: (e2) => {
-        var _a2, _b2;
+        var _a2;
         onKeyDown == null ? void 0 : onKeyDown(e2);
         if (e2.defaultPrevented) return;
-        if (role !== "dialog" && (e2.key === "ArrowDown" || e2.key === "ArrowUp")) {
-          e2.preventDefault();
-          const items = [
-            ...e2.currentTarget.querySelectorAll("button:not(:disabled)")
-          ];
-          const i2 = items.indexOf(document.activeElement);
-          const step = e2.key === "ArrowDown" ? 1 : -1;
-          (_a2 = items[(i2 + step + items.length) % items.length]) == null ? void 0 : _a2.focus();
-          return;
-        }
         if (e2.key !== "Escape") return;
         e2.preventDefault();
         e2.stopPropagation();
         onClose();
         const a2 = anchor.current;
-        (_b2 = (a2 == null ? void 0 : a2.matches("button")) ? a2 : a2 == null ? void 0 : a2.querySelector("button")) == null ? void 0 : _b2.focus();
+        (_a2 = (a2 == null ? void 0 : a2.matches("button")) ? a2 : a2 == null ? void 0 : a2.querySelector("button")) == null ? void 0 : _a2.focus();
       }
     }), document.body);
   }
@@ -103279,14 +103269,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function PlusIcon({ title: title7, size = 14 }) {
-    return jsxRuntimeExports.jsx(SvgPlus, {
-      "aria-hidden": title7 ? void 0 : true,
-      "aria-label": title7,
-      width: size,
-      height: size
-    });
-  }
+  const SvgInfo = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 16 16",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    stroke: "currentColor",
+    strokeLinecap: "round",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("circle", {
+    cx: 8,
+    cy: 8,
+    r: 6.25,
+    strokeWidth: 1.25
+  }), reactExports.createElement("path", {
+    d: "M8 7.2v4.2M8 4.6v.6",
+    strokeWidth: 1.4
+  }));
   const SvgMove = (props) => reactExports.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     width: "1em",
@@ -171114,7 +171114,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     out[2] = z2;
     return out;
   }
-  function add$1(out, a2, b2) {
+  function add$2(out, a2, b2) {
     out[0] = a2[0] + b2[0];
     out[1] = a2[1] + b2[1];
     out[2] = a2[2] + b2[2];
@@ -171406,7 +171406,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }();
   var vec3 = Object.freeze({
     __proto__: null,
-    add: add$1,
+    add: add$2,
     angle,
     bezier,
     ceil,
@@ -177827,12 +177827,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-03T18:11:12.604Z";
-    const sha = "74d243ccad067ea253cf0279775bdce254a721c0";
+    const iso = "2026-12-03T18:32:28.829Z";
+    const sha = "b6e166f0db12f4c5ac2b86b98397e7efd0f7d3bd";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
+    const updated = label2 ? `Updated ${label2} UTC` : "";
     const text2 = [
-      label2 ? `Updated ${label2} UTC` : "",
+      updated,
       short
     ].filter(Boolean).join(" \xB7 ");
     if (!text2) return null;
@@ -177841,52 +177842,46 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       title: [
         iso,
         sha
-      ].filter(Boolean).join("\n")
+      ].filter(Boolean).join("\n"),
+      updated,
+      sha
     };
   }
-  const root$8 = "_root_1nhe6_6";
-  const masthead = "_masthead_1nhe6_19";
-  const addWrap = "_addWrap_1nhe6_30";
-  const addMenu = "_addMenu_1nhe6_38";
-  const intakeRow = "_intakeRow_1nhe6_44";
-  const addTrigger = "_addTrigger_1nhe6_54";
-  const tagline = "_tagline_1nhe6_80";
-  const exampleLink = "_exampleLink_1nhe6_88";
-  const error = "_error_1nhe6_102";
-  const whisper = "_whisper_1nhe6_111";
-  const bookcase = "_bookcase_1nhe6_119";
-  const bookcaseInner = "_bookcaseInner_1nhe6_131";
-  const shelfBay = "_shelfBay_1nhe6_136";
-  const bayContent = "_bayContent_1nhe6_142";
-  const bayContentEmpty = "_bayContentEmpty_1nhe6_151";
-  const ghostShelf = "_ghostShelf_1nhe6_157";
-  const ghostBook = "_ghostBook_1nhe6_169";
-  const storyRow = "_storyRow_1nhe6_173";
-  const shelfBoard = "_shelfBoard_1nhe6_184";
-  const rowOpen = "_rowOpen_1nhe6_193";
-  const rowThumb = "_rowThumb_1nhe6_219";
-  const rowThumbImg = "_rowThumbImg_1nhe6_229";
-  const rowThumbBlank = "_rowThumbBlank_1nhe6_237";
-  const rowText = "_rowText_1nhe6_244";
-  const rowTitle$1 = "_rowTitle_1nhe6_253";
-  const rowDate = "_rowDate_1nhe6_263";
-  const scrap = "_scrap_1nhe6_272";
-  const buildInfo = "_buildInfo_1nhe6_311";
-  const buildInfoButton = "_buildInfoButton_1nhe6_322";
-  const buildInfoStamp = "_buildInfoStamp_1nhe6_345";
+  const root$8 = "_root_cxtp0_6";
+  const masthead = "_masthead_cxtp0_19";
+  const add$1 = "_add_cxtp0_31";
+  const intakeRow = "_intakeRow_cxtp0_36";
+  const tagline = "_tagline_cxtp0_46";
+  const exampleLink = "_exampleLink_cxtp0_54";
+  const error = "_error_cxtp0_68";
+  const whisper = "_whisper_cxtp0_77";
+  const bookcase = "_bookcase_cxtp0_85";
+  const shelfBay = "_shelfBay_cxtp0_95";
+  const bayContent = "_bayContent_cxtp0_100";
+  const bayContentEmpty = "_bayContentEmpty_cxtp0_107";
+  const ghostShelf = "_ghostShelf_cxtp0_111";
+  const ghostBook = "_ghostBook_cxtp0_123";
+  const storyRow = "_storyRow_cxtp0_127";
+  const shelfBoard = "_shelfBoard_cxtp0_136";
+  const rowTitle$1 = "_rowTitle_cxtp0_144";
+  const rowOpen = "_rowOpen_cxtp0_154";
+  const rowThumb = "_rowThumb_cxtp0_178";
+  const rowThumbImg = "_rowThumbImg_cxtp0_186";
+  const rowThumbBlank = "_rowThumbBlank_cxtp0_194";
+  const rowText = "_rowText_cxtp0_201";
+  const rowDate = "_rowDate_cxtp0_210";
+  const buildInfo = "_buildInfo_cxtp0_227";
+  const buildInfoStamp = "_buildInfoStamp_cxtp0_238";
   const styles$m = {
     root: root$8,
     masthead,
-    addWrap,
-    addMenu,
+    add: add$1,
     intakeRow,
-    addTrigger,
     tagline,
     exampleLink,
     error,
     whisper,
     bookcase,
-    bookcaseInner,
     shelfBay,
     bayContent,
     bayContentEmpty,
@@ -177894,20 +177889,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ghostBook,
     storyRow,
     shelfBoard,
+    rowTitle: rowTitle$1,
     rowOpen,
     rowThumb,
     rowThumbImg,
     rowThumbBlank,
     rowText,
-    rowTitle: rowTitle$1,
     rowDate,
-    scrap,
     buildInfo,
-    buildInfoButton,
     buildInfoStamp
   };
   const APP_TAB_TITLE_PREFIX$1 = "Minerva";
   const BUILD_STAMP$1 = buildStamp();
+  const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
   const DEMO_STORY_URL = "https://lsp-private-data.s3.amazonaws.com/Minerva/CRC01/document.json";
   let pendingLibraryImport = null;
   let claimedLaunchUrl = null;
@@ -177941,17 +177935,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return null;
   }
   function formatShortDate(iso) {
-    try {
-      const d2 = new Date(iso);
-      if (Number.isNaN(d2.getTime())) return "";
-      return d2.toLocaleDateString(void 0, {
-        month: "short",
-        day: "numeric",
-        year: d2.getFullYear() !== (/* @__PURE__ */ new Date()).getFullYear() ? "numeric" : void 0
-      });
-    } catch {
-      return "";
-    }
+    const d2 = new Date(iso);
+    if (Number.isNaN(d2.getTime())) return "";
+    return d2.toLocaleDateString(void 0, {
+      month: "short",
+      day: "numeric",
+      year: d2.getFullYear() !== (/* @__PURE__ */ new Date()).getFullYear() ? "numeric" : void 0
+    });
   }
   function ShelfBoard() {
     return jsxRuntimeExports.jsx("div", {
@@ -178070,40 +178060,31 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     if (!BUILD_STAMP$1) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$m.buildInfo,
+      className: cx(styles$m.buildInfo, minervaTheme.quietRow),
       ref,
       children: [
-        open2 ? jsxRuntimeExports.jsx("div", {
+        open2 ? jsxRuntimeExports.jsxs("div", {
           className: styles$m.buildInfoStamp,
           title: BUILD_STAMP$1.title,
-          children: BUILD_STAMP$1.text
+          children: [
+            BUILD_STAMP$1.updated,
+            BUILD_STAMP$1.updated && BUILD_STAMP$1.sha ? " \xB7 " : null,
+            BUILD_STAMP$1.sha ? jsxRuntimeExports.jsx("a", {
+              className: minervaTheme.focusRing,
+              href: `${REPO_URL}/commit/${BUILD_STAMP$1.sha}`,
+              target: "_blank",
+              rel: "noreferrer",
+              children: BUILD_STAMP$1.sha.slice(0, 7)
+            }) : null
+          ]
         }) : null,
-        jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: `${minervaTheme.focusRing} ${styles$m.buildInfoButton}`,
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          variant: "row",
           "aria-label": "Build information",
           "aria-expanded": open2,
           onClick: () => setOpen((v2) => !v2),
-          children: jsxRuntimeExports.jsx("svg", {
-            viewBox: "0 0 16 16",
-            "aria-hidden": "true",
-            children: jsxRuntimeExports.jsxs("g", {
-              fill: "none",
-              stroke: "currentColor",
-              strokeLinecap: "round",
-              children: [
-                jsxRuntimeExports.jsx("circle", {
-                  cx: "8",
-                  cy: "8",
-                  r: "6.25",
-                  strokeWidth: "1.25"
-                }),
-                jsxRuntimeExports.jsx("path", {
-                  d: "M8 7.2v4.2M8 4.6v.6",
-                  strokeWidth: "1.4"
-                })
-              ]
-            })
+          children: jsxRuntimeExports.jsx(SvgInfo, {
+            "aria-hidden": true
           })
         })
       ]
@@ -178118,9 +178099,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const [summaries, setSummaries] = reactExports.useState(null);
     const [error2, setError] = reactExports.useState(null);
     const [busyId, setBusyId] = reactExports.useState(null);
-    const [addOpen, setAddOpen] = reactExports.useState(false);
     const [shelfBusy, setShelfBusy] = reactExports.useState(false);
-    const addRef = reactExports.useRef(null);
     const refresh = reactExports.useCallback(() => {
       setError(null);
       void listStorySummaries().then(setSummaries).catch((e2) => {
@@ -178138,9 +178117,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     reactExports.useEffect(() => {
       document.title = `${APP_TAB_TITLE_PREFIX$1} | Library`;
     }, []);
-    useClickOutside(addOpen, () => setAddOpen(false), [
-      addRef
-    ]);
     const goToStory = reactExports.useCallback((id2, src) => {
       navigate(src ? {
         search: {
@@ -178181,7 +178157,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       createStory
     ]);
     const handleNew = reactExports.useCallback(async () => {
-      setAddOpen(false);
       setShelfBusy(true);
       setError(null);
       try {
@@ -178217,7 +178192,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       openNewStory
     ]);
     const handleImport = reactExports.useCallback(async (importStory) => {
-      setAddOpen(false);
       setShelfBusy(true);
       setError(null);
       try {
@@ -178302,7 +178276,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           className: styles$m.masthead,
           children: [
             jsxRuntimeExports.jsx("h1", {
-              className: `${minervaTheme.wordmark} ${minervaTheme.wordmarkDisplay}`,
+              className: cx(minervaTheme.wordmark, minervaTheme.wordmarkDisplay),
               children: "Minerva"
             }),
             jsxRuntimeExports.jsx("p", {
@@ -178310,7 +178284,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               children: "a microscopy viewer for non-experts"
             }),
             jsxRuntimeExports.jsx("a", {
-              className: `${minervaTheme.focusRing} ${styles$m.exampleLink}`,
+              className: cx(minervaTheme.focusRing, styles$m.exampleLink),
               href: `?src=${DEMO_STORY_URL}`,
               onClick: (event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -178327,164 +178301,151 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             })
           ]
         }),
-        jsxRuntimeExports.jsx("section", {
+        jsxRuntimeExports.jsxs("section", {
           className: styles$m.bookcase,
           "aria-label": "Library",
           hidden: openingLaunch,
-          children: jsxRuntimeExports.jsxs("div", {
-            className: styles$m.bookcaseInner,
-            children: [
-              jsxRuntimeExports.jsxs("div", {
+          children: [
+            jsxRuntimeExports.jsxs("div", {
+              className: styles$m.shelfBay,
+              children: [
+                jsxRuntimeExports.jsx("div", {
+                  className: styles$m.bayContent,
+                  children: jsxRuntimeExports.jsxs("div", {
+                    className: styles$m.intakeRow,
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: cx(styles$m.add, minervaTheme.quietRow),
+                        children: jsxRuntimeExports.jsx(MoreMenu, {
+                          name: "Library",
+                          title: "New story",
+                          icon: jsxRuntimeExports.jsx(SvgPlus, {
+                            "aria-hidden": true
+                          }),
+                          align: "start",
+                          items: [
+                            {
+                              label: "New story",
+                              disabled: shelfBusy,
+                              onSelect: () => void handleNew()
+                            },
+                            {
+                              label: "Import story",
+                              disabled: shelfBusy,
+                              onSelect: () => void handleImport(importStoryJsonFromPicker)
+                            },
+                            ...hasDirectoryPickerAccess() ? [
+                              {
+                                label: "Import folder",
+                                disabled: shelfBusy,
+                                onSelect: () => void handleImport(importStoryFolderFromPicker)
+                              }
+                            ] : []
+                          ]
+                        })
+                      }),
+                      jsxRuntimeExports.jsx(Upload, {
+                        row: true,
+                        onAllow: toFile,
+                        disabled: shelfBusy,
+                        onImportStory: (file) => handleImport(() => importStoryJsonFile(file)),
+                        onImportOme: (req) => startStoryWithPendingImport({
+                          ...req,
+                          kind: "ome"
+                        }),
+                        onImportDicomWeb: (req) => startStoryWithPendingImport({
+                          kind: "dicomWeb",
+                          url: req.url
+                        })
+                      })
+                    ]
+                  })
+                }),
+                jsxRuntimeExports.jsx(ShelfBoard, {})
+              ]
+            }),
+            bays.map((bay, index2) => {
+              const key2 = bay.kind === "story" ? bay.story.id : `bay-${index2}`;
+              return jsxRuntimeExports.jsxs("div", {
                 className: styles$m.shelfBay,
                 children: [
-                  jsxRuntimeExports.jsx("div", {
-                    className: styles$m.bayContent,
-                    children: jsxRuntimeExports.jsxs("div", {
-                      className: styles$m.intakeRow,
-                      children: [
-                        jsxRuntimeExports.jsxs("div", {
-                          className: styles$m.addWrap,
-                          ref: addRef,
-                          children: [
-                            jsxRuntimeExports.jsx("button", {
-                              type: "button",
-                              className: `${minervaTheme.focusRing} ${styles$m.addTrigger}`,
-                              disabled: shelfBusy,
-                              "aria-label": "New story",
-                              title: "New story",
-                              "aria-expanded": addOpen,
-                              "aria-haspopup": "menu",
-                              onClick: () => setAddOpen((v2) => !v2),
-                              children: jsxRuntimeExports.jsx(PlusIcon, {})
-                            }),
-                            addOpen ? jsxRuntimeExports.jsxs("div", {
-                              className: `${minervaTheme.menu} ${styles$m.addMenu}`,
-                              role: "menu",
-                              children: [
-                                jsxRuntimeExports.jsx("button", {
-                                  type: "button",
-                                  role: "menuitem",
-                                  className: minervaTheme.menuItem,
-                                  disabled: shelfBusy,
-                                  onClick: () => void handleNew(),
-                                  children: "New story"
-                                }),
-                                jsxRuntimeExports.jsx("button", {
-                                  type: "button",
-                                  role: "menuitem",
-                                  className: minervaTheme.menuItem,
-                                  disabled: shelfBusy,
-                                  onClick: () => void handleImport(importStoryJsonFromPicker),
-                                  children: "Import story"
-                                }),
-                                hasDirectoryPickerAccess() ? jsxRuntimeExports.jsx("button", {
-                                  type: "button",
-                                  role: "menuitem",
-                                  className: minervaTheme.menuItem,
-                                  disabled: shelfBusy,
-                                  onClick: () => void handleImport(importStoryFolderFromPicker),
-                                  children: "Import folder"
-                                }) : null
-                              ]
-                            }) : null
-                          ]
-                        }),
-                        jsxRuntimeExports.jsx(Upload, {
-                          row: true,
-                          onAllow: toFile,
-                          disabled: shelfBusy,
-                          onImportStory: (file) => handleImport(() => importStoryJsonFile(file)),
-                          onImportOme: (req) => startStoryWithPendingImport({
-                            ...req,
-                            kind: "ome"
+                  jsxRuntimeExports.jsxs("div", {
+                    className: cx(styles$m.bayContent, bay.kind === "empty" && styles$m.bayContentEmpty),
+                    "aria-hidden": bay.kind === "empty" ? true : void 0,
+                    children: [
+                      bay.kind === "empty" ? jsxRuntimeExports.jsx(GhostBooks, {
+                        bayIndex: index2
+                      }) : null,
+                      bay.kind === "loading" ? jsxRuntimeExports.jsx("p", {
+                        className: styles$m.whisper,
+                        children: "Loading stories\u2026"
+                      }) : null,
+                      bay.kind === "story" ? jsxRuntimeExports.jsxs("div", {
+                        className: cx(styles$m.storyRow, minervaTheme.quietRow),
+                        children: [
+                          jsxRuntimeExports.jsxs("button", {
+                            type: "button",
+                            className: cx(minervaTheme.focusRing, styles$m.rowOpen),
+                            disabled: busyId === bay.story.id,
+                            onClick: () => void openStory(bay.story.id),
+                            children: [
+                              jsxRuntimeExports.jsx("span", {
+                                className: styles$m.rowThumb,
+                                "aria-hidden": true,
+                                children: bay.story.thumbnail ? jsxRuntimeExports.jsx("img", {
+                                  src: bay.story.thumbnail,
+                                  alt: "",
+                                  className: styles$m.rowThumbImg
+                                }) : jsxRuntimeExports.jsx("span", {
+                                  className: styles$m.rowThumbBlank
+                                })
+                              }),
+                              jsxRuntimeExports.jsxs("span", {
+                                className: styles$m.rowText,
+                                children: [
+                                  jsxRuntimeExports.jsx("span", {
+                                    className: styles$m.rowTitle,
+                                    title: bay.story.title,
+                                    children: bay.story.title
+                                  }),
+                                  jsxRuntimeExports.jsx("span", {
+                                    className: styles$m.rowDate,
+                                    children: formatShortDate(bay.story.modifiedAt)
+                                  })
+                                ]
+                              })
+                            ]
                           }),
-                          onImportDicomWeb: (req) => startStoryWithPendingImport({
-                            kind: "dicomWeb",
-                            url: req.url
+                          jsxRuntimeExports.jsx(PanelIconButton, {
+                            variant: "row",
+                            disabled: busyId === bay.story.id,
+                            "aria-label": `Delete ${bay.story.title}`,
+                            title: "Delete story",
+                            onClick: () => handleDelete2(bay.story.id, bay.story.title),
+                            children: jsxRuntimeExports.jsx(SvgTrash, {
+                              "aria-hidden": true
+                            })
                           })
-                        })
-                      ]
-                    })
+                        ]
+                      }) : null
+                    ]
                   }),
                   jsxRuntimeExports.jsx(ShelfBoard, {})
                 ]
-              }),
-              bays.map((bay, index2) => {
-                const key2 = bay.kind === "story" ? bay.story.id : `bay-${index2}`;
-                return jsxRuntimeExports.jsxs("div", {
-                  className: styles$m.shelfBay,
-                  children: [
-                    jsxRuntimeExports.jsxs("div", {
-                      className: bay.kind === "empty" ? `${styles$m.bayContent} ${styles$m.bayContentEmpty}` : styles$m.bayContent,
-                      "aria-hidden": bay.kind === "empty" ? true : void 0,
-                      children: [
-                        bay.kind === "empty" ? jsxRuntimeExports.jsx(GhostBooks, {
-                          bayIndex: index2
-                        }) : null,
-                        bay.kind === "loading" ? jsxRuntimeExports.jsx("p", {
-                          className: styles$m.whisper,
-                          children: "Loading stories\u2026"
-                        }) : null,
-                        bay.kind === "story" ? jsxRuntimeExports.jsxs("div", {
-                          className: styles$m.storyRow,
-                          children: [
-                            jsxRuntimeExports.jsxs("button", {
-                              type: "button",
-                              className: `${minervaTheme.focusRing} ${styles$m.rowOpen}`,
-                              disabled: busyId === bay.story.id,
-                              onClick: () => void openStory(bay.story.id),
-                              children: [
-                                jsxRuntimeExports.jsx("span", {
-                                  className: styles$m.rowThumb,
-                                  "aria-hidden": true,
-                                  children: bay.story.thumbnail ? jsxRuntimeExports.jsx("img", {
-                                    src: bay.story.thumbnail,
-                                    alt: "",
-                                    className: styles$m.rowThumbImg
-                                  }) : jsxRuntimeExports.jsx("span", {
-                                    className: styles$m.rowThumbBlank
-                                  })
-                                }),
-                                jsxRuntimeExports.jsxs("span", {
-                                  className: styles$m.rowText,
-                                  children: [
-                                    jsxRuntimeExports.jsx("span", {
-                                      className: styles$m.rowTitle,
-                                      children: bay.story.title
-                                    }),
-                                    jsxRuntimeExports.jsx("span", {
-                                      className: styles$m.rowDate,
-                                      children: formatShortDate(bay.story.modifiedAt)
-                                    })
-                                  ]
-                                })
-                              ]
-                            }),
-                            jsxRuntimeExports.jsx("button", {
-                              type: "button",
-                              className: `${minervaTheme.focusRing} ${styles$m.scrap}`,
-                              disabled: busyId === bay.story.id,
-                              "aria-label": `Delete ${bay.story.title}`,
-                              title: "Delete story",
-                              onClick: (e2) => {
-                                e2.stopPropagation();
-                                handleDelete2(bay.story.id, bay.story.title);
-                              },
-                              children: "\xD7"
-                            })
-                          ]
-                        }) : null
-                      ]
-                    }),
-                    jsxRuntimeExports.jsx(ShelfBoard, {})
-                  ]
-                }, key2);
-              })
-            ]
-          })
+              }, key2);
+            })
+          ]
         }),
         jsxRuntimeExports.jsx(LibraryBuildInfo, {})
       ]
+    });
+  }
+  function PlusIcon({ title: title7, size = 14 }) {
+    return jsxRuntimeExports.jsx(SvgPlus, {
+      "aria-hidden": title7 ? void 0 : true,
+      "aria-label": title7,
+      width: size,
+      height: size
     });
   }
   const SvgJumpToView = (props) => reactExports.createElement("svg", {
