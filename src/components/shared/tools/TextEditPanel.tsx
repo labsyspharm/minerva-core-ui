@@ -9,7 +9,7 @@ import styles from "./TextEditPanel.module.css";
  * A box to type an annotation's text in (with a font size field when given
  * `fontSize`): the shared dialog (Add text), or `inline` in a popover's panel
  * (Edit text, under a row's "⋯"). It keeps its own draft: the submit button
- * or Ctrl+Enter hands it to `onSubmit`; Escape cancels.
+ * hands it to `onSubmit`; Escape cancels.
  */
 export function TextEditPanel(props: {
   title: string;
@@ -59,7 +59,6 @@ export function TextEditPanel(props: {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (props.inline && e.key === "Escape") props.onCancel();
-          else if (e.key === "Enter" && e.ctrlKey) submit();
         }}
       />
     </>
@@ -74,7 +73,6 @@ export function TextEditPanel(props: {
             label: props.submitButtonText,
             primary: true,
             disabled: !canSubmit,
-            title: `${props.submitButtonText} (Ctrl+Enter)`,
             onClick: submit,
           },
         ]}
@@ -93,7 +91,6 @@ export function TextEditPanel(props: {
           onClick={submit}
           disabled={!canSubmit}
           active={canSubmit}
-          title={`${props.submitButtonText} (Ctrl+Enter)`}
         >
           {props.submitButtonText}
         </PanelActionButton>

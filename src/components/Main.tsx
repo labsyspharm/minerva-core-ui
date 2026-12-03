@@ -67,6 +67,7 @@ import {
 } from "@/lib/imaging/importSourceMatch";
 import type {
   JpegLoaderEntry,
+  LoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
 import {
@@ -425,14 +426,18 @@ const Content = () => {
     void gmmChannelKey;
     const liveImages = useDocumentStore.getState().images;
     const shown = visibleGmmIds(liveImages);
+    const loaderEntries: LoaderEntry[] = [].concat(
+      omeLoaderEntries,
+      dicomIndexList,
+    );
     reconcileGmm({
-      loaderEntries: omeLoaderEntries,
+      loaderEntries,
       channels: flattenImageChannelsInDocumentOrder(liveImages),
       visibleChannelIds: shown,
     });
     prevGmmShownRef.current = shown;
     void ensureInitPalette(activeStoryId);
-  }, [activeStoryId, omeLoaderEntries, gmmChannelKey]);
+  }, [activeStoryId, omeLoaderEntries, gmmChannelKey, dicomIndexList]);
   React.useEffect(() => {
     if (!activeStoryId) return;
     void channelGroups;
