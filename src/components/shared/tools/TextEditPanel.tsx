@@ -26,7 +26,7 @@ export function TextEditPanel(props: {
   const fontSizeId = useId();
   const canSubmit = props.allowEmpty || Boolean(text.trim());
   const submit = () => {
-    if (canSubmit) props.onSubmit(text, fontSize);
+    if (canSubmit) props.onSubmit(text.trim(), fontSize);
   };
   return (
     <div
