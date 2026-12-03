@@ -39,6 +39,7 @@ export function ColorPickerPopover(props: {
     <AnchoredPopover
       role="dialog"
       aria-label="Color"
+      data-minerva-color-picker=""
       anchor={props.anchor}
       align={props.align}
       onClose={props.onClose}
