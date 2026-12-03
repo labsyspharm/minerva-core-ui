@@ -42,12 +42,6 @@
   --minerva-cloth-4: hsl(152 30% 46%);
   --minerva-cloth-5: hsl(208 30% 50%);
   --minerva-cloth-6: hsl(280 30% 50%);
-  --cloth-1: var(--minerva-cloth-1);
-  --cloth-2: var(--minerva-cloth-2);
-  --cloth-3: var(--minerva-cloth-3);
-  --cloth-4: var(--minerva-cloth-4);
-  --cloth-5: var(--minerva-cloth-5);
-  --cloth-6: var(--minerva-cloth-6);
 }
 
 :is(#react-output, .minerva-seal) :is(button, input, textarea, select) {
@@ -70,31 +64,11 @@ body {
   display: flex;
   flex-direction: column;
 }
-._chevronRight_m5cf6_1,
-._chevronLeft_m5cf6_2,
-._chevronDown_m5cf6_3,
-._chevronUp_m5cf6_4 {
+._chevron_gpjtn_1 {
+  display: block;
+  flex-shrink: 0;
   width: 14px;
   height: 14px;
-  flex-shrink: 0;
-  display: block;
-  color: inherit;
-}
-
-._chevronRight_m5cf6_1 {
-  transform: rotate(-90deg);
-}
-
-._chevronLeft_m5cf6_2 {
-  transform: rotate(90deg);
-}
-
-._chevronDown_m5cf6_3 {
-  transform: rotate(0deg);
-}
-
-._chevronUp_m5cf6_4 {
-  transform: rotate(180deg);
 }
 /* No box of its own: the backdrop and panel are positioned on their own,
    and a click in either still counts as inside the picker. */
@@ -195,7 +169,7 @@ body {
  * A row of .controlRow buttons: .quietRow. A button with no box: .bare
  */
 
-._bar_1uwcw_5 {
+._bar_1q27j_5 {
   flex-shrink: 0;
   width: 100%;
   box-sizing: border-box;
@@ -208,7 +182,7 @@ body {
   border-bottom: 1px solid var(--minerva-blue);
 }
 
-._wordmark_1uwcw_21 {
+._wordmark_1q27j_21 {
   flex-shrink: 0;
   margin: 0;
   font-size: var(--minerva-wordmark-size);
@@ -220,18 +194,18 @@ body {
   white-space: nowrap;
 }
 
-._wordmarkDisplay_1uwcw_33 {
+._wordmarkDisplay_1q27j_33 {
   font-size: var(--minerva-wordmark-display);
 }
 
-._title_1uwcw_37,
-._field_1uwcw_38 {
+._title_1q27j_37,
+._field_1q27j_38 {
   font-size: var(--minerva-title-size);
   font-weight: 400;
   line-height: 1.2;
 }
 
-._field_1uwcw_38 {
+._field_1q27j_38 {
   box-sizing: border-box;
   margin: 0;
   padding: 0 0.55em 0 0.25em;
@@ -242,15 +216,15 @@ body {
   height: auto;
 }
 
-._field_1uwcw_38::placeholder {
+._field_1q27j_38::placeholder {
   color: var(--minerva-quiet);
 }
 
-._field_1uwcw_38:focus {
+._field_1q27j_38:focus {
   outline: none;
 }
 
-._input_1uwcw_63 {
+._input_1q27j_63 {
   box-sizing: border-box;
   margin: 0;
   border: 1px solid var(--minerva-edge);
@@ -261,28 +235,27 @@ body {
   outline: none;
 }
 
-._input_1uwcw_63::placeholder {
+._input_1q27j_63::placeholder {
   color: var(--minerva-quiet);
 }
 
-._input_1uwcw_63:focus {
-  outline: none;
+._input_1q27j_63:focus {
   border-color: var(--minerva-ink);
 }
 
-._surface_1uwcw_83 {
+._surface_1q27j_82 {
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-paper);
   border-radius: var(--minerva-radius);
   color: var(--minerva-ink);
 }
 
-._selectLeft_1uwcw_90 {
+._selectLeft_1q27j_89 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-ink);
 }
 
-:is(._control_1uwcw_4, ._controlRow_1uwcw_4) {
+:is(._control_1q27j_4, ._controlRow_1q27j_4) {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -301,31 +274,31 @@ body {
   cursor: pointer;
 }
 
-:is(._control_1uwcw_4, ._controlRow_1uwcw_4):hover:not(:disabled) {
+:is(._control_1q27j_4, ._controlRow_1q27j_4):hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-:is(._control_1uwcw_4, ._controlRow_1uwcw_4):disabled {
+:is(._control_1q27j_4, ._controlRow_1q27j_4):disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-:is(._control_1uwcw_4, ._controlRow_1uwcw_4):disabled:hover {
+:is(._control_1q27j_4, ._controlRow_1q27j_4):disabled:hover {
   background: transparent;
 }
 
-:is(._control_1uwcw_4, ._controlRow_1uwcw_4) svg {
+:is(._control_1q27j_4, ._controlRow_1q27j_4) svg {
   display: block;
   width: var(--minerva-icon-size);
   height: var(--minerva-icon-size);
 }
 
-._controlActive_1uwcw_4 {
+._controlActive_1q27j_4 {
   background: var(--minerva-wash);
   box-shadow: inset 0 -1px 0 var(--minerva-ink);
 }
 
-._controlText_1uwcw_4 {
+._controlText_1q27j_4 {
   width: auto;
   min-width: var(--minerva-control);
   padding: 0 var(--minerva-gap);
@@ -334,7 +307,7 @@ body {
   line-height: 1;
 }
 
-._controlRow_1uwcw_4 {
+._controlRow_1q27j_4 {
   width: 24px;
   height: 24px;
 }
@@ -343,16 +316,16 @@ body {
  * A row's buttons show at rest, quiet; in ink on the row under the pointer
  * or keyboard, or with its menu (portaled out of it) open.
  */
-._quietRow_1uwcw_5 {
+._quietRow_1q27j_5 {
   --control-ink: var(--minerva-quiet);
 }
 
-._quietRow_1uwcw_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
+._quietRow_1q27j_5:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
   --control-ink: var(--minerva-ink);
 }
 
 /* No box: quiet, in ink under the pointer or keyboard. */
-._bare_1uwcw_5 {
+._bare_1q27j_5 {
   display: flex;
   flex: none;
   align-items: center;
@@ -366,12 +339,12 @@ body {
   cursor: pointer;
 }
 
-._bare_1uwcw_5:is(:hover, :focus-visible):not(:disabled) {
+._bare_1q27j_5:is(:hover, :focus-visible):not(:disabled) {
   color: var(--minerva-ink);
 }
 
-._menu_1uwcw_183,
-._menuFixed_1uwcw_184 {
+._menu_1q27j_182,
+._menuFixed_1q27j_183 {
   position: absolute;
   z-index: var(--minerva-z-menu);
   top: calc(100% + 4px);
@@ -385,7 +358,7 @@ body {
   font-weight: 400;
 }
 
-._menuItem_1uwcw_198 {
+._menuItem_1q27j_197 {
   display: block;
   width: 100%;
   margin: 0;
@@ -400,22 +373,22 @@ body {
   cursor: pointer;
 }
 
-._menuItem_1uwcw_198:hover:not(:disabled) {
+._menuItem_1q27j_197:hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-._menuItem_1uwcw_198:disabled {
+._menuItem_1q27j_197:disabled {
   color: var(--minerva-quiet);
   cursor: default;
 }
 
-._menuFixed_1uwcw_184 {
+._menuFixed_1q27j_183 {
   position: fixed;
   top: auto;
   left: auto;
 }
 
-._strip_1uwcw_228 {
+._strip_1q27j_227 {
   display: flex;
   align-items: stretch;
   min-width: 0;
@@ -423,14 +396,14 @@ body {
   background: var(--minerva-paper);
 }
 
-._tabList_1uwcw_236 {
+._tabList_1q27j_235 {
   display: flex;
   flex: 1;
   min-width: 0;
   align-items: stretch;
 }
 
-._tab_1uwcw_236 {
+._tab_1q27j_235 {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -447,62 +420,62 @@ body {
   text-overflow: ellipsis;
 }
 
-._tab_1uwcw_236:hover,
-._tabActive_1uwcw_261 {
+._tab_1q27j_235:hover,
+._tabActive_1q27j_260 {
   color: var(--minerva-ink);
 }
 
-._tabActive_1uwcw_261 {
+._tabActive_1q27j_260 {
   border-bottom-color: var(--minerva-ink);
 }
 
-._field_1uwcw_38:focus-visible,
-._input_1uwcw_63:focus-visible,
-._menuItem_1uwcw_198:focus-visible,
-:is(._control_1uwcw_4, ._controlRow_1uwcw_4):focus-visible,
-._focusRing_1uwcw_273:focus-visible {
+._field_1q27j_38:focus-visible,
+._input_1q27j_63:focus-visible,
+._menuItem_1q27j_197:focus-visible,
+:is(._control_1q27j_4, ._controlRow_1q27j_4):focus-visible,
+._focusRing_1q27j_272:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._tab_1uwcw_236:focus-visible {
+._tab_1q27j_235:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: -2px;
 }
 
-@keyframes _minerva-spin_1uwcw_1 {
+@keyframes _minerva-spin_1q27j_1 {
   to {
     transform: rotate(360deg);
   }
 }
 
-._spinner_1uwcw_289 {
+._spinner_1q27j_288 {
   box-sizing: border-box;
   width: 36px;
   height: 36px;
   border: 3px solid var(--minerva-edge);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_1uwcw_1 0.9s linear infinite;
+  animation: _minerva-spin_1q27j_1 0.9s linear infinite;
 }
 
-._spinnerMd_1uwcw_299 {
+._spinnerMd_1q27j_298 {
   width: 24px;
   height: 24px;
 }
 
-._spinnerSm_1uwcw_305 {
+._spinnerSm_1q27j_304 {
   width: 14px;
   height: 14px;
   border-width: 2px;
 }
 
-._busyOverlay_1uwcw_312 {
+._busyOverlay_1q27j_311 {
   position: relative;
   overflow: hidden;
 }
 
-._busyOverlay_1uwcw_312::before {
+._busyOverlay_1q27j_311::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -511,7 +484,7 @@ body {
   z-index: 1;
 }
 
-._busyOverlay_1uwcw_312::after {
+._busyOverlay_1q27j_311::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -523,20 +496,20 @@ body {
   border: 1.5px solid color-mix(in srgb, var(--minerva-ink) 22%, transparent);
   border-top-color: var(--minerva-ink);
   border-radius: 50%;
-  animation: _minerva-spin_1uwcw_1 0.9s linear infinite;
+  animation: _minerva-spin_1q27j_1 0.9s linear infinite;
   pointer-events: none;
   z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ._spinner_1uwcw_289,
-  ._spinnerMd_1uwcw_299,
-  ._spinnerSm_1uwcw_305 {
+  ._spinner_1q27j_288,
+  ._spinnerMd_1q27j_298,
+  ._spinnerSm_1q27j_304 {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
 
-  ._busyOverlay_1uwcw_312::after {
+  ._busyOverlay_1q27j_311::after {
     animation: none;
     border-top-color: var(--minerva-quiet);
   }
@@ -1305,7 +1278,7 @@ body {
 }
 /* Shared authoring-panel layout. Type and color come from the story look. */
 
-._authorPanel_1yzv8_3 {
+._authorPanel_1boc5_3 {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1316,14 +1289,14 @@ body {
   box-sizing: border-box;
 }
 
-._authorPanelBody_1yzv8_14 {
+._authorPanelBody_1boc5_14 {
   flex: 1;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
 }
 
-._emptyMessage_1yzv8_21 {
+._emptyMessage_1boc5_21 {
   padding: 16px;
   text-align: center;
   color: var(--minerva-quiet);
@@ -1331,22 +1304,11 @@ body {
   font-style: italic;
 }
 
-._thinScrollbar_1yzv8_29 {
-  scrollbar-color: var(--minerva-quiet) transparent;
+/* Keep the bar's space while the list is short, so trailing eyes stay put. */
+._thinScrollbar_1boc5_30 {
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
-}
-
-._thinScrollbar_1yzv8_29::-webkit-scrollbar {
-  width: 8px;
-}
-
-._thinScrollbar_1yzv8_29::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-._thinScrollbar_1yzv8_29::-webkit-scrollbar-thumb {
-  background-color: var(--minerva-quiet);
-  border-radius: 0;
+  scrollbar-color: var(--minerva-quiet) transparent;
 }
 ._attach_jtb6j_1 {
   display: flex;
@@ -1786,13 +1748,13 @@ body {
  * and --peek-edge, --peek-fill and --peek-ink (its border, background and
  * text).
  */
-._host_1869k_10 {
+._host_2hwwz_10 {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-._text_1869k_16 {
+._text_2hwwz_16 {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -1802,7 +1764,7 @@ body {
 
 /* Fixed on its host (anchor positioning): its box is the side panel's, so
    the panel's edge and its scrolls don't cut it off. */
-._box_1869k_26 {
+._box_2hwwz_26 {
   position: fixed;
   top: anchor(top);
   left: calc(anchor(left) + var(--peek-left, -7px));
@@ -1822,7 +1784,7 @@ body {
 /* The name starts where it starts on its line (--peek-x, from the host's
    left edge, measured on hover or focus), so hovering moves no letters; the
    box grows rightward only as far as the whole name and pencil need. */
-._peek_1869k_3 {
+._peek_2hwwz_3 {
   display: none;
   align-items: center;
   gap: 2px;
@@ -1832,19 +1794,19 @@ body {
   );
 }
 
-._peek_1869k_3:has(._pencil_1869k_56) {
+._peek_2hwwz_3:has(._pencil_2hwwz_56) {
   padding-right: 2px;
 }
 
 /* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */
-._host_1869k_10:is(:hover, :has(:focus-visible)) > ._peek_1869k_3 {
+._host_2hwwz_10:is(:hover, :has(:focus-visible)) > ._peek_2hwwz_3 {
   display: flex;
 }
 
 /* Room where the peek's pencil was (its 14px and the 2px gap), so a click on
    the pencil opens it at the peek's size, still under the pointer. */
 /* Its own cursor, not a clickable or draggable row's. */
-._rename_1869k_4 {
+._rename_2hwwz_4 {
   padding-right: calc(var(--peek-pad, 6px) + 16px);
   field-sizing: content;
   font: inherit;
@@ -1853,12 +1815,18 @@ body {
 }
 
 /* The name clicks the control it's cut off in. */
-._peek_1869k_3 label[for] {
+/* Its label fills the box up to the pencil, so a click anywhere on the box
+   (which covers the line) reaches the name's control. */
+._peek_2hwwz_3 label[for] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
   cursor: pointer;
 }
 
 /* The rename pencil: takes its host's ink. */
-._pencil_1869k_56 {
+._pencil_2hwwz_56 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1872,11 +1840,11 @@ body {
   opacity: 0.75;
 }
 
-._pencil_1869k_56:hover {
+._pencil_2hwwz_56:hover {
   opacity: 1;
 }
 
-._pencil_1869k_56 svg {
+._pencil_2hwwz_56 svg {
   width: 11px;
   height: 11px;
 }

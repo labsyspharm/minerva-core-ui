@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-aFh99153.js","./pako.esm-KbdoS3Oq.js","./lerc-ZjoXr_38.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DfQR4AY2.js","./pako.esm-KbdoS3Oq.js","./lerc-ILxHlKVo.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -17490,6 +17490,9 @@ let __tla = (async () => {
     }));
   });
   Saturation.displayName = "Saturation";
+  function cx(...names) {
+    return names.filter(Boolean).join(" ");
+  }
   const SvgChevronDown = (props) => reactExports.createElement("svg", {
     width: "1em",
     height: "1em",
@@ -17504,42 +17507,33 @@ let __tla = (async () => {
     strokeLinejoin: "round",
     fill: "none"
   }));
-  const chevronRight = "_chevronRight_m5cf6_1";
-  const chevronLeft = "_chevronLeft_m5cf6_2";
-  const chevronDown = "_chevronDown_m5cf6_3";
-  const chevronUp = "_chevronUp_m5cf6_4";
+  const chevron$1 = "_chevron_gpjtn_1";
   const styles$C = {
-    chevronRight,
-    chevronLeft,
-    chevronDown,
-    chevronUp
+    chevron: chevron$1
   };
-  const DIRECTION_CLASS = {
-    right: styles$C.chevronRight,
-    left: styles$C.chevronLeft,
-    down: styles$C.chevronDown,
-    up: styles$C.chevronUp
+  const TURN = {
+    down: 0,
+    left: 90,
+    up: 180,
+    right: -90
   };
-  function ChevronIcon({ direction: direction2 = "down", className: className2 }) {
+  function ChevronIcon(props) {
     return jsxRuntimeExports.jsx(SvgChevronDown, {
-      className: [
-        DIRECTION_CLASS[direction2],
-        className2
-      ].filter(Boolean).join(" "),
-      "aria-hidden": true
+      "aria-hidden": true,
+      className: cx(styles$C.chevron, props.className),
+      style: {
+        rotate: `${TURN[props.direction ?? "down"]}deg`
+      }
     });
   }
   const SvgClose = (props) => reactExports.createElement("svg", {
-    style: {
-      width: 24,
-      height: 24
-    },
     viewBox: "0 0 24 24",
     xmlns: "http://www.w3.org/2000/svg",
     width: "1em",
     height: "1em",
     ...props
   }, reactExports.createElement("path", {
+    fill: "currentColor",
     d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
   }));
   const root$a = "_root_isrzh_3";
@@ -17692,9 +17686,6 @@ let __tla = (async () => {
       ]
     }), document.body);
   }
-  function cx(...names) {
-    return names.filter(Boolean).join(" ");
-  }
   const SvgAxisBreak = (props) => reactExports.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 180 50",
@@ -17708,32 +17699,32 @@ let __tla = (async () => {
     strokeWidth: 6,
     strokeLinejoin: "miter"
   }));
-  const bar = "_bar_1uwcw_5";
-  const wordmark$1 = "_wordmark_1uwcw_21";
-  const wordmarkDisplay = "_wordmarkDisplay_1uwcw_33";
-  const title$2 = "_title_1uwcw_37";
-  const field$3 = "_field_1uwcw_38";
-  const input$2 = "_input_1uwcw_63";
-  const surface = "_surface_1uwcw_83";
-  const selectLeft = "_selectLeft_1uwcw_90";
-  const control = "_control_1uwcw_4";
-  const controlRow = "_controlRow_1uwcw_4";
-  const controlActive = "_controlActive_1uwcw_4";
-  const controlText = "_controlText_1uwcw_4";
-  const quietRow = "_quietRow_1uwcw_5";
-  const bare = "_bare_1uwcw_5";
-  const menu$1 = "_menu_1uwcw_183";
-  const menuFixed = "_menuFixed_1uwcw_184";
-  const menuItem$1 = "_menuItem_1uwcw_198";
-  const strip = "_strip_1uwcw_228";
-  const tabList = "_tabList_1uwcw_236";
-  const tab$1 = "_tab_1uwcw_236";
-  const tabActive = "_tabActive_1uwcw_261";
-  const focusRing = "_focusRing_1uwcw_273";
-  const spinner = "_spinner_1uwcw_289";
-  const spinnerMd = "_spinnerMd_1uwcw_299 _spinner_1uwcw_289";
-  const spinnerSm = "_spinnerSm_1uwcw_305 _spinner_1uwcw_289";
-  const busyOverlay = "_busyOverlay_1uwcw_312";
+  const bar = "_bar_1q27j_5";
+  const wordmark$1 = "_wordmark_1q27j_21";
+  const wordmarkDisplay = "_wordmarkDisplay_1q27j_33";
+  const title$2 = "_title_1q27j_37";
+  const field$3 = "_field_1q27j_38";
+  const input$2 = "_input_1q27j_63";
+  const surface = "_surface_1q27j_82";
+  const selectLeft = "_selectLeft_1q27j_89";
+  const control = "_control_1q27j_4";
+  const controlRow = "_controlRow_1q27j_4";
+  const controlActive = "_controlActive_1q27j_4";
+  const controlText = "_controlText_1q27j_4";
+  const quietRow = "_quietRow_1q27j_5";
+  const bare = "_bare_1q27j_5";
+  const menu$1 = "_menu_1q27j_182";
+  const menuFixed = "_menuFixed_1q27j_183";
+  const menuItem$1 = "_menuItem_1q27j_197";
+  const strip = "_strip_1q27j_227";
+  const tabList = "_tabList_1q27j_235";
+  const tab$1 = "_tab_1q27j_235";
+  const tabActive = "_tabActive_1q27j_260";
+  const focusRing = "_focusRing_1q27j_272";
+  const spinner = "_spinner_1q27j_288";
+  const spinnerMd = "_spinnerMd_1q27j_298 _spinner_1q27j_288";
+  const spinnerSm = "_spinnerSm_1q27j_304 _spinner_1q27j_288";
+  const busyOverlay = "_busyOverlay_1q27j_311";
   const minervaTheme = {
     bar,
     wordmark: wordmark$1,
@@ -22788,7 +22779,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "f5399c23199ed7ec73e2845471a7b234453a2cd6"
+    "VITE_APP_GIT_SHA": "f0c961f38f015f38997f41f5d3492541d638aeed"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82861,26 +82852,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-D-GGhkVN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CVBWe2kL.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DsoQNn-3.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-kcv57XPt.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CdPVdK04.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-ByEYpxVF.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-aFh99153.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DYvQy9uP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-ZjoXr_38.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DfQR4AY2.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BKVHV9aw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-ILxHlKVo.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-COJjbp2b.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BZr3rUxp.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-MpM3pAkO.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BlB2BQKL.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -97658,31 +97649,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"
   }));
-  function PanelIconButton({ children, variant = "header", active: active2, className: className2, type = "button", ...rest2 }) {
-    const base2 = variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
+  function PanelButton({ active: active2, className: className2, type = "button", ...rest2 }) {
     return jsxRuntimeExports.jsx("button", {
       type,
-      "data-icon-button": "",
-      className: [
-        base2,
-        active2 ? minervaTheme.controlActive : null,
-        className2
-      ].filter(Boolean).join(" "),
-      ...rest2,
-      children
+      className: cx(className2, active2 && minervaTheme.controlActive),
+      ...rest2
     });
   }
-  function PanelActionButton({ children, active: active2, className: className2, type = "button", ...rest2 }) {
-    return jsxRuntimeExports.jsx("button", {
-      type,
-      className: [
-        minervaTheme.control,
-        minervaTheme.controlText,
-        active2 ? minervaTheme.controlActive : null,
-        className2
-      ].filter(Boolean).join(" "),
-      ...rest2,
-      children
+  function PanelIconButton({ variant = "header", className: className2, ...rest2 }) {
+    return jsxRuntimeExports.jsx(PanelButton, {
+      "data-icon-button": "",
+      className: cx(variant === "row" ? minervaTheme.controlRow : minervaTheme.control, className2),
+      ...rest2
+    });
+  }
+  function PanelActionButton({ className: className2, ...rest2 }) {
+    return jsxRuntimeExports.jsx(PanelButton, {
+      className: cx(minervaTheme.control, minervaTheme.controlText, className2),
+      ...rest2
     });
   }
   const quiet = "_quiet_mc5no_2";
@@ -97928,10 +97912,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M.75,3.82c0-.93.75-1.67,1.67-1.67h3.77c.45,0,.86.2,1.14.54l1.23,1.14h5.02c.93,0,1.67.75,1.67,1.67v6.69c0,.93-.75,1.67-1.67,1.67H2.42c-.93,0-1.67-.75-1.67-1.67V3.82Z"
   }));
-  const authorPanel = "_authorPanel_1yzv8_3";
-  const authorPanelBody = "_authorPanelBody_1yzv8_14";
-  const emptyMessage = "_emptyMessage_1yzv8_21";
-  const thinScrollbar = "_thinScrollbar_1yzv8_29";
+  const authorPanel = "_authorPanel_1boc5_3";
+  const authorPanelBody = "_authorPanelBody_1boc5_14";
+  const emptyMessage = "_emptyMessage_1boc5_21";
+  const thinScrollbar = "_thinScrollbar_1boc5_30";
   const panel$1 = {
     authorPanel,
     authorPanelBody,
@@ -101516,12 +101500,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
   }));
-  const host = "_host_1869k_10";
-  const text$a = "_text_1869k_16";
-  const box = "_box_1869k_26";
-  const peek$1 = "_peek_1869k_3";
-  const pencil = "_pencil_1869k_56";
-  const rename = "_rename_1869k_4";
+  const host = "_host_2hwwz_10";
+  const text$a = "_text_2hwwz_16";
+  const box = "_box_2hwwz_26";
+  const peek$1 = "_peek_2hwwz_3";
+  const pencil = "_pencil_2hwwz_56";
+  const rename = "_rename_2hwwz_4";
   const styles$u = {
     host,
     text: text$a,
@@ -101853,7 +101837,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ref
     ]);
     const closeRef = reactExports.useRef(onClose);
-    closeRef.current = onClose;
+    reactExports.useLayoutEffect(() => {
+      closeRef.current = onClose;
+    });
     reactExports.useEffect(() => {
       const onScroll = (e2) => {
         var _a2;
@@ -103273,7 +103259,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         className: styles$o.spine,
         style: {
           height: `${frac * 100}%`,
-          background: `var(--cloth-${SPINE_CLOTH[i2]})`
+          background: `var(--minerva-cloth-${SPINE_CLOTH[i2]})`
         }
       }, frac))
     });
@@ -177939,8 +177925,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-03T15:55:47.534Z";
-    const sha = "f5399c23199ed7ec73e2845471a7b234453a2cd6";
+    const iso = "2026-12-03T17:14:27.551Z";
+    const sha = "f0c961f38f015f38997f41f5d3492541d638aeed";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -178119,7 +178105,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           key: i2,
           width,
           height: 22 + Math.floor(rand() * 16),
-          color: `var(--cloth-${1 + Math.floor(rand() * 6)})`
+          color: `var(--minerva-cloth-${1 + Math.floor(rand() * 6)})`
         });
         i2 += 1;
         if (i2 > 400) break;

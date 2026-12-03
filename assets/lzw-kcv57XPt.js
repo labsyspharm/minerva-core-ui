@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-D1WexT1s.js";
+import { B as BaseDecoder } from "./index-BWZI0EiI.js";
 const MIN_BITS = 9;
 const CLEAR_CODE = 256;
 const EOI_CODE = 257;
