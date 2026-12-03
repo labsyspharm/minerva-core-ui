@@ -6,7 +6,6 @@ import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
-import { TruncatedName } from "@/components/shared/TruncatedName";
 import type {
   OmeImportRequest,
   OmeImportResult,
@@ -31,6 +30,7 @@ import styles from "./MinervaLibraryPage.module.css";
 
 const APP_TAB_TITLE_PREFIX = "Minerva";
 const BUILD_STAMP = buildStamp();
+const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
 
 /**
  * s3://lsp-private-data/Minerva/CRC01/document.json
@@ -245,7 +245,18 @@ function LibraryBuildInfo() {
     <div className={cx(styles.buildInfo, minervaTheme.quietRow)} ref={ref}>
       {open ? (
         <div className={styles.buildInfoStamp} title={BUILD_STAMP.title}>
-          {BUILD_STAMP.text}
+          {BUILD_STAMP.label}
+          {BUILD_STAMP.label && BUILD_STAMP.sha ? " · " : null}
+          {BUILD_STAMP.sha ? (
+            <a
+              className={minervaTheme.focusRing}
+              href={`${REPO_URL}/commit/${BUILD_STAMP.sha}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {BUILD_STAMP.sha.slice(0, 7)}
+            </a>
+          ) : null}
         </div>
       ) : null}
       <PanelIconButton
@@ -547,38 +558,35 @@ export function MinervaLibraryPage() {
                 ) : null}
                 {bay.kind === "story" ? (
                   <div className={cx(styles.storyRow, minervaTheme.quietRow)}>
-                    <TruncatedName
-                      name={bay.story.title}
-                      className={styles.rowName}
+                    <button
+                      type="button"
+                      className={cx(minervaTheme.focusRing, styles.rowOpen)}
+                      disabled={busyId === bay.story.id}
+                      onClick={() => void openStory(bay.story.id)}
                     >
-                      {(title, id) => (
-                        <button
-                          type="button"
-                          id={id}
-                          className={cx(minervaTheme.focusRing, styles.rowOpen)}
-                          disabled={busyId === bay.story.id}
-                          onClick={() => void openStory(bay.story.id)}
+                      <span className={styles.rowThumb} aria-hidden>
+                        {bay.story.thumbnail ? (
+                          <img
+                            src={bay.story.thumbnail}
+                            alt=""
+                            className={styles.rowThumbImg}
+                          />
+                        ) : (
+                          <span className={styles.rowThumbBlank} />
+                        )}
+                      </span>
+                      <span className={styles.rowText}>
+                        <span
+                          className={styles.rowTitle}
+                          title={bay.story.title}
                         >
-                          <span className={styles.rowThumb} aria-hidden>
-                            {bay.story.thumbnail ? (
-                              <img
-                                src={bay.story.thumbnail}
-                                alt=""
-                                className={styles.rowThumbImg}
-                              />
-                            ) : (
-                              <span className={styles.rowThumbBlank} />
-                            )}
-                          </span>
-                          <span className={styles.rowText}>
-                            {title}
-                            <span className={styles.rowDate}>
-                              {formatShortDate(bay.story.modifiedAt)}
-                            </span>
-                          </span>
-                        </button>
-                      )}
-                    </TruncatedName>
+                          {bay.story.title}
+                        </span>
+                        <span className={styles.rowDate}>
+                          {formatShortDate(bay.story.modifiedAt)}
+                        </span>
+                      </span>
+                    </button>
                     <PanelIconButton
                       variant="row"
                       disabled={busyId === bay.story.id}
