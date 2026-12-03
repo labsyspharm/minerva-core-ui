@@ -4,8 +4,9 @@
  * with the rename pencil after it; a rename box (`.rename`) takes the same
  * box, growing with its text. A user sets --peek-left (how far left of the
  * host the box starts, so its text lines up; -7px by default), --peek-pad,
- * and --peek-edge, --peek-fill and --peek-ink (its border, background and
- * text).
+ * --peek-pencil (the pencil's width; 14px), and --peek-edge, --peek-fill and
+ * --peek-ink (its border, background and text). A box kept narrower than
+ * the name (a right or max-width) cuts it with "…".
  */
 .host {
   display: flex;
@@ -66,7 +67,7 @@
    the pencil opens it at the peek's size, still under the pointer. */
 /* Its own cursor, not a clickable or draggable row's. */
 .rename {
-  padding-right: calc(var(--peek-pad, 6px) + 16px);
+  padding-right: calc(var(--peek-pad, 6px) + var(--peek-pencil, 14px) + 2px);
   field-sizing: content;
   font: inherit;
   outline: none;
@@ -76,6 +77,10 @@
 /* The name clicks the control it's cut off in. */
 /* Its label fills the box up to the pencil, so a click anywhere on the box
    (which covers the line) reaches the name's control. */
+.peek label {
+  min-width: 0;
+}
+
 .peek label[for] {
   display: flex;
   flex: 1;
@@ -89,7 +94,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
+  width: var(--peek-pencil, 14px);
   height: 100%;
   padding: 0;
   border: 0;
@@ -104,6 +109,6 @@
 }
 
 .pencil svg {
-  width: 11px;
-  height: 11px;
+  width: calc(var(--peek-pencil, 14px) * 0.78);
+  height: calc(var(--peek-pencil, 14px) * 0.78);
 }

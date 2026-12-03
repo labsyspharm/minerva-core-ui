@@ -13,7 +13,8 @@
   gap: 8px;
 }
 
-.leading button[data-icon-button] {
+/* Its icon buttons: the wordmark's size, so their icons match it. */
+.leading .leadingButton {
   font-size: var(--minerva-wordmark-size);
   width: auto;
   min-width: var(--minerva-control);
@@ -21,7 +22,7 @@
   padding: 0 6px;
 }
 
-.banner .leading button[data-icon-button] svg,
+.leading .leadingButton svg,
 .play svg {
   width: 1em;
   height: 1em;
@@ -34,11 +35,13 @@
   padding: 0 8px;
 }
 
+/* Where the title's whole-name and rename boxes stop. */
 .play {
+  anchor-name: --story-preview;
   font-size: var(--minerva-wordmark-size);
 }
 
-.titleFieldWrap {
+.titleRow {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -46,33 +49,31 @@
   justify-content: center;
   gap: 10px;
   height: 100%;
-  cursor: text;
 }
 
-.titleDisplay,
-.titleInput {
-  appearance: none;
-  min-width: 0;
+/* The title (TruncatedName): "…" past its room, whole on hover. Its size
+   is its whole-name and rename boxes' too. */
+.title {
   max-width: min(42rem, calc(100% - 2.5rem));
   font-size: var(--minerva-title-size);
-  text-align: center;
-  white-space: nowrap;
+}
+
+/* Those boxes' text where the title's starts (after the field's 0.25em),
+   on the title's one line: a long name runs right as far as Preview and is
+   cut with "…" there (the rename box scrolls), never down into the viewer. */
+.titleBox {
+  --peek-left: calc(0.25em - 7px);
+  /* Its pencil at the title's size, not a row's. */
+  --peek-pencil: 1.05em;
+  right: calc(anchor(--story-preview left, 8px) + 8px);
+  width: fit-content;
 }
 
 .titleDisplay {
-  overflow: visible;
+  min-width: 0;
   cursor: text;
 }
 
-.titlePlaceholder {
+.untitled {
   color: var(--minerva-quiet);
-}
-
-.titleInput {
-  /* Padding must sit outside the text: border-box + field-sizing clips italic glyphs. */
-  box-sizing: content-box;
-  width: auto;
-  max-width: 100%;
-  field-sizing: content;
-  overflow-x: auto;
 }
