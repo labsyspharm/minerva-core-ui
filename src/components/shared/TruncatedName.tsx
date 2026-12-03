@@ -78,12 +78,37 @@ export function TruncatedName(props: {
     setOwn(on);
     props.onRenaming?.(on);
   };
-  const text = <span className={styles.text}>{props.name}</span>;
+  const hostRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  // Before the peek shows: where the name's first letter sits on its line,
+  // so the peek draws the whole name from that same spot (centered in a
+  // chip, or before the "…") with the pencil after it.
+  const placePeek = () => {
+    const host = hostRef.current;
+    const text = textRef.current;
+    if (!host || !text || renaming) return;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const glyphs = range.getBoundingClientRect();
+    if (glyphs.width === 0) host.style.removeProperty("--peek-x");
+    else {
+      const x = glyphs.left - host.getBoundingClientRect().left;
+      host.style.setProperty("--peek-x", `${x}px`);
+    }
+  };
+  const text = (
+    <span ref={textRef} className={styles.text}>
+      {props.name}
+    </span>
+  );
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: F2 from its control or pencil.
     <span
+      ref={hostRef}
       className={cx(styles.host, props.className)}
       style={{ anchorName } as CSSProperties}
+      onPointerEnter={placePeek}
+      onFocus={placePeek}
       onKeyDown={(e) => {
         if (e.key !== "F2" || !onRenamed || renaming) return;
         e.preventDefault();

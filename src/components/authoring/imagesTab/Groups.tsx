@@ -251,9 +251,8 @@ function Group(props: Board & { group: ChannelGroup }) {
                 title: optimizable ? undefined : OPTIMIZE_NEEDS,
                 panel: {
                   label: `Optimize colors for ${group.name}`,
-                  render: (done) => (
-                    <OptimizePanel group={group} state={state} onDone={done} />
-                  ),
+                  className: styles.optDialog,
+                  render: () => <OptimizePanel group={group} state={state} />,
                 },
               },
             ]}

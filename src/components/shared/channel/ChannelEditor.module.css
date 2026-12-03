@@ -52,13 +52,13 @@
   margin-left: auto;
 }
 
-/* The caller's last column sizes the end controls; they line up by it. */
+/* The caller's last column: palette, then the row's own icons, flush, so
+   those buttons share one spacing. */
 .channelRowTrailing {
   grid-column: -2;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 2px;
   min-width: 0;
 }
 

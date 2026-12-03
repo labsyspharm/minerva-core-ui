@@ -19,6 +19,17 @@ export function colorPickerAnchorPosition(rect: DOMRect): {
   };
 }
 
+/**
+ * Whether `target` is in a color picker. It is its own portal, so a click or
+ * scroll there belongs to the picker, not to whatever menu opened it.
+ */
+export function isInColorPicker(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest("[data-minerva-color-picker]") !== null
+  );
+}
+
 type ColorPickerPopoverProps = {
   position: { top: number; left: number } | null;
   onClose: () => void;
@@ -67,7 +78,7 @@ export function ColorPickerPopover({
   if (!position || typeof document === "undefined") return null;
 
   return createPortal(
-    <>
+    <div data-minerva-color-picker="" className={styles.root}>
       <button
         type="button"
         className={styles.backdrop}
@@ -75,7 +86,6 @@ export function ColorPickerPopover({
         onClick={onClose}
       />
       <div
-        data-minerva-color-picker=""
         className={styles.panel}
         style={{ top: position.top, left: position.left }}
       >
@@ -127,7 +137,7 @@ export function ColorPickerPopover({
           <Saturation {...saturationProps} />
         </div>
       </div>
-    </>,
+    </div>,
     document.body,
   );
 }
