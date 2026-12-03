@@ -26,20 +26,9 @@
   font-style: italic;
 }
 
+/* Keep the bar's space while the list is short, so trailing eyes stay put. */
 .thinScrollbar {
-  scrollbar-color: var(--minerva-quiet) transparent;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
-}
-
-.thinScrollbar::-webkit-scrollbar {
-  width: 8px;
-}
-
-.thinScrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.thinScrollbar::-webkit-scrollbar-thumb {
-  background-color: var(--minerva-quiet);
-  border-radius: 0;
+  scrollbar-color: var(--minerva-quiet) transparent;
 }

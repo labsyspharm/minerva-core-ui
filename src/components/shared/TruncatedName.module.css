@@ -74,7 +74,13 @@
 }
 
 /* The name clicks the control it's cut off in. */
+/* Its label fills the box up to the pencil, so a click anywhere on the box
+   (which covers the line) reaches the name's control. */
 .peek label[for] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
   cursor: pointer;
 }
 

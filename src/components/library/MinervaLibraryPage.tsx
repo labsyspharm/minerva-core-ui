@@ -177,7 +177,7 @@ function GhostBooks({ bayIndex }: { bayIndex: number }) {
         key: i,
         width,
         height: 22 + Math.floor(rand() * 16),
-        color: `var(--cloth-${1 + Math.floor(rand() * 6)})`,
+        color: `var(--minerva-cloth-${1 + Math.floor(rand() * 6)})`,
       });
       i += 1;
       if (i > 400) break;
