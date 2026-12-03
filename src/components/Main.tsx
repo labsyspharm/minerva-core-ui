@@ -2429,7 +2429,6 @@ const Content = (props: Props) => {
                   }
                 }}
                 onEnterPlaybackPreview={enterPlaybackPreview}
-                playbackPreviewDisabled={_waypoints.length === 0}
               />
             ) : null}
             {imager}

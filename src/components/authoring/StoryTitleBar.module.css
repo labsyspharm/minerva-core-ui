@@ -63,31 +63,10 @@
    cut with "…" there (the rename box scrolls), never down into the viewer. */
 .titleBox {
   --peek-left: calc(0.25em - 7px);
+  /* Its pencil at the title's size, not a row's. */
+  --peek-pencil: 1.05em;
   right: calc(anchor(--story-preview left, 8px) + 8px);
   width: fit-content;
-}
-
-.title .titleBox label[for] {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  align-self: center;
-}
-
-/* Its pencil at the title's size (TruncatedName's is a row's), and the
-   rename box's room for it to match. */
-.title .titleBox > button {
-  width: 1.05em;
-}
-
-.title .titleBox > button svg {
-  width: 0.8em;
-  height: 0.8em;
-}
-
-.title input.titleBox {
-  padding-right: calc(6px + 1.05em + 2px);
 }
 
 .titleDisplay {
