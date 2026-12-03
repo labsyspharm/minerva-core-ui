@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-CEBLDIl6.js";
+import { B as BaseDecoder } from "./index-DSK09xDB.js";
 class RawDecoder extends BaseDecoder {
   decodeBlock(buffer) {
     return buffer;
