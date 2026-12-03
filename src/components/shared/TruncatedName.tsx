@@ -156,7 +156,7 @@ export function TruncatedName(props: {
           style={boxStyle}
         >
           <label htmlFor={props.children ? id : undefined} aria-hidden>
-            {props.name}
+            <span className={styles.text}>{props.name}</span>
           </label>
           {onRenamed ? (
             <button
