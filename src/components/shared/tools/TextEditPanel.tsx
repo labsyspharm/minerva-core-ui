@@ -31,7 +31,7 @@ export function TextEditPanel(props: {
   useEffect(() => textRef.current?.focus(), []);
   const canSubmit = props.allowEmpty || Boolean(text.trim());
   const submit = () => {
-    if (canSubmit) props.onSubmit(text, fontSize);
+    if (canSubmit) props.onSubmit(text.trim(), fontSize);
   };
   const fields = (
     <>

@@ -218,7 +218,9 @@
   margin-top: 4px;
 }
 
-/* In no group (its cell and its name's hover box, in its TruncatedName). */
+/* In no group: its cell (right under the chip in an add list, else in its
+   TruncatedName with its name's hover box). */
+.imageBody > .unused > div,
 .imageBody > .unused > span > :is(div, span) {
   border-style: dashed;
 }
