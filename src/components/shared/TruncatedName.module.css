@@ -40,10 +40,21 @@
   white-space: nowrap;
 }
 
+/* The name starts where it starts on its line (--peek-x, from the host's
+   left edge, measured on hover or focus), so hovering moves no letters; the
+   box grows rightward only as far as the whole name and pencil need. */
 .peek {
   display: none;
   align-items: center;
   gap: 2px;
+  padding-left: max(
+    0px,
+    calc(var(--peek-x, 0px) - var(--peek-left, -7px) - 1px)
+  );
+}
+
+.peek:has(.pencil) {
+  padding-right: 2px;
 }
 
 /* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */

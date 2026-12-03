@@ -1,3 +1,9 @@
+/* No box of its own: the backdrop and panel are positioned on their own,
+   and a click in either still counts as inside the picker. */
+.root {
+  display: contents;
+}
+
 .backdrop {
   position: fixed;
   inset: 0;
