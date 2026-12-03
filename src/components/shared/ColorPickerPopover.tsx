@@ -19,6 +19,17 @@ export function colorPickerAnchorPosition(rect: DOMRect): {
   };
 }
 
+/**
+ * Whether `target` is in a color picker. It is its own portal, so a click or
+ * scroll there belongs to the picker, not to whatever menu opened it.
+ */
+export function isInColorPicker(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest("[data-minerva-color-picker]") !== null
+  );
+}
+
 type ColorPickerPopoverProps = {
   position: { top: number; left: number } | null;
   onClose: () => void;
@@ -32,11 +43,15 @@ export function ColorPickerPopover({
 }: ColorPickerPopoverProps) {
   React.useEffect(() => {
     if (!position) return;
+    // Escape is ours first (capture), as the top layer: whatever opened it
+    // (a menu, a dialog) stays open.
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      onClose();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [position, onClose]);
 
   const currentColor = color(pickerProps.color);
@@ -67,7 +82,7 @@ export function ColorPickerPopover({
   if (!position || typeof document === "undefined") return null;
 
   return createPortal(
-    <>
+    <div data-minerva-color-picker="" className={styles.root}>
       <button
         type="button"
         className={styles.backdrop}
@@ -75,7 +90,6 @@ export function ColorPickerPopover({
         onClick={onClose}
       />
       <div
-        data-minerva-color-picker=""
         className={styles.panel}
         style={{ top: position.top, left: position.left }}
       >
@@ -127,7 +141,7 @@ export function ColorPickerPopover({
           <Saturation {...saturationProps} />
         </div>
       </div>
-    </>,
+    </div>,
     document.body,
   );
 }

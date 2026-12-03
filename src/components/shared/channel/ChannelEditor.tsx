@@ -88,6 +88,7 @@ function commitChannelColor(target: ChannelColorTarget) {
                           g: colorLive.g,
                           b: colorLive.b,
                         },
+                        awaitingColor: undefined,
                       }
                     : gc,
                 ),
@@ -141,26 +142,40 @@ function previewLiveColor(target: ChannelColorTarget, { r, g, b }: Color) {
   });
 }
 
-/** Previews each pick; the color is written when it closes (or the line goes). */
-function ChannelColorPicker(props: {
+/**
+ * Previews each pick, starting from the color `target` shows; the color is
+ * written when it closes (or the line goes), and a group's row, picked, locks.
+ */
+export function ChannelColorPicker(props: {
   target: ChannelColorTarget;
-  anchor: React.RefObject<HTMLElement>;
-  color: Color;
+  anchor: HTMLElement;
   onClose: () => void;
 }) {
   const { target } = props;
+  const [color, setColor] = React.useState(() => {
+    const doc = useDocumentStore.getState();
+    return colorOfTarget(
+      target,
+      useAppStore.getState().channelRendering,
+      flattenImageChannelsInDocumentOrder(doc.images),
+      doc.channelGroups,
+    );
+  });
   React.useEffect(() => () => commitChannelColor(target), [target]);
   const [position] = React.useState(() =>
-    props.anchor.current
-      ? colorPickerAnchorPosition(props.anchor.current.getBoundingClientRect())
-      : null,
+    colorPickerAnchorPosition(props.anchor.getBoundingClientRect()),
   );
-  const { r = 0, g = 0, b = 0 } = props.color;
+  if (!color) return null;
+  const { r = 0, g = 0, b = 0 } = color;
   return (
     <ColorPickerPopover
       position={position}
       color={rgbaToHsva({ r, g, b, a: 1 })}
-      onChange={(c) => previewLiveColor(target, c.rgb)}
+      onChange={(c) => {
+        const next = { r: c.rgb.r, g: c.rgb.g, b: c.rgb.b };
+        setColor(next);
+        previewLiveColor(target, next);
+      }}
       onClose={props.onClose}
     />
   );
@@ -176,7 +191,6 @@ function ChannelColorButton(props: {
     <PanelIconButton
       variant="row"
       className={busy ? minervaTheme.busyOverlay : undefined}
-      style={{ color: "#fff" }}
       title={busy ? "Optimizing color…" : "Change color"}
       aria-label={busy ? "Optimizing color…" : ariaLabel}
       aria-busy={busy || undefined}
@@ -312,8 +326,7 @@ export function ChannelEditor(props: {
   );
   const [picking, setPicking] = React.useState<{
     target: ChannelColorTarget;
-    anchor: React.RefObject<HTMLElement>;
-    color: Color;
+    anchor: HTMLElement;
   } | null>(null);
   const sourceChannels = React.useMemo(
     () => flattenImageChannelsInDocumentOrder(images),
@@ -396,19 +409,8 @@ export function ChannelEditor(props: {
   };
 
   // Opens the picker on the color button; a second click closes it.
-  const toggleColor = (el: HTMLElement) => {
-    const shown = colorOfTarget(
-      colorTargetForRow,
-      channelRendering,
-      sourceChannels,
-      channelGroups,
-    );
-    setPicking(
-      !picking && shown
-        ? { target: colorTargetForRow, anchor: { current: el }, color: shown }
-        : null,
-    );
-  };
+  const toggleColor = (el: HTMLElement) =>
+    setPicking(picking ? null : { target: colorTargetForRow, anchor: el });
 
   const contrast = !showHistogram
     ? null
@@ -451,20 +453,23 @@ export function ChannelEditor(props: {
               />
             ) : null}
           </div>
-          {/* A mask's table button takes the color button's column. */}
-          {table ? (
-            table.maskAction
-          ) : rgbDisplay ? null : (
-            <ChannelColorButton
-              busy={palettePendingIds.includes(sc.id)}
-              ariaLabel={`Change color of ${sc.name}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleColor(e.currentTarget);
-              }}
-            />
-          )}
-          <div className={styles.channelRowTrailing}>{props.actions}</div>
+          {/* Palette (a mask's table button in its place) leads the end
+              icons, so it spaces like them. */}
+          <div className={styles.channelRowTrailing}>
+            {table ? (
+              table.maskAction
+            ) : rgbDisplay ? null : (
+              <ChannelColorButton
+                busy={palettePendingIds.includes(sc.id)}
+                ariaLabel={`Change color of ${sc.name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleColor(e.currentTarget);
+                }}
+              />
+            )}
+            {props.actions}
+          </div>
         </div>
         {table?.maskFooter ? (
           <div className={styles.maskControlsPanel}>{table.maskFooter}</div>
