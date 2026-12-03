@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { isInColorPicker } from "@/components/shared/ColorPickerPopover";
 import { useClickOutside } from "@/components/shared/useClickOutside";
 import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
 
@@ -77,6 +78,7 @@ export function AnchoredPopover({
   useEffect(() => {
     const onScroll = (e: Event) => {
       if (e.target instanceof Node && ref.current?.contains(e.target)) return;
+      if (isInColorPicker(e.target)) return;
       closeRef.current();
     };
     const onResize = () => closeRef.current();

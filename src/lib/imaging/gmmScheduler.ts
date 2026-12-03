@@ -8,6 +8,7 @@ import {
   looksLikeImportDefaultLimits,
 } from "@/lib/imaging/sourceChannelStyle";
 import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
+import type { LoaderEntry } from "@/lib/imaging/loaderEntries";
 import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
@@ -424,7 +425,7 @@ function targetFor(channelId: string): { sc: Channel; loader: Loader } | null {
 }
 
 export function reconcileGmm(args: {
-  loaderEntries: readonly { loader: Loader; sourceImageId: string }[];
+  loaderEntries: readonly LoaderEntry[];
   channels: readonly Channel[];
   visibleChannelIds: ReadonlySet<string>;
 }): void {
