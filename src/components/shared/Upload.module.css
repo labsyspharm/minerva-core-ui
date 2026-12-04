@@ -482,14 +482,14 @@
 }
 
 /*
- * One grid line per image, like a group line: spacer, name, a cell for
- * `renderImageHeaderExtra`'s search, Arrange / Replace / Delete, then its
- * eye last (column 5). The body goes underneath.
+ * One grid line per image, like a group line: an indent (the Images tab puts
+ * its eye there), name, a cell for `renderImageHeaderExtra`'s search, then
+ * Arrange / Replace / Delete. The body goes underneath.
  */
 .imageCardRow {
   display: grid;
   /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
-  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto auto;
+  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto;
   column-gap: 6px;
   align-items: start;
   /* Its end as a group line's (.acts), so trashes and eyes line up. */

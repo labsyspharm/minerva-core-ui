@@ -95,12 +95,14 @@ const dropGap = <div className={styles.dropGap} aria-hidden />;
  * chevron) expands it, which selects it, or collapses it, which deselects
  * it. Its name's pencil, or F2, renames it. The dashed "+" chip after its
  * last channel turns the image tiles into its add list (`adding`, owned by
- * the tab), ended by the bar's Done; the chip hides meanwhile. Every group
- * line ends in a trash (deletes the group) and an eye (shows or hides all of
- * it, leaving the others and the selection alone); a channel line's trash
- * removes it from the group. Only the open group has a "⋯" (Optimize
- * colors), in its chip line's place. These, and the lines' palettes, show
- * quiet, in ink on the row under the pointer or keyboard.
+ * the tab), ended by the bar's Done; the chip hides meanwhile. Every line
+ * starts with its eye, as in Illustrator's layers (an empty slot when
+ * hidden): a group's shows or hides all of it, leaving the others and the
+ * selection alone; a channel line's is a click on its chip. Every group line
+ * ends in a trash (deletes the group); a channel line's trash removes it from
+ * the group. Only the open group has a "⋯" (Optimize colors), in its chip
+ * line's place. These, and the lines' palettes, show quiet, in ink on the
+ * row under the pointer or keyboard.
  */
 export function Groups(props: Board) {
   return (
@@ -161,9 +163,9 @@ function Group(props: Board & { group: ChannelGroup }) {
   };
 
   // A line's end, under the group line's: its "⋯" (a slot kept empty
-  // without one, so every line's trash lines up), remove it from the group,
-  // then its eye (as a click on its chip).
-  const lineActs = (m: Member, face: ChannelChipProps, more: ReactNode) => (
+  // without one, so every line's trash lines up), then remove it from the
+  // group.
+  const lineActs = (m: Member, more: ReactNode) => (
     <span className={styles.lineActs}>
       <span className={styles.moreSlot}>{more}</span>
       <PanelIconButton
@@ -174,13 +176,6 @@ function Group(props: Board & { group: ChannelGroup }) {
       >
         <TrashIcon aria-hidden />
       </PanelIconButton>
-      <ChannelVisibilitySwatch
-        visible={face.pressed}
-        title={face.pressed ? "Hide" : "Show"}
-        ariaLabel={face.ariaLabel}
-        blocked={face.blocked}
-        onClick={face.onClick}
-      />
     </span>
   );
 
@@ -197,11 +192,7 @@ function Group(props: Board & { group: ChannelGroup }) {
         member={m}
         chip={face}
         editing={editing}
-        actions={lineActs(
-          m,
-          face,
-          <ChannelMenu chip={editing} state={state} />,
-        )}
+        actions={lineActs(m, <ChannelMenu chip={editing} state={state} />)}
       />
     ) : null;
   };
@@ -216,6 +207,16 @@ function Group(props: Board & { group: ChannelGroup }) {
         props.adding && (adding ? styles.addingFrame : styles.addingDim),
       )}
     >
+      <span className={cx(styles.eyeCell, minervaTheme.quietRow)}>
+        <ChannelVisibilitySwatch
+          visible={shown}
+          title={shown ? "Hide all" : "Show all"}
+          ariaLabel={`${shown ? "Hide" : "Show"} all of ${group.name}`}
+          blocked={!canShowGroup(state, group)}
+          disabled={group.channels.length === 0}
+          onClick={() => channelActions.setGroupShown(group.id, !shown)}
+        />
+      </span>
       <TruncatedName
         name={group.name}
         className={styles.nameBox}
@@ -300,14 +301,6 @@ function Group(props: Board & { group: ChannelGroup }) {
         >
           <TrashIcon aria-hidden />
         </PanelIconButton>
-        <ChannelVisibilitySwatch
-          visible={shown}
-          title={shown ? "Hide all" : "Show all"}
-          ariaLabel={`${shown ? "Hide" : "Show"} all of ${group.name}`}
-          blocked={!canShowGroup(state, group)}
-          disabled={group.channels.length === 0}
-          onClick={() => channelActions.setGroupShown(group.id, !shown)}
-        />
       </div>
       {open ? (
         <div className={styles.chLines}>
@@ -395,6 +388,16 @@ function ChannelLine(props: {
   };
   const label = (
     <div className={styles.lineLabel}>
+      {/* Its eye (as a click on its chip), under the group line's. */}
+      <span className={styles.lineEye}>
+        <ChannelVisibilitySwatch
+          visible={chip.pressed}
+          title={chip.pressed ? "Hide" : "Show"}
+          ariaLabel={chip.ariaLabel}
+          blocked={chip.blocked}
+          onClick={chip.onClick}
+        />
+      </span>
       <span
         ref={s.setActivatorNodeRef}
         className={cx(dragHandleClass, styles.lineHandle)}
