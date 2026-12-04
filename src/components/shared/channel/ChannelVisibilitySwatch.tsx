@@ -8,7 +8,6 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "@/components/shared/cx";
 import EyeIcon from "@/components/shared/icons/eye.svg?react";
-import EyeOffIcon from "@/components/shared/icons/eye-off.svg?react";
 import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import { VIEWER_INTENSITY_LIMIT_HINT } from "@/lib/imaging/channelKind";
 import styles from "./ChannelVisibilitySwatch.module.css";
@@ -54,9 +53,9 @@ export function CursorHint(props: {
 }
 
 /**
- * The eye: shows or hides a channel, group, class or image. Hidden, it's an
- * eye-off; hidden or `dim`, it's quiet. `children` sit beside it (an image's
- * "70%").
+ * Shows or hides a channel, group, class, or image. Hidden, the slot is
+ * empty until the pointer or keyboard is on it, when a faint eye appears.
+ * `dim` quiets a shown eye (an image none of whose channels are drawn).
  */
 export function ChannelVisibilitySwatch(props: {
   visible: boolean;
@@ -67,15 +66,11 @@ export function ChannelVisibilitySwatch(props: {
   disabled?: boolean;
   /** Quiet though shown (an image none of whose channels are drawn). */
   dim?: boolean;
-  children?: ReactNode;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
   const { visible, blocked } = props;
   return (
     <CursorHint enabled={Boolean(blocked)} label={VIEWER_INTENSITY_LIMIT_HINT}>
-      {props.children ? (
-        <span className={styles.note}>{props.children}</span>
-      ) : null}
       <PanelIconButton
         variant="row"
         className={cx((!visible || props.dim) && styles.quiet)}
@@ -88,7 +83,7 @@ export function ChannelVisibilitySwatch(props: {
           if (!blocked) props.onClick(e);
         }}
       >
-        {visible ? <EyeIcon aria-hidden /> : <EyeOffIcon aria-hidden />}
+        <EyeIcon aria-hidden className={cx(!visible && styles.ghost)} />
       </PanelIconButton>
     </CursorHint>
   );

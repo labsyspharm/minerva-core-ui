@@ -50,11 +50,11 @@
 .list {
   display: grid;
   flex: 0 1 auto;
-  /* Names start at 42px (a 36px indent + 6px gap), as image lines
-     (Upload.module.css). Names up to 116px, and the other gaps each cell's
-     own, kept tight so a chip line fits four chips and its "+N" beside the
-     trash and eye. */
-  grid-template-columns: 42px fit-content(116px) minmax(0, 1fr) auto;
+  /* Eye column. Image lines (Upload.module.css) use a 36px indent plus a
+     6px gap, so names start at the same x. Names cap at 116px; other gaps
+     stay tight so a chip line fits four chips and "+N" beside the trash. */
+  --indent: 42px;
+  grid-template-columns: var(--indent) fit-content(116px) minmax(0, 1fr) auto;
   align-content: start;
   column-gap: 0;
   min-height: 0;
@@ -124,6 +124,17 @@
   opacity: 0.35;
 }
 
+/* A group or image line's eye, in the indent before the name. A channel
+   line's (.lineEye) sits in this same column. */
+.eyeCell {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  align-items: center;
+  height: 22px;
+  padding-left: 2px;
+}
+
 /* A group's name (TruncatedName: "…" at rest, whole with its pencil on
    hover), after the line's first column, which indents it. */
 .nameBox {
@@ -161,7 +172,7 @@
   margin-left: 4px;
 }
 
-/* No gap before the eye: its button's own padding spaces it. */
+/* The group line's trash, last. */
 .acts {
   display: flex;
   /* Its own column, even when an open group leaves the chip line empty. */
@@ -181,13 +192,13 @@
 }
 
 /*
- * A group line's buttons (trash and eye, and the open one's "⋯"; on
+ * A group line's buttons (eye and trash, and the open one's "⋯"; on
  * minervaTheme.quietRow, as each channel line's) also ink with the pointer
  * or keyboard anywhere on the group line, but not on its channel lines,
  * which have their own.
  */
-.group:hover:not(:has(.chLines:hover)) :is(.acts, .groupActs),
-.group:has(> :not(.chLines) :focus-visible) :is(.acts, .groupActs) {
+.group:hover:not(:has(.chLines:hover)) :is(.eyeCell, .acts, .groupActs),
+.group:has(> :not(.chLines) :focus-visible) :is(.eyeCell, .acts, .groupActs) {
   --control-ink: var(--minerva-ink);
 }
 
@@ -201,8 +212,8 @@
   grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
   gap: 2px 8px;
-  /* Right edge as the group line's (.acts), so each line's "⋯", trash and
-     eye sit under the open group's. */
+  /* Right edge as the group line's (.acts), so each line's "⋯" and trash
+     sit under the open group's. */
   padding: 0 2px 4px 0;
 }
 
@@ -227,7 +238,17 @@
   right: calc(100% + 6px);
 }
 
-/* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
+/* In the list's eye column. The chip starts one indent over, and .eyeCell
+   pads its icon 2px, so the same pad keeps the two eyes aligned. */
+.lineEye {
+  position: absolute;
+  top: 50%;
+  left: calc(2px - var(--indent));
+  display: flex;
+  transform: translateY(-50%);
+}
+
+/* A line's end: its "⋯" slot (kept when empty), then trash. */
 .lineActs {
   display: flex;
   align-items: center;
@@ -304,15 +325,22 @@
   background: var(--minerva-paper);
 }
 
-/* An image line's eye: last, right after its trash (over the grid's gap),
-   as on a group line. */
-.imageEyeCell {
-  display: flex;
-  grid-row: 1;
-  grid-column: 5;
-  align-items: center;
-  height: 22px;
-  margin-left: -6px;
+/* An image eye with its opacity under it: the cell takes the row below. */
+.eyeCell.eyeWithNote {
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+}
+
+/* The image's opacity, when under 100% (from a story). */
+.imageOpacity {
+  width: 24px;
+  color: var(--minerva-quiet);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
 }
 
 /* An image line's chips: under the name, to the line's end. */

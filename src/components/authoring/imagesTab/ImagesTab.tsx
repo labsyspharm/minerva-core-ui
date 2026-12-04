@@ -214,7 +214,7 @@ export function ImagesTab(props: {
         </>
       ) : null,
     // Its channel search (Escape clears it, or with it empty ends adding),
-    // then its eye.
+    // and its eye (in the line's indent).
     renderImageHeaderExtra: (image) => (
       <>
         {unitsOf(image).length > 1 ? (
@@ -234,15 +234,13 @@ export function ImagesTab(props: {
             }}
           />
         ) : null}
-        <span className={styles.imageEyeCell}>
-          {addingGroup ? null : (
-            <ImageEye
-              image={image}
-              label={label(image)}
-              drawn={isImageDrawn(state, unitsOf(image))}
-            />
-          )}
-        </span>
+        {addingGroup ? null : (
+          <ImageEye
+            image={image}
+            label={label(image)}
+            drawn={isImageDrawn(state, unitsOf(image))}
+          />
+        )}
       </>
     ),
     renderImageBody: (image) => (
