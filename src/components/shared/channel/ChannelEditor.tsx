@@ -4,13 +4,13 @@ import {
   ColorPickerPopover,
   colorPickerAnchorPosition,
 } from "@/components/shared/ColorPickerPopover";
-import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
 import {
   ChannelContrastEditor,
   contrastEditorPropsForGroupRow,
   contrastEditorPropsForSource,
   renderingForSource,
 } from "@/components/shared/channel/ChannelContrastEditor";
+import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
 import { featureTableRowExtras } from "@/components/shared/channel/FeatureTable";
 import { cx } from "@/components/shared/cx";
 import ColorIcon from "@/components/shared/icons/annotation-color.svg?react";
@@ -306,7 +306,7 @@ export function ChannelEditor(props: {
   label?: React.ReactNode;
 }) {
   const { chip } = props;
-  const editing = useAuthorChannelNav();
+  const editing = useChannelEditing();
   const images = useDocumentStore((s) => s.images);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const featureTables = useDocumentStore((s) => s.featureTables);

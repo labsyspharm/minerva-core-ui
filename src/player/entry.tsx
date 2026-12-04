@@ -1,5 +1,4 @@
 import { createRoot, type Root } from "react-dom/client";
-import "@deck.gl/widgets/stylesheet.css";
 import "@/components/shared/minervaTheme.global.css";
 import { StoryPlayerApp } from "@/components/playback/StoryPlayerApp";
 import { beginEditing, isEditingOnThisPage, mountEditor } from "./storyEditor";

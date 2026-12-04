@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { Presentation } from "@/components/playback/Presentation";
+import { AuthorView } from "@/components/authoring/AuthorSidebar";
+import {
+  PresentationFrame,
+  PresentationNav,
+  PresentationRibbon,
+} from "@/components/playback/Presentation";
 import { StoryPlaybackView } from "@/components/playback/StoryPlaybackView";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import type {
@@ -12,7 +17,10 @@ import {
 } from "@/lib/story/loadStoryDocument";
 import styles from "./StoryPlayerApp.module.css";
 
-/** CDN story player. Authoring preview reuses the Presentation ribbon and nav. */
+/**
+ * CDN story player: the Story preview's ribbon, nav and layout (AuthorView
+ * shows no sidebar with a `previewNav`) around the viewer.
+ */
 export function StoryPlayerApp({
   documentUrl,
   onEdit,
@@ -75,7 +83,14 @@ export function StoryPlayerApp({
   const sourceCount =
     jpegLoaderEntries.length + omeLoaderEntries.length + dicomIndexList.length;
 
-  if (error) return <div className={styles.status}>{error}</div>;
+  if (error) {
+    return (
+      <div className={styles.status}>
+        {/* Ours already say "Couldn't …"; others get that context. */}
+        {error.startsWith("Couldn't") ? error : `Couldn't load story. ${error}`}
+      </div>
+    );
+  }
   if (!documentReady)
     return <div className={styles.status}>Loading story…</div>;
   if (imagesReady && sourceCount === 0) {
@@ -87,15 +102,22 @@ export function StoryPlayerApp({
   }
 
   return (
-    <Presentation showDocumentTitle>
-      <StoryPlaybackView
-        jpegLoaderEntries={jpegLoaderEntries}
-        setJpegLoaderEntries={setJpegLoaderEntries}
-        omeLoaderEntries={omeLoaderEntries}
-        dicomIndexList={dicomIndexList}
-        imagesLoading={!imagesShown}
-        onEdit={onEdit}
+    <PresentationFrame active>
+      <PresentationRibbon />
+      <AuthorView
+        imagesPanel={null}
+        previewNav={<PresentationNav />}
+        viewer={
+          <StoryPlaybackView
+            jpegLoaderEntries={jpegLoaderEntries}
+            setJpegLoaderEntries={setJpegLoaderEntries}
+            omeLoaderEntries={omeLoaderEntries}
+            dicomIndexList={dicomIndexList}
+            imagesLoading={!imagesShown}
+            onEdit={onEdit}
+          />
+        }
       />
-    </Presentation>
+    </PresentationFrame>
   );
 }

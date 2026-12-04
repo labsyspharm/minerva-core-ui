@@ -6,7 +6,7 @@ import {
 } from "@dnd-kit/core";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
+import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
@@ -115,7 +115,7 @@ export function ImagesTab(props: {
   );
   const setQuery = (imageId: string, q: string) =>
     setQueries((m) => new Map(m).set(imageId, q));
-  const channelEditing = useAuthorChannelNav();
+  const channelEditing = useChannelEditing();
   const onWarm = (id: string) =>
     void channelEditing?.ensureChannelHistograms?.([id]).catch(() => undefined);
   // The group the image tiles add to, while its "+" is on.

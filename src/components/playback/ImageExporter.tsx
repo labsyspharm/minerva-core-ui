@@ -2,11 +2,12 @@ import type { TiffPixelSource } from "@hms-dbmi/viv";
 import { getImageSize } from "@hms-dbmi/viv";
 import * as React from "react";
 import { type CSSProperties, useMemo, useState } from "react";
+import { cx } from "@/components/shared/cx";
+import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   imageSourceFromJpegTransfer,
   imageSourceFromOmeTiffTransfer,
   type JpegExportTransfer,
-  jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import { exportJpegOmeTiffStory } from "@/lib/imaging/exportJpegOmeTiff";
@@ -95,6 +96,12 @@ const estimateRemainingMs = (
   )
     return null;
   return ((total - tip.completed) * (now - base.at)) / gained;
+};
+
+/** Logs a failed export's `e`; its message (or `fallback`) is what to show. */
+const failText = (e: unknown, fallback: string): string => {
+  console.error("[minerva] export failed", e);
+  return e instanceof Error ? e.message : fallback;
 };
 
 const toFilename = (index: Index) => {
@@ -296,8 +303,8 @@ export type ImageExporterProps = {
   omeLoaderEntries: OmeLoaderEntry[];
   /** Default: JPEG OME-TIFF. `remote-url` writes sidecars only. Folder pyramids remain in code but are not selectable from the UI. */
   exportMode?: StoryExportMode;
-  /** When set, offer a document.json-only update (current transfer only). */
-  onDocumentOnlyUpdate?: () => Promise<void>;
+  /** Offer "Update story only": rewrite the story files, not the images. */
+  canUpdateStoryOnly?: boolean;
 };
 
 export const ImageExporter = (props: ImageExporterProps) => {
@@ -333,25 +340,21 @@ export const ImageExporter = (props: ImageExporterProps) => {
   const jpegTransfer: JpegExportTransfer = "cube-root";
   /**
    * Folder JPEG pyramids remain implemented below but are not user-selectable.
-   * Only `remote-url` (sidecar) or `jpeg-ome-tiff` are reachable from the UI.
+   * Only `remote-url` (sidecar) or `jpeg-ome-tiff` are reachable from the UI
+   * (the cast keeps the pyramid branches type-checked).
    */
-  const [mode] = useState<StoryExportMode>(() =>
-    props.exportMode === "remote-url" ? "remote-url" : "jpeg-ome-tiff",
-  );
+  const mode = (
+    props.exportMode === "remote-url" ? "remote-url" : "jpeg-ome-tiff"
+  ) as StoryExportMode;
   const [exportArmed, setExportArmed] = useState(false);
+  /** "Update story only" was picked: write the sidecars, not the images. */
+  const [storyOnly, setStoryOnly] = useState(false);
+  const sidecarsOnly = mode === "remote-url" || storyOnly;
   /** Frozen at Start so post-export store updates cannot re-trigger the job. */
   const armedSnapshotRef = React.useRef<{
     omeLoaderEntries: OmeLoaderEntry[];
     dicomIndexList: DicomIndex[];
   } | null>(null);
-
-  const docTransfer = jpegTransferFromImageSource(
-    useDocumentStore((s) => s.metadata.imageSource),
-  );
-  const canUpdateDocumentOnly =
-    !!props.onDocumentOnlyUpdate &&
-    mode === "jpeg-ome-tiff" &&
-    jpegTransfer === docTransfer;
 
   const armExport = () => {
     armedSnapshotRef.current = { omeLoaderEntries, dicomIndexList };
@@ -384,11 +387,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         if (!cancelled) setCRange(range);
       })
       .catch((e) => {
-        if (cancelled) return;
-        console.error("[minerva] jpeg export setup failed", e);
-        setExportError(
-          e instanceof Error ? e.message : "Couldn't prepare export.",
-        );
+        if (!cancelled) setExportError(failText(e, "Couldn't prepare export."));
       });
     return () => {
       cancelled = true;
@@ -406,11 +405,9 @@ export const ImageExporter = (props: ImageExporterProps) => {
     return null;
   }, [cRange, mode, exportArmed]);
 
-  const stopExport = props.stopExport;
-
+  // Sidecars only: linked remote images, or "Update story only".
   React.useEffect(() => {
-    if (mode !== "remote-url") return;
-    if (exportError) return;
+    if (!sidecarsOnly || exportError) return;
     let cancelled = false;
     setProgress({ completed: 0, total: 1, done: false });
     void (async () => {
@@ -425,7 +422,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
               doc.channelGroups,
             ),
           },
-          { mode: "remote-url" },
+          { mode },
         );
         if (cancelled) return;
         setSkippedTables(written.skippedFeatureTables);
@@ -435,15 +432,13 @@ export const ImageExporter = (props: ImageExporterProps) => {
           done: true,
         });
       } catch (e) {
-        if (cancelled) return;
-        console.error("[minerva] failed to write story bundle sidecars", e);
-        setExportError(e instanceof Error ? e.message : "Couldn't save story.");
+        if (!cancelled) setExportError(failText(e, "Couldn't save story."));
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [mode, directory_handle, exportError]);
+  }, [sidecarsOnly, mode, directory_handle, exportError]);
 
   React.useEffect(() => {
     if (mode !== "jpeg-ome-tiff" || !exportArmed || exportError) return;
@@ -549,10 +544,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         }));
       } catch (e) {
         if (cancelled || abort.signal.aborted) return;
-        console.error("[minerva] jpeg-ome-tiff export failed", e);
-        setExportError(
-          e instanceof Error ? e.message : "Couldn't export images.",
-        );
+        setExportError(failText(e, "Couldn't export images."));
       }
     })();
 
@@ -632,8 +624,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
 
       if (cancelled) return;
       if (exportFailed) {
-        console.error("[minerva] jpeg-export failed", exportFailed);
-        setExportError(exportFailed.message);
+        setExportError(failText(exportFailed, "Couldn't export images."));
         return;
       }
 
@@ -659,8 +650,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
         setSkippedTables(written.skippedFeatureTables);
         useDocumentStore.getState().setMetadata({ imageSource: nextSource });
       } catch (e) {
-        console.error("[minerva] failed to write story bundle sidecars", e);
-        setExportError(e instanceof Error ? e.message : "Couldn't save story.");
+        setExportError(failText(e, "Couldn't save story."));
         return;
       }
       setProgress({
@@ -671,11 +661,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     };
 
     void run().catch((e) => {
-      if (cancelled) return;
-      console.error("[minerva] jpeg-export failed", e);
-      setExportError(
-        e instanceof Error ? e.message : "Couldn't export images.",
-      );
+      if (!cancelled) setExportError(failText(e, "Couldn't export images."));
     });
 
     return () => {
@@ -707,15 +693,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     const tick = window.setInterval(update, 1000);
     return () => window.clearInterval(tick);
   }, [completed, total, done]);
-  let ratio = done ? 1 : 0;
-  if (!done && total > 1) {
-    ratio = completed / total;
-  } else if (!done && total === 1 && completed === 1) {
-    ratio = 1;
-  } else if (!done && total === 1) {
-    ratio = 0;
-  }
-
+  const ratio = done ? 1 : total > 0 ? Math.min(1, completed / total) : 0;
   const percentLabel = `${Math.floor(ratio * 100)}%`;
   let etaLabel = "";
   if (done) {
@@ -726,7 +704,6 @@ export const ImageExporter = (props: ImageExporterProps) => {
     etaLabel = "Estimating…";
   }
 
-  const clampedRatio = Math.min(1, Math.max(0, ratio));
   const skippedNote =
     done && skippedTables.length > 0 ? (
       <div className={styles.exportMessage}>
@@ -744,13 +721,13 @@ export const ImageExporter = (props: ImageExporterProps) => {
           </div>
           <button
             type="button"
-            className={styles.dismissButton}
-            onClick={stopExport}
+            className={cx(minervaTheme.focusRing, styles.dismissButton)}
+            onClick={props.stopExport}
           >
             Dismiss
           </button>
         </div>
-      ) : mode === "remote-url" ? (
+      ) : sidecarsOnly ? (
         <div className={styles.exportStatus}>
           <div className={styles.exportMessage}>
             {done ? "Story saved." : "Saving story…"}
@@ -759,8 +736,8 @@ export const ImageExporter = (props: ImageExporterProps) => {
           {done ? (
             <button
               type="button"
-              className={styles.dismissButton}
-              onClick={stopExport}
+              className={cx(minervaTheme.focusRing, styles.dismissButton)}
+              onClick={props.stopExport}
             >
               Dismiss
             </button>
@@ -768,38 +745,28 @@ export const ImageExporter = (props: ImageExporterProps) => {
         </div>
       ) : !exportArmed ? (
         <div className={styles.exportStatus}>
-          <div className={styles.exportMessage}>Export images</div>
+          <div className={styles.exportMessage}>Export story</div>
           <div className={styles.confirmActions}>
             <button
               type="button"
-              className={styles.dismissButton}
+              className={cx(minervaTheme.focusRing, styles.dismissButton)}
               onClick={armExport}
             >
               Start export
             </button>
-            {canUpdateDocumentOnly ? (
+            {props.canUpdateStoryOnly ? (
               <button
                 type="button"
-                className={styles.dismissButton}
-                onClick={() => {
-                  void props.onDocumentOnlyUpdate?.().catch((e) => {
-                    console.error(
-                      "[minerva] failed to write story bundle sidecars",
-                      e,
-                    );
-                    setExportError(
-                      e instanceof Error ? e.message : "Couldn't save story.",
-                    );
-                  });
-                }}
+                className={cx(minervaTheme.focusRing, styles.dismissButton)}
+                onClick={() => setStoryOnly(true)}
               >
                 Update story only
               </button>
             ) : null}
             <button
               type="button"
-              className={styles.dismissButton}
-              onClick={stopExport}
+              className={cx(minervaTheme.focusRing, styles.dismissButton)}
+              onClick={props.stopExport}
             >
               Cancel
             </button>
@@ -808,13 +775,8 @@ export const ImageExporter = (props: ImageExporterProps) => {
       ) : (
         <div className={styles.exportStatus}>
           <div
-            className={[
-              styles.progressBar,
-              done ? styles.progressBarDone : null,
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            style={{ "--progress-ratio": clampedRatio } as CSSProperties}
+            className={styles.progressBar}
+            style={{ "--progress-ratio": ratio } as CSSProperties}
           >
             <div>
               <div></div>
@@ -826,8 +788,8 @@ export const ImageExporter = (props: ImageExporterProps) => {
           {done ? (
             <button
               type="button"
-              className={styles.dismissButton}
-              onClick={stopExport}
+              className={cx(minervaTheme.focusRing, styles.dismissButton)}
+              onClick={props.stopExport}
             >
               Dismiss
             </button>

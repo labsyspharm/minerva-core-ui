@@ -1,14 +1,17 @@
-import { useRef, useState } from "react";
+import { useId } from "react";
+import { cx } from "@/components/shared/cx";
 import ReflectHorizontalIcon from "@/components/shared/icons/reflect-horizontal.svg?react";
 import ReflectVerticalIcon from "@/components/shared/icons/reflect-vertical.svg?react";
 import Rotate90CcwIcon from "@/components/shared/icons/rotate-90-ccw.svg?react";
 import Rotate90CwIcon from "@/components/shared/icons/rotate-90-cw.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { NumberField } from "@/components/shared/NumberField";
 import {
   PanelActionButton,
   PanelIconButton,
 } from "@/components/shared/panel/PanelButtons";
 import {
+  effectiveOrientation,
   flipOnScreen,
   isIdentityOrientation,
   withOrientation,
@@ -18,15 +21,6 @@ import type { ImageOrientation } from "@/lib/stores/documentSchema";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import { setImageOrientation } from "@/lib/stores/storeUtils";
 import styles from "./ImageArrangeToolbar.module.css";
-
-const UNPLACED = {
-  rotationDegrees: 0,
-  flipHorizontal: false,
-  flipVertical: false,
-  translateX: 0,
-  translateY: 0,
-  displayScale: 1,
-};
 
 function formatNumber(n: number): string {
   const rounded = Math.round(n * 10) / 10;
@@ -38,52 +32,27 @@ function formatPixelScale(n: number): string {
   return String(Math.round(n * 1e6) / 1e6);
 }
 
-/** A number in a text field. Enter or blur commits; Esc cancels. */
-function NumberField(props: {
+/** A labelled NumberField: its prefix, the number, its unit. */
+function Field(props: {
   label: string;
   prefix?: string;
   unit: string;
-  /** Shown while the field is not being edited. */
+  /** Live: the image's, or a canvas drag's. */
   value: string;
   wide?: boolean;
   onCommit: (n: number) => void;
 }) {
-  const { label, prefix, unit, value, wide, onCommit } = props;
-  // Text while editing; otherwise the field follows the image, live.
-  const [draft, setDraft] = useState<string | null>(null);
-  const cancel = useRef(false);
-
-  const finish = (raw: string) => {
-    setDraft(null);
-    const skip = cancel.current || raw === value;
-    cancel.current = false;
-    const n = Number.parseFloat(raw);
-    if (!skip && Number.isFinite(n)) onCommit(n);
-  };
-
+  const { label, prefix, unit, wide } = props;
+  const id = useId();
   return (
-    <label className={styles.field} title={label}>
+    <label className={styles.field} title={label} htmlFor={id}>
       {prefix ? <span className={styles.prefix}>{prefix}</span> : null}
-      <input
-        className={`${minervaTheme.input} ${styles.input} ${wide ? styles.inputWide : ""}`}
-        type="text"
-        inputMode="decimal"
-        value={draft ?? value}
+      <NumberField
+        id={id}
+        className={cx(styles.input, wide && styles.inputWide)}
+        value={props.value}
         aria-label={label}
-        onFocus={(e) => {
-          setDraft(e.currentTarget.value);
-          e.currentTarget.select();
-        }}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={(e) => finish(e.currentTarget.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            e.currentTarget.blur();
-          } else if (e.key === "Escape") {
-            cancel.current = true;
-            e.currentTarget.blur();
-          }
-        }}
+        onCommit={props.onCommit}
       />
       <span aria-hidden>{unit}</span>
     </label>
@@ -108,7 +77,11 @@ export function ImageArrangeToolbar(props: {
   };
 
   return (
-    <div className={styles.toolbar} role="toolbar" aria-label="Arrange image">
+    <div
+      className={cx(minervaTheme.surface, styles.toolbar)}
+      role="toolbar"
+      aria-label="Arrange image"
+    >
       <div className={styles.group}>
         <PanelIconButton
           title="Rotate left 90°"
@@ -122,7 +95,7 @@ export function ImageArrangeToolbar(props: {
         >
           <Rotate90CwIcon aria-hidden />
         </PanelIconButton>
-        <NumberField
+        <Field
           label="Rotation"
           unit="°"
           value={formatNumber(o.rotationDegrees)}
@@ -144,7 +117,7 @@ export function ImageArrangeToolbar(props: {
         </PanelIconButton>
       </div>
       <div className={styles.group}>
-        <NumberField
+        <Field
           label="Microns per pixel"
           prefix="Scale"
           unit={`${WORLD_MICRON}/px`}
@@ -154,14 +127,14 @@ export function ImageArrangeToolbar(props: {
             if (um > 0) commit({ umPerPixel: um });
           }}
         />
-        <NumberField
+        <Field
           label="Horizontal shift"
           prefix="X"
           unit={WORLD_MICRON}
           value={formatNumber(o.translateX)}
           onCommit={(x) => commit({ translateX: x })}
         />
-        <NumberField
+        <Field
           label="Vertical shift"
           prefix="Y"
           unit={WORLD_MICRON}
@@ -172,7 +145,10 @@ export function ImageArrangeToolbar(props: {
       <div className={styles.group}>
         <PanelActionButton
           disabled={isIdentityOrientation(o)}
-          onClick={() => commit({ ...UNPLACED, umPerPixel: undefined })}
+          // Back to the file's pixel size, too.
+          onClick={() =>
+            commit({ ...effectiveOrientation(null), umPerPixel: undefined })
+          }
         >
           Reset
         </PanelActionButton>

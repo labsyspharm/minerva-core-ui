@@ -6,9 +6,9 @@ import {
   PresentationFrame,
   PresentationNav,
   PresentationRibbon,
-  usePresentationNavHidden,
 } from "@/components/playback/Presentation";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
+import { cx } from "@/components/shared/cx";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentStore";
@@ -18,10 +18,7 @@ import styles from "./PlaybackModeView.module.css";
 export type PlaybackModeViewProps = {
   viewer: ReactNode;
   imagesPanel: ReactNode;
-  hiddenChannel: boolean;
   noLoader: boolean;
-  ensureChannelHistograms?: (channelIds: string[]) => Promise<void>;
-  contrastEditable?: boolean;
   ioState: null | string;
   stopExport: () => void;
   presenting: boolean;
@@ -32,8 +29,8 @@ export type PlaybackModeViewProps = {
   dicomIndexList: DicomIndex[];
   omeLoaderEntries: OmeLoaderEntry[];
   exportMode?: StoryExportMode;
-  /** When set, JPEG confirm UI can write document.json without re-encoding. */
-  onDocumentOnlyUpdate?: () => Promise<void>;
+  /** Offer "Update story only": rewrite the story files, not the images. */
+  canUpdateStoryOnly?: boolean;
   /** When set, ask where to write before starting the exporter. */
   exportFolderPrompt?: {
     folderName: string;
@@ -55,40 +52,18 @@ export type PlaybackModeViewProps = {
  */
 export const PlaybackModeView = (props: PlaybackModeViewProps) => {
   const { presenting } = props;
-  const hideNavPane = usePresentationNavHidden();
   const exporting = props.ioState === "EXPORTING";
   const folderPrompt = props.exportFolderPrompt;
   const sourcePrompt = props.exportSourcePrompt;
   const overlayOpen = exporting || !!folderPrompt || !!sourcePrompt;
-  const exporterProps = {
-    stopExport: props.stopExport,
-    dicomIndexList: props.dicomIndexList,
-    omeLoaderEntries: props.omeLoaderEntries,
-    directory_handle: props.directory_handle,
-    exportMode: props.exportMode,
-    onDocumentOnlyUpdate: props.onDocumentOnlyUpdate,
-  };
 
   return (
-    <div
-      className={styles.modeViewport}
-      data-mode={
-        presenting
-          ? "presenting"
-          : exporting
-            ? "exporting"
-            : folderPrompt || sourcePrompt
-              ? "export-dest"
-              : "author"
-      }
-    >
+    <div className={styles.modeViewport}>
       <div
-        className={[
+        className={cx(
           styles.authorViewport,
-          overlayOpen ? styles.authorViewportHidden : null,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+          overlayOpen && styles.authorViewportHidden,
+        )}
       >
         <PresentationFrame active={presenting}>
           {presenting ? (
@@ -98,15 +73,10 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
           ) : null}
           <AuthorView
             imagesPanel={props.imagesPanel}
-            ensureChannelHistograms={props.ensureChannelHistograms}
-            contrastEditable={props.contrastEditable}
-            previewNav={
-              presenting ? <PresentationNav showStoryName={false} /> : undefined
-            }
-            previewNavHidden={hideNavPane}
+            previewNav={presenting ? <PresentationNav /> : undefined}
             viewer={
               <ChannelPanel
-                hiddenChannel={!presenting && props.hiddenChannel}
+                shown={presenting}
                 noLoader={props.noLoader}
                 images={props.viewerImages}
               >
@@ -169,7 +139,14 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
         </div>
       ) : exporting ? (
         <div className={styles.exportOverlay}>
-          <ImageExporter {...exporterProps} />
+          <ImageExporter
+            stopExport={props.stopExport}
+            dicomIndexList={props.dicomIndexList}
+            omeLoaderEntries={props.omeLoaderEntries}
+            directory_handle={props.directory_handle}
+            exportMode={props.exportMode}
+            canUpdateStoryOnly={props.canUpdateStoryOnly}
+          />
         </div>
       ) : null}
     </div>
