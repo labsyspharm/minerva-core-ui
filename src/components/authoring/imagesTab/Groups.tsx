@@ -87,22 +87,7 @@ const isAdding = (active: Active | null) =>
 /** In the open group, where an adding chip would land. */
 const dropGap = <div className={styles.dropGap} aria-hidden />;
 
-/**
- * The Channel groups list (its section and header are the tab's). Each
- * group is a line of its channel chips, whose "+N" (past the fit)
- * wraps it to show them all. The selected group is the open one: a line per
- * channel, its chip beside its histogram and color. Its name (with the
- * chevron) expands it, which selects it, or collapses it, which deselects
- * it. Its name's pencil, or F2, renames it. The dashed "+" chip after its
- * last channel turns the image tiles into its add list (`adding`, owned by
- * the tab), ended by the bar's Done; the chip hides meanwhile. Every line
- * starts with its eye: a group's shows or hides all of it, leaving the
- * others and the selection alone; a channel line's is a click on its chip.
- * Every group line ends in a trash (deletes the group); a channel line's
- * trash removes it from the group. Only the open group has a "⋯" (Optimize
- * colors), in its chip line's place. These, and the lines' palettes, show
- * quiet, in ink on the row under the pointer or keyboard.
- */
+/** Channel groups. The selected group is the open one. */
 export function Groups(props: Board) {
   return (
     <ul className={cx(styles.list, panel.thinScrollbar)}>
