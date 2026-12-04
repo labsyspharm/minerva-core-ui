@@ -3,10 +3,6 @@
  */
 
 import * as duckdb from "@duckdb/duckdb-wasm";
-import {
-  createDuckdbWorker,
-  duckdbBundles,
-} from "@/lib/featureTable/duckdbBundles";
 import { parseCsvLine, peekCsvHeaders } from "./columns";
 import { indexTexSize, MAX_CLASS_NAMES } from "./lutLayout";
 import { PERSISTED_COLUMNS, storedTableFormat } from "./persistFormat";
@@ -90,10 +86,10 @@ let duckWorker: Worker | null = null;
 
 async function ensureConn(): Promise<duckdb.AsyncDuckDBConnection> {
   if (conn) return conn;
-  const bundle = await duckdb.selectBundle(duckdbBundles);
-  const mainWorker = bundle.mainWorker;
-  if (!mainWorker) throw new Error("DuckDB worker missing");
-  duckWorker = createDuckdbWorker(mainWorker);
+  // Wasm and worker come from jsDelivr, pinned to the installed package version.
+  const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+  if (!bundle.mainWorker) throw new Error("DuckDB worker missing");
+  duckWorker = await duckdb.createWorker(bundle.mainWorker);
   db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), duckWorker);
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker ?? undefined);
   conn = await db.connect();
