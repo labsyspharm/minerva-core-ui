@@ -274,7 +274,12 @@ function dropChip(dragged: Active, over: Over | null) {
   const target = over?.data.current as DropTarget | undefined;
   if (!chip.fromGroupId) {
     if (target?.open) {
-      channelActions.addToGroup(target.groupId, chip.sourceId, target.lineOf);
+      channelActions.addToGroup(
+        target.groupId,
+        chip.sourceId,
+        target.lineOf,
+        chip.styleGroupId,
+      );
     }
   } else if (!over) {
     channelActions.removeFromGroup(chip.fromGroupId, chip.sourceId);
