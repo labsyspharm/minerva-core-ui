@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BQQr86xs.js","./pako.esm-KbdoS3Oq.js","./lerc-Qgiov_S1.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BUFVQU66.js","./pako.esm-KbdoS3Oq.js","./lerc-BuTf73HX.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "2ead38bc501383873907b7298faf710cc075aa99"
+    "VITE_APP_GIT_SHA": "3bb5a7b3d97d0d779d525266beb6351b89f8eccf"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82854,26 +82854,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-Bz2QSncV.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-Cs10qJTA.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-ChLUkhMX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-D_oRJBuM.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DtJmFJQc.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DBsni3n3.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-BQQr86xs.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-B7jeUhUU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-Qgiov_S1.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BUFVQU66.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-MrUehIl2.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BuTf73HX.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-A42UaqX3.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B0MjsNwf.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-CUcaSOhy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BvK0kY2a.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -97748,51 +97748,51 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       })
     });
   }
-  const stack = "_stack_1q8j0_1";
-  const addDock = "_addDock_1q8j0_12";
-  const splitArea = "_splitArea_1q8j0_21";
-  const splitTop = "_splitTop_1q8j0_28";
-  const splitGrow = "_splitGrow_1q8j0_38";
-  const splitFixed = "_splitFixed_1q8j0_46";
-  const addStrip = "_addStrip_1q8j0_56";
-  const addStripRow = "_addStripRow_1q8j0_67";
-  const dropZone = "_dropZone_1q8j0_81";
-  const dropZoneTitle = "_dropZoneTitle_1q8j0_91";
-  const orDivider = "_orDivider_1q8j0_97";
-  const urlRow = "_urlRow_1q8j0_108";
-  const urlField = "_urlField_1q8j0_117";
-  const urlInput = "_urlInput_1q8j0_123";
-  const urlAdd = "_urlAdd_1q8j0_131";
-  const windowDrop = "_windowDrop_1q8j0_165";
-  const importError = "_importError_1q8j0_224";
-  const fieldLabel = "_fieldLabel_1q8j0_237";
-  const typeOverlay = "_typeOverlay_1q8j0_251";
-  const typeOverlayBackdrop = "_typeOverlayBackdrop_1q8j0_263";
-  const typeOverlayCard = "_typeOverlayCard_1q8j0_269";
-  const typeOverlayFields = "_typeOverlayFields_1q8j0_283";
-  const typeOverlayFile = "_typeOverlayFile_1q8j0_293";
-  const typeRow = "_typeRow_1q8j0_302";
-  const typeChipActive = "_typeChipActive_1q8j0_310";
-  const typeChipSuggested = "_typeChipSuggested_1q8j0_314";
-  const typeChipMuted = "_typeChipMuted_1q8j0_319";
-  const typeFooter = "_typeFooter_1q8j0_333";
-  const typeImport = "_typeImport_1q8j0_342";
-  const typeSection = "_typeSection_1q8j0_349";
-  const imageCard = "_imageCard_1q8j0_357";
-  const fileAccessRow = "_fileAccessRow_1q8j0_370";
-  const fileAccessName = "_fileAccessName_1q8j0_386";
-  const fileAccessAction = "_fileAccessAction_1q8j0_396";
-  const pointBackdrop = "_pointBackdrop_1q8j0_404";
-  const pointPopup = "_pointPopup_1q8j0_415";
-  const imageCardHeader = "_imageCardHeader_1q8j0_423";
-  const imageCardText = "_imageCardText_1q8j0_431";
-  const imageCardTitle = "_imageCardTitle_1q8j0_439";
-  const imageCardMeta = "_imageCardMeta_1q8j0_447";
-  const imageCardActions = "_imageCardActions_1q8j0_453";
-  const imageCardTextCompact = "_imageCardTextCompact_1q8j0_462";
-  const imageCardTitleCompact = "_imageCardTitleCompact_1q8j0_473";
-  const stackLines = "_stackLines_1q8j0_479";
-  const imageCardRow = "_imageCardRow_1q8j0_489";
+  const stack = "_stack_1ho4v_1";
+  const addDock = "_addDock_1ho4v_12";
+  const splitArea = "_splitArea_1ho4v_22";
+  const splitTop = "_splitTop_1ho4v_29";
+  const splitGrow = "_splitGrow_1ho4v_39";
+  const splitFixed = "_splitFixed_1ho4v_47";
+  const addStrip = "_addStrip_1ho4v_61";
+  const addStripRow = "_addStripRow_1ho4v_72";
+  const dropZone = "_dropZone_1ho4v_86";
+  const dropZoneTitle = "_dropZoneTitle_1ho4v_96";
+  const orDivider = "_orDivider_1ho4v_102";
+  const urlRow = "_urlRow_1ho4v_113";
+  const urlField = "_urlField_1ho4v_122";
+  const urlInput = "_urlInput_1ho4v_128";
+  const urlAdd = "_urlAdd_1ho4v_136";
+  const windowDrop = "_windowDrop_1ho4v_170";
+  const importError = "_importError_1ho4v_229";
+  const fieldLabel = "_fieldLabel_1ho4v_242";
+  const typeOverlay = "_typeOverlay_1ho4v_256";
+  const typeOverlayBackdrop = "_typeOverlayBackdrop_1ho4v_268";
+  const typeOverlayCard = "_typeOverlayCard_1ho4v_274";
+  const typeOverlayFields = "_typeOverlayFields_1ho4v_288";
+  const typeOverlayFile = "_typeOverlayFile_1ho4v_298";
+  const typeRow = "_typeRow_1ho4v_307";
+  const typeChipActive = "_typeChipActive_1ho4v_315";
+  const typeChipSuggested = "_typeChipSuggested_1ho4v_319";
+  const typeChipMuted = "_typeChipMuted_1ho4v_324";
+  const typeFooter = "_typeFooter_1ho4v_338";
+  const typeImport = "_typeImport_1ho4v_347";
+  const typeSection = "_typeSection_1ho4v_354";
+  const imageCard = "_imageCard_1ho4v_362";
+  const fileAccessRow = "_fileAccessRow_1ho4v_375";
+  const fileAccessName = "_fileAccessName_1ho4v_391";
+  const fileAccessAction = "_fileAccessAction_1ho4v_401";
+  const pointBackdrop = "_pointBackdrop_1ho4v_409";
+  const pointPopup = "_pointPopup_1ho4v_420";
+  const imageCardHeader = "_imageCardHeader_1ho4v_428";
+  const imageCardText = "_imageCardText_1ho4v_436";
+  const imageCardTitle = "_imageCardTitle_1ho4v_444";
+  const imageCardMeta = "_imageCardMeta_1ho4v_452";
+  const imageCardActions = "_imageCardActions_1ho4v_458";
+  const imageCardTextCompact = "_imageCardTextCompact_1ho4v_467";
+  const imageCardTitleCompact = "_imageCardTitleCompact_1ho4v_478";
+  const stackLines = "_stackLines_1ho4v_484";
+  const imageCardRow = "_imageCardRow_1ho4v_494";
   const styles$w = {
     stack,
     addDock,
@@ -102720,7 +102720,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const unitsOf = (image2) => units.get(image2.id) ?? [];
     const tab2 = props.renderUpload({
       split: {
-        dock: !groupsFolded,
+        dock: !groupsFolded && state.groups.length > 0,
         body: !imagesFolded
       },
       picking: Boolean(addingGroup),
@@ -177827,8 +177827,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-04T15:03:43.958Z";
-    const sha = "2ead38bc501383873907b7298faf710cc075aa99";
+    const iso = "2026-12-04T15:35:39.866Z";
+    const sha = "3bb5a7b3d97d0d779d525266beb6351b89f8eccf";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
