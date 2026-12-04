@@ -16,7 +16,8 @@
 /*
  * The panel's room: `dockAfter` (splitTop) and the body each take the height
  * their content needs, up to half of it, and scroll past that. A folded one
- * (`splitFixed`) keeps only its header and the other may take all the room.
+ * (`splitFixed`) keeps only its header and the other may take all the room;
+ * the body then fills it.
  */
 .splitArea {
   display: flex;
@@ -46,6 +47,10 @@
 .splitTop.splitFixed ~ .splitGrow,
 .splitTop.splitGrow:has(~ .splitFixed) {
   max-height: none;
+}
+
+.splitTop.splitFixed ~ .splitGrow {
+  flex-grow: 1;
 }
 
 .splitTop.splitFixed,
