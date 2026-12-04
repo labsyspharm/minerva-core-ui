@@ -96,13 +96,12 @@ const dropGap = <div className={styles.dropGap} aria-hidden />;
  * it. Its name's pencil, or F2, renames it. The dashed "+" chip after its
  * last channel turns the image tiles into its add list (`adding`, owned by
  * the tab), ended by the bar's Done; the chip hides meanwhile. Every line
- * starts with its eye, as in Illustrator's layers (an empty slot when
- * hidden): a group's shows or hides all of it, leaving the others and the
- * selection alone; a channel line's is a click on its chip. Every group line
- * ends in a trash (deletes the group); a channel line's trash removes it from
- * the group. Only the open group has a "⋯" (Optimize colors), in its chip
- * line's place. These, and the lines' palettes, show quiet, in ink on the
- * row under the pointer or keyboard.
+ * starts with its eye: a group's shows or hides all of it, leaving the
+ * others and the selection alone; a channel line's is a click on its chip.
+ * Every group line ends in a trash (deletes the group); a channel line's
+ * trash removes it from the group. Only the open group has a "⋯" (Optimize
+ * colors), in its chip line's place. These, and the lines' palettes, show
+ * quiet, in ink on the row under the pointer or keyboard.
  */
 export function Groups(props: Board) {
   return (
@@ -388,7 +387,6 @@ function ChannelLine(props: {
   };
   const label = (
     <div className={styles.lineLabel}>
-      {/* Its eye (as a click on its chip), under the group line's. */}
       <span className={styles.lineEye}>
         <ChannelVisibilitySwatch
           visible={chip.pressed}

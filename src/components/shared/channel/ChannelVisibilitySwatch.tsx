@@ -53,10 +53,9 @@ export function CursorHint(props: {
 }
 
 /**
- * The eye: shows or hides a channel, group, class or image. Eye or nothing,
- * as in Illustrator's layers: hidden, its slot is empty (a faint eye under
- * the pointer or keyboard). `dim` quiets a shown one (an image none of whose
- * channels are drawn).
+ * Shows or hides a channel, group, class, or image. Hidden, the slot is
+ * empty until the pointer or keyboard is on it, when a faint eye appears.
+ * `dim` quiets a shown eye (an image none of whose channels are drawn).
  */
 export function ChannelVisibilitySwatch(props: {
   visible: boolean;
@@ -74,7 +73,7 @@ export function ChannelVisibilitySwatch(props: {
     <CursorHint enabled={Boolean(blocked)} label={VIEWER_INTENSITY_LIMIT_HINT}>
       <PanelIconButton
         variant="row"
-        className={cx(styles.eye, (!visible || props.dim) && styles.quiet)}
+        className={cx((!visible || props.dim) && styles.quiet)}
         title={blocked ? undefined : props.title}
         aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
         aria-pressed={visible}

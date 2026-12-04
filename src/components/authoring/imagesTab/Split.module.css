@@ -50,11 +50,11 @@
 .list {
   display: grid;
   flex: 0 1 auto;
-  /* Names start at 42px (a 36px indent, its eye, + 6px gap), as image
-     lines (Upload.module.css). Names up to 116px, and the other gaps each
-     cell's own, kept tight so a chip line fits four chips and its "+N"
-     beside the trash. */
-  grid-template-columns: 42px fit-content(116px) minmax(0, 1fr) auto;
+  /* Eye column. Image lines (Upload.module.css) use a 36px indent plus a
+     6px gap, so names start at the same x. Names cap at 116px; other gaps
+     stay tight so a chip line fits four chips and "+N" beside the trash. */
+  --indent: 42px;
+  grid-template-columns: var(--indent) fit-content(116px) minmax(0, 1fr) auto;
   align-content: start;
   column-gap: 0;
   min-height: 0;
@@ -124,9 +124,8 @@
   opacity: 0.35;
 }
 
-/* A group or image line's eye (an empty slot when hidden), as in
-   Illustrator's layers: in the indent, before a group's chevron. A channel
-   line's (.lineEye) sits under it. */
+/* A group or image line's eye, in the indent before the name. A channel
+   line's (.lineEye) sits in this same column. */
 .eyeCell {
   display: flex;
   grid-row: 1;
@@ -239,12 +238,12 @@
   right: calc(100% + 6px);
 }
 
-/* Its eye, further out: under the group line's (.eyeCell), 2px from the
-   line's start, which is 42px before the chip. */
+/* In the list's eye column. The chip starts one indent over, and .eyeCell
+   pads its icon 2px, so the same pad keeps the two eyes aligned. */
 .lineEye {
   position: absolute;
   top: 50%;
-  left: -40px;
+  left: calc(2px - var(--indent));
   display: flex;
   transform: translateY(-50%);
 }
@@ -326,12 +325,17 @@
   background: var(--minerva-paper);
 }
 
-/* Under its eye: the image's opacity, when under 100% (from a story). */
+/* An image eye with its opacity under it: the cell takes the row below. */
+.eyeCell.eyeWithNote {
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+}
+
+/* The image's opacity, when under 100% (from a story). */
 .imageOpacity {
-  grid-row: 2;
-  grid-column: 1;
   width: 24px;
-  margin-left: 2px;
   color: var(--minerva-quiet);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
