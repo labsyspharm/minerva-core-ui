@@ -60,6 +60,8 @@ export type ChannelChipMark = "added" | "addable";
 export type ChipDrag = {
   sourceId: string;
   fromGroupId?: string;
+  /** A closed group's chip: added elsewhere, it keeps this group's limits. */
+  styleGroupId?: string;
   imageId?: string;
   name: string;
   hex: string;
@@ -191,11 +193,16 @@ export function toggleChip(
  * no group open, it doesn't drag.
  */
 export function DraggableChip(
-  props: ChannelChipProps & { sourceId: string; draggable: boolean },
+  props: ChannelChipProps & {
+    sourceId: string;
+    draggable: boolean;
+    styleGroupId?: string;
+  },
 ) {
-  const { sourceId, draggable, ...chip } = props;
+  const { sourceId, draggable, styleGroupId, ...chip } = props;
   const data: ChipDrag = {
     sourceId,
+    styleGroupId,
     name: chip.name,
     hex: chip.hex,
     tone: chip.tone,

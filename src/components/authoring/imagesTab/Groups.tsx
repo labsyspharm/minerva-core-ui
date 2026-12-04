@@ -284,6 +284,7 @@ function Group(props: Board & { group: ChannelGroup }) {
               <DraggableChip
                 key={m.key}
                 sourceId={m.id}
+                styleGroupId={group.id}
                 draggable={Boolean(state.activeGroup)}
                 {...chip(m)}
               />
