@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-0btDZ_fS.js","./pako.esm-KbdoS3Oq.js","./lerc-CVZLQtFF.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BZmGHuqt.js","./pako.esm-KbdoS3Oq.js","./lerc-D7KSU8h9.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "695b768e9ef03d917c6d32015abf2296d8dc4727"
+    "VITE_APP_GIT_SHA": "aeb59d9eb297c5a3488b5f279e5d9b2e9585adde"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82854,26 +82854,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BZytX9mP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-C-yLQG5O.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-D6HVK8MB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-a-0ltke2.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-rlPwg9oz.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DKsb6DMt.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-0btDZ_fS.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DRwWycp-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CVZLQtFF.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BZmGHuqt.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-q3yebO6D.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-D7KSU8h9.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-DUv97IZB.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CzJMZ-2K.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-D6aZvVeo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-QwHnLjKt.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101293,7 +101293,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     clearGroup() {
       useAppStore.getState().clearActiveChannelGroup();
     },
-    addToGroup(groupId, sourceId, before) {
+    addToGroup(groupId, sourceId, before, styleGroupId) {
       const state = getChannelState();
       const group2 = state.groups.find((g2) => g2.id === groupId);
       if (!group2) return;
@@ -101320,6 +101320,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
       const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
       adoptHomeStyle(state, newRows, recolor);
+      const styleGroup = state.groups.find((g2) => g2.id === styleGroupId);
+      const fitless = /* @__PURE__ */ new Set();
+      for (const row2 of newRows) {
+        const from = rowInGroup(styleGroup, row2.channelId);
+        if (!from) continue;
+        row2.lowerLimit = from.lowerLimit;
+        row2.upperLimit = from.upperLimit;
+        if (from.maskVisualization) {
+          row2.maskVisualization = from.maskVisualization;
+        }
+        if (!isGroupRowAwaitingFit(from.id)) fitless.add(row2.id);
+      }
       if (optimize) {
         for (const row2 of newRows) {
           if (recolor.has(row2.id)) {
@@ -101330,7 +101342,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }
         }
       }
-      awaitGroupRowFits(newRows);
+      awaitGroupRowFits(newRows.filter((row2) => !fitless.has(row2.id)));
       const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
       commitGroups(nextGroups);
       const show = wasShown || state.activeGroupId === groupId;
@@ -101739,9 +101751,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
   }
   function DraggableChip(props) {
-    const { sourceId, draggable: draggable2, ...chip2 } = props;
+    const { sourceId, draggable: draggable2, styleGroupId, ...chip2 } = props;
     const data2 = {
       sourceId,
+      styleGroupId,
       name: chip2.name,
       hex: chip2.hex,
       tone: chip2.tone
@@ -102497,6 +102510,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }, `sep:${id2}`) : null,
             ...ms.map((m2) => jsxRuntimeExports.jsx(DraggableChip, {
               sourceId: m2.id,
+              styleGroupId: group2.id,
               draggable: Boolean(state.activeGroup),
               ...chip2(m2)
             }, m2.key))
@@ -102843,7 +102857,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const target = over == null ? void 0 : over.data.current;
     if (!chip2.fromGroupId) {
       if (target == null ? void 0 : target.open) {
-        channelActions.addToGroup(target.groupId, chip2.sourceId, target.lineOf);
+        channelActions.addToGroup(target.groupId, chip2.sourceId, target.lineOf, chip2.styleGroupId);
       }
     } else if (!over) {
       channelActions.removeFromGroup(chip2.fromGroupId, chip2.sourceId);
@@ -177827,8 +177841,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-04T15:39:51.986Z";
-    const sha = "695b768e9ef03d917c6d32015abf2296d8dc4727";
+    const iso = "2026-12-04T19:21:49.581Z";
+    const sha = "aeb59d9eb297c5a3488b5f279e5d9b2e9585adde";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
