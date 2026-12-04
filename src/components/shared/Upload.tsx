@@ -118,8 +118,8 @@ export type UploadSlots = {
   /**
    * `dockAfter` and the body each take the height their content needs, up to
    * half, each scrolling on its own. A folded one (`false`) keeps only its
-   * header (the body then leaves the images out) and the other may take all
-   * the room; the body then fills it. A dock with nothing to show is `false`.
+   * header (the body then leaves the images out) and the other fills the
+   * room. A dock with nothing to show is `false`.
    */
   split?: { dock: boolean; body: boolean };
   /** Picking channels for a group: each image's rename and actions are off. */
