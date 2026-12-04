@@ -66,9 +66,6 @@ export function createSam2ImageFetcher(
   const SAM_SIZE = 1024;
 
   return async (viewRect: ViewRect) => {
-    const viewW = Math.max(1, viewRect.maxX - viewRect.minX);
-    const viewH = Math.max(1, viewRect.maxY - viewRect.minY);
-
     const level = pickPyramidLevel(loader.data, viewRect, SAM_SIZE);
     const plane = loader.data[level];
     const { tileSize } = plane;

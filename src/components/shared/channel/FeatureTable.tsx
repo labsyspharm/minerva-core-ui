@@ -442,7 +442,6 @@ export function FeatureCsvAttachDialog(props: {
   return (
     <ImportOverlay
       title={file.name}
-      titleId="feature-table-import-dialog-title"
       error={error}
       busy={busy}
       busyLabel="Loading feature table…"

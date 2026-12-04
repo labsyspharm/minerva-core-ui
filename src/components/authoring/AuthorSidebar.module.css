@@ -3,6 +3,9 @@
   grid-row: 1;
   align-self: stretch;
   position: relative;
+  /* Over the viewer, so what spills past its edge (a name's peek) shows
+     over the image. */
+  z-index: 1;
   min-height: 0;
   min-width: 0;
   height: 100%;
@@ -34,7 +37,7 @@
   grid-row: 1;
   position: relative;
   z-index: 3;
-  /* Equal inset so the three titles sit in the middle; plus overlays the left. */
+  /* Equal inset so the tab titles sit in the middle; "+" overlays the left. */
   padding: 0 calc(var(--minerva-control) * 2 + 12px);
 }
 
@@ -86,7 +89,6 @@
 }
 
 .viewport {
-  --author-collapsed-rail: 2.5rem;
   flex: 1;
   height: 100%;
   min-height: 0;
@@ -98,7 +100,7 @@
 }
 
 .viewportCollapsed {
-  grid-template-columns: var(--author-collapsed-rail, 2.5rem) 1fr;
+  grid-template-columns: 2.5rem 1fr;
 }
 
 /** Story preview: nav column collapses to 0 when the nav pane renders nothing. */
@@ -120,10 +122,6 @@
   width: 350px;
 }
 
-.previewNavParked {
-  display: none;
-}
-
 .viewerRegion {
   grid-column: 2;
   grid-row: 1;
@@ -138,6 +136,11 @@
   .viewportPreview {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  /* No nav (one waypoint, no text): the viewer fills it. */
+  .viewportPreview:has(> .previewNav:empty) {
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .viewportPreview > .viewerRegion {

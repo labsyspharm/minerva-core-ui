@@ -3,20 +3,22 @@
   height: 100%;
 }
 
-.viewerInfo {
+.tileSpinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Bottom right, on a dark disc just past its ring (the icon's, as the global
+   radius squares buttons): reads on light and dark images. */
+.viewerInfoButton {
   position: absolute;
   right: 8px;
   bottom: 8px;
   z-index: 2;
-  pointer-events: none;
-}
-
-.viewerInfoButton,
-.viewerInfoPanel {
-  pointer-events: auto;
-}
-
-.viewerInfoButton {
   display: grid;
   place-items: center;
   width: 18px;
@@ -24,6 +26,7 @@
   padding: 0;
   border: none;
   background: none;
+  color: #fff;
   cursor: pointer;
 }
 
@@ -31,24 +34,22 @@
   width: 16px;
   height: 16px;
   display: block;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
 }
 
+/* On minervaTheme.surface. Portaled out of the player's type, so it sets
+   its own. */
 .viewerInfoPanel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 6px);
+  position: fixed;
+  z-index: var(--minerva-z-menu);
   display: flex;
   flex-direction: column;
   gap: 4px;
   width: max-content;
   max-width: min(320px, 80vw);
   padding: 6px 8px 8px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.88);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  font-size: 12px;
-  line-height: 1.35;
+  font: 12px / 1.35 var(--minerva-font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -59,21 +60,18 @@
   gap: 12px;
   font-size: 11px;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--minerva-quiet);
 }
 
+/* On minervaTheme.bare. */
 .viewerInfoClose {
   width: 22px;
-  height: 22px;
   margin: -4px -4px -4px 0;
-  padding: 0;
-  border: none;
-  border-radius: 2px;
-  background: transparent;
-  color: #fff;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
+}
+
+.viewerInfoClose svg {
+  width: 14px;
+  height: 14px;
 }
 
 .viewerInfoList {
@@ -96,8 +94,8 @@
 .viewerInfoStamp {
   margin-top: 2px;
   padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid var(--minerva-edge);
+  color: var(--minerva-quiet);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -105,21 +103,21 @@
 /* Styled like the stamp: a colophon line, not a call to action. */
 .viewerInfoFooter {
   padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--minerva-edge);
 }
 
 .viewerInfoFooter button {
   padding: 0;
   border: none;
   background: none;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--minerva-quiet);
   font: inherit;
   font-size: 11px;
   cursor: pointer;
 }
 
 .viewerInfoFooter button:is(:hover, :focus-visible):not(:disabled) {
-  color: #fff;
+  color: var(--minerva-ink);
   text-decoration: underline;
 }
 
@@ -128,12 +126,9 @@
 }
 
 @media (max-width: 720px) {
-  .viewerInfo {
+  .viewerInfoButton {
     right: 4px;
     bottom: 4px;
-  }
-
-  .viewerInfoButton {
     width: 14px;
     height: 14px;
   }
@@ -152,7 +147,6 @@
   .viewerInfoClose {
     width: 20px;
     height: 20px;
-    font-size: 15px;
   }
 }
 

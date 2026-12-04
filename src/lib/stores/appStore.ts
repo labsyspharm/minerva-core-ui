@@ -746,12 +746,6 @@ export interface AppStore {
   setSam2Processing: (v: boolean) => void;
   sam2DebugImages: { encoded: string; mask: string } | null;
   setSam2DebugImages: (v: { encoded: string; mask: string } | null) => void;
-  // SAM2: current viewer state for computing visible region at click time
-  sam2ViewState: OrthographicViewState | null;
-  setSam2ViewState: (vs: OrthographicViewState) => void;
-  sam2ViewportSize: ViewportSize | null;
-  setSam2ViewportSize: (size: ViewportSize) => void;
-
   viewerViewState: OrthographicViewState | null;
   setViewerViewState: (vs: OrthographicViewState) => void;
   viewerViewportSize: ViewportSize | null;
@@ -789,7 +783,6 @@ export interface AppStore {
   /** Per group-row uuid; independent of stack visibility in All Channels. */
   channelGroupRowVisibilities: Record<string, boolean>;
   setChannelGroupRowVisibilities: (vis: Record<string, boolean>) => void;
-  setGroupNames: (l: Record<string, string>) => void;
   /** See {@link ChannelRendering}; folded into Viv settings in ImageViewer until cleared. */
   channelRendering: ChannelRendering | null;
   setChannelRendering: (rendering: ChannelRendering) => void;
@@ -804,7 +797,6 @@ export interface AppStore {
   arrangeImageId: string | null;
   setArrangeImageId: (imageId: string | null) => void;
   channelVisibilities: Record<string, boolean>;
-  groupNames: Record<string, string>;
   /**
    * Classes turned off from the playback legend, by `legendClassKey`.
    * Session only: the waypoint's class view is not changed.
@@ -968,7 +960,6 @@ const overlayInitialState = {
   arrangeImageId: null,
   channelVisibilities: {},
   channelGroupRowVisibilities: {},
-  groupNames: {},
   hiddenLegendClasses: {} as Record<string, string[]>,
   targetWaypointCamera: null,
   authoringWaypointEditorOpen: false,
@@ -980,8 +971,6 @@ const overlayInitialState = {
   sam2ImageFetcher: null,
   sam2Processing: false,
   sam2DebugImages: null,
-  sam2ViewState: null,
-  sam2ViewportSize: null,
   viewerViewState: null,
   viewerViewportSize: null,
   viewerWorldFrame: null,
@@ -2165,10 +2154,6 @@ export const useAppStore = create<AppStore>()(
           return { activeStoryIndex: newActiveStoryIndex };
         });
       },
-      setGroupNames: (o: Record<string, string>) => {
-        set({ groupNames: o });
-      },
-
       setSam2ImageFetcher: (fetcher) => {
         set({ sam2ImageFetcher: fetcher });
       },
@@ -2181,13 +2166,6 @@ export const useAppStore = create<AppStore>()(
         set({ sam2DebugImages: v });
       },
 
-      setSam2ViewState: (vs) => {
-        set({ sam2ViewState: vs });
-      },
-
-      setSam2ViewportSize: (size) => {
-        set({ sam2ViewportSize: size });
-      },
       setViewerViewState: (vs) => {
         set({ viewerViewState: vs });
       },

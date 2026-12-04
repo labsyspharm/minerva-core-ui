@@ -4,7 +4,7 @@ import {
   getRouteApi,
   useLocation,
 } from "@tanstack/react-router";
-import type { ComponentType } from "react";
+import type { ReactNode } from "react";
 import * as React from "react";
 import { z } from "zod";
 import { useAppStore } from "@/lib/stores/appStore";
@@ -168,15 +168,8 @@ export function routerBasepath(): string {
  * `Main` is passed from the entry module so this file does not import `@/components/Main`
  * (avoids a circular dependency with `main.tsx` importing from here).
  */
-export function createAppRouter<P extends object>(
-  MainComponent: ComponentType<P>,
-  mainProps: P,
-) {
-  const rootRoute = createRootRoute({
-    component: function RootLayout() {
-      return <MainComponent {...mainProps} />;
-    },
-  });
+export function createAppRouter(MainComponent: () => ReactNode) {
+  const rootRoute = createRootRoute({ component: MainComponent });
 
   return createRouter({
     routeTree: rootRoute,

@@ -1,8 +1,8 @@
 /**
- * Channel state and actions for the author Images tab. It reads channel state
- * through {@link useChannelState} and changes it through
- * {@link channelActions}, so visibility, the 10-channel cap, H&E units and
- * group membership match the viewer and the legend.
+ * Channel state and actions for the author Images tab and the playback
+ * legend. They read channel state through {@link useChannelState} and change
+ * it through {@link channelActions}, so visibility, the 10-channel cap, H&E
+ * units and group membership match the viewer.
  *
  * Visibility is session-only; what a story saves is group membership and
  * each row's style. A waypoint shows its whole group (`showGroup`).

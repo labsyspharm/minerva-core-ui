@@ -23,12 +23,13 @@ import {
   rgbToHex,
 } from "@/lib/imaging/sourceChannelStyle";
 import { legendClassKey, useAppStore } from "@/lib/stores/appStore";
-import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
+import type { Image } from "@/lib/stores/documentStore";
 import {
   findSourceChannel,
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
 import { ChannelGroups } from "./ChannelGroups";
 import {
@@ -40,20 +41,20 @@ import {
   type LegendSection,
   legendChannelFromLayer,
   legendChannelFromSource,
-  legendLabelForImage,
 } from "./ChannelLegend";
 import styles from "./ChannelPanel.module.css";
 
 export type ChannelPanelProps = {
   children: ReactNode;
-  hiddenChannel: boolean;
+  /** The legend; false slides it out of view. */
+  shown: boolean;
   noLoader: boolean;
   /** Playback override so the legend matches export colors without writing the document. */
   images?: Image[];
 };
 
 export const ChannelPanel = (props: ChannelPanelProps) => {
-  const hide = props.hiddenChannel;
+  const hide = !props.shown;
   const hidden = props.noLoader;
   const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
   const setActiveChannelGroup = useAppStore((s) => s.setActiveChannelGroup);
@@ -78,6 +79,8 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       : undefined;
     const hasStackVisibilityMap = Object.keys(channelVisibilities).length > 0;
     const sections: LegendSection[] = [];
+    // Each image as the Images tab and viewer name it.
+    const imageLabels = uniqueImageDisplayLabels(images);
 
     for (const im of images) {
       const entries: LegendEntry[] = [];
@@ -131,7 +134,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       if (entries.length === 0) continue;
       sections.push({
         imageId: im.id,
-        label: im.label?.trim() || legendLabelForImage(im.basename ?? ""),
+        label: imageLabels.get(im.id) ?? "Image",
         entries,
       });
     }
@@ -214,17 +217,6 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
 
   const groups = useDocumentStore((s) => s.channelGroups);
   const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
-  const setGroupNames = useAppStore((s) => s.setGroupNames);
-
-  const syncGroupState = React.useCallback(
-    (newGroups: ChannelGroup[]) => {
-      setChannelGroups(newGroups);
-      setGroupNames(
-        Object.fromEntries(newGroups.map(({ name, id }) => [id, name])),
-      );
-    },
-    [setChannelGroups, setGroupNames],
-  );
 
   const updateChannel = React.useCallback(
     (groupId, channelId, newChannel) => {
@@ -246,7 +238,7 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
       });
 
       if (is_copied(group)) {
-        syncGroupState(
+        setChannelGroups(
           groups.map((g) => (g.id === group.id ? withColor(g) : g)),
         );
         setActiveChannelGroup(group.id);
@@ -268,13 +260,13 @@ export const ChannelPanel = (props: ChannelPanelProps) => {
         id: crypto.randomUUID(),
         channels,
       };
-      syncGroupState([...groups, new_group]);
+      setChannelGroups([...groups, new_group]);
       setChannelGroupRowVisibilities(nextVis);
       setActiveChannelGroup(new_group.id);
     },
     [
       groups,
-      syncGroupState,
+      setChannelGroups,
       setActiveChannelGroup,
       setChannelGroupRowVisibilities,
     ],

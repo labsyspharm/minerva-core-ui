@@ -77,11 +77,6 @@
   background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
 }
 
-.active {
-  background: var(--minerva-wash);
-  box-shadow: inset 2px 0 0 var(--minerva-blue);
-}
-
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
 .addingBar {
   position: sticky;
@@ -227,13 +222,13 @@
   right: calc(100% + 6px);
 }
 
-/* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
+/* A line's end: its "⋯" and trash slots (kept when empty), then eye. */
 .lineActs {
   display: flex;
   align-items: center;
 }
 
-.moreSlot {
+.slot {
   display: flex;
   justify-content: center;
   width: 24px;
@@ -258,7 +253,9 @@
   margin-top: 4px;
 }
 
-/* In no group (its cell and its name's hover box, in its TruncatedName). */
+/* In no group: its cell (right under the chip in an add list, else in its
+   TruncatedName with its name's hover box). */
+.imageBody > .unused > div,
 .imageBody > .unused > span > :is(div, span) {
   border-style: dashed;
 }
@@ -302,17 +299,6 @@
   height: auto;
   padding: 8px var(--minerva-inset) 0;
   background: var(--minerva-paper);
-}
-
-/* An image line's eye: last, right after its trash (over the grid's gap),
-   as on a group line. */
-.imageEyeCell {
-  display: flex;
-  grid-row: 1;
-  grid-column: 5;
-  align-items: center;
-  height: 22px;
-  margin-left: -6px;
 }
 
 /* An image line's chips: under the name, to the line's end. */

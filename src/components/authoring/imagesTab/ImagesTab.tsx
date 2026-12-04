@@ -6,7 +6,7 @@ import {
 } from "@dnd-kit/core";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
+import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
@@ -45,7 +45,7 @@ import {
 } from "./ChannelChip";
 import { ChannelMenu } from "./ChannelMenu";
 import { ClampedChips } from "./ClampedChips";
-import { type DropTarget, Groups } from "./Groups";
+import { type DropTarget, Groups, LineActs } from "./Groups";
 import { ImageEye } from "./ImageEye";
 import styles from "./Split.module.css";
 
@@ -115,7 +115,7 @@ export function ImagesTab(props: {
   );
   const setQuery = (imageId: string, q: string) =>
     setQueries((m) => new Map(m).set(imageId, q));
-  const channelEditing = useAuthorChannelNav();
+  const channelEditing = useChannelEditing();
   const onWarm = (id: string) =>
     void channelEditing?.ensureChannelHistograms?.([id]).catch(() => undefined);
   // The group the image tiles add to, while its "+" is on.
@@ -130,10 +130,14 @@ export function ImagesTab(props: {
     if (adding) setAdding(null);
   }
   if (adding && !addingGroup) setAdding(null);
+  // Adding unfolds the images, so their search is there to focus.
+  const setAddingTo = (groupId: string | null) => {
+    if (groupId) setImagesFolded(false);
+    setAdding(groupId);
+  };
   const firstSearch = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!adding) return;
-    setImagesFolded(false);
     firstSearch.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       // The search box's own Escape (clearing it) comes first.
@@ -142,7 +146,7 @@ export function ImagesTab(props: {
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [adding]);
-  const shared: Shared = { state, onWarm, adding, setAdding };
+  const shared: Shared = { state, onWarm, adding, setAdding: setAddingTo };
   const showGroups = state.images.length > 0 || state.groups.length > 0;
   const label = (image: Image) => state.imageLabels.get(image.id) ?? "Image";
   const units = new Map(
@@ -210,37 +214,31 @@ export function ImagesTab(props: {
           ) : null}
         </>
       ) : null,
-    // Its channel search (Escape clears it, or with it empty ends adding),
-    // then its eye.
-    renderImageHeaderExtra: (image) => (
-      <>
-        {unitsOf(image).length > 1 ? (
-          <input
-            ref={image.id === state.images[0]?.id ? firstSearch : undefined}
-            type="search"
-            className={cx(minervaTheme.input, styles.imageSearch)}
-            placeholder="Search channels"
-            aria-label={`Search ${label(image)} channels`}
-            value={queries.get(image.id) ?? ""}
-            onChange={(e) => setQuery(image.id, e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key !== "Escape") return;
-              e.preventDefault();
-              if (e.currentTarget.value) setQuery(image.id, "");
-              else setAdding(null);
-            }}
-          />
-        ) : null}
-        <span className={styles.imageEyeCell}>
-          {addingGroup ? null : (
-            <ImageEye
-              image={image}
-              label={label(image)}
-              drawn={isImageDrawn(state, unitsOf(image))}
-            />
-          )}
-        </span>
-      </>
+    // Its channel search: Escape clears it, or with it empty ends adding.
+    renderImageHeaderExtra: (image) =>
+      unitsOf(image).length > 1 ? (
+        <input
+          ref={image.id === state.images[0]?.id ? firstSearch : undefined}
+          type="search"
+          className={cx(minervaTheme.input, styles.imageSearch)}
+          placeholder="Search channels"
+          aria-label={`Search ${label(image)} channels`}
+          value={queries.get(image.id) ?? ""}
+          onChange={(e) => setQuery(image.id, e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return;
+            e.preventDefault();
+            if (e.currentTarget.value) setQuery(image.id, "");
+            else setAdding(null);
+          }}
+        />
+      ) : null,
+    renderImageHeaderEnd: (image) => (
+      <ImageEye
+        image={image}
+        label={label(image)}
+        drawn={isImageDrawn(state, unitsOf(image))}
+      />
     ),
     renderImageBody: (image) => (
       <ImageChips
@@ -409,11 +407,11 @@ function addLooks(
 /**
  * An image's channels in document order: tiles under its name, two rows
  * until opened ("+N"), or one chip on the name line for a one-channel image.
- * Drag one onto any group line to add it. As a group's add list (`addTo`)
+ * Drag one onto the open group to add it. As a group's add list (`addTo`)
  * all of them show and a click adds one. Under the tiles, a line per channel
  * drawn in its own style (on, but not through a group): its chip beside its
- * histogram and color, as a group's lines are. One a click turns on scrolls
- * into view.
+ * histogram and color, ending in its "⋯" and eye, as a group's lines do
+ * (hidden, it goes). One a click turns on scrolls into view.
  */
 function ImageChips(
   props: Shared & {
@@ -494,7 +492,12 @@ function ImageChips(
                 chip={editing}
                 root={{ className: cx(styles.chLine, minervaTheme.quietRow) }}
                 label={chip(t)}
-                actions={<ChannelMenu chip={editing} state={state} />}
+                actions={
+                  <LineActs
+                    more={<ChannelMenu chip={editing} state={state} />}
+                    face={t.chip}
+                  />
+                }
               />
             ) : null;
           })}
