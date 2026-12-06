@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BZmGHuqt.js","./pako.esm-KbdoS3Oq.js","./lerc-D7KSU8h9.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Bh6XiptF.js","./pako.esm-KbdoS3Oq.js","./lerc-rJMYoQVn.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "aeb59d9eb297c5a3488b5f279e5d9b2e9585adde"
+    "VITE_APP_GIT_SHA": "48e20d46182d561d57a717340c07dcf158adf478"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82854,26 +82854,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-D6HVK8MB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-a-0ltke2.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-CaTZd20E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CeZqEZ0E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DKsb6DMt.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-CDyqiFwD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-BZmGHuqt.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-q3yebO6D.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-D7KSU8h9.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Bh6XiptF.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DU9-NI1F.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-rJMYoQVn.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CzJMZ-2K.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd--Map83Z8.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-QwHnLjKt.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-4wZCTl7k.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101513,12 +101513,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
   }));
-  const host = "_host_3w5k5_11";
-  const text$a = "_text_3w5k5_17";
-  const box = "_box_3w5k5_27";
-  const peek$1 = "_peek_3w5k5_3";
-  const pencil = "_pencil_3w5k5_57";
-  const rename = "_rename_3w5k5_4";
+  const host = "_host_1dikn_11";
+  const text$a = "_text_1dikn_17";
+  const box = "_box_1dikn_27";
+  const peek$1 = "_peek_1dikn_3";
+  const pencil = "_pencil_1dikn_57";
+  const rename = "_rename_1dikn_4";
   const styles$s = {
     host,
     text: text$a,
@@ -101532,8 +101532,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function RenameBox(props) {
     const byKey = reactExports.useRef(false);
+    const inputRef = reactExports.useRef(null);
+    reactExports.useLayoutEffect(() => {
+      var _a2;
+      (_a2 = inputRef.current) == null ? void 0 : _a2.focus();
+    }, []);
     return jsxRuntimeExports.jsx("input", {
-      autoFocus: true,
+      ref: inputRef,
       className: cx(styles$s.box, styles$s.rename, props.className),
       style: props.style,
       defaultValue: props.name,
@@ -101567,19 +101572,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const hostRef = reactExports.useRef(null);
     const textRef = reactExports.useRef(null);
-    const placePeek = () => {
+    reactExports.useLayoutEffect(() => {
       const host2 = hostRef.current;
       const text22 = textRef.current;
-      if (!host2 || !text22 || renaming) return;
-      const range2 = document.createRange();
-      range2.selectNodeContents(text22);
-      const glyphs = range2.getBoundingClientRect();
-      if (glyphs.width === 0) host2.style.removeProperty("--peek-x");
-      else {
-        const x2 = glyphs.left - host2.getBoundingClientRect().left;
-        host2.style.setProperty("--peek-x", `${x2}px`);
-      }
-    };
+      const place = () => {
+        if (!host2 || !text22 || renaming) return;
+        const box2 = text22.getBoundingClientRect();
+        if (box2.width === 0) return;
+        const range2 = document.createRange();
+        range2.selectNodeContents(text22);
+        const glyphs = range2.getBoundingClientRect();
+        const start = glyphs.width > 0 && glyphs.left >= box2.left - 0.5 ? glyphs.left : box2.left;
+        host2.style.setProperty("--peek-x", `${start - host2.getBoundingClientRect().left}px`);
+      };
+      place();
+      if (!text22) return;
+      const observer = new ResizeObserver(place);
+      observer.observe(text22);
+      return () => observer.disconnect();
+    }, [
+      renaming
+    ]);
     const scrollList = (e2) => {
       var _a2;
       if (!e2.target.closest(`.${styles$s.box}`)) return;
@@ -101598,14 +101611,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       style: {
         anchorName
       },
-      onPointerEnter: placePeek,
-      onFocus: placePeek,
       onWheel: scrollList,
-      onKeyDown: (e2) => {
-        if (e2.key !== "F2" || !onRenamed || renaming) return;
-        e2.preventDefault();
-        setRenaming(true);
-      },
       children: [
         props.children ? props.children(text2, id2, () => setRenaming(true)) : text2,
         renaming && onRenamed ? jsxRuntimeExports.jsx(RenameBox, {
@@ -101634,7 +101640,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             onRenamed ? jsxRuntimeExports.jsx("button", {
               type: "button",
               className: cx(minervaTheme.focusRing, styles$s.pencil),
-              title: "Rename (F2)",
+              title: "Rename",
               "aria-label": `Rename ${props.name}`,
               onClick: () => setRenaming(true),
               children: jsxRuntimeExports.jsx(SvgPencil, {
@@ -101646,20 +101652,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const chip = "_chip_2vtnc_4";
-  const draggable = "_draggable_2vtnc_9";
-  const cell = "_cell_2vtnc_14";
-  const on = "_on_2vtnc_29";
-  const faded = "_faded_2vtnc_35";
-  const outlined = "_outlined_2vtnc_41";
-  const unassigned = "_unassigned_2vtnc_46";
-  const neutral = "_neutral_2vtnc_51";
-  const peek = "_peek_2vtnc_59";
-  const hint = "_hint_2vtnc_64";
-  const button$1 = "_button_2vtnc_68";
-  const marked = "_marked_2vtnc_104";
-  const markText = "_markText_2vtnc_116";
-  const mark$2 = "_mark_2vtnc_104";
+  const chip = "_chip_18gs1_4";
+  const draggable = "_draggable_18gs1_9";
+  const cell = "_cell_18gs1_14";
+  const on = "_on_18gs1_29";
+  const faded = "_faded_18gs1_35";
+  const outlined = "_outlined_18gs1_41";
+  const unassigned = "_unassigned_18gs1_46";
+  const neutral = "_neutral_18gs1_51";
+  const peek = "_peek_18gs1_59";
+  const hint = "_hint_18gs1_64";
+  const button$1 = "_button_18gs1_71";
+  const marked = "_marked_18gs1_106";
+  const markText = "_markText_18gs1_116";
+  const mark$2 = "_mark_18gs1_106";
   const styles$r = {
     chip,
     draggable,
@@ -102164,51 +102170,51 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
   }));
-  const head$1 = "_head_16v63_2";
-  const sectionLabel$1 = "_sectionLabel_16v63_10";
-  const fold = "_fold_16v63_23";
-  const name$3 = "_name_16v63_28";
-  const count$2 = "_count_16v63_33";
-  const groups = "_groups_16v63_38";
-  const list$4 = "_list_16v63_50";
-  const group$2 = "_group_16v63_38";
-  const active = "_active_16v63_76";
-  const addingBar = "_addingBar_16v63_86";
-  const addingText = "_addingText_16v63_107";
-  const addingFrame = "_addingFrame_16v63_117";
-  const addingDim = "_addingDim_16v63_123";
-  const nameBox = "_nameBox_16v63_129";
-  const line = "_line_16v63_159";
-  const acts = "_acts_16v63_165";
-  const groupActs = "_groupActs_16v63_175";
-  const chLines = "_chLines_16v63_189";
-  const chLine = "_chLine_16v63_189";
-  const lineLabel = "_lineLabel_16v63_220";
-  const lineHandle = "_lineHandle_16v63_224";
-  const lineActs = "_lineActs_16v63_231";
-  const moreSlot = "_moreSlot_16v63_236";
-  const imageLines = "_imageLines_16v63_243";
-  const chImage = "_chImage_16v63_247";
-  const imageBody = "_imageBody_16v63_262";
-  const unused = "_unused_16v63_262";
-  const sepRule = "_sepRule_16v63_275";
-  const addChip = "_addChip_16v63_284";
-  const imagesHead = "_imagesHead_16v63_297";
-  const imageEyeCell = "_imageEyeCell_16v63_309";
-  const tiles = "_tiles_16v63_326";
-  const noMatch = "_noMatch_16v63_334";
-  const imageSearch = "_imageSearch_16v63_342";
-  const imageBodyInline = "_imageBodyInline_16v63_353";
-  const optDialog = "_optDialog_16v63_361";
-  const optPanel = "_optPanel_16v63_366";
-  const optRows = "_optRows_16v63_370";
-  const optRow = "_optRow_16v63_370";
-  const optIcon = "_optIcon_16v63_388";
-  const optFoot = "_optFoot_16v63_406";
-  const optGo = "_optGo_16v63_409";
-  const draggedChip = "_draggedChip_16v63_415";
-  const leaving = "_leaving_16v63_429";
-  const dropGap$1 = "_dropGap_16v63_445";
+  const head$1 = "_head_fwpzd_2";
+  const sectionLabel$1 = "_sectionLabel_fwpzd_10";
+  const fold = "_fold_fwpzd_23";
+  const name$3 = "_name_fwpzd_28";
+  const count$2 = "_count_fwpzd_33";
+  const groups = "_groups_fwpzd_38";
+  const list$4 = "_list_fwpzd_50";
+  const group$2 = "_group_fwpzd_38";
+  const active = "_active_fwpzd_76";
+  const addingBar = "_addingBar_fwpzd_86";
+  const addingText = "_addingText_fwpzd_107";
+  const addingFrame = "_addingFrame_fwpzd_117";
+  const addingDim = "_addingDim_fwpzd_123";
+  const nameBox = "_nameBox_fwpzd_129";
+  const line = "_line_fwpzd_159";
+  const acts = "_acts_fwpzd_165";
+  const groupActs = "_groupActs_fwpzd_175";
+  const chLines = "_chLines_fwpzd_189";
+  const chLine = "_chLine_fwpzd_189";
+  const lineLabel = "_lineLabel_fwpzd_220";
+  const lineHandle = "_lineHandle_fwpzd_224";
+  const lineActs = "_lineActs_fwpzd_241";
+  const moreSlot = "_moreSlot_fwpzd_246";
+  const imageLines = "_imageLines_fwpzd_253";
+  const chImage = "_chImage_fwpzd_257";
+  const imageBody = "_imageBody_fwpzd_272";
+  const unused = "_unused_fwpzd_272";
+  const sepRule = "_sepRule_fwpzd_285";
+  const addChip = "_addChip_fwpzd_294";
+  const imagesHead = "_imagesHead_fwpzd_307";
+  const imageEyeCell = "_imageEyeCell_fwpzd_319";
+  const tiles = "_tiles_fwpzd_336";
+  const noMatch = "_noMatch_fwpzd_344";
+  const imageSearch = "_imageSearch_fwpzd_352";
+  const imageBodyInline = "_imageBodyInline_fwpzd_363";
+  const optDialog = "_optDialog_fwpzd_371";
+  const optPanel = "_optPanel_fwpzd_376";
+  const optRows = "_optRows_fwpzd_380";
+  const optRow = "_optRow_fwpzd_380";
+  const optIcon = "_optIcon_fwpzd_398";
+  const optFoot = "_optFoot_fwpzd_416";
+  const optGo = "_optGo_fwpzd_419";
+  const draggedChip = "_draggedChip_fwpzd_425";
+  const leaving = "_leaving_fwpzd_439";
+  const dropGap$1 = "_dropGap_fwpzd_455";
   const styles$p = {
     head: head$1,
     sectionLabel: sectionLabel$1,
@@ -177841,8 +177847,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-04T19:21:49.581Z";
-    const sha = "aeb59d9eb297c5a3488b5f279e5d9b2e9585adde";
+    const iso = "2026-12-06T17:16:55.193Z";
+    const sha = "48e20d46182d561d57a717340c07dcf158adf478";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";

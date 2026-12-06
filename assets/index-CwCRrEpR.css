@@ -1755,13 +1755,13 @@ body {
  * --peek-ink (its border, background and text). A box kept narrower than
  * the name (a right or max-width) cuts it with "…".
  */
-._host_3w5k5_11 {
+._host_1dikn_11 {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-._text_3w5k5_17 {
+._text_1dikn_17 {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -1771,7 +1771,7 @@ body {
 
 /* Fixed on its host (anchor positioning): its box is the side panel's, so
    the panel's edge and its scrolls don't cut it off. */
-._box_3w5k5_27 {
+._box_1dikn_27 {
   position: fixed;
   top: anchor(top);
   left: calc(anchor(left) + var(--peek-left, -7px));
@@ -1788,10 +1788,10 @@ body {
   white-space: nowrap;
 }
 
-/* The name starts where it starts on its line (--peek-x, from the host's
-   left edge, measured on hover or focus), so hovering moves no letters; the
+/* The name starts where its first visible letter sits (--peek-x, from the
+   host's left edge, measured before paint), so hovering moves no letters; the
    box grows rightward only as far as the whole name and pencil need. */
-._peek_3w5k5_3 {
+._peek_1dikn_3 {
   display: none;
   align-items: center;
   gap: 2px;
@@ -1801,19 +1801,19 @@ body {
   );
 }
 
-._peek_3w5k5_3:has(._pencil_3w5k5_57) {
+._peek_1dikn_3:has(._pencil_1dikn_57) {
   padding-right: 2px;
 }
 
 /* Keyboard focus only: a click (or "+N" moving focus on) leaves it closed. */
-._host_3w5k5_11:is(:hover, :has(:focus-visible)) > ._peek_3w5k5_3 {
+._host_1dikn_11:is(:hover, :has(:focus-visible)) > ._peek_1dikn_3 {
   display: flex;
 }
 
 /* Room where the peek's pencil was (its 14px and the 2px gap), so a click on
    the pencil opens it at the peek's size, still under the pointer. */
 /* Its own cursor, not a clickable or draggable row's. */
-._rename_3w5k5_4 {
+._rename_1dikn_4 {
   padding-right: calc(var(--peek-pad, 6px) + var(--peek-pencil, 14px) + 2px);
   field-sizing: content;
   font: inherit;
@@ -1824,11 +1824,11 @@ body {
 /* The name clicks the control it's cut off in. */
 /* Its label fills the box up to the pencil, so a click anywhere on the box
    (which covers the line) reaches the name's control. */
-._peek_3w5k5_3 label {
+._peek_1dikn_3 label {
   min-width: 0;
 }
 
-._peek_3w5k5_3 label[for] {
+._peek_1dikn_3 label[for] {
   display: flex;
   flex: 1;
   align-items: center;
@@ -1836,8 +1836,17 @@ body {
   cursor: pointer;
 }
 
+/* The box's padding and edge are the label's too (the room before a chip's
+   centered name), so no part of it is dead; the pencil sits above. */
+._peek_1dikn_3 label[for]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}
+
 /* The rename pencil: takes its host's ink. */
-._pencil_3w5k5_57 {
+._pencil_1dikn_57 {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1851,28 +1860,28 @@ body {
   opacity: 0.75;
 }
 
-._pencil_3w5k5_57:hover {
+._pencil_1dikn_57:hover {
   opacity: 1;
 }
 
-._pencil_3w5k5_57 svg {
+._pencil_1dikn_57 svg {
   width: calc(var(--peek-pencil, 14px) * 0.78);
   height: calc(var(--peek-pencil, 14px) * 0.78);
 }
 /* The author Images tab's channel chips and tiles. */
 
 /* A chip (ChannelChip's wrapper): its name and rename boxes take its size. */
-._chip_2vtnc_4 {
+._chip_18gs1_4 {
   font-size: 13px;
 }
 
 /* Chips drag onto groups (drops in ImagesTab). */
-._draggable_2vtnc_9 {
+._draggable_18gs1_9 {
   cursor: grab;
 }
 
 /* One size for every channel chip: group lines, channel lines, image tiles. */
-._cell_2vtnc_14 {
+._cell_18gs1_14 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   flex: none;
@@ -1887,29 +1896,29 @@ body {
 
 /* Tones (one always set): on the chip (or its cell), so its name's peek
    takes its edge, fill and ink too. */
-._on_2vtnc_29 {
+._on_18gs1_29 {
   --chip-edge: var(--ch);
   --chip-fill: var(--ch);
   --chip-ink: var(--ch-ink, #000);
 }
 
-._faded_2vtnc_35 {
+._faded_18gs1_35 {
   --chip-edge: color-mix(in srgb, var(--ch) 45%, transparent);
   --chip-fill: color-mix(in srgb, var(--ch) 28%, transparent);
   --chip-ink: var(--minerva-ink);
 }
 
-._outlined_2vtnc_41 {
+._outlined_18gs1_41 {
   --chip-edge: var(--ch);
   --chip-ink: var(--minerva-ink);
 }
 
-._unassigned_2vtnc_46 {
+._unassigned_18gs1_46 {
   --chip-edge: #fff;
   --chip-ink: var(--minerva-ink);
 }
 
-._neutral_2vtnc_51 {
+._neutral_18gs1_51 {
   --chip-edge: var(--minerva-edge);
   --chip-ink: var(--minerva-quiet);
 }
@@ -1917,16 +1926,19 @@ body {
 /* Hovered (unless a click does nothing): the edge goes 2px in the label's
    color, which reads on any chip, white ones too. The name's peek, drawn over
    the chip while hovered, takes the same edge. */
-._chip_2vtnc_4:not(:has([aria-disabled="true"])):hover :is(._cell_2vtnc_14, ._peek_2vtnc_59) {
+._chip_18gs1_4:not(:has([aria-disabled="true"])):hover :is(._cell_18gs1_14, ._peek_18gs1_59) {
   border-color: var(--chip-ink);
   box-shadow: inset 0 0 0 1px var(--chip-ink);
 }
 
-._hint_2vtnc_64 {
+._hint_18gs1_64 {
   min-width: 0;
 }
 
-._button_2vtnc_68 {
+/* Shrink-wraps the name: its left edge is the first letter, centered when it
+   fits, cut at the end when it doesn't. A full-width line centered with
+   text-align would start the hover name at the box, left of a short name. */
+._button_18gs1_71 {
   appearance: none;
   margin: 0;
   border: none;
@@ -1934,7 +1946,8 @@ body {
   color: inherit;
   cursor: pointer;
   font: inherit;
-  display: block;
+  display: flex;
+  justify-content: center;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -1943,14 +1956,12 @@ body {
   font-size: 13px;
   line-height: 19px;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  text-align: center;
 }
 
 /* Its whole name on hover (TruncatedName), and its rename box: the chip
    itself, only wider. */
-._peek_2vtnc_59 {
+._peek_18gs1_59 {
   --peek-left: 0px;
   --peek-pad: 6px;
   --peek-edge: var(--chip-edge);
@@ -1962,30 +1973,28 @@ body {
 
 /* In a group's add list: the name and its check (already in it) or plus,
    centered together. */
-._marked_2vtnc_104 ._button_2vtnc_68 {
-  display: flex;
+._marked_18gs1_106 ._button_18gs1_71 {
   align-items: center;
-  justify-content: center;
   gap: 2px;
   padding: 0 3px;
 }
 
-._marked_2vtnc_104 ._button_2vtnc_68[aria-disabled="true"] {
+._marked_18gs1_106 ._button_18gs1_71[aria-disabled="true"] {
   cursor: default;
 }
 
-._markText_2vtnc_116 {
+._markText_18gs1_116 {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-._mark_2vtnc_104 {
+._mark_18gs1_106 {
   flex: none;
   display: flex;
 }
 
-._mark_2vtnc_104 svg {
+._mark_18gs1_106 svg {
   width: 10px;
   height: 10px;
 }
@@ -2044,7 +2053,7 @@ body {
   height: 10px;
 }
 /* Section headers: chevron and label fold the section; actions at the end. */
-._head_16v63_2 {
+._head_fwpzd_2 {
   display: flex;
   flex: none;
   align-items: center;
@@ -2052,7 +2061,7 @@ body {
   height: 24px;
 }
 
-._sectionLabel_16v63_10 {
+._sectionLabel_fwpzd_10 {
   flex: 0 1 auto;
   min-width: 0;
   margin: 0 auto 0 0;
@@ -2065,22 +2074,22 @@ body {
   white-space: nowrap;
 }
 
-._fold_16v63_23 {
+._fold_fwpzd_23 {
   gap: 6px;
 }
 
 /* A section's chevron, and a group's (in its name). */
-:is(._fold_16v63_23, ._name_16v63_28) svg {
+:is(._fold_fwpzd_23, ._name_fwpzd_28) svg {
   width: 10px;
   height: 10px;
 }
 
-._count_16v63_33 {
+._count_fwpzd_33 {
   font-weight: 400;
 }
 
 /* Channel groups: the dock's growing half; the list scrolls inside it. */
-._groups_16v63_38 {
+._groups_fwpzd_38 {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
@@ -2092,7 +2101,7 @@ body {
  * One grid for every group line, so the names share a column as wide as the
  * longest (up to a cap) and every chip line starts at the same x.
  */
-._list_16v63_50 {
+._list_fwpzd_50 {
   display: grid;
   flex: 0 1 auto;
   /* Names start at 42px (a 36px indent + 6px gap), as image lines
@@ -2109,7 +2118,7 @@ body {
   list-style: none;
 }
 
-._group_16v63_38 {
+._group_fwpzd_38 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -2118,17 +2127,17 @@ body {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._group_16v63_38:not(._active_16v63_76):hover {
+._group_fwpzd_38:not(._active_fwpzd_76):hover {
   background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
 }
 
-._active_16v63_76 {
+._active_fwpzd_76 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
 /* Under the Images header while a group's "+" is on: the tiles add to it. */
-._addingBar_16v63_86 {
+._addingBar_fwpzd_86 {
   position: sticky;
   /* The header's height: its 24px line and 8px top padding. */
   top: 32px;
@@ -2149,7 +2158,7 @@ body {
     inset -2px 0 0 var(--minerva-blue);
 }
 
-._addingText_16v63_107 {
+._addingText_fwpzd_107 {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -2159,26 +2168,26 @@ body {
 
 /* While adding, a frame ties the group being added to and the images; the
    other groups dim. */
-._addingFrame_16v63_117 {
+._addingFrame_fwpzd_117 {
   outline: 2px solid var(--minerva-blue);
   outline-offset: -2px;
   padding-bottom: 8px;
 }
 
-._addingDim_16v63_123 {
+._addingDim_fwpzd_123 {
   opacity: 0.35;
 }
 
 /* A group's name (TruncatedName: "…" at rest, whole with its pencil on
    hover), after the line's first column, which indents it. */
-._nameBox_16v63_129 {
+._nameBox_fwpzd_129 {
   grid-column: 2;
   height: 22px;
   font-size: 13px;
 }
 
 /* Its button, which expands or collapses the group. */
-._name_16v63_28 {
+._name_fwpzd_28 {
   position: relative;
   display: block;
   flex: 0 1 auto;
@@ -2189,25 +2198,25 @@ body {
 
 /* Its chevron: out in the indent, under the section title's text (as a
    channel line's "⋮⋮" grip). */
-._name_16v63_28 svg {
+._name_fwpzd_28 svg {
   position: absolute;
   top: 6px;
   right: calc(100% + 7px);
 }
 
 /* On the name's box, so its peek is as bold as the name. */
-._active_16v63_76 ._nameBox_16v63_129 {
+._active_fwpzd_76 ._nameBox_fwpzd_129 {
   font-weight: 600;
 }
 
 /* A closed group's chips: 4px after the name, 2px apart. */
-._group_16v63_38 ._line_16v63_159 {
+._group_fwpzd_38 ._line_fwpzd_159 {
   column-gap: 2px;
   margin-left: 4px;
 }
 
 /* No gap before the eye: its button's own padding spaces it. */
-._acts_16v63_165 {
+._acts_fwpzd_165 {
   display: flex;
   /* Its own column, even when an open group leaves the chip line empty. */
   grid-column: 4;
@@ -2217,7 +2226,7 @@ body {
 }
 
 /* The open group's "⋯": in its chip line's place, before the trash. */
-._groupActs_16v63_175 {
+._groupActs_fwpzd_175 {
   display: flex;
   grid-column: 3;
   justify-self: end;
@@ -2231,8 +2240,8 @@ body {
  * or keyboard anywhere on the group line, but not on its channel lines,
  * which have their own.
  */
-._group_16v63_38:hover:not(:has(._chLines_16v63_189:hover)) :is(._acts_16v63_165, ._groupActs_16v63_175),
-._group_16v63_38:has(> :not(._chLines_16v63_189) :focus-visible) :is(._acts_16v63_165, ._groupActs_16v63_175) {
+._group_fwpzd_38:hover:not(:has(._chLines_fwpzd_189:hover)) :is(._acts_fwpzd_165, ._groupActs_fwpzd_175),
+._group_fwpzd_38:has(> :not(._chLines_fwpzd_189) :focus-visible) :is(._acts_fwpzd_165, ._groupActs_fwpzd_175) {
   --control-ink: var(--minerva-ink);
 }
 
@@ -2240,7 +2249,7 @@ body {
  * An opened group: a line per channel under the name, from the names' column
  * to the end, its chip as the label beside its histogram and color.
  */
-._chLines_16v63_189 {
+._chLines_fwpzd_189 {
   display: grid;
   grid-column: 2 / -1;
   grid-template-columns: max-content minmax(0, 1fr) auto;
@@ -2253,7 +2262,7 @@ body {
 
 /* Each line spans the grid above and passes its columns on to its
    ChannelEditor (subgrid). */
-._chLine_16v63_189 {
+._chLine_fwpzd_189 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -2262,34 +2271,44 @@ body {
 
 /* A line's chip, its "⋮⋮" grip out in the indent (under the group's
    chevron), so the chips still line up with the group's name. */
-._lineLabel_16v63_220 {
+._lineLabel_fwpzd_220 {
   position: relative;
 }
 
-._lineHandle_16v63_224 {
+._lineHandle_fwpzd_224 {
   position: absolute;
   top: 0;
   right: calc(100% + 6px);
 }
 
+/* The grip takes the gap up to its chip too. */
+._lineHandle_fwpzd_224::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 6px;
+}
+
 /* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
-._lineActs_16v63_231 {
+._lineActs_fwpzd_241 {
   display: flex;
   align-items: center;
 }
 
-._moreSlot_16v63_236 {
+._moreSlot_fwpzd_246 {
   display: flex;
   justify-content: center;
   width: 24px;
 }
 
 /* An image's channels drawn in their own style, under its tiles. */
-._imageLines_16v63_243 {
+._imageLines_fwpzd_253 {
   padding: 0 0 4px;
 }
 
-._chImage_16v63_247 {
+._chImage_fwpzd_257 {
   grid-column: 1 / -1;
   overflow: hidden;
   color: var(--minerva-quiet);
@@ -2299,25 +2318,25 @@ body {
   white-space: nowrap;
 }
 
-._chImage_16v63_247:not(:first-child) {
+._chImage_fwpzd_257:not(:first-child) {
   margin-top: 4px;
 }
 
 /* In no group (its cell and its name's hover box, in its TruncatedName). */
-._imageBody_16v63_262 > ._unused_16v63_262 > span > :is(div, span) {
+._imageBody_fwpzd_272 > ._unused_fwpzd_272 > span > :is(div, span) {
   border-style: dashed;
 }
 
 /* Hovered, its edge goes solid, as every chip's hover edge (ChannelChip):
    dashes under that edge's inner line read as noise. */
-._imageBody_16v63_262 > ._unused_16v63_262:not(:has([aria-disabled="true"])):hover
+._imageBody_fwpzd_272 > ._unused_fwpzd_272:not(:has([aria-disabled="true"])):hover
   > span
   > :is(div, span) {
   border-style: solid;
 }
 
 /* Between a closed group line's images. */
-._sepRule_16v63_275 {
+._sepRule_fwpzd_285 {
   align-self: center;
   width: 1px;
   height: 14px;
@@ -2326,7 +2345,7 @@ body {
 }
 
 /* The dashed "+" chip ending an open group's lines (on minervaTheme.bare). */
-._addChip_16v63_284 {
+._addChip_fwpzd_294 {
   grid-column: 1;
   box-sizing: border-box;
   width: 60px;
@@ -2334,12 +2353,12 @@ body {
   font-size: 13px;
 }
 
-._addChip_16v63_284:hover {
+._addChip_fwpzd_294:hover {
   border-color: var(--minerva-ink);
 }
 
 /* Images: the body's half; its header stays put while the images scroll. */
-._imagesHead_16v63_297 {
+._imagesHead_fwpzd_307 {
   position: sticky;
   top: 0;
   /* Above rows scrolled under it. */
@@ -2351,7 +2370,7 @@ body {
 
 /* An image line's eye: last, right after its trash (over the grid's gap),
    as on a group line. */
-._imageEyeCell_16v63_309 {
+._imageEyeCell_fwpzd_319 {
   display: flex;
   grid-row: 1;
   grid-column: 5;
@@ -2361,14 +2380,14 @@ body {
 }
 
 /* An image line's chips: under the name, to the line's end. */
-._imageBody_16v63_262 {
+._imageBody_fwpzd_272 {
   grid-row: 2;
   grid-column: 2 / -1;
   min-height: 22px;
 }
 
 /* An image's channels: even tiles on their own line under the name. */
-._imageBody_16v63_262._tiles_16v63_326 {
+._imageBody_fwpzd_272._tiles_fwpzd_336 {
   display: grid;
   /* As many chip-wide columns as fit (ChannelChip's one width). */
   grid-template-columns: repeat(auto-fill, 60px);
@@ -2376,7 +2395,7 @@ body {
   font-size: 11px;
 }
 
-._noMatch_16v63_334 {
+._noMatch_fwpzd_344 {
   grid-column: 1 / -1;
   color: var(--minerva-quiet);
   font-size: 12px;
@@ -2384,7 +2403,7 @@ body {
 }
 
 /* An image's channel search (on minervaTheme.input), beside its name. */
-._imageSearch_16v63_342 {
+._imageSearch_fwpzd_352 {
   grid-row: 1;
   grid-column: 3;
   width: 100%;
@@ -2395,7 +2414,7 @@ body {
 }
 
 /* A one-channel image's chip: on its name line, in the search's cell. */
-._imageBody_16v63_262._imageBodyInline_16v63_353 {
+._imageBody_fwpzd_272._imageBodyInline_fwpzd_363 {
   grid-row: 1;
   grid-column: 3;
 }
@@ -2403,16 +2422,16 @@ body {
 /* Optimize colors: a chip, palette and lock per channel. Its dialog
    (MoreMenu's panel className) is only as wide as the rows, without the
    menu's own minimum. */
-._optDialog_16v63_361[role="dialog"] {
+._optDialog_fwpzd_371[role="dialog"] {
   min-width: 0;
   width: max-content;
 }
 
-._optPanel_16v63_366 {
+._optPanel_fwpzd_376 {
   padding: 6px;
 }
 
-._optRows_16v63_370 {
+._optRows_fwpzd_380 {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -2423,41 +2442,41 @@ body {
   overflow-y: auto;
   list-style: none;
 }
-._optRow_16v63_370 {
+._optRow_fwpzd_380 {
   display: flex;
   align-items: center;
   gap: 4px;
   font-size: 13px;
 }
 /* On minervaTheme.bare: a compact icon, quiet until its row is hovered. */
-._optRow_16v63_370 ._optIcon_16v63_388 {
+._optRow_fwpzd_380 ._optIcon_fwpzd_398 {
   width: 20px;
   height: 20px;
   margin: 0;
 }
-._optIcon_16v63_388 svg {
+._optIcon_fwpzd_398 svg {
   display: block;
   width: 13px;
   height: 13px;
 }
-._optRow_16v63_370:hover ._optIcon_16v63_388:not(:disabled),
-._optIcon_16v63_388[aria-expanded="true"],
-._optIcon_16v63_388[aria-pressed="true"] {
+._optRow_fwpzd_380:hover ._optIcon_fwpzd_398:not(:disabled),
+._optIcon_fwpzd_398[aria-expanded="true"],
+._optIcon_fwpzd_398[aria-pressed="true"] {
   color: var(--minerva-ink);
 }
-._optIcon_16v63_388:disabled {
+._optIcon_fwpzd_398:disabled {
   cursor: default;
 }
-._optFoot_16v63_406 {
+._optFoot_fwpzd_416 {
   margin-top: 6px;
 }
-._optGo_16v63_409 {
+._optGo_fwpzd_419 {
   width: 100%;
   justify-content: center;
 }
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
-._draggedChip_16v63_415 {
+._draggedChip_fwpzd_425 {
   /* Only the chip's width, though a line's drag box is the whole line. */
   width: max-content;
   /* The panel's ground under it, so an outlined chip reads over the image. */
@@ -2471,23 +2490,23 @@ body {
  * A line dragged out of its group, where a drop would remove it: the chip
  * under the cursor fades, and a blank row holds the line's place.
  */
-._draggedChip_16v63_415._leaving_16v63_429 {
+._draggedChip_fwpzd_425._leaving_fwpzd_439 {
   opacity: 0.45;
 }
 
-._chLine_16v63_189._leaving_16v63_429 {
+._chLine_fwpzd_189._leaving_fwpzd_439 {
   opacity: 1;
   outline: 1px dashed var(--minerva-danger);
   outline-offset: -1px;
   background: var(--minerva-danger-wash);
 }
 
-._chLine_16v63_189._leaving_16v63_429 > * {
+._chLine_fwpzd_189._leaving_fwpzd_439 > * {
   visibility: hidden;
 }
 
 /* In the open group, where a chip that adds would land. */
-._dropGap_16v63_445 {
+._dropGap_fwpzd_455 {
   grid-column: 1 / -1;
   height: 22px;
   box-sizing: border-box;
