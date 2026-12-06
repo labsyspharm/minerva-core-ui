@@ -41,8 +41,8 @@
   white-space: nowrap;
 }
 
-/* The name starts where it starts on its line (--peek-x, from the host's
-   left edge, measured on hover or focus), so hovering moves no letters; the
+/* The name starts where its first visible letter sits (--peek-x, from the
+   host's left edge, measured before paint), so hovering moves no letters; the
    box grows rightward only as far as the whole name and pencil need. */
 .peek {
   display: none;
@@ -89,8 +89,17 @@
   cursor: pointer;
 }
 
+/* The box's padding and edge are the label's too (the room before a chip's
+   centered name), so no part of it is dead; the pencil sits above. */
+.peek label[for]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}
+
 /* The rename pencil: takes its host's ink. */
 .pencil {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;

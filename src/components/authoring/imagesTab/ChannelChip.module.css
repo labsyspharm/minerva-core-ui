@@ -65,6 +65,9 @@
   min-width: 0;
 }
 
+/* Shrink-wraps the name: its left edge is the first letter, centered when it
+   fits, cut at the end when it doesn't. A full-width line centered with
+   text-align would start the hover name at the box, left of a short name. */
 .button {
   appearance: none;
   margin: 0;
@@ -73,7 +76,8 @@
   color: inherit;
   cursor: pointer;
   font: inherit;
-  display: block;
+  display: flex;
+  justify-content: center;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -82,9 +86,7 @@
   font-size: 13px;
   line-height: 19px;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  text-align: center;
 }
 
 /* Its whole name on hover (TruncatedName), and its rename box: the chip
@@ -102,9 +104,7 @@
 /* In a group's add list: the name and its check (already in it) or plus,
    centered together. */
 .marked .button {
-  display: flex;
   align-items: center;
-  justify-content: center;
   gap: 2px;
   padding: 0 3px;
 }

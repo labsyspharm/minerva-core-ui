@@ -227,6 +227,16 @@
   right: calc(100% + 6px);
 }
 
+/* The grip takes the gap up to its chip too. */
+.lineHandle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 6px;
+}
+
 /* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
 .lineActs {
   display: flex;
