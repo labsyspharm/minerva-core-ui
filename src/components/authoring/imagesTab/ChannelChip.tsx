@@ -81,7 +81,7 @@ export type ChannelChipProps = ComponentProps<typeof ChannelChip>;
  * With `drag`, it drags (see `dropChip` in ImagesTab). Hover or focus shows
  * its whole name over the line (TruncatedName; not with a `mark`, which it
  * would cover), the chip itself only wider;
- * with `onRenamed`, its pencil or F2 renames it in that box.
+ * with `onRenamed`, its pencil renames it in that box.
  */
 export function ChannelChip(props: {
   drag?: ChipDragHandle;

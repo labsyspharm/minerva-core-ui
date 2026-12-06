@@ -93,7 +93,7 @@ const dropGap = <div className={styles.dropGap} aria-hidden />;
  * wraps it to show them all. The selected group is the open one: a line per
  * channel, its chip beside its histogram and color. Its name (with the
  * chevron) expands it, which selects it, or collapses it, which deselects
- * it. Its name's pencil, or F2, renames it. The dashed "+" chip after its
+ * it. Its name's pencil renames it. The dashed "+" chip after its
  * last channel turns the image tiles into its add list (`adding`, owned by
  * the tab), ended by the bar's Done; the chip hides meanwhile. Every group
  * line ends in a trash (deletes the group) and an eye (shows or hides all of

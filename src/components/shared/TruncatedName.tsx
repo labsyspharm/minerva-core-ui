@@ -2,6 +2,7 @@ import {
   type CSSProperties,
   type ReactNode,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type WheelEvent,
@@ -31,10 +32,13 @@ function RenameBox(props: {
   onDone: (name: string, byKey: boolean) => void;
 }) {
   const byKey = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => {
+    inputRef.current?.focus();
+  }, []);
   return (
     <input
-      // biome-ignore lint/a11y/noAutofocus: opened by a pencil, F2 or a new group.
-      autoFocus
+      ref={inputRef}
       className={cx(styles.box, styles.rename, props.className)}
       style={props.style}
       defaultValue={props.name}
@@ -61,7 +65,7 @@ function RenameBox(props: {
  * line, anchored so no panel edge or scroll clips it (see the CSS); a click
  * there clicks the control `children` puts the name in (given `id`, and
  * `rename` to open its rename box; by default a plain span). With
- * `onRenamed`, a pencil after it, or F2, opens a
+ * `onRenamed`, the pencil after it opens a
  * rename box in its place: Enter or a click away hands `onRenamed` the
  * trimmed name if it changed (empty too), Escape keeps it. `renaming` and
  * `onRenaming` hold that state outside (a new group opens in rename).
@@ -89,22 +93,38 @@ export function TruncatedName(props: {
   };
   const hostRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  // Before the peek shows: where the name's first letter sits on its line,
-  // so the peek draws the whole name from that same spot (centered in a
-  // chip, or before the "…") with the pencil after it.
-  const placePeek = () => {
+  // Where the name's first visible letter sits, so the peek draws the whole
+  // name from that same spot. The peek opens on :hover, which can be true
+  // with no pointerenter, and a missing offset draws the name from the box edge.
+  useLayoutEffect(() => {
     const host = hostRef.current;
     const text = textRef.current;
-    if (!host || !text || renaming) return;
-    const range = document.createRange();
-    range.selectNodeContents(text);
-    const glyphs = range.getBoundingClientRect();
-    if (glyphs.width === 0) host.style.removeProperty("--peek-x");
-    else {
-      const x = glyphs.left - host.getBoundingClientRect().left;
-      host.style.setProperty("--peek-x", `${x}px`);
-    }
-  };
+    const place = () => {
+      if (!host || !text || renaming) return;
+      const box = text.getBoundingClientRect();
+      // Not laid out (a hidden tab). Leave whatever offset is already stored.
+      if (box.width === 0) return;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const glyphs = range.getBoundingClientRect();
+      // A centered line wider than its box reports ink clipped off the left.
+      // That is not the letter on screen.
+      const start =
+        glyphs.width > 0 && glyphs.left >= box.left - 0.5
+          ? glyphs.left
+          : box.left;
+      host.style.setProperty(
+        "--peek-x",
+        `${start - host.getBoundingClientRect().left}px`,
+      );
+    };
+    place();
+    if (!text) return;
+    // The line can resize without a render this effect would otherwise see.
+    const observer = new ResizeObserver(place);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, [renaming]);
   // The peek and rename box are fixed, so their containing block is the
   // sidebar (its transform), not the list they sit in, and the wheel over
   // them would scroll nothing: they hand it to that list.
@@ -120,19 +140,11 @@ export function TruncatedName(props: {
     </span>
   );
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: F2 from its control or pencil.
     <span
       ref={hostRef}
       className={cx(styles.host, props.className)}
       style={{ anchorName } as CSSProperties}
-      onPointerEnter={placePeek}
-      onFocus={placePeek}
       onWheel={scrollList}
-      onKeyDown={(e) => {
-        if (e.key !== "F2" || !onRenamed || renaming) return;
-        e.preventDefault();
-        setRenaming(true);
-      }}
     >
       {props.children
         ? props.children(text, id, () => setRenaming(true))
@@ -162,7 +174,7 @@ export function TruncatedName(props: {
             <button
               type="button"
               className={cx(minervaTheme.focusRing, styles.pencil)}
-              title="Rename (F2)"
+              title="Rename"
               aria-label={`Rename ${props.name}`}
               onClick={() => setRenaming(true)}
             >
