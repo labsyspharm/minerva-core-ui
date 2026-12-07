@@ -38,6 +38,7 @@
     "react"
   ],
   "dependencies": {
+    "@cornerstonejs/codec-libjxl": "1.2.0",
     "@deck.gl/core": "9.3.3",
     "@deck.gl/extensions": "9.3.3",
     "@deck.gl/geo-layers": "9.3.3",

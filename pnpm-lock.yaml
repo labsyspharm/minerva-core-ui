@@ -35,6 +35,9 @@ importers:
 
   .:
     dependencies:
+      '@cornerstonejs/codec-libjxl':
+        specifier: 1.2.0
+        version: 1.2.0
       '@deck.gl/core':
         specifier: 9.3.3
         version: 9.3.3
@@ -438,6 +441,10 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@cornerstonejs/codec-libjxl@1.2.0':
+    resolution: {integrity: sha512-k28+pfzJ6YTtF8D1hc7tRJ+fALoa0U9KbmKNCSPHIfg1M9aVbLzJkGYdVEqed7AMmllYnHFG4g+Zin+1cJSvMQ==}
+    engines: {node: '>=24'}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -4229,6 +4236,8 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.3.14':
     optional: true
+
+  '@cornerstonejs/codec-libjxl@1.2.0': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
