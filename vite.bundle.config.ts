@@ -6,7 +6,6 @@ import svgr from "vite-plugin-svgr";
 import topLevelAwait from "vite-plugin-top-level-await";
 import wasm from "vite-plugin-wasm";
 import { gitSha } from "./vite.gitSha.js";
-import { jsDelivrVersions } from "./vite.jsDelivr.js";
 
 /**
  * PR previews set `VITE_STORY_BUNDLE_URL`. List emitted player files so an export
@@ -77,7 +76,6 @@ export default defineConfig({
       process.env.VITE_APP_BUILD_TIME ?? new Date().toISOString(),
     ),
     __BUILD_GIT_SHA__: JSON.stringify(gitSha()),
-    __JSDELIVR_VERSIONS__: JSON.stringify(jsDelivrVersions()),
   },
   plugins: [
     writeBundleManifest(),

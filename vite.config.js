@@ -6,7 +6,6 @@ import svgr from "vite-plugin-svgr";
 import topLevelAwait from "vite-plugin-top-level-await";
 import wasm from "vite-plugin-wasm";
 import { gitSha } from "./vite.gitSha.js";
-import { jsDelivrVersions } from "./vite.jsDelivr.js";
 
 /** ISO UTC time baked into each bundle; override in CI with `VITE_APP_BUILD_TIME` (ISO-8601). */
 const BUILD_TIME_ISO =
@@ -22,7 +21,6 @@ export default defineConfig(({ command }) => {
     define: {
       __BUILD_TIME_ISO__: JSON.stringify(BUILD_TIME_ISO),
       __BUILD_GIT_SHA__: JSON.stringify(gitSha()),
-      __JSDELIVR_VERSIONS__: JSON.stringify(jsDelivrVersions()),
     },
     assetsInclude: ["**/*.wasm"],
     worker: {

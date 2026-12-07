@@ -87,7 +87,6 @@ let duckWorker: Worker | null = null;
 
 async function ensureConn(): Promise<duckdb.AsyncDuckDBConnection> {
   if (conn) return conn;
-  // Wasm and worker come from jsDelivr.
   const dist = (file: string) =>
     jsDelivr("@duckdb/duckdb-wasm", `dist/${file}`);
   const bundle = await duckdb.selectBundle({

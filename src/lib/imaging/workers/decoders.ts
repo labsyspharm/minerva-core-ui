@@ -58,7 +58,7 @@ class LZWDecoder extends BaseDecoder {
   }
 }
 
-// MozJPEG builds its result with `new ImageData`. Not every worker global has it.
+// MozJPEG and jSquash return `new ImageData`, which some worker globals lack.
 if (typeof globalThis.ImageData === "undefined") {
   (globalThis as { ImageData?: unknown }).ImageData = class {
     constructor(
@@ -181,27 +181,104 @@ class NativeDeflateDecoder extends BaseDecoder {
   }
 }
 
+/** Decoded pixels: `channels` interleaved values per pixel, row by row. */
+interface Raster {
+  data: Uint8Array | Uint8ClampedArray | Uint16Array;
+  width: number;
+  height: number;
+  channels: number;
+  /** Channel for each tile sample, if not in order. */
+  order?: number[];
+}
+
+/** The tile's samples from a raster; short edge tiles are zero-padded. */
+function toTile(raster: Raster, fileDirectory: FileDirectory): ArrayBuffer {
+  const { data, width, height, channels, order = [0, 1, 2, 3] } = raster;
+  const samples = samplesPerTile(fileDirectory);
+  if (samples > Math.min(channels, order.length)) {
+    throw new Error(`${samples}-sample tile from a ${channels}-channel image`);
+  }
+  const outW = fileDirectory.TileWidth ?? width;
+  const outH = fileDirectory.TileLength ?? height;
+  const out = new (data.BYTES_PER_ELEMENT === 2 ? Uint16Array : Uint8Array)(
+    outW * outH * samples,
+  );
+  for (let y = 0; y < Math.min(height, outH); y++) {
+    for (let x = 0; x < Math.min(width, outW); x++) {
+      for (let c = 0; c < samples; c++) {
+        out[(y * outW + x) * samples + c] =
+          data[(y * width + x) * channels + order[c]];
+      }
+    }
+  }
+  return out.buffer;
+}
+
+/** A geotiff decoder from a raster decoder. Image codecs have no predictor, so it overrides `decode`. */
+function fromRaster(
+  decode: (
+    buffer: ArrayBuffer,
+    fileDirectory: FileDirectory,
+  ) => Promise<Raster>,
+): DecoderClass {
+  return class extends BaseDecoder {
+    async decode(fileDirectory: FileDirectory, buffer: ArrayBuffer) {
+      return toTile(await decode(buffer, fileDirectory), fileDirectory);
+    }
+  };
+}
+
+function once<T>(load: () => Promise<T>): () => Promise<T> {
+  let loaded: Promise<T> | undefined;
+  return () => {
+    loaded ??= load();
+    return loaded;
+  };
+}
+
 interface CornerstoneDecoder {
   getEncodedBuffer(size: number): Uint8Array;
   decode(): void;
   getDecodedBuffer(): Uint8Array;
+  getFrameInfo(): {
+    width: number;
+    height: number;
+    bitsPerSample: number;
+    componentCount: number;
+  };
 }
 
-/** A Cornerstone WASM decoder, loaded once per thread on first use. */
 function cornerstone(url: string, decoderName: string): DecoderClass {
-  let decoder: Promise<CornerstoneDecoder> | undefined;
-  return class extends BaseDecoder {
-    async decodeBlock(buffer: ArrayBuffer): Promise<ArrayBuffer> {
-      decoder ??= import(/* @vite-ignore */ url).then(
-        async ({ default: create }) => new (await create())[decoderName](),
-      );
-      const d = await decoder;
-      d.getEncodedBuffer(buffer.byteLength).set(new Uint8Array(buffer));
-      d.decode();
-      // A view into WASM memory: copy it before the next tile reuses it.
-      return d.getDecodedBuffer().slice().buffer;
-    }
-  };
+  const decoder = once<CornerstoneDecoder>(() =>
+    import(/* @vite-ignore */ url).then(
+      async ({ default: create }) => new (await create())[decoderName](),
+    ),
+  );
+  return fromRaster(async (buffer) => {
+    const d = await decoder();
+    d.getEncodedBuffer(buffer.byteLength).set(new Uint8Array(buffer));
+    d.decode();
+    const { width, height, bitsPerSample, componentCount } = d.getFrameInfo();
+    // A view into WASM memory: copy it before the next tile reuses it.
+    const bytes = d.getDecodedBuffer().slice();
+    const data = bitsPerSample > 8 ? new Uint16Array(bytes.buffer) : bytes;
+    return { data, width, height, channels: componentCount };
+  });
+}
+
+function jsquash(url: string): DecoderClass {
+  const decode = once(() =>
+    import(/* @vite-ignore */ url).then((module) => module.default),
+  );
+  return fromRaster(async (buffer, fileDirectory) => {
+    const bitDepth = bitsPerSample(fileDirectory) > 8 ? 16 : 8;
+    const image = await (await decode())(buffer, { bitDepth });
+    const { width, height } = image;
+    // 16-bit images live in WASM memory until freed.
+    const data = image.data.slice();
+    image.free?.();
+    return { data, width, height, channels: 4 };
+  });
 }
 
 /**
@@ -211,8 +288,8 @@ function cornerstone(url: string, decoderName: string): DecoderClass {
 const IMAGE_CODECS: [codes: number[], type: string, fallback?: DecoderClass][] =
   [
     [[7], "image/jpeg"], // MozJPEG once `registerJpegDecoder` runs
-    [[34933], "image/png"],
-    [[50001], "image/webp"],
+    [[34933], "image/png", jsquash(jsDelivr("@jsquash/png", "decode.js"))],
+    [[50001], "image/webp", jsquash(jsDelivr("@jsquash/webp", "decode.js"))],
     [
       [50002, 52546], // tifffile and GDAL; DNG
       "image/jxl",
@@ -225,20 +302,17 @@ const IMAGE_CODECS: [codes: number[], type: string, fallback?: DecoderClass][] =
 
 const fallbacks = new Map<string, Promise<DecoderClass | undefined>>();
 
-const RGB_OFFSETS: Record<string, number[]> = {
+const RGB_ORDER: Record<string, number[]> = {
   RGBA: [0, 1, 2],
   RGBX: [0, 1, 2],
   BGRA: [2, 1, 0],
   BGRX: [2, 1, 0],
 };
 
-/** A tile through WebCodecs; short edge tiles are zero-padded. */
 async function decodeInBrowser(
   buffer: ArrayBuffer,
   type: string,
-  fileDirectory: FileDirectory,
-  samples: number,
-): Promise<ArrayBuffer> {
+): Promise<Raster> {
   const decoder = new ImageDecoder({
     data: buffer,
     type,
@@ -247,23 +321,12 @@ async function decodeInBrowser(
   const { image } = await decoder.decode().finally(() => decoder.close());
   try {
     // YUV frames (colour JPEG, lossy WebP) don't convert to RGB as the codecs do.
-    const offsets = RGB_OFFSETS[image.format];
-    if (!offsets) throw new Error(`Unexpected frame format ${image.format}`);
-    const pixels = new Uint8Array(image.allocationSize());
-    await image.copyTo(pixels);
+    const order = RGB_ORDER[image.format];
+    if (!order) throw new Error(`Unexpected frame format ${image.format}`);
+    const data = new Uint8Array(image.allocationSize());
+    await image.copyTo(data);
     const { width, height } = image.visibleRect;
-    const outW = fileDirectory.TileWidth ?? width;
-    const outH = fileDirectory.TileLength ?? height;
-    const out = new Uint8Array(outW * outH * samples);
-    for (let y = 0; y < Math.min(height, outH); y++) {
-      for (let x = 0; x < Math.min(width, outW); x++) {
-        for (let c = 0; c < samples; c++) {
-          out[(y * outW + x) * samples + c] =
-            pixels[(y * width + x) * 4 + offsets[c]];
-        }
-      }
-    }
-    return out.buffer;
+    return { data, width, height, channels: 4, order };
   } finally {
     image.close();
   }
@@ -278,15 +341,7 @@ function browserFirst(type: string): DecoderClass {
     typeof ImageDecoder !== "undefined" &&
     ImageDecoder.isTypeSupported(type).catch(() => false);
   return class extends BaseDecoder {
-    fileDirectory: FileDirectory;
-
-    constructor(fileDirectory: FileDirectory) {
-      super();
-      this.fileDirectory = fileDirectory;
-    }
-
-    async decodeBlock(buffer: ArrayBuffer): Promise<ArrayBuffer> {
-      const fd = this.fileDirectory;
+    async decode(fd: FileDirectory, buffer: ArrayBuffer): Promise<ArrayBuffer> {
       const samples = samplesPerTile(fd);
       const grayOrRgb =
         samples === 1 || (samples === 3 && fd.PhotometricInterpretation === 2);
@@ -297,14 +352,13 @@ function browserFirst(type: string): DecoderClass {
         (await supported)
       ) {
         try {
-          return await decodeInBrowser(buffer, type, fd, samples);
+          return toTile(await decodeInBrowser(buffer, type), fd);
         } catch {
           // Fall back.
         }
       }
       const Fallback = await fallbacks.get(type);
       if (!Fallback) throw new Error(`No decoder for this ${type} tile`);
-      // geotiff's WebP decoder has no `decodeBlock`; image codecs use no predictor.
       return new Fallback(fd).decode(fd, buffer);
     }
   };
