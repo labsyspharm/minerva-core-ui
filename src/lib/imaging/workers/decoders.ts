@@ -71,11 +71,15 @@ if (typeof globalThis.ImageData === "undefined") {
 
 type DecoderClass = new (fileDirectory: FileDirectory) => BaseDecoder;
 
-/**
- * geotiff's own JPEG decoder, for tiles MozJPEG cannot return as RGBA (CMYK).
- * Set by `registerJpegDecoder`.
- */
-let geotiffJpegDecoder!: Promise<DecoderClass>;
+/** geotiff's decoder for `code`. Read it before `addDecoder` replaces it. */
+function geotiffDecoder(code: number): Promise<DecoderClass> {
+  return getDecoder({ Compression: code }).then(
+    (decoder) => decoder.constructor as DecoderClass,
+  );
+}
+
+/** geotiff's own JPEG decoder, for tiles MozJPEG cannot return as RGBA (CMYK). */
+const geotiffJpegDecoder = geotiffDecoder(7);
 
 /**
  * TIFF JPEG tiles through MozJPEG (WASM) instead of geotiff's JS decoder.
@@ -277,30 +281,35 @@ function jsquash(url: string): DecoderClass {
     // 16-bit images live in WASM memory until freed.
     const data = image.data.slice();
     image.free?.();
-    return { data, width, height, channels: 4 };
+    // Always RGBA, so gray + alpha is channels 0 and 3.
+    const order = samplesPerTile(fileDirectory) === 2 ? [0, 3] : undefined;
+    return { data, width, height, channels: 4, order };
   });
 }
 
+type FallbackDecoder = DecoderClass | Promise<DecoderClass>;
+
 /**
  * TIFF compressions whose tiles are whole image files: their browser type, and
- * the decoder for tiles the browser won't take (geotiff's if none is given).
+ * the decoder for tiles the browser won't take.
  */
-const IMAGE_CODECS: [codes: number[], type: string, fallback?: DecoderClass][] =
+const IMAGE_CODECS: [
+  codes: number[],
+  type: string,
+  fallback: FallbackDecoder,
+][] = [
+  [[7], "image/jpeg", geotiffJpegDecoder], // MozJPEG once `registerJpegDecoder` runs
+  [[34933], "image/png", jsquash(jsDelivr("@jsquash/png", "decode.js"))],
+  [[50001], "image/webp", jsquash(jsDelivr("@jsquash/webp", "decode.js"))],
   [
-    [[7], "image/jpeg"], // MozJPEG once `registerJpegDecoder` runs
-    [[34933], "image/png", jsquash(jsDelivr("@jsquash/png", "decode.js"))],
-    [[50001], "image/webp", jsquash(jsDelivr("@jsquash/webp", "decode.js"))],
-    [
-      [50002, 52546], // tifffile and GDAL; DNG
-      "image/jxl",
-      cornerstone(
-        jsDelivr("@cornerstonejs/codec-libjxl", "dist/jpegxlwasm_decode.js"),
-        "JpegXLDecoder",
-      ),
-    ],
-  ];
-
-const fallbacks = new Map<string, Promise<DecoderClass | undefined>>();
+    [50002, 52546], // tifffile and GDAL; DNG
+    "image/jxl",
+    cornerstone(
+      jsDelivr("@cornerstonejs/codec-libjxl", "dist/jpegxlwasm_decode.js"),
+      "JpegXLDecoder",
+    ),
+  ],
+];
 
 const RGB_ORDER: Record<string, number[]> = {
   RGBA: [0, 1, 2],
@@ -333,13 +342,12 @@ async function decodeInBrowser(
 }
 
 /**
- * The browser's decoder for `type` where it has one, else the type's fallback.
+ * The browser's decoder for `type` where it has one, else `fallback`.
  * Browsers return 8-bit RGB, so they only get self-contained 8-bit gray or RGB.
  */
-function browserFirst(type: string): DecoderClass {
-  const supported =
-    typeof ImageDecoder !== "undefined" &&
-    ImageDecoder.isTypeSupported(type).catch(() => false);
+function browserFirst(type: string, fallback: FallbackDecoder): DecoderClass {
+  // Sample counts the browser failed on: later tiles go straight to `fallback`.
+  const failed = new Set<number>();
   return class extends BaseDecoder {
     async decode(fd: FileDirectory, buffer: ArrayBuffer): Promise<ArrayBuffer> {
       const samples = samplesPerTile(fd);
@@ -349,36 +357,29 @@ function browserFirst(type: string): DecoderClass {
         bitsPerSample(fd) === 8 &&
         grayOrRgb &&
         !fd.JPEGTables &&
-        (await supported)
+        !failed.has(samples)
       ) {
-        try {
-          return toTile(await decodeInBrowser(buffer, type), fd);
-        } catch {
-          // Fall back.
-        }
+        const raster = await decodeInBrowser(buffer, type).catch(() => null);
+        if (raster) return toTile(raster, fd);
+        failed.add(samples);
       }
-      const Fallback = await fallbacks.get(type);
-      if (!Fallback) throw new Error(`No decoder for this ${type} tile`);
-      return new Fallback(fd).decode(fd, buffer);
+      const Decoder = await fallback;
+      return new Decoder(fd).decode(fd, buffer);
     }
   };
 }
 
-// On import, so on the main thread and in the decode worker.
-for (const [codes, type, fallback] of IMAGE_CODECS) {
-  fallbacks.set(
-    type,
-    fallback
-      ? Promise.resolve(fallback)
-      : // Read geotiff's registration (made on import) before replacing it.
-        getDecoder({ Compression: codes[0] }).then(
-          (decoder) => decoder.constructor as DecoderClass,
-          () => undefined,
-        ),
-  );
-  const Decoder = browserFirst(type);
+function registerImageCodec(
+  codes: number[],
+  type: string,
+  fallback: FallbackDecoder,
+) {
+  const Decoder = browserFirst(type, fallback);
   addDecoder(codes, () => Promise.resolve(Decoder));
 }
+
+// On import, so on the main thread and in the decode worker.
+for (const codec of IMAGE_CODECS) registerImageCodec(...codec);
 
 /** Viv's loader registers an LZW decoder that ignores SamplesPerPixel. Install ours after that import. */
 function registerLzwDecoder(): void {
@@ -387,8 +388,7 @@ function registerLzwDecoder(): void {
 
 /** MozJPEG instead of geotiff's JS decoder behind the browser. */
 function registerJpegDecoder(): void {
-  geotiffJpegDecoder ??= fallbacks.get("image/jpeg");
-  fallbacks.set("image/jpeg", Promise.resolve(MozJpegDecoder));
+  registerImageCodec([7], "image/jpeg", MozJpegDecoder);
 }
 
 /** Replace geotiff's deflate (compression 8 and 32946) decoder. */
