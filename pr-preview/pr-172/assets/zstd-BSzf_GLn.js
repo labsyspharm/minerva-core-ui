@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from './decoder.worker-BjuDdi24.js';
+import { B as BaseDecoder } from './decoder.worker-CXgueear.js';
 
 /**
  * Some C structs for reference:

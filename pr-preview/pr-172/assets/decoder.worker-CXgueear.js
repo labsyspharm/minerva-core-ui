@@ -24,26 +24,26 @@ let __tla = (async ()=>{
     addDecoder([
         undefined,
         1
-    ], ()=>import('./raw-BW9t7Au-.js').then((m)=>m.default), false);
-    addDecoder(5, ()=>import('./lzw-B-XKeh62.js').then((m)=>m.default));
+    ], ()=>import('./raw-B_BpORTx.js').then((m)=>m.default), false);
+    addDecoder(5, ()=>import('./lzw-Dl0eamvu.js').then((m)=>m.default));
     addDecoder(6, ()=>{
         throw new Error('old style JPEG compression is not supported.');
     });
-    addDecoder(7, ()=>import('./jpeg-D3YiYF6y.js').then((m)=>m.default));
+    addDecoder(7, ()=>import('./jpeg-CUT8-y5x.js').then((m)=>m.default));
     addDecoder([
         8,
         32946
-    ], ()=>import('./deflate-g-TEv_7a.js').then((m)=>m.default));
-    addDecoder(32773, ()=>import('./packbits-DzG9NfeB.js').then((m)=>m.default));
-    addDecoder(34887, ()=>import('./lerc-fPnUcfj9.js').then(async (m)=>{
+    ], ()=>import('./deflate-BsY-35f8.js').then((m)=>m.default));
+    addDecoder(32773, ()=>import('./packbits-BBbLXJ9e.js').then((m)=>m.default));
+    addDecoder(34887, ()=>import('./lerc-B8lfSWC2.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50000, ()=>import('./zstd-BwXZgUrQ.js').then(async (m)=>{
+    addDecoder(50000, ()=>import('./zstd-BSzf_GLn.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50001, ()=>import('./webimage-BEIr2gFM.js').then((m)=>m.default), false);
+    addDecoder(50001, ()=>import('./webimage-B3Vxy463.js').then((m)=>m.default), false);
     function decodeRowAcc(row, stride) {
         let length = row.length - stride;
         let offset = 0;
@@ -1841,7 +1841,12 @@ let __tla = (async ()=>{
             }
         };
     }
-    let geotiffJpegDecoder;
+    function geotiffDecoder(code) {
+        return getDecoder({
+            Compression: code
+        }).then((decoder)=>decoder.constructor);
+    }
+    const geotiffJpegDecoder = geotiffDecoder(7);
     class MozJpegDecoder extends BaseDecoder {
         fileDirectory;
         tablesPrefix;
@@ -1983,11 +1988,16 @@ let __tla = (async ()=>{
             const { width, height } = image;
             const data = image.data.slice();
             image.free?.();
+            const order = samplesPerTile(fileDirectory) === 2 ? [
+                0,
+                3
+            ] : void 0;
             return {
                 data,
                 width,
                 height,
-                channels: 4
+                channels: 4,
+                order
             };
         });
     }
@@ -1996,7 +2006,8 @@ let __tla = (async ()=>{
             [
                 7
             ],
-            "image/jpeg"
+            "image/jpeg",
+            geotiffJpegDecoder
         ],
         [
             [
@@ -2021,7 +2032,6 @@ let __tla = (async ()=>{
             cornerstone(jsDelivr("@cornerstonejs/codec-libjxl", "dist/jpegxlwasm_decode.js"), "JpegXLDecoder")
         ]
     ];
-    const fallbacks = new Map();
     const RGB_ORDER = {
         RGBA: [
             0,
@@ -2068,36 +2078,34 @@ let __tla = (async ()=>{
             image.close();
         }
     }
-    function browserFirst(type) {
-        const supported = typeof ImageDecoder !== "undefined" && ImageDecoder.isTypeSupported(type).catch(()=>false);
+    function browserFirst(type, fallback) {
+        const failed = new Set();
         return class extends BaseDecoder {
             async decode(fd, buffer) {
                 const samples = samplesPerTile(fd);
                 const grayOrRgb = samples === 1 || samples === 3 && fd.PhotometricInterpretation === 2;
-                if (bitsPerSample(fd) === 8 && grayOrRgb && !fd.JPEGTables && await supported) {
-                    try {
-                        return toTile(await decodeInBrowser(buffer, type), fd);
-                    } catch  {}
+                if (bitsPerSample(fd) === 8 && grayOrRgb && !fd.JPEGTables && !failed.has(samples)) {
+                    const raster = await decodeInBrowser(buffer, type).catch(()=>null);
+                    if (raster) return toTile(raster, fd);
+                    failed.add(samples);
                 }
-                const Fallback = await fallbacks.get(type);
-                if (!Fallback) throw new Error(`No decoder for this ${type} tile`);
-                return new Fallback(fd).decode(fd, buffer);
+                const Decoder = await fallback;
+                return new Decoder(fd).decode(fd, buffer);
             }
         };
     }
-    for (const [codes, type, fallback] of IMAGE_CODECS){
-        fallbacks.set(type, fallback ? Promise.resolve(fallback) : (getDecoder({
-            Compression: codes[0]
-        }).then((decoder)=>decoder.constructor, ()=>void 0)));
-        const Decoder = browserFirst(type);
+    function registerImageCodec(codes, type, fallback) {
+        const Decoder = browserFirst(type, fallback);
         addDecoder(codes, ()=>Promise.resolve(Decoder));
     }
+    for (const codec of IMAGE_CODECS)registerImageCodec(...codec);
     function registerLzwDecoder() {
         addDecoder(5, ()=>Promise.resolve(LZWDecoder));
     }
     function registerJpegDecoder() {
-        geotiffJpegDecoder ??= fallbacks.get("image/jpeg");
-        fallbacks.set("image/jpeg", Promise.resolve(MozJpegDecoder));
+        registerImageCodec([
+            7
+        ], "image/jpeg", MozJpegDecoder);
     }
     function registerDeflateDecoder() {
         if (typeof DecompressionStream === "undefined") return;

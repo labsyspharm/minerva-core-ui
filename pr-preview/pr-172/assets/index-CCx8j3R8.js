@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-C6uuIdxU.js","./pako.esm-KbdoS3Oq.js","./lerc-B1QaNtFA.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DKJEueBH.js","./pako.esm-KbdoS3Oq.js","./lerc-DeddOJj_.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "015a2dbfc0f9daf9999f4bce2cc549db33c98766",
+    "VITE_APP_GIT_SHA": "8cefb6ce7063c3c6324f4499fc2185b9b3184481",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82855,26 +82855,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-C7EgwfkN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-D1ZGN7nB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-B1zT2B-g.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-Dc0IfzX9.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Wdh43oBg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-B57s1Mzy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-C6uuIdxU.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BVnBfHJ3.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-B1QaNtFA.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DKJEueBH.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-CqOtDhoX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DeddOJj_.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-ConVYEdz.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BUDYDrn3.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-CifrD9yH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BV2BOGzE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90352,6 +90352,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
+  function geotiffDecoder(code2) {
+    return getDecoder({
+      Compression: code2
+    }).then((decoder) => decoder.constructor);
+  }
+  const geotiffJpegDecoder = geotiffDecoder(7);
   function toTile(raster, fileDirectory) {
     const { data: data2, width, height, channels: channels2, order: order2 = [
       0,
@@ -90423,11 +90429,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const { width, height } = image2;
       const data2 = image2.data.slice();
       (_a2 = image2.free) == null ? void 0 : _a2.call(image2);
+      const order2 = samplesPerTile(fileDirectory) === 2 ? [
+        0,
+        3
+      ] : void 0;
       return {
         data: data2,
         width,
         height,
-        channels: 4
+        channels: 4,
+        order: order2
       };
     });
   }
@@ -90436,7 +90447,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       [
         7
       ],
-      "image/jpeg"
+      "image/jpeg",
+      geotiffJpegDecoder
     ],
     [
       [
@@ -90461,7 +90473,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       cornerstone(jsDelivr("@cornerstonejs/codec-libjxl", "dist/jpegxlwasm_decode.js"), "JpegXLDecoder")
     ]
   ];
-  const fallbacks = /* @__PURE__ */ new Map();
   const RGB_ORDER = {
     RGBA: [
       0,
@@ -90508,31 +90519,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       image2.close();
     }
   }
-  function browserFirst(type) {
-    const supported = typeof ImageDecoder !== "undefined" && ImageDecoder.isTypeSupported(type).catch(() => false);
+  function browserFirst(type, fallback) {
+    const failed = /* @__PURE__ */ new Set();
     return class extends BaseDecoder {
       async decode(fd2, buffer2) {
         const samples = samplesPerTile(fd2);
         const grayOrRgb = samples === 1 || samples === 3 && fd2.PhotometricInterpretation === 2;
-        if (bitsPerSample(fd2) === 8 && grayOrRgb && !fd2.JPEGTables && await supported) {
-          try {
-            return toTile(await decodeInBrowser(buffer2, type), fd2);
-          } catch {
-          }
+        if (bitsPerSample(fd2) === 8 && grayOrRgb && !fd2.JPEGTables && !failed.has(samples)) {
+          const raster = await decodeInBrowser(buffer2, type).catch(() => null);
+          if (raster) return toTile(raster, fd2);
+          failed.add(samples);
         }
-        const Fallback = await fallbacks.get(type);
-        if (!Fallback) throw new Error(`No decoder for this ${type} tile`);
-        return new Fallback(fd2).decode(fd2, buffer2);
+        const Decoder = await fallback;
+        return new Decoder(fd2).decode(fd2, buffer2);
       }
     };
   }
-  for (const [codes, type, fallback] of IMAGE_CODECS) {
-    fallbacks.set(type, fallback ? Promise.resolve(fallback) : getDecoder({
-      Compression: codes[0]
-    }).then((decoder) => decoder.constructor, () => void 0));
-    const Decoder = browserFirst(type);
+  function registerImageCodec(codes, type, fallback) {
+    const Decoder = browserFirst(type, fallback);
     addDecoder(codes, () => Promise.resolve(Decoder));
   }
+  for (const codec of IMAGE_CODECS) registerImageCodec(...codec);
   function registerLzwDecoder() {
     addDecoder(5, () => Promise.resolve(LZWDecoder));
   }
@@ -91172,7 +91179,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-BjuDdi24.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-CXgueear.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -178108,8 +178115,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-08T17:46:36.912Z";
-    const sha = "015a2dbfc0f9daf9999f4bce2cc549db33c98766";
+    const iso = "2026-12-08T20:12:58.013Z";
+    const sha = "8cefb6ce7063c3c6324f4499fc2185b9b3184481";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
