@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Bh6XiptF.js","./pako.esm-KbdoS3Oq.js","./lerc-rJMYoQVn.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DhdnQvMl.js","./pako.esm-KbdoS3Oq.js","./lerc-p-6OoxPy.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -13321,9 +13321,9 @@ let __tla = (async () => {
       clear
     ];
   }
-  function useLatestValue(value, dependencies) {
-    if (dependencies === void 0) {
-      dependencies = [
+  function useLatestValue(value, dependencies2) {
+    if (dependencies2 === void 0) {
+      dependencies2 = [
         value
       ];
     }
@@ -13332,17 +13332,17 @@ let __tla = (async () => {
       if (valueRef.current !== value) {
         valueRef.current = value;
       }
-    }, dependencies);
+    }, dependencies2);
     return valueRef;
   }
-  function useLazyMemo(callback, dependencies) {
+  function useLazyMemo(callback, dependencies2) {
     const valueRef = reactExports.useRef();
     return reactExports.useMemo(() => {
       const newValue = callback(valueRef.current);
       valueRef.current = newValue;
       return newValue;
     }, [
-      ...dependencies
+      ...dependencies2
     ]);
   }
   function useNodeRef(onChange) {
@@ -15007,7 +15007,7 @@ let __tla = (async () => {
   })(MeasuringFrequency || (MeasuringFrequency = {}));
   const defaultValue = /* @__PURE__ */ new Map();
   function useDroppableMeasuring(containers, _ref) {
-    let { dragging: dragging2, dependencies, config: config2 } = _ref;
+    let { dragging: dragging2, dependencies: dependencies2, config: config2 } = _ref;
     const [queue2, setQueue] = reactExports.useState(null);
     const { frequency, measure, strategy } = config2;
     const containersRef = reactExports.useRef(containers);
@@ -15094,7 +15094,7 @@ let __tla = (async () => {
       frequency,
       disabled2,
       measureDroppableContainers,
-      ...dependencies
+      ...dependencies2
     ]);
     return {
       droppableRects,
@@ -15311,14 +15311,14 @@ let __tla = (async () => {
       scrollCoordinates
     ]);
   }
-  function useScrollOffsetsDelta(scrollOffsets, dependencies) {
-    if (dependencies === void 0) {
-      dependencies = [];
+  function useScrollOffsetsDelta(scrollOffsets, dependencies2) {
+    if (dependencies2 === void 0) {
+      dependencies2 = [];
     }
     const initialScrollOffsets = reactExports.useRef(null);
     reactExports.useEffect(() => {
       initialScrollOffsets.current = null;
-    }, dependencies);
+    }, dependencies2);
     reactExports.useEffect(() => {
       const hasScrollOffsets = scrollOffsets !== defaultCoordinates;
       if (hasScrollOffsets && !initialScrollOffsets.current) {
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "48e20d46182d561d57a717340c07dcf158adf478"
+    "VITE_APP_GIT_SHA": "88ceeec1e20a1240d225e946c20fb638a61624f9"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -29435,9 +29435,9 @@ let __tla = (async () => {
       moduleMap,
       moduleDepth
     });
-    const dependencies = Object.keys(moduleDepth).sort((a2, b2) => moduleDepth[b2] - moduleDepth[a2]).map((name2) => moduleMap[name2]);
-    initializeShaderModules(dependencies);
-    return dependencies;
+    const dependencies2 = Object.keys(moduleDepth).sort((a2, b2) => moduleDepth[b2] - moduleDepth[a2]).map((name2) => moduleMap[name2]);
+    initializeShaderModules(dependencies2);
+    return dependencies2;
   }
   function getDependencyGraph(options) {
     const { modules, level, moduleMap, moduleDepth } = options;
@@ -38556,7 +38556,7 @@ float smoothedge(float edge, float x) {
     isEmpty() {
       return !this._active;
     }
-    add(type, handler2, options, once = false, passive = false) {
+    add(type, handler2, options, once2 = false, passive = false) {
       const { handlers: handlers2, handlersByElement } = this;
       const opts = {
         ...DEFAULT_OPTIONS,
@@ -38573,7 +38573,7 @@ float smoothedge(float edge, float x) {
         srcElement: opts.srcElement,
         priority: opts.priority
       };
-      if (once) {
+      if (once2) {
         entry.once = true;
       }
       if (passive) {
@@ -38618,14 +38618,14 @@ float smoothedge(float edge, float x) {
         };
         const entriesToRemove = [];
         for (let i2 = 0; i2 < entries.length; i2++) {
-          const { type, handler: handler2, once } = entries[i2];
+          const { type, handler: handler2, once: once2 } = entries[i2];
           handler2({
             ...event,
             type,
             stopPropagation: stopPropagation2,
             stopImmediatePropagation
           });
-          if (once) {
+          if (once2) {
             entriesToRemove.push(entries[i2]);
           }
           if (immediatePropagationStopped) {
@@ -38768,11 +38768,11 @@ float smoothedge(float edge, float x) {
       (_c2 = this.keyInput) == null ? void 0 : _c2.enableEventType(name2, enabled2);
       (_d = this.contextmenuInput) == null ? void 0 : _d.enableEventType(name2, enabled2);
     }
-    _addEventHandler(event, handler2, opts, once, passive) {
+    _addEventHandler(event, handler2, opts, once2, passive) {
       if (typeof event !== "string") {
         opts = handler2;
         for (const [eventName, eventHandler] of Object.entries(event)) {
-          this._addEventHandler(eventName, eventHandler, opts, once, passive);
+          this._addEventHandler(eventName, eventHandler, opts, once2, passive);
         }
         return;
       }
@@ -38787,7 +38787,7 @@ float smoothedge(float edge, float x) {
           manager.on(event, eventRegistrar.handleEvent);
         }
       }
-      eventRegistrar.add(event, handler2, opts, once, passive);
+      eventRegistrar.add(event, handler2, opts, once2, passive);
       if (!eventRegistrar.isEmpty()) {
         this._toggleRecognizer(eventRegistrar.recognizerName, true);
       }
@@ -82854,26 +82854,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CaTZd20E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CeZqEZ0E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-BeLRSRKw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-Ds7oHbfb.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CDyqiFwD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-TGCU1EvI.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-Bh6XiptF.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DU9-NI1F.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-rJMYoQVn.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DhdnQvMl.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BkyQ64c7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-p-6OoxPy.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd--Map83Z8.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-4m5Xi6Ez.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-4wZCTl7k.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-B27hAhjM.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -82991,28 +82991,28 @@ vec4 colormap(float intensity, float opacity) {
     }
     return s2;
   }
-  function arrayForType(format, bitsPerSample, size) {
+  function arrayForType(format, bitsPerSample2, size) {
     switch (format) {
       case 1:
-        if (bitsPerSample <= 8) {
+        if (bitsPerSample2 <= 8) {
           return new Uint8Array(size);
-        } else if (bitsPerSample <= 16) {
+        } else if (bitsPerSample2 <= 16) {
           return new Uint16Array(size);
-        } else if (bitsPerSample <= 32) {
+        } else if (bitsPerSample2 <= 32) {
           return new Uint32Array(size);
         }
         break;
       case 2:
-        if (bitsPerSample === 8) {
+        if (bitsPerSample2 === 8) {
           return new Int8Array(size);
-        } else if (bitsPerSample === 16) {
+        } else if (bitsPerSample2 === 16) {
           return new Int16Array(size);
-        } else if (bitsPerSample === 32) {
+        } else if (bitsPerSample2 === 32) {
           return new Int32Array(size);
         }
         break;
       case 3:
-        switch (bitsPerSample) {
+        switch (bitsPerSample2) {
           case 16:
           case 32:
             return new Float32Array(size);
@@ -83023,26 +83023,26 @@ vec4 colormap(float intensity, float opacity) {
     }
     throw Error("Unsupported data format/bitsPerSample");
   }
-  function needsNormalization(format, bitsPerSample) {
-    if ((format === 1 || format === 2) && bitsPerSample <= 32 && bitsPerSample % 8 === 0) {
+  function needsNormalization(format, bitsPerSample2) {
+    if ((format === 1 || format === 2) && bitsPerSample2 <= 32 && bitsPerSample2 % 8 === 0) {
       return false;
-    } else if (format === 3 && (bitsPerSample === 16 || bitsPerSample === 32 || bitsPerSample === 64)) {
+    } else if (format === 3 && (bitsPerSample2 === 16 || bitsPerSample2 === 32 || bitsPerSample2 === 64)) {
       return false;
     }
     return true;
   }
-  function normalizeArray(inBuffer, format, planarConfiguration, samplesPerPixel, bitsPerSample, tileWidth, tileHeight) {
+  function normalizeArray(inBuffer, format, planarConfiguration, samplesPerPixel, bitsPerSample2, tileWidth, tileHeight) {
     const view = new DataView(inBuffer);
     const outSize = planarConfiguration === 2 ? tileHeight * tileWidth : tileHeight * tileWidth * samplesPerPixel;
     const samplesToTransfer = planarConfiguration === 2 ? 1 : samplesPerPixel;
-    const outArray = arrayForType(format, bitsPerSample, outSize);
-    const bitMask = parseInt("1".repeat(bitsPerSample), 2);
+    const outArray = arrayForType(format, bitsPerSample2, outSize);
+    const bitMask = parseInt("1".repeat(bitsPerSample2), 2);
     if (format === 1) {
       let pixelBitSkip;
       if (planarConfiguration === 1) {
-        pixelBitSkip = samplesPerPixel * bitsPerSample;
+        pixelBitSkip = samplesPerPixel * bitsPerSample2;
       } else {
-        pixelBitSkip = bitsPerSample;
+        pixelBitSkip = bitsPerSample2;
       }
       let bitsPerLine = tileWidth * pixelBitSkip;
       if ((bitsPerLine & 7) !== 0) {
@@ -83051,21 +83051,21 @@ vec4 colormap(float intensity, float opacity) {
       for (let y2 = 0; y2 < tileHeight; ++y2) {
         const lineBitOffset = y2 * bitsPerLine;
         for (let x2 = 0; x2 < tileWidth; ++x2) {
-          const pixelBitOffset = lineBitOffset + x2 * samplesToTransfer * bitsPerSample;
+          const pixelBitOffset = lineBitOffset + x2 * samplesToTransfer * bitsPerSample2;
           for (let i2 = 0; i2 < samplesToTransfer; ++i2) {
-            const bitOffset = pixelBitOffset + i2 * bitsPerSample;
+            const bitOffset = pixelBitOffset + i2 * bitsPerSample2;
             const outIndex = (y2 * tileWidth + x2) * samplesToTransfer + i2;
             const byteOffset = Math.floor(bitOffset / 8);
             const innerBitOffset = bitOffset % 8;
-            if (innerBitOffset + bitsPerSample <= 8) {
-              outArray[outIndex] = view.getUint8(byteOffset) >> 8 - bitsPerSample - innerBitOffset & bitMask;
-            } else if (innerBitOffset + bitsPerSample <= 16) {
-              outArray[outIndex] = view.getUint16(byteOffset) >> 16 - bitsPerSample - innerBitOffset & bitMask;
-            } else if (innerBitOffset + bitsPerSample <= 24) {
+            if (innerBitOffset + bitsPerSample2 <= 8) {
+              outArray[outIndex] = view.getUint8(byteOffset) >> 8 - bitsPerSample2 - innerBitOffset & bitMask;
+            } else if (innerBitOffset + bitsPerSample2 <= 16) {
+              outArray[outIndex] = view.getUint16(byteOffset) >> 16 - bitsPerSample2 - innerBitOffset & bitMask;
+            } else if (innerBitOffset + bitsPerSample2 <= 24) {
               const raw2 = view.getUint16(byteOffset) << 8 | view.getUint8(byteOffset + 2);
-              outArray[outIndex] = raw2 >> 24 - bitsPerSample - innerBitOffset & bitMask;
+              outArray[outIndex] = raw2 >> 24 - bitsPerSample2 - innerBitOffset & bitMask;
             } else {
-              outArray[outIndex] = view.getUint32(byteOffset) >> 32 - bitsPerSample - innerBitOffset & bitMask;
+              outArray[outIndex] = view.getUint32(byteOffset) >> 32 - bitsPerSample2 - innerBitOffset & bitMask;
             }
           }
         }
@@ -83140,28 +83140,28 @@ vec4 colormap(float intensity, float opacity) {
     }
     getReaderForSample(sampleIndex) {
       const format = this.fileDirectory.SampleFormat ? this.fileDirectory.SampleFormat[sampleIndex] : 1;
-      const bitsPerSample = this.fileDirectory.BitsPerSample[sampleIndex];
+      const bitsPerSample2 = this.fileDirectory.BitsPerSample[sampleIndex];
       switch (format) {
         case 1:
-          if (bitsPerSample <= 8) {
+          if (bitsPerSample2 <= 8) {
             return DataView.prototype.getUint8;
-          } else if (bitsPerSample <= 16) {
+          } else if (bitsPerSample2 <= 16) {
             return DataView.prototype.getUint16;
-          } else if (bitsPerSample <= 32) {
+          } else if (bitsPerSample2 <= 32) {
             return DataView.prototype.getUint32;
           }
           break;
         case 2:
-          if (bitsPerSample <= 8) {
+          if (bitsPerSample2 <= 8) {
             return DataView.prototype.getInt8;
-          } else if (bitsPerSample <= 16) {
+          } else if (bitsPerSample2 <= 16) {
             return DataView.prototype.getInt16;
-          } else if (bitsPerSample <= 32) {
+          } else if (bitsPerSample2 <= 32) {
             return DataView.prototype.getInt32;
           }
           break;
         case 3:
-          switch (bitsPerSample) {
+          switch (bitsPerSample2) {
             case 16:
               return function(offset, littleEndian) {
                 return getFloat16(this, offset, littleEndian);
@@ -83183,8 +83183,8 @@ vec4 colormap(float intensity, float opacity) {
     }
     getArrayForSample(sampleIndex, size) {
       const format = this.getSampleFormat(sampleIndex);
-      const bitsPerSample = this.getBitsPerSample(sampleIndex);
-      return arrayForType(format, bitsPerSample, size);
+      const bitsPerSample2 = this.getBitsPerSample(sampleIndex);
+      return arrayForType(format, bitsPerSample2, size);
     }
     async getTileOrStrip(x2, y2, sample, poolOrDecoder, signal) {
       const numTilesPerRow = Math.ceil(this.getWidth() / this.getTileWidth());
@@ -83229,9 +83229,9 @@ vec4 colormap(float intensity, float opacity) {
         request2 = (async () => {
           let data2 = await poolOrDecoder.decode(this.fileDirectory, slice);
           const sampleFormat = this.getSampleFormat();
-          const bitsPerSample = this.getBitsPerSample();
-          if (needsNormalization(sampleFormat, bitsPerSample)) {
-            data2 = normalizeArray(data2, sampleFormat, this.planarConfiguration, this.getSamplesPerPixel(), bitsPerSample, this.getTileWidth(), this.getBlockHeight(y2));
+          const bitsPerSample2 = this.getBitsPerSample();
+          if (needsNormalization(sampleFormat, bitsPerSample2)) {
+            data2 = normalizeArray(data2, sampleFormat, this.planarConfiguration, this.getSamplesPerPixel(), bitsPerSample2, this.getTileWidth(), this.getBlockHeight(y2));
           }
           return data2;
         })();
@@ -83358,8 +83358,8 @@ vec4 colormap(float intensity, float opacity) {
       let valueArrays;
       if (interleave) {
         const format = this.fileDirectory.SampleFormat ? Math.max.apply(null, this.fileDirectory.SampleFormat) : 1;
-        const bitsPerSample = Math.max.apply(null, this.fileDirectory.BitsPerSample);
-        valueArrays = arrayForType(format, bitsPerSample, numPixels * samples.length);
+        const bitsPerSample2 = Math.max.apply(null, this.fileDirectory.BitsPerSample);
+        valueArrays = arrayForType(format, bitsPerSample2, numPixels * samples.length);
         if (fillValue) {
           valueArrays.fill(fillValue);
         }
@@ -84778,27 +84778,27 @@ vec4 colormap(float intensity, float opacity) {
       }
     }
   }
-  function applyPredictor(block, predictor, width, height, bitsPerSample, planarConfiguration) {
+  function applyPredictor(block, predictor, width, height, bitsPerSample2, planarConfiguration) {
     if (predictor === 1) {
       return block;
     }
-    for (let i2 = 0; i2 < bitsPerSample.length; ++i2) {
-      if (bitsPerSample[i2] % 8 !== 0) {
+    for (let i2 = 0; i2 < bitsPerSample2.length; ++i2) {
+      if (bitsPerSample2[i2] % 8 !== 0) {
         throw new Error("When decoding with predictor, only multiple of 8 bits are supported.");
       }
-      if (bitsPerSample[i2] !== bitsPerSample[0]) {
+      if (bitsPerSample2[i2] !== bitsPerSample2[0]) {
         throw new Error("When decoding with predictor, all samples must have the same size.");
       }
     }
-    const bytesPerSample = bitsPerSample[0] / 8;
-    const stride = planarConfiguration === 2 ? 1 : bitsPerSample.length;
+    const bytesPerSample = bitsPerSample2[0] / 8;
+    const stride = planarConfiguration === 2 ? 1 : bitsPerSample2.length;
     for (let i2 = 0; i2 < height; ++i2) {
       if (i2 * stride * width * bytesPerSample >= block.byteLength) {
         break;
       }
       let row2;
       if (predictor === 2) {
-        switch (bitsPerSample[0]) {
+        switch (bitsPerSample2[0]) {
           case 8:
             row2 = new Uint8Array(block, i2 * stride * width * bytesPerSample, stride * width * bytesPerSample);
             break;
@@ -84809,7 +84809,7 @@ vec4 colormap(float intensity, float opacity) {
             row2 = new Uint32Array(block, i2 * stride * width * bytesPerSample, stride * width * bytesPerSample / 4);
             break;
           default:
-            throw new Error(`Predictor 2 not allowed with ${bitsPerSample[0]} bits per sample.`);
+            throw new Error(`Predictor 2 not allowed with ${bitsPerSample2[0]} bits per sample.`);
         }
         decodeRowAcc(row2, stride);
       } else if (predictor === 3) {
@@ -85879,32 +85879,32 @@ vec4 colormap(float intensity, float opacity) {
     var _a2, _b2, _c2;
     const sampleIndex = 0;
     const format = ((_b2 = (_a2 = image2.fileDirectory) == null ? void 0 : _a2.SampleFormat) == null ? void 0 : _b2[sampleIndex]) ?? 1;
-    const bitsPerSample = ((_c2 = image2.fileDirectory.BitsPerSample) == null ? void 0 : _c2[sampleIndex]) ?? 8;
+    const bitsPerSample2 = ((_c2 = image2.fileDirectory.BitsPerSample) == null ? void 0 : _c2[sampleIndex]) ?? 8;
     switch (format) {
       case 1:
-        if (bitsPerSample <= 8) {
+        if (bitsPerSample2 <= 8) {
           return DTYPE_LOOKUP$1.uint8;
         }
-        if (bitsPerSample <= 16) {
+        if (bitsPerSample2 <= 16) {
           return DTYPE_LOOKUP$1.uint16;
         }
-        if (bitsPerSample <= 32) {
+        if (bitsPerSample2 <= 32) {
           return DTYPE_LOOKUP$1.uint32;
         }
         break;
       case 2:
-        if (bitsPerSample <= 8) {
+        if (bitsPerSample2 <= 8) {
           return DTYPE_LOOKUP$1.int8;
         }
-        if (bitsPerSample <= 16) {
+        if (bitsPerSample2 <= 16) {
           return DTYPE_LOOKUP$1.int16;
         }
-        if (bitsPerSample <= 32) {
+        if (bitsPerSample2 <= 32) {
           return DTYPE_LOOKUP$1.int32;
         }
         break;
       case 3:
-        switch (bitsPerSample) {
+        switch (bitsPerSample2) {
           case 16:
             return DTYPE_LOOKUP$1.float;
           case 32:
@@ -90244,10 +90244,89 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     separate_chroma_quality: false,
     chroma_quality: 75
   };
+  const version = "1.0.0-alpha.12";
+  const dependencies = {
+    "@cornerstonejs/codec-libjxl": "1.2.0",
+    "@deck.gl/core": "9.3.3",
+    "@deck.gl/extensions": "9.3.3",
+    "@deck.gl/geo-layers": "9.3.3",
+    "@deck.gl/layers": "9.3.3",
+    "@deck.gl/mesh-layers": "9.3.3",
+    "@deck.gl/react": "9.3.3",
+    "@deck.gl/widgets": "9.3.3",
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
+    "@dnd-kit/utilities": "3.2.2",
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@hms-dbmi/viv": "0.22.1",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/png": "3.1.1",
+    "@jsquash/webp": "1.5.0",
+    "@loaders.gl/3d-tiles": "4.4.5",
+    "@loaders.gl/core": "4.4.5",
+    "@loaders.gl/gis": "4.4.5",
+    "@loaders.gl/gltf": "4.4.5",
+    "@loaders.gl/images": "4.4.5",
+    "@loaders.gl/loader-utils": "4.4.5",
+    "@loaders.gl/mvt": "4.4.5",
+    "@loaders.gl/schema": "4.4.5",
+    "@loaders.gl/terrain": "4.4.5",
+    "@loaders.gl/textures": "4.4.5",
+    "@loaders.gl/tiles": "4.4.5",
+    "@luma.gl/constants": "9.3.3",
+    "@luma.gl/core": "9.3.3",
+    "@luma.gl/engine": "9.3.3",
+    "@luma.gl/gltf": "9.3.3",
+    "@luma.gl/shadertools": "9.3.3",
+    "@luma.gl/webgl": "9.3.3",
+    "@math.gl/core": "^4.1.0",
+    "@math.gl/web-mercator": "^4.1.0",
+    "@tanstack/react-router": "^1.168.21",
+    "@types/wicg-file-system-access": "^2023.10.5",
+    "@uiw/color-convert": "^2.10.3",
+    "@uiw/react-color": "^2.9.6",
+    "@uiw/react-color-alpha": "^2.10.3",
+    "@uiw/react-color-hue": "^2.10.3",
+    "@uiw/react-color-saturation": "^2.10.3",
+    "@uiw/react-md-editor": "^4.0.11",
+    "browser-fs-access": "^0.38.0",
+    dcmjs: "^0.41.0",
+    dexie: "^4.4.2",
+    geotiff: "2.1.4-beta.0",
+    "gl-matrix": "^3.4.3",
+    "idb-keyval": "^6.2.1",
+    lefthook: "^2.1.1",
+    "lzw-tiff-decoder": "^0.1.1",
+    "onnxruntime-web": "1.24.1",
+    "polygon-clipping": "^0.15.7",
+    psudo: "0.18.1",
+    react: "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-is": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "stable-hash": "^0.0.6",
+    tiffwriter: "^0.1.7",
+    "ua-parser-js": "^1.0.41",
+    "vite-plugin-svgr": "^4.3.0",
+    zod: "^3.25.76",
+    zundo: "^2.3.0",
+    zustand: "^5.0.8"
+  };
+  function jsDelivr(name2, file) {
+    const version2 = dependencies[name2];
+    if (!/^\d+\.\d+\.\d+$/.test(version2)) {
+      throw new Error(`Pin ${name2} to an exact version to load it from jsDelivr`);
+    }
+    return `https://cdn.jsdelivr.net/npm/${name2}@${version2}/${file}`;
+  }
   function samplesPerTile(fileDirectory) {
     const bits = fileDirectory.BitsPerSample;
     const samples = fileDirectory.PlanarConfiguration === 2 ? 1 : fileDirectory.SamplesPerPixel ?? (typeof bits === "number" ? 1 : (bits == null ? void 0 : bits.length) ?? 1);
     return Math.max(1, samples);
+  }
+  function bitsPerSample(fileDirectory) {
+    const bits = fileDirectory.BitsPerSample;
+    return typeof bits === "number" ? bits : (bits == null ? void 0 : bits[0]) ?? 8;
   }
   class LZWDecoder extends BaseDecoder {
     constructor(fileDirectory) {
@@ -90255,9 +90334,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       __publicField(this, "maxUncompressedSize");
       const width = fileDirectory.TileWidth || fileDirectory.ImageWidth;
       const height = fileDirectory.TileLength || fileDirectory.ImageLength;
-      const bits = fileDirectory.BitsPerSample;
-      const bits0 = typeof bits === "number" ? bits : (bits == null ? void 0 : bits[0]) ?? 8;
-      this.maxUncompressedSize = Math.ceil(width * height * (bits0 / 8) * samplesPerTile(fileDirectory));
+      this.maxUncompressedSize = Math.ceil(width * height * (bitsPerSample(fileDirectory) / 8) * samplesPerTile(fileDirectory));
     }
     async decodeBlock(buffer2) {
       const bytes = new Uint8Array(buffer2);
@@ -90274,6 +90351,194 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
+  function geotiffDecoder(code2) {
+    return getDecoder({
+      Compression: code2
+    }).then((decoder) => decoder.constructor);
+  }
+  const geotiffJpegDecoder = geotiffDecoder(7);
+  function toTile(raster, fileDirectory) {
+    const { data: data2, width, height, channels: channels2, order: order2 = [
+      0,
+      1,
+      2,
+      3
+    ] } = raster;
+    const samples = samplesPerTile(fileDirectory);
+    if (samples > Math.min(channels2, order2.length)) {
+      throw new Error(`${samples}-sample tile from a ${channels2}-channel image`);
+    }
+    const outW = fileDirectory.TileWidth ?? width;
+    const outH = fileDirectory.TileLength ?? height;
+    const out = new (data2.BYTES_PER_ELEMENT === 2 ? Uint16Array : Uint8Array)(outW * outH * samples);
+    for (let y2 = 0; y2 < Math.min(height, outH); y2++) {
+      for (let x2 = 0; x2 < Math.min(width, outW); x2++) {
+        for (let c2 = 0; c2 < samples; c2++) {
+          out[(y2 * outW + x2) * samples + c2] = data2[(y2 * width + x2) * channels2 + order2[c2]];
+        }
+      }
+    }
+    return out.buffer;
+  }
+  function fromRaster(decode2) {
+    return class extends BaseDecoder {
+      async decode(fileDirectory, buffer2) {
+        return toTile(await decode2(buffer2, fileDirectory), fileDirectory);
+      }
+    };
+  }
+  function once(load2) {
+    let loaded;
+    return () => {
+      loaded ?? (loaded = load2());
+      return loaded;
+    };
+  }
+  function cornerstone(url, decoderName) {
+    const decoder = once(() => import(url).then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then(async ({ default: create2 }) => new (await create2())[decoderName]()));
+    return fromRaster(async (buffer2) => {
+      const d2 = await decoder();
+      d2.getEncodedBuffer(buffer2.byteLength).set(new Uint8Array(buffer2));
+      d2.decode();
+      const { width, height, bitsPerSample: bitsPerSample2, componentCount } = d2.getFrameInfo();
+      const bytes = d2.getDecodedBuffer().slice();
+      const data2 = bitsPerSample2 > 8 ? new Uint16Array(bytes.buffer) : bytes;
+      return {
+        data: data2,
+        width,
+        height,
+        channels: componentCount
+      };
+    });
+  }
+  function jsquash(url) {
+    const decode2 = once(() => import(url).then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((module) => module.default));
+    return fromRaster(async (buffer2, fileDirectory) => {
+      var _a2;
+      const bitDepth = bitsPerSample(fileDirectory) > 8 ? 16 : 8;
+      const image2 = await (await decode2())(buffer2, {
+        bitDepth
+      });
+      const { width, height } = image2;
+      const data2 = image2.data.slice();
+      (_a2 = image2.free) == null ? void 0 : _a2.call(image2);
+      const order2 = samplesPerTile(fileDirectory) === 2 ? [
+        0,
+        3
+      ] : void 0;
+      return {
+        data: data2,
+        width,
+        height,
+        channels: 4,
+        order: order2
+      };
+    });
+  }
+  const IMAGE_CODECS = [
+    [
+      [
+        7
+      ],
+      "image/jpeg",
+      geotiffJpegDecoder
+    ],
+    [
+      [
+        34933
+      ],
+      "image/png",
+      jsquash(jsDelivr("@jsquash/png", "decode.js"))
+    ],
+    [
+      [
+        50001
+      ],
+      "image/webp",
+      jsquash(jsDelivr("@jsquash/webp", "decode.js"))
+    ],
+    [
+      [
+        50002,
+        52546
+      ],
+      "image/jxl",
+      cornerstone(jsDelivr("@cornerstonejs/codec-libjxl", "dist/jpegxlwasm_decode.js"), "JpegXLDecoder")
+    ]
+  ];
+  const RGB_ORDER = {
+    RGBA: [
+      0,
+      1,
+      2
+    ],
+    RGBX: [
+      0,
+      1,
+      2
+    ],
+    BGRA: [
+      2,
+      1,
+      0
+    ],
+    BGRX: [
+      2,
+      1,
+      0
+    ]
+  };
+  async function decodeInBrowser(buffer2, type) {
+    const decoder = new ImageDecoder({
+      data: buffer2,
+      type,
+      colorSpaceConversion: "none"
+    });
+    const { image: image2 } = await decoder.decode().finally(() => decoder.close());
+    try {
+      const order2 = RGB_ORDER[image2.format];
+      if (!order2) throw new Error(`Unexpected frame format ${image2.format}`);
+      const data2 = new Uint8Array(image2.allocationSize());
+      await image2.copyTo(data2);
+      const { width, height } = image2.visibleRect;
+      return {
+        data: data2,
+        width,
+        height,
+        channels: 4,
+        order: order2
+      };
+    } finally {
+      image2.close();
+    }
+  }
+  function browserFirst(type, fallback) {
+    const failed = /* @__PURE__ */ new Set();
+    return class extends BaseDecoder {
+      async decode(fd2, buffer2) {
+        const samples = samplesPerTile(fd2);
+        const grayOrRgb = samples === 1 || samples === 3 && fd2.PhotometricInterpretation === 2;
+        if (bitsPerSample(fd2) === 8 && grayOrRgb && !fd2.JPEGTables && !failed.has(samples)) {
+          const raster = await decodeInBrowser(buffer2, type).catch(() => null);
+          if (raster) return toTile(raster, fd2);
+          failed.add(samples);
+        }
+        const Decoder = await fallback;
+        return new Decoder(fd2).decode(fd2, buffer2);
+      }
+    };
+  }
+  function registerImageCodec(codes, type, fallback) {
+    const Decoder = browserFirst(type, fallback);
+    addDecoder(codes, () => Promise.resolve(Decoder));
+  }
+  for (const codec of IMAGE_CODECS) registerImageCodec(...codec);
   function registerLzwDecoder() {
     addDecoder(5, () => Promise.resolve(LZWDecoder));
   }
@@ -90913,7 +91178,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-C5_45Yb3.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-CXgueear.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -97974,7 +98239,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-ZyJQWZaA.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-MqkvTnrO.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -173764,14 +174029,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (samples.length === 3 && samples.every((s2) => s2 === 1)) return "planar";
     return null;
   }
-  function sampleMaxForBuffer(data2, bitsPerSample) {
+  function sampleMaxForBuffer(data2, bitsPerSample2) {
     if (data2 instanceof Uint8Array || data2 instanceof Uint8ClampedArray) {
       return 255;
     }
     if (data2 instanceof Float32Array || data2 instanceof Float64Array) {
       return 1;
     }
-    return 2 ** Math.max(1, Math.floor(bitsPerSample) || 8) - 1;
+    return 2 ** Math.max(1, Math.floor(bitsPerSample2) || 8) - 1;
   }
   function brightfieldSampleOffsets(size, tile) {
     const tileSpan = Math.max(1, tile);
@@ -177350,7 +177615,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       stringifySearch: stringifyRootSearch
     });
   }
-  const version = "1.0.0-alpha.12";
   const LOCAL_PLAYER_DIR = "bundle";
   const FAVICON_HREF = `data:image/svg+xml,${encodeURIComponent(minervaMarkSvg.replace(/\s*\n\s*/g, ""))}`;
   function hostedPlayerBaseUrl() {
@@ -177847,8 +178111,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-06T17:16:55.193Z";
-    const sha = "48e20d46182d561d57a717340c07dcf158adf478";
+    const iso = "2026-12-08T21:27:55.573Z";
+    const sha = "88ceeec1e20a1240d225e946c20fb638a61624f9";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -180287,7 +180551,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-DgbmhGv0.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-DqnYUp_G.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }

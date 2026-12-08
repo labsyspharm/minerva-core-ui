@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from './decoder.worker-C5_45Yb3.js';
+import { B as BaseDecoder } from './decoder.worker-CXgueear.js';
 
 const MIN_BITS = 9;
 const CLEAR_CODE = 256; // clear code
