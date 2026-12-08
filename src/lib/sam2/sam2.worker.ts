@@ -3,11 +3,11 @@
  */
 
 import * as ort from "onnxruntime-web";
+import { jsDelivr } from "@/lib/version/jsDelivr";
 import { SAM2, type Sam2Point } from "./sam2";
 
-// ORT wasm comes from jsDelivr, pinned to the installed version (see the
-// `onnxruntime-web-use-extern-wasm` condition in vite.config.js).
-ort.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ort.env.versions.web}/dist/`;
+// Not bundled: see `onnxruntime-web-use-extern-wasm` in vite.config.js.
+ort.env.wasm.wasmPaths = jsDelivr("onnxruntime-web", "dist/");
 
 let sam2: SAM2 | null = null;
 
