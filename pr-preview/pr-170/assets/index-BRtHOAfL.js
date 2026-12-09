@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CMCtut5V.js","./pako.esm-KbdoS3Oq.js","./lerc-JvigfSYO.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Cv_p0cUM.js","./pako.esm-KbdoS3Oq.js","./lerc-9IiYvnUV.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22469,7 +22469,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "41caa3677019409c6284277142e10549105c6218",
+    "VITE_APP_GIT_SHA": "59703f5eb2fe5edcb0cf5ccd5aafe341da74b602",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82543,26 +82543,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BTI5qu3a.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-BXk3FRZA.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-Dz9_Olzr.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-cZ_ecupq.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Bd16QkM-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-cxjamfPT.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CMCtut5V.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-CeSMsHGw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-JvigfSYO.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Cv_p0cUM.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BrblojUQ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-9IiYvnUV.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BY_kRigQ.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-YL-IJ8Os.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-BdJbQhKe.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BnJMhdwr.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -89988,7 +89988,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
     "polygon-clipping": "^0.15.7",
-    psudo: "0.19.0",
+    psudo: "0.19.1",
     react: "^18.3.1",
     "react-dom": "^18.3.1",
     "react-is": "^18.3.1",
@@ -90867,7 +90867,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-DdgZLV6n.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-D0eqJ6vO.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -95788,12 +95788,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   let psudoWarmupPromise = null;
   function warmupPsudoPalette() {
     if (!psudoWarmupPromise) {
-      psudoWarmupPromise = __vitePreload(() => import("./index-CVWcPc-O.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
+      psudoWarmupPromise = __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
     }
     return psudoWarmupPromise;
   }
   async function invokePsudoOptimize(inputs) {
-    const psudo = await __vitePreload(() => import("./index-CVWcPc-O.js"), true ? [] : void 0, import.meta.url);
+    const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
     await warmupPsudoPalette();
     return psudo.optimize_with_status(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
   }
@@ -96316,7 +96316,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function fitChannelGmmContrastFromUint16(u16) {
     if (u16.length === 0) return null;
     try {
-      const psudo = await __vitePreload(() => import("./index-CVWcPc-O.js"), true ? [] : void 0, import.meta.url);
+      const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
       await warmupPsudoPalette();
       const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
       if (result && result.length >= 2) {
@@ -100158,7 +100158,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-DcTR9QFw.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-CD0G_mx9.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -178410,8 +178410,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-09T18:55:58.265Z";
-    const sha = "41caa3677019409c6284277142e10549105c6218";
+    const iso = "2026-12-09T19:04:59.766Z";
+    const sha = "59703f5eb2fe5edcb0cf5ccd5aafe341da74b602";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -180850,7 +180850,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-D6BlkEfn.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-I1tgiSsf.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }

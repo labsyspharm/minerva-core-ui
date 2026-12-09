@@ -78,7 +78,7 @@ function countFreeChannels(locked_colors, channels) {
 function spawnWorkerClient() {
   const w = new Worker(new URL(
     /* @vite-ignore */
-    "" + new URL("psudo.worker-CHQndJg9.js", import.meta.url).href,
+    "" + new URL("psudo.worker-DDxi0wDB.js", import.meta.url).href,
     import.meta.url
   ), {
     type: "module"
@@ -486,6 +486,9 @@ async function optimize_with_status(colors, locked_colors, intensities, contrast
 function color_names() {
   return callAny("color_names", []);
 }
+function reachable_color_names() {
+  return callAny("reachable_color_names", []);
+}
 function name_color(r, g, b) {
   return callAny("name_color", [r, g, b]);
 }
@@ -513,6 +516,7 @@ export {
   optimize_in_lens,
   optimize_profiled,
   optimize_with_status,
+  reachable_color_names,
   setParallelMultistart,
   setWorkerPoolSize,
   warmup

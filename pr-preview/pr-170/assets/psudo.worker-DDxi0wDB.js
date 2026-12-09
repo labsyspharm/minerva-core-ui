@@ -426,6 +426,8 @@ function color_name_status(srgb, locked_colors, luminance_values, names) {
 
 /**
  * Accepted C3 color-name terms, in vocabulary order.
+ *
+ * This is the whole vocabulary. Only [`reachable_color_names`] can come back `met`.
  * @returns {string[]}
  */
 function color_names() {
@@ -588,6 +590,18 @@ function optimize_in_lens(intensities, colors, contrast_limits, luminance_values
     const len3 = WASM_VECTOR_LEN;
     const ret = wasm.optimize_in_lens(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
     return ret;
+}
+
+/**
+ * C3 terms that are the argmax of some 8-bit sRGB color. The rest of [`color_names`]
+ * are `unmet-infeasible`.
+ * @returns {string[]}
+ */
+function reachable_color_names() {
+    const ret = wasm.reachable_color_names();
+    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+    return v1;
 }
 
 /**
@@ -1110,7 +1124,7 @@ async function __wbg_init(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL(""+new URL('psudo_bg-Dum9jU-s.wasm', import.meta.url).href+"", import.meta.url);
+        module_or_path = new URL(""+new URL('psudo_bg-DFE5VacU.wasm', import.meta.url).href+"", import.meta.url);
     }
     const imports = __wbg_get_imports();
 
@@ -1318,6 +1332,9 @@ self.onmessage = async (event) => {
         break;
       case "color_names":
         result = color_names();
+        break;
+      case "reachable_color_names":
+        result = reachable_color_names();
         break;
       case "name_color":
         result = name_color(args[0], args[1], args[2]);
