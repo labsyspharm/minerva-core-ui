@@ -3,13 +3,13 @@
   --control-ink: var(--minerva-quiet);
 }
 
-/* Hidden: an empty slot. A faint eye under the pointer or keyboard. */
+/* Hidden: a faint eye, a little stronger under the pointer or keyboard. */
 .ghost {
-  opacity: 0;
+  opacity: 0.3;
 }
 
 button:is(:hover, :focus-visible):not(:disabled) .ghost {
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .cursorHintHost {

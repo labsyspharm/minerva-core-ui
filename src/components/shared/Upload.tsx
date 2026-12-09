@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { card } from "@/components/shared/cardClick";
 import {
   FeatureCsvAttachDialog,
   FeatureCsvColumnPick,
@@ -15,7 +16,6 @@ import { cx } from "@/components/shared/cx";
 import { ImportOverlay } from "@/components/shared/ImportOverlay";
 import MoveIcon from "@/components/shared/icons/move.svg?react";
 import SearchIcon from "@/components/shared/icons/search.svg?react";
-import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
@@ -101,20 +101,27 @@ export type OmeImportRequest = {
 /**
  * Hooks for the author Images tab. Each image is a grid line: its name
  * (its pencil renames), `renderImageHeaderExtra`'s cells, then Arrange /
- * Replace / Delete (quiet at rest); `renderImageBody` goes under it.
+ * Replace (quiet at rest); `renderImageBody` goes under it.
  */
 export type UploadSlots = {
   /** Under each image's line (its channels). */
   renderImageBody?: (image: Image) => ReactNode;
-  /** Cells on each image's line, before Arrange / Replace / Delete. */
+  /** Cells on each image's line, before Arrange / Replace. */
   renderImageHeaderExtra?: (image: Image) => ReactNode;
   /** Above the scrolling body, outside it (the channel groups). */
   dockAfter?: ReactNode;
   /**
    * Inside the scrolling body, above the images; `addImage` opens the add
-   * fly-out under the element it's given (e.g. a header "+").
+   * fly-out under the element it's given (e.g. a header "+"), and
+   * `removeImage` deletes an image once the author confirms.
    */
-  bodyBefore?: (addImage: (anchor: Element) => void) => ReactNode;
+  bodyBefore?: (
+    addImage: (anchor: Element) => void,
+    removeImage: (imageId: string) => void,
+  ) => ReactNode;
+  selectedImageId?: string | null;
+  /** A click on an image's card (see `card`). */
+  onSelectImage?: (imageId: string) => void;
   /**
    * `dockAfter` and the body each take the height their content needs, up to
    * half, each scrolling on its own. A folded one (`false`) keeps only its
@@ -360,6 +367,8 @@ const Upload = (props: UploadProps) => {
     renderImageHeaderExtra,
     dockAfter,
     bodyBefore,
+    selectedImageId,
+    onSelectImage,
     split = { dock: true, body: true },
     picking = false,
     bodyClassName,
@@ -960,6 +969,19 @@ const Upload = (props: UploadProps) => {
 
   const labelOpts = { fileName, lastOmeTiffUrl };
 
+  const removeImage = (imageId: string) => {
+    const index = images.findIndex((im) => im.id === imageId);
+    if (index < 0 || !onRemoveImage) return;
+    const title = imageDisplayLabel(images[index], index, labelOpts);
+    if (
+      !window.confirm(
+        `Delete “${title}”? Its channels are also removed from any channel groups.`,
+      )
+    )
+      return;
+    void onRemoveImage(imageId);
+  };
+
   const renderImageCard = (im: Image, index: number) => {
     const title = imageDisplayLabel(im, index, labelOpts);
     const localKey =
@@ -992,34 +1014,18 @@ const Upload = (props: UploadProps) => {
     const fileReference = showAccessRow ? sourceFileReference(im) : null;
 
     const pointing = pointTarget?.imageId === im.id ? pointTarget.mode : null;
-    const removeImage = () => {
-      if (
-        !window.confirm(
-          `Delete “${title}”? Its channels are also removed from any channel groups.`,
-        )
-      )
-        return;
-      void onRemoveImage?.(im.id);
-    };
-    const deleteButton = (className?: string) =>
-      onRemoveImage ? (
-        <PanelIconButton
-          variant="row"
-          className={className}
-          title={`Delete ${title}`}
-          aria-label={`Delete ${title}`}
-          onClick={removeImage}
-        >
-          <TrashIcon aria-hidden />
-        </PanelIconButton>
-      ) : null;
     return (
       <article
+        {...card(() => onSelectImage?.(im.id), { focus: true })}
         key={im.id}
-        className={cx(styles.imageCard, styles.imageCardRow)}
+        className={cx(
+          styles.imageCard,
+          styles.imageCardRow,
+          selectedImageId === im.id && styles.imageCardSelected,
+        )}
       >
-        {/* A file to allow or locate shows only that and Delete: its
-            channels, arranging and replacing wait until it opens. */}
+        {/* A file to allow or locate shows only that: its channels,
+            arranging and replacing wait until it opens. */}
         {showAccessRow ? (
           <div className={styles.fileAccessRow}>
             {fileReference ? (
@@ -1048,7 +1054,6 @@ const Upload = (props: UploadProps) => {
                   ? "Locate file"
                   : "Allow file access"}
             </PanelActionButton>
-            {deleteButton(styles.fileAccessAction)}
           </div>
         ) : (
           <>
@@ -1096,7 +1101,6 @@ const Upload = (props: UploadProps) => {
                       <SearchIcon aria-hidden />
                     </PanelIconButton>
                   ) : null}
-                  {deleteButton()}
                 </div>
               )}
             </div>
@@ -1283,7 +1287,7 @@ const Upload = (props: UploadProps) => {
                 bodyClassName,
               )}
             >
-              {bodyBefore?.(toggleAdd)}
+              {bodyBefore?.(toggleAdd, removeImage)}
               {split.body && imageCards.length > 0 ? (
                 <div className={cx(styles.stack, styles.stackLines)}>
                   {imageCards}

@@ -304,6 +304,8 @@ export function ChannelEditor(props: {
   actions?: React.ReactNode;
   /** The row's name slot (the channel's chip, which cuts its name off). */
   label?: React.ReactNode;
+  /** In place of its histogram (or a mask's display), e.g. a mode's controls. */
+  mid?: React.ReactNode;
 }) {
   const { chip } = props;
   const editing = useAuthorChannelNav();
@@ -433,25 +435,29 @@ export function ChannelEditor(props: {
         <div
           className={cx(
             styles.channelRowMain,
-            mask && styles.channelRowMainMask,
+            mask && !props.mid && styles.channelRowMainMask,
           )}
         >
           <div className={styles.channelRowTitle}>{props.label}</div>
           <div className={styles.channelRowMid}>
-            {contrast ? (
-              <ChannelContrastEditor
-                {...contrast}
-                histogramLoading={histogramLoading}
-              />
-            ) : null}
-            {mask ? (
-              <MaskModeControls
-                value={effectiveMaskVisualization(gc ?? sc)}
-                ariaLabel={`Mask display for ${sc.name}`}
-                classColors={tableId != null}
-                onChange={syncMask}
-              />
-            ) : null}
+            {props.mid ?? (
+              <>
+                {contrast ? (
+                  <ChannelContrastEditor
+                    {...contrast}
+                    histogramLoading={histogramLoading}
+                  />
+                ) : null}
+                {mask ? (
+                  <MaskModeControls
+                    value={effectiveMaskVisualization(gc ?? sc)}
+                    ariaLabel={`Mask display for ${sc.name}`}
+                    classColors={tableId != null}
+                    onChange={syncMask}
+                  />
+                ) : null}
+              </>
+            )}
           </div>
           {/* Palette (a mask's table button in its place) leads the end
               icons, so it spaces like them. */}

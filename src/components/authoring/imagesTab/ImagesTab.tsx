@@ -7,11 +7,11 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
-import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
 import { DragDrop } from "@/components/shared/DragDrop";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
+import TrashIcon from "@/components/shared/icons/trash.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import {
   PanelActionButton,
@@ -32,8 +32,17 @@ import {
   shownHex,
   useChannelState,
 } from "@/lib/imaging/channelState";
-import { groupsUsing, imageUnits, type Unit } from "@/lib/imaging/channelUnits";
-import { channelNameMatchesQuery } from "@/lib/imaging/imageChannelOverview";
+import {
+  groupMembers,
+  groupsUsing,
+  imageUnits,
+  type Member,
+  type Unit,
+} from "@/lib/imaging/channelUnits";
+import {
+  channelNameMatchesQuery,
+  type ImageChannelChip,
+} from "@/lib/imaging/imageChannelOverview";
 import type { ChannelGroup, Image } from "@/lib/stores/documentStore";
 import {
   type ChannelChipProps,
@@ -42,10 +51,11 @@ import {
   ChipFace,
   DraggableChip,
   toggleChip,
+  useChipDrag,
 } from "./ChannelChip";
 import { ChannelMenu } from "./ChannelMenu";
 import { ClampedChips } from "./ClampedChips";
-import { type DropTarget, Groups } from "./Groups";
+import { type DropTarget, Groups, LineEditor } from "./Groups";
 import { ImageEye } from "./ImageEye";
 import styles from "./Split.module.css";
 
@@ -93,13 +103,61 @@ function isImageDrawn(state: ChannelState, units: Unit[]) {
   return units.some((u) => isChannelPainted(state, u.id));
 }
 
+/** A header trash's label, and its action (none disables it). */
+type Trash = { label: string; run?: () => void };
+
+function HeaderTrash(props: Trash) {
+  return (
+    <PanelIconButton
+      variant="row"
+      title={props.label}
+      aria-label={props.label}
+      disabled={!props.run}
+      onClick={props.run}
+    >
+      <TrashIcon aria-hidden />
+    </PanelIconButton>
+  );
+}
+
+/** Removes the open group's selected channel, or deletes the group. */
+function groupTrash(group?: ChannelGroup, member?: Member): Trash {
+  if (!group) return { label: "Select a group or channel to delete" };
+  return member
+    ? {
+        label: `Remove ${member.name} from ${group.name}`,
+        run: () => channelActions.removeFromGroup(group.id, member.id),
+      }
+    : {
+        label: `Delete ${group.name}`,
+        run: () => channelActions.deleteGroup(group.id),
+      };
+}
+
+type ImageSelection = { imageId: string; channel: string | null };
+
+/** Deletes the selected image; a channel can't leave its image. */
+function imageTrash(
+  state: ChannelState,
+  sel: ImageSelection | null,
+  removeImage: (imageId: string) => void,
+): Trash {
+  const image = sel && state.images.find((im) => im.id === sel.imageId);
+  if (!image) return { label: "Select an image to delete" };
+  if (sel.channel) return { label: "Channels can't be removed from an image" };
+  const name = state.imageLabels.get(image.id) ?? "Image";
+  return { label: `Delete ${name}`, run: () => removeImage(image.id) };
+}
+
 /**
  * The author Images tab: channel groups fill the top half of the panel and
  * images the bottom half, each scrolling on its own; either header folds its
  * half away and the other takes the room. With no groups, images fill it. A group line shows its channels by
  * name on one row, an image its channels as tiles on two ("+N" shows all).
  * Each image's eye hides or shows it. A group's "+" turns the image tiles
- * into its add list (`adding`): a click adds a channel, until Done or Escape.
+ * into its add list (`adding`): a click adds or removes a channel, until
+ * Done or Escape. A click on a card selects it, and Escape steps back out.
+ * Each header's trash deletes what's selected under it.
  */
 export function ImagesTab(props: {
   renderUpload: (slots: UploadSlots) => ReactNode;
@@ -123,25 +181,51 @@ export function ImagesTab(props: {
   const addingGroup = adding
     ? state.groups.find((g) => g.id === adding)
     : undefined;
-  // Selecting another group, or deleting this one, ends adding.
+  // The open group's selected channel; null selects the group.
+  const [selected, setSelected] = useState<string | null>(null);
+  const [optimizeMode, setOptimizeMode] = useState(false);
+  // Changing the open group resets all three.
   const [seenActive, setSeenActive] = useState(state.activeGroupId);
   if (seenActive !== state.activeGroupId) {
     setSeenActive(state.activeGroupId);
     if (adding) setAdding(null);
+    if (optimizeMode) setOptimizeMode(false);
+    if (selected) setSelected(null);
   }
   if (adding && !addingGroup) setAdding(null);
+  // Only while it's still in the group.
+  const group = state.activeGroup;
+  const member =
+    group && selected
+      ? groupMembers(state, group).find((m) => m.id === selected)
+      : undefined;
+  const [imageSel, setImageSel] = useState<ImageSelection | null>(null);
+  const selectImage = (imageId: string, channel: string | null = null) =>
+    setImageSel({ imageId, channel });
+  // A selected line that went away selects its image.
+  if (imageSel?.channel && !isDrawnOwnStyle(state, imageSel.channel)) {
+    selectImage(imageSel.imageId);
+  }
+  // Escape ends adding, then optimizing, then deselects a channel, then an
+  // image. The search box's own Escape comes first.
   const firstSearch = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (!adding) return;
-    setImagesFolded(false);
-    firstSearch.current?.focus();
+    if (adding) {
+      setImagesFolded(false);
+      firstSearch.current?.focus();
+    }
     const onKey = (e: KeyboardEvent) => {
-      // The search box's own Escape (clearing it) comes first.
-      if (e.key === "Escape" && !e.defaultPrevented) setAdding(null);
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (adding) return setAdding(null);
+      if (optimizeMode) return setOptimizeMode(false);
+      setSelected(null);
+      setImageSel((sel) =>
+        sel?.channel ? { imageId: sel.imageId, channel: null } : null,
+      );
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [adding]);
+  }, [adding, optimizeMode]);
   const shared: Shared = { state, onWarm, adding, setAdding };
   const showGroups = state.images.length > 0 || state.groups.length > 0;
   const label = (image: Image) => state.imageLabels.get(image.id) ?? "Image";
@@ -156,6 +240,8 @@ export function ImagesTab(props: {
     },
     picking: Boolean(addingGroup),
     bodyClassName: addingGroup ? styles.addingFrame : undefined,
+    selectedImageId: imageSel?.imageId ?? null,
+    onSelectImage: selectImage,
     dockAfter: showGroups ? (
       <section className={styles.groups} aria-label="Channel groups">
         <SectionHead
@@ -175,13 +261,22 @@ export function ImagesTab(props: {
           >
             <PlusIcon aria-hidden />
           </PanelIconButton>
+          <HeaderTrash {...groupTrash(group, member)} />
         </SectionHead>
         {groupsFolded ? null : (
-          <Groups {...shared} renaming={renaming} setRenaming={setRenaming} />
+          <Groups
+            {...shared}
+            renaming={renaming}
+            setRenaming={setRenaming}
+            selected={member?.id ?? null}
+            setSelected={setSelected}
+            optimizeMode={optimizeMode}
+            setOptimizeMode={setOptimizeMode}
+          />
         )}
       </section>
     ) : null,
-    bodyBefore: (addImage) =>
+    bodyBefore: (addImage, removeImage) =>
       state.images.length > 0 ? (
         <>
           <SectionHead
@@ -200,6 +295,7 @@ export function ImagesTab(props: {
             >
               <PlusIcon aria-hidden />
             </PanelIconButton>
+            <HeaderTrash {...imageTrash(state, imageSel, removeImage)} />
           </SectionHead>
           {addingGroup ? (
             <div className={styles.addingBar}>
@@ -246,6 +342,8 @@ export function ImagesTab(props: {
     renderImageBody: (image) => (
       <ImageChips
         {...shared}
+        selected={imageSel?.imageId === image.id ? imageSel.channel : null}
+        onSelect={(channel) => selectImage(image.id, channel)}
         addTo={addingGroup}
         units={unitsOf(image)}
         query={queries.get(image.id) ?? ""}
@@ -379,7 +477,7 @@ function imageLooks(
 /**
  * The same tiles as a group's add list: a member of `group` is filled in its
  * color there with a check, any other channel plain (dashed when in no
- * group); a click adds one. Removing is the trash on its group line.
+ * group). A click adds a channel, or unchecks a member to remove it.
  */
 function addLooks(
   state: ChannelState,
@@ -402,11 +500,14 @@ function addLooks(
         tone: !row ? "neutral" : hex ? "on" : "unassigned",
         pressed: Boolean(row),
         ariaLabel: row
-          ? `${u.name} · in ${group.name}`
+          ? `Remove ${u.name} from ${group.name}`
           : `Add ${u.name} to ${group.name}`,
         blocked: false,
         mark: row ? "added" : "addable",
-        onClick: () => channelActions.addToGroup(group.id, u.id),
+        onClick: () =>
+          row
+            ? channelActions.removeFromGroup(group.id, u.id)
+            : channelActions.addToGroup(group.id, u.id),
       },
     };
   });
@@ -416,10 +517,9 @@ function addLooks(
  * An image's channels in document order: tiles under its name, two rows
  * until opened ("+N"), or one chip on the name line for a one-channel image.
  * Drag one onto any group line to add it. As a group's add list (`addTo`)
- * all of them show and a click adds one. Under the tiles, a line per channel
- * drawn in its own style (on, but not through a group): its chip beside its
- * histogram and color, as a group's lines are. One a click turns on scrolls
- * into view.
+ * all of them show and a click adds or removes one. Under the tiles, a line
+ * per channel drawn in its own style (on, but not through a group), as a
+ * group's lines are. One a click turns on scrolls into view.
  */
 function ImageChips(
   props: Shared & {
@@ -428,6 +528,9 @@ function ImageChips(
     query: string;
     /** A group whose add list these tiles are (see `addLooks`). */
     addTo?: ChannelGroup;
+    /** Its selected channel line. */
+    selected: string | null;
+    onSelect: (sourceId: string) => void;
   },
 ) {
   const { state, addTo } = props;
@@ -495,17 +598,50 @@ function ImageChips(
           {own.map((t) => {
             const editing = editorChip(state, t.unit.id);
             return editing ? (
-              <ChannelEditor
+              <OwnLine
                 key={`${t.unit.key}:${editing.key}`}
-                chip={editing}
-                root={{ className: cx(styles.chLine, minervaTheme.quietRow) }}
-                label={chip(t)}
-                actions={<ChannelMenu chip={editing} state={state} />}
+                state={state}
+                tile={t}
+                editing={editing}
+                selected={props.selected === t.unit.id}
+                onSelect={() => props.onSelect(t.unit.id)}
               />
             ) : null;
           })}
         </div>
       ) : null}
     </>
+  );
+}
+
+/** An image's own-style channel line; with a group open, it drags into it. */
+function OwnLine(props: {
+  state: ChannelState;
+  tile: Tile;
+  /** Its editor's chip. */
+  editing: ImageChannelChip;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  const { state, tile: t } = props;
+  const drag = useChipDrag({
+    sourceId: t.unit.id,
+    name: t.chip.name,
+    hex: t.chip.hex,
+    tone: t.chip.tone,
+    draggable: Boolean(state.activeGroup),
+  });
+  return (
+    <LineEditor
+      editing={props.editing}
+      chip={t.chip}
+      selected={props.selected}
+      onSelect={props.onSelect}
+      actions={<ChannelMenu chip={props.editing} state={state} />}
+      grip={
+        drag && { title: "Drag into the open group", listeners: drag.listeners }
+      }
+      drag={drag}
+    />
   );
 }

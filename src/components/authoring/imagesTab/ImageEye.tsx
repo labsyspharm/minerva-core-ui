@@ -18,9 +18,8 @@ function toggleImage(image: Image, shown: boolean) {
 }
 
 /**
- * An image's eye, first on its line. A click hides it or shows it again.
- * Its opacity sits under it when under 100% (from a story). Dimmed when
- * none of its channels are on screen.
+ * An image's eye, with its opacity under it when below 100% (from a story).
+ * Dimmed when none of its channels are drawn.
  */
 export function ImageEye(props: {
   image: Image;

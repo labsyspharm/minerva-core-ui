@@ -50,11 +50,10 @@
 .list {
   display: grid;
   flex: 0 1 auto;
-  /* Eye column. Image lines (Upload.module.css) use a 36px indent plus a
-     6px gap, so names start at the same x. Names cap at 116px; other gaps
-     stay tight so a chip line fits four chips and "+N" beside the trash. */
+  /* The eye column matches image lines' 36px indent + 6px gap
+     (Upload.module.css). Names cap at 116px so four chips and "+N" fit. */
   --indent: 42px;
-  grid-template-columns: var(--indent) fit-content(116px) minmax(0, 1fr) auto;
+  grid-template-columns: var(--indent) fit-content(116px) minmax(0, 1fr);
   align-content: start;
   column-gap: 0;
   min-height: 0;
@@ -124,8 +123,7 @@
   opacity: 0.35;
 }
 
-/* A group or image line's eye, in the indent before the name. A channel
-   line's (.lineEye) sits in this same column. */
+/* A group or image line's eye, in the indent. */
 .eyeCell {
   display: flex;
   grid-row: 1;
@@ -166,39 +164,26 @@
   font-weight: 600;
 }
 
-/* A closed group's chips: 4px after the name, 2px apart. */
 .group .line {
   column-gap: 2px;
-  margin-left: 4px;
+  margin: 0 4px;
 }
 
-/* The group line's trash, last. */
-.acts {
+/* The open group's actions, right-aligned over its lines' "⋯". */
+.groupActs {
   display: flex;
-  /* Its own column, even when an open group leaves the chip line empty. */
-  grid-column: 4;
+  grid-column: 3;
+  justify-content: flex-end;
   align-items: center;
+  gap: 4px;
   height: 22px;
   padding-right: 2px;
 }
 
-/* The open group's "⋯": in its chip line's place, before the trash. */
-.groupActs {
-  display: flex;
-  grid-column: 3;
-  justify-self: end;
-  align-items: center;
-  height: 22px;
-}
-
-/*
- * A group line's buttons (eye and trash, and the open one's "⋯"; on
- * minervaTheme.quietRow, as each channel line's) also ink with the pointer
- * or keyboard anywhere on the group line, but not on its channel lines,
- * which have their own.
- */
-.group:hover:not(:has(.chLines:hover)) :is(.eyeCell, .acts, .groupActs),
-.group:has(> :not(.chLines) :focus-visible) :is(.eyeCell, .acts, .groupActs) {
+/* A group line's buttons ink on hover or focus anywhere on it, but not from
+   its channel lines, which have their own. */
+.group:hover:not(:has(.chLines:hover)) :is(.eyeCell, .groupActs),
+.group:has(> :not(.chLines) :focus-visible) :is(.eyeCell, .groupActs) {
   --control-ink: var(--minerva-ink);
 }
 
@@ -212,8 +197,8 @@
   grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
   gap: 2px 8px;
-  /* Right edge as the group line's (.acts), so each line's "⋯" and trash
-     sit under the open group's. */
+  /* Right edge as the group line's "⋯" (.groupActs), so each line's sits
+     under it. */
   padding: 0 2px 4px 0;
 }
 
@@ -226,16 +211,39 @@
   align-items: center;
 }
 
-/* A line's chip, its "⋮⋮" grip out in the indent (under the group's
-   chevron), so the chips still line up with the group's name. */
-.lineLabel {
+/* The selected channel line's wash reaches back under the indent. */
+.chLine.selected {
   position: relative;
+  isolation: isolate;
 }
 
+.chLine.selected::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px -2px -1px calc(-1 * var(--indent));
+  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
+  box-shadow: inset 2px 0 0 var(--minerva-blue);
+  pointer-events: none;
+}
+
+/* Eye and grip sit out in the indent, so chips line up with group names. */
+.lineLabel {
+  position: relative;
+  --grip-gap: 3px;
+}
+
+/* Shown on hover or focus; the chip drags too. */
 .lineHandle {
   position: absolute;
   top: 0;
-  right: calc(100% + 6px);
+  right: calc(100% + var(--grip-gap));
+  opacity: 0;
+}
+
+.chLine:is(:hover, :has(:focus-visible)) .lineHandle {
+  opacity: 1;
+  color: var(--minerva-ink);
 }
 
 /* The grip takes the gap up to its chip too. */
@@ -245,11 +253,10 @@
   top: 0;
   bottom: 0;
   left: 100%;
-  width: 6px;
+  width: var(--grip-gap);
 }
 
-/* In the list's eye column. The chip starts one indent over, and .eyeCell
-   pads its icon 2px, so the same pad keeps the two eyes aligned. */
+/* In the eye column, padded 2px as .eyeCell is. */
 .lineEye {
   position: absolute;
   top: 50%;
@@ -258,12 +265,7 @@
   transform: translateY(-50%);
 }
 
-/* A line's end: its "⋯" slot (kept when empty), then trash. */
-.lineActs {
-  display: flex;
-  align-items: center;
-}
-
+/* Kept when empty, so the lines' ends align. */
 .moreSlot {
   display: flex;
   justify-content: center;
@@ -272,6 +274,7 @@
 
 /* An image's channels drawn in their own style, under its tiles. */
 .imageLines {
+  --indent: 42px;
   padding: 0 0 4px;
 }
 
@@ -292,14 +295,6 @@
 /* In no group (its cell and its name's hover box, in its TruncatedName). */
 .imageBody > .unused > span > :is(div, span) {
   border-style: dashed;
-}
-
-/* Hovered, its edge goes solid, as every chip's hover edge (ChannelChip):
-   dashes under that edge's inner line read as noise. */
-.imageBody > .unused:not(:has([aria-disabled="true"])):hover
-  > span
-  > :is(div, span) {
-  border-style: solid;
 }
 
 /* Between a closed group line's images. */
@@ -335,7 +330,7 @@
   background: var(--minerva-paper);
 }
 
-/* An image eye with its opacity under it: the cell takes the row below. */
+/* With its opacity under it, the cell spans two rows. */
 .eyeCell.eyeWithNote {
   grid-row: 1 / span 2;
   flex-direction: column;
@@ -343,7 +338,6 @@
   height: auto;
 }
 
-/* The image's opacity, when under 100% (from a story). */
 .imageOpacity {
   width: 24px;
   color: var(--minerva-quiet);
@@ -393,60 +387,128 @@
   grid-column: 3;
 }
 
-/* Optimize colors: a chip, palette and lock per channel. Its dialog
-   (MoreMenu's panel className) is only as wide as the rows, without the
-   menu's own minimum. */
-.optDialog[role="dialog"] {
-  min-width: 0;
-  width: max-content;
-}
-
-.optPanel {
-  padding: 6px;
-}
-
-.optRows {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-height: 16rem;
-  /* Room for the rows' focus outlines, which the scroll would clip. */
-  margin: -4px;
-  padding: 4px;
-  overflow-y: auto;
-  list-style: none;
-}
-.optRow {
+/* OptimizeMode: Keep / Recolor and the color name, in the histogram's place. */
+.recolorSlot {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
+  gap: 6px;
+  min-width: 0;
 }
-/* On minervaTheme.bare: a compact icon, quiet until its row is hovered. */
-.optRow .optIcon {
-  width: 20px;
-  height: 20px;
+
+.recolorToggle {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
   margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--minerva-edge);
+  background: var(--minerva-wash);
 }
-.optIcon svg {
-  display: block;
-  width: 13px;
-  height: 13px;
+
+.recolorToggle button {
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
 }
-.optRow:hover .optIcon:not(:disabled),
-.optIcon[aria-expanded="true"],
-.optIcon[aria-pressed="true"] {
+
+.recolorToggle button:focus-visible {
+  outline-offset: -2px;
+}
+
+.recolorToggle button:hover:not(:disabled) {
   color: var(--minerva-ink);
+  background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
 }
-.optIcon:disabled {
+
+.recolorToggle button[aria-pressed="true"] {
+  color: var(--minerva-ink);
+  background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
+}
+
+.recolorToggle:disabled {
+  opacity: 0.5;
+}
+
+.recolorToggle button:disabled {
   cursor: default;
 }
-.optFoot {
-  margin-top: 6px;
+
+.nameField {
+  flex: 1;
+  min-width: 0;
+  max-width: 220px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--minerva-edge);
+  background: var(--minerva-wash);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 12px;
 }
-.optGo {
-  width: 100%;
-  justify-content: center;
+
+.nameField::placeholder {
+  color: var(--minerva-quiet);
+}
+
+.nameKept:not(:focus),
+.nameField:disabled {
+  opacity: 0.5;
+}
+
+/* Not a name, or missed by the last run. */
+.nameOff {
+  border-color: var(--minerva-danger);
+}
+
+/* Scrolling the panel under it would close it. */
+.nameList {
+  max-height: 16rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nameList .nameOption {
+  padding: 0.45em 6px;
+  font-size: 12px;
+}
+
+.nameOption[aria-selected="true"] {
+  background: var(--minerva-wash);
+}
+
+.groupActs .optAct {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* Ends where the name fields do: palette 24px + gap 8px − own gap 4px. */
+.groupActs .optRun {
+  margin-right: 28px;
+  padding: 0 10px;
+  background: var(--minerva-ink);
+  color: var(--minerva-paper);
+  font-weight: 500;
+}
+
+.groupActs .optRun:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--minerva-ink) 82%, transparent);
+}
+
+.groupActs .optRun:disabled {
+  background: var(--minerva-wash);
+  color: var(--minerva-quiet);
+}
+
+.groupActs .optRun[aria-busy="true"] {
+  cursor: progress;
 }
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */

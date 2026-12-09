@@ -52,11 +52,7 @@ export function CursorHint(props: {
   );
 }
 
-/**
- * Shows or hides a channel, group, class, or image. Hidden, the slot is
- * empty until the pointer or keyboard is on it, when a faint eye appears.
- * `dim` quiets a shown eye (an image none of whose channels are drawn).
- */
+/** Shows or hides a channel, group, class, or image; faint when hidden. */
 export function ChannelVisibilitySwatch(props: {
   visible: boolean;
   title: string;

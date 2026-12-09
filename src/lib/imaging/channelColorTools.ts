@@ -1,11 +1,10 @@
 /**
- * Color tools for the Images tab: per-group color locks, Optimize colors
- * (recolor a group's unlocked channels so they stay distinct) and Reset to
- * auto limits (the channel's fitted range). Locks and busy state are
- * session-only.
+ * Color tools for the Images tab: per-group locks and color names, Optimize
+ * colors, and Reset to auto limits. This state is session-only.
  */
 import { useSyncExternalStore } from "react";
 import { isImageChannel, isRgbDisplayChannel } from "@/lib/imaging/channelKind";
+import type { ColorName } from "@/lib/imaging/colorHints";
 import { ensureGmm } from "@/lib/imaging/gmmScheduler";
 import {
   optimizeChannelGroupWithLocks,
@@ -31,6 +30,10 @@ import {
 type ToolState = {
   /** Locked row ids, per group. */
   locks: ReadonlyMap<string, ReadonlySet<string>>;
+  /** Each named row's color name, per group. */
+  hints: ReadonlyMap<string, ReadonlyMap<string, ColorName>>;
+  /** Named rows the last run missed, per group. */
+  missed: ReadonlyMap<string, ReadonlySet<string>>;
   /** Groups being recolored. */
   optimizing: ReadonlySet<string>;
 };
@@ -40,6 +43,8 @@ const rerun = new Set<string>();
 
 let tools: ToolState = {
   locks: new Map(),
+  hints: new Map(),
+  missed: new Map(),
   optimizing: new Set(),
 };
 const listeners = new Set<() => void>();
@@ -82,9 +87,27 @@ export function toggleLock(groupId: string, rowId: string) {
   setLock(groupId, rowId, !tools.locks.get(groupId)?.has(rowId));
 }
 
-/** A color picked by hand: Optimize colors keeps it. */
+/** A color picked by hand: Optimize colors keeps it and drops its name. */
 export function lockRow(groupId: string, rowId: string) {
+  if (tools.hints.get(groupId)?.has(rowId)) setHint(groupId, rowId, null);
   setLock(groupId, rowId, true);
+}
+
+/** Naming a row also sets it to Recolor. */
+export function setHint(
+  groupId: string,
+  rowId: string,
+  name: ColorName | null,
+) {
+  const names = new Map(tools.hints.get(groupId));
+  if (name) names.set(rowId, name);
+  else names.delete(rowId);
+  const missed = withId(tools.missed.get(groupId) ?? NO_LOCKS, rowId, false);
+  update({
+    hints: new Map(tools.hints).set(groupId, names),
+    missed: new Map(tools.missed).set(groupId, missed),
+  });
+  if (name) setLock(groupId, rowId, false);
 }
 
 function setLock(groupId: string, rowId: string, on: boolean) {
@@ -211,11 +234,19 @@ export async function optimizeGroupColors(
   if (!canOptimize(group, channels)) return seedAwaitingRows(groupId);
   const keep = locked ?? lockedRows(group);
   const pending = pendingIds(group, channels, keep);
+  const hints = new Map(
+    [...(tools.hints.get(groupId) ?? [])].filter(([id]) => !keep.has(id)),
+  );
   update({ optimizing: withId(tools.optimizing, groupId, true) });
   setStackPalettePendingMany(pending, true);
   useAppStore.getState().clearChannelRendering();
   try {
-    const colors = await optimizeChannelGroupWithLocks(group, keep);
+    const { colors, missed } = await optimizeChannelGroupWithLocks(
+      group,
+      keep,
+      hints,
+    );
+    update({ missed: new Map(tools.missed).set(groupId, missed) });
     // By row id: rows may have come or gone while it ran.
     const byRow = new Map(group.channels.map((gc, i) => [gc.id, colors[i]]));
     const next = useDocumentStore.getState().channelGroups.map((g) =>

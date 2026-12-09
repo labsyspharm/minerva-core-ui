@@ -483,17 +483,17 @@
 }
 
 /*
- * One grid line per image, like a group line: an indent (the Images tab puts
- * its eye there), name, a cell for `renderImageHeaderExtra`'s search, then
- * Arrange / Replace / Delete. The body goes underneath.
+ * One grid line per image, like a group line: an indent (for its eye), name,
+ * a cell for `renderImageHeaderExtra`'s search, then Arrange / Replace. The
+ * body goes underneath.
  */
 .imageCardRow {
   display: grid;
-  /* 36px indent + 6px gap: names line up with the group lines' eye column. */
+  /* 36px indent + 6px gap: names line up with the group lines'. */
   grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto;
   column-gap: 6px;
   align-items: start;
-  /* Its end as a group line's (.acts), so the trashes line up. */
+  /* Ends 2px in, as a group line's "⋯". */
   padding: 2px 2px 2px 0;
   border: 0;
   border-top: 1px solid var(--minerva-edge);
@@ -502,6 +502,12 @@
 
 .imageCardRow > .imageCardHeader {
   display: contents;
+}
+
+/* Drawn as the open channel group is. */
+.imageCardSelected {
+  background: var(--minerva-wash);
+  box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
 .imageCardRow .imageCardActions {

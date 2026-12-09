@@ -69,7 +69,7 @@ export type ChipDrag = {
 };
 
 /** What drags a chip: dnd-kit's listeners and node ref, set on its wrapper. */
-type ChipDragHandle = {
+export type ChipDragHandle = {
   ref?: (el: HTMLElement | null) => void;
   listeners?: DraggableSyntheticListeners;
 };
@@ -95,7 +95,7 @@ export function ChannelChip(props: {
   /** Turning on would pass the viewer's channel cap. */
   blocked: boolean;
   /**
-   * In a group's add list: "added" shows a check and a click does nothing;
+   * In a group's add list: "added" shows a check (a click removes it);
    * "addable" shows a plus.
    */
   mark?: ChannelChipMark;
@@ -104,7 +104,6 @@ export function ChannelChip(props: {
   onRenamed?: (name: string) => void;
 }) {
   const { hex, tone, blocked, mark } = props;
-  const added = mark === "added";
   const cell = (text: ReactNode, id?: string) => (
     <div className={cx(styles.cell, mark && styles.marked)}>
       <CursorHint
@@ -118,16 +117,16 @@ export function ChannelChip(props: {
           className={cx(minervaTheme.focusRing, styles.button)}
           aria-label={blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel}
           aria-pressed={props.pressed}
-          aria-disabled={blocked || added || undefined}
+          aria-disabled={blocked || undefined}
           onClick={() => {
-            if (blocked || added) return;
+            if (blocked) return;
             props.onClick();
           }}
         >
           {text}
           {mark ? (
             <span className={styles.mark} aria-hidden="true">
-              {added ? <CheckIcon /> : <PlusIcon />}
+              {mark === "added" ? <CheckIcon /> : <PlusIcon />}
             </span>
           ) : null}
         </button>
@@ -187,11 +186,27 @@ export function toggleChip(
   };
 }
 
-/**
- * A chip that adds its channel to the open group, dragged there (see
- * `dropChip` in ImagesTab): an image's tile or a closed group's chip. With
- * no group open, it doesn't drag.
- */
+/** Drags channel `sourceId` into the open group (`dropChip` in ImagesTab). */
+export function useChipDrag(props: {
+  sourceId: string;
+  styleGroupId?: string;
+  name: string;
+  hex: string;
+  tone: ChannelChipTone;
+  draggable: boolean;
+}): ChipDragHandle | undefined {
+  const { draggable, ...data } = props;
+  const drag = useDraggable({
+    id: useId(),
+    data: data satisfies ChipDrag,
+    disabled: !draggable,
+  });
+  return draggable
+    ? { ref: drag.setNodeRef, listeners: drag.listeners }
+    : undefined;
+}
+
+/** An image's tile or a closed group's chip; drags into the open group. */
 export function DraggableChip(
   props: ChannelChipProps & {
     sourceId: string;
@@ -200,24 +215,15 @@ export function DraggableChip(
   },
 ) {
   const { sourceId, draggable, styleGroupId, ...chip } = props;
-  const data: ChipDrag = {
+  const drag = useChipDrag({
     sourceId,
     styleGroupId,
     name: chip.name,
     hex: chip.hex,
     tone: chip.tone,
-  };
-  const drag = useDraggable({ id: useId(), data, disabled: !draggable });
-  return (
-    <ChannelChip
-      {...chip}
-      drag={
-        draggable
-          ? { ref: drag.setNodeRef, listeners: drag.listeners }
-          : undefined
-      }
-    />
-  );
+    draggable,
+  });
+  return <ChannelChip {...chip} drag={drag} />;
 }
 
 /** A chip's face alone, not a control (e.g. inside a row that is one). */
