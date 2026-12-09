@@ -41,7 +41,7 @@ import {
   normalizeDicomWebSeriesUrl,
   parseDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomIndex, DicomLoader } from "@/lib/imaging/dicomIndex";
+import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -1651,23 +1651,29 @@ const Content = (props: Props) => {
     const indexList = await Promise.all(
       imagePropList.map(async ([series, modalityFallback]) => {
         const {
-          pyramids,
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           displayName,
           modality: dicomModality,
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
-        const loader = parseDicomWeb({
-          pyramids,
-          series,
+        const loader = await parseDicomWeb({
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           little_endian: true,
-        }) as DicomLoader;
+        });
+        // TODO --- fix types
         return {
           series,
-          pyramids,
           modality,
           displayName: label,
-          loader,
+          loader: {
+            ...loader,
+            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
+          },
           sourceImageId: crypto.randomUUID(),
         };
       }),

@@ -4,7 +4,7 @@
   "description": "A microscopy viewer for non-experts",
   "scripts": {
     "prepare": "lefthook install",
-    "dev": "vite --mode development",
+    "dev": "vite -l info -d --mode development",
     "demo": "vite --mode development --open '/?src=https://lsp-private-data.s3.amazonaws.com/Minerva/CRC01/document.json'",
     "pages": "tsc && vite build && vite build --config vite.bundle.config.ts",
     "schema": "typescript-json-schema -o 'schema/generic.schema.json' 'src/config/generic.ts' Config",
@@ -84,6 +84,8 @@
     "browser-fs-access": "^0.38.0",
     "dcmjs": "^0.41.0",
     "dexie": "^4.4.2",
+    "dicom-microscopy-viewer": "^0.50.0",
+    "dicomweb-client": "^0.11.3",
     "geotiff": "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
