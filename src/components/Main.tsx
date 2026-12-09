@@ -1665,11 +1665,15 @@ const Content = (props: Props) => {
           seriesInstanceUID,
           little_endian: true,
         });
+        // TODO --- fix types
         return {
           series,
           modality,
           displayName: label,
-          loader,
+          loader: {
+            ...loader,
+            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
+          },
           sourceImageId: crypto.randomUUID(),
         };
       }),
