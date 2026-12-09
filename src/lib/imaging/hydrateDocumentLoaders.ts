@@ -262,15 +262,16 @@ export async function hydrateDocumentLoaders(
         const { series, modality } = im.source;
         if (dicomSeriesSeen.has(series)) break;
         dicomSeriesSeen.add(series);
-        const { pyramids } = await loadDicomWeb(series);
-        const loader = parseDicomWeb({
-          pyramids,
-          series,
+        const { rootUrl, studyInstanceUID, seriesInstanceUID } =
+          await loadDicomWeb(series);
+        const loader = (await parseDicomWeb({
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           little_endian: true,
-        }) as DicomLoader;
+        })) as DicomLoader;
         dicomIndexList.push({
           series,
-          pyramids,
           modality,
           loader,
           sourceImageId: im.id,

@@ -84,6 +84,8 @@
     "browser-fs-access": "^0.38.0",
     "dcmjs": "^0.41.0",
     "dexie": "^4.4.2",
+    "dicom-microscopy-viewer": "^0.50.0",
+    "dicomweb-client": "^0.11.3",
     "geotiff": "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",

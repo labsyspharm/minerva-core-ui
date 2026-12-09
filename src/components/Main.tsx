@@ -1651,20 +1651,22 @@ const Content = (props: Props) => {
     const indexList = await Promise.all(
       imagePropList.map(async ([series, modalityFallback]) => {
         const {
-          pyramids,
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           displayName,
           modality: dicomModality,
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
-        const loader = parseDicomWeb({
-          pyramids,
-          series,
+        const loader = (await parseDicomWeb({
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           little_endian: true,
-        }) as DicomLoader;
+        })) as DicomLoader;
         return {
           series,
-          pyramids,
           modality,
           displayName: label,
           loader,

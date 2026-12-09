@@ -1,10 +1,9 @@
-import { TileLayer } from "@deck.gl/geo-layers";
-import { BitmapLayer } from "@deck.gl/layers";
 import { MultiscaleImageLayer } from "@hms-dbmi/viv";
 import * as dcmjs from "dcmjs";
-import { DicomPixelSource } from "./dicomPixelSource";
+import * as DICOMMicroscopyViewer from "dicom-microscopy-viewer";
+import * as DICOMwebClient from "dicomweb-client";
 import { DicomTIFFImage } from "./dicomTiffImage";
-import { bitmapLayerOpacity, imageFadeParameters } from "./imageOpacity";
+import { imageFadeParameters } from "./imageOpacity";
 import { TILE_CACHE_PROPS } from "./viv";
 
 const { naturalizeDataset } = dcmjs.data.DicomMetaDictionary;
@@ -649,10 +648,16 @@ const dicomSeriesDisplayName = (instance, seriesUrl = "") => {
 
 function dicomWebLoadResult(instances, seriesUrl) {
   const first = instances?.[0];
+  const splitUrl = seriesUrl.split("/");
+  const rootUrl = splitUrl.slice(0, -4).join("/");
+  const studyInstanceUID = splitUrl.slice(-3)[0] || "";
+  const seriesInstanceUID = splitUrl.slice(-3)[2] || "";
   return {
-    pyramids: dicomPyramidsFromInstances(instances),
     displayName: dicomSeriesDisplayName(first, seriesUrl),
     modality: dicomStringTag(first?.Modality) || "SM",
+    studyInstanceUID,
+    seriesInstanceUID,
+    rootUrl,
   };
 }
 
@@ -683,158 +688,13 @@ const toIndexer = (opts) => {
   };
 };
 
-const loadDicom = (meta) => {
-  const { pyramids: rawPyramids, series, little_endian } = meta;
-  const channelKeys = Object.keys(rawPyramids ?? {});
-  if (channelKeys.length === 0) {
-    throw new Error("No DICOMweb pyramid channels.");
-  }
-  // Viv `c` index keys, finest→coarsest levels, frame keys remapped for `c`.
-  const pyramids = pyramidsForChannelIndex(rawPyramids);
-  const primaryLevels = pyramids["0"];
-  if (!Array.isArray(primaryLevels) || primaryLevels.length === 0) {
-    throw new Error("DICOMweb primary pyramid has no levels.");
-  }
-  const finest = primaryLevels[0];
-  const dtype = finest.bits === 8 ? "Uint8" : "Uint16";
-  const metadata = {
-    ID: "Image:0",
-    AquisitionDate: "",
-    Description: "",
-    Pixels: {
-      Channels: channelKeys.map((id, i) => ({
-        ID: `Channel:0:${i}`,
-        Name: `Channel ${id}`,
-        SamplesPerPixel: 1,
-      })),
-      ID: "Pixels:0",
-      DimensionOrder: "XYZCT",
-      Type: dtype,
-      SizeT: 1,
-      SizeZ: 1,
-      SizeC: channelKeys.length,
-      SizeY: finest.height,
-      SizeX: finest.width,
-      PhysicalSizeX: 1,
-      PhysicalSizeY: 1,
-      PhysicalSizeXUnit: "µm",
-      PhysicalSizeYUnit: "µm",
-      PhysicalSizeZUnit: "µm",
-      BigEndian: false,
-      TiffData: channelKeys.map((_, i) => ({
-        IFD: i,
-        PlaneCount: 1,
-        FirstT: 0,
-        FirstC: i,
-        FirstZ: 0,
-        UUID: { FileName: "tmp.tif" },
-      })),
-    },
-  };
-  const pyramidIndexer = toIndexer({
-    metadata,
-    pyramids,
-    series,
-    little_endian,
-  });
-  const labels = ["t", "c", "z", "y", "x"];
-  const planeMeta = {
-    physicalSizes: {
-      x: { size: 1, unit: "µm" },
-      y: { size: 1, unit: "µm" },
-    },
-    photometricInterpretation: 1,
-  };
-  const data = primaryLevels.map(
-    (levelRow, level) =>
-      new DicomPixelSource(
-        (sel) => pyramidIndexer(sel, level),
-        dtype,
-        levelRow.tileSize,
-        [1, channelKeys.length, 1, levelRow.height, levelRow.width],
-        labels,
-        planeMeta,
-      ),
-  );
-  return { data, metadata };
-};
-
 function createTileLayers(meta) {
   const { channelsVisible, colors, contrastLimits, selections } = meta.settings;
-  const anyChannelVisible = (channelsVisible ?? []).some(Boolean);
-  const { imageID, pyramids, dicomLoader, rgbImage } = meta;
-  const loaderPlanes = Array.isArray(dicomLoader)
-    ? dicomLoader
-    : (dicomLoader?.data ?? []);
-  const primaryKey =
-    pyramids["0"] != null ? "0" : Object.keys(pyramids || {})[0];
-  // Raw pyramids are coarsest→finest; last level is full resolution.
-  const primaryLevels = pyramids?.[primaryKey];
-  if (!Array.isArray(primaryLevels) || primaryLevels.length === 0) {
-    console.error("[minerva] dicom: no primary pyramid levels", imageID);
-    return null;
-  }
-  const finest = primaryLevels[primaryLevels.length - 1];
-  const { width, height } = finest;
-  const minZoom = Math.round(-(primaryLevels.length - 1));
+  const { imageID, dicomLoader } = meta;
   const { opacity } = meta;
-  if (rgbImage) {
-    return new TileLayer({
-      // RGB TileLayer has no channelsVisible shader path.
-      visible: anyChannelVisible,
-      id: "rgb_image",
-      modelMatrix: meta.modelMatrix,
-      ...TILE_CACHE_PROPS,
-      getTileData: async ({ index, signal }) => {
-        const { x, y, z } = index;
-        const source = loaderPlanes[Math.abs(-z)];
-        if (!source) return null;
-        try {
-          return await source.getTile({
-            x,
-            y,
-            selection: { z: 0, t: 0, c: 0 },
-            signal,
-          });
-        } catch (e) {
-          if (e !== "__minervaEmptyFramePath" && !(e instanceof AbortError)) {
-            console.error(e);
-          }
-          return null;
-        }
-      },
-      refinementStrategy: "best-available",
-      ...imageFadeParameters(false, opacity),
-      opacity: bitmapLayerOpacity(opacity),
-      tileSize: finest.tileSize || 1024,
-      minZoom,
-      maxZoom: 0,
-      extent: [0, 0, width, height],
-      renderSubLayers: (props) => {
-        const { left, bottom, right, top } = props.tile.bbox;
-        const { x, y, z } = props.tile.index;
-        if (!props.data) return null;
-        const { data, width: tw, height: th } = props.data;
-        return new BitmapLayer(props, {
-          image: new ImageData(data, tw, th),
-          id: `rgb-${z}-${x}-${y}`,
-          bounds: [left, bottom, right, top],
-        });
-      },
-      pickable: true,
-      onClick: () => {},
-    });
-  }
-  if (!loaderPlanes[0]) {
-    console.error(
-      "[minerva] dicom: MultiscaleImageLayer skipped — empty loader planes",
-      imageID,
-    );
-    return null;
-  }
   return new MultiscaleImageLayer({
     visible: true,
-    loader: loaderPlanes,
+    loader: dicomLoader.data,
     refinementStrategy: "best-available",
     ...TILE_CACHE_PROPS,
     // Contrast limits in ID force layer recreate (avoids flash on group switch).
@@ -854,57 +714,52 @@ const listDicomWeb = async (series) => {
   return await readInstances(`${root}/instances/`);
 };
 
-/** Viv plane wrapper: shape must be tczyx so getImageSize() reads [height, width]. */
-const toDicomPlane = (dicomPixelSource) => {
-  class DicomPlane {
-    constructor(props) {
-      this.meta = props.meta;
-      this.dtype = props.dtype;
-      this.samples = props.samples;
-      this.shape = props.shape;
-      this.labels = props.labels;
-      this.series = props.series;
-      this.metadata = props.metadata;
-      this.tileSize = props.tileSize;
-    }
-
-    async getTile(opts) {
-      return dicomPixelSource.getTile(opts);
-    }
-
-    async getRaster(opts) {
-      return dicomPixelSource.getRaster(opts);
-    }
-
-    onTileError(err) {
-      dicomPixelSource.onTileError?.(err);
-    }
-  }
-  return DicomPlane;
-};
-
-const parseDicomWeb = (meta) => {
-  if (!meta?.pyramids) return null;
-  const { data: sources, metadata } = loadDicom({
-    ...meta,
-    little_endian: meta.little_endian ?? true,
+const parseDicomWeb = async (meta) => {
+  const { studyInstanceUID, seriesInstanceUID, rootUrl } = meta;
+  const client = new DICOMwebClient.api.DICOMwebClient({
+    url: rootUrl,
+    verbose: false,
   });
-  const samples = metadata.Pixels.Type === "Uint16" ? 1 : 3;
+  const { data, metadata } = await DICOMMicroscopyViewer.viv.loadDicomWeb({
+    client,
+    studyInstanceUID,
+    seriesInstanceUID,
+  });
+  const { reader, opticalPaths } = metadata;
+  const channels = opticalPaths.map(({ identifier, description }) => {
+    const channel_metadata = reader.getOpticalPathMetadata(identifier);
+    const { SamplesPerPixel } = channel_metadata[0];
+    return {
+      ID: identifier,
+      Name: description,
+      SamplesPerPixel,
+    };
+  });
+  const bits = channels[0]?.BitsStored || 16;
+  const labels = data[0].labels || [];
+  const shapes = data[0].shape || [];
+  const sizes = Object.fromEntries(labels.map((l, i) => [l, shapes[i]]));
   return {
-    metadata,
-    data: sources.map((src) => {
-      const Plane = toDicomPlane(src);
-      return new Plane({
-        metadata,
-        series: meta.series,
-        samples,
-        dtype: src.dtype,
-        tileSize: src.tileSize,
-        shape: src.shape,
-        labels: src.labels,
-        meta: src.meta,
-      });
-    }),
+    metadata: {
+      Pixels: {
+        Channels: channels,
+        ID: "Pixels:0",
+        DimensionOrder: labels.join("").toUpperCase(),
+        Type: data.dtype,
+        SizeT: 1,
+        SizeZ: 1,
+        SizeC: sizes.c || channels.length,
+        SizeY: sizes.y || 0,
+        SizeX: sizes.x || 0,
+        PhysicalSizeX: 1,
+        PhysicalSizeY: 1,
+        PhysicalSizeXUnit: "µm",
+        PhysicalSizeYUnit: "µm",
+        PhysicalSizeZUnit: "µm",
+        BigEndian: false,
+      },
+    },
+    data,
   };
 };
 
@@ -936,9 +791,5 @@ export {
   isDicomWebSeriesUrl,
   isDicomWeb,
   createTileLayers,
-  readInstances,
-  readMetadata,
-  computeImagePyramid,
   parseDicomWeb,
-  loadDicom,
 };

@@ -11,15 +11,4 @@ export type DicomIndex = {
   modality: string;
   sourceImageId: string;
   loader: DicomLoader;
-  pyramids: {
-    [k: string]: {
-      width: number;
-      height: number;
-      extent: [number, number, number, number];
-      frameMappings: {
-        [k: string]: string[];
-      };
-      tileSize: number;
-    }[];
-  };
 };

@@ -3,12 +3,12 @@ import {
   fitChannelGmmContrastFromUint16,
 } from "@/lib/imaging/autoContrast";
 import { isGmmEligible } from "@/lib/imaging/channelKind";
+import type { LoaderEntry } from "@/lib/imaging/loaderEntries";
 import {
   hasOwnLimits,
   looksLikeImportDefaultLimits,
 } from "@/lib/imaging/sourceChannelStyle";
 import type { Channel, ChannelGroupChannel } from "@/lib/stores/documentStore";
-import type { LoaderEntry } from "@/lib/imaging/loaderEntries";
 import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
