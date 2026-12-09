@@ -41,7 +41,7 @@ import {
   normalizeDicomWebSeriesUrl,
   parseDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomIndex, DicomLoader } from "@/lib/imaging/dicomIndex";
+import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -1659,12 +1659,12 @@ const Content = (props: Props) => {
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
-        const loader = (await parseDicomWeb({
+        const loader = await parseDicomWeb({
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
           little_endian: true,
-        })) as DicomLoader;
+        });
         return {
           series,
           modality,

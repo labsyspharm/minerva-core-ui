@@ -741,6 +741,9 @@ const parseDicomWeb = async (meta) => {
   const sizes = Object.fromEntries(labels.map((l, i) => [l, shapes[i]]));
   return {
     metadata: {
+      ID: "Image:0",
+      AquisitionDate: "",
+      Description: "",
       Pixels: {
         Channels: channels,
         ID: "Pixels:0",
@@ -757,6 +760,14 @@ const parseDicomWeb = async (meta) => {
         PhysicalSizeYUnit: "µm",
         PhysicalSizeZUnit: "µm",
         BigEndian: false,
+        TiffData: channels.map((_, i) => ({
+          IFD: i,
+          PlaneCount: 1,
+          FirstT: 0,
+          FirstC: i,
+          FirstZ: 0,
+          UUID: { FileName: "tmp.tif" },
+        })),
       },
     },
     data,
