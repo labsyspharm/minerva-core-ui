@@ -270,10 +270,14 @@ export async function hydrateDocumentLoaders(
           seriesInstanceUID,
           little_endian: true,
         });
+        // TODO --- fix types
         dicomIndexList.push({
           series,
           modality,
-          loader,
+          loader: {
+            ...loader,
+            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
+          },
           sourceImageId: im.id,
         });
         break;
