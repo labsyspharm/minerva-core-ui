@@ -1,5 +1,5 @@
 import { resolveImageContentRole } from "@/lib/imaging/channelKind";
-import { loadDicomWeb } from "@/lib/imaging/dicom";
+import { loadDicomWeb, parseDicomWeb } from "@/lib/imaging/dicom.js";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import {
   ensureFileHandlePermission,
@@ -262,7 +262,14 @@ export async function hydrateDocumentLoaders(
         const { series, modality } = im.source;
         if (dicomSeriesSeen.has(series)) break;
         dicomSeriesSeen.add(series);
-        const { loader } = await loadDicomWeb(series);
+        const { rootUrl, studyInstanceUID, seriesInstanceUID } =
+          await loadDicomWeb(series);
+        const loader = await parseDicomWeb({
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
+          little_endian: true,
+        });
         dicomIndexList.push({
           series,
           modality,

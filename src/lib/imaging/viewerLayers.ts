@@ -25,7 +25,7 @@ import type {
 } from "@/lib/stores/documentStore";
 import { buildImageViewerSignature } from "@/lib/viewer/imageViewerSignature";
 import type { JpegExportTransfer } from "./cubeRootEncoding";
-import { createTileLayers } from "./dicom";
+import { createTileLayers } from "./dicom.js";
 import type { DicomIndex } from "./dicomIndex";
 import { orientationForImage } from "./imageOrientation";
 import { createJpegLayers } from "./jpeg.js";

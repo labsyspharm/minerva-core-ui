@@ -33,7 +33,7 @@ import { detectUrlImageFormat } from "@/lib/imaging/detectImageUrl";
 import {
   isDicomWebSeriesUrl,
   normalizeDicomWebSeriesUrl,
-} from "@/lib/imaging/dicom";
+} from "@/lib/imaging/dicom.js";
 import {
   ensureFileHandlePermission,
   fileHandleFromDataTransferItem,

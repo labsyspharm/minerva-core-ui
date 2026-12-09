@@ -1,7 +1,7 @@
 import {
   isDicomWebSeriesUrl,
   normalizeDicomWebSeriesUrl,
-} from "@/lib/imaging/dicom";
+} from "@/lib/imaging/dicom.js";
 
 /**
  * What `?src=` should open on the public viewer.

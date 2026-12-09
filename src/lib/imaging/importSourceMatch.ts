@@ -1,4 +1,4 @@
-import { normalizeDicomWebSeriesUrl } from "@/lib/imaging/dicom";
+import { normalizeDicomWebSeriesUrl } from "@/lib/imaging/dicom.js";
 import { getPersistedFileHandle } from "@/lib/persistence/fileHandles";
 import type { Image } from "@/lib/stores/documentSchema";
 
