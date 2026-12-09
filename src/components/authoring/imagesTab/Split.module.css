@@ -238,6 +238,16 @@
   right: calc(100% + 6px);
 }
 
+/* The grip takes the gap up to its chip too. */
+.lineHandle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 6px;
+}
+
 /* In the list's eye column. The chip starts one indent over, and .eyeCell
    pads its icon 2px, so the same pad keeps the two eyes aligned. */
 .lineEye {

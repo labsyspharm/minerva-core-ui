@@ -38,6 +38,7 @@
     "react"
   ],
   "dependencies": {
+    "@cornerstonejs/codec-libjxl": "1.2.0",
     "@deck.gl/core": "9.3.3",
     "@deck.gl/extensions": "9.3.3",
     "@deck.gl/geo-layers": "9.3.3",
@@ -51,6 +52,8 @@
     "@duckdb/duckdb-wasm": "1.32.0",
     "@hms-dbmi/viv": "0.22.1",
     "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/png": "3.1.1",
+    "@jsquash/webp": "1.5.0",
     "@loaders.gl/3d-tiles": "4.4.5",
     "@loaders.gl/core": "4.4.5",
     "@loaders.gl/gis": "4.4.5",
@@ -86,7 +89,7 @@
     "idb-keyval": "^6.2.1",
     "lefthook": "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
-    "onnxruntime-web": "^1.24.1",
+    "onnxruntime-web": "1.24.1",
     "polygon-clipping": "^0.15.7",
     "psudo": "0.18.1",
     "react": "^18.3.1",

@@ -41,7 +41,7 @@ function downloadStory(): void {
 
 /**
  * The author's bar: menu, wordmark, undo and redo, the story's title (a
- * name: a click, its pencil or F2 renames it; autosave keeps it) and Preview.
+ * name: a click or its pencil renames it; autosave keeps it) and Preview.
  */
 export function StoryTitleBar(props: StoryTitleBarProps) {
   const title = useDocumentStore((s) => s.metadata.title ?? "");

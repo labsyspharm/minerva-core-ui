@@ -96,7 +96,7 @@ function isImageDrawn(state: ChannelState, units: Unit[]) {
 /**
  * The author Images tab: channel groups fill the top half of the panel and
  * images the bottom half, each scrolling on its own; either header folds its
- * half away and the other takes the room. A group line shows its channels by
+ * half away and the other takes the room. With no groups, images fill it. A group line shows its channels by
  * name on one row, an image its channels as tiles on two ("+N" shows all).
  * Each image's eye hides or shows it. A group's "+" turns the image tiles
  * into its add list (`adding`): a click adds a channel, until Done or Escape.
@@ -150,7 +150,10 @@ export function ImagesTab(props: {
   );
   const unitsOf = (image: Image) => units.get(image.id) ?? [];
   const tab = props.renderUpload({
-    split: { dock: !groupsFolded, body: !imagesFolded },
+    split: {
+      dock: !groupsFolded && state.groups.length > 0,
+      body: !imagesFolded,
+    },
     picking: Boolean(addingGroup),
     bodyClassName: addingGroup ? styles.addingFrame : undefined,
     dockAfter: showGroups ? (
@@ -269,7 +272,12 @@ function dropChip(dragged: Active, over: Over | null) {
   const target = over?.data.current as DropTarget | undefined;
   if (!chip.fromGroupId) {
     if (target?.open) {
-      channelActions.addToGroup(target.groupId, chip.sourceId, target.lineOf);
+      channelActions.addToGroup(
+        target.groupId,
+        chip.sourceId,
+        target.lineOf,
+        chip.styleGroupId,
+      );
     }
   } else if (!over) {
     channelActions.removeFromGroup(chip.fromGroupId, chip.sourceId);

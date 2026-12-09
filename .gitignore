@@ -18,3 +18,4 @@ CLAUDE.md
 !.cursor/hooks.json
 !.cursor/hooks/
 !.cursor/hooks/**
+.vite/
