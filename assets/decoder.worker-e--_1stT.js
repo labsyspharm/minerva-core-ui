@@ -24,26 +24,26 @@ let __tla = (async ()=>{
     addDecoder([
         undefined,
         1
-    ], ()=>import('./raw-B_BpORTx.js').then((m)=>m.default), false);
-    addDecoder(5, ()=>import('./lzw-Dl0eamvu.js').then((m)=>m.default));
+    ], ()=>import('./raw-D_2r5J73.js').then((m)=>m.default), false);
+    addDecoder(5, ()=>import('./lzw-CQfDs0nE.js').then((m)=>m.default));
     addDecoder(6, ()=>{
         throw new Error('old style JPEG compression is not supported.');
     });
-    addDecoder(7, ()=>import('./jpeg-CUT8-y5x.js').then((m)=>m.default));
+    addDecoder(7, ()=>import('./jpeg-CKXaYLPv.js').then((m)=>m.default));
     addDecoder([
         8,
         32946
-    ], ()=>import('./deflate-BsY-35f8.js').then((m)=>m.default));
-    addDecoder(32773, ()=>import('./packbits-BBbLXJ9e.js').then((m)=>m.default));
-    addDecoder(34887, ()=>import('./lerc-B8lfSWC2.js').then(async (m)=>{
+    ], ()=>import('./deflate-CMtxcgvs.js').then((m)=>m.default));
+    addDecoder(32773, ()=>import('./packbits-CJU-W7sh.js').then((m)=>m.default));
+    addDecoder(34887, ()=>import('./lerc-CGkdIpuK.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50000, ()=>import('./zstd-BSzf_GLn.js').then(async (m)=>{
+    addDecoder(50000, ()=>import('./zstd-DSso6oIu.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50001, ()=>import('./webimage-B3Vxy463.js').then((m)=>m.default), false);
+    addDecoder(50001, ()=>import('./webimage-amBMrg6G.js').then((m)=>m.default), false);
     function decodeRowAcc(row, stride) {
         let length = row.length - stride;
         let offset = 0;
@@ -1782,6 +1782,8 @@ let __tla = (async ()=>{
         "browser-fs-access": "^0.38.0",
         dcmjs: "^0.41.0",
         dexie: "^4.4.2",
+        "dicom-microscopy-viewer": "^0.50.0",
+        "dicomweb-client": "^0.11.3",
         geotiff: "2.1.4-beta.0",
         "gl-matrix": "^3.4.3",
         "idb-keyval": "^6.2.1",
