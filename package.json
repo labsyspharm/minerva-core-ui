@@ -82,7 +82,6 @@
     "@uiw/react-color-saturation": "^2.10.3",
     "@uiw/react-md-editor": "^4.0.11",
     "browser-fs-access": "^0.38.0",
-    "dcmjs": "^0.41.0",
     "dexie": "^4.4.2",
     "dicom-microscopy-viewer": "^0.50.0",
     "dicomweb-client": "^0.11.3",
