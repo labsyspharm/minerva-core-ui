@@ -1,7 +1,7 @@
 /**
- * The color names Optimize colors can aim a row at, most used first: the C3
- * terms psudo can meet. It meets a name only when that's the color's top C3
- * term, which C3's other 120 terms never are.
+ * The color names Optimize colors can aim a row at, most used first: psudo's
+ * `reachable_color_names()`, spaced. C3's other 120 terms are never a color's
+ * top term, so psudo can't meet them.
  */
 const NAMES = [
   "green",
