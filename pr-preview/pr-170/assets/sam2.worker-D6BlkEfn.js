@@ -14351,6 +14351,80 @@ ${a}`, d = r.createShaderModule({
             return Ze;
         }
     });
+    const dependencies = {
+        "@cornerstonejs/codec-libjxl": "1.2.0",
+        "@deck.gl/core": "9.3.3",
+        "@deck.gl/extensions": "9.3.3",
+        "@deck.gl/geo-layers": "9.3.3",
+        "@deck.gl/layers": "9.3.3",
+        "@deck.gl/mesh-layers": "9.3.3",
+        "@deck.gl/react": "9.3.3",
+        "@deck.gl/widgets": "9.3.3",
+        "@dnd-kit/core": "6.3.1",
+        "@dnd-kit/sortable": "10.0.0",
+        "@dnd-kit/utilities": "3.2.2",
+        "@duckdb/duckdb-wasm": "1.32.0",
+        "@hms-dbmi/viv": "0.22.1",
+        "@jsquash/jpeg": "^1.6.0",
+        "@jsquash/png": "3.1.1",
+        "@jsquash/webp": "1.5.0",
+        "@loaders.gl/3d-tiles": "4.4.5",
+        "@loaders.gl/core": "4.4.5",
+        "@loaders.gl/gis": "4.4.5",
+        "@loaders.gl/gltf": "4.4.5",
+        "@loaders.gl/images": "4.4.5",
+        "@loaders.gl/loader-utils": "4.4.5",
+        "@loaders.gl/mvt": "4.4.5",
+        "@loaders.gl/schema": "4.4.5",
+        "@loaders.gl/terrain": "4.4.5",
+        "@loaders.gl/textures": "4.4.5",
+        "@loaders.gl/tiles": "4.4.5",
+        "@luma.gl/constants": "9.3.3",
+        "@luma.gl/core": "9.3.3",
+        "@luma.gl/engine": "9.3.3",
+        "@luma.gl/gltf": "9.3.3",
+        "@luma.gl/shadertools": "9.3.3",
+        "@luma.gl/webgl": "9.3.3",
+        "@math.gl/core": "^4.1.0",
+        "@math.gl/web-mercator": "^4.1.0",
+        "@tanstack/react-router": "^1.168.21",
+        "@types/wicg-file-system-access": "^2023.10.5",
+        "@uiw/color-convert": "^2.10.3",
+        "@uiw/react-color": "^2.9.6",
+        "@uiw/react-color-alpha": "^2.10.3",
+        "@uiw/react-color-hue": "^2.10.3",
+        "@uiw/react-color-saturation": "^2.10.3",
+        "@uiw/react-md-editor": "^4.0.11",
+        "browser-fs-access": "^0.38.0",
+        dcmjs: "^0.41.0",
+        dexie: "^4.4.2",
+        geotiff: "2.1.4-beta.0",
+        "gl-matrix": "^3.4.3",
+        "idb-keyval": "^6.2.1",
+        lefthook: "^2.1.1",
+        "lzw-tiff-decoder": "^0.1.1",
+        "onnxruntime-web": "1.24.1",
+        "polygon-clipping": "^0.15.7",
+        psudo: "0.19.0",
+        react: "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-is": "^18.3.1",
+        "react-markdown": "^10.1.0",
+        "stable-hash": "^0.0.6",
+        tiffwriter: "^0.1.7",
+        "ua-parser-js": "^1.0.41",
+        "vite-plugin-svgr": "^4.3.0",
+        zod: "^3.25.76",
+        zundo: "^2.3.0",
+        zustand: "^5.0.8"
+    };
+    function jsDelivr(name, file) {
+        const version = dependencies[name];
+        if (!/^\d+\.\d+\.\d+$/.test(version)) {
+            throw new Error(`Pin ${name} to an exact version to load it from jsDelivr`);
+        }
+        return `https://cdn.jsdelivr.net/npm/${name}@${version}/${file}`;
+    }
     const ENCODER_MODEL_URL = "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/vision_encoder.onnx";
     const ENCODER_DATA_URL = "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/vision_encoder.onnx_data";
     const DECODER_MODEL_URL = "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/prompt_encoder_mask_decoder.onnx";
@@ -14554,7 +14628,7 @@ ${a}`, d = r.createShaderModule({
             };
         }
     }
-    ne.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ne.versions.web}/dist/`;
+    ne.wasm.wasmPaths = jsDelivr("onnxruntime-web", "dist/");
     let sam2 = null;
     async function ensureLoaded() {
         if (!sam2) {

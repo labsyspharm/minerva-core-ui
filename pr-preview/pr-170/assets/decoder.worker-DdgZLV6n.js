@@ -24,26 +24,26 @@ let __tla = (async ()=>{
     addDecoder([
         undefined,
         1
-    ], ()=>import('./raw-CcjtMGZR.js').then((m)=>m.default), false);
-    addDecoder(5, ()=>import('./lzw-D_WM0NUE.js').then((m)=>m.default));
+    ], ()=>import('./raw-DrpypcND.js').then((m)=>m.default), false);
+    addDecoder(5, ()=>import('./lzw-A8WLf4H2.js').then((m)=>m.default));
     addDecoder(6, ()=>{
         throw new Error('old style JPEG compression is not supported.');
     });
-    addDecoder(7, ()=>import('./jpeg-Czkcj1vY.js').then((m)=>m.default));
+    addDecoder(7, ()=>import('./jpeg-Cd6plhUz.js').then((m)=>m.default));
     addDecoder([
         8,
         32946
-    ], ()=>import('./deflate-5x1CtTRJ.js').then((m)=>m.default));
-    addDecoder(32773, ()=>import('./packbits-DjcVByMT.js').then((m)=>m.default));
-    addDecoder(34887, ()=>import('./lerc-cS3xLonO.js').then(async (m)=>{
+    ], ()=>import('./deflate-BrVnMRxw.js').then((m)=>m.default));
+    addDecoder(32773, ()=>import('./packbits-IBri6hl1.js').then((m)=>m.default));
+    addDecoder(34887, ()=>import('./lerc-DdNjnb-1.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50000, ()=>import('./zstd-WFU9Gkvb.js').then(async (m)=>{
+    addDecoder(50000, ()=>import('./zstd-CRdYbrgs.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50001, ()=>import('./webimage-CFnrVc6w.js').then((m)=>m.default), false);
+    addDecoder(50001, ()=>import('./webimage-og4RQNV_.js').then((m)=>m.default), false);
     function decodeRowAcc(row, stride) {
         let length = row.length - stride;
         let offset = 0;
@@ -1735,10 +1735,88 @@ let __tla = (async ()=>{
         if (0 === g.length) throw Error("Failed to decode with LZW decoder.");
         return g;
     }
+    const dependencies = {
+        "@cornerstonejs/codec-libjxl": "1.2.0",
+        "@deck.gl/core": "9.3.3",
+        "@deck.gl/extensions": "9.3.3",
+        "@deck.gl/geo-layers": "9.3.3",
+        "@deck.gl/layers": "9.3.3",
+        "@deck.gl/mesh-layers": "9.3.3",
+        "@deck.gl/react": "9.3.3",
+        "@deck.gl/widgets": "9.3.3",
+        "@dnd-kit/core": "6.3.1",
+        "@dnd-kit/sortable": "10.0.0",
+        "@dnd-kit/utilities": "3.2.2",
+        "@duckdb/duckdb-wasm": "1.32.0",
+        "@hms-dbmi/viv": "0.22.1",
+        "@jsquash/jpeg": "^1.6.0",
+        "@jsquash/png": "3.1.1",
+        "@jsquash/webp": "1.5.0",
+        "@loaders.gl/3d-tiles": "4.4.5",
+        "@loaders.gl/core": "4.4.5",
+        "@loaders.gl/gis": "4.4.5",
+        "@loaders.gl/gltf": "4.4.5",
+        "@loaders.gl/images": "4.4.5",
+        "@loaders.gl/loader-utils": "4.4.5",
+        "@loaders.gl/mvt": "4.4.5",
+        "@loaders.gl/schema": "4.4.5",
+        "@loaders.gl/terrain": "4.4.5",
+        "@loaders.gl/textures": "4.4.5",
+        "@loaders.gl/tiles": "4.4.5",
+        "@luma.gl/constants": "9.3.3",
+        "@luma.gl/core": "9.3.3",
+        "@luma.gl/engine": "9.3.3",
+        "@luma.gl/gltf": "9.3.3",
+        "@luma.gl/shadertools": "9.3.3",
+        "@luma.gl/webgl": "9.3.3",
+        "@math.gl/core": "^4.1.0",
+        "@math.gl/web-mercator": "^4.1.0",
+        "@tanstack/react-router": "^1.168.21",
+        "@types/wicg-file-system-access": "^2023.10.5",
+        "@uiw/color-convert": "^2.10.3",
+        "@uiw/react-color": "^2.9.6",
+        "@uiw/react-color-alpha": "^2.10.3",
+        "@uiw/react-color-hue": "^2.10.3",
+        "@uiw/react-color-saturation": "^2.10.3",
+        "@uiw/react-md-editor": "^4.0.11",
+        "browser-fs-access": "^0.38.0",
+        dcmjs: "^0.41.0",
+        dexie: "^4.4.2",
+        geotiff: "2.1.4-beta.0",
+        "gl-matrix": "^3.4.3",
+        "idb-keyval": "^6.2.1",
+        lefthook: "^2.1.1",
+        "lzw-tiff-decoder": "^0.1.1",
+        "onnxruntime-web": "1.24.1",
+        "polygon-clipping": "^0.15.7",
+        psudo: "0.19.0",
+        react: "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-is": "^18.3.1",
+        "react-markdown": "^10.1.0",
+        "stable-hash": "^0.0.6",
+        tiffwriter: "^0.1.7",
+        "ua-parser-js": "^1.0.41",
+        "vite-plugin-svgr": "^4.3.0",
+        zod: "^3.25.76",
+        zundo: "^2.3.0",
+        zustand: "^5.0.8"
+    };
+    function jsDelivr(name, file) {
+        const version = dependencies[name];
+        if (!/^\d+\.\d+\.\d+$/.test(version)) {
+            throw new Error(`Pin ${name} to an exact version to load it from jsDelivr`);
+        }
+        return `https://cdn.jsdelivr.net/npm/${name}@${version}/${file}`;
+    }
     function samplesPerTile(fileDirectory) {
         const bits = fileDirectory.BitsPerSample;
         const samples = fileDirectory.PlanarConfiguration === 2 ? 1 : fileDirectory.SamplesPerPixel ?? (typeof bits === "number" ? 1 : bits?.length ?? 1);
         return Math.max(1, samples);
+    }
+    function bitsPerSample(fileDirectory) {
+        const bits = fileDirectory.BitsPerSample;
+        return typeof bits === "number" ? bits : bits?.[0] ?? 8;
     }
     class LZWDecoder extends BaseDecoder {
         maxUncompressedSize;
@@ -1746,9 +1824,7 @@ let __tla = (async ()=>{
             super();
             const width = fileDirectory.TileWidth || fileDirectory.ImageWidth;
             const height = fileDirectory.TileLength || fileDirectory.ImageLength;
-            const bits = fileDirectory.BitsPerSample;
-            const bits0 = typeof bits === "number" ? bits : bits?.[0] ?? 8;
-            this.maxUncompressedSize = Math.ceil(width * height * (bits0 / 8) * samplesPerTile(fileDirectory));
+            this.maxUncompressedSize = Math.ceil(width * height * (bitsPerSample(fileDirectory) / 8) * samplesPerTile(fileDirectory));
         }
         async decodeBlock(buffer) {
             const bytes = new Uint8Array(buffer);
@@ -1765,7 +1841,12 @@ let __tla = (async ()=>{
             }
         };
     }
-    let geotiffJpegDecoder;
+    function geotiffDecoder(code) {
+        return getDecoder({
+            Compression: code
+        }).then((decoder)=>decoder.constructor);
+    }
+    const geotiffJpegDecoder = geotiffDecoder(7);
     class MozJpegDecoder extends BaseDecoder {
         fileDirectory;
         tablesPrefix;
@@ -1837,14 +1918,194 @@ let __tla = (async ()=>{
             }
         }
     }
+    function toTile(raster, fileDirectory) {
+        const { data, width, height, channels, order = [
+            0,
+            1,
+            2,
+            3
+        ] } = raster;
+        const samples = samplesPerTile(fileDirectory);
+        if (samples > Math.min(channels, order.length)) {
+            throw new Error(`${samples}-sample tile from a ${channels}-channel image`);
+        }
+        const outW = fileDirectory.TileWidth ?? width;
+        const outH = fileDirectory.TileLength ?? height;
+        const out = new (data.BYTES_PER_ELEMENT === 2 ? Uint16Array : Uint8Array)(outW * outH * samples);
+        for(let y = 0; y < Math.min(height, outH); y++){
+            for(let x = 0; x < Math.min(width, outW); x++){
+                for(let c = 0; c < samples; c++){
+                    out[(y * outW + x) * samples + c] = data[(y * width + x) * channels + order[c]];
+                }
+            }
+        }
+        return out.buffer;
+    }
+    function fromRaster(decode) {
+        return class extends BaseDecoder {
+            async decode(fileDirectory, buffer) {
+                return toTile(await decode(buffer, fileDirectory), fileDirectory);
+            }
+        };
+    }
+    function once(load) {
+        let loaded;
+        return ()=>{
+            loaded ??= load();
+            return loaded;
+        };
+    }
+    function cornerstone(url, decoderName) {
+        const decoder = once(()=>import(url).then(async (m)=>{
+                await m.__tla;
+                return m;
+            }).then(async ({ default: create })=>new (await create())[decoderName]()));
+        return fromRaster(async (buffer)=>{
+            const d = await decoder();
+            d.getEncodedBuffer(buffer.byteLength).set(new Uint8Array(buffer));
+            d.decode();
+            const { width, height, bitsPerSample: bitsPerSample2, componentCount } = d.getFrameInfo();
+            const bytes = d.getDecodedBuffer().slice();
+            const data = bitsPerSample2 > 8 ? new Uint16Array(bytes.buffer) : bytes;
+            return {
+                data,
+                width,
+                height,
+                channels: componentCount
+            };
+        });
+    }
+    function jsquash(url) {
+        const decode = once(()=>import(url).then(async (m)=>{
+                await m.__tla;
+                return m;
+            }).then((module)=>module.default));
+        return fromRaster(async (buffer, fileDirectory)=>{
+            const bitDepth = bitsPerSample(fileDirectory) > 8 ? 16 : 8;
+            const image = await (await decode())(buffer, {
+                bitDepth
+            });
+            const { width, height } = image;
+            const data = image.data.slice();
+            image.free?.();
+            const order = samplesPerTile(fileDirectory) === 2 ? [
+                0,
+                3
+            ] : void 0;
+            return {
+                data,
+                width,
+                height,
+                channels: 4,
+                order
+            };
+        });
+    }
+    const IMAGE_CODECS = [
+        [
+            [
+                7
+            ],
+            "image/jpeg",
+            geotiffJpegDecoder
+        ],
+        [
+            [
+                34933
+            ],
+            "image/png",
+            jsquash(jsDelivr("@jsquash/png", "decode.js"))
+        ],
+        [
+            [
+                50001
+            ],
+            "image/webp",
+            jsquash(jsDelivr("@jsquash/webp", "decode.js"))
+        ],
+        [
+            [
+                50002,
+                52546
+            ],
+            "image/jxl",
+            cornerstone(jsDelivr("@cornerstonejs/codec-libjxl", "dist/jpegxlwasm_decode.js"), "JpegXLDecoder")
+        ]
+    ];
+    const RGB_ORDER = {
+        RGBA: [
+            0,
+            1,
+            2
+        ],
+        RGBX: [
+            0,
+            1,
+            2
+        ],
+        BGRA: [
+            2,
+            1,
+            0
+        ],
+        BGRX: [
+            2,
+            1,
+            0
+        ]
+    };
+    async function decodeInBrowser(buffer, type) {
+        const decoder = new ImageDecoder({
+            data: buffer,
+            type,
+            colorSpaceConversion: "none"
+        });
+        const { image } = await decoder.decode().finally(()=>decoder.close());
+        try {
+            const order = RGB_ORDER[image.format];
+            if (!order) throw new Error(`Unexpected frame format ${image.format}`);
+            const data = new Uint8Array(image.allocationSize());
+            await image.copyTo(data);
+            const { width, height } = image.visibleRect;
+            return {
+                data,
+                width,
+                height,
+                channels: 4,
+                order
+            };
+        } finally{
+            image.close();
+        }
+    }
+    function browserFirst(type, fallback) {
+        const failed = new Set();
+        return class extends BaseDecoder {
+            async decode(fd, buffer) {
+                const samples = samplesPerTile(fd);
+                const grayOrRgb = samples === 1 || samples === 3 && fd.PhotometricInterpretation === 2;
+                if (bitsPerSample(fd) === 8 && grayOrRgb && !fd.JPEGTables && !failed.has(samples)) {
+                    const raster = await decodeInBrowser(buffer, type).catch(()=>null);
+                    if (raster) return toTile(raster, fd);
+                    failed.add(samples);
+                }
+                const Decoder = await fallback;
+                return new Decoder(fd).decode(fd, buffer);
+            }
+        };
+    }
+    function registerImageCodec(codes, type, fallback) {
+        const Decoder = browserFirst(type, fallback);
+        addDecoder(codes, ()=>Promise.resolve(Decoder));
+    }
+    for (const codec of IMAGE_CODECS)registerImageCodec(...codec);
     function registerLzwDecoder() {
         addDecoder(5, ()=>Promise.resolve(LZWDecoder));
     }
     function registerJpegDecoder() {
-        geotiffJpegDecoder = getDecoder({
-            Compression: 7
-        }).then((decoder)=>decoder.constructor);
-        addDecoder(7, ()=>Promise.resolve(MozJpegDecoder));
+        registerImageCodec([
+            7
+        ], "image/jpeg", MozJpegDecoder);
     }
     function registerDeflateDecoder() {
         if (typeof DecompressionStream === "undefined") return;

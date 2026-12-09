@@ -1,6 +1,59 @@
 /* @ts-self-types="./psudo.d.ts" */
 
 /**
+ * Per-channel name status for an already-optimized display sRGB palette (0–1).
+ *
+ * `name_status[i]` is `""` (no name), `met`, `unmet-infeasible`, `unmet-conflict`,
+ * or `unknown-name`. `reads_as[i]` is the C3 argmax of that channel.
+ */
+class ColorNameStatusReport {
+    static __wrap(ptr) {
+        const obj = Object.create(ColorNameStatusReport.prototype);
+        obj.__wbg_ptr = ptr;
+        ColorNameStatusReportFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ColorNameStatusReportFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_colornamestatusreport_free(ptr, 0);
+    }
+    /**
+     * @returns {Float32Array}
+     */
+    get name_probability() {
+        const ret = wasm.colornamestatusreport_name_probability(this.__wbg_ptr);
+        var v1 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * @returns {string[]}
+     */
+    get name_status() {
+        const ret = wasm.colornamestatusreport_name_status(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * @returns {string[]}
+     */
+    get reads_as() {
+        const ret = wasm.colornamestatusreport_reads_as(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+}
+if (Symbol.dispose) ColorNameStatusReport.prototype[Symbol.dispose] = ColorNameStatusReport.prototype.free;
+
+/**
  * Profiled finalization result for browser performance experiments.
  */
 class FinalizePaletteWasmResult {
@@ -182,6 +235,51 @@ class FinalizePaletteWasmResult {
 if (Symbol.dispose) FinalizePaletteWasmResult.prototype[Symbol.dispose] = FinalizePaletteWasmResult.prototype.free;
 
 /**
+ * Best C3 term for a display sRGB triple. `r`, `g`, `b` are 0–255.
+ */
+class NameColor {
+    static __wrap(ptr) {
+        const obj = Object.create(NameColor.prototype);
+        obj.__wbg_ptr = ptr;
+        NameColorFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        NameColorFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_namecolor_free(ptr, 0);
+    }
+    /**
+     * @returns {number}
+     */
+    get probability() {
+        const ret = wasm.namecolor_probability(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get term() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.namecolor_term(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) NameColor.prototype[Symbol.dispose] = NameColor.prototype.free;
+
+/**
  * One NM restart result for WASM worker pools (`run_nm_restart`).
  */
 class NmRestartWasmResult {
@@ -307,6 +405,37 @@ function channel_gmm(array, subsample, tol, max_iter, n_runs) {
 }
 
 /**
+ * @param {Float32Array} srgb
+ * @param {Uint16Array} locked_colors
+ * @param {Uint16Array} luminance_values
+ * @param {string[]} names
+ * @returns {ColorNameStatusReport}
+ */
+function color_name_status(srgb, locked_colors, luminance_values, names) {
+    const ptr0 = passArrayF32ToWasm0(srgb, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passArray16ToWasm0(locked_colors, wasm.__wbindgen_malloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ptr2 = passArray16ToWasm0(luminance_values, wasm.__wbindgen_malloc);
+    const len2 = WASM_VECTOR_LEN;
+    const ptr3 = passArrayJsValueToWasm0(names, wasm.__wbindgen_malloc);
+    const len3 = WASM_VECTOR_LEN;
+    const ret = wasm.color_name_status(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+    return ColorNameStatusReport.__wrap(ret);
+}
+
+/**
+ * Accepted C3 color-name terms, in vocabulary order.
+ * @returns {string[]}
+ */
+function color_names() {
+    const ret = wasm.color_names();
+    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+    return v1;
+}
+
+/**
  * Polish + refine best OKLab and return display-encoded sRGB (after parallel restarts).
  * @param {Uint16Array} colors
  * @param {Uint16Array} locked_colors
@@ -391,6 +520,17 @@ function ln(array) {
     var v2 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
     wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
     return v2;
+}
+
+/**
+ * @param {number} r
+ * @param {number} g
+ * @param {number} b
+ * @returns {NameColor}
+ */
+function name_color(r, g, b) {
+    const ret = wasm.name_color(r, g, b);
+    return NameColor.__wrap(ret);
 }
 
 /**
@@ -661,15 +801,24 @@ function __wbg_get_imports() {
     };
 }
 
+const ColorNameStatusReportFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_colornamestatusreport_free(ptr, 1));
 const FinalizePaletteWasmResultFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_finalizepalettewasmresult_free(ptr, 1));
+const NameColorFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_namecolor_free(ptr, 1));
 const NmRestartWasmResultFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_nmrestartwasmresult_free(ptr, 1));
 (typeof FinalizationRegistry === 'undefined')
     ? { }
     : new FinalizationRegistry(ptr => wasm.__wbg_optimizemetricsresult_free(ptr, 1));
+(typeof FinalizationRegistry === 'undefined')
+    ? { }
+    : new FinalizationRegistry(ptr => wasm.__wbg_optimizestatusresult_free(ptr, 1));
 
 function addToExternrefTable0(obj) {
     const idx = wasm.__externref_table_alloc();
@@ -745,6 +894,17 @@ function debugString(val) {
 function getArrayF32FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getFloat32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
+}
+
+function getArrayJsValueFromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    const mem = getDataViewMemory0();
+    const result = [];
+    for (let i = ptr; i < ptr + 4 * len; i += 4) {
+        result.push(wasm.__wbindgen_externrefs.get(mem.getUint32(i, true)));
+    }
+    wasm.__externref_drop_slice(ptr, len);
+    return result;
 }
 
 function getArrayU8FromWasm0(ptr, len) {
@@ -950,7 +1110,7 @@ async function __wbg_init(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL(""+new URL('psudo_bg-DCsE2R2g.wasm', import.meta.url).href+"", import.meta.url);
+        module_or_path = new URL(""+new URL('psudo_bg-Dum9jU-s.wasm', import.meta.url).href+"", import.meta.url);
     }
     const imports = __wbg_get_imports();
 
@@ -978,6 +1138,25 @@ function cloneFloat32(src) {
   const out = new Float32Array(src.length);
   out.set(src);
   return out;
+}
+
+function packNameStatus(result) {
+  const probability = cloneFloat32(result.name_probability);
+  return {
+    result: {
+      name_status: result.name_status,
+      reads_as: result.reads_as,
+      name_probability: probability,
+    },
+    transfer: [probability.buffer],
+  };
+}
+
+function packNameColor(result) {
+  return {
+    result: { term: result.term, probability: result.probability },
+    transfer: [],
+  };
 }
 
 function packResult(result) {
@@ -1137,6 +1316,15 @@ self.onmessage = async (event) => {
       case "ln":
         result = ln(args[0]);
         break;
+      case "color_names":
+        result = color_names();
+        break;
+      case "name_color":
+        result = name_color(args[0], args[1], args[2]);
+        break;
+      case "color_name_status":
+        result = color_name_status(args[0], args[1], args[2], args[3]);
+        break;
       default:
         throw new Error(`unknown psudo worker method: ${method}`);
     }
@@ -1145,7 +1333,11 @@ self.onmessage = async (event) => {
         ? packNmRestart(result)
         : method === "finalizePaletteProfiled"
           ? packFinalizeProfile(result)
-          : packResult(result);
+          : method === "color_name_status"
+            ? packNameStatus(result)
+            : method === "name_color"
+              ? packNameColor(result)
+              : packResult(result);
     self.postMessage({ id, ok: true, result: packed.result }, packed.transfer);
   } catch (err) {
     self.postMessage({

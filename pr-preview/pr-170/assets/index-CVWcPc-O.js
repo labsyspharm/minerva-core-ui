@@ -78,7 +78,7 @@ function countFreeChannels(locked_colors, channels) {
 function spawnWorkerClient() {
   const w = new Worker(new URL(
     /* @vite-ignore */
-    "" + new URL("psudo.worker-8ndXPfy3.js", import.meta.url).href,
+    "" + new URL("psudo.worker-CHQndJg9.js", import.meta.url).href,
     import.meta.url
   ), {
     type: "module"
@@ -187,7 +187,7 @@ function callAny(method, args, scope) {
   const pool = getWorkerPool();
   return pool[0].call(method, args, scope);
 }
-function restartArgs(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, restartIndex, seedSalt, rescueRandomInit, profiled, polishEachRestart) {
+function restartArgs(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names2, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, restartIndex, seedSalt, rescueRandomInit, profiled, polishEachRestart) {
   return [
     colors,
     locked_colors,
@@ -195,7 +195,7 @@ function restartArgs(colors, locked_colors, intensities, contrast_limits, lumina
     contrast_limits,
     luminance_values,
     excluded_colors,
-    color_names,
+    color_names2,
     max_iters ?? void 0,
     confusion_baseline_samples ?? void 0,
     include_spatial_channel_overlap ?? void 0,
@@ -236,7 +236,7 @@ async function runRestartWave(pool, commonArgs, count, seedSalt, rescueRandomIni
   await Promise.all(pool.map((client) => runOnClient(client)));
   return results;
 }
-async function optimizeParallel(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, profiled = false, polishEachRestart = true, signal) {
+async function optimizeParallel(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names2, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, profiled = false, polishEachRestart = true, signal) {
   const channels = colors.length / 3;
   const nFree = countFreeChannels(locked_colors, channels);
   if (nFree === 0) {
@@ -250,7 +250,7 @@ async function optimizeParallel(colors, locked_colors, intensities, contrast_lim
     contrast_limits,
     luminance_values,
     excluded_colors,
-    color_names,
+    color_names2,
     max_iters,
     confusion_baseline_samples,
     include_spatial_channel_overlap
@@ -377,7 +377,7 @@ function setWorkerPoolSize(size) {
 function warmup() {
   return Promise.all(getWorkerPool().map((c) => c.call("warmup", [])));
 }
-function optimize(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, signal) {
+function optimize(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names2, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, signal) {
   if (signal == null ? void 0 : signal.aborted) {
     return Promise.reject(abortError());
   }
@@ -388,7 +388,7 @@ function optimize(colors, locked_colors, intensities, contrast_limits, luminance
     contrast_limits,
     luminance_values,
     excluded_colors,
-    color_names,
+    color_names2,
     max_iters,
     confusion_baseline_samples,
     include_spatial_channel_overlap,
@@ -402,7 +402,7 @@ function optimize(colors, locked_colors, intensities, contrast_limits, luminance
       contrast_limits,
       luminance_values,
       excluded_colors,
-      color_names,
+      color_names2,
       max_iters,
       confusion_baseline_samples,
       include_spatial_channel_overlap,
@@ -425,7 +425,7 @@ function optimize(colors, locked_colors, intensities, contrast_limits, luminance
   const scope = createAbortScope(signal);
   return callAny("optimize", args, scope).finally(() => scope.dispose());
 }
-function optimize_profiled(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, polish_each_restart = true, signal) {
+function optimize_profiled(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names2, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, polish_each_restart = true, signal) {
   if (signal == null ? void 0 : signal.aborted) {
     return Promise.reject(abortError());
   }
@@ -439,7 +439,7 @@ function optimize_profiled(colors, locked_colors, intensities, contrast_limits, 
     contrast_limits,
     luminance_values,
     excluded_colors,
-    color_names,
+    color_names2,
     max_iters,
     confusion_baseline_samples,
     include_spatial_channel_overlap,
@@ -449,16 +449,45 @@ function optimize_profiled(colors, locked_colors, intensities, contrast_limits, 
     signal
   );
 }
-function calculate_palette_loss(intensities, colors, contrast_limits, luminance_values, excluded_colors, color_names, include_spatial_channel_overlap) {
+function calculate_palette_loss(intensities, colors, contrast_limits, luminance_values, excluded_colors, color_names2, include_spatial_channel_overlap) {
   return callAny("calculate_palette_loss", [
     intensities,
     colors,
     contrast_limits,
     luminance_values,
     excluded_colors,
-    color_names,
+    color_names2,
     include_spatial_channel_overlap
   ]);
+}
+async function optimize_with_status(colors, locked_colors, intensities, contrast_limits, luminance_values, excluded_colors, color_names2, max_iters, confusion_baseline_samples, include_spatial_channel_overlap, num_restarts, signal) {
+  const srgb_linear = await optimize(
+    colors,
+    locked_colors,
+    intensities,
+    contrast_limits,
+    luminance_values,
+    excluded_colors,
+    color_names2,
+    max_iters,
+    confusion_baseline_samples,
+    include_spatial_channel_overlap,
+    num_restarts,
+    signal
+  );
+  const report = await callAny("color_name_status", [
+    srgb_linear,
+    locked_colors,
+    luminance_values,
+    color_names2
+  ]);
+  return { srgb_linear, ...report };
+}
+function color_names() {
+  return callAny("color_names", []);
+}
+function name_color(r, g, b) {
+  return callAny("name_color", [r, g, b]);
 }
 function optimize_in_lens(intensities, colors, contrast_limits, luminance_values) {
   return callAny("optimize_in_lens", [
@@ -477,10 +506,13 @@ function ln(array) {
 export {
   calculate_palette_loss,
   channel_gmm,
+  color_names,
   ln,
+  name_color,
   optimize,
   optimize_in_lens,
   optimize_profiled,
+  optimize_with_status,
   setParallelMultistart,
   setWorkerPoolSize,
   warmup
