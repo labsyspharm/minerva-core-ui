@@ -439,13 +439,20 @@
   cursor: default;
 }
 
-.nameField {
+.nameWrap {
+  position: relative;
+  display: flex;
   flex: 1;
   min-width: 0;
   max-width: 220px;
+}
+
+.nameField {
+  flex: 1;
+  min-width: 0;
   height: 22px;
   box-sizing: border-box;
-  padding: 0 6px;
+  padding: 0 20px 0 6px;
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-wash);
   color: var(--minerva-ink);
@@ -457,9 +464,26 @@
   color: var(--minerva-quiet);
 }
 
-.nameKept:not(:focus),
+.nameKept:not(:focus-within),
 .nameField:disabled {
   opacity: 0.5;
+}
+
+/* On minervaTheme.bare. */
+.nameWrap > .nameClear {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 16px;
+}
+
+.nameClear svg {
+  width: 12px;
+  height: 12px;
+}
+
+.nameField:is(:placeholder-shown, :disabled) + .nameClear {
+  display: none;
 }
 
 /* Not a name, or missed by the last run. */

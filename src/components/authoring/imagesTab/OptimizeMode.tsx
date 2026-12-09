@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnchoredPopover } from "@/components/shared/AnchoredPopover";
 import { cx } from "@/components/shared/cx";
+import CloseIcon from "@/components/shared/icons/close.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
@@ -130,13 +131,12 @@ function NameField(props: {
     close();
   };
   return (
-    <>
+    <span className={cx(styles.nameWrap, props.kept && styles.nameKept)}>
       <input
         ref={ref}
         className={cx(
           styles.nameField,
           minervaTheme.focusRing,
-          props.kept && styles.nameKept,
           (invalid || props.missed) && styles.nameOff,
         )}
         defaultValue={hint}
@@ -205,6 +205,20 @@ function NameField(props: {
           }
         }}
       />
+      {/* Hidden by CSS while the field is empty. */}
+      <button
+        type="button"
+        tabIndex={-1}
+        className={cx(minervaTheme.bare, styles.nameClear)}
+        title="Clear"
+        aria-label={`Clear color for ${props.name}`}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => {
+          if (ref.current) take(ref.current);
+        }}
+      >
+        <CloseIcon aria-hidden />
+      </button>
       {open ? (
         <AnchoredPopover
           role="listbox"
@@ -238,7 +252,7 @@ function NameField(props: {
           ))}
         </AnchoredPopover>
       ) : null}
-    </>
+    </span>
   );
 }
 
