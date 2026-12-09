@@ -1,4 +1,4 @@
-import { isDicomWeb, isDicomWebSeriesUrl } from "@/lib/imaging/dicom.js";
+import { isDicomWeb, isDicomWebSeriesUrl } from "@/lib/imaging/dicom";
 import { isOmeTiff } from "@/lib/imaging/omeTiff";
 
 export type DetectedUrlImageFormat = "ome-tiff" | "dicomweb";

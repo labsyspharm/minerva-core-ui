@@ -36,11 +36,7 @@ import {
   JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE,
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
-import {
-  loadDicomWeb,
-  normalizeDicomWebSeriesUrl,
-  parseDicomWeb,
-} from "@/lib/imaging/dicom.js";
+import { loadDicomWeb, normalizeDicomWebSeriesUrl } from "@/lib/imaging/dicom";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
@@ -1651,20 +1647,12 @@ const Content = (props: Props) => {
     const indexList = await Promise.all(
       imagePropList.map(async ([series, modalityFallback]) => {
         const {
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
+          loader,
           displayName,
           modality: dicomModality,
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
-        const loader = await parseDicomWeb({
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          little_endian: true,
-        });
         return {
           series,
           modality,
