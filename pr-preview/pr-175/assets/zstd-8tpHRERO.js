@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-BzmqFghe.js";
+import { B as BaseDecoder } from "./index-Dwk99rkm.js";
 let init;
 let instance;
 let heap;
