@@ -9,7 +9,10 @@ import * as React from "react";
 import { z } from "zod";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
-import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
+import {
+  classifyViewerLaunchUrl,
+  volumeLaunchSrc,
+} from "@/lib/viewer/launchUrl";
 
 /**
  * The app's whole query: `?storyid=<uuid>` names a library story; `?src=<url>`
@@ -118,6 +121,34 @@ export function StoryIdUrlSync() {
       .catch((e) => console.error("[StoryIdUrlSync]", e));
   }, [urlStoryId, navigate]);
 
+  return null;
+}
+
+/**
+ * A story that is one volume at a URL (an `.ims` on S3, say) shows
+ * `?src=<that URL>` instead of `?storyid=`, so the address can be shared: it
+ * opens the same volume anywhere, as a `?src=` launch does. Here, history
+ * state still names this story, so a reload reopens it. A `?src=` naming a
+ * story JSON is left alone.
+ */
+export function VolumeSrcUrlSync() {
+  const storyId = useUrlStoryId();
+  const src = useUrlSrc();
+  const volumeSrc = useDocumentStore((s) =>
+    storyId !== null && s.activeStoryId === storyId
+      ? volumeLaunchSrc(s.images)
+      : null,
+  );
+  const navigate = rootRouteApi.useNavigate();
+  React.useEffect(() => {
+    if (!storyId || !volumeSrc || src === volumeSrc) return;
+    if (src && classifyViewerLaunchUrl(src)?.kind !== "volume") return;
+    navigate({
+      search: { src: volumeSrc },
+      state: { srcStoryId: storyId },
+      replace: true,
+    } as never);
+  }, [storyId, src, volumeSrc, navigate]);
   return null;
 }
 

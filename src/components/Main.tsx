@@ -167,6 +167,7 @@ import {
   rootRouteApi,
   StoryIdUrlSync,
   useUrlStoryId,
+  VolumeSrcUrlSync,
 } from "@/router/appRouter";
 import styles from "./Main.module.css";
 
@@ -209,9 +210,21 @@ type Props = {
   handleKeys: string[];
   /** PWA “Open with” / `launchQueue` (needs manifest `file_handlers`). */
   useLaunchQueue?: boolean;
+  /**
+   * Show `?src=<URL>` for a story that is one volume at a URL, so the address
+   * can be shared (the site). The CDN editor keeps `?storyid=`: its reload
+   * resumes editing by it.
+   */
+  shareVolumeSrc?: boolean;
 };
 
-const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
+const StoryPersistenceRoot = ({
+  children,
+  shareVolumeSrc = false,
+}: {
+  children: React.ReactNode;
+  shareVolumeSrc?: boolean;
+}) => {
   const [ready, setReady] = useState(false);
   // Only the story the page loaded on; later URLs are StoryIdUrlSync's.
   const [initialStoryId] = useState(useUrlStoryId());
@@ -229,6 +242,7 @@ const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       <StoryIdUrlSync />
+      {shareVolumeSrc ? <VolumeSrcUrlSync /> : null}
       {children}
     </>
   );
@@ -2552,7 +2566,7 @@ const Main = (props: Props) => {
 
   if (hasAuthorShellSupport()) {
     return (
-      <StoryPersistenceRoot>
+      <StoryPersistenceRoot shareVolumeSrc={props.shareVolumeSrc}>
         <LibraryOrAuthor {...props} />
       </StoryPersistenceRoot>
     );

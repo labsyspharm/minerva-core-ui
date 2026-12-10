@@ -6,7 +6,10 @@ import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore"
 import { waypointToConfigWaypoint } from "@/lib/stores/storeUtils";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
 import { canExportWithRemoteUrls } from "@/lib/storyExport/storyBundle";
-import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
+import {
+  classifyViewerLaunchUrl,
+  volumeLaunchSrc,
+} from "@/lib/viewer/launchUrl";
 import {
   buildVolumeImport,
   looksLikeImsUrl,
@@ -170,6 +173,36 @@ describe("volume import", () => {
     expect(classifyViewerLaunchUrl("https://x/document.json")?.kind).toBe(
       "story",
     );
+  });
+
+  it("shares a volume story at a URL by that URL", () => {
+    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    expect(volumeLaunchSrc([image])).toBe(URL_IMS);
+    // Not a local file, a path relative to document.json, or one of several.
+    const local = buildVolumeImport(localVolumeUrl("v.ims"), probe(2), {
+      handleKey: "story:s:image:i",
+    }).image;
+    expect(volumeLaunchSrc([local])).toBeNull();
+    expect(
+      volumeLaunchSrc([
+        { ...image, source: { kind: "volume", url: "v.ims", format: "ims" } },
+      ]),
+    ).toBeNull();
+    expect(
+      volumeLaunchSrc([
+        {
+          ...image,
+          source: {
+            kind: "volume",
+            url: URL_IMS,
+            handleKey: "k",
+            format: "ims",
+          },
+        },
+      ]),
+    ).toBeNull();
+    expect(volumeLaunchSrc([image, { ...image, id: "other" }])).toBeNull();
+    expect(volumeLaunchSrc([])).toBeNull();
   });
 
   it("names a local file by a relative URL that maps back to it", () => {

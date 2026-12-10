@@ -2,6 +2,7 @@ import {
   isDicomWebSeriesUrl,
   normalizeDicomWebSeriesUrl,
 } from "@/lib/imaging/dicom.js";
+import type { Image } from "@/lib/stores/documentSchema";
 import { looksLikeImsUrl } from "@/lib/volume/imsVolume";
 
 /**
@@ -45,4 +46,16 @@ export function classifyViewerLaunchUrl(raw: string): ViewerLaunchUrl | null {
   }
   if (looksLikeImsUrl(trimmed)) return { kind: "volume", url: trimmed };
   return { kind: "image", url: trimmed };
+}
+
+/**
+ * The `?src=` that opens the same volume anywhere, for a story that is one
+ * volume at an http(s) URL (an `.ims` on S3, say); null for anything else.
+ * A volume with a local file (`handleKey`) reads that instead, so has none.
+ */
+export function volumeLaunchSrc(images: readonly Image[]): string | null {
+  const source = images.length === 1 ? images[0]?.source : undefined;
+  if (source?.kind !== "volume" || source.handleKey) return null;
+  const launch = classifyViewerLaunchUrl(source.url);
+  return launch?.kind === "volume" ? launch.url : null;
 }
