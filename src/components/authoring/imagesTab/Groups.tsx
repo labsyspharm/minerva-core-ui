@@ -1,22 +1,17 @@
-import { type Active, useDroppable } from "@dnd-kit/core";
+import { type Active, type Over, useDroppable } from "@dnd-kit/core";
 import {
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import {
-  type ComponentPropsWithRef,
-  type ReactNode,
-  useEffect,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { card } from "@/components/shared/cardClick";
-import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { cx } from "@/components/shared/cx";
-import { draggingClass, dragHandleClass } from "@/components/shared/DragDrop";
+import { draggingClass } from "@/components/shared/DragDrop";
+import MinusIcon from "@/components/shared/icons/minus.svg?react";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
@@ -42,18 +37,17 @@ import { groupMembers, type Member } from "@/lib/imaging/channelUnits";
 import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
 import {
-  ChannelChip,
   type ChannelChipProps,
   type ChannelChipTone,
   type ChipDrag,
-  type ChipDragHandle,
   DraggableChip,
   toggleChip,
 } from "./ChannelChip";
 import { ChannelMenu } from "./ChannelMenu";
 import { ClampedChips } from "./ClampedChips";
 import type { Shared } from "./ImagesTab";
-import { OptimizeActions, RecolorSlot } from "./OptimizeMode";
+import { LineEditor } from "./LineEditor";
+import { OptimizeActions, OptimizeHead, RecolorSlot } from "./OptimizeMode";
 import styles from "./Split.module.css";
 
 /** Filled when drawn, outlined when not; no color yet reads as such. */
@@ -61,6 +55,9 @@ const toneOf = (hex: string, drawn: boolean): ChannelChipTone =>
   !hex ? "unassigned" : drawn ? "on" : "outlined";
 
 type Board = Shared & {
+  /** The image tiles are the open group's add list. */
+  adding: boolean;
+  setAdding: (on: boolean) => void;
   /** The group whose name is being edited (a new one starts so). */
   renaming: string | null;
   setRenaming: (groupId: string | null) => void;
@@ -89,6 +86,11 @@ export type DropTarget = {
  */
 const isAdding = (active: Active | null) =>
   Boolean(active) && !(active?.data.current as ChipDrag).fromGroupId;
+
+/** A group line's chip over anything but its group: dropped, it leaves. */
+export const leavesGroup = (chip: ChipDrag | undefined, over: Over | null) =>
+  Boolean(chip?.fromGroupId) &&
+  (over?.data.current as DropTarget | undefined)?.groupId !== chip?.fromGroupId;
 
 /** In the open group, where an adding chip would land. */
 const dropGap = <div className={styles.dropGap} aria-hidden />;
@@ -128,7 +130,7 @@ function Group(props: Board & { group: ChannelGroup }) {
     ? new Set(recolorableRows(group, state.sourceChannels).map((gc) => gc.id))
     : undefined;
   const shown = isGroupShown(state, group);
-  const adding = props.adding === group.id;
+  const adding = open && props.adding;
   const members = groupMembers(state, group);
   const byImage = state.images.flatMap((im) => {
     const ms = members.filter((m) => m.imageId === im.id);
@@ -178,6 +180,7 @@ function Group(props: Board & { group: ChannelGroup }) {
               groupId={group.id}
               rowId={m.row.id}
               name={m.name}
+              hex={face.hex}
               recolorable={recolorable.has(m.row.id)}
             />
           ) : undefined
@@ -240,23 +243,19 @@ function Group(props: Board & { group: ChannelGroup }) {
               state={state}
               onDone={() => props.setOptimizeMode(false)}
             />
-          ) : null}
-          <MoreMenu
-            name={group.name}
-            items={[
-              optimizing
-                ? {
-                    label: "Stop optimizing colors",
-                    onSelect: () => props.setOptimizeMode(false),
-                  }
-                : {
-                    label: "Optimize colors",
-                    disabled: !optimizable,
-                    title: optimizable ? undefined : OPTIMIZE_NEEDS,
-                    onSelect: () => props.setOptimizeMode(true),
-                  },
-            ]}
-          />
+          ) : (
+            <MoreMenu
+              name={group.name}
+              items={[
+                {
+                  label: "Optimize colors",
+                  disabled: !optimizable,
+                  title: optimizable ? undefined : OPTIMIZE_NEEDS,
+                  onSelect: () => props.setOptimizeMode(true),
+                },
+              ]}
+            />
+          )}
         </span>
       ) : (
         <ClampedChips
@@ -294,6 +293,7 @@ function Group(props: Board & { group: ChannelGroup }) {
       )}
       {open ? (
         <div className={styles.chLines}>
+          {optimizing ? <OptimizeHead /> : null}
           {/* Each image's lines reorder among themselves. */}
           {byImage.map(({ id, ms }) => (
             <SortableContext
@@ -311,7 +311,7 @@ function Group(props: Board & { group: ChannelGroup }) {
           ))}
           {/* An adding chip over the group, not a line: it lands last. */}
           {drop.isOver && isAdding(drop.active) ? dropGap : null}
-          {/* Where the next channel lands: adds from the image tiles. */}
+          {/* Adds or removes channels from the image tiles. */}
           {adding ? null : (
             <div className={styles.chLine}>
               <button
@@ -321,11 +321,13 @@ function Group(props: Board & { group: ChannelGroup }) {
                   minervaTheme.bare,
                   styles.addChip,
                 )}
-                title="Add channels"
-                aria-label={`Add channels to ${group.name}`}
-                onClick={() => props.setAdding(group.id)}
+                title="Add or remove channels"
+                aria-label={`Add or remove channels of ${group.name}`}
+                onClick={() => props.setAdding(true)}
               >
-                <PlusIcon width={12} height={12} aria-hidden />
+                <PlusIcon aria-hidden />
+                <span aria-hidden>/</span>
+                <MinusIcon aria-hidden />
               </button>
             </div>
           )}
@@ -337,7 +339,7 @@ function Group(props: Board & { group: ChannelGroup }) {
 
 /**
  * An open group's channel line. Its chip (or grip) drags it to another of
- * its image's lines (those between shift over), or out of every group to
+ * its image's lines (those between shift over), or out of its group to
  * leave it (a blank row in its place meanwhile). An adding chip over it
  * opens a gap above: dropped, it lands there.
  */
@@ -381,88 +383,19 @@ function ChannelLine(props: {
           ref: s.setNodeRef,
           className: cx(
             s.isDragging && draggingClass,
-            s.isDragging && !s.over && styles.leaving,
+            s.isDragging && leavesGroup(data, s.over) && styles.leaving,
           ),
           style: {
             transform: CSS.Translate.toString(s.transform),
             transition: s.transition,
           },
         }}
-        grip={{
+        drag={{
           title: "Reorder",
-          ref: s.setActivatorNodeRef,
+          gripRef: s.setActivatorNodeRef,
           listeners: s.listeners,
         }}
-        drag={{ listeners: s.listeners }}
       />
     </>
-  );
-}
-
-/**
- * A channel line, an open group's or an image's. Its eye toggles `chip`;
- * a click on its chip or card selects it.
- */
-export function LineEditor(props: {
-  editing: ImageChannelChip;
-  chip: ChannelChipProps;
-  selected: boolean;
-  onSelect: () => void;
-  actions: ReactNode;
-  /** In its histogram's place. */
-  mid?: ReactNode;
-  root?: ComponentPropsWithRef<"div">;
-  grip?: ChipDragHandle & { title: string };
-  drag?: ChipDragHandle;
-}) {
-  const { chip, grip } = props;
-  return (
-    <ChannelEditor
-      chip={props.editing}
-      root={{
-        ...props.root,
-        ...card(props.onSelect, { focus: true }),
-        className: cx(
-          styles.chLine,
-          minervaTheme.quietRow,
-          props.selected && styles.selected,
-          props.root?.className,
-        ),
-      }}
-      label={
-        <div className={styles.lineLabel}>
-          <span className={styles.lineEye}>
-            <ChannelVisibilitySwatch
-              visible={chip.pressed}
-              title={chip.pressed ? "Hide" : "Show"}
-              ariaLabel={chip.ariaLabel}
-              blocked={chip.blocked}
-              onClick={chip.onClick}
-            />
-          </span>
-          {grip ? (
-            <span
-              ref={grip.ref}
-              className={cx(dragHandleClass, styles.lineHandle)}
-              title={grip.title}
-              aria-hidden
-              {...grip.listeners}
-            >
-              ⋮⋮
-            </span>
-          ) : null}
-          <ChannelChip
-            {...chip}
-            pressed={props.selected}
-            ariaLabel={`Select ${chip.name}`}
-            blocked={false}
-            onClick={props.onSelect}
-            drag={props.drag}
-          />
-        </div>
-      }
-      mid={props.mid}
-      actions={<span className={styles.moreSlot}>{props.actions}</span>}
-    />
   );
 }

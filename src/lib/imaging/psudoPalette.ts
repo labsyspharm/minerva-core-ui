@@ -194,14 +194,6 @@ async function optimizePaletteSlots(
   slots: readonly PaletteSlot[],
   lockedIds: ReadonlySet<string> = new Set(),
   budget?: Budget,
-): Promise<RgbColor[]> {
-  return (await runPaletteSlots(slots, lockedIds, budget)).colors;
-}
-
-async function runPaletteSlots(
-  slots: readonly PaletteSlot[],
-  lockedIds: ReadonlySet<string>,
-  budget?: Budget,
 ): Promise<PaletteRun> {
   if (slots.length < 2) {
     throw new Error(
@@ -243,11 +235,12 @@ export async function optimizeDistinctPalette(
     id: String(i),
     color: seedRgbForGroupChannelIndex(i),
   }));
-  return optimizePaletteSlots(slots, new Set(), {
+  const { colors } = await optimizePaletteSlots(slots, new Set(), {
     maxIters: CLASS_PALETTE_MAX_ITERS,
     confusionSamples: CLASS_PALETTE_CONFUSION_SAMPLES,
     numRestarts: CLASS_PALETTE_RESTARTS,
   });
+  return colors;
 }
 
 export function seedRgbForGroupChannelIndex(index: number): RgbColor {
@@ -267,7 +260,7 @@ export async function optimizeChannelGroupWithLocks(
     color: asRgbColor(gc.color),
     name: names?.get(gc.id),
   }));
-  return runPaletteSlots(slots, lockedChannelRowIds);
+  return optimizePaletteSlots(slots, lockedChannelRowIds);
 }
 
 function usesDefaultImportGrouping(channelGroups: ChannelGroup[]): boolean {
@@ -332,7 +325,7 @@ async function optimizeImportPalette(
     id: sc.id,
     color: seeds[i] ?? seeds[0],
   }));
-  const optimized = await optimizePaletteSlots(slots, new Set());
+  const optimized = (await optimizePaletteSlots(slots)).colors;
   return seeds.map((fallback, i) => optimized[i] ?? fallback);
 }
 
@@ -660,7 +653,7 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
 
   let colors: RgbColor[];
   try {
-    colors = await optimizePaletteSlots(slots, lockedIds);
+    colors = (await optimizePaletteSlots(slots, lockedIds)).colors;
   } catch (e) {
     if (import.meta.env.DEV) {
       console.warn("[psudo] stack palette optimization failed", e);
@@ -773,7 +766,7 @@ export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
   setStackPalettePendingMany([shown.id], true);
   const run = stackPaletteChain.then(async () => {
     try {
-      const colors = await optimizePaletteSlots(
+      const { colors } = await optimizePaletteSlots(
         [...locked, { id: shown.id, color: start }],
         new Set(locked.map((slot) => slot.id)),
       );

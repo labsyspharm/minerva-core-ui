@@ -27,13 +27,13 @@ import {
   patchSourceChannelOnImages,
 } from "@/lib/stores/storeUtils";
 
+type ColorHint = { name: ColorName; missed?: boolean };
+
 type ToolState = {
   /** Locked row ids, per group. */
   locks: ReadonlyMap<string, ReadonlySet<string>>;
-  /** Each named row's color name, per group. */
-  hints: ReadonlyMap<string, ReadonlyMap<string, ColorName>>;
-  /** Named rows the last run missed, per group. */
-  missed: ReadonlyMap<string, ReadonlySet<string>>;
+  /** Each named row's color name (`missed` by the last run), per group. */
+  hints: ReadonlyMap<string, ReadonlyMap<string, ColorHint>>;
   /** Groups being recolored. */
   optimizing: ReadonlySet<string>;
 };
@@ -44,7 +44,6 @@ const rerun = new Set<string>();
 let tools: ToolState = {
   locks: new Map(),
   hints: new Map(),
-  missed: new Map(),
   optimizing: new Set(),
 };
 const listeners = new Set<() => void>();
@@ -83,40 +82,38 @@ export function lockedRows(group: ChannelGroup): ReadonlySet<string> {
   return new Set(group.channels.map((gc) => gc.id).filter((id) => set.has(id)));
 }
 
-export function toggleLock(groupId: string, rowId: string) {
-  setLock(groupId, rowId, !tools.locks.get(groupId)?.has(rowId));
+/**
+ * A color picked by hand: Optimize colors keeps it. Locking or unlocking
+ * drops a row's name.
+ */
+export function lockRow(groupId: string, rowId: string, on = true) {
+  setRow(groupId, rowId, on);
 }
 
-/** A color picked by hand: Optimize colors keeps it and drops its name. */
-export function lockRow(groupId: string, rowId: string) {
-  if (tools.hints.get(groupId)?.has(rowId)) setHint(groupId, rowId, null);
-  setLock(groupId, rowId, true);
+/** A color to aim for: drops the row's lock and any picked preview. */
+export function setHint(groupId: string, rowId: string, name: ColorName) {
+  useAppStore.getState().clearChannelRendering();
+  setRow(groupId, rowId, false, name);
 }
 
-/** Naming a row also sets it to Recolor. */
-export function setHint(
+/** Locked, named, or neither: never both. */
+function setRow(
   groupId: string,
   rowId: string,
-  name: ColorName | null,
+  lock: boolean,
+  name?: ColorName,
 ) {
-  const names = new Map(tools.hints.get(groupId));
-  if (name) names.set(rowId, name);
-  else names.delete(rowId);
-  const missed = withId(tools.missed.get(groupId) ?? NO_LOCKS, rowId, false);
-  update({
-    hints: new Map(tools.hints).set(groupId, names),
-    missed: new Map(tools.missed).set(groupId, missed),
-  });
-  if (name) setLock(groupId, rowId, false);
-}
-
-function setLock(groupId: string, rowId: string, on: boolean) {
-  if (Boolean(tools.locks.get(groupId)?.has(rowId)) === on) return;
+  const locked = Boolean(tools.locks.get(groupId)?.has(rowId));
+  if (locked === lock && tools.hints.get(groupId)?.get(rowId)?.name === name)
+    return;
   const locks = new Map(tools.locks);
-  const set = withId(locks.get(groupId) ?? NO_LOCKS, rowId, on);
+  const set = withId(locks.get(groupId) ?? NO_LOCKS, rowId, lock);
   if (set.size) locks.set(groupId, set);
   else locks.delete(groupId);
-  update({ locks });
+  const hints = new Map(tools.hints.get(groupId));
+  if (name) hints.set(rowId, { name });
+  else hints.delete(rowId);
+  update({ locks, hints: new Map(tools.hints).set(groupId, hints) });
 }
 
 function sourceChannels(): Channel[] {
@@ -234,8 +231,10 @@ export async function optimizeGroupColors(
   if (!canOptimize(group, channels)) return seedAwaitingRows(groupId);
   const keep = locked ?? lockedRows(group);
   const pending = pendingIds(group, channels, keep);
-  const hints = new Map(
-    [...(tools.hints.get(groupId) ?? [])].filter(([id]) => !keep.has(id)),
+  const names = new Map(
+    [...(tools.hints.get(groupId) ?? [])]
+      .filter(([id]) => !keep.has(id))
+      .map(([id, h]) => [id, h.name]),
   );
   update({ optimizing: withId(tools.optimizing, groupId, true) });
   setStackPalettePendingMany(pending, true);
@@ -244,9 +243,13 @@ export async function optimizeGroupColors(
     const { colors, missed } = await optimizeChannelGroupWithLocks(
       group,
       keep,
-      hints,
+      names,
     );
-    update({ missed: new Map(tools.missed).set(groupId, missed) });
+    const marked = new Map(tools.hints.get(groupId));
+    for (const [id, h] of marked) {
+      marked.set(id, { ...h, missed: missed.has(id) });
+    }
+    update({ hints: new Map(tools.hints).set(groupId, marked) });
     // By row id: rows may have come or gone while it ran.
     const byRow = new Map(group.channels.map((gc, i) => [gc.id, colors[i]]));
     const next = useDocumentStore.getState().channelGroups.map((g) =>

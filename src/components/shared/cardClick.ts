@@ -12,13 +12,19 @@ const onOwnCard = (e: MouseEvent | FocusEvent) =>
  * Props that make an element a card (`<li {...card(select)}>`): a click on
  * it, off its controls, calls `onSelect`. Cards nest; the innermost wins.
  * With `focus`, keyboard focus inside it (or a click into a field) does too.
+ * With `controls`, so does a click on its controls.
  */
-export function card(onSelect: () => void, opts?: { focus: boolean }) {
+export function card(
+  onSelect: () => void,
+  opts?: { focus?: boolean; controls?: boolean },
+) {
+  const onClick = (e: MouseEvent) => {
+    if (!onOwnCard(e)) return;
+    if (opts?.controls || !(e.target as Element).closest(CONTROLS)) onSelect();
+  };
   return {
     "data-card": "",
-    onClick: (e: MouseEvent) => {
-      if (onOwnCard(e) && !(e.target as Element).closest(CONTROLS)) onSelect();
-    },
+    onClick,
     onFocus: opts?.focus
       ? (e: FocusEvent) => {
           const target = e.target as Element;

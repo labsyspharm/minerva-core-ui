@@ -53,6 +53,11 @@
   --chip-ink: var(--minerva-quiet);
 }
 
+/* In no group, and its name's peek. */
+.unused :is(.cell, .peek) {
+  border-style: dashed;
+}
+
 /* Hovered (unless a click does nothing): a solid 2px ink edge, inset so a
    clamped chip line doesn't clip it. The name's peek takes it too. */
 .chip:not(:has([aria-disabled="true"])):hover :is(.cell, .peek) {

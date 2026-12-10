@@ -36,7 +36,6 @@ import {
   groupMembers,
   groupsUsing,
   imageUnits,
-  type Member,
   type Unit,
 } from "@/lib/imaging/channelUnits";
 import {
@@ -55,17 +54,23 @@ import {
 } from "./ChannelChip";
 import { ChannelMenu } from "./ChannelMenu";
 import { ClampedChips } from "./ClampedChips";
-import { type DropTarget, Groups, LineEditor } from "./Groups";
+import { type DropTarget, Groups, leavesGroup } from "./Groups";
 import { ImageEye } from "./ImageEye";
+import { LineEditor } from "./LineEditor";
 import styles from "./Split.module.css";
 
 /** What the tab hands each of its sections. */
 export type Shared = {
   state: ChannelState;
   onWarm: (sourceId: string) => void;
-  /** The group whose "+" has turned the image tiles into its add list. */
-  adding: string | null;
-  setAdding: (groupId: string | null) => void;
+};
+
+/** The open group's add list, Optimize mode and selected channel. */
+type GroupUi = {
+  groupId: string | null;
+  adding?: boolean;
+  optimizing?: boolean;
+  channel?: string | null;
 };
 
 /** A section header: chevron and label fold the section to this one line. */
@@ -120,18 +125,17 @@ function HeaderTrash(props: Trash) {
   );
 }
 
-/** Removes the open group's selected channel, or deletes the group. */
-function groupTrash(group?: ChannelGroup, member?: Member): Trash {
-  if (!group) return { label: "Select a group or channel to delete" };
-  return member
-    ? {
-        label: `Remove ${member.name} from ${group.name}`,
-        run: () => channelActions.removeFromGroup(group.id, member.id),
+/** Deletes the open group. */
+function groupTrash(group?: ChannelGroup): Trash {
+  if (!group) return { label: "Select a group to delete" };
+  return {
+    label: `Delete ${group.name}`,
+    run: () => {
+      if (window.confirm(`Delete “${group.name}”?`)) {
+        channelActions.deleteGroup(group.id);
       }
-    : {
-        label: `Delete ${group.name}`,
-        run: () => channelActions.deleteGroup(group.id),
-      };
+    },
+  };
 }
 
 type ImageSelection = { imageId: string; channel: string | null };
@@ -154,10 +158,10 @@ function imageTrash(
  * images the bottom half, each scrolling on its own; either header folds its
  * half away and the other takes the room. With no groups, images fill it. A group line shows its channels by
  * name on one row, an image its channels as tiles on two ("+N" shows all).
- * Each image's eye hides or shows it. A group's "+" turns the image tiles
+ * Each image's eye hides or shows it. A group's "+/−" turns the image tiles
  * into its add list (`adding`): a click adds or removes a channel, until
  * Done or Escape. A click on a card selects it, and Escape steps back out.
- * Each header's trash deletes what's selected under it.
+ * Each header's trash deletes the open group or the selected image.
  */
 export function ImagesTab(props: {
   renderUpload: (slots: UploadSlots) => ReactNode;
@@ -176,57 +180,63 @@ export function ImagesTab(props: {
   const channelEditing = useAuthorChannelNav();
   const onWarm = (id: string) =>
     void channelEditing?.ensureChannelHistograms?.([id]).catch(() => undefined);
-  // The group the image tiles add to, while its "+" is on.
-  const [adding, setAdding] = useState<string | null>(null);
-  const addingGroup = adding
-    ? state.groups.find((g) => g.id === adding)
-    : undefined;
-  // The open group's selected channel; null selects the group.
-  const [selected, setSelected] = useState<string | null>(null);
-  const [optimizeMode, setOptimizeMode] = useState(false);
-  // Changing the open group resets all three.
-  const [seenActive, setSeenActive] = useState(state.activeGroupId);
-  if (seenActive !== state.activeGroupId) {
-    setSeenActive(state.activeGroupId);
-    if (adding) setAdding(null);
-    if (optimizeMode) setOptimizeMode(false);
-    if (selected) setSelected(null);
+  // Opening another group starts it over.
+  const [ui, setUi] = useState<GroupUi>({ groupId: state.activeGroupId });
+  if (ui.groupId !== state.activeGroupId) {
+    setUi({ groupId: state.activeGroupId });
   }
-  if (adding && !addingGroup) setAdding(null);
-  // Only while it's still in the group.
+  const patchUi = (patch: Partial<GroupUi>) =>
+    setUi((u) =>
+      Object.entries(patch).some(([k, v]) => u[k as keyof GroupUi] !== v)
+        ? { ...u, ...patch }
+        : u,
+    );
   const group = state.activeGroup;
+  const addingGroup = ui.adding ? group : undefined;
+  const adding = Boolean(addingGroup);
+  const optimizing = Boolean(ui.optimizing);
+  const setAdding = (on: boolean) => patchUi({ adding: on });
+  // Only while it's still in the group.
   const member =
-    group && selected
-      ? groupMembers(state, group).find((m) => m.id === selected)
+    group && ui.channel
+      ? groupMembers(state, group).find((m) => m.id === ui.channel)
       : undefined;
-  const [imageSel, setImageSel] = useState<ImageSelection | null>(null);
+  const [picked, setPicked] = useState<ImageSelection | null>(null);
   const selectImage = (imageId: string, channel: string | null = null) =>
-    setImageSel({ imageId, channel });
-  // A selected line that went away selects its image.
-  if (imageSel?.channel && !isDrawnOwnStyle(state, imageSel.channel)) {
-    selectImage(imageSel.imageId);
-  }
-  // Escape ends adding, then optimizing, then deselects a channel, then an
-  // image. The search box's own Escape comes first.
+    setPicked((p) =>
+      p?.imageId === imageId && p.channel === channel
+        ? p
+        : { imageId, channel },
+    );
+  // A picked line that went away leaves its image selected.
+  const imageSel = picked && {
+    imageId: picked.imageId,
+    channel:
+      picked.channel && isDrawnOwnStyle(state, picked.channel)
+        ? picked.channel
+        : null,
+  };
+  const imageChannel = imageSel?.channel ?? null;
   const firstSearch = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (adding) {
-      setImagesFolded(false);
-      firstSearch.current?.focus();
-    }
+    if (!adding) return;
+    setImagesFolded(false);
+    firstSearch.current?.focus();
+  }, [adding]);
+  // Escape ends adding, then optimizing, then deselects a channel, then an
+  // image. The search box's own Escape comes first.
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (adding) return setAdding(null);
-      if (optimizeMode) return setOptimizeMode(false);
-      setSelected(null);
-      setImageSel((sel) =>
-        sel?.channel ? { imageId: sel.imageId, channel: null } : null,
-      );
+      if (adding) return setUi((u) => ({ ...u, adding: false }));
+      if (optimizing) return setUi((u) => ({ ...u, optimizing: false }));
+      setUi((u) => ({ ...u, channel: null }));
+      setPicked((p) => (p && imageChannel ? { ...p, channel: null } : null));
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [adding, optimizeMode]);
-  const shared: Shared = { state, onWarm, adding, setAdding };
+  }, [adding, optimizing, imageChannel]);
+  const shared: Shared = { state, onWarm };
   const showGroups = state.images.length > 0 || state.groups.length > 0;
   const label = (image: Image) => state.imageLabels.get(image.id) ?? "Image";
   const units = new Map(
@@ -238,7 +248,7 @@ export function ImagesTab(props: {
       dock: !groupsFolded && state.groups.length > 0,
       body: !imagesFolded,
     },
-    picking: Boolean(addingGroup),
+    picking: adding,
     bodyClassName: addingGroup ? styles.addingFrame : undefined,
     selectedImageId: imageSel?.imageId ?? null,
     onSelectImage: selectImage,
@@ -250,6 +260,7 @@ export function ImagesTab(props: {
           count={state.groups.length}
           onToggle={() => setGroupsFolded(!groupsFolded)}
         >
+          <HeaderTrash {...groupTrash(group)} />
           <PanelIconButton
             variant="row"
             title="New group from view"
@@ -261,22 +272,23 @@ export function ImagesTab(props: {
           >
             <PlusIcon aria-hidden />
           </PanelIconButton>
-          <HeaderTrash {...groupTrash(group, member)} />
         </SectionHead>
         {groupsFolded ? null : (
           <Groups
             {...shared}
+            adding={adding}
+            setAdding={setAdding}
             renaming={renaming}
             setRenaming={setRenaming}
             selected={member?.id ?? null}
-            setSelected={setSelected}
-            optimizeMode={optimizeMode}
-            setOptimizeMode={setOptimizeMode}
+            setSelected={(channel) => patchUi({ channel })}
+            optimizeMode={optimizing}
+            setOptimizeMode={(on) => patchUi({ optimizing: on })}
           />
         )}
       </section>
     ) : null,
-    bodyBefore: (addImage, removeImage) =>
+    bodyBefore: ({ addImage, removeImage }) =>
       state.images.length > 0 ? (
         <>
           <SectionHead
@@ -286,6 +298,7 @@ export function ImagesTab(props: {
             count={state.images.length}
             onToggle={() => setImagesFolded(!imagesFolded)}
           >
+            <HeaderTrash {...imageTrash(state, imageSel, removeImage)} />
             <PanelIconButton
               variant="row"
               title="Add image"
@@ -295,14 +308,13 @@ export function ImagesTab(props: {
             >
               <PlusIcon aria-hidden />
             </PanelIconButton>
-            <HeaderTrash {...imageTrash(state, imageSel, removeImage)} />
           </SectionHead>
           {addingGroup ? (
             <div className={styles.addingBar}>
               <output className={styles.addingText}>
-                Adding to <b>{addingGroup.name}</b>
+                Editing <b>{addingGroup.name}</b>
               </output>
-              <PanelActionButton onClick={() => setAdding(null)}>
+              <PanelActionButton onClick={() => setAdding(false)}>
                 Done
               </PanelActionButton>
             </div>
@@ -326,7 +338,7 @@ export function ImagesTab(props: {
               if (e.key !== "Escape") return;
               e.preventDefault();
               if (e.currentTarget.value) setQuery(image.id, "");
-              else setAdding(null);
+              else setAdding(false);
             }}
           />
         ) : null}
@@ -361,7 +373,7 @@ export function ImagesTab(props: {
 /**
  * Only the open group's chips drag, and only it takes drops. Its line's chip
  * dropped on another of its lines (same image) moves there; dropped outside
- * every group it leaves (fading, in its line and under the cursor,
+ * the group it leaves (fading, in its line and under the cursor,
  * meanwhile). An image's chip dropped on the open group joins it: before the
  * line it's dropped on, else last. A closed group takes nothing.
  */
@@ -377,7 +389,7 @@ function dropChip(dragged: Active, over: Over | null) {
         chip.styleGroupId,
       );
     }
-  } else if (!over) {
+  } else if (leavesGroup(chip, over)) {
     channelActions.removeFromGroup(chip.fromGroupId, chip.sourceId);
   } else if (target?.lineOf && target.imageId === chip.imageId) {
     channelActions.moveInGroup(chip.fromGroupId, chip.sourceId, target.lineOf);
@@ -397,7 +409,7 @@ function DraggedChip() {
         <div
           className={cx(
             styles.draggedChip,
-            chip.fromGroupId && !over && styles.leaving,
+            leavesGroup(chip, over) && styles.leaving,
           )}
         >
           <ChipFace name={chip.name} hex={chip.hex} tone={chip.tone} />
@@ -408,60 +420,65 @@ function DraggedChip() {
   );
 }
 
-/**
- * One tile (`imageLooks`, or `addLooks` while adding): its channel, its
- * chip, and dashed when in no group.
- */
-type Tile = { unit: Unit; chip: ChannelChipProps; unused: boolean };
+/** One tile (`imageLooks`, or `addLooks` while adding). */
+type Tile = { unit: Unit; chip: ChannelChipProps };
 
 /**
  * How an image's channels look. A channel shows its color only while it is
- * on: pale when a group shows it (that group's line has it at full
- * strength), full when shown here in its own style. Off, a member of the
- * selected group is outlined in its color; others are plain (dashed when in
- * no group, while a group is selected). A click hides it however it is
+ * on: full when a group shows it, as on that group's line; pale when shown
+ * here in its own style. Off, a member of the selected group is outlined in
+ * its color; others are plain (dashed when in no group, while a group is
+ * selected).
+ */
+function tileFace(state: ChannelState, u: Unit) {
+  const row = rowInGroup(state.activeGroup, u.id);
+  const unused =
+    Boolean(state.activeGroup) && !row && groupsUsing(state, u).length === 0;
+  // A visible row wins over its own style, as in the viewer.
+  const viaRow = isShownViaRow(state, u.id);
+  const on = viaRow || isDrawnOwnStyle(state, u.id);
+  if (!on) {
+    const tone: ChannelChipTone = row ? "outlined" : "neutral";
+    const hex = row && !u.rgb ? displayHex(state, u.id, row) : "";
+    return { on, row, unused, hex, tone };
+  }
+  const hex = u.rgb
+    ? RGB_UNIT_CHIP_HEX
+    : !viaRow
+      ? displayHex(state, u.id)
+      : row && isRowVisible(state, row.id)
+        ? displayHex(state, u.id, row)
+        : shownHex(state, u.id);
+  const tone: ChannelChipTone = !isChannelPainted(state, u.id)
+    ? "outlined"
+    : !hex
+      ? "unassigned"
+      : viaRow
+        ? "on"
+        : "faded";
+  return { on, row, unused, hex, tone };
+}
+
+/**
+ * An image's tiles (see `tileFace`). A click hides a channel however it is
  * shown, or shows it: through the selected group if a member, else in its
  * own style (a line under the image; see `channelActions.toggleFromImage`),
  * then `onShown`. A click never adds a channel to a group: drag it onto the
- * group's line, or use the dashed "+" chip at the end of an open group.
+ * group's line, or use the dashed "+/−" chip at the end of an open group.
  */
 function imageLooks(
   state: ChannelState,
   units: Unit[],
   onShown: (sourceId: string) => void,
 ): Tile[] {
-  const target = state.activeGroup;
   return units.map((u) => {
-    const row = rowInGroup(target, u.id);
-    const inNoGroup = groupsUsing(state, u).length === 0;
-    // A visible row wins over its own style, as in the viewer.
-    const viaRow = isShownViaRow(state, u.id);
-    const on = viaRow || isDrawnOwnStyle(state, u.id);
-    const hex = u.rgb
-      ? RGB_UNIT_CHIP_HEX
-      : !viaRow
-        ? displayHex(state, u.id)
-        : row && isRowVisible(state, row.id)
-          ? displayHex(state, u.id, row)
-          : shownHex(state, u.id);
-    const tone: ChannelChipTone = !on
-      ? row
-        ? "outlined"
-        : "neutral"
-      : !isChannelPainted(state, u.id)
-        ? "outlined"
-        : !hex
-          ? "unassigned"
-          : viaRow
-            ? "faded"
-            : "on";
+    const { on, unused, hex, tone } = tileFace(state, u);
     return {
       unit: u,
-      unused: Boolean(target) && !row && inNoGroup,
       chip: {
-        // Off, a member of the selected group keeps its row's color (outlined).
-        hex: on ? hex : row && !u.rgb ? displayHex(state, u.id, row) : "",
+        hex,
         tone,
+        unused,
         ...toggleChip(
           state,
           u,
@@ -475,9 +492,9 @@ function imageLooks(
 }
 
 /**
- * The same tiles as a group's add list: a member of `group` is filled in its
- * color there with a check, any other channel plain (dashed when in no
- * group). A click adds a channel, or unchecks a member to remove it.
+ * The same tiles as a group's add list, looking as they do out of it: a
+ * member of `group` has a minus and any other channel a plus. A click adds
+ * a channel, or removes a member.
  */
 function addLooks(
   state: ChannelState,
@@ -485,19 +502,14 @@ function addLooks(
   group: ChannelGroup,
 ): Tile[] {
   return units.map((u) => {
-    const row = rowInGroup(group, u.id);
-    const hex = !row
-      ? ""
-      : u.rgb
-        ? RGB_UNIT_CHIP_HEX
-        : displayHex(state, u.id, row);
+    const { row, unused, hex, tone } = tileFace(state, u);
     return {
       unit: u,
-      unused: groupsUsing(state, u).length === 0,
       chip: {
         name: u.name,
         hex,
-        tone: !row ? "neutral" : hex ? "on" : "unassigned",
+        tone,
+        unused,
         pressed: Boolean(row),
         ariaLabel: row
           ? `Remove ${u.name} from ${group.name}`
@@ -564,15 +576,6 @@ function ImageChips(
     }
     setShownNow(null);
   });
-  const chip = (t: Tile, className?: string) => (
-    <DraggableChip
-      key={t.unit.key}
-      sourceId={t.unit.id}
-      draggable={Boolean(state.activeGroup)}
-      className={className}
-      {...t.chip}
-    />
-  );
   return (
     <>
       <ClampedChips
@@ -591,7 +594,14 @@ function ImageChips(
             No matches.
           </div>
         ) : null}
-        {tiles.map((t) => chip(t, cx(t.unused && styles.unused)))}
+        {tiles.map((t) => (
+          <DraggableChip
+            key={t.unit.key}
+            sourceId={t.unit.id}
+            draggable={Boolean(state.activeGroup)}
+            {...t.chip}
+          />
+        ))}
       </ClampedChips>
       {own.length > 0 ? (
         <div ref={linesRef} className={cx(styles.chLines, styles.imageLines)}>
@@ -638,10 +648,7 @@ function OwnLine(props: {
       selected={props.selected}
       onSelect={props.onSelect}
       actions={<ChannelMenu chip={props.editing} state={state} />}
-      grip={
-        drag && { title: "Drag into the open group", listeners: drag.listeners }
-      }
-      drag={drag}
+      drag={drag && { ...drag, title: "Drag into the open group" }}
     />
   );
 }

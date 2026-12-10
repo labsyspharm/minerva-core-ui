@@ -115,10 +115,10 @@ export type UploadSlots = {
    * fly-out under the element it's given (e.g. a header "+"), and
    * `removeImage` deletes an image once the author confirms.
    */
-  bodyBefore?: (
-    addImage: (anchor: Element) => void,
-    removeImage: (imageId: string) => void,
-  ) => ReactNode;
+  bodyBefore?: (actions: {
+    addImage: (anchor: Element) => void;
+    removeImage: (imageId: string) => void;
+  }) => ReactNode;
   selectedImageId?: string | null;
   /** A click on an image's card (see `card`). */
   onSelectImage?: (imageId: string) => void;
@@ -1287,7 +1287,7 @@ const Upload = (props: UploadProps) => {
                 bodyClassName,
               )}
             >
-              {bodyBefore?.(toggleAdd, removeImage)}
+              {bodyBefore?.({ addImage: toggleAdd, removeImage })}
               {split.body && imageCards.length > 0 ? (
                 <div className={cx(styles.stack, styles.stackLines)}>
                   {imageCards}

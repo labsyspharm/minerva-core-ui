@@ -52,7 +52,7 @@ type ChannelColorTarget =
   | { scope: "source"; sourceId: string }
   | { scope: "group"; groupId: string; rowId: string };
 
-/** Writes a previewed color to the document; a group's row, picked, locks. */
+/** Writes a previewed color to the document. */
 function commitChannelColor(target: ChannelColorTarget) {
   const live = useAppStore.getState().channelRendering;
   const doc = useDocumentStore.getState();
@@ -95,7 +95,6 @@ function commitChannelColor(target: ChannelColorTarget) {
               },
         ),
       );
-      lockRow(target.groupId, target.rowId);
     }
   }
   useAppStore.getState().clearChannelRendering();
@@ -140,18 +139,21 @@ function previewLiveColor(target: ChannelColorTarget, { r, g, b }: Color) {
     g,
     b,
   });
+  if (target.scope === "group") lockRow(target.groupId, target.rowId);
 }
 
 /**
  * Previews each pick, starting from the color `target` shows; the color is
- * written when it closes (or the line goes), and a group's row, picked, locks.
+ * written when it closes (or the line goes).
  */
 export function ChannelColorPicker(props: {
   target: ChannelColorTarget;
   anchor: HTMLElement;
   onClose: () => void;
+  head?: React.ReactNode;
+  body?: React.ReactNode;
 }) {
-  const { target } = props;
+  const [target] = React.useState(() => props.target);
   const [color, setColor] = React.useState(() => {
     const doc = useDocumentStore.getState();
     return colorOfTarget(
@@ -177,6 +179,8 @@ export function ChannelColorPicker(props: {
         previewLiveColor(target, next);
       }}
       onClose={props.onClose}
+      head={props.head}
+      body={props.body}
     />
   );
 }
@@ -292,8 +296,8 @@ function MaskModeControls(props: {
  * A channel's one-line editor, no taller than a chip: `label` (its chip),
  * quiet limits over the histogram (a mask's display instead), color (a
  * mask's feature-table button), then `actions`; an attached table's classes
- * go under it. A color picked for a group's row locks it. Key it by
- * `chip.key`, so it starts over when the chip edits another style.
+ * go under it. Key it by `chip.key`, so it starts over when the chip edits
+ * another style.
  */
 export function ChannelEditor(props: {
   /** The chip it opens from. */
@@ -304,7 +308,10 @@ export function ChannelEditor(props: {
   actions?: React.ReactNode;
   /** The row's name slot (the channel's chip, which cuts its name off). */
   label?: React.ReactNode;
-  /** In place of its histogram (or a mask's display), e.g. a mode's controls. */
+  /**
+   * In place of its histogram (or a mask's display), e.g. a mode's controls,
+   * which pick its color instead of its color button.
+   */
   mid?: React.ReactNode;
 }) {
   const { chip } = props;
@@ -464,14 +471,11 @@ export function ChannelEditor(props: {
           <div className={styles.channelRowTrailing}>
             {table ? (
               table.maskAction
-            ) : rgbDisplay ? null : (
+            ) : props.mid || rgbDisplay ? null : (
               <ChannelColorButton
                 busy={palettePendingIds.includes(sc.id)}
                 ariaLabel={`Change color of ${sc.name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleColor(e.currentTarget);
-                }}
+                onClick={(e) => toggleColor(e.currentTarget)}
               />
             )}
             {props.actions}

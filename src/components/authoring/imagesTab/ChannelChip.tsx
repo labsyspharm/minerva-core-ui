@@ -7,7 +7,7 @@ import {
 } from "react";
 import { CursorHint } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { cx } from "@/components/shared/cx";
-import CheckIcon from "@/components/shared/icons/check.svg?react";
+import MinusIcon from "@/components/shared/icons/minus.svg?react";
 import PlusIcon from "@/components/shared/icons/plus.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { TruncatedName } from "@/components/shared/TruncatedName";
@@ -22,7 +22,7 @@ import styles from "./ChannelChip.module.css";
 
 /**
  * - `on`: painted in the viewer, filled with its color.
- * - `faded`: painted, but shown by a group line elsewhere; a pale fill.
+ * - `faded`: painted in its own style, not by a group; a pale fill.
  * - `outlined`: part of what's on screen (the active group) but hidden or not drawn.
  * - `neutral`: not part of what's on screen; no color shown.
  * - `unassigned`: shown, but no color picked yet.
@@ -90,16 +90,18 @@ export function ChannelChip(props: {
   /** Hex without `#`; empty for none. */
   hex: string;
   tone: ChannelChipTone;
+  /** In no group: dashed. */
+  unused?: boolean;
   pressed: boolean;
   ariaLabel: string;
   /** Turning on would pass the viewer's channel cap. */
   blocked: boolean;
   /**
-   * In a group's add list: "added" shows a check (a click removes it);
+   * In a group's add list: "added" shows a minus (a click removes it);
    * "addable" shows a plus.
    */
   mark?: ChannelChipMark;
-  onClick: () => void;
+  onClick?: () => void;
   /** The new name, from a rename in place. */
   onRenamed?: (name: string) => void;
 }) {
@@ -119,14 +121,13 @@ export function ChannelChip(props: {
           aria-pressed={props.pressed}
           aria-disabled={blocked || undefined}
           onClick={() => {
-            if (blocked) return;
-            props.onClick();
+            if (!blocked) props.onClick?.();
           }}
         >
           {text}
           {mark ? (
             <span className={styles.mark} aria-hidden="true">
-              {mark === "added" ? <CheckIcon /> : <PlusIcon />}
+              {mark === "added" ? <MinusIcon /> : <PlusIcon />}
             </span>
           ) : null}
         </button>
@@ -141,6 +142,7 @@ export function ChannelChip(props: {
         props.className,
         styles.chip,
         styles[tone],
+        props.unused && styles.unused,
         props.drag && styles.draggable,
       )}
       style={chipColorStyle(hex)}
