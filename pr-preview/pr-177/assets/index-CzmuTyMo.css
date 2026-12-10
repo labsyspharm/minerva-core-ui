@@ -7972,21 +7972,91 @@ body[data-color-mode*='light'] {
   width: 5.5rem;
 }
 
-._root_o6gqh_1 {
+._root_gutp5_1 {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #000;
 }
 
-._canvas_o6gqh_8 {
+._canvas_gutp5_8 {
   display: block;
   width: 100%;
   height: 100%;
   touch-action: none;
 }
 
-._status_o6gqh_15 {
+/*
+ * "Slices" layout, Neuroglancer's four panels: XY | YZ over XZ | 3D. Equal
+ * cells and one zoom line up the crosshairs of neighbouring panels.
+ */
+._ortho_gutp5_19 {
+  display: grid;
+  grid-template-areas:
+    "xy yz"
+    "xz volume";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--minerva-edge);
+}
+
+._ortho_gutp5_19 > ._canvas_gutp5_8 {
+  grid-area: volume;
+  background: #000;
+}
+
+._slicePanel_gutp5_35 {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #000;
+}
+
+._slicePanel_gutp5_35[data-plane="xy"] {
+  grid-area: xy;
+}
+
+._slicePanel_gutp5_35[data-plane="yz"] {
+  grid-area: yz;
+}
+
+._slicePanel_gutp5_35[data-plane="xz"] {
+  grid-area: xz;
+}
+
+/* Coloured by the plane's normal axis, as kiln's SLICE_AXIS_COLORS. */
+._sliceLabel_gutp5_55 {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  display: inline-flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+
+._sliceLabel_gutp5_55[data-axis="x"] {
+  color: rgb(255 82 82);
+}
+
+._sliceLabel_gutp5_55[data-axis="y"] {
+  color: rgb(77 217 89);
+}
+
+._sliceLabel_gutp5_55[data-axis="z"] {
+  color: rgb(89 153 255);
+}
+
+._sliceDepth_gutp5_80 {
+  color: rgb(255 255 255 / 75%);
+  font-weight: 400;
+}
+
+._status_gutp5_85 {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -8001,20 +8071,20 @@ body[data-color-mode*='light'] {
 }
 
 /* Same placement and frame as ImageArrangeToolbar. */
-._toolbar_o6gqh_30 {
+._toolbar_gutp5_100 {
   color: var(--minerva-quiet);
   font-size: 13px;
   font-weight: 600;
 }
 
-._group_o6gqh_37 {
+._group_gutp5_107 {
   gap: 4px;
 }
 
-._prefix_o6gqh_42 {
+._prefix_gutp5_112 {
 }
 
-._chip_o6gqh_46 {
+._chip_gutp5_116 {
   height: 24px;
   padding: 0 8px;
   border: 1px solid transparent;
@@ -8024,36 +8094,36 @@ body[data-color-mode*='light'] {
   cursor: pointer;
 }
 
-._chip_o6gqh_46:hover {
+._chip_gutp5_116:hover {
   background: var(--minerva-wash);
 }
 
-._chip_o6gqh_46[aria-pressed="true"] {
+._chip_gutp5_116[aria-pressed="true"] {
   border-color: var(--minerva-blue);
   color: var(--minerva-blue);
 }
 
-._clipAxis_o6gqh_65 {
+._clipAxis_gutp5_135 {
   display: inline-flex;
   align-items: center;
   gap: 2px;
 }
 
-._axis_o6gqh_71 {
+._axis_gutp5_141 {
   width: 1em;
   text-align: right;
 }
 
-._clipAxis_o6gqh_65 input[type="range"] {
+._clipAxis_gutp5_135 input[type="range"] {
   width: 56px;
 }
 
-._group_o6gqh_37 input[type="range"] {
+._group_gutp5_107 input[type="range"] {
   accent-color: var(--minerva-blue);
 }
 
 /* Viewing preferences (not saved in waypoints): loading, display, detail. */
-._viewPanel_o6gqh_85 {
+._viewPanel_gutp5_155 {
   position: absolute;
   right: 10px;
   bottom: 10px;
@@ -8072,13 +8142,13 @@ body[data-color-mode*='light'] {
   font-weight: 600;
 }
 
-._viewPanel_o6gqh_85 > * + * {
+._viewPanel_gutp5_155 > * + * {
   margin-left: 6px;
   padding-left: 6px;
   border-left: 1px solid var(--minerva-edge);
 }
 
-._loading_o6gqh_110 {
+._loading_gutp5_180 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -8086,7 +8156,7 @@ body[data-color-mode*='light'] {
   font-variant-numeric: tabular-nums;
 }
 
-._auto_o6gqh_118 {
+._auto_gutp5_188 {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -8095,11 +8165,11 @@ body[data-color-mode*='light'] {
   cursor: pointer;
 }
 
-._autoRange_o6gqh_127 {
+._autoRange_gutp5_197 {
   opacity: 0.6;
 }
 
-._value_o6gqh_131 {
+._value_gutp5_201 {
   min-width: 2.6em;
   color: var(--minerva-ink);
   font-variant-numeric: tabular-nums;

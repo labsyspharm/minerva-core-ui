@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CZh4fHUI.js","./pako.esm-KbdoS3Oq.js","./lerc-h8NfmALB.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BjPVIYTe.js","./pako.esm-KbdoS3Oq.js","./lerc-BIYQ96Q4.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22888,7 +22888,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "ce1af0bac34e9c15c5ed5e6e403de6a77854a67e",
+    "VITE_APP_GIT_SHA": "9ce8401f1a21d303d90c969b85594a1be8389d3e",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -25042,7 +25042,7 @@ let __tla = (async () => {
     out[15] = 1;
     return out;
   }
-  const ortho = orthoNO;
+  const ortho$1 = orthoNO;
   function lookAt(out, eye, center, up) {
     let len2;
     let x0;
@@ -25420,7 +25420,7 @@ let __tla = (async () => {
     }
     ortho(view) {
       const { left, right, bottom, top: top2, near = DEFAULT_NEAR, far = DEFAULT_FAR } = view;
-      ortho(this, left, right, bottom, top2, near, far);
+      ortho$1(this, left, right, bottom, top2, near, far);
       return this.check();
     }
     orthographic(view) {
@@ -82962,26 +82962,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BL6OB_ii.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DN7qUa5H.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DDTO-pTN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CkZV0qY7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DVoXIBwu.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Cb7ogDKX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CZh4fHUI.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-tJSJlbX8.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-h8NfmALB.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BjPVIYTe.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-1Pg_-26L.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BIYQ96Q4.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BNaYpyz1.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-aOE_Zf0s.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-I6Lrj5LJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-bmm6-jXJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90406,7 +90406,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     geotiff: "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
-    "kiln-render": "github:simonwarchol/kiln-render#c797c341dbab7b288ff5b5b7e28e997acb7d9707",
+    "kiln-render": "github:simonwarchol/kiln-render#910b4b9867babf2922576135222da66bd1fd10ad",
     lefthook: "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
@@ -91290,7 +91290,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-DtKPhh1m.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-fr2ESVBM.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -98357,7 +98357,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-DSuDV9DS.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-Bii4JASs.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -246099,7 +246099,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       0
     ];
   }
-  const loadKiln = () => __vitePreload(() => import("./kiln-render-iXuKm5SB.js").then(async (m2) => {
+  const loadKiln = () => __vitePreload(() => import("./kiln-render-B-rkCio9.js").then(async (m2) => {
     await m2.__tla;
     return m2;
   }).then((n2) => n2.k), true ? [] : void 0, import.meta.url);
@@ -250367,8 +250367,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-10T20:47:48.510Z";
-    const sha = "ce1af0bac34e9c15c5ed5e6e403de6a77854a67e";
+    const iso = "2026-12-10T21:48:05.013Z";
+    const sha = "9ce8401f1a21d303d90c969b85594a1be8389d3e";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -252831,7 +252831,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-CqzGRAvy.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-oMJptv5h.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -335786,23 +335786,31 @@ uniform classStyleUniforms {
     });
   };
   ImageViewer.displayName = "ImageViewer";
-  const root$1 = "_root_o6gqh_1";
-  const canvas = "_canvas_o6gqh_8";
-  const status = "_status_o6gqh_15";
-  const toolbar = "_toolbar_o6gqh_30 _toolbar_17nwv_1";
-  const group = "_group_o6gqh_37 _group_17nwv_20";
-  const prefix = "_prefix_o6gqh_42 _prefix_17nwv_44";
-  const chip = "_chip_o6gqh_46";
-  const clipAxis = "_clipAxis_o6gqh_65";
-  const axis = "_axis_o6gqh_71";
-  const viewPanel = "_viewPanel_o6gqh_85";
-  const loading = "_loading_o6gqh_110";
-  const auto = "_auto_o6gqh_118";
-  const autoRange = "_autoRange_o6gqh_127";
-  const value = "_value_o6gqh_131";
+  const root$1 = "_root_gutp5_1";
+  const canvas = "_canvas_gutp5_8";
+  const ortho = "_ortho_gutp5_19";
+  const slicePanel = "_slicePanel_gutp5_35";
+  const sliceLabel = "_sliceLabel_gutp5_55";
+  const sliceDepth = "_sliceDepth_gutp5_80";
+  const status = "_status_gutp5_85";
+  const toolbar = "_toolbar_gutp5_100 _toolbar_17nwv_1";
+  const group = "_group_gutp5_107 _group_17nwv_20";
+  const prefix = "_prefix_gutp5_112 _prefix_17nwv_44";
+  const chip = "_chip_gutp5_116";
+  const clipAxis = "_clipAxis_gutp5_135";
+  const axis = "_axis_gutp5_141";
+  const viewPanel = "_viewPanel_gutp5_155";
+  const loading = "_loading_gutp5_180";
+  const auto = "_auto_gutp5_188";
+  const autoRange = "_autoRange_gutp5_197";
+  const value = "_value_gutp5_201";
   const styles$1 = {
     root: root$1,
     canvas,
+    ortho,
+    slicePanel,
+    sliceLabel,
+    sliceDepth,
     status,
     toolbar,
     group,
@@ -335942,6 +335950,7 @@ uniform classStyleUniforms {
     const canvasRef = reactExports.useRef(null);
     const liveRef = reactExports.useRef(null);
     const viewRef = reactExports.useRef(null);
+    const sliceRef = reactExports.useRef(null);
     const flightRef = reactExports.useRef(0);
     const [status2, setStatus] = reactExports.useState("loading");
     const [attempt, setAttempt] = reactExports.useState(0);
@@ -335950,6 +335959,7 @@ uniform classStyleUniforms {
     statusRef.current = status2;
     const [detail, setDetail] = reactExports.useState(null);
     const [display, setDisplay] = reactExports.useState(preferSplats ? "splats" : "volume");
+    const [layout, setLayout] = reactExports.useState("3d");
     const openLodRef = reactExports.useRef(null);
     openLodRef.current = display === "splats" ? COARSEST_LOD : detail;
     const images = useDocumentStore((s2) => s2.images);
@@ -336036,6 +336046,10 @@ uniform classStyleUniforms {
             ...readView(viewer),
             ...DEFAULT_SETTINGS
           });
+          if (sliceRef.current) {
+            viewer.slicePosition = sliceRef.current.position;
+            viewer.sliceZoom = sliceRef.current.zoom;
+          }
           setSettings(withoutCamera(readView(viewer)));
           setStatus("ready");
         } catch (e2) {
@@ -336053,6 +336067,10 @@ uniform classStyleUniforms {
         liveRef.current = null;
         if (live2) {
           viewRef.current = readView(live2.viewer);
+          sliceRef.current = {
+            position: live2.viewer.slicePosition,
+            zoom: live2.viewer.sliceZoom
+          };
           live2.viewer.dispose();
         }
         useAppStore.getState().setViewerImageLayersLoaded(false);
@@ -336106,6 +336124,7 @@ uniform classStyleUniforms {
       clipped
     ]);
     const showSplats = display === "splats" && splatsAvailable;
+    const ortho2 = layout === "ortho" && !showSplats;
     reactExports.useEffect(() => {
       var _a3;
       const viewer = (_a3 = liveRef.current) == null ? void 0 : _a3.viewer;
@@ -336321,12 +336340,15 @@ uniform classStyleUniforms {
     };
     const openViewer = status2 === "ready" ? (_c2 = liveRef.current) == null ? void 0 : _c2.viewer : void 0;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$1.root,
+      className: ortho2 ? `${styles$1.root} ${styles$1.ortho}` : styles$1.root,
       children: [
         jsxRuntimeExports.jsx("canvas", {
           ref: canvasRef,
           className: styles$1.canvas
         }),
+        ortho2 && openViewer ? jsxRuntimeExports.jsx(SlicePanels, {
+          viewer: openViewer
+        }) : null,
         status2 === "loading" ? jsxRuntimeExports.jsx("output", {
           className: styles$1.status,
           children: "Opening volume\u2026"
@@ -336374,6 +336396,8 @@ uniform classStyleUniforms {
           splatState,
           splatsAvailable,
           onDisplay: setDisplay,
+          layout,
+          onLayout: setLayout,
           detail,
           onDetail: setDetail
         }) : null,
@@ -336493,7 +336517,89 @@ uniform classStyleUniforms {
       ]
     });
   });
-  function ViewPanel({ viewer, showSplats, splatState, splatsAvailable, onDisplay, detail, onDetail }) {
+  const SLICE_PANELS = [
+    {
+      plane: "xy",
+      normal: 2
+    },
+    {
+      plane: "yz",
+      normal: 0
+    },
+    {
+      plane: "xz",
+      normal: 1
+    }
+  ];
+  const SLICE_HELP = "Drag to pan \xB7 scroll to step through slices (Shift: 10) \xB7 Ctrl/\u2318 + scroll or pinch to zoom \xB7 double-click to move the cursor";
+  function SlicePanels({ viewer }) {
+    const canvasesRef = reactExports.useRef([]);
+    const [cursor, setCursor] = reactExports.useState(() => viewer.slicePosition);
+    reactExports.useEffect(() => {
+      const views = SLICE_PANELS.flatMap(({ plane }, i2) => {
+        const canvas2 = canvasesRef.current[i2];
+        return canvas2 ? [
+          viewer.addSliceView(canvas2, plane)
+        ] : [];
+      });
+      const r2 = viewer.renderer;
+      r2.showSliceOutlines = true;
+      r2.markDirty();
+      viewer.onSlicePositionChange = (p2) => setCursor([
+        p2[0],
+        p2[1],
+        p2[2]
+      ]);
+      setCursor(viewer.slicePosition);
+      return () => {
+        viewer.onSlicePositionChange = void 0;
+        r2.showSliceOutlines = false;
+        r2.markDirty();
+        for (const view of views) view.dispose();
+      };
+    }, [
+      viewer
+    ]);
+    const dims = viewer.metadata.dimensions;
+    return jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, {
+      children: SLICE_PANELS.map(({ plane, normal }, i2) => {
+        const dim = dims[normal];
+        const index2 = Math.min(dim - 1, Math.floor(cursor[normal] * dim));
+        return jsxRuntimeExports.jsxs("div", {
+          className: styles$1.slicePanel,
+          "data-plane": plane,
+          children: [
+            jsxRuntimeExports.jsx("canvas", {
+              ref: (el2) => {
+                canvasesRef.current[i2] = el2;
+              },
+              className: styles$1.canvas,
+              title: SLICE_HELP,
+              "aria-label": `${plane.toUpperCase()} slice`
+            }),
+            jsxRuntimeExports.jsxs("span", {
+              className: styles$1.sliceLabel,
+              "data-axis": "xyz"[normal],
+              children: [
+                plane.toUpperCase(),
+                jsxRuntimeExports.jsxs("span", {
+                  className: styles$1.sliceDepth,
+                  children: [
+                    "xyz"[normal],
+                    " ",
+                    index2 + 1,
+                    "/",
+                    dim
+                  ]
+                })
+              ]
+            })
+          ]
+        }, plane);
+      })
+    });
+  }
+  function ViewPanel({ viewer, showSplats, splatState, splatsAvailable, onDisplay, layout, onLayout, detail, onDetail }) {
     const [streaming, setStreaming] = reactExports.useState(null);
     reactExports.useEffect(() => {
       if (showSplats) return;
@@ -336563,6 +336669,26 @@ uniform classStyleUniforms {
               "aria-pressed": showSplats,
               onClick: () => onDisplay("splats"),
               children: "Splats"
+            })
+          ]
+        }) : null,
+        !showSplats ? jsxRuntimeExports.jsxs("div", {
+          className: styles$1.group,
+          children: [
+            jsxRuntimeExports.jsx("button", {
+              type: "button",
+              className: styles$1.chip,
+              "aria-pressed": layout === "3d",
+              onClick: () => onLayout("3d"),
+              children: "3D"
+            }),
+            jsxRuntimeExports.jsx("button", {
+              type: "button",
+              className: styles$1.chip,
+              "aria-pressed": layout === "ortho",
+              title: "XY, YZ and XZ slices beside the 3D view",
+              onClick: () => onLayout("ortho"),
+              children: "Slices"
             })
           ]
         }) : null,
