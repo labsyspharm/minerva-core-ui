@@ -615,17 +615,17 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 /* The author Images tab's channel chips and tiles. */
 
 /* A chip (ChannelChip's wrapper): its name and rename boxes take its size. */
-._chip_1ibme_4 {
+._chip_11vmi_4 {
   font-size: 13px;
 }
 
 /* Chips drag onto groups (drops in ImagesTab). */
-._draggable_1ibme_9 {
+._draggable_11vmi_9 {
   cursor: grab;
 }
 
 /* One size for every channel chip: group lines, channel lines, image tiles. */
-._cell_1ibme_14 {
+._cell_11vmi_14 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   flex: none;
@@ -640,49 +640,54 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 
 /* Tones (one always set): on the chip (or its cell), so its name's peek
    takes its edge, fill and ink too. */
-._on_1ibme_29 {
+._on_11vmi_29 {
   --chip-edge: var(--ch);
   --chip-fill: var(--ch);
   --chip-ink: var(--ch-ink, #000);
 }
 
-._faded_1ibme_35 {
+._faded_11vmi_35 {
   --chip-edge: color-mix(in srgb, var(--ch) 45%, transparent);
   --chip-fill: color-mix(in srgb, var(--ch) 28%, transparent);
   --chip-ink: var(--minerva-ink);
 }
 
-._outlined_1ibme_41 {
+._outlined_11vmi_41 {
   --chip-edge: var(--ch);
   --chip-ink: var(--minerva-ink);
 }
 
-._unassigned_1ibme_46 {
+._unassigned_11vmi_46 {
   --chip-edge: #fff;
   --chip-ink: var(--minerva-ink);
 }
 
-._neutral_1ibme_51 {
+._neutral_11vmi_51 {
   --chip-edge: var(--minerva-edge);
   --chip-ink: var(--minerva-quiet);
 }
 
+/* In no group, and its name's peek. */
+._unused_11vmi_57 :is(._cell_11vmi_14, ._peek_11vmi_57) {
+  border-style: dashed;
+}
+
 /* Hovered (unless a click does nothing): a solid 2px ink edge, inset so a
    clamped chip line doesn't clip it. The name's peek takes it too. */
-._chip_1ibme_4:not(:has([aria-disabled="true"])):hover :is(._cell_1ibme_14, ._peek_1ibme_58) {
+._chip_11vmi_4:not(:has([aria-disabled="true"])):hover :is(._cell_11vmi_14, ._peek_11vmi_57) {
   border-color: var(--minerva-ink);
   border-style: solid;
   box-shadow: inset 0 0 0 1px var(--minerva-ink);
 }
 
-._hint_1ibme_64 {
+._hint_11vmi_69 {
   min-width: 0;
 }
 
 /* Shrink-wraps the name: its left edge is the first letter, centered when it
    fits, cut at the end when it doesn't. A full-width line centered with
    text-align would start the hover name at the box, left of a short name. */
-._button_1ibme_71 {
+._button_11vmi_76 {
   appearance: none;
   margin: 0;
   border: none;
@@ -705,7 +710,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 
 /* Its whole name on hover (TruncatedName), and its rename box: the chip
    itself, only wider. */
-._peek_1ibme_58 {
+._peek_11vmi_57 {
   --peek-left: 0px;
   --peek-pad: 6px;
   --peek-edge: var(--chip-edge);
@@ -717,34 +722,34 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 
 /* In a group's add list: the name and its check (already in it) or plus,
    centered together. */
-._marked_1ibme_106 ._button_1ibme_71 {
+._marked_11vmi_111 ._button_11vmi_76 {
   align-items: center;
   gap: 2px;
   padding: 0 3px;
 }
 
-._markText_1ibme_112 {
+._markText_11vmi_117 {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-._mark_1ibme_106 {
+._mark_11vmi_111 {
   flex: none;
   display: flex;
 }
 
-._mark_1ibme_106 svg {
+._mark_11vmi_111 svg {
   width: 10px;
   height: 10px;
 }
 /* No box of its own: the backdrop and panel are positioned on their own,
    and a click in either still counts as inside the picker. */
-._root_isrzh_3 {
+._root_q1r43_3 {
   display: contents;
 }
 
-._backdrop_isrzh_7 {
+._backdrop_q1r43_7 {
   position: fixed;
   inset: 0;
   z-index: 9998;
@@ -755,7 +760,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   cursor: default;
 }
 
-._panel_isrzh_18 {
+._panel_q1r43_18 {
   position: fixed;
   z-index: 9999;
   padding: 6px 8px;
@@ -764,22 +769,35 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   border-radius: 0;
 }
 
-._colorGrid_isrzh_27 {
+._headRow_q1r43_27 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  margin-bottom: 8px;
+}
+
+/* Close. */
+._headRow_q1r43_27 > :last-child {
+  margin-left: auto;
+}
+
+._colorGrid_q1r43_40 {
   display: grid;
 }
 
-._colorGridExpanded_isrzh_31 {
+._colorGridExpanded_q1r43_44 {
   gap: 8px;
 }
 
-._hueRow_isrzh_35 {
+._hueRow_q1r43_48 {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   column-gap: 8px;
   align-items: center;
 }
 
-._iconButton_isrzh_42 {
+._iconButton_q1r43_55 {
   all: unset;
   display: flex;
   align-items: center;
@@ -791,20 +809,20 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   line-height: 0;
 }
 
-._iconButton_isrzh_42:focus-visible,
-._whiteSwatch_isrzh_55:focus-visible {
+._iconButton_q1r43_55:focus-visible,
+._whiteSwatch_q1r43_68:focus-visible {
   outline: var(--minerva-focus-width) solid var(--minerva-ink);
   outline-offset: var(--minerva-focus-offset);
 }
 
-._closeIcon_isrzh_60 {
+._closeIcon_q1r43_73 {
   width: 12px;
   height: 12px;
   display: block;
   fill: currentColor;
 }
 
-._whiteSwatch_isrzh_55 {
+._whiteSwatch_q1r43_68 {
   width: 16px;
   height: 16px;
   margin-left: 4px;
@@ -816,17 +834,17 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   cursor: pointer;
 }
 
-._whiteSwatch_isrzh_55[aria-pressed="true"] {
+._whiteSwatch_q1r43_68[aria-pressed="true"] {
   box-shadow: 0 0 0 1px var(--minerva-ink);
 }
 
-._saturation_isrzh_83 {
+._saturation_q1r43_96 {
   transition:
     height 0.33s ease-out,
     opacity 0.33s ease-out;
 }
 
-._saturationHidden_isrzh_89 {
+._saturationHidden_q1r43_102 {
   opacity: 0;
   pointer-events: none;
 }
@@ -883,6 +901,40 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 ._less_1629x_47 svg {
   width: 10px;
   height: 10px;
+}
+/* Shared authoring-panel layout. Type and color come from the story look. */
+
+._authorPanel_1boc5_3 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+._authorPanelBody_1boc5_14 {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+._emptyMessage_1boc5_21 {
+  padding: 16px;
+  text-align: center;
+  color: var(--minerva-quiet);
+  font-size: inherit;
+  font-style: italic;
+}
+
+/* Keep the bar's space while the list is short, so trailing eyes stay put. */
+._thinScrollbar_1boc5_30 {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--minerva-quiet) transparent;
 }
 /* On one line: quiet limits (until hovered or focused) either side of a plot
    no taller than a chip (22px), its handles and axis break on its baseline. */
@@ -1613,40 +1665,6 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 > ._imageCardHeader_sbgqo_424 {
   --control-ink: var(--minerva-ink);
 }
-/* Shared authoring-panel layout. Type and color come from the story look. */
-
-._authorPanel_1boc5_3 {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-  box-sizing: border-box;
-}
-
-._authorPanelBody_1boc5_14 {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-._emptyMessage_1boc5_21 {
-  padding: 16px;
-  text-align: center;
-  color: var(--minerva-quiet);
-  font-size: inherit;
-  font-style: italic;
-}
-
-/* Keep the bar's space while the list is short, so trailing eyes stay put. */
-._thinScrollbar_1boc5_30 {
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--minerva-quiet) transparent;
-}
 ._attach_jtb6j_1 {
   display: flex;
   flex-direction: column;
@@ -2055,7 +2073,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   );
 }
 /* Section headers: chevron and label fold the section; actions at the end. */
-._head_fq1yw_2 {
+._head_1ngkm_2 {
   display: flex;
   flex: none;
   align-items: center;
@@ -2063,7 +2081,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   height: 24px;
 }
 
-._sectionLabel_fq1yw_10 {
+._sectionLabel_1ngkm_10 {
   flex: 0 1 auto;
   min-width: 0;
   margin: 0 auto 0 0;
@@ -2076,22 +2094,22 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   white-space: nowrap;
 }
 
-._fold_fq1yw_23 {
+._fold_1ngkm_23 {
   gap: 6px;
 }
 
 /* A section's chevron, and a group's (in its name). */
-:is(._fold_fq1yw_23, ._name_fq1yw_28) svg {
+:is(._fold_1ngkm_23, ._name_1ngkm_28) svg {
   width: 10px;
   height: 10px;
 }
 
-._count_fq1yw_33 {
+._count_1ngkm_33 {
   font-weight: 400;
 }
 
 /* Channel groups: the dock's growing half; the list scrolls inside it. */
-._groups_fq1yw_38 {
+._groups_1ngkm_38 {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
@@ -2099,16 +2117,22 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   margin-top: 8px;
 }
 
+/* The eye column: image lines' 36px indent + 6px gap (Upload.module.css).
+   A line's column gap, which Optimize lines up to. */
+._list_1ngkm_48,
+._imageLines_1ngkm_49 {
+  --indent: 42px;
+  --line-gap: 8px;
+}
+
 /*
  * One grid for every group line, so the names share a column as wide as the
  * longest (up to a cap) and every chip line starts at the same x.
  */
-._list_fq1yw_50 {
+._list_1ngkm_48 {
   display: grid;
   flex: 0 1 auto;
-  /* The eye column matches image lines' 36px indent + 6px gap
-     (Upload.module.css). Names cap at 116px so four chips and "+N" fit. */
-  --indent: 42px;
+  /* Names cap at 116px so four chips and "+N" fit. */
   grid-template-columns: var(--indent) fit-content(116px) minmax(0, 1fr);
   align-content: start;
   column-gap: 0;
@@ -2119,7 +2143,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   list-style: none;
 }
 
-._group_fq1yw_38 {
+._group_1ngkm_38 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -2128,17 +2152,18 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   border-top: 1px solid var(--minerva-edge);
 }
 
-._group_fq1yw_38:not(._active_fq1yw_75):hover {
+._group_1ngkm_38:not(._active_1ngkm_81):hover {
   background: color-mix(in srgb, var(--minerva-wash) 50%, transparent);
 }
 
-._active_fq1yw_75 {
+._active_1ngkm_81 {
   background: var(--minerva-wash);
   box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
-/* Under the Images header while a group's "+" is on: the tiles add to it. */
-._addingBar_fq1yw_85 {
+/* Under the Images header while a group's "+/−" is on: the tiles add to it
+   or remove from it. */
+._addingBar_1ngkm_92 {
   position: sticky;
   /* The header's height: its 24px line and 8px top padding. */
   top: 32px;
@@ -2159,7 +2184,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
     inset -2px 0 0 var(--minerva-blue);
 }
 
-._addingText_fq1yw_106 {
+._addingText_1ngkm_113 {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -2169,18 +2194,18 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 
 /* While adding, a frame ties the group being added to and the images; the
    other groups dim. */
-._addingFrame_fq1yw_116 {
+._addingFrame_1ngkm_123 {
   outline: 2px solid var(--minerva-blue);
   outline-offset: -2px;
   padding-bottom: 8px;
 }
 
-._addingDim_fq1yw_122 {
+._addingDim_1ngkm_129 {
   opacity: 0.35;
 }
 
 /* A group or image line's eye, in the indent. */
-._eyeCell_fq1yw_127 {
+._eyeCell_1ngkm_134 {
   display: flex;
   grid-row: 1;
   grid-column: 1;
@@ -2191,14 +2216,14 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 
 /* A group's name (TruncatedName: "…" at rest, whole with its pencil on
    hover), after the line's first column, which indents it. */
-._nameBox_fq1yw_138 {
+._nameBox_1ngkm_145 {
   grid-column: 2;
   height: 22px;
   font-size: 13px;
 }
 
 /* Its button, which expands or collapses the group. */
-._name_fq1yw_28 {
+._name_1ngkm_28 {
   position: relative;
   display: block;
   flex: 0 1 auto;
@@ -2209,37 +2234,36 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 
 /* Its chevron: out in the indent, under the section title's text (as a
    channel line's "⋮⋮" grip). */
-._name_fq1yw_28 svg {
+._name_1ngkm_28 svg {
   position: absolute;
   top: 6px;
   right: calc(100% + 7px);
 }
 
 /* On the name's box, so its peek is as bold as the name. */
-._active_fq1yw_75 ._nameBox_fq1yw_138 {
+._active_1ngkm_81 ._nameBox_1ngkm_145 {
   font-weight: 600;
 }
 
-._group_fq1yw_38 ._line_fq1yw_167 {
+._group_1ngkm_38 ._line_1ngkm_174 {
   column-gap: 2px;
   margin: 0 4px;
 }
 
 /* The open group's actions, right-aligned over its lines' "⋯". */
-._groupActs_fq1yw_173 {
+._groupActs_1ngkm_180 {
   display: flex;
   grid-column: 3;
   justify-content: flex-end;
   align-items: center;
-  gap: 4px;
   height: 22px;
   padding-right: 2px;
 }
 
 /* A group line's buttons ink on hover or focus anywhere on it, but not from
    its channel lines, which have their own. */
-._group_fq1yw_38:hover:not(:has(._chLines_fq1yw_185:hover)) :is(._eyeCell_fq1yw_127, ._groupActs_fq1yw_173),
-._group_fq1yw_38:has(> :not(._chLines_fq1yw_185) :focus-visible) :is(._eyeCell_fq1yw_127, ._groupActs_fq1yw_173) {
+._group_1ngkm_38:hover:not(:has(._chLines_1ngkm_191:hover)) :is(._eyeCell_1ngkm_134, ._groupActs_1ngkm_180),
+._group_1ngkm_38:has(> :not(._chLines_1ngkm_191) :focus-visible) :is(._eyeCell_1ngkm_134, ._groupActs_1ngkm_180) {
   --control-ink: var(--minerva-ink);
 }
 
@@ -2247,63 +2271,90 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
  * An opened group: a line per channel under the name, from the names' column
  * to the end, its chip as the label beside its histogram and color.
  */
-._chLines_fq1yw_185 {
+._chLines_1ngkm_191 {
   display: grid;
   grid-column: 2 / -1;
   grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
-  gap: 2px 8px;
+  gap: 2px var(--line-gap);
   /* Right edge as the group line's "⋯" (.groupActs), so each line's sits
      under it. */
   padding: 0 2px 4px 0;
 }
 
 /* Each line spans the grid above and passes its columns on to its
-   ChannelEditor (subgrid). */
-._chLine_fq1yw_185 {
+   ChannelEditor (subgrid). Its box takes in the indent, so its eye and grip
+   are on it for hovers and drops. */
+._chLine_1ngkm_191 {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
+  margin-left: calc(-1 * var(--indent));
+  padding-left: var(--indent);
 }
 
-/* The selected channel line's wash reaches back under the indent. */
-._chLine_fq1yw_185._selected_fq1yw_215 {
+._chLine_1ngkm_191._selected_1ngkm_223 {
   position: relative;
   isolation: isolate;
 }
 
-._chLine_fq1yw_185._selected_fq1yw_215::before {
+._chLine_1ngkm_191._selected_1ngkm_223::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -1px -2px -1px calc(-1 * var(--indent));
+  inset: -1px -2px -1px 0;
   background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
   box-shadow: inset 2px 0 0 var(--minerva-blue);
   pointer-events: none;
 }
 
-/* Eye and grip sit out in the indent, so chips line up with group names. */
-._lineLabel_fq1yw_231 {
+/* Grip and eye sit out in the indent, so chips line up with group names. */
+._lineLabel_1ngkm_239 {
   position: relative;
   --grip-gap: 3px;
 }
 
 /* Shown on hover or focus; the chip drags too. */
-._lineHandle_fq1yw_237 {
+._lineHandle_1ngkm_245 {
   position: absolute;
   top: 0;
-  right: calc(100% + var(--grip-gap));
   opacity: 0;
 }
 
-._chLine_fq1yw_185:is(:hover, :has(:focus-visible)) ._lineHandle_fq1yw_237 {
+._chLine_1ngkm_191:is(:hover, :has(:focus-visible)) ._lineHandle_1ngkm_245 {
   opacity: 1;
   color: var(--minerva-ink);
 }
 
+._lineEye_1ngkm_256 {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  transform: translateY(-50%);
+}
+
+/* A group's lines: grip, then eye, in from the group's eye. */
+._list_1ngkm_48 ._lineHandle_1ngkm_245 {
+  left: calc(-1 * var(--indent));
+}
+
+._list_1ngkm_48 ._lineEye_1ngkm_256 {
+  right: calc(100% + var(--grip-gap));
+}
+
+/* An image's lines: eye in the eye column (padded as .eyeCell), grip by the
+   chip. */
+._imageLines_1ngkm_49 ._lineEye_1ngkm_256 {
+  left: calc(2px - var(--indent));
+}
+
+._imageLines_1ngkm_49 ._lineHandle_1ngkm_245 {
+  right: calc(100% + var(--grip-gap));
+}
+
 /* The grip takes the gap up to its chip too. */
-._lineHandle_fq1yw_237::after {
+._imageLines_1ngkm_49 ._lineHandle_1ngkm_245::after {
   content: "";
   position: absolute;
   top: 0;
@@ -2312,29 +2363,19 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   width: var(--grip-gap);
 }
 
-/* In the eye column, padded 2px as .eyeCell is. */
-._lineEye_fq1yw_260 {
-  position: absolute;
-  top: 50%;
-  left: calc(2px - var(--indent));
-  display: flex;
-  transform: translateY(-50%);
-}
-
 /* Kept when empty, so the lines' ends align. */
-._moreSlot_fq1yw_269 {
+._moreSlot_1ngkm_293 {
   display: flex;
   justify-content: center;
   width: 24px;
 }
 
 /* An image's channels drawn in their own style, under its tiles. */
-._imageLines_fq1yw_276 {
-  --indent: 42px;
+._imageLines_1ngkm_49 {
   padding: 0 0 4px;
 }
 
-._chImage_fq1yw_281 {
+._chImage_1ngkm_304 {
   grid-column: 1 / -1;
   overflow: hidden;
   color: var(--minerva-quiet);
@@ -2344,17 +2385,12 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   white-space: nowrap;
 }
 
-._chImage_fq1yw_281:not(:first-child) {
+._chImage_1ngkm_304:not(:first-child) {
   margin-top: 4px;
 }
 
-/* In no group (its cell and its name's hover box, in its TruncatedName). */
-._imageBody_fq1yw_296 > ._unused_fq1yw_296 > span > :is(div, span) {
-  border-style: dashed;
-}
-
 /* Between a closed group line's images. */
-._sepRule_fq1yw_301 {
+._sepRule_1ngkm_319 {
   align-self: center;
   width: 1px;
   height: 14px;
@@ -2362,21 +2398,27 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   background: var(--minerva-edge);
 }
 
-/* The dashed "+" chip ending an open group's lines (on minervaTheme.bare). */
-._addChip_fq1yw_310 {
+/* The dashed "+/−" chip ending an open group's lines (on minervaTheme.bare). */
+._addChip_1ngkm_328 {
   grid-column: 1;
+  gap: 2px;
   box-sizing: border-box;
   width: 60px;
   border: 1px dashed var(--minerva-edge);
   font-size: 13px;
 }
 
-._addChip_fq1yw_310:hover {
+._addChip_1ngkm_328 svg {
+  width: 11px;
+  height: 11px;
+}
+
+._addChip_1ngkm_328:hover {
   border-color: var(--minerva-ink);
 }
 
 /* Images: the body's half; its header stays put while the images scroll. */
-._imagesHead_fq1yw_323 {
+._imagesHead_1ngkm_347 {
   position: sticky;
   top: 0;
   /* Above rows scrolled under it. */
@@ -2387,14 +2429,14 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 }
 
 /* With its opacity under it, the cell spans two rows. */
-._eyeCell_fq1yw_127._eyeWithNote_fq1yw_334 {
+._eyeCell_1ngkm_134._eyeWithNote_1ngkm_358 {
   grid-row: 1 / span 2;
   flex-direction: column;
   align-items: flex-start;
   height: auto;
 }
 
-._imageOpacity_fq1yw_341 {
+._imageOpacity_1ngkm_365 {
   width: 24px;
   color: var(--minerva-quiet);
   font-size: 10px;
@@ -2404,14 +2446,14 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 }
 
 /* An image line's chips: under the name, to the line's end. */
-._imageBody_fq1yw_296 {
+._imageBody_1ngkm_375 {
   grid-row: 2;
   grid-column: 2 / -1;
   min-height: 22px;
 }
 
 /* An image's channels: even tiles on their own line under the name. */
-._imageBody_fq1yw_296._tiles_fq1yw_358 {
+._imageBody_1ngkm_375._tiles_1ngkm_382 {
   display: grid;
   /* As many chip-wide columns as fit (ChannelChip's one width). */
   grid-template-columns: repeat(auto-fill, 60px);
@@ -2419,53 +2461,178 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   font-size: 11px;
 }
 
-._noMatch_fq1yw_366 {
+._noMatch_1ngkm_390 {
   grid-column: 1 / -1;
   color: var(--minerva-quiet);
   font-size: 12px;
   line-height: 22px;
 }
 
-/* An image's channel search (on minervaTheme.input), beside its name. */
-._imageSearch_fq1yw_374 {
-  grid-row: 1;
-  grid-column: 3;
-  width: 100%;
-  min-width: 0;
+/* Filter fields, on minervaTheme.input. */
+._imageSearch_1ngkm_398,
+._nameBody_1ngkm_399 > ._nameFilter_1ngkm_399 {
   height: 22px;
   padding: 0 6px;
   font-size: 12px;
 }
 
+/* An image's channel search, beside its name. */
+._imageSearch_1ngkm_398 {
+  grid-row: 1;
+  grid-column: 3;
+  width: 100%;
+  min-width: 0;
+}
+
 /* A one-channel image's chip: on its name line, in the search's cell. */
-._imageBody_fq1yw_296._imageBodyInline_fq1yw_385 {
+._imageBody_1ngkm_375._imageBodyInline_1ngkm_414 {
   grid-row: 1;
   grid-column: 3;
 }
 
-/* OptimizeMode: Keep / Recolor and the color name, in the histogram's place. */
-._recolorSlot_fq1yw_391 {
+/* OptimizeMode, in the histograms' column. */
+._optHead_1ngkm_420,
+._recolorSlot_1ngkm_421 {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
-._recolorToggle_fq1yw_398 {
-  display: inline-flex;
-  flex: none;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  min-inline-size: 0;
-  border: 1px solid var(--minerva-edge);
-  background: var(--minerva-wash);
+._optHead_1ngkm_420 {
+  grid-column: 2;
+  color: var(--minerva-quiet);
+  font-size: 11px;
+  white-space: nowrap;
 }
 
-._recolorToggle_fq1yw_398 button {
-  height: 20px;
-  padding: 0 8px;
-  border: 0;
+._lockCol_1ngkm_435 {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: 30px;
+}
+
+/* Checked: locked. */
+._lockSwitch_1ngkm_443 {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid var(--minerva-edge);
+  border-radius: 7px;
+  background: var(--minerva-wash);
+  cursor: pointer;
+}
+
+._lockSwitch_1ngkm_443::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--minerva-quiet);
+  transition: transform 0.12s;
+}
+
+._lockSwitch_1ngkm_443[aria-checked="true"] {
+  border-color: var(--minerva-blue);
+  background: var(--minerva-blue);
+}
+
+._lockSwitch_1ngkm_443[aria-checked="true"]::after {
+  background: var(--minerva-ink);
+  transform: translateX(12px);
+}
+
+._lockSwitch_1ngkm_443:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+._aimWrap_1ngkm_481 {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Opens the picker; shows what it holds. */
+._aimField_1ngkm_489 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 20px 0 5px;
+  border: 1px solid var(--minerva-edge);
+  background: var(--minerva-wash);
+  color: var(--minerva-ink);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+._aimField_1ngkm_489:hover:not(:disabled),
+._aimField_1ngkm_489[aria-expanded="true"] {
+  border-color: var(--minerva-quiet);
+}
+
+._aimField_1ngkm_489:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+._aimText_1ngkm_517 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._aimNone_1ngkm_523 {
+  color: var(--minerva-quiet);
+}
+
+/* A locked line's color. */
+._lockDot_1ngkm_528 {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--minerva-edge);
+}
+
+/* On minervaTheme.bare. */
+._aimWrap_1ngkm_481 > ._aimClear_1ngkm_537 {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 16px;
+}
+
+._aimClear_1ngkm_537 svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Its name, missed by the last run. */
+._aimMissed_1ngkm_550 {
+  border-color: var(--minerva-danger);
+}
+
+._pickTabs_1ngkm_554 {
+  display: flex;
+}
+
+._pickTab_1ngkm_554 {
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid var(--minerva-edge);
   background: transparent;
   color: var(--minerva-quiet);
   font: inherit;
@@ -2473,102 +2640,75 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   cursor: pointer;
 }
 
-._recolorToggle_fq1yw_398 button:focus-visible {
-  outline-offset: -2px;
+._pickTab_1ngkm_554 + ._pickTab_1ngkm_554 {
+  border-left: 0;
 }
 
-._recolorToggle_fq1yw_398 button:hover:not(:disabled) {
-  color: var(--minerva-ink);
-  background: color-mix(in srgb, var(--minerva-ink) 10%, transparent);
+._pickTab_1ngkm_554[aria-selected="true"] {
+  background: var(--minerva-ink);
+  color: var(--minerva-paper);
 }
 
-._recolorToggle_fq1yw_398 button[aria-pressed="true"] {
-  color: var(--minerva-ink);
-  background: color-mix(in srgb, var(--minerva-ink) 16%, transparent);
+._nameBody_1ngkm_399 {
+  display: grid;
+  gap: 6px;
+  width: 220px;
 }
 
-._recolorToggle_fq1yw_398:disabled {
-  opacity: 0.5;
-}
-
-._recolorToggle_fq1yw_398 button:disabled {
-  cursor: default;
-}
-
-._nameField_fq1yw_442 {
-  flex: 1;
-  min-width: 0;
-  max-width: 220px;
-  height: 22px;
-  box-sizing: border-box;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-edge);
+._nameBody_1ngkm_399 > ._nameFilter_1ngkm_399 {
   background: var(--minerva-wash);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 12px;
 }
 
-._nameField_fq1yw_442::placeholder {
-  color: var(--minerva-quiet);
-}
-
-._nameKept_fq1yw_460:not(:focus),
-._nameField_fq1yw_442:disabled {
-  opacity: 0.5;
-}
-
-/* Not a name, or missed by the last run. */
-._nameOff_fq1yw_466 {
-  border-color: var(--minerva-danger);
-}
-
-/* Scrolling the panel under it would close it. */
-._nameList_fq1yw_471 {
-  max-height: 16rem;
+._nameList_1ngkm_588 {
+  max-height: 14rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-._nameList_fq1yw_471 ._nameOption_fq1yw_477 {
-  padding: 0.45em 6px;
+/* On .noMatch. */
+._nameNone_1ngkm_595 {
+  padding: 0 6px;
+}
+
+/* On minervaTheme.menuItem. */
+._nameList_1ngkm_588 ._nameOption_1ngkm_600 {
+  padding: 4px 6px;
   font-size: 12px;
 }
 
-._nameOption_fq1yw_477[aria-selected="true"] {
+._nameOption_1ngkm_600[aria-selected="true"] {
   background: var(--minerva-wash);
 }
 
-._groupActs_fq1yw_173 ._optAct_fq1yw_486 {
+/* Ends with the color fields; its X is in the "⋯"'s place. Its top is the
+   X icon's. */
+._groupActs_1ngkm_180 ._optRun_1ngkm_611 {
+  position: relative;
+  top: 3px;
   height: 22px;
-  padding: 0 8px;
-  font-size: 12px;
-}
-
-/* Ends where the name fields do: palette 24px + gap 8px − own gap 4px. */
-._groupActs_fq1yw_173 ._optRun_fq1yw_493 {
-  margin-right: 28px;
+  margin-right: var(--line-gap);
   padding: 0 10px;
+  font-size: 12px;
   background: var(--minerva-ink);
   color: var(--minerva-paper);
   font-weight: 500;
 }
 
-._groupActs_fq1yw_173 ._optRun_fq1yw_493:hover:not(:disabled) {
+._groupActs_1ngkm_180 ._optRun_1ngkm_611:hover:not(:disabled) {
   background: color-mix(in srgb, var(--minerva-ink) 82%, transparent);
 }
 
-._groupActs_fq1yw_173 ._optRun_fq1yw_493:disabled {
+._groupActs_1ngkm_180 ._optRun_1ngkm_611:disabled {
   background: var(--minerva-wash);
   color: var(--minerva-quiet);
 }
 
-._groupActs_fq1yw_173 ._optRun_fq1yw_493[aria-busy="true"] {
+._groupActs_1ngkm_180 ._optRun_1ngkm_611[aria-busy="true"] {
   cursor: progress;
 }
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */
-._draggedChip_fq1yw_515 {
+._draggedChip_1ngkm_637 {
   /* Only the chip's width, though a line's drag box is the whole line. */
   width: max-content;
   /* The panel's ground under it, so an outlined chip reads over the image. */
@@ -2582,23 +2722,23 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
  * A line dragged out of its group, where a drop would remove it: the chip
  * under the cursor fades, and a blank row holds the line's place.
  */
-._draggedChip_fq1yw_515._leaving_fq1yw_529 {
+._draggedChip_1ngkm_637._leaving_1ngkm_651 {
   opacity: 0.45;
 }
 
-._chLine_fq1yw_185._leaving_fq1yw_529 {
+._chLine_1ngkm_191._leaving_1ngkm_651 {
   opacity: 1;
   outline: 1px dashed var(--minerva-danger);
   outline-offset: -1px;
   background: var(--minerva-danger-wash);
 }
 
-._chLine_fq1yw_185._leaving_fq1yw_529 > * {
+._chLine_1ngkm_191._leaving_1ngkm_651 > * {
   visibility: hidden;
 }
 
 /* In the open group, where a chip that adds would land. */
-._dropGap_fq1yw_545 {
+._dropGap_1ngkm_667 {
   grid-column: 1 / -1;
   height: 22px;
   box-sizing: border-box;

@@ -1,5 +1,5 @@
 import { i as inflate_1 } from './pako.esm-KbdoS3Oq.js';
-import { B as BaseDecoder } from './decoder.worker-D0eqJ6vO.js';
+import { B as BaseDecoder } from './decoder.worker-BOIbfVDL.js';
 
 class DeflateDecoder extends BaseDecoder {
   decodeBlock(buffer) {
