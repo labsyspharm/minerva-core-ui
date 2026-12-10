@@ -10,12 +10,15 @@
  * - waypoint authoring reads the live view through `registerVolumeView` and
  *   thumbnails through `setSquareViewportThumbnailCapture`;
  * - when story export trained splats for the active channel group, they can
- *   be shown instead of the streamed volume (the player starts with them).
+ *   be shown instead of the streamed volume (the player starts with them);
+ * - the "Slices" layout adds XY, YZ and XZ slice panels around the 3D view
+ *   (Neuroglancer's four panels), sharing one cursor.
  */
 import type {
   GaussianCloud,
   ImarisDataProvider,
   KilnViewer,
+  SlicePlane,
 } from "kiln-render";
 import * as React from "react";
 import { ensureFileHandlePermission, toFile } from "@/lib/imaging/filesystem";
@@ -102,6 +105,12 @@ type Live = {
   viewer: KilnViewer;
   provider: ImarisDataProvider;
 };
+
+/** Viewing preference, not saved in waypoints: 3D alone, or with slices. */
+type Layout = "3d" | "ortho";
+
+/** Slice cursor (0–1 per axis) and zoom (null = fit), kept across re-opens. */
+type SliceState = { position: Vec3; zoom: number | null };
 
 function readView(v: KilnViewer): View3d {
   const r = v.renderer;
@@ -238,6 +247,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
    * camera) or a waypoint's, requested before the volume finished opening.
    */
   const viewRef = React.useRef<View3d | null>(null);
+  const sliceRef = React.useRef<SliceState | null>(null);
   const flightRef = React.useRef(0);
   const [status, setStatus] = React.useState<Status>("loading");
   /** Bumped by "Retry": WebGPU can be briefly unavailable (GPU reset). */
@@ -251,6 +261,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
   const [display, setDisplay] = React.useState<"volume" | "splats">(
     preferSplats ? "splats" : "volume",
   );
+  const [layout, setLayout] = React.useState<Layout>("3d");
   /** Level a viewer opens at: splats need only the coarsest. */
   const openLodRef = React.useRef<number | null>(null);
   openLodRef.current = display === "splats" ? COARSEST_LOD : detail;
@@ -341,6 +352,10 @@ export const VolumeViewer = React.memo(function VolumeViewer({
         applyChannels(live, layersRef.current);
         if (start) writeView(viewer, start);
         else writeView(viewer, { ...readView(viewer), ...DEFAULT_SETTINGS });
+        if (sliceRef.current) {
+          viewer.slicePosition = sliceRef.current.position;
+          viewer.sliceZoom = sliceRef.current.zoom;
+        }
         setSettings(withoutCamera(readView(viewer)));
         setStatus("ready");
       } catch (e) {
@@ -356,6 +371,10 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       liveRef.current = null;
       if (live) {
         viewRef.current = readView(live.viewer);
+        sliceRef.current = {
+          position: live.viewer.slicePosition,
+          zoom: live.viewer.sliceZoom,
+        };
         live.viewer.dispose();
       }
       useAppStore.getState().setViewerImageLayersLoaded(false);
@@ -405,6 +424,8 @@ export const VolumeViewer = React.memo(function VolumeViewer({
     return !clipped && hasSplatsFor(image, look);
   }, [image, look, splatsRev, clipped]);
   const showSplats = display === "splats" && splatsAvailable;
+  // Slices are drawn from the streamed volume, not the splats.
+  const ortho = layout === "ortho" && !showSplats;
 
   // Volume vs splats: splats need only the coarsest level streamed.
   React.useEffect(() => {
@@ -617,8 +638,9 @@ export const VolumeViewer = React.memo(function VolumeViewer({
 
   const openViewer = status === "ready" ? liveRef.current?.viewer : undefined;
   return (
-    <div className={styles.root}>
+    <div className={ortho ? `${styles.root} ${styles.ortho}` : styles.root}>
       <canvas ref={canvasRef} className={styles.canvas} />
+      {ortho && openViewer ? <SlicePanels viewer={openViewer} /> : null}
       {status === "loading" ? (
         <output className={styles.status}>Opening volume…</output>
       ) : null}
@@ -662,6 +684,8 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           splatState={splatState}
           splatsAvailable={splatsAvailable}
           onDisplay={setDisplay}
+          layout={layout}
+          onLayout={setLayout}
           detail={detail}
           onDetail={setDetail}
         />
@@ -770,6 +794,71 @@ export const VolumeViewer = React.memo(function VolumeViewer({
   );
 });
 
+/**
+ * The slice panels, laid out (CSS) as Neuroglancer's four panels: XY | YZ
+ * over XZ | 3D, so each panel's crosshairs line up with its neighbours'.
+ * `normal` is the axis a panel steps through; its label is coloured as that
+ * plane's outline in 3D and its crosshair in the other panels.
+ */
+const SLICE_PANELS: { plane: SlicePlane; normal: 0 | 1 | 2 }[] = [
+  { plane: "xy", normal: 2 },
+  { plane: "yz", normal: 0 },
+  { plane: "xz", normal: 1 },
+];
+
+const SLICE_HELP =
+  "Drag to pan · scroll to step through slices (Shift: 10) · " +
+  "Ctrl/⌘ + scroll or pinch to zoom · double-click to move the cursor";
+
+function SlicePanels({ viewer }: { viewer: KilnViewer }) {
+  const canvasesRef = React.useRef<(HTMLCanvasElement | null)[]>([]);
+  const [cursor, setCursor] = React.useState<Vec3>(() => viewer.slicePosition);
+  React.useEffect(() => {
+    const views = SLICE_PANELS.flatMap(({ plane }, i) => {
+      const canvas = canvasesRef.current[i];
+      return canvas ? [viewer.addSliceView(canvas, plane)] : [];
+    });
+    const r = viewer.renderer;
+    r.showSliceOutlines = true;
+    r.markDirty();
+    viewer.onSlicePositionChange = (p) => setCursor([p[0], p[1], p[2]]);
+    setCursor(viewer.slicePosition);
+    return () => {
+      viewer.onSlicePositionChange = undefined;
+      r.showSliceOutlines = false;
+      r.markDirty();
+      for (const view of views) view.dispose();
+    };
+  }, [viewer]);
+  const dims = viewer.metadata.dimensions;
+  return (
+    <>
+      {SLICE_PANELS.map(({ plane, normal }, i) => {
+        const dim = dims[normal];
+        const index = Math.min(dim - 1, Math.floor(cursor[normal] * dim));
+        return (
+          <div key={plane} className={styles.slicePanel} data-plane={plane}>
+            <canvas
+              ref={(el) => {
+                canvasesRef.current[i] = el;
+              }}
+              className={styles.canvas}
+              title={SLICE_HELP}
+              aria-label={`${plane.toUpperCase()} slice`}
+            />
+            <span className={styles.sliceLabel} data-axis={"xyz"[normal]}>
+              {plane.toUpperCase()}
+              <span className={styles.sliceDepth}>
+                {"xyz"[normal]} {index + 1}/{dim}
+              </span>
+            </span>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 type Streaming = {
   /** Bricks wanted for this view that are not resident yet. */
   pending: number;
@@ -782,7 +871,7 @@ type Streaming = {
 
 /**
  * Viewing preferences (not saved in waypoints): loading progress, volume or
- * splats, data detail. Polls streaming progress while the volume is shown;
+ * splats, layout, data detail. Polls streaming progress while the volume is shown;
  * only this panel re-renders with it.
  */
 function ViewPanel({
@@ -791,6 +880,8 @@ function ViewPanel({
   splatState,
   splatsAvailable,
   onDisplay,
+  layout,
+  onLayout,
   detail,
   onDetail,
 }: {
@@ -799,6 +890,8 @@ function ViewPanel({
   splatState: "idle" | "loading" | "error";
   splatsAvailable: boolean;
   onDisplay: (display: "volume" | "splats") => void;
+  layout: Layout;
+  onLayout: (layout: Layout) => void;
   detail: number | null;
   onDetail: (lod: number | null) => void;
 }) {
@@ -868,6 +961,27 @@ function ViewPanel({
             onClick={() => onDisplay("splats")}
           >
             Splats
+          </button>
+        </div>
+      ) : null}
+      {!showSplats ? (
+        <div className={styles.group}>
+          <button
+            type="button"
+            className={styles.chip}
+            aria-pressed={layout === "3d"}
+            onClick={() => onLayout("3d")}
+          >
+            3D
+          </button>
+          <button
+            type="button"
+            className={styles.chip}
+            aria-pressed={layout === "ortho"}
+            title="XY, YZ and XZ slices beside the 3D view"
+            onClick={() => onLayout("ortho")}
+          >
+            Slices
           </button>
         </div>
       ) : null}

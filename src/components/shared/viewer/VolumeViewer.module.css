@@ -12,6 +12,76 @@
   touch-action: none;
 }
 
+/*
+ * "Slices" layout, Neuroglancer's four panels: XY | YZ over XZ | 3D. Equal
+ * cells and one zoom line up the crosshairs of neighbouring panels.
+ */
+.ortho {
+  display: grid;
+  grid-template-areas:
+    "xy yz"
+    "xz volume";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--minerva-edge);
+}
+
+.ortho > .canvas {
+  grid-area: volume;
+  background: #000;
+}
+
+.slicePanel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #000;
+}
+
+.slicePanel[data-plane="xy"] {
+  grid-area: xy;
+}
+
+.slicePanel[data-plane="yz"] {
+  grid-area: yz;
+}
+
+.slicePanel[data-plane="xz"] {
+  grid-area: xz;
+}
+
+/* Coloured by the plane's normal axis, as kiln's SLICE_AXIS_COLORS. */
+.sliceLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  display: inline-flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+
+.sliceLabel[data-axis="x"] {
+  color: rgb(255 82 82);
+}
+
+.sliceLabel[data-axis="y"] {
+  color: rgb(77 217 89);
+}
+
+.sliceLabel[data-axis="z"] {
+  color: rgb(89 153 255);
+}
+
+.sliceDepth {
+  color: rgb(255 255 255 / 75%);
+  font-weight: 400;
+}
+
 .status {
   position: absolute;
   top: 50%;
