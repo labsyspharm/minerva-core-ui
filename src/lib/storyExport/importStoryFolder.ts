@@ -31,6 +31,7 @@ import type { DocumentData } from "@/lib/stores/documentSchema";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
 import { fetchStoryDocument } from "@/lib/story/loadStoryDocument";
+import { volumeFilePath } from "@/lib/volume/volumeSource";
 import { withPortableJpegSources } from "./storyBundle";
 
 const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
@@ -283,6 +284,16 @@ async function persistImportedStory(
             ...im,
             source: { kind: "local", handleKey },
           });
+          continue;
+        }
+      }
+      // A 3D volume copied beside document.json: read that file, keep its path.
+      if (im.source?.kind === "volume" && !isAbsoluteUrl(im.source.url)) {
+        const fh = await fileInDirectory(root, volumeFilePath(im.source.url));
+        if (fh) {
+          const handleKey = imageHandleStorageKey(rec.id, im.id);
+          await putFileHandle(handleKey, fh);
+          nextImages.push({ ...im, source: { ...im.source, handleKey } });
           continue;
         }
       }

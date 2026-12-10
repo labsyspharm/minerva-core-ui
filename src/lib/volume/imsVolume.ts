@@ -31,9 +31,11 @@ export type VolumeProbe = {
 };
 
 /** Read Imaris metadata (header + attributes only; no voxel data). */
-export async function probeImsVolume(url: string): Promise<VolumeProbe> {
+export async function probeImsVolume(
+  source: string | File,
+): Promise<VolumeProbe> {
   const { ImarisDataProvider } = await loadKiln();
-  const provider = new ImarisDataProvider(url, { workers: 1 });
+  const provider = new ImarisDataProvider(source, { workers: 1 });
   try {
     const meta = await provider.initialize();
     return {
@@ -53,12 +55,14 @@ const to255 = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 255);
  * Document records for a volume import: the image (channels carry the file's
  * names, colours and display ranges) and channel groups of up to six
  * channels each — the most the volume renderer composites at once.
+ * `handleKey` names a local file's stored handle (see ImageSourceVolume).
  */
 export function buildVolumeImport(
   url: string,
   probe: VolumeProbe,
+  opts?: { imageId?: string; handleKey?: string },
 ): { image: Image; channelGroups: ChannelGroup[] } {
-  const imageId = crypto.randomUUID();
+  const imageId = opts?.imageId ?? crypto.randomUUID();
   const rows: ChannelGroup["channels"] = [];
   const channels: ImageChannel[] = probe.channels.map((c) => {
     const [lo, hi] = c.displayRange ?? c.range;
@@ -106,7 +110,12 @@ export function buildVolumeImport(
     displayScale: 1,
     opacity: 1,
     channels,
-    source: { kind: "volume", url, format: "ims" },
+    source: {
+      kind: "volume",
+      url,
+      ...(opts?.handleKey ? { handleKey: opts.handleKey } : {}),
+      format: "ims",
+    },
   };
   const channelGroups: ChannelGroup[] = [];
   for (let i = 0; i < rows.length; i += MAX_VOLUME_CHANNELS) {

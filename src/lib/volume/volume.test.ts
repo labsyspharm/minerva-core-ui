@@ -5,6 +5,7 @@ import { ImageSchema, View3dSchema } from "@/lib/stores/documentSchema";
 import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore";
 import { waypointToConfigWaypoint } from "@/lib/stores/storeUtils";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
+import { canExportWithRemoteUrls } from "@/lib/storyExport/storyBundle";
 import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
 import {
   buildVolumeImport,
@@ -29,6 +30,13 @@ import {
   MAX_VOLUME_CHANNELS,
   volumeChannelLayers,
 } from "./volumeChannels";
+import {
+  localVolumeUrl,
+  looksLikeImsFileName,
+  openVolumeSource,
+  volumeFilePath,
+  volumeSourceName,
+} from "./volumeSource";
 
 const URL_IMS =
   "https://lsp-public-data.s3.amazonaws.com/yapp-2023-3d-melanoma/LSP22408.ims";
@@ -162,6 +170,55 @@ describe("volume import", () => {
     expect(classifyViewerLaunchUrl("https://x/document.json")?.kind).toBe(
       "story",
     );
+  });
+
+  it("names a local file by a relative URL that maps back to it", () => {
+    for (const name of ["LSP22408.ims", "tumour #3 (50%).ims"]) {
+      const url = localVolumeUrl(name);
+      expect(new URL(url, "https://x/story/document.json").pathname).toBe(
+        `/story/${url}`,
+      );
+      expect(volumeFilePath(url)).toBe(name);
+      expect(volumeSourceName({ url })).toBe(name);
+    }
+    expect(looksLikeImsFileName("a.IMS")).toBe(true);
+    expect(looksLikeImsFileName("a.ome.tif")).toBe(false);
+  });
+
+  it("opens URLs as given, relative paths only against a story", async () => {
+    expect(await openVolumeSource({ url: URL_IMS })).toEqual({
+      kind: "ready",
+      input: URL_IMS,
+    });
+    const url = localVolumeUrl("my volume.ims");
+    expect(await openVolumeSource({ url })).toEqual({
+      kind: "missing",
+      name: "my volume.ims",
+    });
+    expect(
+      await openVolumeSource({ url }, "https://x/story/document.json"),
+    ).toEqual({
+      kind: "ready",
+      input: "https://x/story/my%20volume.ims",
+    });
+  });
+
+  it("exports local volumes as is, unlike local 2D images", () => {
+    const { image } = buildVolumeImport(localVolumeUrl("v.ims"), probe(2), {
+      handleKey: "story:s:image:i",
+    });
+    expect(canExportWithRemoteUrls([image])).toBe(true);
+    expect(
+      canExportWithRemoteUrls([
+        { ...image, source: { kind: "local", handleKey: "k" } },
+      ]),
+    ).toBe(false);
+    expect(ImageSchema.parse(image).source).toEqual({
+      kind: "volume",
+      url: "v.ims",
+      handleKey: "story:s:image:i",
+      format: "ims",
+    });
   });
 
   it("builds a valid image and groups of at most six channels", () => {

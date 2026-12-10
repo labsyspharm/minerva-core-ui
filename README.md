@@ -37,7 +37,10 @@ pnpm lint && pnpm format
 
 Stories can also be built on a 3D Imaris volume: paste an `.ims` URL (served
 with CORS and HTTP `Range` support) into **Image URL**, e.g.
-`https://lsp-public-data.s3.amazonaws.com/yapp-2023-3d-melanoma/LSP22408.ims`.
+`https://lsp-public-data.s3.amazonaws.com/yapp-2023-3d-melanoma/LSP22408.ims`,
+open it with `?src=`, or choose or drop a local `.ims` file. Exporting a story
+on a local file copies it into the story folder, so host that folder where
+`Range` requests work.
 [kiln-render](https://github.com/simonwarchol/kiln-render) renders it with
 WebGPU. Waypoints save the 3D view (camera, clip box, render mode, density,
 depth fade), and exporting a 3D story can train Gaussian splats (one PLY per

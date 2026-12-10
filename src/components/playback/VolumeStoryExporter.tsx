@@ -1,6 +1,7 @@
 /**
- * Export for stories on a 3D volume. The volume itself stays at its URL; the
- * export writes document.json + index.html and, optionally, Gaussian splats
+ * Export for stories on a 3D volume. A volume at a URL stays there; a local
+ * `.ims` file is copied into the story folder. The export writes
+ * document.json + index.html and, optionally, Gaussian splats
  * trained from the volume — for each look the waypoints use (channel group ×
  * render mode, × density in volume rendering), one PLY per channel — so the
  * published story can play back without streaming voxels.
@@ -35,6 +36,10 @@ import {
   storyCameras,
 } from "@/lib/volume/splatCache";
 import { RENDER_MODE_LABELS } from "@/lib/volume/view3d";
+import {
+  copyVolumeIntoFolder,
+  volumeSourceName,
+} from "@/lib/volume/volumeSource";
 import { getActiveVolumeView } from "@/lib/volume/volumeViewerBridge";
 import styles from "./ImageExporter.module.css";
 
@@ -93,6 +98,8 @@ function lookLabel(groupName: string, look: SplatLook): string {
 
 type Phase =
   | { kind: "confirm" }
+  /** Local volume file into the story folder, before any training. */
+  | { kind: "copying"; name: string; ratio: number }
   | { kind: "running"; group: number; label: string; ratio: number }
   | { kind: "done"; splats: VolumeSplats[] }
   | { kind: "error"; message: string };
@@ -122,6 +129,14 @@ export function VolumeStoryExporter(props: {
     const splats: VolumeSplats[] = [];
     try {
       await checkStoryPlayer();
+      if (volumeImage?.source.handleKey) {
+        const name = volumeSourceName(volumeImage.source);
+        setPhase({ kind: "copying", name, ratio: 0 });
+        await copyVolumeIntoFolder(volumeImage.source, props.directory_handle, {
+          signal: abort.signal,
+          onProgress: (ratio) => setPhase({ kind: "copying", name, ratio }),
+        });
+      }
       forgetTrainedSplats();
       if (train) {
         const view = getActiveVolumeView();
@@ -277,8 +292,11 @@ export function VolumeStoryExporter(props: {
           <div className={styles.exportMessage}>
             <div>Export 3D story</div>
             <div className={styles.exportHint}>
-              The volume stays at its URL. Splats let the published story play
-              back without streaming voxels, and need no full-resolution data.
+              {volumeImage?.source.handleKey
+                ? `${volumeSourceName(volumeImage.source)} is copied into the story folder; host it where HTTP range requests work.`
+                : "The volume stays at its URL."}{" "}
+              Splats let the published story play back without streaming voxels,
+              and need no full-resolution data.
             </div>
             <label className={styles.exportOption}>
               <input
@@ -353,7 +371,9 @@ export function VolumeStoryExporter(props: {
   const n = Math.max(1, looks.length);
   const ratio = done
     ? 1
-    : Math.min(1, (phase.group + phase.ratio) / (train ? n : 1));
+    : phase.kind === "copying"
+      ? phase.ratio
+      : Math.min(1, (phase.group + phase.ratio) / (train ? n : 1));
   return (
     <div className={styles.imageExporter}>
       <div className={styles.exportStatus}>
@@ -362,9 +382,11 @@ export function VolumeStoryExporter(props: {
             ? phase.splats.length > 0
               ? `Exported document.json + index.html and ${phase.splats.length} splat file${phase.splats.length === 1 ? "" : "s"}`
               : "Exported document.json + index.html"
-            : train && looks[phase.group]
-              ? `${lookLabel(looks[phase.group].group.name, looks[phase.group].look)} (${phase.group + 1}/${looks.length}): ${phase.label}`
-              : phase.label}
+            : phase.kind === "copying"
+              ? `Copying ${phase.name}…`
+              : train && looks[phase.group]
+                ? `${lookLabel(looks[phase.group].group.name, looks[phase.group].look)} (${phase.group + 1}/${looks.length}): ${phase.label}`
+                : phase.label}
         </div>
         <div
           className={[styles.progressBar, done ? styles.progressBarDone : null]

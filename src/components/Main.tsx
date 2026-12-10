@@ -99,6 +99,7 @@ import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
 import { bootstrapStoryPersistence } from "@/lib/persistence/bootstrap";
 import { getFileHandle, putFileHandle } from "@/lib/persistence/fileHandles";
 import {
+  imageHandleStorageKey,
   locatedFileStorageKey,
   persistLocalImageHandle,
 } from "@/lib/persistence/imageHandles";
@@ -152,6 +153,10 @@ import {
   isVolumeImage,
   probeImsVolume,
 } from "@/lib/volume/imsVolume";
+import {
+  localVolumeUrl,
+  type VolumeImportSource,
+} from "@/lib/volume/volumeSource";
 import { ensureDefaultWaypoint } from "@/lib/waypoints/ensureDefaultWaypoint";
 import {
   applyWaypointSeedAction,
@@ -1270,13 +1275,29 @@ const Content = (props: Props) => {
     setFileName(basename);
   };
 
-  /** Replace the story's images with one 3D volume (Imaris over HTTP). */
-  const onStartVolumeUrl = async (url: string) => {
+  /** Replace the story's images with one 3D Imaris volume (URL or local file). */
+  const onStartVolume = async (source: VolumeImportSource) => {
     omeTiffUrlLoadGenerationRef.current += 1;
     const loadGeneration = omeTiffUrlLoadGenerationRef.current;
-    const probe = await probeImsVolume(url);
+    const probe = await probeImsVolume(
+      source.kind === "url" ? source.url : await source.handle.getFile(),
+    );
     if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
-    const { image, channelGroups } = buildVolumeImport(url, probe);
+    const imageId = crypto.randomUUID();
+    let handleKey: string | undefined;
+    if (source.kind === "local") {
+      handleKey = imageHandleStorageKey(
+        useDocumentStore.getState().activeStoryId,
+        imageId,
+      );
+      await putFileHandle(handleKey, source.handle);
+      if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
+    }
+    const { image, channelGroups } = buildVolumeImport(
+      source.kind === "url" ? source.url : localVolumeUrl(source.handle.name),
+      probe,
+      { imageId, handleKey },
+    );
     clearOmeDerivedCaches();
     setDicomIndexList([]);
     setOmeLoaderEntries([]);
@@ -2376,10 +2397,10 @@ const Content = (props: Props) => {
         };
 
         const importVolume = async (req: {
-          url: string;
+          source: VolumeImportSource;
         }): Promise<OmeImportResult> => {
           try {
-            await onStartVolumeUrl(req.url);
+            await onStartVolume(req.source);
             const storyId = useDocumentStore.getState().activeStoryId;
             if (storyId) {
               await saveStoryDocument(

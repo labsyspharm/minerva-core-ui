@@ -1,6 +1,6 @@
 /**
- * 3D viewer for volume images (Imaris `.ims` over HTTP), rendered by
- * kiln-render with WebGPU. Mirrors what ImageViewer does for 2D:
+ * 3D viewer for volume images (Imaris `.ims` over HTTP or a local file),
+ * rendered by kiln-render with WebGPU. Mirrors what ImageViewer does for 2D:
  *
  * - channel groups, visibility and live contrast/colour edits drive the
  *   volume's channels (at most six composited at once; a group outside the
@@ -18,6 +18,7 @@ import type {
   KilnViewer,
 } from "kiln-render";
 import * as React from "react";
+import { ensureFileHandlePermission, toFile } from "@/lib/imaging/filesystem";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Image, View3d } from "@/lib/stores/documentSchema";
 import {
@@ -49,6 +50,12 @@ import {
   type VolumeChannelLayer,
   volumeChannelLayers,
 } from "@/lib/volume/volumeChannels";
+import {
+  locateVolumeFile,
+  looksLikeImsFileName,
+  openVolumeSource,
+  type VolumeOpening,
+} from "@/lib/volume/volumeSource";
 import {
   type ChannelSplats,
   registerVolumeView,
@@ -84,7 +91,12 @@ const PIXEL_RATIO_CAP = 2;
 /** kiln clamps a forced pyramid level to its coarsest one. */
 const COARSEST_LOD = Number.MAX_SAFE_INTEGER;
 
-type Status = "loading" | "ready" | { error: string };
+type Status =
+  | "loading"
+  | "ready"
+  | { error: string }
+  /** A local file that needs a click to read: allow access, or locate it. */
+  | { blocked: Exclude<VolumeOpening, { kind: "ready" }> };
 
 type Live = {
   viewer: KilnViewer;
@@ -200,7 +212,10 @@ type VolumeViewerProps = {
   image: Image;
   /** Show the render toolbar (authoring); playback only navigates. */
   canEdit: boolean;
-  /** Resolves relative splat URLs (the player's document.json). */
+  /**
+   * The player's document.json: resolves relative volume and splat URLs.
+   * Authoring has none; its volumes are URLs or local files.
+   */
   documentUrl?: string;
   /** Start in splat display when the active group has splats (player). */
   preferSplats?: boolean;
@@ -209,10 +224,13 @@ type VolumeViewerProps = {
 export const VolumeViewer = React.memo(function VolumeViewer({
   image,
   canEdit,
-  documentUrl = window.location.href,
+  documentUrl,
   preferSplats = false,
 }: VolumeViewerProps) {
   const url = image.source?.kind === "volume" ? image.source.url : "";
+  const handleKey =
+    image.source?.kind === "volume" ? image.source.handleKey : undefined;
+  const splatBase = documentUrl ?? window.location.href;
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const liveRef = React.useRef<Live | null>(null);
   /**
@@ -297,9 +315,15 @@ export const VolumeViewer = React.memo(function VolumeViewer({
             "3D volumes need WebGPU (a recent Chrome, Edge or Safari).",
           );
         }
+        const opening = await openVolumeSource({ url, handleKey }, documentUrl);
+        if (cancelled) return;
+        if (opening.kind !== "ready") {
+          setStatus({ blocked: opening });
+          return;
+        }
         const { ImarisDataProvider, KilnViewer } = await loadKiln();
         if (cancelled) return;
-        const provider = new ImarisDataProvider(url, {
+        const provider = new ImarisDataProvider(opening.input, {
           channels: loadSet,
         });
         const start = viewRef.current;
@@ -336,7 +360,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       }
       useAppStore.getState().setViewerImageLayersLoaded(false);
     };
-  }, [url, loadSet, attempt]);
+  }, [url, handleKey, documentUrl, loadSet, attempt]);
 
   // Thumbnails wait for this, as for 2D image layers: the coarsest level.
   React.useEffect(() => {
@@ -426,7 +450,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
         const parts = await splatCloudsFor(
           inputs.image,
           inputs.look,
-          documentUrl,
+          splatBase,
         );
         const kiln = await loadKiln();
         if (cancelled || liveRef.current !== live || !parts) return;
@@ -464,7 +488,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
     return () => {
       cancelled = true;
     };
-  }, [status, splatSource, documentUrl]);
+  }, [status, splatSource, splatBase]);
 
   React.useEffect(
     () =>
@@ -598,7 +622,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       {status === "loading" ? (
         <output className={styles.status}>Opening volume…</output>
       ) : null}
-      {typeof status === "object" ? (
+      {typeof status === "object" && "error" in status ? (
         <div className={styles.status} role="alert">
           {status.error}{" "}
           <button
@@ -609,6 +633,27 @@ export const VolumeViewer = React.memo(function VolumeViewer({
             Retry
           </button>
         </div>
+      ) : null}
+      {typeof status === "object" && "blocked" in status ? (
+        <VolumeFileNeeded
+          blocked={status.blocked}
+          canLocate={canEdit}
+          onAllow={async (handle) => {
+            if (await ensureFileHandlePermission(handle)) {
+              setAttempt((n) => n + 1);
+            }
+          }}
+          onLocate={async () => {
+            const [handle] = await toFile(["image"]);
+            if (!handle) return;
+            if (!looksLikeImsFileName(handle.name)) {
+              setStatus({ error: "Choose an Imaris (.ims) file." });
+              return;
+            }
+            await locateVolumeFile(image.id, handle);
+            setAttempt((n) => n + 1);
+          }}
+        />
       ) : null}
       {openViewer ? (
         <ViewPanel
@@ -881,6 +926,64 @@ function DetailControl({
         onChange={(e) => onChange(maxLod - Number(e.currentTarget.value))}
       />
       <span className={styles.value}>{lodLabel(lod)}</span>
+    </div>
+  );
+}
+
+/**
+ * A local volume file that can't be read yet: after a reload the browser
+ * needs a click to allow access again; a moved or deleted file (or a story
+ * imported without its folder) needs the file located.
+ */
+function VolumeFileNeeded({
+  blocked,
+  canLocate,
+  onAllow,
+  onLocate,
+}: {
+  blocked: Exclude<VolumeOpening, { kind: "ready" }>;
+  canLocate: boolean;
+  onAllow: (handle: Handle.File) => Promise<void>;
+  onLocate: () => Promise<void>;
+}) {
+  const [busy, setBusy] = React.useState(false);
+  const act = (run: () => Promise<void>) => {
+    setBusy(true);
+    void run()
+      .catch((e) => console.error("[minerva] volume file access failed", e))
+      .finally(() => setBusy(false));
+  };
+  if (blocked.kind === "needsPermission") {
+    return (
+      <div className={styles.status} role="alert">
+        To open {blocked.name}, allow file access.{" "}
+        <button
+          type="button"
+          className={styles.chip}
+          disabled={busy}
+          onClick={() => act(() => onAllow(blocked.handle))}
+        >
+          Allow file access
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className={styles.status} role="alert">
+      Couldn't find {blocked.name}.
+      {canLocate ? (
+        <>
+          {" "}
+          <button
+            type="button"
+            className={styles.chip}
+            disabled={busy}
+            onClick={() => act(onLocate)}
+          >
+            Locate file
+          </button>
+        </>
+      ) : null}
     </div>
   );
 }

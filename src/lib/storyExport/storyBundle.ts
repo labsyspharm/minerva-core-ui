@@ -72,18 +72,15 @@ export const LINKED_EXPORT_NEEDS_URLS =
 /**
  * True when every pixel source is an absolute http(s) URL (no local / relative
  * files): OME-TIFFs, or the hosted JPEG pyramids of a story opened from its URL.
+ * 3D volumes always qualify: never re-encoded, a volume stays at its URL or
+ * its local file is copied beside document.json as is (VolumeStoryExporter).
  */
 export function canExportWithRemoteUrls(images: Image[]): boolean {
   const withSource = images.filter((im) => im.source);
   if (withSource.length === 0) return false;
   return withSource.every((im) => {
-    if (
-      im.source?.kind !== "url" &&
-      im.source?.kind !== "jpeg" &&
-      im.source?.kind !== "volume"
-    ) {
-      return false;
-    }
+    if (im.source?.kind === "volume") return true;
+    if (im.source?.kind !== "url" && im.source?.kind !== "jpeg") return false;
     return /^https?:\/\//i.test(im.source.url.trim());
   });
 }

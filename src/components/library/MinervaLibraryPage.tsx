@@ -25,6 +25,7 @@ import {
 } from "@/lib/storyExport/importStoryFolder";
 import { buildStamp } from "@/lib/version/buildStamp";
 import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
+import type { VolumeImportSource } from "@/lib/volume/volumeSource";
 import { rootRouteApi, useUrlSrc } from "@/router/appRouter";
 import styles from "./MinervaLibraryPage.module.css";
 
@@ -43,7 +44,7 @@ const DEMO_STORY_URL =
 type PendingLibraryImport =
   | ({ kind: "ome" } & Omit<OmeImportRequest, "append">)
   | { kind: "dicomWeb"; url: string }
-  | { kind: "volume"; url: string };
+  | { kind: "volume"; source: VolumeImportSource };
 
 let pendingLibraryImport: PendingLibraryImport | null = null;
 /**
@@ -65,7 +66,9 @@ export function ConsumePendingLibraryImport({
 }: {
   importOme: (req: OmeImportRequest) => Promise<OmeImportResult>;
   importDicomWeb: (req: { url: string }) => Promise<OmeImportResult>;
-  importVolume: (req: { url: string }) => Promise<OmeImportResult>;
+  importVolume: (req: {
+    source: VolumeImportSource;
+  }) => Promise<OmeImportResult>;
   onSettled: () => void;
 }) {
   const importOmeRef = React.useRef(importOme);
@@ -86,7 +89,7 @@ export function ConsumePendingLibraryImport({
       pending.kind === "dicomWeb"
         ? importDicomWebRef.current({ url: pending.url })
         : pending.kind === "volume"
-          ? importVolumeRef.current({ url: pending.url })
+          ? importVolumeRef.current({ source: pending.source })
           : importOmeRef.current({
               role: pending.role,
               append: false,
@@ -421,13 +424,15 @@ export function MinervaLibraryPage() {
       return;
     }
     void startStoryWithPendingImport(
-      launch.kind === "dicomWeb" || launch.kind === "volume"
-        ? { kind: launch.kind, url: launch.url }
-        : {
-            kind: "ome",
-            role: "intensity",
-            source: { kind: "url", url: launch.url },
-          },
+      launch.kind === "dicomWeb"
+        ? { kind: "dicomWeb", url: launch.url }
+        : launch.kind === "volume"
+          ? { kind: "volume", source: { kind: "url", url: launch.url } }
+          : {
+              kind: "ome",
+              role: "intensity",
+              source: { kind: "url", url: launch.url },
+            },
       launchUrl,
     );
   }, [launchUrl, goToStory, startStoryWithPendingImport]);
@@ -546,7 +551,7 @@ export function MinervaLibraryPage() {
                 onImportVolume={(req) =>
                   startStoryWithPendingImport({
                     kind: "volume",
-                    url: req.url,
+                    source: req.source,
                   })
                 }
               />
