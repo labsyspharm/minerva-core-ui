@@ -5,6 +5,7 @@ import { ImageSchema, View3dSchema } from "@/lib/stores/documentSchema";
 import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore";
 import { waypointToConfigWaypoint } from "@/lib/stores/storeUtils";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
+import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
 import {
   buildVolumeImport,
   looksLikeImsUrl,
@@ -150,6 +151,17 @@ describe("volume import", () => {
     expect(looksLikeImsUrl(URL_IMS)).toBe(true);
     expect(looksLikeImsUrl(`${URL_IMS}?x=1`)).toBe(true);
     expect(looksLikeImsUrl("https://x/y.ome.tif")).toBe(false);
+  });
+
+  it("opens ?src= .ims URLs as volumes", () => {
+    expect(classifyViewerLaunchUrl(`${URL_IMS}?x=1`)).toEqual({
+      kind: "volume",
+      url: `${URL_IMS}?x=1`,
+    });
+    expect(classifyViewerLaunchUrl("https://x/y.ome.tif")?.kind).toBe("image");
+    expect(classifyViewerLaunchUrl("https://x/document.json")?.kind).toBe(
+      "story",
+    );
   });
 
   it("builds a valid image and groups of at most six channels", () => {

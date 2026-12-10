@@ -2393,7 +2393,7 @@ const Content = (props: Props) => {
             return {
               ok: false,
               error:
-                e instanceof Error ? e.message : "Could not open the volume.",
+                e instanceof Error ? e.message : "Couldn't open the volume.",
             };
           }
         };

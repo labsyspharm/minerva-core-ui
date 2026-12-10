@@ -247,7 +247,7 @@ export async function checkStoryPlayer(): Promise<void> {
   const res = await fetch(`${base}/manifest.json`);
   if (!res.ok) {
     throw new Error(
-      `Story player missing at ${base}/manifest.json (${res.status}); build it with \`pnpm run pages\`.`,
+      `Couldn't find the story player at ${base}/manifest.json (${res.status}). Build it with \`pnpm run pages\`.`,
     );
   }
 }

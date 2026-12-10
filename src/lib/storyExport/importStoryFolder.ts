@@ -401,6 +401,21 @@ function withHostedSources(
         const url = hosted(source.url);
         return { ...im, source: { kind: "url" as const, url } };
       }
+      if (source?.kind === "volume") {
+        // Splats sit beside document.json; the library copy has no such root.
+        const splats = source.splats?.map((s) => ({
+          ...s,
+          url: hosted(s.url),
+        }));
+        return {
+          ...im,
+          source: {
+            ...source,
+            url: hosted(source.url),
+            ...(splats ? { splats } : {}),
+          },
+        };
+      }
       return im;
     }),
     featureTables: data.featureTables.map((table) =>

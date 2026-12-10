@@ -421,8 +421,8 @@ export function MinervaLibraryPage() {
       return;
     }
     void startStoryWithPendingImport(
-      launch.kind === "dicomWeb"
-        ? { kind: "dicomWeb", url: launch.url }
+      launch.kind === "dicomWeb" || launch.kind === "volume"
+        ? { kind: launch.kind, url: launch.url }
         : {
             kind: "ome",
             role: "intensity",
