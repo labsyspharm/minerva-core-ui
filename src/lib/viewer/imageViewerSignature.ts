@@ -20,7 +20,7 @@ export function buildImageViewerSignature(
     rd: sc.rgbDisplay,
     lr: sc.lowerLimit,
     ur: sc.upperLimit,
-    // Stack / ungrouped layers read `effectiveSourceLimits` → gmmContrastLimits.
+    // Stack / ungrouped layers fall back to the fit (`effectiveSourceLimits`).
     glr: sc.gmmContrastLimits?.lower,
     gur: sc.gmmContrastLimits?.upper,
     rgb: sc.color ? [sc.color.r, sc.color.g, sc.color.b] : undefined,

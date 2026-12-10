@@ -3,30 +3,11 @@
  */
 
 import * as ort from "onnxruntime-web";
-import "onnxruntime-web/webgpu";
+import { jsDelivr } from "@/lib/version/jsDelivr";
 import { SAM2, type Sam2Point } from "./sam2";
 
-// Resolve `/wasm/` from this worker script URL (`/assets/…` vs `/<repo>/assets/…` vs `./` site root).
-const { pathname: workerPathname, origin: workerOrigin } = self.location;
-const assetsIx = workerPathname.indexOf("/assets/");
-let wasmPaths: string;
-if (assetsIx >= 0) {
-  const mount =
-    assetsIx === 0 ? "" : workerPathname.slice(0, assetsIx).replace(/\/$/, "");
-  wasmPaths = `${workerOrigin}${mount}/wasm/`;
-} else {
-  const rawBase =
-    typeof import.meta.env?.BASE_URL === "string"
-      ? import.meta.env.BASE_URL
-      : "/";
-  const basePath =
-    rawBase === "." || rawBase === "./" || rawBase === ""
-      ? "/"
-      : rawBase.replace(/\/?$/, "/");
-  const prefix = basePath === "/" ? "" : basePath.replace(/\/$/, "");
-  wasmPaths = `${workerOrigin}${prefix}/wasm/`;
-}
-ort.env.wasm.wasmPaths = wasmPaths;
+// Not bundled: see `onnxruntime-web-use-extern-wasm` in vite.config.js.
+ort.env.wasm.wasmPaths = jsDelivr("onnxruntime-web", "dist/");
 
 let sam2: SAM2 | null = null;
 

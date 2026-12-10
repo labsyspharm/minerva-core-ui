@@ -65,6 +65,10 @@ function playerAssetUrls(version: string): { js: string; css: string } {
 /** How pixel data is referenced in an exported story folder. */
 export type StoryExportMode = "jpeg-pyramid" | "jpeg-ome-tiff" | "remote-url";
 
+/** Why a linked export can't run when images aren't all URLs. */
+export const LINKED_EXPORT_NEEDS_URLS =
+  "Couldn't export with linked images. Every image needs to come from a URL, not a local file.";
+
 /**
  * True when every pixel source is an absolute http(s) URL (no local / relative
  * files): OME-TIFFs, or the hosted JPEG pyramids of a story opened from its URL.
@@ -142,7 +146,7 @@ function imageSourceForExportMode(
 
 function storyIndexHtml(title?: string, version = MINERVA_VERSION): string {
   const { js, css } = playerAssetUrls(version);
-  const safeTitle = (title?.trim() || "Minerva Story")
+  const safeTitle = (title?.trim() || "Minerva story")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -257,18 +261,18 @@ async function copyHostedPlayer(
   const manifestRes = await fetch(`${base}/manifest.json`);
   if (!manifestRes.ok) {
     throw new Error(
-      `Story player manifest missing at ${base}/manifest.json (${manifestRes.status})`,
+      `Couldn't find the story player manifest at ${base}/manifest.json (${manifestRes.status}).`,
     );
   }
   const listed: unknown = await manifestRes.json();
   if (!Array.isArray(listed)) {
-    throw new Error("Story player manifest is invalid");
+    throw new Error("The story player manifest is invalid.");
   }
   const files = listed.filter(
     (name): name is string => typeof name === "string",
   );
   if (files.length === 0) {
-    throw new Error("Story player manifest is empty");
+    throw new Error("The story player manifest is empty.");
   }
   const playerDir = await directory.getDirectoryHandle(LOCAL_PLAYER_DIR, {
     create: true,
@@ -277,7 +281,7 @@ async function copyHostedPlayer(
     const fileRes = await fetch(`${base}/${relativePath}`);
     if (!fileRes.ok) {
       throw new Error(
-        `Failed to copy story player file ${relativePath} (${fileRes.status})`,
+        `Couldn't copy story player file ${relativePath} (${fileRes.status}).`,
       );
     }
     await writeDirectoryFile(
@@ -309,9 +313,7 @@ export async function writeStoryBundleSidecars(
 ): Promise<WriteStoryBundleResult> {
   const mode = opts?.mode ?? "jpeg-pyramid";
   if (mode === "remote-url" && !canExportWithRemoteUrls(data.images)) {
-    throw new Error(
-      "Remote URL export requires all images to use OME-TIFF URLs (no local files).",
-    );
+    throw new Error(LINKED_EXPORT_NEEDS_URLS);
   }
   const { featureTables, skipped } = await writeFeatureTableSidecars(
     directory,

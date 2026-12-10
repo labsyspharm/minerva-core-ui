@@ -48,6 +48,12 @@ const isAnnotationLayerColorLocked = (annotation: Shape): boolean => {
   return false;
 };
 
+/** A polygon's brush modes: add to it, or erase from it. */
+const brushModes = [
+  { mode: "add", title: "Add with brush", Icon: AddBrushIcon },
+  { mode: "subtract", title: "Erase with brush", Icon: EraserIcon },
+] as const;
+
 interface LayersPanelProps {
   className?: string;
   itemListVariant?: ItemListVariant;
@@ -119,14 +125,6 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     null,
   );
   const [editLabelValue, setEditLabelValue] = React.useState("");
-
-  // Local state for drag and drop
-  const [draggedAnnotationId, setDraggedAnnotationId] = React.useState<
-    string | null
-  >(null);
-  const [_dropTargetGroupId, setDropTargetGroupId] = React.useState<
-    string | null
-  >(null);
 
   const [selectedGroupId, setSelectedGroupId] = React.useState<string | null>(
     null,
@@ -288,7 +286,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     if (annotation.text) {
       const textPreview =
         annotation.text.length > 20
-          ? `${annotation.text.substring(0, 20)}...`
+          ? `${annotation.text.substring(0, 20)}…`
           : annotation.text;
       return `${baseLabel}: ${textPreview}`;
     }
@@ -377,7 +375,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     return {
       id: group.id,
       title: group.name,
-      subtitle: `${groupAnnotations.length} shapes`,
+      subtitle: `${groupAnnotations.length} ${groupAnnotations.length === 1 ? "annotation" : "annotations"}`,
       isHidden: groupIsHidden,
       isExpanded: group.isExpanded,
       isActive: selectedGroupId === group.id,
@@ -514,16 +512,6 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     }
   };
 
-  const handleDelete = (itemId: string) => {
-    // Find if it's a group or annotation
-    const group = shapeGroups.find((g) => g.id === itemId);
-    if (group) {
-      deleteGroup(itemId);
-    } else {
-      removeShape(itemId);
-    }
-  };
-
   const headerSelectedAnnotation =
     selectedLayerId == null
       ? undefined
@@ -595,119 +583,60 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     selectedGroupId !== null ||
     !shapes.some((a) => a.id === selectedShapeIds[0]);
 
-  const handleToggleExpand = (itemId: string) => {
-    toggleGroupExpanded(itemId);
-  };
+  // An annotation dropped on a group moves into it.
+  const handleItemDrop = (draggedId: string, targetId: string) => {
+    // Find if target is a group
+    const targetGroup = shapeGroups.find((g) => g.id === targetId);
+    if (!targetGroup) return;
 
-  const handleDragStart = (itemId: string, event: React.DragEvent) => {
-    setDraggedAnnotationId(itemId);
-    event.dataTransfer.effectAllowed = "move";
-  };
-
-  const handleDragEnd = () => {
-    setDraggedAnnotationId(null);
-    setDropTargetGroupId(null);
-  };
-
-  const handleDragOver = (itemId: string, event: React.DragEvent) => {
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "move";
-    setDropTargetGroupId(itemId);
-  };
-
-  const handleDragLeave = () => {
-    setDropTargetGroupId(null);
-  };
-
-  const handleDrop = (targetId: string, _draggedId: string) => {
-    // Handle drag and drop between groups
-    if (draggedAnnotationId && draggedAnnotationId !== targetId) {
-      // Find if target is a group
-      const targetGroup = shapeGroups.find((g) => g.id === targetId);
-
-      if (targetGroup) {
-        // First, remove the annotation from any groups it already belongs to
-        shapeGroups.forEach((group) => {
-          if (group.shapeIds.includes(draggedAnnotationId)) {
-            removeShapeFromGroup(group.id, draggedAnnotationId);
-          }
-        });
-
-        // Then add it to the target group if not already present
-        if (!targetGroup.shapeIds.includes(draggedAnnotationId)) {
-          addShapeToGroup(targetId, draggedAnnotationId);
-        }
+    // First, remove the annotation from any groups it already belongs to
+    shapeGroups.forEach((group) => {
+      if (group.shapeIds.includes(draggedId)) {
+        removeShapeFromGroup(group.id, draggedId);
       }
+    });
+
+    // Then add it to the target group if not already present
+    if (!targetGroup.shapeIds.includes(draggedId)) {
+      addShapeToGroup(targetId, draggedId);
     }
-    setDraggedAnnotationId(null);
-    setDropTargetGroupId(null);
   };
 
   const itemActions = (item: ListItem) => {
     if (item.metadata?.type === "shape") {
       const annotation = item.metadata.shape;
-      if (!annotation) return null;
       const isPolygon = annotation.type === "polygon";
-      const isBrushActive =
-        isPolygon &&
-        brushEditTargetId === annotation.id &&
-        brushEditMode === "add";
-      const isEraserActive =
-        isPolygon &&
-        brushEditTargetId === annotation.id &&
-        brushEditMode === "subtract";
 
       return (
         <div className={styles.brushEditActions}>
-          {/* Brush add mode */}
-          {isPolygon && (
-            <PanelIconButton
-              variant="row"
-              active={isBrushActive}
-              onClick={(e) => {
-                e.stopPropagation();
-
-                // Ensure polygon is visible before editing
-                if (hiddenShapeIds.has(annotation.id)) {
-                  toggleShapeVisibility(annotation.id);
-                }
-
-                if (isBrushActive) {
-                  stopBrushEdit();
-                } else {
-                  startBrushEdit(annotation.id, "add");
-                }
-              }}
-              title="Brush add to polygon"
-            >
-              <AddBrushIcon className={styles.brushEditIcon} />
-            </PanelIconButton>
-          )}
-
-          {/* Brush subtract (eraser) mode */}
-          {isPolygon && (
-            <PanelIconButton
-              variant="row"
-              active={isEraserActive}
-              onClick={(e) => {
-                e.stopPropagation();
-
-                // Ensure polygon is visible before editing
-                if (hiddenShapeIds.has(annotation.id)) {
-                  toggleShapeVisibility(annotation.id);
-                }
-
-                if (isEraserActive) {
-                  stopBrushEdit();
-                } else {
-                  startBrushEdit(annotation.id, "subtract");
-                }
-              }}
-              title="Brush subtract from polygon"
-            >
-              <EraserIcon className={styles.brushEditIcon} />
-            </PanelIconButton>
-          )}
+          {isPolygon
+            ? brushModes.map(({ mode, title, Icon }) => {
+                const active =
+                  brushEditTargetId === annotation.id && brushEditMode === mode;
+                return (
+                  <PanelIconButton
+                    key={mode}
+                    variant="row"
+                    active={active}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      // Ensure polygon is visible before editing
+                      if (hiddenShapeIds.has(annotation.id)) {
+                        toggleShapeVisibility(annotation.id);
+                      }
+                      if (active) {
+                        stopBrushEdit();
+                      } else {
+                        startBrushEdit(annotation.id, mode);
+                      }
+                    }}
+                    title={title}
+                  >
+                    <Icon className={styles.brushEditIcon} />
+                  </PanelIconButton>
+                );
+              })
+            : null}
         </div>
       );
     }
@@ -724,19 +653,15 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
     <>
       <PanelIconButton
         onClick={() => createGroup()}
-        title="Add"
-        aria-label="Add group"
+        title="Add annotation group"
+        aria-label="Add annotation group"
       >
         <FolderIcon />
       </PanelIconButton>
       <PanelIconButton
         onClick={handleHeaderEditTextClick}
         disabled={headerEditTextDisabled}
-        title={
-          headerEditTextDisabled
-            ? "Select an annotation to edit text"
-            : "Edit text — selected annotation"
-        }
+        title="Edit text"
       >
         <CursorIcon />
       </PanelIconButton>
@@ -745,30 +670,29 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
         disabled={headerColorDisabled}
         title={
           layerColorLocked
-            ? "Color is fixed for arrows and text shapes"
-            : headerColorDisabled
-              ? "Select a layer or group to change color"
-              : shapes.some((a) => a.id === selectedLayerId)
-                ? "Color — selected annotation"
-                : "Color — global (group selected)"
+            ? "Color locked"
+            : headerColorDisabled ||
+                shapes.some((a) => a.id === selectedLayerId)
+              ? "Color"
+              : "New annotation color"
         }
       >
         <AnnotationColorIcon />
       </PanelIconButton>
+      {waypointClipboardActions}
       <PanelIconButton
         onClick={handleHeaderDeleteClick}
         disabled={!selectedGroupId && selectedShapeIds.length === 0}
         title={
-          selectedGroupId || selectedShapeIds.length > 0
-            ? selectedShapeIds.length > 1
-              ? "Delete selected shapes"
-              : "Delete selected layer or group"
-            : "Select a layer or group to delete"
+          selectedGroupId
+            ? "Delete annotation group"
+            : selectedShapeIds.length > 1
+              ? "Delete annotations"
+              : "Delete annotation"
         }
       >
         <TrashIcon />
       </PanelIconButton>
-      {waypointClipboardActions}
     </>
   );
 
@@ -788,23 +712,17 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
           className={className}
           variant={itemListVariant}
           items={allItems}
-          title="Layers"
+          title="Annotations"
           noHeader={hasUnifiedToolbar}
-          emptyMessage="No layers yet"
+          emptyMessage="No annotations yet"
           onItemClick={handleItemClick}
           onToggleVisibility={handleToggleVisibility}
           onItemDoubleClick={handleItemDoubleClick}
-          onDelete={handleDelete}
-          onToggleExpand={handleToggleExpand}
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
+          onToggleExpand={toggleGroupExpanded}
+          onItemDrop={handleItemDrop}
           showVisibilityToggle={true}
           visibilityToggleLeading={true}
           compactRows={true}
-          showDeleteButton={false}
           showExpandToggle={true}
           headerActions={
             hasUnifiedToolbar ? undefined : (
@@ -818,14 +736,14 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
       {/* Text Edit Modal */}
       {editingTextId && (
         <TextEditPanel
-          title={editingIsShape ? "Edit Shape Label" : "Edit Text Shape"}
+          title={editingIsShape ? "Edit label" : "Edit text"}
           textValue={editTextValue}
           fontSize={editFontSize}
           onTextChange={setEditTextValue}
           onFontSizeChange={setEditFontSize}
           onSubmit={handleSubmitTextEdit}
           onCancel={handleCancelTextEdit}
-          submitButtonText={editingIsShape ? "Update Label" : "Update Text"}
+          submitButtonText={editingIsShape ? "Update label" : "Update text"}
           allowEmpty={editingIsShape} // Allow empty text for shapes (to remove labels)
         />
       )}
@@ -833,7 +751,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
       {/* Name (label) Edit Modal */}
       {editingLabelId && (
         <TextEditPanel
-          title="Rename Shape"
+          title="Rename annotation"
           textValue={editLabelValue}
           onTextChange={setEditLabelValue}
           onSubmit={handleSubmitLabelEdit}
@@ -841,7 +759,7 @@ const LayersPanel: React.FC<LayersPanelProps> = ({
           submitButtonText="Save"
           showFontSize={false}
           singleLine
-          placeholder="Enter layer name"
+          placeholder="Name"
         />
       )}
     </div>

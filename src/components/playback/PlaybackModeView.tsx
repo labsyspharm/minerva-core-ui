@@ -101,7 +101,6 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
           ) : null}
           <AuthorView
             imagesPanel={props.imagesPanel}
-            noLoader={props.noLoader}
             ensureChannelHistograms={props.ensureChannelHistograms}
             contrastEditable={props.contrastEditable}
             previewNav={
@@ -138,7 +137,7 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
                 Link remote images
               </button>
               <button type="button" onClick={sourcePrompt.onSaveOmeTiff}>
-                Save OME-TIFF copy
+                Save a copy
               </button>
               <button type="button" onClick={sourcePrompt.onCancel}>
                 Cancel
@@ -163,7 +162,7 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
                 Update “{folderPrompt.folderName}”
               </button>
               <button type="button" onClick={folderPrompt.onChooseDifferent}>
-                Choose different folder…
+                Choose different folder
               </button>
               <button type="button" onClick={folderPrompt.onCancel}>
                 Cancel

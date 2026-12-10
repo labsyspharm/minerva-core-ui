@@ -72,6 +72,7 @@
   text-align: center;
 }
 
+/* 3D story export (VolumeStoryExporter). */
 .exportHint {
   margin-top: 0.35em;
   font-size: 0.9em;
@@ -86,16 +87,6 @@
   gap: 0.4em;
   margin-top: 0.6em;
   font-size: 0.9em;
-}
-
-.transferToggle {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35em 0.75em;
-  font-size: 0.9em;
-  cursor: pointer;
 }
 
 .confirmActions {

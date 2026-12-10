@@ -2,98 +2,121 @@ import {
   createRootRoute,
   createRouter,
   getRouteApi,
+  useLocation,
 } from "@tanstack/react-router";
 import type { ComponentType } from "react";
 import * as React from "react";
 import { z } from "zod";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
-
-const storySearchSchema = z.object({
-  storyid: z.string().uuid().optional(),
-});
-
-/** Root route search: optional Dexie story UUID in `storyid`. */
-export function parseRootSearch(raw: Record<string, unknown>) {
-  const r = storySearchSchema.safeParse(raw);
-  if (!r.success) return {};
-  return { storyid: r.data.storyid } as { storyid?: string };
-}
-
-const uuidParamSchema = z.string().uuid();
+import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
 
 /**
- * Reads optional `storyid` (Dexie story UUID) from the current location search params.
- * Invalid values are treated as absent.
+ * The app's whole query: `?storyid=<uuid>` names a library story; `?src=<url>`
+ * opens a story JSON, OME-TIFF or DICOMweb series as a library story. The
+ * address bar keeps `?src=`; the story it opened is `srcStoryId` in history
+ * state.
  */
-export function parsePreferredStoryIdFromLocation(): string | null {
-  if (typeof window === "undefined") return null;
-  const raw = new URLSearchParams(window.location.search).get("storyid");
-  if (raw === null || raw === "") return null;
-  const r = uuidParamSchema.safeParse(raw);
-  return r.success ? r.data : null;
+type RootSearch = { storyid?: string; src?: string };
+
+const uuidSchema = z.string().uuid();
+
+/**
+ * `src` is everything after `src=`, verbatim, so the address bar reads
+ * `?src=https://…/document.json` and a signed URL keeps its own `&…`.
+ * Invalid values are dropped.
+ */
+export function parseRootSearch(search: string): RootSearch {
+  const query = search.replace(/^\?/, "");
+  const srcAt = /(?:^|&)src=/.exec(query);
+  const out: RootSearch = {};
+  const storyid = new URLSearchParams(
+    srcAt ? query.slice(0, srcAt.index) : query,
+  ).get("storyid");
+  if (storyid && uuidSchema.safeParse(storyid).success) out.storyid = storyid;
+  const src = srcAt ? query.slice(srcAt.index + srcAt[0].length).trim() : "";
+  if (src && classifyViewerLaunchUrl(src)) out.src = src;
+  return out;
+}
+
+/** Inverse of {@link parseRootSearch}: `src` goes last, as written. */
+function stringifyRootSearch({ storyid, src }: RootSearch): string {
+  const parts: string[] = [];
+  if (storyid) parts.push(`storyid=${storyid}`);
+  if (src) parts.push(`src=${src}`);
+  return parts.length ? `?${parts.join("&")}` : "";
 }
 
 export const rootRouteApi = getRouteApi("__root__");
 
 /**
- * Keeps `?storyid=<Dexie story uuid>` in sync with {@link useDocumentStore}'s `activeStoryId`
- * while a story is open. Does **not** write `storyid` when `activeStoryId` is null (Minerva Library).
+ * The library story a location names: `?storyid=`, else the story a `?src=`
+ * entry was opened as. Null means the library (or a `?src=` not yet opened).
+ */
+function storyIdForLocation(
+  search: RootSearch,
+  historyState: unknown,
+): string | null {
+  if (search.storyid) return search.storyid;
+  if (!search.src) return null;
+  const id = uuidSchema.safeParse(
+    (historyState as { srcStoryId?: unknown } | null)?.srcStoryId,
+  );
+  return id.success ? id.data : null;
+}
+
+/** {@link storyIdForLocation} for the router's current location. */
+export function useUrlStoryId(): string | null {
+  return useLocation({
+    select: (l) => storyIdForLocation(l.search as RootSearch, l.state),
+  });
+}
+
+/**
+ * `?src=` of the router's current location. Read it here, not with
+ * `rootRouteApi.useSearch()`: on back/forward the route match keeps the old
+ * search for a render, so the library would see the `src` it just left and
+ * open it again.
+ */
+export function useUrlSrc(): string | undefined {
+  return useLocation({ select: (l) => (l.search as RootSearch).src });
+}
+
+/**
+ * Opens the story the URL names, and closes it when the URL names none, so
+ * back/forward and "Return to Library" move between the library and stories.
+ * Navigation that opens a story itself (the library) switches the store
+ * first; this then sees a match.
  */
 export function StoryIdUrlSync() {
-  const search = rootRouteApi.useSearch();
+  const urlStoryId = useUrlStoryId();
   const navigate = rootRouteApi.useNavigate();
-  const activeStoryId = useDocumentStore((s) => s.activeStoryId);
-  const switchStory = useDocumentStore((s) => s.switchStory);
+  const wantRef = React.useRef(urlStoryId);
+  const queueRef = React.useRef(Promise.resolve());
 
   React.useEffect(() => {
-    const sid = search.storyid;
-    if (sid === undefined) return;
-    if (activeStoryId === sid) return;
-    /**
-     * Library / cleared document: store has no active story but the URL still has
-     * `?storyid=` (e.g. right after "Return to Library" before navigate). Strip the
-     * param — do not call `switchStory`, which would reload the story we left.
-     */
-    if (activeStoryId === null) {
-      navigate({
-        search: (prev: { storyid?: string }) => {
-          const next = { ...prev };
-          delete next.storyid;
-          return next;
-        },
-        replace: true,
-      } as never);
-      return;
-    }
-    void (async () => {
-      useAppStore.getState().resetStoryViewerSession();
-      try {
-        await switchStory(sid);
-      } catch {
-        navigate({
-          search: (prev: { storyid?: string }) => {
-            const next = { ...prev };
-            delete next.storyid;
-            return next;
-          },
-          replace: true,
-        } as never);
-      }
-    })();
-  }, [search.storyid, activeStoryId, switchStory, navigate]);
-
-  React.useEffect(() => {
-    if (activeStoryId === null) return;
-    if (search.storyid === activeStoryId) return;
-    navigate({
-      search: (prev: { storyid?: string }) => ({
-        ...prev,
-        storyid: activeStoryId,
-      }),
-      replace: true,
-    } as never);
-  }, [activeStoryId, navigate, search.storyid]);
+    wantRef.current = urlStoryId;
+    // One step at a time, each toward the latest URL.
+    queueRef.current = queueRef.current
+      .then(async () => {
+        const want = wantRef.current;
+        const doc = useDocumentStore.getState();
+        if (want === doc.activeStoryId) return;
+        useAppStore.getState().resetStoryViewerSession();
+        if (want === null) return doc.closeStory();
+        try {
+          await doc.switchStory(want);
+        } catch {
+          // Not in this library (deleted, or another browser's id). A `?src=`
+          // entry falls back to opening its source again.
+          navigate({
+            search: (prev: RootSearch) => ({ src: prev.src }),
+            replace: true,
+          } as never);
+        }
+      })
+      .catch((e) => console.error("[StoryIdUrlSync]", e));
+  }, [urlStoryId, navigate]);
 
   return null;
 }
@@ -150,7 +173,6 @@ export function createAppRouter<P extends object>(
   mainProps: P,
 ) {
   const rootRoute = createRootRoute({
-    validateSearch: parseRootSearch,
     component: function RootLayout() {
       return <MainComponent {...mainProps} />;
     },
@@ -159,5 +181,7 @@ export function createAppRouter<P extends object>(
   return createRouter({
     routeTree: rootRoute,
     basepath: routerBasepath(),
+    parseSearch: parseRootSearch,
+    stringifySearch: stringifyRootSearch,
   } as never);
 }

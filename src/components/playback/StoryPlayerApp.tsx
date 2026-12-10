@@ -8,7 +8,10 @@ import type {
   JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
-import { loadStoryDocument } from "@/lib/story/loadStoryDocument";
+import {
+  type LoadStoryDocumentResult,
+  loadStoryDocument,
+} from "@/lib/story/loadStoryDocument";
 import { useVolumeImage } from "@/lib/volume/imsVolume";
 import styles from "./StoryPlayerApp.module.css";
 
@@ -22,6 +25,8 @@ export function StoryPlayerApp({
   onEdit?: () => Promise<void>;
 }) {
   const [documentReady, setDocumentReady] = useState(false);
+  /** First images handed to the viewer; others may still be opening. */
+  const [imagesShown, setImagesShown] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [jpegLoaderEntries, setJpegLoaderEntries] = useState<JpegLoaderEntry[]>(
@@ -34,19 +39,30 @@ export function StoryPlayerApp({
 
   useEffect(() => {
     let cancelled = false;
+    let jpegShown = false;
     setDocumentReady(false);
+    setImagesShown(false);
     setImagesReady(false);
     setError(null);
+    const show = (ready: LoadStoryDocumentResult) => {
+      if (cancelled) return;
+      // JPEG entries are complete from the first call, and the viewer swaps
+      // their folders afterwards: setting them again would undo that.
+      if (!jpegShown) setJpegLoaderEntries(ready.jpegLoaderEntries);
+      jpegShown = true;
+      setOmeLoaderEntries(ready.omeLoaderEntries);
+      setDicomIndexList(ready.dicomIndexList);
+      setImagesShown(true);
+    };
     void loadStoryDocument(documentUrl, {
       onDocument: () => {
         if (!cancelled) setDocumentReady(true);
       },
+      onImages: show,
     })
       .then((result) => {
         if (cancelled) return;
-        setJpegLoaderEntries(result.jpegLoaderEntries);
-        setOmeLoaderEntries(result.omeLoaderEntries);
-        setDicomIndexList(result.dicomIndexList);
+        show(result);
         setImagesReady(true);
       })
       .catch((e) => {
@@ -70,8 +86,7 @@ export function StoryPlayerApp({
   if (imagesReady && sourceCount === 0 && !volumeImage) {
     return (
       <div className={styles.status}>
-        No image sources in document.json. Re-export the story from Minerva
-        Author.
+        This story has no images. Export it again from Minerva Author.
       </div>
     );
   }
@@ -95,7 +110,7 @@ export function StoryPlayerApp({
           setJpegLoaderEntries={setJpegLoaderEntries}
           omeLoaderEntries={omeLoaderEntries}
           dicomIndexList={dicomIndexList}
-          imagesLoading={!imagesReady}
+          imagesLoading={!imagesShown}
           onEdit={onEdit}
         />
       )}

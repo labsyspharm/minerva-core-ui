@@ -2,6 +2,7 @@
  * Shared recipes. Tokens live in minervaTheme.global.css.
  *
  * Control modifiers: .control (28) / .controlRow (24) / .controlText / .controlActive
+ * A row of .controlRow buttons: .quietRow. A button with no box: .bare
  */
 
 .bar {
@@ -75,7 +76,6 @@
 }
 
 .input:focus {
-  outline: none;
   border-color: var(--minerva-ink);
 }
 
@@ -103,7 +103,8 @@
   height: var(--minerva-control);
   border: none;
   background: transparent;
-  color: var(--minerva-ink);
+  /* A row may quiet its controls at rest (--control-ink). */
+  color: var(--control-ink, var(--minerva-ink));
   font-family: inherit;
   line-height: 0;
   cursor: pointer;
@@ -147,6 +148,37 @@
   height: 24px;
 }
 
+/*
+ * A row's buttons show at rest, quiet; in ink on the row under the pointer
+ * or keyboard, or with its menu (portaled out of it) open.
+ */
+.quietRow {
+  --control-ink: var(--minerva-quiet);
+}
+
+.quietRow:is(:hover, :has(:focus-visible, [aria-expanded="true"])) {
+  --control-ink: var(--minerva-ink);
+}
+
+/* No box: quiet, in ink under the pointer or keyboard. */
+.bare {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bare:is(:hover, :focus-visible):not(:disabled) {
+  color: var(--minerva-ink);
+}
+
 .menu,
 .menuFixed {
   position: absolute;
@@ -184,6 +216,11 @@
 .menuItem:disabled {
   color: var(--minerva-quiet);
   cursor: default;
+}
+
+/* An item of a submenu, shown indented under its parent item. */
+.menuItem.menuSubItem {
+  padding-left: 1.7em;
 }
 
 .menuFixed {

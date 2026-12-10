@@ -8,6 +8,7 @@ import { omeChannelElements, omePixelsElement, parseOmeXml } from "./omeXml";
 import { uncachedTiffImage } from "./uncachedTiff";
 import type { Loader } from "./viv";
 import { registerLzwDecoder } from "./workers/decoders";
+import { applyGrayIccProfile } from "./wrapOmeLoaderCubeRoot";
 
 // Viv's import registers an LZW decoder that drops SamplesPerPixel. Override it.
 registerLzwDecoder();
@@ -374,7 +375,7 @@ async function maskLoader(source: Blob | string): Promise<Loader> {
     const maxTextureSize = queryMaxTextureSize();
     if (width > maxTextureSize || height > maxTextureSize) {
       throw new Error(
-        `This mask is not tiled or pyramided and is too large for the GPU (${width}×${height}; max texture ${maxTextureSize}). Export it as a tiled OME-TIFF pyramid and import again.`,
+        `Couldn't open this mask. It isn't tiled and is too large for the GPU (${width}×${height}; max texture ${maxTextureSize}). Save it as a tiled OME-TIFF pyramid and import it again.`,
       );
     }
   }
@@ -705,27 +706,31 @@ export async function loadOmeLoaderForRole(
     | { kind: "url"; url: string; pool?: DecodePool; rgbDisplay?: boolean },
 ): Promise<Loader> {
   const packedRgb = source.rgbDisplay === false ? "planar" : undefined;
+  let loader: Loader;
   if (source.kind === "local") {
     const file = await source.handle.getFile();
-    if (role === "segmentation") {
-      return maskLoader(file);
-    }
-    return finishOmeIntensityLoader(
-      asAppLoader(await loadOmeTiff(file, vivLoadOpts(source.pool, packedRgb))),
-      file,
+    loader =
+      role === "segmentation"
+        ? await maskLoader(file)
+        : await finishOmeIntensityLoader(
+            asAppLoader(
+              await loadOmeTiff(file, vivLoadOpts(source.pool, packedRgb)),
+            ),
+            file,
+            source.pool,
+          );
+  } else if (role === "segmentation") {
+    loader = await maskLoader(source.url);
+  } else {
+    loader = await finishOmeIntensityLoader(
+      asAppLoader(
+        await loadOmeTiff(source.url, vivLoadOpts(source.pool, packedRgb)),
+      ),
+      source.url,
       source.pool,
     );
   }
-  if (role === "segmentation") {
-    return maskLoader(source.url);
-  }
-  return finishOmeIntensityLoader(
-    asAppLoader(
-      await loadOmeTiff(source.url, vivLoadOpts(source.pool, packedRgb)),
-    ),
-    source.url,
-    source.pool,
-  );
+  return applyGrayIccProfile(loader);
 }
 
 export {

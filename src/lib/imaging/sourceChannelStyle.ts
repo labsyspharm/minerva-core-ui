@@ -125,12 +125,28 @@ export function assignedDisplayHex(
   return rgbToHex(effectiveDisplayColor(channel, allChannels, groupRow));
 }
 
+/** Whether a channel's own limits are set (by hand or its fit), not import defaults. */
+export function hasOwnLimits(channel: {
+  lowerLimit?: number;
+  upperLimit?: number;
+}): boolean {
+  const { lowerLimit: lo, upperLimit: hi } = channel;
+  return lo != null && hi != null && !looksLikeImportDefaultLimits(lo, hi);
+}
+
+/**
+ * A channel's own contrast: its limits once set (by hand, by its fit, or the
+ * import's defaults, which its fit replaces), else its fitted range, else its
+ * data type's defaults. The fitted range is kept apart, so Reset to auto
+ * limits can return to it. Limits set by hand win even when they match an
+ * import default (e.g. 0–65535).
+ */
 export function effectiveSourceLimits(channel: Channel): [number, number] {
-  if (channel.gmmContrastLimits) {
-    return [channel.gmmContrastLimits.lower, channel.gmmContrastLimits.upper];
-  }
+  const { lowerLimit: lo, upperLimit: hi, gmmContrastLimits: fit } = channel;
+  if (lo != null && hi != null) return [lo, hi];
+  if (fit) return [fit.lower, fit.upper];
   const [defLo, defHi] = defaultSourceContrastLimits(channel.sourceDataTypeId);
-  return [channel.lowerLimit ?? defLo, channel.upperLimit ?? defHi];
+  return [lo ?? defLo, hi ?? defHi];
 }
 
 export function effectiveMaskVisualization(row: {

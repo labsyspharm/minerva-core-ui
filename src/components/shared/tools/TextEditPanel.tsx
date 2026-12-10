@@ -33,7 +33,7 @@ export const TextEditPanel: FC<TextEditPanelProps> = ({
   allowEmpty = false,
   showFontSize = true,
   singleLine = false,
-  placeholder = "Enter your text here...",
+  placeholder = "Enter text",
 }) => {
   const canSubmit = allowEmpty || !!textValue?.trim();
   return (
@@ -43,10 +43,10 @@ export const TextEditPanel: FC<TextEditPanelProps> = ({
       {showFontSize ? (
         <div className={styles.field}>
           <label htmlFor="fontSizeInput" className={styles.label}>
-            Font Size:
+            Font size
           </label>
           <input
-            aria-label="Font Size"
+            aria-label="Font size"
             id="fontSizeInput"
             type="number"
             value={fontSize}
@@ -82,11 +82,7 @@ export const TextEditPanel: FC<TextEditPanelProps> = ({
           placeholder={placeholder}
           className={`${minervaTheme.input} ${styles.textarea}`}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && e.ctrlKey) {
-              onSubmit();
-            } else if (e.key === "Escape") {
-              onCancel();
-            }
+            if (e.key === "Escape") onCancel();
           }}
         />
       )}
@@ -103,11 +99,6 @@ export const TextEditPanel: FC<TextEditPanelProps> = ({
         >
           {submitButtonText}
         </PanelActionButton>
-      </div>
-      <div className={styles.hint}>
-        {singleLine
-          ? "Press Enter to submit, Escape to cancel"
-          : "Press Ctrl+Enter to submit, Escape to cancel"}
       </div>
     </div>
   );

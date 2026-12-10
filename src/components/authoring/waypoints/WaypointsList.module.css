@@ -107,16 +107,6 @@
   background-color: var(--minerva-wash);
 }
 
-.compactRowDragging {
-  opacity: 0.5;
-  transform: rotate(2deg);
-  cursor: grabbing;
-}
-
-.compactRowDropTarget {
-  background-color: var(--minerva-wash);
-}
-
 .rowOpenDetailButton {
   color: var(--minerva-quiet);
   align-self: center;
@@ -302,40 +292,10 @@
   cursor: not-allowed;
 }
 
-.detailMarkdownSection {
-  flex-shrink: 0;
-}
-
-.detailAnnotationsSection {
-  flex-shrink: 0;
-}
-
-.detailClassesSection {
-  flex-shrink: 0;
-}
-
-.detailSelectionActions {
-  padding: 0 0 8px;
-}
-
-.detailSelectionButton {
-  width: 100%;
-  background: var(--minerva-wash);
-  border: 1px solid var(--minerva-edge);
-  color: var(--minerva-ink);
-  padding: 6px 10px;
-  cursor: pointer;
-  font-size: inherit;
-  text-align: left;
-}
-
-.detailSelectionButton:hover {
-  box-shadow: inset 0 -1px 0 var(--minerva-ink);
-}
-
 /* ---- Collapsible detail sections ---- */
 
 .detailCollapsible {
+  flex-shrink: 0;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -369,7 +329,7 @@
   outline-offset: -2px;
 }
 
-.detailCollapsibleCollapsed .detailCollapsibleHeader {
+.detailCollapsibleHeader[aria-expanded="false"] {
   border-bottom-color: transparent;
 }
 
@@ -395,10 +355,6 @@
   font-weight: 400;
   color: var(--minerva-quiet);
   font-variant-numeric: tabular-nums;
-}
-
-.detailCollapsibleBody {
-  flex-shrink: 0;
 }
 
 /* ---- Channel group combobox (waypoint detail) ---- */
