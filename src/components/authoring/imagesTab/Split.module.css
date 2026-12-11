@@ -43,6 +43,14 @@
   margin-top: 8px;
 }
 
+/* The eye column: image lines' 36px indent + 6px gap (Upload.module.css).
+   A line's column gap, which Optimize lines up to. */
+.list,
+.imageLines {
+  --indent: 42px;
+  --line-gap: 8px;
+}
+
 /*
  * One grid for every group line, so the names share a column as wide as the
  * longest (up to a cap) and every chip line starts at the same x.
@@ -50,11 +58,8 @@
 .list {
   display: grid;
   flex: 0 1 auto;
-  /* Names start at 42px (a 36px indent + 6px gap), as image lines
-     (Upload.module.css). Names up to 116px, and the other gaps each cell's
-     own, kept tight so a chip line fits four chips and its "+N" beside the
-     trash and eye. */
-  grid-template-columns: 42px fit-content(116px) minmax(0, 1fr) auto;
+  /* Names cap at 116px so four chips and "+N" fit. */
+  grid-template-columns: var(--indent) fit-content(116px) minmax(0, 1fr);
   align-content: start;
   column-gap: 0;
   min-height: 0;
@@ -82,7 +87,8 @@
   box-shadow: inset 2px 0 0 var(--minerva-blue);
 }
 
-/* Under the Images header while a group's "+" is on: the tiles add to it. */
+/* Under the Images header while a group's "+/−" is on: the tiles add to it
+   or remove from it. */
 .addingBar {
   position: sticky;
   /* The header's height: its 24px line and 8px top padding. */
@@ -124,6 +130,16 @@
   opacity: 0.35;
 }
 
+/* A group or image line's eye, in the indent. */
+.eyeCell {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  align-items: center;
+  height: 22px;
+  padding-left: 2px;
+}
+
 /* A group's name (TruncatedName: "…" at rest, whole with its pencil on
    hover), after the line's first column, which indents it. */
 .nameBox {
@@ -155,39 +171,25 @@
   font-weight: 600;
 }
 
-/* A closed group's chips: 4px after the name, 2px apart. */
 .group .line {
   column-gap: 2px;
-  margin-left: 4px;
+  margin: 0 4px;
 }
 
-/* No gap before the eye: its button's own padding spaces it. */
-.acts {
+/* The open group's actions, right-aligned over its lines' "⋯". */
+.groupActs {
   display: flex;
-  /* Its own column, even when an open group leaves the chip line empty. */
-  grid-column: 4;
+  grid-column: 3;
+  justify-content: flex-end;
   align-items: center;
   height: 22px;
   padding-right: 2px;
 }
 
-/* The open group's "⋯": in its chip line's place, before the trash. */
-.groupActs {
-  display: flex;
-  grid-column: 3;
-  justify-self: end;
-  align-items: center;
-  height: 22px;
-}
-
-/*
- * A group line's buttons (trash and eye, and the open one's "⋯"; on
- * minervaTheme.quietRow, as each channel line's) also ink with the pointer
- * or keyboard anywhere on the group line, but not on its channel lines,
- * which have their own.
- */
-.group:hover:not(:has(.chLines:hover)) :is(.acts, .groupActs),
-.group:has(> :not(.chLines) :focus-visible) :is(.acts, .groupActs) {
+/* A group line's buttons ink on hover or focus anywhere on it, but not from
+   its channel lines, which have their own. */
+.group:hover:not(:has(.chLines:hover)) :is(.eyeCell, .groupActs),
+.group:has(> :not(.chLines) :focus-visible) :is(.eyeCell, .groupActs) {
   --control-ink: var(--minerva-ink);
 }
 
@@ -200,49 +202,94 @@
   grid-column: 2 / -1;
   grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
-  gap: 2px 8px;
-  /* Right edge as the group line's (.acts), so each line's "⋯", trash and
-     eye sit under the open group's. */
+  gap: 2px var(--line-gap);
+  /* Right edge as the group line's "⋯" (.groupActs), so each line's sits
+     under it. */
   padding: 0 2px 4px 0;
 }
 
 /* Each line spans the grid above and passes its columns on to its
-   ChannelEditor (subgrid). */
+   ChannelEditor (subgrid). Its box takes in the indent, so its eye and grip
+   are on it for hovers and drops. */
 .chLine {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
+  margin-left: calc(-1 * var(--indent));
+  padding-left: var(--indent);
 }
 
-/* A line's chip, its "⋮⋮" grip out in the indent (under the group's
-   chevron), so the chips still line up with the group's name. */
+.chLine.selected {
+  position: relative;
+  isolation: isolate;
+}
+
+.chLine.selected::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px -2px -1px 0;
+  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
+  box-shadow: inset 2px 0 0 var(--minerva-blue);
+  pointer-events: none;
+}
+
+/* Grip and eye sit out in the indent, so chips line up with group names. */
 .lineLabel {
   position: relative;
+  --grip-gap: 3px;
 }
 
+/* Shown on hover or focus; the chip drags too. */
 .lineHandle {
   position: absolute;
   top: 0;
-  right: calc(100% + 6px);
+  opacity: 0;
+}
+
+.chLine:is(:hover, :has(:focus-visible)) .lineHandle {
+  opacity: 1;
+  color: var(--minerva-ink);
+}
+
+.lineEye {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  transform: translateY(-50%);
+}
+
+/* A group's lines: grip, then eye, in from the group's eye. */
+.list .lineHandle {
+  left: calc(-1 * var(--indent));
+}
+
+.list .lineEye {
+  right: calc(100% + var(--grip-gap));
+}
+
+/* An image's lines: eye in the eye column (padded as .eyeCell), grip by the
+   chip. */
+.imageLines .lineEye {
+  left: calc(2px - var(--indent));
+}
+
+.imageLines .lineHandle {
+  right: calc(100% + var(--grip-gap));
 }
 
 /* The grip takes the gap up to its chip too. */
-.lineHandle::after {
+.imageLines .lineHandle::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   left: 100%;
-  width: 6px;
+  width: var(--grip-gap);
 }
 
-/* A line's end: its "⋯" slot (kept when empty), trash, then eye. */
-.lineActs {
-  display: flex;
-  align-items: center;
-}
-
+/* Kept when empty, so the lines' ends align. */
 .moreSlot {
   display: flex;
   justify-content: center;
@@ -268,19 +315,6 @@
   margin-top: 4px;
 }
 
-/* In no group (its cell and its name's hover box, in its TruncatedName). */
-.imageBody > .unused > span > :is(div, span) {
-  border-style: dashed;
-}
-
-/* Hovered, its edge goes solid, as every chip's hover edge (ChannelChip):
-   dashes under that edge's inner line read as noise. */
-.imageBody > .unused:not(:has([aria-disabled="true"])):hover
-  > span
-  > :is(div, span) {
-  border-style: solid;
-}
-
 /* Between a closed group line's images. */
 .sepRule {
   align-self: center;
@@ -290,13 +324,19 @@
   background: var(--minerva-edge);
 }
 
-/* The dashed "+" chip ending an open group's lines (on minervaTheme.bare). */
+/* The dashed "+/−" chip ending an open group's lines (on minervaTheme.bare). */
 .addChip {
   grid-column: 1;
+  gap: 2px;
   box-sizing: border-box;
   width: 60px;
   border: 1px dashed var(--minerva-edge);
   font-size: 13px;
+}
+
+.addChip svg {
+  width: 11px;
+  height: 11px;
 }
 
 .addChip:hover {
@@ -314,15 +354,21 @@
   background: var(--minerva-paper);
 }
 
-/* An image line's eye: last, right after its trash (over the grid's gap),
-   as on a group line. */
-.imageEyeCell {
-  display: flex;
-  grid-row: 1;
-  grid-column: 5;
-  align-items: center;
-  height: 22px;
-  margin-left: -6px;
+/* With its opacity under it, the cell spans two rows. */
+.eyeCell.eyeWithNote {
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+}
+
+.imageOpacity {
+  width: 24px;
+  color: var(--minerva-quiet);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
 }
 
 /* An image line's chips: under the name, to the line's end. */
@@ -348,15 +394,20 @@
   line-height: 22px;
 }
 
-/* An image's channel search (on minervaTheme.input), beside its name. */
+/* Filter fields, on minervaTheme.input. */
+.imageSearch,
+.nameBody > .nameFilter {
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+/* An image's channel search, beside its name. */
 .imageSearch {
   grid-row: 1;
   grid-column: 3;
   width: 100%;
   min-width: 0;
-  height: 22px;
-  padding: 0 6px;
-  font-size: 12px;
 }
 
 /* A one-channel image's chip: on its name line, in the search's cell. */
@@ -365,60 +416,230 @@
   grid-column: 3;
 }
 
-/* Optimize colors: a chip, palette and lock per channel. Its dialog
-   (MoreMenu's panel className) is only as wide as the rows, without the
-   menu's own minimum. */
-.optDialog[role="dialog"] {
-  min-width: 0;
-  width: max-content;
-}
-
-.optPanel {
-  padding: 6px;
-}
-
-.optRows {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-height: 16rem;
-  /* Room for the rows' focus outlines, which the scroll would clip. */
-  margin: -4px;
-  padding: 4px;
-  overflow-y: auto;
-  list-style: none;
-}
-.optRow {
+/* OptimizeMode, in the histograms' column. */
+.optHead,
+.recolorSlot {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
+  gap: 8px;
+  min-width: 0;
 }
-/* On minervaTheme.bare: a compact icon, quiet until its row is hovered. */
-.optRow .optIcon {
-  width: 20px;
-  height: 20px;
-  margin: 0;
+
+.optHead {
+  grid-column: 2;
+  color: var(--minerva-quiet);
+  font-size: 11px;
+  white-space: nowrap;
 }
-.optIcon svg {
-  display: block;
-  width: 13px;
-  height: 13px;
+
+.lockCol {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: 30px;
 }
-.optRow:hover .optIcon:not(:disabled),
-.optIcon[aria-expanded="true"],
-.optIcon[aria-pressed="true"] {
-  color: var(--minerva-ink);
+
+/* Checked: locked. */
+.lockSwitch {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid var(--minerva-edge);
+  border-radius: 7px;
+  background: var(--minerva-wash);
+  cursor: pointer;
 }
-.optIcon:disabled {
+
+.lockSwitch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--minerva-quiet);
+  transition: transform 0.12s;
+}
+
+.lockSwitch[aria-checked="true"] {
+  border-color: var(--minerva-blue);
+  background: var(--minerva-blue);
+}
+
+.lockSwitch[aria-checked="true"]::after {
+  background: var(--minerva-ink);
+  transform: translateX(12px);
+}
+
+.lockSwitch:disabled {
+  opacity: 0.5;
   cursor: default;
 }
-.optFoot {
-  margin-top: 6px;
+
+.aimWrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
 }
-.optGo {
-  width: 100%;
-  justify-content: center;
+
+/* What Color or Name holds. */
+.aimField {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 20px 0 5px;
+  border: 1px solid var(--minerva-edge);
+  background: var(--minerva-wash);
+  color: var(--minerva-ink);
+  font-size: 12px;
+}
+
+.aimOff {
+  opacity: 0.5;
+}
+
+.aimText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aimNone {
+  color: var(--minerva-quiet);
+}
+
+/* The line's color, in its Color button. */
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--minerva-edge);
+}
+
+/* Named: no color picked. */
+.swatchEmpty {
+  box-shadow: inset 0 0 0 1px var(--minerva-ink);
+}
+
+/* On minervaTheme.bare. */
+.aimWrap > .aimClear {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 16px;
+}
+
+.aimClear svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Its name, missed by the last run. */
+.aimMissed {
+  border-color: var(--minerva-danger);
+}
+
+.pickTabs {
+  display: flex;
+  flex: none;
+}
+
+/* Pressed: what the line holds. */
+.pickTab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--minerva-edge);
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pickTab + .pickTab {
+  border-left: 0;
+}
+
+.pickTab:hover:not(:disabled) {
+  color: var(--minerva-ink);
+}
+
+.pickTab[aria-pressed="true"] {
+  background: var(--minerva-ink);
+  color: var(--minerva-paper);
+}
+
+.pickTab:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.nameBody {
+  display: grid;
+  gap: 6px;
+  width: 220px;
+}
+
+.nameBody > .nameFilter {
+  background: var(--minerva-wash);
+}
+
+.nameList {
+  max-height: 14rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* On .noMatch. */
+.nameNone {
+  padding: 0 6px;
+}
+
+/* On minervaTheme.menuItem. */
+.nameList .nameOption {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.nameOption[aria-selected="true"] {
+  background: var(--minerva-wash);
+}
+
+/* Ends with the color fields; its X is in the "⋯"'s place. Its top is the
+   X icon's. */
+.groupActs .optRun {
+  position: relative;
+  top: 3px;
+  height: 22px;
+  margin-right: var(--line-gap);
+  padding: 0 10px;
+  font-size: 12px;
+  background: var(--minerva-ink);
+  color: var(--minerva-paper);
+  font-weight: 500;
+}
+
+.groupActs .optRun:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--minerva-ink) 82%, transparent);
+}
+
+.groupActs .optRun:disabled {
+  background: var(--minerva-wash);
+  color: var(--minerva-quiet);
+}
+
+.groupActs .optRun[aria-busy="true"] {
+  cursor: progress;
 }
 
 /* The chip under the cursor while dragged (DraggedChip in ImagesTab). */

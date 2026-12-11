@@ -53,12 +53,17 @@
   --chip-ink: var(--minerva-quiet);
 }
 
-/* Hovered (unless a click does nothing): the edge goes 2px in the label's
-   color, which reads on any chip, white ones too. The name's peek, drawn over
-   the chip while hovered, takes the same edge. */
+/* In no group, and its name's peek. */
+.unused :is(.cell, .peek) {
+  border-style: dashed;
+}
+
+/* Hovered (unless a click does nothing): a solid 2px ink edge, inset so a
+   clamped chip line doesn't clip it. The name's peek takes it too. */
 .chip:not(:has([aria-disabled="true"])):hover :is(.cell, .peek) {
-  border-color: var(--chip-ink);
-  box-shadow: inset 0 0 0 1px var(--chip-ink);
+  border-color: var(--minerva-ink);
+  border-style: solid;
+  box-shadow: inset 0 0 0 1px var(--minerva-ink);
 }
 
 .hint {
@@ -107,10 +112,6 @@
   align-items: center;
   gap: 2px;
   padding: 0 3px;
-}
-
-.marked .button[aria-disabled="true"] {
-  cursor: default;
 }
 
 .markText {
