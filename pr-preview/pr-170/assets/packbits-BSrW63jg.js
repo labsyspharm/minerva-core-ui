@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-BpQ3eHOD.js";
+import { B as BaseDecoder } from "./index-Bxcech2v.js";
 class PackbitsDecoder extends BaseDecoder {
   decodeBlock(buffer) {
     const dataView = new DataView(buffer);

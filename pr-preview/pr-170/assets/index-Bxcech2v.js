@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DDlqNYRx.js","./pako.esm-KbdoS3Oq.js","./lerc-De9gmWgH.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DPn3F-zm.js","./pako.esm-KbdoS3Oq.js","./lerc-k37r4v_T.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22469,7 +22469,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "75adef33d5019cab607a455bc5934fc928b888af",
+    "VITE_APP_GIT_SHA": "4a22379fb93662c2d231f06b1bcb6c2da6f089dc",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82543,26 +82543,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-D0aPN38m.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DIkJJGCZ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-Bdc0Dlkd.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-Fj0NK-5W.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-jYHDmX6d.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Cq_86ADP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DDlqNYRx.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-D6AmiEvL.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-De9gmWgH.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DPn3F-zm.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BSrW63jg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-k37r4v_T.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BizfT1bm.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Nws8wanU.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DmlbmmW7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-D5MzmXZ_.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -102451,65 +102451,66 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const head$1 = "_head_2d386_2";
-  const sectionLabel$1 = "_sectionLabel_2d386_10";
-  const fold = "_fold_2d386_23";
-  const name$3 = "_name_2d386_28";
-  const count$2 = "_count_2d386_33";
-  const groups = "_groups_2d386_38";
-  const list$4 = "_list_2d386_48";
-  const imageLines = "_imageLines_2d386_49";
-  const group$2 = "_group_2d386_38";
-  const active = "_active_2d386_81";
-  const addingBar = "_addingBar_2d386_92";
-  const addingText = "_addingText_2d386_113";
-  const addingFrame = "_addingFrame_2d386_123";
-  const addingDim = "_addingDim_2d386_129";
-  const eyeCell = "_eyeCell_2d386_134";
-  const nameBox = "_nameBox_2d386_145";
-  const line = "_line_2d386_174";
-  const groupActs = "_groupActs_2d386_180";
-  const chLines = "_chLines_2d386_191";
-  const chLine = "_chLine_2d386_191";
-  const selected = "_selected_2d386_223";
-  const lineLabel = "_lineLabel_2d386_239";
-  const lineHandle = "_lineHandle_2d386_245";
-  const lineEye = "_lineEye_2d386_256";
-  const moreSlot = "_moreSlot_2d386_293";
-  const chImage = "_chImage_2d386_304";
-  const sepRule = "_sepRule_2d386_319";
-  const addChip = "_addChip_2d386_328";
-  const imagesHead = "_imagesHead_2d386_347";
-  const eyeWithNote = "_eyeWithNote_2d386_358";
-  const imageOpacity = "_imageOpacity_2d386_365";
-  const imageBody = "_imageBody_2d386_375";
-  const tiles = "_tiles_2d386_382";
-  const noMatch = "_noMatch_2d386_390";
-  const imageSearch = "_imageSearch_2d386_398";
-  const nameBody = "_nameBody_2d386_399";
-  const nameFilter = "_nameFilter_2d386_399";
-  const imageBodyInline = "_imageBodyInline_2d386_414";
-  const optHead = "_optHead_2d386_420";
-  const recolorSlot = "_recolorSlot_2d386_421";
-  const lockCol = "_lockCol_2d386_435";
-  const lockSwitch = "_lockSwitch_2d386_443";
-  const aimWrap = "_aimWrap_2d386_481";
-  const aimField = "_aimField_2d386_489";
-  const aimOff = "_aimOff_2d386_503";
-  const aimText = "_aimText_2d386_507";
-  const aimNone = "_aimNone_2d386_513";
-  const swatch$1 = "_swatch_2d386_518";
-  const aimClear = "_aimClear_2d386_527";
-  const aimMissed = "_aimMissed_2d386_540";
-  const pickTabs = "_pickTabs_2d386_544";
-  const pickTab = "_pickTab_2d386_544";
-  const nameList = "_nameList_2d386_592";
-  const nameNone = "_nameNone_2d386_599";
-  const nameOption = "_nameOption_2d386_604";
-  const optRun = "_optRun_2d386_615";
-  const draggedChip = "_draggedChip_2d386_641";
-  const leaving = "_leaving_2d386_655";
-  const dropGap$1 = "_dropGap_2d386_671";
+  const head$1 = "_head_1nzvq_2";
+  const sectionLabel$1 = "_sectionLabel_1nzvq_10";
+  const fold = "_fold_1nzvq_23";
+  const name$3 = "_name_1nzvq_28";
+  const count$2 = "_count_1nzvq_33";
+  const groups = "_groups_1nzvq_38";
+  const list$4 = "_list_1nzvq_48";
+  const imageLines = "_imageLines_1nzvq_49";
+  const group$2 = "_group_1nzvq_38";
+  const active = "_active_1nzvq_81";
+  const addingBar = "_addingBar_1nzvq_92";
+  const addingText = "_addingText_1nzvq_113";
+  const addingFrame = "_addingFrame_1nzvq_123";
+  const addingDim = "_addingDim_1nzvq_129";
+  const eyeCell = "_eyeCell_1nzvq_134";
+  const nameBox = "_nameBox_1nzvq_145";
+  const line = "_line_1nzvq_174";
+  const groupActs = "_groupActs_1nzvq_180";
+  const chLines = "_chLines_1nzvq_191";
+  const chLine = "_chLine_1nzvq_191";
+  const selected = "_selected_1nzvq_223";
+  const lineLabel = "_lineLabel_1nzvq_239";
+  const lineHandle = "_lineHandle_1nzvq_245";
+  const lineEye = "_lineEye_1nzvq_256";
+  const moreSlot = "_moreSlot_1nzvq_293";
+  const chImage = "_chImage_1nzvq_304";
+  const sepRule = "_sepRule_1nzvq_319";
+  const addChip = "_addChip_1nzvq_328";
+  const imagesHead = "_imagesHead_1nzvq_347";
+  const eyeWithNote = "_eyeWithNote_1nzvq_358";
+  const imageOpacity = "_imageOpacity_1nzvq_365";
+  const imageBody = "_imageBody_1nzvq_375";
+  const tiles = "_tiles_1nzvq_382";
+  const noMatch = "_noMatch_1nzvq_390";
+  const imageSearch = "_imageSearch_1nzvq_398";
+  const nameBody = "_nameBody_1nzvq_399";
+  const nameFilter = "_nameFilter_1nzvq_399";
+  const imageBodyInline = "_imageBodyInline_1nzvq_414";
+  const optHead = "_optHead_1nzvq_420";
+  const recolorSlot = "_recolorSlot_1nzvq_421";
+  const lockCol = "_lockCol_1nzvq_435";
+  const lockSwitch = "_lockSwitch_1nzvq_443";
+  const aimWrap = "_aimWrap_1nzvq_481";
+  const aimField = "_aimField_1nzvq_489";
+  const aimOff = "_aimOff_1nzvq_503";
+  const aimText = "_aimText_1nzvq_507";
+  const aimNone = "_aimNone_1nzvq_513";
+  const swatch$1 = "_swatch_1nzvq_518";
+  const swatchEmpty = "_swatchEmpty_1nzvq_527";
+  const aimClear = "_aimClear_1nzvq_532";
+  const aimMissed = "_aimMissed_1nzvq_545";
+  const pickTabs = "_pickTabs_1nzvq_549";
+  const pickTab = "_pickTab_1nzvq_549";
+  const nameList = "_nameList_1nzvq_597";
+  const nameNone = "_nameNone_1nzvq_604";
+  const nameOption = "_nameOption_1nzvq_609";
+  const optRun = "_optRun_1nzvq_620";
+  const draggedChip = "_draggedChip_1nzvq_646";
+  const leaving = "_leaving_1nzvq_660";
+  const dropGap$1 = "_dropGap_1nzvq_676";
   const styles$p = {
     head: head$1,
     sectionLabel: sectionLabel$1,
@@ -102559,6 +102560,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     aimText,
     aimNone,
     swatch: swatch$1,
+    swatchEmpty,
     aimClear,
     aimMissed,
     pickTabs,
@@ -102729,8 +102731,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               onClick: open2("Color"),
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$p.swatch,
-                  style: {
+                  className: cx(styles$p.swatch, hint2 && styles$p.swatchEmpty),
+                  style: hint2 ? void 0 : {
                     background: `#${props.hex}`
                   }
                 }),
@@ -250239,8 +250241,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T15:28:01.467Z";
-    const sha = "75adef33d5019cab607a455bc5934fc928b888af";
+    const iso = "2026-12-11T15:36:59.364Z";
+    const sha = "4a22379fb93662c2d231f06b1bcb6c2da6f089dc";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
