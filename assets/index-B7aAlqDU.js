@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CNANEfgh.js","./pako.esm-KbdoS3Oq.js","./lerc-D2rn4HPM.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-iB-bP4UC.js","./pako.esm-KbdoS3Oq.js","./lerc-CmNHBx6z.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22781,7 +22781,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "489bff9988af60d952079e23ebd948cf4f075e07"
+    "VITE_APP_GIT_SHA": "5deca8fb0aff5de148af37ffe775fe1e0ea8d04f"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82854,26 +82854,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-DSxAyNoX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DZlY8nX7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DWX_MZr8.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DZKz1Jyy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-D3qk7KPo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-vuDFQBTv.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CNANEfgh.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-3S4LvRVs.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-D2rn4HPM.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-iB-bP4UC.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BgBs1yOy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-CmNHBx6z.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BXgbulQD.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Crv9rVby.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-BFnNFXrK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DvAgchVo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -249262,15 +249262,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const query = search2.replace(/^\?/, "");
     const srcAt = /(?:^|&)src=/.exec(query);
     const out = {};
-    const storyid = new URLSearchParams(srcAt ? query.slice(0, srcAt.index) : query).get("storyid");
+    const params2 = new URLSearchParams(srcAt ? query.slice(0, srcAt.index) : query);
+    const storyid = params2.get("storyid");
     if (storyid && uuidSchema.safeParse(storyid).success) out.storyid = storyid;
+    if (params2.get("mode") === "present") out.mode = "present";
     const src = srcAt ? query.slice(srcAt.index + srcAt[0].length).trim() : "";
     if (src && classifyViewerLaunchUrl(src)) out.src = src;
     return out;
   }
-  function stringifyRootSearch({ storyid, src }) {
+  function stringifyRootSearch({ storyid, mode, src }) {
     const parts = [];
     if (storyid) parts.push(`storyid=${storyid}`);
+    if (mode) parts.push(`mode=${mode}`);
     if (src) parts.push(`src=${src}`);
     return parts.length ? `?${parts.join("&")}` : "";
   }
@@ -249309,6 +249312,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         } catch {
           navigate({
             search: (prev) => ({
+              mode: prev.mode,
               src: prev.src
             }),
             replace: true
@@ -249857,8 +249861,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-09T20:55:48.291Z";
-    const sha = "489bff9988af60d952079e23ebd948cf4f075e07";
+    const iso = "2026-12-11T17:33:18.256Z";
+    const sha = "5deca8fb0aff5de148af37ffe775fe1e0ea8d04f";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -250149,9 +250153,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }, []);
     const goToStory = reactExports.useCallback((id2, src) => {
       navigate(src ? {
-        search: {
+        search: (prev) => ({
+          mode: prev.mode,
           src
-        },
+        }),
         state: {
           srcStoryId: id2
         },
@@ -335753,7 +335758,7 @@ uniform classStyleUniforms {
     const [directory_handle, setDirectoryHandle] = reactExports.useState(null);
     const [exportFolderPrompt, setExportFolderPrompt] = reactExports.useState(null);
     const [exportSourcePrompt, setExportSourcePrompt] = reactExports.useState(false);
-    const [presenting, setPresenting] = reactExports.useState(false);
+    const [presenting, setPresenting] = reactExports.useState(() => parseRootSearch(window.location.search).mode === "present" && documentWaypoints(useDocumentStore.getState()).length > 0);
     const beginExportToFolder = async (mode, dirHandle) => {
       const doc = useDocumentStore.getState();
       const storyId = doc.activeStoryId;
