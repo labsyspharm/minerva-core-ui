@@ -31,6 +31,7 @@ import type { DocumentData } from "@/lib/stores/documentSchema";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
 import { fetchStoryDocument } from "@/lib/story/loadStoryDocument";
+import { volumeFilePath } from "@/lib/volume/volumeSource";
 import { withPortableJpegSources } from "./storyBundle";
 
 const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
@@ -286,6 +287,16 @@ async function persistImportedStory(
           continue;
         }
       }
+      // A 3D volume copied beside document.json: read that file, keep its path.
+      if (im.source?.kind === "volume" && !isAbsoluteUrl(im.source.url)) {
+        const fh = await fileInDirectory(root, volumeFilePath(im.source.url));
+        if (fh) {
+          const handleKey = imageHandleStorageKey(rec.id, im.id);
+          await putFileHandle(handleKey, fh);
+          nextImages.push({ ...im, source: { ...im.source, handleKey } });
+          continue;
+        }
+      }
       nextImages.push(im);
     }
     images = nextImages;
@@ -400,6 +411,21 @@ function withHostedSources(
       if (source?.kind === "url") {
         const url = hosted(source.url);
         return { ...im, source: { kind: "url" as const, url } };
+      }
+      if (source?.kind === "volume") {
+        // Splats sit beside document.json; the library copy has no such root.
+        const splats = source.splats?.map((s) => ({
+          ...s,
+          url: hosted(s.url),
+        }));
+        return {
+          ...im,
+          source: {
+            ...source,
+            url: hosted(source.url),
+            ...(splats ? { splats } : {}),
+          },
+        };
       }
       return im;
     }),

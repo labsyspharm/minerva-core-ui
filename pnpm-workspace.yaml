@@ -1,4 +1,6 @@
 onlyBuiltDependencies:
   - "@vivjs/loaders"
   - esbuild
+  # Builds lib/ on install; keep the commit in step with package.json.
+  - "kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/aac7f7c71ec60613003bad7b829d254e48ae12d4"
   - lefthook

@@ -70,6 +70,47 @@ describe("wirePreprocess", () => {
     expect(arrow.angle).toBe(Math.PI);
     expect(arrow.label).toBe("label");
   });
+
+  it("preprocessDocumentDataRaw drops integer volume channels' float ranges and stored histograms", () => {
+    const hist = {
+      id: GROUP_ID,
+      YValues: [5, 1],
+      XScale: "linear",
+      YScale: "linear",
+      LowerRange: 0,
+      UpperRange: 65535,
+    };
+    const channel = (dtype: string) => ({
+      id: CHANNEL_ID,
+      name: "c",
+      index: 0,
+      sourceDataTypeId: dtype,
+      floatRange: { min: 0, max: 65535 },
+      sourceDistribution: hist,
+      lowerLimit: 10,
+    });
+    const image = (kind: string, dtype: string) => ({
+      id: IMAGE_ID,
+      source: { kind, url: "https://x.test/a.ims" },
+      channels: [channel(dtype)],
+    });
+    const out = preprocessDocumentDataRaw({
+      images: [
+        image("volume", "uint16"),
+        image("volume", "float32"),
+        image("ome-tiff", "uint16"),
+      ],
+    }) as { images: Array<{ channels: Array<Record<string, unknown>> }> };
+    const [intVolume, floatVolume, ome] = out.images.map(
+      (im) => im.channels[0],
+    );
+    expect(intVolume?.floatRange).toBeUndefined();
+    expect(intVolume?.sourceDistribution).toBeUndefined();
+    expect(intVolume?.lowerLimit).toBe(10);
+    expect(floatVolume?.floatRange).toEqual({ min: 0, max: 65535 });
+    expect(floatVolume?.sourceDistribution).toEqual(hist);
+    expect(ome?.floatRange).toEqual({ min: 0, max: 65535 });
+  });
 });
 
 describe("validateDocumentData", () => {

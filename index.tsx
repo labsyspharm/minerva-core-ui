@@ -16,6 +16,7 @@ const OME_TIFF_HANDLE_KEYS = ["img-1"];
 
 const appRouter = createAppRouter(Main, {
   handleKeys: OME_TIFF_HANDLE_KEYS,
+  shareVolumeSrc: true,
 });
 
 root.render(

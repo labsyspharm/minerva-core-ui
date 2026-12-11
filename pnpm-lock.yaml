@@ -188,6 +188,9 @@ importers:
       idb-keyval:
         specifier: ^6.2.1
         version: 6.2.2
+      kiln-render:
+        specifier: github:simonwarchol/kiln-render#aac7f7c71ec60613003bad7b829d254e48ae12d4
+        version: https://codeload.github.com/simonwarchol/kiln-render/tar.gz/aac7f7c71ec60613003bad7b829d254e48ae12d4
       lefthook:
         specifier: ^2.1.1
         version: 2.1.1
@@ -264,6 +267,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^4.3.1
         version: 4.5.1(vite@5.4.19(@types/node@20.17.57))
+      '@webgpu/types':
+        specifier: 0.1.69
+        version: 0.1.69
       eslint:
         specifier: ^9.7.0
         version: 9.28.0
@@ -1822,6 +1828,9 @@ packages:
       '@luma.gl/shadertools': 9.3.3
       '@luma.gl/webgl': 9.3.3
 
+  '@webgpu/types@0.1.69':
+    resolution: {integrity: sha512-RPmm6kgRbI8e98zSD3RVACvnuktIja5+yLgDAkTmxLr90BEwdTXRQWNLF3ETTTyH/8mKhznZuN5AveXYFEsMGQ==}
+
   '@zarrita/storage@0.1.4':
     resolution: {integrity: sha512-qURfJAQcQGRfDQ4J9HaCjGaj3jlJKc66bnRk6G/IeLUsM7WKyG7Bzsuf1EZurSXyc0I4LVcu6HaeQQ4d3kZ16g==}
 
@@ -2914,6 +2923,10 @@ packages:
 
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
+
+  kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/aac7f7c71ec60613003bad7b829d254e48ae12d4:
+    resolution: {gitHosted: true, integrity: sha512-Yb0GOaL4L8lLcFfscAyO5vwplK0npzdga1pacZWdKsyoV7KPdDr5wbbsuw4ls0KB0GIDVLFJidlIANwPvWEB0g==, tarball: https://codeload.github.com/simonwarchol/kiln-render/tar.gz/aac7f7c71ec60613003bad7b829d254e48ae12d4}
+    version: 0.4.1
 
   ktx-parse@0.7.1:
     resolution: {integrity: sha512-FeA3g56ksdFNwjXJJsc1CCc7co+AJYDp6ipIp878zZ2bU8kWROatLYf39TQEd4/XRSUvBXovQ8gaVKWPXsCLEQ==}
@@ -5909,6 +5922,8 @@ snapshots:
       - '@deck.gl/geo-layers'
       - '@luma.gl/constants'
 
+  '@webgpu/types@0.1.69': {}
+
   '@zarrita/storage@0.1.4':
     dependencies:
       reference-spec-reader: 0.2.0
@@ -7247,6 +7262,10 @@ snapshots:
   keyv@4.5.4:
     dependencies:
       json-buffer: 3.0.1
+
+  kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/aac7f7c71ec60613003bad7b829d254e48ae12d4:
+    dependencies:
+      '@webgpu/types': 0.1.69
 
   ktx-parse@0.7.1: {}
 

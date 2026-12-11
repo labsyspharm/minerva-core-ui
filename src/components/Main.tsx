@@ -17,6 +17,7 @@ import type {
 } from "@/components/shared/Upload";
 import { Upload } from "@/components/shared/Upload";
 import { ImageViewer } from "@/components/shared/viewer/ImageViewer";
+import { VolumeViewer } from "@/components/shared/viewer/VolumeViewer";
 import type { ConfigSourceDistribution } from "@/lib/authoring/config";
 import { extractChannels } from "@/lib/authoring/config";
 import {
@@ -98,6 +99,7 @@ import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
 import { bootstrapStoryPersistence } from "@/lib/persistence/bootstrap";
 import { getFileHandle, putFileHandle } from "@/lib/persistence/fileHandles";
 import {
+  imageHandleStorageKey,
   locatedFileStorageKey,
   persistLocalImageHandle,
 } from "@/lib/persistence/imageHandles";
@@ -146,6 +148,17 @@ import {
   type StoryExportMode,
   writeStoryBundleSidecars,
 } from "@/lib/storyExport/storyBundle";
+import {
+  buildVolumeImport,
+  ensureVolumeHistograms,
+  isVolumeImage,
+  probeImsVolume,
+  useVolumeImages,
+} from "@/lib/volume/imsVolume";
+import {
+  localVolumeUrl,
+  type VolumeImportSource,
+} from "@/lib/volume/volumeSource";
 import { ensureDefaultWaypoint } from "@/lib/waypoints/ensureDefaultWaypoint";
 import {
   applyWaypointSeedAction,
@@ -157,6 +170,7 @@ import {
   rootRouteApi,
   StoryIdUrlSync,
   useUrlStoryId,
+  VolumeSrcUrlSync,
 } from "@/router/appRouter";
 import styles from "./Main.module.css";
 
@@ -199,9 +213,21 @@ type Props = {
   handleKeys: string[];
   /** PWA “Open with” / `launchQueue` (needs manifest `file_handlers`). */
   useLaunchQueue?: boolean;
+  /**
+   * Show `?src=<URL>` for a story that is one volume at a URL, so the address
+   * can be shared (the site). The CDN editor keeps `?storyid=`: its reload
+   * resumes editing by it.
+   */
+  shareVolumeSrc?: boolean;
 };
 
-const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
+const StoryPersistenceRoot = ({
+  children,
+  shareVolumeSrc = false,
+}: {
+  children: React.ReactNode;
+  shareVolumeSrc?: boolean;
+}) => {
   const [ready, setReady] = useState(false);
   // Only the story the page loaded on; later URLs are StoryIdUrlSync's.
   const [initialStoryId] = useState(useUrlStoryId());
@@ -219,6 +245,7 @@ const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       <StoryIdUrlSync />
+      {shareVolumeSrc ? <VolumeSrcUrlSync /> : null}
       {children}
     </>
   );
@@ -432,6 +459,8 @@ const Content = (props: Props) => {
   const setImages = useDocumentStore((s) => s.setImages);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const images = useDocumentStore((s) => s.images);
+  /** A volume story shows the 3D viewer instead of the 2D one. */
+  const volumes = useVolumeImages();
   const gmmChannelKey = useMemo(
     () =>
       flattenImageChannelsInDocumentOrder(images)
@@ -1267,6 +1296,75 @@ const Content = (props: Props) => {
     setFileName(basename);
   };
 
+  /**
+   * Add a 3D Imaris volume (URL or local file): beside the story's volumes
+   * (more channels of the same grid, shown together), or in place of its
+   * images when it has others or none.
+   */
+  const onStartVolume = async (source: VolumeImportSource) => {
+    omeTiffUrlLoadGenerationRef.current += 1;
+    const loadGeneration = omeTiffUrlLoadGenerationRef.current;
+    const probe = await probeImsVolume(
+      source.kind === "url" ? source.url : await source.handle.getFile(),
+    );
+    if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
+    const doc = useDocumentStore.getState();
+    const append = doc.images.length > 0 && doc.images.every(isVolumeImage);
+    // Depth isn't recorded on images: kiln checks it when it opens them.
+    const first = doc.images[0];
+    const [sizeX, sizeY] = probe.dimensions;
+    if (append && first && (first.sizeX !== sizeX || first.sizeY !== sizeY)) {
+      throw new Error(
+        `${probe.name} is ${sizeX}×${sizeY} voxels across and ` +
+          `${first.basename} ${first.sizeX}×${first.sizeY}: volumes shown ` +
+          "together need the same size.",
+      );
+    }
+    const imageId = crypto.randomUUID();
+    let handleKey: string | undefined;
+    if (source.kind === "local") {
+      handleKey = imageHandleStorageKey(
+        useDocumentStore.getState().activeStoryId,
+        imageId,
+      );
+      await putFileHandle(handleKey, source.handle);
+      if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
+    }
+    const image = buildVolumeImport(
+      source.kind === "url" ? source.url : localVolumeUrl(source.handle.name),
+      probe,
+      { imageId, handleKey },
+    );
+    if (append) {
+      // Hidden and uncoloured: shown, each channel gets a psudo colour apart
+      // from those on screen (`assignOwnStyleColor`), as in 2D.
+      const activeId = useAppStore.getState().activeChannelGroupId;
+      publishChannelState([...doc.images, image], doc.channelGroups, {
+        resetActiveGroup: !doc.channelGroups.some((g) => g.id === activeId),
+        transition: {
+          kind: "appendIntensity",
+          newChannelIds: image.channels.map((c) => c.id),
+          newGroupRowIds: [],
+        },
+      });
+      return;
+    }
+    const images = await applyPaletteToFlatImportImages([image]);
+    if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
+    clearOmeDerivedCaches();
+    setDicomIndexList([]);
+    setOmeLoaderEntries([]);
+    setJpegLoaderEntries([]);
+    setDeniedHandleKeys([]);
+    publishChannelState(images, [], {
+      resetActiveGroup: true,
+      transition: { kind: "fresh" },
+    });
+    afterImageImportDocumentEffects();
+    setLastOmeTiffUrl(null);
+    setFileName(image.basename);
+  };
+
   const onAppendOmeTiffUrl = async (
     url: string,
     role: OmeImportRequest["role"],
@@ -1809,8 +1907,9 @@ const Content = (props: Props) => {
         .filter((entry) => expectedIds.has(entry.sourceImageId))
         .map((entry) => entry.sourceImageId),
     );
+    // Volumes stream through VolumeViewer; they never get a 2D loader.
     const missingImages = images.filter(
-      (im) => im.source && !loadedIds.has(im.id),
+      (im) => im.source && !isVolumeImage(im) && !loadedIds.has(im.id),
     );
     if (missingImages.length === 0) {
       setJpegLoaderEntries((prev) => reconcileLoaderEntries(prev, expectedIds));
@@ -1877,7 +1976,8 @@ const Content = (props: Props) => {
   const noLoader =
     jpegLoaderEntries.length === 0 &&
     omeLoaderEntries.length === 0 &&
-    dicomIndexList.length === 0;
+    dicomIndexList.length === 0 &&
+    volumes.length === 0;
 
   useSyncJpegChannelFolders(
     jpegLoaderEntries,
@@ -1902,6 +2002,7 @@ const Content = (props: Props) => {
 
   const onEnsureChannelHistograms = React.useCallback(
     async (channelIds: string[]) => {
+      await ensureVolumeHistograms(channelIds);
       const loaderEntries = [...omeLoaderEntries, ...dicomIndexList];
       if (loaderEntries.length === 0 || channelIds.length === 0) return;
       const imageKey = viewerImageKey;
@@ -1976,6 +2077,7 @@ const Content = (props: Props) => {
     storyImageSource !== JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE &&
     (omeLoaderEntries.length > 0 ||
       dicomIndexList.length > 0 ||
+      volumes.length > 0 ||
       jpegTransferFromImageSource(storyImageSource) === "cube-root");
   const channelProps = {
     hiddenChannel: true,
@@ -2349,6 +2451,29 @@ const Content = (props: Props) => {
           }
         };
 
+        const importVolume = async (req: {
+          source: VolumeImportSource;
+        }): Promise<OmeImportResult> => {
+          try {
+            await onStartVolume(req.source);
+            const storyId = useDocumentStore.getState().activeStoryId;
+            if (storyId) {
+              await saveStoryDocument(
+                storyId,
+                useDocumentStore.getState().toDocumentData(),
+              );
+            }
+            setImportRevision((r) => r + 1);
+            return { ok: true };
+          } catch (e) {
+            return {
+              ok: false,
+              error:
+                e instanceof Error ? e.message : "Couldn't open the volume.",
+            };
+          }
+        };
+
         const uploadProps = {
           onAllow,
           importRevision,
@@ -2358,14 +2483,18 @@ const Content = (props: Props) => {
           lastOmeTiffUrl,
           onImportOme: importOme,
           onImportDicomWeb: importDicomWeb,
+          onImportVolume: importVolume,
           needsFileAccess: deniedHandleKeys.length > 0,
           onRequestFileAccess: requestLoaderFileAccess,
           missingHandleKeys,
-          loadedImageIds: new Set(
-            [...omeLoaderEntries, ...jpegLoaderEntries, ...dicomIndexList].map(
-              (entry) => entry.sourceImageId,
-            ),
-          ),
+          loadedImageIds: new Set([
+            ...[
+              ...omeLoaderEntries,
+              ...jpegLoaderEntries,
+              ...dicomIndexList,
+            ].map((entry) => entry.sourceImageId),
+            ...volumes.map((im) => im.id),
+          ]),
           onLocateImage: locateImage,
           needsStoryRootReconnect: missingStoryRoot,
           onReconnectStoryRoot: reconnectStoryRoot,
@@ -2387,7 +2516,9 @@ const Content = (props: Props) => {
         );
         const viewer = (
           <div className={styles.viewerHost}>
-            {noLoader ? null : (
+            {volumes.length > 0 ? (
+              <VolumeViewer images={volumes} canEdit={!presenting} />
+            ) : noLoader ? null : (
               <ImageViewer
                 key={viewerRemountKey}
                 {...imageProps}
@@ -2422,6 +2553,7 @@ const Content = (props: Props) => {
             <ConsumePendingLibraryImport
               importOme={importOme}
               importDicomWeb={importDicomWeb}
+              importVolume={importVolume}
               onSettled={clearImageLoading}
             />
             {!presenting ? (
@@ -2475,7 +2607,7 @@ const Main = (props: Props) => {
 
   if (hasAuthorShellSupport()) {
     return (
-      <StoryPersistenceRoot>
+      <StoryPersistenceRoot shareVolumeSrc={props.shareVolumeSrc}>
         <LibraryOrAuthor {...props} />
       </StoryPersistenceRoot>
     );

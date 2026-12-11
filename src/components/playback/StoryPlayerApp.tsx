@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Presentation } from "@/components/playback/Presentation";
 import { StoryPlaybackView } from "@/components/playback/StoryPlaybackView";
+import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
+import { VolumeViewer } from "@/components/shared/viewer/VolumeViewer";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import type {
   JpegLoaderEntry,
@@ -10,6 +12,7 @@ import {
   type LoadStoryDocumentResult,
   loadStoryDocument,
 } from "@/lib/story/loadStoryDocument";
+import { useVolumeImages } from "@/lib/volume/imsVolume";
 import styles from "./StoryPlayerApp.module.css";
 
 /** CDN story player. Authoring preview reuses the Presentation ribbon and nav. */
@@ -72,13 +75,15 @@ export function StoryPlayerApp({
     };
   }, [documentUrl]);
 
+  // A 3D volume streams in its own viewer and has no 2D loader.
+  const volumes = useVolumeImages();
   const sourceCount =
     jpegLoaderEntries.length + omeLoaderEntries.length + dicomIndexList.length;
 
   if (error) return <div className={styles.status}>{error}</div>;
   if (!documentReady)
     return <div className={styles.status}>Loading story…</div>;
-  if (imagesReady && sourceCount === 0) {
+  if (imagesReady && sourceCount === 0 && volumes.length === 0) {
     return (
       <div className={styles.status}>
         This story has no images. Export it again from Minerva Author.
@@ -88,14 +93,27 @@ export function StoryPlayerApp({
 
   return (
     <Presentation showDocumentTitle>
-      <StoryPlaybackView
-        jpegLoaderEntries={jpegLoaderEntries}
-        setJpegLoaderEntries={setJpegLoaderEntries}
-        omeLoaderEntries={omeLoaderEntries}
-        dicomIndexList={dicomIndexList}
-        imagesLoading={!imagesShown}
-        onEdit={onEdit}
-      />
+      {volumes.length > 0 ? (
+        <ChannelPanel noLoader={false} hiddenChannel={false}>
+          <div className={styles.volumeHost}>
+            <VolumeViewer
+              images={volumes}
+              canEdit={false}
+              documentUrl={documentUrl}
+              preferSplats
+            />
+          </div>
+        </ChannelPanel>
+      ) : (
+        <StoryPlaybackView
+          jpegLoaderEntries={jpegLoaderEntries}
+          setJpegLoaderEntries={setJpegLoaderEntries}
+          omeLoaderEntries={omeLoaderEntries}
+          dicomIndexList={dicomIndexList}
+          imagesLoading={!imagesShown}
+          onEdit={onEdit}
+        />
+      )}
     </Presentation>
   );
 }

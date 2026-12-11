@@ -8,11 +8,13 @@ import {
   PresentationRibbon,
   usePresentationNavHidden,
 } from "@/components/playback/Presentation";
+import { VolumeStoryExporter } from "@/components/playback/VolumeStoryExporter";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentStore";
 import type { StoryExportMode } from "@/lib/storyExport/storyBundle";
+import { useVolumeImages } from "@/lib/volume/imsVolume";
 import styles from "./PlaybackModeView.module.css";
 
 export type PlaybackModeViewProps = {
@@ -60,6 +62,7 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
   const folderPrompt = props.exportFolderPrompt;
   const sourcePrompt = props.exportSourcePrompt;
   const overlayOpen = exporting || !!folderPrompt || !!sourcePrompt;
+  const hasVolume = useVolumeImages().length > 0;
   const exporterProps = {
     stopExport: props.stopExport,
     dicomIndexList: props.dicomIndexList,
@@ -169,7 +172,14 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
         </div>
       ) : exporting ? (
         <div className={styles.exportOverlay}>
-          <ImageExporter {...exporterProps} />
+          {hasVolume ? (
+            <VolumeStoryExporter
+              directory_handle={exporterProps.directory_handle}
+              stopExport={exporterProps.stopExport}
+            />
+          ) : (
+            <ImageExporter {...exporterProps} />
+          )}
         </div>
       ) : null}
     </div>

@@ -9,7 +9,10 @@ import * as React from "react";
 import { z } from "zod";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
-import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
+import {
+  classifyViewerLaunchUrl,
+  volumeLaunchSrc,
+} from "@/lib/viewer/launchUrl";
 
 /**
  * The app's whole query: `?storyid=<uuid>` names a library story; `?src=<url>`
@@ -121,6 +124,43 @@ export function StoryIdUrlSync() {
       .catch((e) => console.error("[StoryIdUrlSync]", e));
   }, [urlStoryId, navigate]);
 
+  return null;
+}
+
+/**
+ * A story that is one volume at a URL (an `.ims` on S3, say) shows
+ * `?src=<that URL>` instead of `?storyid=`, so the address can be shared: it
+ * opens the same volume anywhere, as a `?src=` launch does. Here, history
+ * state still names this story, so a reload reopens it. A `?src=` naming a
+ * story JSON is left alone; a volume `?src=` the story no longer holds goes
+ * back to `?storyid=`. `mode` stays.
+ */
+export function VolumeSrcUrlSync() {
+  const storyId = useUrlStoryId();
+  const src = useUrlSrc();
+  // undefined until the story is open with images (a `?src=` launch fills it).
+  const volumeSrc = useDocumentStore((s) =>
+    storyId !== null && s.activeStoryId === storyId && s.images.length > 0
+      ? volumeLaunchSrc(s.images)
+      : undefined,
+  );
+  const navigate = rootRouteApi.useNavigate();
+  React.useEffect(() => {
+    if (!storyId || volumeSrc === undefined || src === volumeSrc) return;
+    const kind = src ? classifyViewerLaunchUrl(src)?.kind : undefined;
+    if (volumeSrc !== null && kind !== "story") {
+      navigate({
+        search: (prev: RootSearch) => ({ mode: prev.mode, src: volumeSrc }),
+        state: { srcStoryId: storyId },
+        replace: true,
+      } as never);
+    } else if (volumeSrc === null && kind === "volume") {
+      navigate({
+        search: (prev: RootSearch) => ({ mode: prev.mode, storyid: storyId }),
+        replace: true,
+      } as never);
+    }
+  }, [storyId, src, volumeSrc, navigate]);
   return null;
 }
 

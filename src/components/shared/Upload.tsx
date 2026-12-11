@@ -73,6 +73,10 @@ import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import {
+  looksLikeImsFileName,
+  type VolumeImportSource,
+} from "@/lib/volume/volumeSource";
 import styles from "./Upload.module.css";
 
 export type { OmeImportResult };
@@ -151,6 +155,10 @@ type UploadProps = UploadSlots & {
   onImportDicomWeb?: (req: {
     url: string;
   }) => Promise<OmeImportResult | undefined> | OmeImportResult | undefined;
+  /** 3D volume (Imaris `.ims` URL or file): added to a volume story, else replaces its images. */
+  onImportVolume?: (req: {
+    source: VolumeImportSource;
+  }) => Promise<OmeImportResult | undefined> | OmeImportResult | undefined;
   /** Local handles present but Chrome revoked access after reload. */
   needsFileAccess?: boolean;
   onRequestFileAccess?: () => void | Promise<void>;
@@ -191,11 +199,12 @@ type PendingLocal = {
 type PendingUrl = { kind: "url"; url: string };
 type PendingSource = PendingLocal | PendingUrl;
 
-type OverlayFormat = "ome-tiff" | "dicomweb";
+type OverlayFormat = "ome-tiff" | "dicomweb" | "volume";
 
 const FORMAT_OPTIONS: { format: OverlayFormat; label: string }[] = [
   { format: "ome-tiff", label: "OME-TIFF" },
   { format: "dicomweb", label: "DICOMweb" },
+  { format: "volume", label: "3D volume (Imaris)" },
 ];
 
 function FormatChip({
@@ -286,7 +295,10 @@ function resolveImportRole(
 }
 
 function inferFormat(pending: PendingSource): OverlayFormat {
-  if (pending.kind === "local") return "ome-tiff";
+  if (pending.kind === "local") {
+    const name = pending.handles[0]?.name ?? pending.label;
+    return looksLikeImsFileName(name) ? "volume" : "ome-tiff";
+  }
   return isDicomWebSeriesUrl(pending.url) ? "dicomweb" : "ome-tiff";
 }
 
@@ -345,6 +357,7 @@ const Upload = (props: UploadProps) => {
     lastOmeTiffUrl = null,
     onImportOme,
     onImportDicomWeb,
+    onImportVolume,
     needsFileAccess = false,
     onRequestFileAccess,
     missingHandleKeys = [],
@@ -604,7 +617,8 @@ const Upload = (props: UploadProps) => {
       rgbDisplayChosenByUserRef.current = false;
       const role = resolveImportRole("intensity", pendingLabel(next));
       let format = inferFormat(next);
-      if (role === "segmentation") format = "ome-tiff";
+      // Masks are OME-TIFF; an .ims stays a volume whatever its name says.
+      if (role === "segmentation" && format !== "volume") format = "ome-tiff";
       setPending(next);
       setOverlayRole(role);
       setOverlayFormat(format);
@@ -859,6 +873,26 @@ const Upload = (props: UploadProps) => {
         !dicomAllowed && overlayFormat === "dicomweb"
           ? "ome-tiff"
           : overlayFormat;
+
+      if (format === "volume") {
+        if (!onImportVolume) {
+          setImportError("3D volume import is unavailable.");
+          return;
+        }
+        const source: VolumeImportSource | null =
+          pending.kind === "url"
+            ? { kind: "url", url: pending.url }
+            : pending.handles[0]
+              ? { kind: "local", handle: pending.handles[0] }
+              : null;
+        if (!source) {
+          setImportError("Choose an .ims file first.");
+          return;
+        }
+        const result = await onImportVolume({ source });
+        if (result && result.ok === false) setImportError(result.error);
+        return;
+      }
 
       if (format === "dicomweb") {
         if (pending.kind !== "url") {
@@ -1309,48 +1343,51 @@ const Upload = (props: UploadProps) => {
           onCancel={clearPending}
           onImport={() => void runImport()}
         >
-          <div className={styles.typeRow}>
-            <span className={styles.fieldLabel}>Image type</span>
-            <FormatChip
-              label="Fluorescence"
-              selected={overlayRole === "intensity" && !overlayRgbDisplay}
-              suggested={overlayRole === "intensity" && !overlayRgbDisplay}
-              muted={detectedRgbDisplay === true}
-              onClick={() => {
-                roleChosenByUserRef.current = true;
-                rgbDisplayChosenByUserRef.current = true;
-                setOverlayRole("intensity");
-                setOverlayRgbDisplay(false);
-              }}
-            />
-            {detectedRgbDisplay != null ? (
+          {/* A 3D volume has no image type or marker table to choose. */}
+          {overlayFormat === "volume" ? null : (
+            <div className={styles.typeRow}>
+              <span className={styles.fieldLabel}>Image type</span>
               <FormatChip
-                label="Brightfield"
-                selected={overlayRole === "intensity" && overlayRgbDisplay}
-                suggested={overlayRole === "intensity" && overlayRgbDisplay}
-                muted={
-                  detectedRole !== "intensity" || detectedRgbDisplay !== true
-                }
+                label="Fluorescence"
+                selected={overlayRole === "intensity" && !overlayRgbDisplay}
+                suggested={overlayRole === "intensity" && !overlayRgbDisplay}
+                muted={detectedRgbDisplay === true}
                 onClick={() => {
                   roleChosenByUserRef.current = true;
                   rgbDisplayChosenByUserRef.current = true;
                   setOverlayRole("intensity");
-                  setOverlayRgbDisplay(true);
+                  setOverlayRgbDisplay(false);
                 }}
               />
-            ) : null}
-            <FormatChip
-              label="Segmentation mask"
-              selected={overlayRole === "segmentation"}
-              suggested={overlayRole === "segmentation"}
-              onClick={() => {
-                roleChosenByUserRef.current = true;
-                setOverlayRole("segmentation");
-                formatChosenByUserRef.current = true;
-                setOverlayFormat("ome-tiff");
-              }}
-            />
-          </div>
+              {detectedRgbDisplay != null ? (
+                <FormatChip
+                  label="Brightfield"
+                  selected={overlayRole === "intensity" && overlayRgbDisplay}
+                  suggested={overlayRole === "intensity" && overlayRgbDisplay}
+                  muted={
+                    detectedRole !== "intensity" || detectedRgbDisplay !== true
+                  }
+                  onClick={() => {
+                    roleChosenByUserRef.current = true;
+                    rgbDisplayChosenByUserRef.current = true;
+                    setOverlayRole("intensity");
+                    setOverlayRgbDisplay(true);
+                  }}
+                />
+              ) : null}
+              <FormatChip
+                label="Segmentation mask"
+                selected={overlayRole === "segmentation"}
+                suggested={overlayRole === "segmentation"}
+                onClick={() => {
+                  roleChosenByUserRef.current = true;
+                  setOverlayRole("segmentation");
+                  formatChosenByUserRef.current = true;
+                  setOverlayFormat("ome-tiff");
+                }}
+              />
+            </div>
+          )}
           {dicomAllowed ? (
             <div className={styles.typeSection}>
               <div className={styles.typeRow}>
@@ -1371,8 +1408,9 @@ const Upload = (props: UploadProps) => {
               </div>
             </div>
           ) : null}
-          {overlayRole === "segmentation" ||
-          (overlayRole === "intensity" && !overlayRgbDisplay) ? (
+          {overlayFormat !== "volume" &&
+          (overlayRole === "segmentation" ||
+            (overlayRole === "intensity" && !overlayRgbDisplay)) ? (
             <div className={styles.typeRow}>
               <span className={styles.fieldLabel}>
                 {overlayRole === "segmentation" ? "Feature table" : "Markers"}

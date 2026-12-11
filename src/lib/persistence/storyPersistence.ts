@@ -3,6 +3,7 @@ import type {
   DocumentMetadata,
 } from "@/lib/stores/documentSchema";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
+import { normalizeVolumeImage } from "@/lib/stores/wirePreprocess";
 import { storyDb } from "./db";
 import type { StoryRecord, StorySummary } from "./types";
 import { SETTINGS_ACTIVE_STORY_KEY } from "./types";
@@ -95,7 +96,14 @@ export async function listStorySummaries(): Promise<StorySummary[]> {
 export async function getStoryRecord(
   id: string,
 ): Promise<StoryRecord | undefined> {
-  return storyDb.stories.get(id);
+  const rec = await storyDb.stories.get(id);
+  const images = rec?.data?.images;
+  if (!rec || !Array.isArray(images)) return rec;
+  // Older volume channels' ranges and histograms (see normalizeVolumeImage).
+  const next = images.map(normalizeVolumeImage);
+  return next.some((im, i) => im !== images[i])
+    ? { ...rec, data: { ...rec.data, images: next } }
+    : rec;
 }
 
 /**
