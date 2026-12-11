@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-DwR_V_WJ-DmML4A2q.js","./index-nhRV_KQ_.js","./index-icvG4h55.css","./sharded-provider-CNoEwUg8-DDwWkUFo.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-i5hpkNf3-oOQxTXta.js","./index-DzArh6UG.js","./index-icvG4h55.css","./sharded-provider-C4bqv60A-5MPh3C5X.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -10,7 +10,7 @@ var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read fr
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-import { _ as __vitePreload, __tla as __tla_0 } from "./index-nhRV_KQ_.js";
+import { _ as __vitePreload, __tla as __tla_0 } from "./index-DzArh6UG.js";
 let BaseZarrProvider, NetworkTracker, RollingAvg, TolerantFetchStore, UnsupportedDatasetError, openMultiscales, detectCompression, firstChunk, kilnRender, open, root, uint16ToFloat16;
 let __tla = Promise.all([
   (() => {
@@ -761,6 +761,122 @@ let __tla = Promise.all([
     32008: "bitshuffle",
     32015: "zstd"
   };
+  async function decodeChunk(stored, filters, filterMask, elementSize) {
+    let buf = stored;
+    for (let i = filters.length - 1; i >= 0; i--) {
+      if (filterMask & 1 << i) continue;
+      const f = filters[i];
+      switch (f.id) {
+        case 1:
+          buf = await inflate(buf);
+          break;
+        case 2:
+          buf = unshuffle(buf, f.clientData[0] || elementSize);
+          break;
+        case 3:
+          buf = buf.subarray(0, Math.max(0, buf.length - 4));
+          break;
+        case 32004:
+          buf = lz4HdfDecode(buf);
+          break;
+        default:
+          throw new Error(`HDF5: unsupported filter ${f.id} (${f.name || FILTER_NAMES[f.id] || "unknown"})`);
+      }
+    }
+    return buf;
+  }
+  async function inflate(data) {
+    const stream = new Blob([
+      data
+    ]).stream().pipeThrough(new DecompressionStream("deflate"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  function unshuffle(src, elementSize) {
+    if (elementSize <= 1) return src;
+    const n = Math.floor(src.length / elementSize);
+    const out = new Uint8Array(src.length);
+    for (let b = 0; b < elementSize; b++) {
+      const plane = b * n;
+      for (let i = 0, o = b; i < n; i++, o += elementSize) {
+        out[o] = src[plane + i];
+      }
+    }
+    const tail = n * elementSize;
+    if (tail < src.length) out.set(src.subarray(tail), tail);
+    return out;
+  }
+  function lz4HdfDecode(src) {
+    const view = new DataView(src.buffer, src.byteOffset, src.byteLength);
+    if (src.length < 12) throw new Error("HDF5 LZ4: truncated header");
+    const origSize = view.getUint32(0) * 2 ** 32 + view.getUint32(4);
+    let blockSize = view.getUint32(8);
+    if (blockSize === 0) blockSize = origSize;
+    const out = new Uint8Array(origSize);
+    let ip = 12;
+    let op = 0;
+    while (op < origSize) {
+      const bs = Math.min(blockSize, origSize - op);
+      if (ip + 4 > src.length) throw new Error("HDF5 LZ4: truncated block");
+      const cs = view.getUint32(ip);
+      ip += 4;
+      if (cs === bs) {
+        out.set(src.subarray(ip, ip + cs), op);
+      } else {
+        const n = lz4DecodeBlock(src.subarray(ip, ip + cs), out, op, bs);
+        if (n !== bs) {
+          throw new Error(`HDF5 LZ4: block decoded to ${n} bytes, expected ${bs}`);
+        }
+      }
+      ip += cs;
+      op += bs;
+    }
+    return out;
+  }
+  function lz4DecodeBlock(src, dst, dstPos, maxLen) {
+    let ip = 0;
+    let op = dstPos;
+    const end = dstPos + maxLen;
+    while (ip < src.length) {
+      const token = src[ip++];
+      let lit = token >>> 4;
+      if (lit === 15) {
+        let b;
+        do {
+          b = src[ip++];
+          lit += b;
+        } while (b === 255);
+      }
+      if (op + lit > end || ip + lit > src.length) {
+        throw new Error("HDF5 LZ4: corrupt block (literal overrun)");
+      }
+      dst.set(src.subarray(ip, ip + lit), op);
+      ip += lit;
+      op += lit;
+      if (ip >= src.length) break;
+      const offset = src[ip] | src[ip + 1] << 8;
+      ip += 2;
+      let len = token & 15;
+      if (len === 15) {
+        let b;
+        do {
+          b = src[ip++];
+          len += b;
+        } while (b === 255);
+      }
+      len += 4;
+      let m = op - offset;
+      if (offset === 0 || m < dstPos || op + len > end) {
+        throw new Error("HDF5 LZ4: corrupt block (bad match)");
+      }
+      if (offset >= len) {
+        dst.copyWithin(op, m, m + len);
+        op += len;
+      } else {
+        for (let k = 0; k < len; k++) dst[op++] = dst[m++];
+      }
+    }
+    return op - dstPos;
+  }
   const _f32Scratch = new Float32Array(1);
   const _u32Scratch = new Uint32Array(_f32Scratch.buffer);
   function float32ToFloat16Bits(f322) {
@@ -3192,6 +3308,13 @@ let __tla = Promise.all([
   const META_READS_IDLE = 6;
   const MAX_CLAMPED = 65536;
   const STALE_NOTIFY_MS = 100;
+  function sampleArray(cls, size) {
+    if (cls === "float" && size === 4) return (n) => new Float32Array(n);
+    if (cls === "int" && size === 2) return (n) => new Int16Array(n);
+    if (cls === "uint" && size === 2) return (n) => new Uint16Array(n);
+    if (cls === "uint" && size === 1) return (n) => new Uint8Array(n);
+    throw new Error(`IMS voxel type ${cls}${size * 8} is not supported`);
+  }
   function createWorker() {
     return new WorkerWrapper$1();
   }
@@ -3931,6 +4054,86 @@ let __tla = Promise.all([
         counts: counts2,
         min,
         max
+      };
+    }
+    async channelSample(channel, { minVoxels = 1 << 17, maxVoxels = 1 << 22 } = {}) {
+      const raw = this.raw;
+      if (!raw || this.sourceLevels.length === 0) {
+        throw new Error("ImarisDataProvider: not initialized");
+      }
+      const count = (d) => d[0] * d[1] * d[2];
+      const level = [
+        ...this.sourceLevels
+      ].reverse().find((l) => count(l.dims) >= minVoxels) ?? this.sourceLevels[0];
+      const dims = level.dims;
+      let f = Math.min(1, Math.cbrt(maxVoxels / count(dims)));
+      let box = dims.map((d) => Math.max(1, Math.min(d, Math.ceil(d * f))));
+      while (count(box) > maxVoxels && f > 1e-3) {
+        f *= 0.9;
+        box = dims.map((d) => Math.max(1, Math.min(d, Math.ceil(d * f))));
+      }
+      const lo = dims.map((d, a) => Math.floor((d - box[a]) / 2));
+      const hi = lo.map((v, a) => v + box[a]);
+      const idx = await this.openDataset(level.index, channel);
+      await this.ensureChunks(idx, lo, hi);
+      const { dtype, filters } = idx.dataset;
+      const make = sampleArray(dtype.class, dtype.size);
+      const data = make(count(box));
+      const cs = idx.chunkShape;
+      const chunks = [];
+      const c0 = [
+        0,
+        1,
+        2
+      ].map((a) => Math.floor(lo[a] / cs[a]));
+      const c1 = [
+        0,
+        1,
+        2
+      ].map((a) => Math.floor((hi[a] - 1) / cs[a]));
+      for (let cz = c0[2]; cz <= c1[2]; cz++) for (let cy = c0[1]; cy <= c1[1]; cy++) for (let cx = c0[0]; cx <= c1[0]; cx++) chunks.push([
+        cx,
+        cy,
+        cz
+      ]);
+      let next = 0;
+      const readOne = async () => {
+        while (next < chunks.length) {
+          const c = chunks[next++];
+          const i = chunkIndex(idx, c[0], c[1], c[2]);
+          const address = idx.address[i];
+          if (address < 0) continue;
+          const stored = await raw.read(address, idx.size[i], this.closing.signal);
+          const bytes = await decodeChunk(stored, filters, idx.filterMask.get(i) ?? 0, dtype.size);
+          const chunk = make(cs[0] * cs[1] * cs[2]);
+          new Uint8Array(chunk.buffer).set(bytes.subarray(0, chunk.byteLength));
+          const o = c.map((v, a) => v * cs[a]);
+          const s = [
+            0,
+            1,
+            2
+          ].map((a) => Math.max(lo[a], o[a]));
+          const e = [
+            0,
+            1,
+            2
+          ].map((a) => Math.min(hi[a], o[a] + cs[a]));
+          for (let z = s[2]; z < e[2]; z++) for (let y = s[1]; y < e[1]; y++) {
+            const from = ((z - o[2]) * cs[1] + (y - o[1])) * cs[0] - o[0];
+            const to = ((z - lo[2]) * box[1] + (y - lo[1])) * box[0] - lo[0];
+            data.set(chunk.subarray(from + s[0], from + e[0]), to + s[0]);
+          }
+        }
+      };
+      await Promise.all(Array.from({
+        length: 4
+      }, readOne));
+      return {
+        data,
+        dims: box,
+        origin: lo,
+        level: this.sourceLevels.indexOf(level),
+        dtype: `${dtype.class}${dtype.size * 8}`
       };
     }
     async isBrickEmpty(lod, bx, by, bz, maxThreshold, channels) {
@@ -6186,8 +6389,8 @@ let __tla = Promise.all([
     }
     const [{ isRemoteZarr: isRemoteZarr2 }, { ZarrDataProvider }, { ShardedDataProvider }] = await Promise.all([
       Promise.resolve().then(() => zarrValidator),
-      __vitePreload(() => import("./zarr-provider-DwR_V_WJ-DmML4A2q.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
-      __vitePreload(() => import("./sharded-provider-CNoEwUg8-DDwWkUFo.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
+      __vitePreload(() => import("./zarr-provider-i5hpkNf3-oOQxTXta.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
+      __vitePreload(() => import("./sharded-provider-C4bqv60A-5MPh3C5X.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
     ]);
     return await isRemoteZarr2(url) ? new ZarrDataProvider(url) : new ShardedDataProvider(url);
   }

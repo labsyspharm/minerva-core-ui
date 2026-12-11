@@ -4050,6 +4050,23 @@ function normalizeFeatureTableSource(raw) {
   if ("kind" in s || typeof s.handleKey !== "string") return s;
   return { kind: "local", handleKey: s.handleKey };
 }
+const isRecord = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+function normalizeVolumeImage(image) {
+  if (!isRecord(image) || !isRecord(image.source)) return image;
+  if (image.source.kind !== "volume" || !Array.isArray(image.channels)) {
+    return image;
+  }
+  let changed = false;
+  const channels = image.channels.map((ch) => {
+    if (!isRecord(ch) || !("floatRange" in ch)) return ch;
+    const dtype = ch.sourceDataTypeId;
+    if (typeof dtype === "string" && /float/i.test(dtype)) return ch;
+    changed = true;
+    const { floatRange: _range, sourceDistribution: _hist, ...rest } = ch;
+    return rest;
+  });
+  return changed ? { ...image, channels } : image;
+}
 function normalizeRawShape(shape) {
   if (shape === null || typeof shape !== "object" || Array.isArray(shape)) {
     return shape;
@@ -4092,6 +4109,9 @@ function preprocessDocumentDataRaw(raw) {
   }
   const shapes = next.shapes;
   const waypoints = next.waypoints;
+  if (Array.isArray(next.images)) {
+    next = { ...next, images: next.images.map(normalizeVolumeImage) };
+  }
   if (Array.isArray(shapes)) {
     next = {
       ...next,

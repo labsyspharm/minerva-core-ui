@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-C8EbBM77.js","./pako.esm-KbdoS3Oq.js","./lerc-DtB6hRH5.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BPHsXug3.js","./pako.esm-KbdoS3Oq.js","./lerc-BGXyIynT.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -21713,6 +21713,26 @@ let __tla = (async () => {
       handleKey: s2.handleKey
     };
   }
+  const isRecord = (v2) => v2 !== null && typeof v2 === "object" && !Array.isArray(v2);
+  function normalizeVolumeImage(image2) {
+    if (!isRecord(image2) || !isRecord(image2.source)) return image2;
+    if (image2.source.kind !== "volume" || !Array.isArray(image2.channels)) {
+      return image2;
+    }
+    let changed = false;
+    const channels2 = image2.channels.map((ch2) => {
+      if (!isRecord(ch2) || !("floatRange" in ch2)) return ch2;
+      const dtype = ch2.sourceDataTypeId;
+      if (typeof dtype === "string" && /float/i.test(dtype)) return ch2;
+      changed = true;
+      const { floatRange: _range, sourceDistribution: _hist, ...rest2 } = ch2;
+      return rest2;
+    });
+    return changed ? {
+      ...image2,
+      channels: channels2
+    } : image2;
+  }
   function normalizeRawShape(shape) {
     if (shape === null || typeof shape !== "object" || Array.isArray(shape)) {
       return shape;
@@ -21765,6 +21785,12 @@ let __tla = (async () => {
     }
     const shapes = next2.shapes;
     const waypoints = next2.waypoints;
+    if (Array.isArray(next2.images)) {
+      next2 = {
+        ...next2,
+        images: next2.images.map(normalizeVolumeImage)
+      };
+    }
     if (Array.isArray(shapes)) {
       next2 = {
         ...next2,
@@ -22888,7 +22914,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "fa541219e813462b12c62ba47802e54546f9e5bd",
+    "VITE_APP_GIT_SHA": "2e936868028a1b1ae0a43d0a5550cd17e328dc88",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82962,26 +82988,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CYfBV_O_.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-xU25uhj2.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-AsMRnIi9.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-D8yB10Vj.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DKUgbMox.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-CSbIK58-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-C8EbBM77.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-VhE5FRPK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DtB6hRH5.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BPHsXug3.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BO42eGe_.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BGXyIynT.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BH28OStV.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-ByOftNfN.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage--bmAkjJT.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BZfMLijP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90406,7 +90432,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     geotiff: "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
-    "kiln-render": "github:simonwarchol/kiln-render#92015a761206d8239ecbef75f95123dfbd547823",
+    "kiln-render": "github:simonwarchol/kiln-render#aac7f7c71ec60613003bad7b829d254e48ae12d4",
     lefthook: "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
@@ -91290,7 +91316,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-C7bzrw1N.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-PyJGwtfG.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -93808,7 +93834,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return rows2.map((r2) => toSummary(r2));
   }
   async function getStoryRecord(id2) {
-    return storyDb.stories.get(id2);
+    var _a2;
+    const rec = await storyDb.stories.get(id2);
+    const images = (_a2 = rec == null ? void 0 : rec.data) == null ? void 0 : _a2.images;
+    if (!rec || !Array.isArray(images)) return rec;
+    const next2 = images.map(normalizeVolumeImage);
+    return next2.some((im, i2) => im !== images[i2]) ? {
+      ...rec,
+      data: {
+        ...rec.data,
+        images: next2
+      }
+    } : rec;
   }
   async function saveStoryDocument(id2, data2) {
     var _a2, _b2;
@@ -98357,7 +98394,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-DyK-PyvZ.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-DsXS3hVB.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -99968,6 +100005,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     console.warn(`[minerva] histogram: unsupported dtype "${dtype}" (expected Uint*/Int* or Float*)`);
     return null;
   }
+  function histogramDistribution(YValues, bits, range2, float) {
+    const linear = range2 != null || float || bits != null && bits <= 8;
+    return {
+      id: crypto.randomUUID(),
+      YValues,
+      XScale: linear ? "linear" : "log",
+      YScale: "linear",
+      LowerRange: (range2 == null ? void 0 : range2.min) ?? 0,
+      UpperRange: range2 ? range2.max : bits != null && bits <= 8 ? 2 ** bits - 1 : bits ?? 0
+    };
+  }
   async function mapIndicesInBatches(indices, batchSize, fn) {
     const out = [];
     for (let i2 = 0; i2 < indices.length; i2 += batchSize) {
@@ -100126,17 +100174,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       }
       const floatPlane = isFloatDtype(dtype) || isFloatDtype((_b2 = (_a2 = loader.metadata) == null ? void 0 : _a2.Pixels) == null ? void 0 : _b2.Type);
-      const linear = range2 != null || floatPlane || bits != null && bits <= 8;
       return [
         SourceIndex,
-        {
-          id: crypto.randomUUID(),
-          YValues,
-          XScale: linear ? "linear" : "log",
-          YScale: "linear",
-          LowerRange: (range2 == null ? void 0 : range2.min) ?? 0,
-          UpperRange: range2 ? range2.max : bits != null && bits <= 8 ? 2 ** bits - 1 : bits ?? 0
-        }
+        histogramDistribution(YValues, bits, range2, floatPlane)
       ];
     });
     return new Map(entries);
@@ -246158,7 +246198,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       signal: opts == null ? void 0 : opts.signal
     });
   }
-  const loadKiln = () => __vitePreload(() => import("./kiln-render-9g7Kp_eR.js").then(async (m2) => {
+  const loadKiln = () => __vitePreload(() => import("./kiln-render-B-WALlLl.js").then(async (m2) => {
     await m2.__tla;
     return m2;
   }).then((n2) => n2.k), true ? [] : void 0, import.meta.url);
@@ -246188,6 +246228,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   }
   function buildVolumeImport(url, probe, opts) {
     const imageId = (opts == null ? void 0 : opts.imageId) ?? crypto.randomUUID();
+    const float = isFloatDtype(probe.dtype);
     const channels2 = probe.channels.map((c2) => {
       const [lo, hi2] = c2.displayRange ?? c2.range;
       return {
@@ -246196,10 +246237,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         name: c2.name || `Channel ${c2.index + 1}`,
         kind: "channel",
         sourceDataTypeId: probe.dtype,
-        floatRange: {
-          min: c2.range[0],
-          max: c2.range[1]
-        },
+        ...float ? {
+          floatRange: {
+            min: c2.range[0],
+            max: c2.range[1]
+          }
+        } : {},
         gmmContrastLimits: {
           lower: lo,
           upper: hi2
@@ -246246,8 +246289,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       images
     ]);
   }
-  const storedHistograms = /* @__PURE__ */ new Map();
-  async function readStoredHistograms(source2) {
+  const volumeHistograms = /* @__PURE__ */ new Map();
+  async function readVolumeHistograms(source2, floatRanges) {
     const opening2 = await openVolumeSource(source2);
     if (opening2.kind !== "ready") throw new Error(`${opening2.name}: no access`);
     const { ImarisDataProvider } = await loadKiln();
@@ -246259,23 +246302,22 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     });
     try {
       await provider.initialize();
-      const read = await Promise.all(provider.allChannels.map(async ({ index: index2 }) => [
-        index2,
-        await provider.channelHistogram(index2)
-      ]));
-      return new Map(read.flatMap(([index2, h2]) => h2 ? [
-        [
+      const read = await Promise.all(provider.allChannels.map(async ({ index: index2 }) => {
+        const s2 = await provider.channelSample(index2, {
+          maxVoxels: MAX_HISTOGRAM_TILE_PIXELS
+        });
+        const float = isFloatDtype(s2.dtype);
+        const bits = histogramBitsFromDtype(s2.dtype);
+        if (bits == null) return null;
+        const range2 = float ? floatRanges.get(index2) ?? finiteSampleRange(s2.data) : null;
+        const y2 = await histogramBinTile(bits, s2.dims[0], s2.data, range2);
+        if (y2.length === 0) return null;
+        return [
           index2,
-          {
-            id: crypto.randomUUID(),
-            YValues: h2.counts,
-            XScale: "linear",
-            YScale: "linear",
-            LowerRange: h2.min,
-            UpperRange: h2.max
-          }
-        ]
-      ] : []));
+          histogramDistribution(y2, bits, range2, float)
+        ];
+      }));
+      return new Map(read.filter((e2) => e2 !== null));
     } finally {
       provider.dispose();
     }
@@ -246289,11 +246331,20 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         source2.url,
         source2.handleKey
       ].join("\0");
-      let read = storedHistograms.get(key2);
+      let read = volumeHistograms.get(key2);
       if (!read) {
-        read = readStoredHistograms(source2);
-        storedHistograms.set(key2, read);
-        read.catch(() => storedHistograms.delete(key2));
+        const floatRanges = new Map(channels2.flatMap((c2) => {
+          const r2 = isFloatDtype(c2.sourceDataTypeId) ? channelFloatRange(c2) : null;
+          return r2 ? [
+            [
+              c2.index,
+              r2
+            ]
+          ] : [];
+        }));
+        read = readVolumeHistograms(source2, floatRanges);
+        volumeHistograms.set(key2, read);
+        read.catch(() => volumeHistograms.delete(key2));
       }
       const histograms = await read.catch(() => null);
       for (const c2 of channels2) {
@@ -250371,8 +250422,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T23:10:34.386Z";
-    const sha = "fa541219e813462b12c62ba47802e54546f9e5bd";
+    const iso = "2026-12-11T23:52:33.458Z";
+    const sha = "2e936868028a1b1ae0a43d0a5550cd17e328dc88";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -252836,7 +252887,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-DJGHimgj.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-B9uCgV14.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -329337,7 +329388,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return copy2;
   }
   function WorkerWrapper$1(options) {
-    return new Worker("" + new URL("jpegExport.worker-HRu7E7bX.js", import.meta.url).href, {
+    return new Worker("" + new URL("jpegExport.worker-D6YKW9Uu.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
