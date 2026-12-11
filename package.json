@@ -89,7 +89,7 @@
     "geotiff": "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
-    "kiln-render": "github:simonwarchol/kiln-render#0ee43553d53c6eef8348dfc190854636a4eab1d3",
+    "kiln-render": "github:simonwarchol/kiln-render#37290c28b39c458b75659ee62159f290d7727b1c",
     "lefthook": "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",

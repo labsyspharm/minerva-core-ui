@@ -150,6 +150,7 @@ import {
 } from "@/lib/storyExport/storyBundle";
 import {
   buildVolumeImport,
+  ensureVolumeHistograms,
   isVolumeImage,
   probeImsVolume,
   useVolumeImages,
@@ -2001,6 +2002,7 @@ const Content = (props: Props) => {
 
   const onEnsureChannelHistograms = React.useCallback(
     async (channelIds: string[]) => {
+      await ensureVolumeHistograms(channelIds);
       const loaderEntries = [...omeLoaderEntries, ...dicomIndexList];
       if (loaderEntries.length === 0 || channelIds.length === 0) return;
       const imageKey = viewerImageKey;
@@ -2075,6 +2077,7 @@ const Content = (props: Props) => {
     storyImageSource !== JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE &&
     (omeLoaderEntries.length > 0 ||
       dicomIndexList.length > 0 ||
+      volumes.length > 0 ||
       jpegTransferFromImageSource(storyImageSource) === "cube-root");
   const channelProps = {
     hiddenChannel: true,

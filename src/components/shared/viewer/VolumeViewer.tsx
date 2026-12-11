@@ -142,6 +142,30 @@ function withoutCamera({ camera: _camera, ...settings }: View3d) {
   return settings;
 }
 
+/**
+ * Draw `root`'s canvases (the 3D view and slice panels) into `hold`, which
+ * covers them, so the last frame stays up while the next viewer opens.
+ */
+function holdFrame(root: HTMLElement, hold: HTMLCanvasElement): void {
+  const box = root.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  hold.width = Math.round(box.width * scale);
+  hold.height = Math.round(box.height * scale);
+  const ctx = hold.getContext("2d");
+  if (!ctx) return;
+  for (const canvas of root.querySelectorAll("canvas")) {
+    if (canvas === hold || canvas.width === 0) continue;
+    const r = canvas.getBoundingClientRect();
+    ctx.drawImage(
+      canvas,
+      (r.left - box.left) * scale,
+      (r.top - box.top) * scale,
+      r.width * scale,
+      r.height * scale,
+    );
+  }
+}
+
 function applyChannels(
   { viewer, slots }: Live,
   layers: VolumeChannelLayer[],
@@ -242,15 +266,13 @@ export const VolumeViewer = React.memo(function VolumeViewer({
 }: VolumeViewerProps) {
   /** Splats are recorded on the first volume. */
   const image = volumes[0];
-  const volumesRef = React.useRef(volumes);
-  volumesRef.current = volumes;
-  // What the open viewer depends on: the files, not channel edits.
-  const sources = volumes
-    .map((im) => [im.id, im.source.url, im.source.handleKey].join(" "))
-    .join("\n");
   const splatBase = documentUrl ?? window.location.href;
+  const rootRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const holdRef = React.useRef<HTMLCanvasElement>(null);
   const liveRef = React.useRef<Live | null>(null);
+  /** The last frame stays up while the volume reopens (see `holdFrame`). */
+  const [held, setHeld] = React.useState(false);
   /**
    * View to open with: the last one (re-opening with other channels keeps the
    * camera) or a waypoint's, requested before the volume finished opening.
@@ -330,15 +352,27 @@ export const VolumeViewer = React.memo(function VolumeViewer({
     if (live) applyChannels(live, layers);
   }, [volumes, layers, loadSet, status]);
 
+  // Each file with channels to stream, with them: a file added with its
+  // channels hidden opens nothing.
+  const wanted = volumes.flatMap((im) => {
+    const channels = im.channels.filter((c) => loadSet.includes(c.id));
+    return channels.length > 0 ? [{ im, channels }] : [];
+  });
+  const wantedRef = React.useRef(wanted);
+  wantedRef.current = wanted;
+  const openKey = wanted
+    .map(({ im, channels }) =>
+      [im.id, im.source.url, im.source.handleKey, channels.map((c) => c.index)]
+        .flat()
+        .join(" "),
+    )
+    .join("\n");
+
   React.useEffect(() => {
     const canvas = canvasRef.current;
-    void sources; // the files changed: open them
+    void openKey; // other files or channels: open them
     void attempt; // "Retry"
-    // Each file with channels to stream, with them.
-    const wanted = volumesRef.current.flatMap((im) => {
-      const channels = im.channels.filter((c) => loadSet.includes(c.id));
-      return channels.length > 0 ? [{ im, channels }] : [];
-    });
+    const wanted = wantedRef.current;
     // None: `loadSet` names a removed volume's channels until it catches up.
     if (!canvas || wanted.length === 0) return;
     let cancelled = false;
@@ -357,6 +391,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
         const inputs: (string | File)[] = [];
         for (const [i, opening] of openings.entries()) {
           if (opening.kind !== "ready") {
+            setHeld(false);
             setStatus({ blocked: opening, imageId: wanted[i].im.id });
             return;
           }
@@ -406,6 +441,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       } catch (e) {
         if (cancelled) return;
         console.error("[minerva] volume viewer failed", e);
+        setHeld(false);
         setStatus({ error: e instanceof Error ? e.message : String(e) });
       }
     })();
@@ -420,13 +456,21 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           position: live.viewer.slicePosition,
           zoom: live.viewer.sliceZoom,
         };
+        const root = rootRef.current;
+        const hold = holdRef.current;
+        if (root && hold) {
+          live.viewer.renderNow();
+          holdFrame(root, hold);
+          setHeld(true);
+        }
         live.viewer.dispose();
       }
       useAppStore.getState().setViewerImageLayersLoaded(false);
     };
-  }, [sources, documentUrl, loadSet, attempt]);
+  }, [openKey, documentUrl, attempt]);
 
-  // Thumbnails wait for this, as for 2D image layers: the coarsest level.
+  // Thumbnails (and a held frame) wait for this, as for 2D image layers: the
+  // coarsest level.
   React.useEffect(() => {
     const live = status === "ready" ? liveRef.current : null;
     if (!live) return;
@@ -434,6 +478,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       if (liveRef.current !== live) return;
       if (!live.viewer.streamingManager.baseLodLoaded) return;
       window.clearInterval(poll);
+      setHeld(false);
       const app = useAppStore.getState();
       const index = app.activeStoryIndex;
       const waypoint =
@@ -675,10 +720,11 @@ export const VolumeViewer = React.memo(function VolumeViewer({
 
   const openViewer = status === "ready" ? liveRef.current?.viewer : undefined;
   return (
-    <div className={cx(styles.root, ortho && styles.ortho)}>
+    <div ref={rootRef} className={cx(styles.root, ortho && styles.ortho)}>
       <canvas ref={canvasRef} className={styles.canvas} />
       {ortho ? <SlicePanels viewer={openViewer} liveRef={liveRef} /> : null}
-      {status === "loading" ? (
+      <canvas ref={holdRef} className={styles.held} hidden={!held} />
+      {status === "loading" && !held ? (
         <output className={styles.status}>Opening volume…</output>
       ) : null}
       {typeof status === "object" && "error" in status ? (
@@ -725,7 +771,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           onDetail={setDetail}
         />
       ) : null}
-      {openViewer && !showSplats ? (
+      {(openViewer || held) && !showSplats ? (
         <div
           className={styles.toolbar}
           role="toolbar"

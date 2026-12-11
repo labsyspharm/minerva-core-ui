@@ -209,3 +209,12 @@
   color: var(--minerva-ink);
   font-variant-numeric: tabular-nums;
 }
+
+/* The last frame, over the canvases while the volume reopens. */
+.held {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
