@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-DXXF2rof-Df7webR-.js","./index-AhNxtcGT.js","./index-icvG4h55.css","./sharded-provider-CJyCS-6H-Cq_d4wu2.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-DwR_V_WJ-DmML4A2q.js","./index-nhRV_KQ_.js","./index-icvG4h55.css","./sharded-provider-CNoEwUg8-DDwWkUFo.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -10,7 +10,7 @@ var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read fr
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-import { _ as __vitePreload, __tla as __tla_0 } from "./index-AhNxtcGT.js";
+import { _ as __vitePreload, __tla as __tla_0 } from "./index-nhRV_KQ_.js";
 let BaseZarrProvider, NetworkTracker, RollingAvg, TolerantFetchStore, UnsupportedDatasetError, openMultiscales, detectCompression, firstChunk, kilnRender, open, root, uint16ToFloat16;
 let __tla = Promise.all([
   (() => {
@@ -146,8 +146,13 @@ let __tla = Promise.all([
     };
   }
   function readDeviceMemoryGiB() {
-    const memory = navigator.deviceMemory;
+    var _a2;
+    const memory = (_a2 = globalThis.navigator) == null ? void 0 : _a2.deviceMemory;
     return typeof memory === "number" && memory > 0 ? memory : void 0;
+  }
+  function memoryScale(deviceMemoryGiB = readDeviceMemoryGiB()) {
+    if (deviceMemoryGiB === void 0 || deviceMemoryGiB >= 16) return 1;
+    return deviceMemoryGiB >= 8 ? 0.5 : 0.25;
   }
   const MIN_GRID_SIZE = 6;
   function nextSmallerAtlasGrid(gridSize) {
@@ -226,6 +231,7 @@ let __tla = Promise.all([
       }
     }
     async initialize() {
+      var _a2, _b2;
       if (this.metadata) return this.metadata;
       const metas = await Promise.all(this.providers.map((p) => p.initialize()));
       const first = metas[0];
@@ -243,11 +249,14 @@ let __tla = Promise.all([
       if (this.slots.length > MAX_CHANNELS) {
         throw new Error(`${this.slots.length} channels: at most ${MAX_CHANNELS} show at once`);
       }
+      for (const [i, m] of metas.entries()) {
+        (_b2 = (_a2 = this.providers[i]).setMemoryShare) == null ? void 0 : _b2.call(_a2, m.numChannels / this.slots.length);
+      }
       const perSlot = (get2, or) => metas.flatMap((m) => Array.from({
         length: m.numChannels
       }, (_, i) => {
-        var _a2;
-        return ((_a2 = get2(m)) == null ? void 0 : _a2[i]) ?? or;
+        var _a3;
+        return ((_a3 = get2(m)) == null ? void 0 : _a3[i]) ?? or;
       }));
       this.metadata = {
         ...first,
@@ -3247,6 +3256,7 @@ let __tla = Promise.all([
       this.describedByIndex = false;
       this.allChannels = [];
       this.activeChannels = [];
+      this.memoryShare = 1;
       this.chunkIndexUrl = null;
       this.timepoint = options.timepoint ?? 0;
     }
@@ -3255,6 +3265,9 @@ let __tla = Promise.all([
     }
     setBrickStaleListener(listener) {
       this.staleListener = listener;
+    }
+    setMemoryShare(share) {
+      if (share > 0) this.memoryShare = Math.min(1, share);
     }
     rangeSource() {
       if (typeof this.source !== "string") return blobRangeSource(this.source);
@@ -3456,16 +3469,19 @@ let __tla = Promise.all([
       if (this.fetcher || !this.raw) return;
       const remote = typeof this.source === "string";
       const cores = navigator.hardwareConcurrency || 4;
-      const n = Math.max(1, Math.min(this.options.workers ?? (remote ? Math.ceil(cores / 2) : cores - 1), remote ? 4 : 8));
+      const maxWorkers = remote ? 4 : 8;
+      const defaultWorkers = Math.min(remote ? Math.ceil(cores / 2) : cores - 1, maxWorkers);
+      const n = Math.max(1, Math.min(this.options.workers ?? Math.round(defaultWorkers * this.memoryShare), maxWorkers));
+      const scale = memoryScale() * this.memoryShare;
       this.fetcher = new ChunkFetcher(this.raw, {
         signal: this.closing.signal,
-        budgetBytes: remote ? REMOTE_CHUNK_BUDGET : LOCAL_CHUNK_BUDGET,
+        budgetBytes: (remote ? REMOTE_CHUNK_BUDGET : LOCAL_CHUNK_BUDGET) * scale,
         persistKey: remote && this.options.persistentCache !== false ? new URL(this.source, location.href).href : void 0,
         onFetched: (bytes, requests) => this.tracker.record(bytes, requests),
         onCached: (address) => this.chunkCached(address),
         onIdle: () => this.chunksIdle()
       });
-      const chunkBudget = Math.min(WORKER_CHUNK_BUDGET, DECODED_CHUNK_BUDGET / n);
+      const chunkBudget = Math.min(WORKER_CHUNK_BUDGET, DECODED_CHUNK_BUDGET * scale / n);
       for (let i = 0; i < n; i++) {
         const w = createWorker();
         w.onmessage = (e) => this.onWorkerMessage(e.data);
@@ -6170,8 +6186,8 @@ let __tla = Promise.all([
     }
     const [{ isRemoteZarr: isRemoteZarr2 }, { ZarrDataProvider }, { ShardedDataProvider }] = await Promise.all([
       Promise.resolve().then(() => zarrValidator),
-      __vitePreload(() => import("./zarr-provider-DXXF2rof-Df7webR-.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
-      __vitePreload(() => import("./sharded-provider-CJyCS-6H-Cq_d4wu2.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
+      __vitePreload(() => import("./zarr-provider-DwR_V_WJ-DmML4A2q.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
+      __vitePreload(() => import("./sharded-provider-CNoEwUg8-DDwWkUFo.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
     ]);
     return await isRemoteZarr2(url) ? new ZarrDataProvider(url) : new ShardedDataProvider(url);
   }
@@ -17008,7 +17024,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       }, () => new AbortController());
       this.maxConcurrentRequests = numChannels > 1 ? 12 : 8;
       this.maxConcurrentChannelJobs = numChannels > 1 ? 8 : this.maxConcurrentRequests;
-      this.brickCache = new BrickCache(Math.min(512, 128 * numChannels) * 1024 * 1024);
+      this.brickCache = new BrickCache(Math.min(512, 128 * numChannels) * 1024 * 1024 * memoryScale());
       this.loadStartTime = pageLoadStartTime ?? performance.now();
       (_a2 = dataProvider.setBrickStaleListener) == null ? void 0 : _a2.call(dataProvider, (lod, bx, by, bz, ch) => this.onBrickStale(lod, bx, by, bz, ch));
       this.loadBaseLod();
