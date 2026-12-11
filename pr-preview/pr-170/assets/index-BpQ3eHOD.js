@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Cx77s4Iq.js","./pako.esm-KbdoS3Oq.js","./lerc-DPsr-8mM.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DDlqNYRx.js","./pako.esm-KbdoS3Oq.js","./lerc-De9gmWgH.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22469,7 +22469,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "e53c95564512b23658706426fb1da2c24de5ce61",
+    "VITE_APP_GIT_SHA": "75adef33d5019cab607a455bc5934fc928b888af",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82543,26 +82543,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-H2UsohJK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-Bpx630bB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-D0aPN38m.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DIkJJGCZ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DAtcvm73.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-jYHDmX6d.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-Cx77s4Iq.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-B5p_kZt7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DPsr-8mM.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DDlqNYRx.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-D6AmiEvL.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-De9gmWgH.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BQFydUtq.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BizfT1bm.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-y4HLW2JB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DmlbmmW7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -100937,7 +100937,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const accessPrompt = "_accessPrompt_jtb6j_159";
   const loading = "_loading_jtb6j_169";
   const row = "_row_jtb6j_183";
-  const swatch$1 = "_swatch_jtb6j_195";
+  const swatch$2 = "_swatch_jtb6j_195";
   const swatchPending = "_swatchPending_jtb6j_210";
   const name$4 = "_name_jtb6j_215";
   const styles$r = {
@@ -100956,7 +100956,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     accessPrompt,
     loading,
     row,
-    swatch: swatch$1,
+    swatch: swatch$2,
     swatchPending,
     name: name$4
   };
@@ -102451,64 +102451,65 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const head$1 = "_head_1ngkm_2";
-  const sectionLabel$1 = "_sectionLabel_1ngkm_10";
-  const fold = "_fold_1ngkm_23";
-  const name$3 = "_name_1ngkm_28";
-  const count$2 = "_count_1ngkm_33";
-  const groups = "_groups_1ngkm_38";
-  const list$4 = "_list_1ngkm_48";
-  const imageLines = "_imageLines_1ngkm_49";
-  const group$2 = "_group_1ngkm_38";
-  const active = "_active_1ngkm_81";
-  const addingBar = "_addingBar_1ngkm_92";
-  const addingText = "_addingText_1ngkm_113";
-  const addingFrame = "_addingFrame_1ngkm_123";
-  const addingDim = "_addingDim_1ngkm_129";
-  const eyeCell = "_eyeCell_1ngkm_134";
-  const nameBox = "_nameBox_1ngkm_145";
-  const line = "_line_1ngkm_174";
-  const groupActs = "_groupActs_1ngkm_180";
-  const chLines = "_chLines_1ngkm_191";
-  const chLine = "_chLine_1ngkm_191";
-  const selected = "_selected_1ngkm_223";
-  const lineLabel = "_lineLabel_1ngkm_239";
-  const lineHandle = "_lineHandle_1ngkm_245";
-  const lineEye = "_lineEye_1ngkm_256";
-  const moreSlot = "_moreSlot_1ngkm_293";
-  const chImage = "_chImage_1ngkm_304";
-  const sepRule = "_sepRule_1ngkm_319";
-  const addChip = "_addChip_1ngkm_328";
-  const imagesHead = "_imagesHead_1ngkm_347";
-  const eyeWithNote = "_eyeWithNote_1ngkm_358";
-  const imageOpacity = "_imageOpacity_1ngkm_365";
-  const imageBody = "_imageBody_1ngkm_375";
-  const tiles = "_tiles_1ngkm_382";
-  const noMatch = "_noMatch_1ngkm_390";
-  const imageSearch = "_imageSearch_1ngkm_398";
-  const nameBody = "_nameBody_1ngkm_399";
-  const nameFilter = "_nameFilter_1ngkm_399";
-  const imageBodyInline = "_imageBodyInline_1ngkm_414";
-  const optHead = "_optHead_1ngkm_420";
-  const recolorSlot = "_recolorSlot_1ngkm_421";
-  const lockCol = "_lockCol_1ngkm_435";
-  const lockSwitch = "_lockSwitch_1ngkm_443";
-  const aimWrap = "_aimWrap_1ngkm_481";
-  const aimField = "_aimField_1ngkm_489";
-  const aimText = "_aimText_1ngkm_517";
-  const aimNone = "_aimNone_1ngkm_523";
-  const lockDot = "_lockDot_1ngkm_528";
-  const aimClear = "_aimClear_1ngkm_537";
-  const aimMissed = "_aimMissed_1ngkm_550";
-  const pickTabs = "_pickTabs_1ngkm_554";
-  const pickTab = "_pickTab_1ngkm_554";
-  const nameList = "_nameList_1ngkm_588";
-  const nameNone = "_nameNone_1ngkm_595";
-  const nameOption = "_nameOption_1ngkm_600";
-  const optRun = "_optRun_1ngkm_611";
-  const draggedChip = "_draggedChip_1ngkm_637";
-  const leaving = "_leaving_1ngkm_651";
-  const dropGap$1 = "_dropGap_1ngkm_667";
+  const head$1 = "_head_2d386_2";
+  const sectionLabel$1 = "_sectionLabel_2d386_10";
+  const fold = "_fold_2d386_23";
+  const name$3 = "_name_2d386_28";
+  const count$2 = "_count_2d386_33";
+  const groups = "_groups_2d386_38";
+  const list$4 = "_list_2d386_48";
+  const imageLines = "_imageLines_2d386_49";
+  const group$2 = "_group_2d386_38";
+  const active = "_active_2d386_81";
+  const addingBar = "_addingBar_2d386_92";
+  const addingText = "_addingText_2d386_113";
+  const addingFrame = "_addingFrame_2d386_123";
+  const addingDim = "_addingDim_2d386_129";
+  const eyeCell = "_eyeCell_2d386_134";
+  const nameBox = "_nameBox_2d386_145";
+  const line = "_line_2d386_174";
+  const groupActs = "_groupActs_2d386_180";
+  const chLines = "_chLines_2d386_191";
+  const chLine = "_chLine_2d386_191";
+  const selected = "_selected_2d386_223";
+  const lineLabel = "_lineLabel_2d386_239";
+  const lineHandle = "_lineHandle_2d386_245";
+  const lineEye = "_lineEye_2d386_256";
+  const moreSlot = "_moreSlot_2d386_293";
+  const chImage = "_chImage_2d386_304";
+  const sepRule = "_sepRule_2d386_319";
+  const addChip = "_addChip_2d386_328";
+  const imagesHead = "_imagesHead_2d386_347";
+  const eyeWithNote = "_eyeWithNote_2d386_358";
+  const imageOpacity = "_imageOpacity_2d386_365";
+  const imageBody = "_imageBody_2d386_375";
+  const tiles = "_tiles_2d386_382";
+  const noMatch = "_noMatch_2d386_390";
+  const imageSearch = "_imageSearch_2d386_398";
+  const nameBody = "_nameBody_2d386_399";
+  const nameFilter = "_nameFilter_2d386_399";
+  const imageBodyInline = "_imageBodyInline_2d386_414";
+  const optHead = "_optHead_2d386_420";
+  const recolorSlot = "_recolorSlot_2d386_421";
+  const lockCol = "_lockCol_2d386_435";
+  const lockSwitch = "_lockSwitch_2d386_443";
+  const aimWrap = "_aimWrap_2d386_481";
+  const aimField = "_aimField_2d386_489";
+  const aimOff = "_aimOff_2d386_503";
+  const aimText = "_aimText_2d386_507";
+  const aimNone = "_aimNone_2d386_513";
+  const swatch$1 = "_swatch_2d386_518";
+  const aimClear = "_aimClear_2d386_527";
+  const aimMissed = "_aimMissed_2d386_540";
+  const pickTabs = "_pickTabs_2d386_544";
+  const pickTab = "_pickTab_2d386_544";
+  const nameList = "_nameList_2d386_592";
+  const nameNone = "_nameNone_2d386_599";
+  const nameOption = "_nameOption_2d386_604";
+  const optRun = "_optRun_2d386_615";
+  const draggedChip = "_draggedChip_2d386_641";
+  const leaving = "_leaving_2d386_655";
+  const dropGap$1 = "_dropGap_2d386_671";
   const styles$p = {
     head: head$1,
     sectionLabel: sectionLabel$1,
@@ -102554,9 +102555,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     lockSwitch,
     aimWrap,
     aimField,
+    aimOff,
     aimText,
     aimNone,
-    lockDot,
+    swatch: swatch$1,
     aimClear,
     aimMissed,
     pickTabs,
@@ -102693,6 +102695,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const disabled2 = !props.recolorable || tools2.optimizing.has(groupId);
     const [anchor, setAnchor] = reactExports.useState(null);
     const [tab2, setTab] = reactExports.useState("Color");
+    const open2 = (t2) => (e2) => {
+      setTab(t2);
+      setAnchor(e2.currentTarget);
+    };
+    const pick = cx(minervaTheme.focusRing, styles$p.pickTab);
     return jsxRuntimeExports.jsxs("div", {
       className: styles$p.recolorSlot,
       title: props.recolorable ? void 0 : "Not for RGB images or masks",
@@ -102711,43 +102718,45 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         jsxRuntimeExports.jsxs("span", {
-          className: styles$p.aimWrap,
+          className: styles$p.pickTabs,
           children: [
+            jsxRuntimeExports.jsxs("button", {
+              type: "button",
+              className: pick,
+              "aria-pressed": locked,
+              "aria-haspopup": "dialog",
+              disabled: disabled2,
+              onClick: open2("Color"),
+              children: [
+                jsxRuntimeExports.jsx("span", {
+                  className: styles$p.swatch,
+                  style: {
+                    background: `#${props.hex}`
+                  }
+                }),
+                "Color"
+              ]
+            }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: cx(minervaTheme.focusRing, styles$p.aimField, (hint2 == null ? void 0 : hint2.missed) && styles$p.aimMissed),
+              className: pick,
+              "aria-pressed": Boolean(hint2),
               "aria-haspopup": "dialog",
-              "aria-expanded": Boolean(anchor),
-              "aria-label": `Color for ${props.name}`,
-              title: (hint2 == null ? void 0 : hint2.missed) ? `Couldn't make ${props.name} ${hint2.name}` : void 0,
               disabled: disabled2,
-              onClick: (e2) => {
-                if (anchor) return setAnchor(null);
-                setTab(hint2 ? "Name" : "Color");
-                setAnchor(e2.currentTarget);
-              },
-              children: locked ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-                children: [
-                  jsxRuntimeExports.jsx("span", {
-                    className: styles$p.lockDot,
-                    style: {
-                      background: `#${props.hex}`
-                    }
-                  }),
-                  jsxRuntimeExports.jsxs("span", {
-                    className: styles$p.aimText,
-                    children: [
-                      "#",
-                      props.hex.toUpperCase()
-                    ]
-                  })
-                ]
-              }) : hint2 ? jsxRuntimeExports.jsx("span", {
-                className: styles$p.aimText,
-                children: hint2.name
-              }) : jsxRuntimeExports.jsx("span", {
-                className: cx(styles$p.aimText, styles$p.aimNone),
-                children: "No preference"
+              onClick: open2("Name"),
+              children: "Name"
+            })
+          ]
+        }),
+        jsxRuntimeExports.jsxs("span", {
+          className: styles$p.aimWrap,
+          children: [
+            jsxRuntimeExports.jsx("span", {
+              className: cx(styles$p.aimField, (hint2 == null ? void 0 : hint2.missed) && styles$p.aimMissed, disabled2 && styles$p.aimOff),
+              title: (hint2 == null ? void 0 : hint2.missed) ? `Couldn't make ${props.name} ${hint2.name}` : void 0,
+              children: jsxRuntimeExports.jsx("span", {
+                className: cx(styles$p.aimText, !locked && !hint2 && styles$p.aimNone),
+                children: locked ? `#${props.hex.toUpperCase()}` : hint2 ? hint2.name : "No preference"
               })
             }),
             (locked || hint2) && !disabled2 ? jsxRuntimeExports.jsx("button", {
@@ -102770,10 +102779,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           anchor,
           onClose: () => setAnchor(null),
-          head: jsxRuntimeExports.jsx(PickTabs, {
-            tab: tab2,
-            onTab: setTab
-          }),
           body: tab2 === "Name" ? jsxRuntimeExports.jsx(NameList, {
             current: hint2 == null ? void 0 : hint2.name,
             onPick: (name2) => {
@@ -102783,23 +102788,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }) : void 0
         }) : null
       ]
-    });
-  }
-  function PickTabs(props) {
-    return jsxRuntimeExports.jsx("div", {
-      role: "tablist",
-      className: styles$p.pickTabs,
-      children: [
-        "Color",
-        "Name"
-      ].map((t2) => jsxRuntimeExports.jsx("button", {
-        type: "button",
-        role: "tab",
-        "aria-selected": props.tab === t2,
-        className: cx(minervaTheme.focusRing, styles$p.pickTab),
-        onClick: () => props.onTab(t2),
-        children: t2
-      }, t2))
     });
   }
   function NameList(props) {
@@ -250251,8 +250239,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-10T16:01:41.348Z";
-    const sha = "e53c95564512b23658706426fb1da2c24de5ce61";
+    const iso = "2026-12-11T15:28:01.467Z";
+    const sha = "75adef33d5019cab607a455bc5934fc928b888af";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
