@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BjPVIYTe.js","./pako.esm-KbdoS3Oq.js","./lerc-BIYQ96Q4.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-6DnZbbF7.js","./pako.esm-KbdoS3Oq.js","./lerc-D44Yrf4j.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22888,7 +22888,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "9ce8401f1a21d303d90c969b85594a1be8389d3e",
+    "VITE_APP_GIT_SHA": "379cda6472c10f653ac88b8d40aa589853b6b1b4",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82962,26 +82962,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-DDTO-pTN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CkZV0qY7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-dw0RkQCC.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-WNosn2a6.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Cb7ogDKX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-v6UcuRDn.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-BjPVIYTe.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-1Pg_-26L.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-BIYQ96Q4.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-6DnZbbF7.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BNmMboPS.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-D44Yrf4j.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-aOE_Zf0s.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-7Qir5AC4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-bmm6-jXJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-ClSv0tBz.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -246099,7 +246099,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       0
     ];
   }
-  const loadKiln = () => __vitePreload(() => import("./kiln-render-B-rkCio9.js").then(async (m2) => {
+  const loadKiln = () => __vitePreload(() => import("./kiln-render-DSnshtpP.js").then(async (m2) => {
     await m2.__tla;
     return m2;
   }).then((n2) => n2.k), true ? [] : void 0, import.meta.url);
@@ -249723,6 +249723,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       url: trimmed
     };
   }
+  function volumeLaunchSrc(images) {
+    var _a2;
+    const source2 = images.length === 1 ? (_a2 = images[0]) == null ? void 0 : _a2.source : void 0;
+    if ((source2 == null ? void 0 : source2.kind) !== "volume" || source2.handleKey) return null;
+    const launch = classifyViewerLaunchUrl(source2.url);
+    return (launch == null ? void 0 : launch.kind) === "volume" ? launch.url : null;
+  }
   const uuidSchema = stringType().uuid();
   function parseRootSearch(search2) {
     const query = search2.replace(/^\?/, "");
@@ -249783,6 +249790,32 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       }).catch((e2) => console.error("[StoryIdUrlSync]", e2));
     }, [
       urlStoryId,
+      navigate
+    ]);
+    return null;
+  }
+  function VolumeSrcUrlSync() {
+    const storyId = useUrlStoryId();
+    const src = useUrlSrc();
+    const volumeSrc = useDocumentStore((s2) => storyId !== null && s2.activeStoryId === storyId ? volumeLaunchSrc(s2.images) : null);
+    const navigate = rootRouteApi.useNavigate();
+    reactExports.useEffect(() => {
+      var _a2;
+      if (!storyId || !volumeSrc || src === volumeSrc) return;
+      if (src && ((_a2 = classifyViewerLaunchUrl(src)) == null ? void 0 : _a2.kind) !== "volume") return;
+      navigate({
+        search: {
+          src: volumeSrc
+        },
+        state: {
+          srcStoryId: storyId
+        },
+        replace: true
+      });
+    }, [
+      storyId,
+      src,
+      volumeSrc,
       navigate
     ]);
     return null;
@@ -250367,8 +250400,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-10T21:48:05.013Z";
-    const sha = "9ce8401f1a21d303d90c969b85594a1be8389d3e";
+    const iso = "2026-12-11T02:29:26.701Z";
+    const sha = "379cda6472c10f653ac88b8d40aa589853b6b1b4";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -337572,7 +337605,7 @@ uniform classStyleUniforms {
     ];
     return next2.length === current.length && next2.every((entry, index2) => entry === current[index2]) ? current : next2;
   }
-  const StoryPersistenceRoot = ({ children }) => {
+  const StoryPersistenceRoot = ({ children, shareVolumeSrc = false }) => {
     const [ready, setReady] = reactExports.useState(false);
     const [initialStoryId] = reactExports.useState(useUrlStoryId());
     reactExports.useEffect(() => {
@@ -337596,6 +337629,7 @@ uniform classStyleUniforms {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(StoryIdUrlSync, {}),
+        shareVolumeSrc ? jsxRuntimeExports.jsx(VolumeSrcUrlSync, {}) : null,
         children
       ]
     });
@@ -339445,6 +339479,7 @@ uniform classStyleUniforms {
     }, []);
     if (hasAuthorShellSupport()) {
       return jsxRuntimeExports.jsx(StoryPersistenceRoot, {
+        shareVolumeSrc: props.shareVolumeSrc,
         children: jsxRuntimeExports.jsx(LibraryOrAuthor, {
           ...props
         })
@@ -339463,7 +339498,8 @@ uniform classStyleUniforms {
     "img-1"
   ];
   const appRouter = createAppRouter(Main, {
-    handleKeys: OME_TIFF_HANDLE_KEYS
+    handleKeys: OME_TIFF_HANDLE_KEYS,
+    shareVolumeSrc: true
   });
   root.render(jsxRuntimeExports.jsx(reactExports.StrictMode, {
     children: jsxRuntimeExports.jsx(RouterProvider, {
