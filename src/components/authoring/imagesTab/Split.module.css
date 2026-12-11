@@ -523,6 +523,11 @@
   box-shadow: inset 0 0 0 1px var(--minerva-edge);
 }
 
+/* Named: no color picked. */
+.swatchEmpty {
+  box-shadow: inset 0 0 0 1px var(--minerva-ink);
+}
+
 /* On minervaTheme.bare. */
 .aimWrap > .aimClear {
   position: absolute;

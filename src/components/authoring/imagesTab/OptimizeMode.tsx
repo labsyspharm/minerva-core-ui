@@ -86,8 +86,8 @@ export function RecolorSlot(props: {
           onClick={open("Color")}
         >
           <span
-            className={styles.swatch}
-            style={{ background: `#${props.hex}` }}
+            className={cx(styles.swatch, hint && styles.swatchEmpty)}
+            style={hint ? undefined : { background: `#${props.hex}` }}
           />
           Color
         </button>
