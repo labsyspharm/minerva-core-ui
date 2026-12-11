@@ -318,12 +318,21 @@ export function MinervaLibraryPage() {
    * Show the story `id` (already the active story). From the shelf: a new
    * entry, so Back returns here. From `?src=`: the same entry and address,
    * with the story it opened as in history state (a reload reopens it).
+   * That open replaces the query so a leftover `storyid` cannot override
+   * `src`. `mode` may stay; it does not name a story.
    */
   const goToStory = React.useCallback(
     (id: string, src?: string) => {
       navigate(
         (src
-          ? { search: { src }, state: { srcStoryId: id }, replace: true }
+          ? {
+              search: (prev: { mode?: "present" }) => ({
+                mode: prev.mode,
+                src,
+              }),
+              state: { srcStoryId: id },
+              replace: true,
+            }
           : { search: { storyid: id } }) as never,
       );
     },
