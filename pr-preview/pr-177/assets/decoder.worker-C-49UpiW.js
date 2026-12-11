@@ -24,26 +24,26 @@ let __tla = (async ()=>{
     addDecoder([
         undefined,
         1
-    ], ()=>import('./raw-BFE_zleo.js').then((m)=>m.default), false);
-    addDecoder(5, ()=>import('./lzw-DLKzQRcd.js').then((m)=>m.default));
+    ], ()=>import('./raw-CH1fVsxz.js').then((m)=>m.default), false);
+    addDecoder(5, ()=>import('./lzw-DbF3X2m_.js').then((m)=>m.default));
     addDecoder(6, ()=>{
         throw new Error('old style JPEG compression is not supported.');
     });
-    addDecoder(7, ()=>import('./jpeg-nF10f8sT.js').then((m)=>m.default));
+    addDecoder(7, ()=>import('./jpeg-hqgx-Yn3.js').then((m)=>m.default));
     addDecoder([
         8,
         32946
-    ], ()=>import('./deflate-BjEab_Wm.js').then((m)=>m.default));
-    addDecoder(32773, ()=>import('./packbits-tNsL5LzV.js').then((m)=>m.default));
-    addDecoder(34887, ()=>import('./lerc-Crb2Nmoi.js').then(async (m)=>{
+    ], ()=>import('./deflate-BqFYIEmL.js').then((m)=>m.default));
+    addDecoder(32773, ()=>import('./packbits-j0737Dro.js').then((m)=>m.default));
+    addDecoder(34887, ()=>import('./lerc-CTSJys91.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50000, ()=>import('./zstd-bunyRN7b.js').then(async (m)=>{
+    addDecoder(50000, ()=>import('./zstd-CglBX35Z.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50001, ()=>import('./webimage-Dmzc3nbM.js').then((m)=>m.default), false);
+    addDecoder(50001, ()=>import('./webimage-eIYj6Gs4.js').then((m)=>m.default), false);
     function decodeRowAcc(row, stride) {
         let length = row.length - stride;
         let offset = 0;
@@ -1787,7 +1787,7 @@ let __tla = (async ()=>{
         geotiff: "2.1.4-beta.0",
         "gl-matrix": "^3.4.3",
         "idb-keyval": "^6.2.1",
-        "kiln-render": "github:simonwarchol/kiln-render#0ee43553d53c6eef8348dfc190854636a4eab1d3",
+        "kiln-render": "github:simonwarchol/kiln-render#37290c28b39c458b75659ee62159f290d7727b1c",
         lefthook: "^2.1.1",
         "lzw-tiff-decoder": "^0.1.1",
         "onnxruntime-web": "1.24.1",

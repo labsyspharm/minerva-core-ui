@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-B4Rh_hDH.js","./pako.esm-KbdoS3Oq.js","./lerc-BkXR1UM1.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Cqv6PNSg.js","./pako.esm-KbdoS3Oq.js","./lerc-4B703bz2.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22888,7 +22888,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "14ec41ac5339b2aaa33d0136ec456672dc78393d",
+    "VITE_APP_GIT_SHA": "f8c036fc2bf2b82675cb35962cfacbb2a6cd09ed",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82962,26 +82962,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CYASs7V9.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CzzMwNWB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DVbcdKEo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-5cwbtC5D.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-D-UCMVFJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-CcEKKcOJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-B4Rh_hDH.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-CCYOTZ-D.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-BkXR1UM1.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Cqv6PNSg.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-Ds5rTS6T.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-4B703bz2.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-XUKwpstX.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BKGAs_iu.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-C66GURue.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-D_jBeRNd.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90406,7 +90406,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     geotiff: "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
-    "kiln-render": "github:simonwarchol/kiln-render#0ee43553d53c6eef8348dfc190854636a4eab1d3",
+    "kiln-render": "github:simonwarchol/kiln-render#37290c28b39c458b75659ee62159f290d7727b1c",
     lefthook: "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
@@ -91290,7 +91290,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-H4_AkssD.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-C-49UpiW.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -98357,7 +98357,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-e1PESSGF.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-DE6rVErV.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -246020,7 +246020,145 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     if (signal == null ? void 0 : signal.aborted) return null;
     return omeRgbLayoutFromXml(xml2);
   }
-  const loadKiln = () => __vitePreload(() => import("./kiln-render-DDig5q2R.js").then(async (m2) => {
+  function imageHandleStorageKey(storyId, imageId) {
+    return storyId ? `story:${storyId}:image:${imageId}` : `image:${imageId}`;
+  }
+  function locatedFileStorageKey(storyId, imageId, url) {
+    return `${imageHandleStorageKey(storyId, imageId)}:located:${url.trim()}`;
+  }
+  async function persistLocalImageHandle(args) {
+    const { storyId, imageId, handle: handle2, images } = args;
+    const key2 = imageHandleStorageKey(storyId, imageId);
+    await putFileHandle(key2, handle2);
+    const next2 = setImageSource(images, imageId, {
+      kind: "local",
+      handleKey: key2
+    });
+    return next2;
+  }
+  function looksLikeImsFileName(name2) {
+    return /\.ims$/i.test(name2.trim());
+  }
+  function localVolumeUrl(fileName) {
+    return encodeURIComponent(fileName);
+  }
+  function volumeFilePath(url) {
+    return url.trim().split(/[?#]/)[0].split("/").map((part) => {
+      try {
+        return decodeURIComponent(part);
+      } catch {
+        return part;
+      }
+    }).join("/");
+  }
+  function volumeSourceName(source2) {
+    const leaf = urlFileName(source2.url);
+    return volumeFilePath(leaf) || "volume.ims";
+  }
+  async function openVolumeSource(source2, documentUrl) {
+    const name2 = volumeSourceName(source2);
+    if (source2.handleKey) {
+      const stored = await getFileHandle(source2.handleKey);
+      if ((stored == null ? void 0 : stored.kind) !== "file") return {
+        kind: "missing",
+        name: name2
+      };
+      const handle2 = stored;
+      if (!await hasFileHandlePermission(handle2)) {
+        return {
+          kind: "needsPermission",
+          handle: handle2,
+          name: name2
+        };
+      }
+      try {
+        return {
+          kind: "ready",
+          input: await handle2.getFile()
+        };
+      } catch (e2) {
+        if (e2 instanceof DOMException && e2.name === "NotFoundError") {
+          return {
+            kind: "missing",
+            name: name2
+          };
+        }
+        throw e2;
+      }
+    }
+    if (isAbsoluteUrl(source2.url)) return {
+      kind: "ready",
+      input: source2.url
+    };
+    if (!documentUrl) return {
+      kind: "missing",
+      name: name2
+    };
+    return {
+      kind: "ready",
+      input: new URL(source2.url, documentUrl).href
+    };
+  }
+  async function locateVolumeFile(imageId, handle2) {
+    const handleKey = imageHandleStorageKey(useDocumentStore.getState().activeStoryId, imageId);
+    await putFileHandle(handleKey, handle2);
+    const doc = useDocumentStore.getState();
+    doc.setImages(doc.images.map((im) => {
+      var _a2;
+      return im.id === imageId && ((_a2 = im.source) == null ? void 0 : _a2.kind) === "volume" ? {
+        ...im,
+        source: {
+          ...im.source,
+          url: localVolumeUrl(handle2.name),
+          handleKey
+        }
+      } : im;
+    }));
+  }
+  async function copyVolumeIntoFolder(source2, directory, opts) {
+    var _a2;
+    if (!source2.handleKey) return;
+    const name2 = volumeSourceName(source2);
+    const stored = await getFileHandle(source2.handleKey);
+    if ((stored == null ? void 0 : stored.kind) !== "file") throw new Error(`Couldn't find ${name2}.`);
+    const handle2 = stored;
+    if (!await ensureFileHandlePermission(handle2)) {
+      throw new Error(`Allow file access to copy ${name2}.`);
+    }
+    const parts = volumeFilePath(source2.url).split("/").filter((part) => part && part !== ".");
+    const fileName = parts.pop();
+    if (!fileName || parts.includes("..")) {
+      throw new Error(`Couldn't copy ${name2}: invalid path.`);
+    }
+    let dir2 = directory;
+    for (const part of parts) {
+      dir2 = await dir2.getDirectoryHandle(part, {
+        create: true
+      });
+    }
+    const existing = await dir2.getFileHandle(fileName).catch(() => void 0);
+    if (existing && isPersistableFileHandle(handle2) && await existing.isSameEntry(handle2)) {
+      (_a2 = opts == null ? void 0 : opts.onProgress) == null ? void 0 : _a2.call(opts, 1);
+      return;
+    }
+    const file = await handle2.getFile();
+    const target = await dir2.getFileHandle(fileName, {
+      create: true
+    });
+    let copied = 0;
+    const progress = new TransformStream({
+      transform(chunk, controller) {
+        var _a3;
+        copied += chunk.byteLength;
+        (_a3 = opts == null ? void 0 : opts.onProgress) == null ? void 0 : _a3.call(opts, file.size > 0 ? copied / file.size : 1);
+        controller.enqueue(chunk);
+      }
+    });
+    await file.stream().pipeThrough(progress).pipeTo(await target.createWritable(), {
+      signal: opts == null ? void 0 : opts.signal
+    });
+  }
+  const loadKiln = () => __vitePreload(() => import("./kiln-render-C4x03p0b.js").then(async (m2) => {
     await m2.__tla;
     return m2;
   }).then((n2) => n2.k), true ? [] : void 0, import.meta.url);
@@ -246107,6 +246245,67 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return reactExports.useMemo(() => images.filter(isVolumeImage), [
       images
     ]);
+  }
+  const storedHistograms = /* @__PURE__ */ new Map();
+  async function readStoredHistograms(source2) {
+    const opening2 = await openVolumeSource(source2);
+    if (opening2.kind !== "ready") throw new Error(`${opening2.name}: no access`);
+    const { ImarisDataProvider } = await loadKiln();
+    const provider = new ImarisDataProvider(opening2.input, {
+      workers: 1,
+      channels: [
+        0
+      ]
+    });
+    try {
+      await provider.initialize();
+      const read = await Promise.all(provider.allChannels.map(async ({ index: index2 }) => [
+        index2,
+        await provider.channelHistogram(index2)
+      ]));
+      return new Map(read.flatMap(([index2, h2]) => h2 ? [
+        [
+          index2,
+          {
+            id: crypto.randomUUID(),
+            YValues: h2.counts,
+            XScale: "linear",
+            YScale: "linear",
+            LowerRange: h2.min,
+            UpperRange: h2.max
+          }
+        ]
+      ] : []));
+    } finally {
+      provider.dispose();
+    }
+  }
+  async function ensureVolumeHistograms(channelIds) {
+    const ids2 = new Set(channelIds);
+    const volumes = useDocumentStore.getState().images.filter((im) => isVolumeImage(im) && im.channels.some((c2) => ids2.has(c2.id)));
+    const byChannelId = /* @__PURE__ */ new Map();
+    await Promise.all(volumes.map(async ({ source: source2, channels: channels2 }) => {
+      const key2 = [
+        source2.url,
+        source2.handleKey
+      ].join("\0");
+      let read = storedHistograms.get(key2);
+      if (!read) {
+        read = readStoredHistograms(source2);
+        storedHistograms.set(key2, read);
+        read.catch(() => storedHistograms.delete(key2));
+      }
+      const histograms = await read.catch(() => null);
+      for (const c2 of channels2) {
+        const h2 = histograms == null ? void 0 : histograms.get(c2.index);
+        if (h2 && ids2.has(c2.id)) byChannelId.set(c2.id, h2);
+      }
+    }));
+    if (byChannelId.size === 0) return;
+    const doc = useDocumentStore.getState();
+    const prev = flattenImageChannelsInDocumentOrder(doc.images);
+    const next2 = mergeHistogramsIntoSourceChannelsByChannelId(prev, byChannelId);
+    if (next2 !== prev) doc.setImages(applySourceChannelsToImages(doc.images, next2));
   }
   async function detectUrlImageFormat(url, signal) {
     if (looksLikeImsUrl(url)) return "volume";
@@ -247909,144 +248108,6 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       shapeCount: added,
       waypointId
     };
-  }
-  function imageHandleStorageKey(storyId, imageId) {
-    return storyId ? `story:${storyId}:image:${imageId}` : `image:${imageId}`;
-  }
-  function locatedFileStorageKey(storyId, imageId, url) {
-    return `${imageHandleStorageKey(storyId, imageId)}:located:${url.trim()}`;
-  }
-  async function persistLocalImageHandle(args) {
-    const { storyId, imageId, handle: handle2, images } = args;
-    const key2 = imageHandleStorageKey(storyId, imageId);
-    await putFileHandle(key2, handle2);
-    const next2 = setImageSource(images, imageId, {
-      kind: "local",
-      handleKey: key2
-    });
-    return next2;
-  }
-  function looksLikeImsFileName(name2) {
-    return /\.ims$/i.test(name2.trim());
-  }
-  function localVolumeUrl(fileName) {
-    return encodeURIComponent(fileName);
-  }
-  function volumeFilePath(url) {
-    return url.trim().split(/[?#]/)[0].split("/").map((part) => {
-      try {
-        return decodeURIComponent(part);
-      } catch {
-        return part;
-      }
-    }).join("/");
-  }
-  function volumeSourceName(source2) {
-    const leaf = urlFileName(source2.url);
-    return volumeFilePath(leaf) || "volume.ims";
-  }
-  async function openVolumeSource(source2, documentUrl) {
-    const name2 = volumeSourceName(source2);
-    if (source2.handleKey) {
-      const stored = await getFileHandle(source2.handleKey);
-      if ((stored == null ? void 0 : stored.kind) !== "file") return {
-        kind: "missing",
-        name: name2
-      };
-      const handle2 = stored;
-      if (!await hasFileHandlePermission(handle2)) {
-        return {
-          kind: "needsPermission",
-          handle: handle2,
-          name: name2
-        };
-      }
-      try {
-        return {
-          kind: "ready",
-          input: await handle2.getFile()
-        };
-      } catch (e2) {
-        if (e2 instanceof DOMException && e2.name === "NotFoundError") {
-          return {
-            kind: "missing",
-            name: name2
-          };
-        }
-        throw e2;
-      }
-    }
-    if (isAbsoluteUrl(source2.url)) return {
-      kind: "ready",
-      input: source2.url
-    };
-    if (!documentUrl) return {
-      kind: "missing",
-      name: name2
-    };
-    return {
-      kind: "ready",
-      input: new URL(source2.url, documentUrl).href
-    };
-  }
-  async function locateVolumeFile(imageId, handle2) {
-    const handleKey = imageHandleStorageKey(useDocumentStore.getState().activeStoryId, imageId);
-    await putFileHandle(handleKey, handle2);
-    const doc = useDocumentStore.getState();
-    doc.setImages(doc.images.map((im) => {
-      var _a2;
-      return im.id === imageId && ((_a2 = im.source) == null ? void 0 : _a2.kind) === "volume" ? {
-        ...im,
-        source: {
-          ...im.source,
-          url: localVolumeUrl(handle2.name),
-          handleKey
-        }
-      } : im;
-    }));
-  }
-  async function copyVolumeIntoFolder(source2, directory, opts) {
-    var _a2;
-    if (!source2.handleKey) return;
-    const name2 = volumeSourceName(source2);
-    const stored = await getFileHandle(source2.handleKey);
-    if ((stored == null ? void 0 : stored.kind) !== "file") throw new Error(`Couldn't find ${name2}.`);
-    const handle2 = stored;
-    if (!await ensureFileHandlePermission(handle2)) {
-      throw new Error(`Allow file access to copy ${name2}.`);
-    }
-    const parts = volumeFilePath(source2.url).split("/").filter((part) => part && part !== ".");
-    const fileName = parts.pop();
-    if (!fileName || parts.includes("..")) {
-      throw new Error(`Couldn't copy ${name2}: invalid path.`);
-    }
-    let dir2 = directory;
-    for (const part of parts) {
-      dir2 = await dir2.getDirectoryHandle(part, {
-        create: true
-      });
-    }
-    const existing = await dir2.getFileHandle(fileName).catch(() => void 0);
-    if (existing && isPersistableFileHandle(handle2) && await existing.isSameEntry(handle2)) {
-      (_a2 = opts == null ? void 0 : opts.onProgress) == null ? void 0 : _a2.call(opts, 1);
-      return;
-    }
-    const file = await handle2.getFile();
-    const target = await dir2.getFileHandle(fileName, {
-      create: true
-    });
-    let copied = 0;
-    const progress = new TransformStream({
-      transform(chunk, controller) {
-        var _a3;
-        copied += chunk.byteLength;
-        (_a3 = opts == null ? void 0 : opts.onProgress) == null ? void 0 : _a3.call(opts, file.size > 0 ? copied / file.size : 1);
-        controller.enqueue(chunk);
-      }
-    });
-    await file.stream().pipeThrough(progress).pipeTo(await target.createWritable(), {
-      signal: opts == null ? void 0 : opts.signal
-    });
   }
   const FORMAT_OPTIONS = [
     {
@@ -250310,8 +250371,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T20:22:12.684Z";
-    const sha = "14ec41ac5339b2aaa33d0136ec456672dc78393d";
+    const iso = "2026-12-11T21:25:28.386Z";
+    const sha = "f8c036fc2bf2b82675cb35962cfacbb2a6cd09ed";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -252775,7 +252836,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-H7YK7FIQ.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-BjVp2g6L.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -335810,24 +335871,25 @@ uniform classStyleUniforms {
       fallback
     ];
   }
-  const root$1 = "_root_1nbgr_1";
-  const canvas = "_canvas_1nbgr_8";
-  const ortho = "_ortho_1nbgr_16";
-  const toolbar = "_toolbar_1nbgr_34 _toolbar_17nwv_1";
-  const slicePanel = "_slicePanel_1nbgr_43";
-  const sliceLabel = "_sliceLabel_1nbgr_61";
-  const sliceDepth = "_sliceDepth_1nbgr_86";
-  const status = "_status_1nbgr_91";
-  const group = "_group_1nbgr_113 _group_17nwv_20";
-  const prefix = "_prefix_1nbgr_118 _prefix_17nwv_44";
-  const chip = "_chip_1nbgr_122";
-  const clipAxis = "_clipAxis_1nbgr_141";
-  const axis = "_axis_1nbgr_147";
-  const viewPanel = "_viewPanel_1nbgr_161";
-  const loading = "_loading_1nbgr_186";
-  const auto = "_auto_1nbgr_194";
-  const autoRange = "_autoRange_1nbgr_203";
-  const value = "_value_1nbgr_207";
+  const root$1 = "_root_1vj1o_1";
+  const canvas = "_canvas_1vj1o_8";
+  const ortho = "_ortho_1vj1o_16";
+  const toolbar = "_toolbar_1vj1o_34 _toolbar_17nwv_1";
+  const slicePanel = "_slicePanel_1vj1o_43";
+  const sliceLabel = "_sliceLabel_1vj1o_61";
+  const sliceDepth = "_sliceDepth_1vj1o_86";
+  const status = "_status_1vj1o_91";
+  const group = "_group_1vj1o_113 _group_17nwv_20";
+  const prefix = "_prefix_1vj1o_118 _prefix_17nwv_44";
+  const chip = "_chip_1vj1o_122";
+  const clipAxis = "_clipAxis_1vj1o_141";
+  const axis = "_axis_1vj1o_147";
+  const viewPanel = "_viewPanel_1vj1o_161";
+  const loading = "_loading_1vj1o_186";
+  const auto = "_auto_1vj1o_194";
+  const autoRange = "_autoRange_1vj1o_203";
+  const value = "_value_1vj1o_207";
+  const held = "_held_1vj1o_214";
   const styles$1 = {
     root: root$1,
     canvas,
@@ -335846,7 +335908,8 @@ uniform classStyleUniforms {
     loading,
     auto,
     autoRange,
-    value
+    value,
+    held
   };
   const DEFAULT_SETTINGS = {
     clipMin: [
@@ -335915,6 +335978,19 @@ uniform classStyleUniforms {
   function withoutCamera({ camera: _camera, ...settings }) {
     return settings;
   }
+  function holdFrame(root2, hold) {
+    const box2 = root2.getBoundingClientRect();
+    const scale2 = window.devicePixelRatio || 1;
+    hold.width = Math.round(box2.width * scale2);
+    hold.height = Math.round(box2.height * scale2);
+    const ctx = hold.getContext("2d");
+    if (!ctx) return;
+    for (const canvas2 of root2.querySelectorAll("canvas")) {
+      if (canvas2 === hold || canvas2.width === 0) continue;
+      const r2 = canvas2.getBoundingClientRect();
+      ctx.drawImage(canvas2, (r2.left - box2.left) * scale2, (r2.top - box2.top) * scale2, r2.width * scale2, r2.height * scale2);
+    }
+  }
   function applyChannels({ viewer, slots }, layers) {
     slots.forEach(({ channelId, range: range2 }, slot) => {
       const layer2 = layers.find((l2) => l2.channelId === channelId);
@@ -335967,16 +336043,12 @@ uniform classStyleUniforms {
   const VolumeViewer = reactExports.memo(function VolumeViewer2({ images: volumes, canEdit, documentUrl, preferSplats = false }) {
     var _a2;
     const image2 = volumes[0];
-    const volumesRef = reactExports.useRef(volumes);
-    volumesRef.current = volumes;
-    const sources = volumes.map((im) => [
-      im.id,
-      im.source.url,
-      im.source.handleKey
-    ].join(" ")).join("\n");
     const splatBase = documentUrl ?? window.location.href;
+    const rootRef = reactExports.useRef(null);
     const canvasRef = reactExports.useRef(null);
+    const holdRef = reactExports.useRef(null);
     const liveRef = reactExports.useRef(null);
+    const [held2, setHeld] = reactExports.useState(false);
     const viewRef = reactExports.useRef(null);
     const sliceRef = reactExports.useRef(null);
     const flightRef = reactExports.useRef(0);
@@ -336033,18 +336105,27 @@ uniform classStyleUniforms {
       loadSet,
       status2
     ]);
+    const wanted = volumes.flatMap((im) => {
+      const channels2 = im.channels.filter((c2) => loadSet.includes(c2.id));
+      return channels2.length > 0 ? [
+        {
+          im,
+          channels: channels2
+        }
+      ] : [];
+    });
+    const wantedRef = reactExports.useRef(wanted);
+    wantedRef.current = wanted;
+    const openKey = wanted.map(({ im, channels: channels2 }) => [
+      im.id,
+      im.source.url,
+      im.source.handleKey,
+      channels2.map((c2) => c2.index)
+    ].flat().join(" ")).join("\n");
     reactExports.useEffect(() => {
       const canvas2 = canvasRef.current;
-      const wanted = volumesRef.current.flatMap((im) => {
-        const channels2 = im.channels.filter((c2) => loadSet.includes(c2.id));
-        return channels2.length > 0 ? [
-          {
-            im,
-            channels: channels2
-          }
-        ] : [];
-      });
-      if (!canvas2 || wanted.length === 0) return;
+      const wanted2 = wantedRef.current;
+      if (!canvas2 || wanted2.length === 0) return;
       let cancelled = false;
       setStatus("loading");
       void (async () => {
@@ -336052,14 +336133,15 @@ uniform classStyleUniforms {
           if (!("gpu" in navigator) || !navigator.gpu) {
             throw new Error("3D volumes need WebGPU (a recent Chrome, Edge or Safari).");
           }
-          const openings = await Promise.all(wanted.map(({ im }) => openVolumeSource(im.source, documentUrl)));
+          const openings = await Promise.all(wanted2.map(({ im }) => openVolumeSource(im.source, documentUrl)));
           if (cancelled) return;
           const inputs = [];
           for (const [i2, opening2] of openings.entries()) {
             if (opening2.kind !== "ready") {
+              setHeld(false);
               setStatus({
                 blocked: opening2,
-                imageId: wanted[i2].im.id
+                imageId: wanted2[i2].im.id
               });
               return;
             }
@@ -336067,7 +336149,7 @@ uniform classStyleUniforms {
           }
           const { CombinedProvider, ImarisDataProvider, KilnViewer } = await loadKiln();
           if (cancelled) return;
-          const files = wanted.map(({ channels: channels2 }, i2) => new ImarisDataProvider(inputs[i2], {
+          const files = wanted2.map(({ channels: channels2 }, i2) => new ImarisDataProvider(inputs[i2], {
             channels: channels2.map((c2) => c2.index)
           }));
           const provider = files.length === 1 ? files[0] : new CombinedProvider(files);
@@ -336088,7 +336170,7 @@ uniform classStyleUniforms {
             slots: files.flatMap((file, i2) => file.activeChannels.map((index2) => {
               var _a3;
               return {
-                channelId: ((_a3 = wanted[i2].channels.find((c2) => c2.index === index2)) == null ? void 0 : _a3.id) ?? "",
+                channelId: ((_a3 = wanted2[i2].channels.find((c2) => c2.index === index2)) == null ? void 0 : _a3.id) ?? "",
                 range: file.allChannels[index2].range
               };
             }))
@@ -336109,6 +336191,7 @@ uniform classStyleUniforms {
         } catch (e2) {
           if (cancelled) return;
           console.error("[minerva] volume viewer failed", e2);
+          setHeld(false);
           setStatus({
             error: e2 instanceof Error ? e2.message : String(e2)
           });
@@ -336125,14 +336208,20 @@ uniform classStyleUniforms {
             position: live2.viewer.slicePosition,
             zoom: live2.viewer.sliceZoom
           };
+          const root2 = rootRef.current;
+          const hold = holdRef.current;
+          if (root2 && hold) {
+            live2.viewer.renderNow();
+            holdFrame(root2, hold);
+            setHeld(true);
+          }
           live2.viewer.dispose();
         }
         useAppStore.getState().setViewerImageLayersLoaded(false);
       };
     }, [
-      sources,
+      openKey,
       documentUrl,
-      loadSet,
       attempt
     ]);
     reactExports.useEffect(() => {
@@ -336142,6 +336231,7 @@ uniform classStyleUniforms {
         if (liveRef.current !== live2) return;
         if (!live2.viewer.streamingManager.baseLodLoaded) return;
         window.clearInterval(poll);
+        setHeld(false);
         const app = useAppStore.getState();
         const index2 = app.activeStoryIndex;
         const waypoint = index2 === null ? void 0 : useDocumentStore.getState().waypoints[index2];
@@ -336389,6 +336479,7 @@ uniform classStyleUniforms {
     };
     const openViewer = status2 === "ready" ? (_a2 = liveRef.current) == null ? void 0 : _a2.viewer : void 0;
     return jsxRuntimeExports.jsxs("div", {
+      ref: rootRef,
       className: cx(styles$1.root, ortho2 && styles$1.ortho),
       children: [
         jsxRuntimeExports.jsx("canvas", {
@@ -336399,7 +336490,12 @@ uniform classStyleUniforms {
           viewer: openViewer,
           liveRef
         }) : null,
-        status2 === "loading" ? jsxRuntimeExports.jsx("output", {
+        jsxRuntimeExports.jsx("canvas", {
+          ref: holdRef,
+          className: styles$1.held,
+          hidden: !held2
+        }),
+        status2 === "loading" && !held2 ? jsxRuntimeExports.jsx("output", {
           className: styles$1.status,
           children: "Opening volume\u2026"
         }) : null,
@@ -336449,7 +336545,7 @@ uniform classStyleUniforms {
           detail,
           onDetail: setDetail
         }) : null,
-        openViewer && !showSplats ? jsxRuntimeExports.jsxs("div", {
+        (openViewer || held2) && !showSplats ? jsxRuntimeExports.jsxs("div", {
           className: styles$1.toolbar,
           role: "toolbar",
           "aria-label": "3D view settings",
@@ -339009,6 +339105,7 @@ uniform classStyleUniforms {
       dicomIndexList
     ]);
     const onEnsureChannelHistograms = reactExports.useCallback(async (channelIds) => {
+      await ensureVolumeHistograms(channelIds);
       const loaderEntries = [
         ...omeLoaderEntries,
         ...dicomIndexList
@@ -339071,7 +339168,7 @@ uniform classStyleUniforms {
       viewerImageKey
     ]);
     const storyImageSource = useDocumentStore((s2) => s2.metadata.imageSource);
-    const contrastEditable = storyImageSource !== JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE && (omeLoaderEntries.length > 0 || dicomIndexList.length > 0 || jpegTransferFromImageSource(storyImageSource) === "cube-root");
+    const contrastEditable = storyImageSource !== JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE && (omeLoaderEntries.length > 0 || dicomIndexList.length > 0 || volumes.length > 0 || jpegTransferFromImageSource(storyImageSource) === "cube-root");
     const channelProps = {
       hiddenChannel: true,
       contrastEditable,

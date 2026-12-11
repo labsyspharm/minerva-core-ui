@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-BKiClAt9-mO6qK7gz.js","./index-7aWCNbLu.js","./index-BeVluTbs.css","./sharded-provider-dorCpamL-DsysrMxm.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-DY0E70CN-x1nRWFVy.js","./index-BLKplxb8.js","./index-icvG4h55.css","./sharded-provider-CT0BiFF4-DeVFu-Ub.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -10,7 +10,7 @@ var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read fr
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-import { _ as __vitePreload, __tla as __tla_0 } from "./index-7aWCNbLu.js";
+import { _ as __vitePreload, __tla as __tla_0 } from "./index-BLKplxb8.js";
 let BaseZarrProvider, NetworkTracker, RollingAvg, TolerantFetchStore, UnsupportedDatasetError, openMultiscales, detectCompression, firstChunk, kilnRender, open, root, uint16ToFloat16;
 let __tla = Promise.all([
   (() => {
@@ -5970,8 +5970,8 @@ let __tla = Promise.all([
     }
     const [{ isRemoteZarr: isRemoteZarr2 }, { ZarrDataProvider }, { ShardedDataProvider }] = await Promise.all([
       Promise.resolve().then(() => zarrValidator),
-      __vitePreload(() => import("./zarr-provider-BKiClAt9-mO6qK7gz.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
-      __vitePreload(() => import("./sharded-provider-dorCpamL-DsysrMxm.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
+      __vitePreload(() => import("./zarr-provider-DY0E70CN-x1nRWFVy.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
+      __vitePreload(() => import("./sharded-provider-CT0BiFF4-DeVFu-Ub.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
     ]);
     return await isRemoteZarr2(url) ? new ZarrDataProvider(url) : new ShardedDataProvider(url);
   }
@@ -18777,6 +18777,17 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
     }
     renderNow() {
       this.renderFrame();
+      this.renderSlices(this.sliceViews_);
+    }
+    renderSlices(views) {
+      if (views.length === 0) return;
+      const encoder = this.device.createCommandEncoder({
+        label: "slice views"
+      });
+      for (const view of views) view.render(encoder);
+      this.device.queue.submit([
+        encoder.finish()
+      ]);
     }
     resize() {
       const maxDim = this.device.limits.maxTextureDimension2D;
@@ -18845,15 +18856,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
           }
         }
         if (slicesNeedRender) {
-          const encoder = this.device.createCommandEncoder({
-            label: "slice views"
-          });
-          for (const view of this.sliceViews_) {
-            if (view.needsRender) view.render(encoder);
-          }
-          this.device.queue.submit([
-            encoder.finish()
-          ]);
+          this.renderSlices(this.sliceViews_.filter((v) => v.needsRender));
         }
         this.gpuBusy = true;
         const idle = () => {
