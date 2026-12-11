@@ -8,10 +8,9 @@ import {
   MinervaLibraryPage,
 } from "@/components/library/MinervaLibraryPage";
 import { PlaybackModeView } from "@/components/playback/PlaybackModeView";
-import { FileHandler } from "@/components/shared/FileHandler";
+import { ChannelEditingProvider } from "@/components/shared/channel/ChannelEditing";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import type {
-  LoadedSourceSummary,
   OmeImportRequest,
   OmeImportResult,
 } from "@/components/shared/Upload";
@@ -32,8 +31,8 @@ import {
 } from "@/lib/imaging/channelCompositor";
 import { isGmmEligible, isImageChannel } from "@/lib/imaging/channelKind";
 import {
-  isJpegOmeTiffImageSource,
   JPEG_OME_TIFF_CONTRAST_IMAGE_SOURCE,
+  JPEG_OME_TIFF_IMAGE_SOURCE,
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
 import {
@@ -73,7 +72,6 @@ import type {
 import {
   isRelativeOmeTiffUrl,
   jpegLoaderEntriesFromImages,
-  useSyncJpegChannelFolders,
 } from "@/lib/imaging/loadJpegFromDocument";
 import { sharedOmeDecodePool } from "@/lib/imaging/omeDecodePool";
 import {
@@ -87,12 +85,10 @@ import { getOmeTiffImageDescriptionOmeXml } from "@/lib/imaging/omeTiff";
 import {
   applySharedImportPaletteToChannelGroups,
   ensureInitPalette,
-  paintUngroupedExportColors,
   reconcileUngroupedStackPalette,
   resetInitPalette,
   warmupPsudoPalette,
 } from "@/lib/imaging/psudoPalette";
-import { urlFileName } from "@/lib/imaging/sourceUrl";
 import { useViewerLayers } from "@/lib/imaging/viewerLayers";
 import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
 import { bootstrapStoryPersistence } from "@/lib/persistence/bootstrap";
@@ -107,6 +103,7 @@ import {
   UNTITLED_STORY,
 } from "@/lib/persistence/storyPersistence";
 import { useStoryAutoSave } from "@/lib/persistence/useAutoSave";
+import { useImageFileHandle } from "@/lib/persistence/useImageFileHandle";
 import { applyOmeRoisFromLoaderToWaypoint } from "@/lib/shapes/applyOmeRoisToDocument";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Image } from "@/lib/stores/documentSchema";
@@ -118,6 +115,7 @@ import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import { syncAppStoreChannelMirrorsFromDocument } from "@/lib/stores/documentUndo";
 import {
   applyLoaderPixelSizeToImage,
   applySourceChannelsToImages,
@@ -128,7 +126,6 @@ import {
   setImageSource,
   waypointsToConfigWaypoints,
 } from "@/lib/stores/storeUtils";
-import { validateDocumentData } from "@/lib/stores/validateDocument";
 import {
   getStoryRootHandle,
   isStoryRootHandleUsable,
@@ -144,7 +141,6 @@ import {
   canExportWithRemoteUrls,
   LINKED_EXPORT_NEEDS_URLS,
   type StoryExportMode,
-  writeStoryBundleSidecars,
 } from "@/lib/storyExport/storyBundle";
 import { ensureDefaultWaypoint } from "@/lib/waypoints/ensureDefaultWaypoint";
 import {
@@ -194,12 +190,6 @@ function reconcileLoaderEntries<T extends { sourceImageId: string }>(
     : next;
 }
 
-type Props = {
-  handleKeys: string[];
-  /** PWA “Open with” / `launchQueue` (needs manifest `file_handlers`). */
-  useLaunchQueue?: boolean;
-};
-
 const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
   const [ready, setReady] = useState(false);
   // Only the story the page loaded on; later URLs are StoryIdUrlSync's.
@@ -207,11 +197,6 @@ const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     void bootstrapStoryPersistence(initialStoryId).then(() => setReady(true));
   }, [initialStoryId]);
-  /** Minerva Library mounts without `Content` (no FileHandler); the HTML shell loader must still be cleared. */
-  useEffect(() => {
-    if (!ready) return;
-    document.getElementById("global-loader")?.remove();
-  }, [ready]);
   if (!ready) {
     return <div className={styles.retrieving}>Loading stories…</div>;
   }
@@ -227,12 +212,6 @@ const StoryPersistenceRoot = ({ children }: { children: React.ReactNode }) => {
 async function hydrateLoadersFromImages(
   images: Image[],
   requestPermission = false,
-  opts?: {
-    channelGroups?: Parameters<
-      typeof hydrateDocumentLoaders
-    >[1]["channelGroups"];
-    documentUrl?: string;
-  },
 ): Promise<
   Awaited<ReturnType<typeof hydrateDocumentLoaders>> & {
     missingStoryRoot: boolean;
@@ -249,8 +228,7 @@ async function hydrateLoadersFromImages(
   // Asked once, and only when a relative TIFF needs the folder.
   let rootDenied: Promise<boolean> | undefined;
   const result = await hydrateDocumentLoaders(images, {
-    channelGroups: opts?.channelGroups ?? [],
-    documentUrl: opts?.documentUrl ?? window.location.href,
+    channelGroups: useDocumentStore.getState().channelGroups,
     pool: sharedOmeDecodePool(),
     requestPermission,
     includeLocal: true,
@@ -338,8 +316,7 @@ async function pickExportFolder(): Promise<FileSystemDirectoryHandle | null> {
   }
 }
 
-const Content = (props: Props) => {
-  const { handleKeys, useLaunchQueue = false } = props;
+const Content = () => {
   useStoryAutoSave();
   const navigate = rootRouteApi.useNavigate();
   // A new entry, like a link: Back returns to this story. StoryIdUrlSync
@@ -396,13 +373,6 @@ const Content = (props: Props) => {
       storyChanged,
     );
   }, [activeStoryId, featureTableHydrateKey]);
-  const namespacedHandleKeys = React.useMemo(
-    () =>
-      handleKeys.map((k) =>
-        activeStoryId ? `story:${activeStoryId}:${k}` : k,
-      ),
-    [handleKeys, activeStoryId],
-  );
   const [jpegLoaderEntries, setJpegLoaderEntries] = useState<JpegLoaderEntry[]>(
     [],
   );
@@ -415,18 +385,16 @@ const Content = (props: Props) => {
   const [missingStoryRoot, setMissingStoryRoot] = useState(false);
   /** Skip auto-hydrate while import sets loaders (avoids racing publishChannelState). */
   const skipLoaderHydrateRef = React.useRef(false);
-  const {
-    setActiveChannelGroup,
-    setChannelVisibilities,
-    setChannelGroupRowVisibilities,
-    activeChannelGroupId,
-    channelVisibilities,
-    channelGroupRowVisibilities,
-    channelRendering,
-    imageOrientationPreview,
-    imageOpacityPreview,
-    setGroupNames,
-  } = useAppStore();
+  const setActiveChannelGroup = useAppStore((s) => s.setActiveChannelGroup);
+  const setChannelVisibilities = useAppStore((s) => s.setChannelVisibilities);
+  const setChannelGroupRowVisibilities = useAppStore(
+    (s) => s.setChannelGroupRowVisibilities,
+  );
+  const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
+  const channelVisibilities = useAppStore((s) => s.channelVisibilities);
+  const channelGroupRowVisibilities = useAppStore(
+    (s) => s.channelGroupRowVisibilities,
+  );
   const setChannelGroups = useDocumentStore((s) => s.setChannelGroups);
   const setImages = useDocumentStore((s) => s.setImages);
   const channelGroups = useDocumentStore((s) => s.channelGroups);
@@ -515,7 +483,6 @@ const Content = (props: Props) => {
   const [ioState, setIoState] = useState("IDLE");
   const [exportMode, setExportMode] =
     useState<StoryExportMode>("jpeg-ome-tiff");
-  const [exportAllowDocumentOnly, setExportAllowDocumentOnly] = useState(false);
   const [viewerRemountKey, setViewerRemountKey] = useState(0);
   const [directory_handle, setDirectoryHandle] = useState(
     null as Handle.Dir | null,
@@ -532,13 +499,7 @@ const Content = (props: Props) => {
     mode: StoryExportMode,
     dirHandle: FileSystemDirectoryHandle,
   ) => {
-    const doc = useDocumentStore.getState();
-    const storyId = doc.activeStoryId;
-    // Document-only when pixels are already JPEG OME-TIFF (rewrite sidecars).
-    setExportAllowDocumentOnly(
-      mode === "jpeg-ome-tiff" &&
-        isJpegOmeTiffImageSource(doc.metadata.imageSource),
-    );
+    const storyId = useDocumentStore.getState().activeStoryId;
     if (storyId) {
       try {
         await setStoryRootHandle(storyId, dirHandle);
@@ -639,13 +600,8 @@ const Content = (props: Props) => {
         // The document now names the exported files (planar H&E became one
         // packed channel). Reopen loaders from the story folder to match.
         try {
-          applyHydratedLoaders(
-            await hydrateLoadersFromImages(doc.images, false, {
-              channelGroups: doc.channelGroups,
-              documentUrl: window.location.href,
-            }),
-          );
-          syncRegistryFromDocument();
+          applyHydratedLoaders(await hydrateLoadersFromImages(doc.images));
+          syncAppStoreChannelMirrorsFromDocument();
         } catch (e) {
           console.warn("[minerva] post-export loader refresh failed", e);
         }
@@ -653,15 +609,6 @@ const Content = (props: Props) => {
       setViewerRemountKey((k) => k + 1);
     })();
   };
-
-  const updateGroupChannelLists = useCallback(
-    ({ ChannelGroups }: { ChannelGroups: ChannelGroup[] }) => {
-      setGroupNames(
-        Object.fromEntries(ChannelGroups.map(({ name, id }) => [id, name])),
-      );
-    },
-    [setGroupNames],
-  );
 
   /** After reload, app store resets while channel groups persist — select first group and sync lists/visibilities. */
   useEffect(() => {
@@ -671,16 +618,8 @@ const Content = (props: Props) => {
     if (active != null && channelGroups.some((g) => g.id === active)) return;
     // The author chose no group (Images tab): leave it so.
     if (active == null && app.channelGroupCleared) return;
-    updateGroupChannelLists({
-      ChannelGroups: channelGroups,
-    });
     setActiveChannelGroup(channelGroups[0].id);
-  }, [
-    channelGroups,
-    sourceChannels,
-    updateGroupChannelLists,
-    setActiveChannelGroup,
-  ]);
+  }, [channelGroups, sourceChannels, setActiveChannelGroup]);
 
   /** Stories/Shapes only — do not mirror channels into React config. */
   const setItems = React.useCallback((patch: Partial<WaypointSeedMirror>) => {
@@ -707,7 +646,6 @@ const Content = (props: Props) => {
       } else if (opts.resetActiveGroup) {
         setActiveChannelGroup(nextChannelGroups[0].id);
       }
-      updateGroupChannelLists({ ChannelGroups: nextChannelGroups });
       const app = useAppStore.getState();
       const visibilities = applyVisibilityTransition(
         flat,
@@ -723,7 +661,6 @@ const Content = (props: Props) => {
     [
       setImages,
       setChannelGroups,
-      updateGroupChannelLists,
       setChannelVisibilities,
       setChannelGroupRowVisibilities,
       setActiveChannelGroup,
@@ -746,10 +683,6 @@ const Content = (props: Props) => {
   useEffect(() => {
     setItemsRef.current = setItems;
   }, [setItems]);
-
-  const [fileName, setFileName] = useState("");
-  /** Full URL of the last OME-TIFF-URL load (Images tab label); cleared for local/DICOM. */
-  const [lastOmeTiffUrl, setLastOmeTiffUrl] = useState<string | null>(null);
 
   const onRemoveImage = useCallback(
     (imageId: string) => {
@@ -786,17 +719,6 @@ const Content = (props: Props) => {
         transition: { kind: "remove" },
       });
       detachRemovedFeatureTables(doc.featureTables, result.featureTables);
-
-      if (result.images.length === 0) {
-        setFileName("");
-        setLastOmeTiffUrl(null);
-      } else {
-        setFileName(result.images.map((im) => im.basename).join(", "));
-        const firstUrl = result.images.find((im) => im.source?.kind === "url");
-        setLastOmeTiffUrl(
-          firstUrl?.source?.kind === "url" ? firstUrl.source.url : null,
-        );
-      }
       setViewerRemountKey((k) => k + 1);
     },
     [clearRemovedImageState, publishChannelState],
@@ -804,7 +726,6 @@ const Content = (props: Props) => {
 
   /** Bumps on each OME-TIFF-URL load so a stale loader cannot commit after a newer URL starts. */
   const omeTiffUrlLoadGenerationRef = React.useRef(0);
-  const jpegUrlLoadGenerationRef = React.useRef(0);
   const [importRevision, setImportRevision] = useState(0);
   const [isLoadingImage, setIsLoadingImage] = useState(() =>
     hasPendingLibraryImport(),
@@ -834,13 +755,33 @@ const Content = (props: Props) => {
   }, []);
 
   /**
+   * Runs `load` under the loading overlay. A failure other than a cancelled
+   * picker is logged and, given `failure`, alerted (as the error's own
+   * message when it has one).
+   */
+  const withImageLoading = React.useCallback(
+    async (load: () => Promise<void>, failure?: string) => {
+      const loadEpoch = beginImageLoading();
+      try {
+        await load();
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+        console.error("[minerva] image load failed", e);
+        if (failure) window.alert(e instanceof Error ? e.message : failure);
+      } finally {
+        endImageLoading(loadEpoch);
+      }
+    },
+    [beginImageLoading, endImageLoading],
+  );
+
+  /**
    * Swap an image's pixel source for a new OME-TIFF file or URL. New image id,
    * same channel ids (by index) so groups and waypoints keep their links.
    */
   const onReplaceImage = useCallback(
-    async (imageId: string, source: OmeImageSource) => {
-      const loadEpoch = beginImageLoading();
-      try {
+    (imageId: string, source: OmeImageSource) =>
+      withImageLoading(async () => {
         const doc = useDocumentStore.getState();
         const replacedImage = doc.images.find((im) => im.id === imageId);
         if (!replacedImage) return;
@@ -905,33 +846,12 @@ const Content = (props: Props) => {
           resetActiveGroup: false,
           transition: { kind: "sync" },
         });
-        setFileName(prep.basename);
-        setLastOmeTiffUrl(source.kind === "url" ? source.url : null);
         setViewerRemountKey((k) => k + 1);
         setImportRevision((r) => r + 1);
-      } catch (e) {
-        if (!(e instanceof DOMException && e.name === "AbortError")) {
-          console.error("[minerva] onReplaceImage failed", e);
-          window.alert(
-            e instanceof Error ? e.message : "Couldn't replace image.",
-          );
-        }
-      } finally {
-        endImageLoading(loadEpoch);
-        document.getElementById("global-loader")?.remove();
-      }
-    },
-    [
-      beginImageLoading,
-      clearRemovedImageState,
-      endImageLoading,
-      publishChannelState,
-    ],
+      }, "Couldn't replace image."),
+    [clearRemovedImageState, publishChannelState, withImageLoading],
   );
 
-  const showSquareViewportOverlay = useAppStore(
-    (state) => state.showSquareViewportOverlay,
-  );
   const setShowSquareViewportOverlay = useAppStore(
     (state) => state.setShowSquareViewportOverlay,
   );
@@ -969,7 +889,6 @@ const Content = (props: Props) => {
     if (handles.length === 0) return;
     clearOmeDerivedCaches();
     setDicomIndexList([]);
-    setLastOmeTiffUrl(null);
     let nextImages: Image[] = [];
     const entries: OmeLoaderEntry[] = [];
 
@@ -1033,11 +952,6 @@ const Content = (props: Props) => {
         applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
       }
     }
-    setFileName(
-      handles.length === 1
-        ? in_f
-        : handles.map((h) => h.name).join(", ") || in_f,
-    );
   };
 
   /** Add another local OME-TIFF without replacing the primary image stack. */
@@ -1145,56 +1059,6 @@ const Content = (props: Props) => {
     return { ok: true };
   };
 
-  const onStartJpegUrl = async (url: string) => {
-    jpegUrlLoadGenerationRef.current += 1;
-    const loadGeneration = jpegUrlLoadGenerationRef.current;
-    setDicomIndexList([]);
-    setOmeLoaderEntries([]);
-    const storyRoot = url.replace(/\/$/, "");
-    const documentUrl = `${storyRoot}/document.json`;
-    // Before hydrate: otherwise auto-hydrate races while jpeg entries are empty.
-    // Only the *current* generation may clear skip — a superseded load must not
-    // unlock hydrate while a newer request is still between document write and
-    // setJpegLoaderEntries.
-    skipLoaderHydrateRef.current = true;
-    try {
-      const res = await fetch(documentUrl);
-      if (!res.ok) {
-        throw new Error(`Couldn't load ${documentUrl} (${res.status}).`);
-      }
-      const data = validateDocumentData(await res.json());
-      if (loadGeneration !== jpegUrlLoadGenerationRef.current) return;
-      const storyId =
-        useDocumentStore.getState().activeStoryId ??
-        data.metadata.id ??
-        crypto.randomUUID();
-      useDocumentStore.getState().hydrateFromDocument(data, storyId);
-      publishChannelState(data.images, data.channelGroups, {
-        resetActiveGroup: data.channelGroups.length > 0,
-        transition: { kind: "sync" },
-      });
-      afterImageImportDocumentEffects();
-      const jpegEntries = await jpegLoaderEntriesFromImages({
-        images: data.images,
-        channelGroups: data.channelGroups,
-        documentUrl,
-        transfer: jpegTransferFromImageSource(data.metadata.imageSource),
-      });
-      if (loadGeneration !== jpegUrlLoadGenerationRef.current) return;
-      setJpegLoaderEntries(jpegEntries);
-      // Empty success would otherwise leave skip stuck (hydrate effect only
-      // clears when some loader list is non-empty).
-      if (jpegEntries.length === 0) {
-        skipLoaderHydrateRef.current = false;
-      }
-    } catch (e) {
-      if (loadGeneration === jpegUrlLoadGenerationRef.current) {
-        skipLoaderHydrateRef.current = false;
-      }
-      throw e;
-    }
-  };
-
   const onStartOmeTiffUrl = async (
     url: string,
     role: OmeImportRequest["role"] = "intensity",
@@ -1258,8 +1122,6 @@ const Content = (props: Props) => {
       if (superseded()) return;
       applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
     }
-    setLastOmeTiffUrl(url);
-    setFileName(basename);
   };
 
   const onAppendOmeTiffUrl = async (
@@ -1342,11 +1204,26 @@ const Content = (props: Props) => {
   const onStartOmeTiffRef = React.useRef(onStartOmeTiff);
   onStartOmeTiffRef.current = onStartOmeTiff;
 
+  /**
+   * Loader state from a hydrate. With `expectedIds` (the document's image
+   * ids), its loaders join the ones already open for those images instead of
+   * replacing every list.
+   */
   const applyHydratedLoaders = React.useCallback(
-    (result: Awaited<ReturnType<typeof hydrateLoadersFromImages>>) => {
-      setJpegLoaderEntries(result.jpegLoaderEntries);
-      setOmeLoaderEntries(result.omeLoaderEntries);
-      setDicomIndexList(result.dicomIndexList);
+    (
+      result: Awaited<ReturnType<typeof hydrateLoadersFromImages>>,
+      expectedIds?: ReadonlySet<string>,
+    ) => {
+      const merge = <T extends { sourceImageId: string }>(
+        prev: T[],
+        incoming: T[],
+      ) =>
+        expectedIds
+          ? reconcileLoaderEntries(prev, expectedIds, incoming)
+          : incoming;
+      setJpegLoaderEntries((prev) => merge(prev, result.jpegLoaderEntries));
+      setOmeLoaderEntries((prev) => merge(prev, result.omeLoaderEntries));
+      setDicomIndexList((prev) => merge(prev, result.dicomIndexList));
       setDeniedHandleKeys(result.deniedHandleKeys);
       setMissingHandleKeys(result.missingHandleKeys);
       setMissingStoryRoot(result.missingStoryRoot);
@@ -1357,92 +1234,44 @@ const Content = (props: Props) => {
     [],
   );
 
-  const syncRegistryFromDocument = React.useCallback(() => {
-    const doc = useDocumentStore.getState();
-    const flat = flattenImageChannelsInDocumentOrder(doc.images);
-    updateGroupChannelLists({ ChannelGroups: doc.channelGroups });
-    const app = useAppStore.getState();
-    const visibility = applyVisibilityTransition(
-      flat,
-      doc.channelGroups,
-      app.channelVisibilities,
-      app.channelGroupRowVisibilities,
-      { kind: "sync" },
-      app.activeChannelGroupId,
-    );
-    setChannelVisibilities(visibility.channelVisibilities);
-    setChannelGroupRowVisibilities(visibility.channelGroupRowVisibilities);
-  }, [
-    updateGroupChannelLists,
-    setChannelVisibilities,
-    setChannelGroupRowVisibilities,
-  ]);
-
   const reconnectStoryRoot = React.useCallback(async () => {
     const storyId = useDocumentStore.getState().activeStoryId;
     if (!storyId) return;
-    const loadEpoch = beginImageLoading();
-    try {
+    await withImageLoading(async () => {
       await reconnectStoryRootFromPicker(storyId);
-      const doc = useDocumentStore.getState();
-      const result = await hydrateLoadersFromImages(doc.images, true, {
-        channelGroups: doc.channelGroups,
-        documentUrl: window.location.href,
-      });
+      const result = await hydrateLoadersFromImages(
+        useDocumentStore.getState().images,
+        true,
+      );
       applyHydratedLoaders(result);
       if (result.jpegLoaderEntries.length > 0) {
-        syncRegistryFromDocument();
+        syncAppStoreChannelMirrorsFromDocument();
         setImportRevision((revision) => revision + 1);
       }
-    } catch (e) {
-      if (!(e instanceof DOMException && e.name === "AbortError")) {
-        console.error("[minerva] reconnectStoryRoot failed", e);
-        window.alert(
-          e instanceof Error ? e.message : "Couldn't open story folder.",
-        );
-      }
-    } finally {
-      endImageLoading(loadEpoch);
-      document.getElementById("global-loader")?.remove();
-    }
-  }, [
-    applyHydratedLoaders,
-    beginImageLoading,
-    endImageLoading,
-    syncRegistryFromDocument,
-  ]);
+    }, "Couldn't open story folder.");
+  }, [applyHydratedLoaders, withImageLoading]);
 
   /** Chrome needs a click to re-grant File System Access after refresh. */
-  const requestLoaderFileAccess = React.useCallback(async () => {
-    const loadEpoch = beginImageLoading();
-    try {
-      const doc = useDocumentStore.getState();
-      const result = await hydrateLoadersFromImages(doc.images, true, {
-        channelGroups: doc.channelGroups,
-        documentUrl: window.location.href,
-      });
-      applyHydratedLoaders(result);
-      if (
-        result.omeLoaderEntries.length +
-          result.jpegLoaderEntries.length +
-          result.dicomIndexList.length >
-        0
-      ) {
-        syncRegistryFromDocument();
-        setImportRevision((r) => r + 1);
-      }
-    } catch (e) {
-      console.error("[minerva] requestLoaderFileAccess failed", e);
-    } finally {
-      endImageLoading(loadEpoch);
-      document.getElementById("global-loader")?.remove();
-    }
-  }, [
-    applyHydratedLoaders,
-    beginImageLoading,
-    endImageLoading,
-    syncRegistryFromDocument,
-  ]);
+  const requestLoaderFileAccess = React.useCallback(
+    () =>
+      withImageLoading(async () => {
+        const result = await hydrateLoadersFromImages(
+          useDocumentStore.getState().images,
+          true,
+        );
+        applyHydratedLoaders(result);
+        if (
+          result.omeLoaderEntries.length +
+            result.jpegLoaderEntries.length +
+            result.dicomIndexList.length >
+          0
+        ) {
+          syncAppStoreChannelMirrorsFromDocument();
+          setImportRevision((r) => r + 1);
+        }
+      }),
+    [applyHydratedLoaders, withImageLoading],
+  );
 
   /**
    * Point an image that still needs its file at one, keeping the image id: a
@@ -1451,9 +1280,8 @@ const Content = (props: Props) => {
    * opens only this image.
    */
   const locateImage = React.useCallback(
-    async (imageId: string, source: OmeImageSource) => {
-      const loadEpoch = beginImageLoading();
-      try {
+    (imageId: string, source: OmeImageSource) =>
+      withImageLoading(async () => {
         const doc = useDocumentStore.getState();
         const im = doc.images.find((i) => i.id === imageId);
         if (!im?.source) return;
@@ -1475,11 +1303,6 @@ const Content = (props: Props) => {
           // Only this image's loader changes; the others stay open, unprompted.
           const result = await hydrateLoadersFromImages(
             setImageSource([im], imageId, source),
-            false,
-            {
-              channelGroups: doc.channelGroups,
-              documentUrl: window.location.href,
-            },
           );
           // A URL that does not open leaves the document as it was.
           if (result.omeLoaderEntries.length === 0) {
@@ -1502,11 +1325,8 @@ const Content = (props: Props) => {
             setMissingHandleKeys((prev) => prev.filter((k) => k !== oldKey));
             setDeniedHandleKeys((prev) => prev.filter((k) => k !== oldKey));
           }
-          syncRegistryFromDocument();
+          syncAppStoreChannelMirrorsFromDocument();
           setImportRevision((r) => r + 1);
-          const leaf = urlFileName(source.url);
-          if (leaf) setFileName(leaf);
-          setLastOmeTiffUrl(source.url);
           return;
         }
 
@@ -1525,129 +1345,40 @@ const Content = (props: Props) => {
           return;
         }
         // Reopen as a refresh does: the click also grants the other files.
-        const result = await hydrateLoadersFromImages(doc.images, true, {
-          channelGroups: doc.channelGroups,
-          documentUrl: window.location.href,
-        });
+        const result = await hydrateLoadersFromImages(doc.images, true);
         applyHydratedLoaders(result);
         if (result.omeLoaderEntries.some((e) => e.sourceImageId === imageId)) {
-          syncRegistryFromDocument();
+          syncAppStoreChannelMirrorsFromDocument();
           setImportRevision((r) => r + 1);
-          setFileName((await source.handle.getFile()).name);
         }
-      } catch (e) {
-        console.error("[minerva] locateImage failed", e);
-        window.alert(e instanceof Error ? e.message : "Couldn't load image.");
-      } finally {
-        endImageLoading(loadEpoch);
-        document.getElementById("global-loader")?.remove();
-      }
-    },
-    [
-      applyHydratedLoaders,
-      beginImageLoading,
-      endImageLoading,
-      syncRegistryFromDocument,
-    ],
+      }, "Couldn't load image."),
+    [applyHydratedLoaders, withImageLoading],
   );
 
-  /** Shared by FileHandler: auto-restore on mount, “Use recent”, and PWA launch — same rules. */
-  const onRestoredOmeHandles = React.useCallback(
-    async (restored: Handle.File[]) => {
-      if (restored.length === 0) {
-        document.getElementById("global-loader")?.remove();
-        return;
-      }
+  /** The story's saved image file, reopened on mount (see useImageFileHandle). */
+  const onRestoredOmeHandle = React.useCallback(
+    async (restored: Handle.File) => {
+      useAppStore.getState().clearOverlayLayers();
       const doc = useDocumentStore.getState();
       if (doc.images.some((im) => im.source)) {
-        useAppStore.getState().clearOverlayLayers();
-        const loadEpoch = beginImageLoading();
-        try {
-          // FileHandler already requested permission on the click path.
-          applyHydratedLoaders(
-            await hydrateLoadersFromImages(doc.images, false, {
-              channelGroups: doc.channelGroups,
-              documentUrl: window.location.href,
-            }),
-          );
-          syncRegistryFromDocument();
-        } finally {
-          endImageLoading(loadEpoch);
-        }
-        setImportRevision((r) => r + 1);
-        document.getElementById("global-loader")?.remove();
+        // Its permission was already granted.
+        await withImageLoading(async () => {
+          applyHydratedLoaders(await hydrateLoadersFromImages(doc.images));
+          syncAppStoreChannelMirrorsFromDocument();
+          setImportRevision((r) => r + 1);
+        });
         return;
       }
-      useAppStore.getState().clearOverlayLayers();
-      const file = await restored[0].getFile();
-      await onStartOmeTiffRef.current(file.name, restored);
+      const file = await restored.getFile();
+      await onStartOmeTiffRef.current(file.name, [restored]);
       setImportRevision((r) => r + 1);
-      document.getElementById("global-loader")?.remove();
     },
-    [
-      applyHydratedLoaders,
-      beginImageLoading,
-      endImageLoading,
-      syncRegistryFromDocument,
-    ],
+    [applyHydratedLoaders, withImageLoading],
   );
-
-  const onStart = async (
-    imagePropList: [string, string, string][],
-    handles: Handle.File[],
-  ) => {
-    if (imagePropList.length === 0) {
-      return;
-    }
-    // handle hard-coded channels for dicom-web demo
-    const dicomPropList = imagePropList
-      .filter(([_series, _modality, type]) => type === "DICOM-WEB")
-      .map(([series, modality]) => [series, modality]) as [string, string][];
-    // handle only one ome-tiff image ( TODO support more )
-    const omeTiffPropList = imagePropList
-      .filter(([_path, _modality, type]) => type === "OME-TIFF")
-      .map(([path]) => [path]);
-    // JPEG
-    const jpegUrlList = imagePropList
-      .filter(([_url, _modality, type]) => type === "JPEG-URL")
-      .map(([url]) => url);
-    // OME-TIFF loaded from a remote URL
-    const omeTiffUrlList = imagePropList
-      .filter(([_url, _modality, type]) => type === "OME-TIFF-URL")
-      .map(([url]) => url);
-    const willLoad =
-      dicomPropList.length > 0 ||
-      (omeTiffPropList.length > 0 && handles.length > 0) ||
-      omeTiffUrlList.length > 0 ||
-      jpegUrlList.length > 0;
-    if (!willLoad) return;
-
-    // Switch to waypoints tab and show loading immediately.
-    setImportRevision((r) => r + 1);
-    const loadEpoch = beginImageLoading();
-    try {
-      if (dicomPropList.length > 0) {
-        await onStartDicomWeb(dicomPropList);
-      }
-      if (omeTiffPropList.length > 0 && handles.length > 0) {
-        await onStartOmeTiff(omeTiffPropList[0][0], handles);
-      }
-      if (jpegUrlList.length > 0) {
-        await onStartJpegUrl(jpegUrlList[0]);
-      }
-      if (omeTiffUrlList.length > 0) {
-        await onStartOmeTiffUrl(omeTiffUrlList[0]);
-      }
-    } finally {
-      endImageLoading(loadEpoch);
-      document.getElementById("global-loader")?.remove();
-    }
-  };
 
   // Dicom Web derived state
   const onStartDicomWeb = async (imagePropList: [string, string][]) => {
     clearOmeDerivedCaches();
-    setLastOmeTiffUrl(null);
     const indexList = await Promise.all(
       imagePropList.map(async ([series, modalityFallback]) => {
         const {
@@ -1677,11 +1408,6 @@ const Content = (props: Props) => {
           sourceImageId: crypto.randomUUID(),
         };
       }),
-    );
-    setFileName(
-      indexList.length > 0
-        ? indexList.map((d) => d.displayName).join(", ")
-        : "",
     );
     let registry = { SourceChannels: [], ChannelGroups: [] as ChannelGroup[] };
     for (const { loader, modality, sourceImageId } of indexList) {
@@ -1817,46 +1543,17 @@ const Content = (props: Props) => {
     if (skipLoaderHydrateRef.current) return;
     const gen = ++loaderHydrationGenRef.current;
     let cancelled = false;
-    void (async () => {
-      const loadEpoch = beginImageLoading();
-      try {
-        const result = await hydrateLoadersFromImages(missingImages, true, {
-          channelGroups: useDocumentStore.getState().channelGroups,
-          documentUrl: window.location.href,
-        });
-        if (
-          cancelled ||
-          gen !== loaderHydrationGenRef.current ||
-          skipLoaderHydrateRef.current
-        ) {
-          return;
-        }
-        setJpegLoaderEntries((prev) =>
-          reconcileLoaderEntries(prev, expectedIds, result.jpegLoaderEntries),
-        );
-        setOmeLoaderEntries((prev) =>
-          reconcileLoaderEntries(prev, expectedIds, result.omeLoaderEntries),
-        );
-        setDicomIndexList((prev) =>
-          reconcileLoaderEntries(prev, expectedIds, result.dicomIndexList),
-        );
-        setDeniedHandleKeys(result.deniedHandleKeys);
-        setMissingHandleKeys(result.missingHandleKeys);
-        setMissingStoryRoot(result.missingStoryRoot);
-        if (result.loaderErrors.length > 0) {
-          window.alert(result.loaderErrors.join("\n"));
-        }
-        const urlIm = missingImages.find((i) => i.source?.kind === "url");
-        if (urlIm?.source?.kind === "url") {
-          setLastOmeTiffUrl(urlIm.source.url);
-          setFileName(urlIm.source.url.split("/").pop() ?? "remote.ome.tif");
-        }
-      } catch (e) {
-        console.error("[minerva] hydrate loaders failed", e);
-      } finally {
-        endImageLoading(loadEpoch);
+    void withImageLoading(async () => {
+      const result = await hydrateLoadersFromImages(missingImages, true);
+      if (
+        cancelled ||
+        gen !== loaderHydrationGenRef.current ||
+        skipLoaderHydrateRef.current
+      ) {
+        return;
       }
-    })();
+      applyHydratedLoaders(result, expectedIds);
+    });
     return () => {
       cancelled = true;
     };
@@ -1865,8 +1562,8 @@ const Content = (props: Props) => {
     jpegLoaderEntries,
     omeLoaderEntries,
     dicomIndexList,
-    beginImageLoading,
-    endImageLoading,
+    applyHydratedLoaders,
+    withImageLoading,
   ]);
 
   const noLoader =
@@ -1874,33 +1571,10 @@ const Content = (props: Props) => {
     omeLoaderEntries.length === 0 &&
     dicomIndexList.length === 0;
 
-  useSyncJpegChannelFolders(
-    jpegLoaderEntries,
-    images,
-    activeChannelGroupId,
-    channelGroups,
-    setJpegLoaderEntries,
-  );
-
-  const viewerImageKey = React.useMemo(() => {
-    if (jpegLoaderEntries.length > 0) {
-      return "jpeg"; // TODO
-    }
-    if (omeLoaderEntries.length > 0) {
-      return `${fileName || "ome-tiff"}\0${omeLoaderEntries.map((e) => e.sourceImageId).join("\0")}`;
-    }
-    if (dicomIndexList.length > 0) {
-      return dicomIndexList.map((d) => d.series).join("|");
-    }
-    return "";
-  }, [jpegLoaderEntries, omeLoaderEntries, fileName, dicomIndexList]);
-
   const onEnsureChannelHistograms = React.useCallback(
     async (channelIds: string[]) => {
       const loaderEntries = [...omeLoaderEntries, ...dicomIndexList];
       if (loaderEntries.length === 0 || channelIds.length === 0) return;
-      const imageKey = viewerImageKey;
-      if (!imageKey) return;
       const doc = useDocumentStore.getState();
       const prevCh = documentSourceChannels(doc);
       const loaderByImageId = new Map(
@@ -1941,7 +1615,6 @@ const Content = (props: Props) => {
         }
         const map = await ensureOmeHistogramDistributions(
           loader,
-          imageKey,
           imageId,
           uniqueIdx,
           ranges,
@@ -1962,7 +1635,7 @@ const Content = (props: Props) => {
       if (next === prevChNow) return;
       docNow.setImages(applySourceChannelsToImages(docNow.images, next));
     },
-    [omeLoaderEntries, dicomIndexList, viewerImageKey],
+    [omeLoaderEntries, dicomIndexList],
   );
 
   const storyImageSource = useDocumentStore((s) => s.metadata.imageSource);
@@ -1972,36 +1645,22 @@ const Content = (props: Props) => {
     (omeLoaderEntries.length > 0 ||
       dicomIndexList.length > 0 ||
       jpegTransferFromImageSource(storyImageSource) === "cube-root");
-  const channelProps = {
-    hiddenChannel: true,
-    contrastEditable,
-    ensureChannelHistograms: onEnsureChannelHistograms,
-  };
+  const channelEditing = useMemo(
+    () => ({
+      contrastEditable,
+      ensureChannelHistograms: onEnsureChannelHistograms,
+    }),
+    [contrastEditable, onEnsureChannelHistograms],
+  );
 
   const mainProps = {
-    ...channelProps,
     directory_handle,
     ioState,
     exportMode,
-    onDocumentOnlyUpdate: exportAllowDocumentOnly
-      ? async () => {
-          const handle = directory_handle;
-          if (!handle) {
-            throw new Error("No export folder selected.");
-          }
-          const written = await writeStoryBundleSidecars(
-            handle,
-            useDocumentStore.getState().toDocumentData(),
-            { mode: "jpeg-ome-tiff" },
-          );
-          stopExport();
-          if (written.skippedFeatureTables.length > 0) {
-            window.alert(
-              `Story updated. Some feature tables weren't loaded and were left out: ${written.skippedFeatureTables.join(", ")}.`,
-            );
-          }
-        }
-      : undefined,
+    // The images are already cube-root JPEG OME-TIFF; rewrite only the story files.
+    canUpdateStoryOnly:
+      exportMode === "jpeg-ome-tiff" &&
+      storyImageSource === JPEG_OME_TIFF_IMAGE_SOURCE,
     presenting,
     stopExport,
     exportFolderPrompt: exportFolderPrompt
@@ -2040,69 +1699,24 @@ const Content = (props: Props) => {
   };
 
   // Story preview shows export colors for ungrouped channels on the same Deck.
-  const [previewImages, setPreviewImages] = useState<Image[] | null>(null);
-  useEffect(() => {
-    if (!presenting) {
-      setPreviewImages(null);
-      return;
-    }
-    let cancelled = false;
-    void paintUngroupedExportColors(images, channelGroups).then((painted) => {
-      if (!cancelled) setPreviewImages(painted);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [presenting, images, channelGroups]);
-  const viewerImages = (presenting && previewImages) || images;
-  const viewerSourceChannels = useMemo(
-    () => flattenImageChannelsInDocumentOrder(viewerImages),
-    [viewerImages],
-  );
-
-  const { loaderList, mainSettingsList, imageLayers } = useViewerLayers({
-    dicomIndexList,
-    omeLoaderEntries,
-    jpegLoaderEntries,
-    sourceChannels: viewerSourceChannels,
-    channelGroups,
-    activeChannelGroupId,
-    channelVisibilities,
-    channelGroupRowVisibilities,
-    channelRendering,
+  const {
     images: viewerImages,
-    orientationPreview: imageOrientationPreview,
-    opacityPreview: imageOpacityPreview,
-    remountKey: viewerRemountKey,
-  });
-
-  const imageProps = React.useMemo(() => {
-    return {
-      loaderList,
-      mainSettingsList,
-      imageLayers,
-      omeLoaderEntries,
-      showSquareViewportOverlay,
-    };
-  }, [
-    showSquareViewportOverlay,
+    loaderList,
     mainSettingsList,
     imageLayers,
-    loaderList,
-    omeLoaderEntries,
-  ]);
+  } = useViewerLayers(
+    {
+      dicomIndexList,
+      omeLoaderEntries,
+      jpegLoaderEntries,
+      setJpegLoaderEntries,
+    },
+    { paintExportColors: presenting, remountKey: viewerRemountKey },
+  );
 
-  // Use Zustand store for overlay state management
-  const {
-    overlayLayers,
-    activeTool,
-    dragState,
-    hoverState,
-    handleOverlayInteraction,
-    activeStoryIndex,
-    setActiveStory,
-    setStories,
-  } = useAppStore();
+  const activeStoryIndex = useAppStore((s) => s.activeStoryIndex);
+  const setActiveStory = useAppStore((s) => s.setActiveStory);
+  const setStories = useAppStore((s) => s.setStories);
   const _waypoints = useDocumentStore((s) => s.waypoints);
 
   // Document waypoint lifecycle: the mirror seeds migration; documentStore
@@ -2180,280 +1794,225 @@ const Content = (props: Props) => {
     });
   }, []);
 
-  // Remove the global HTML loader once no async image load is pending (dev, demo, or restored doc).
-  useEffect(() => {
-    if (!isLoadingImage) {
-      document.getElementById("global-loader")?.remove();
+  const onAllow = useImageFileHandle(
+    activeStoryId ? `story:${activeStoryId}:img-1` : undefined,
+    onRestoredOmeHandle,
+  );
+
+  const importOme = async (req: OmeImportRequest): Promise<OmeImportResult> => {
+    try {
+      if (req.append) {
+        const doc = useDocumentStore.getState();
+        if (req.source.kind === "local") {
+          for (const handle of req.source.handles) {
+            const duplicate = await findDuplicateImportTarget(doc.images, {
+              kind: "local",
+              handle,
+            });
+            if (duplicate) {
+              return {
+                ok: false,
+                error: duplicateImportError(duplicate),
+              };
+            }
+          }
+        } else {
+          const duplicate = await findDuplicateImportTarget(doc.images, {
+            kind: "url",
+            url: req.source.url,
+            dicomWeb: false,
+          });
+          if (duplicate) {
+            return { ok: false, error: duplicateImportError(duplicate) };
+          }
+        }
+      }
+      if (req.source.kind === "local") {
+        if (req.append) {
+          const result = await onAppendLocalOmeTiff(
+            req.source.path,
+            req.source.handles,
+            req.role,
+            req.rgbDisplay,
+            req.channelNames,
+          );
+          if (!result.ok) return result;
+        } else {
+          await onStartOmeTiff(
+            req.source.path,
+            req.source.handles,
+            req.role,
+            req.rgbDisplay,
+            req.channelNames,
+          );
+        }
+      } else if (req.append) {
+        const result = await onAppendOmeTiffUrl(
+          req.source.url,
+          req.role,
+          req.rgbDisplay,
+          req.channelNames,
+        );
+        if (!result.ok) return result;
+      } else {
+        await onStartOmeTiffUrl(
+          req.source.url,
+          req.role,
+          req.rgbDisplay,
+          req.channelNames,
+        );
+      }
+      const storyId = useDocumentStore.getState().activeStoryId;
+      if (storyId) {
+        await saveStoryDocument(
+          storyId,
+          useDocumentStore.getState().toDocumentData(),
+        );
+      }
+      setImportRevision((r) => r + 1);
+      return { ok: true };
+    } catch (e) {
+      return {
+        ok: false,
+        error: e instanceof Error ? e.message : "Couldn't load the image file.",
+      };
     }
-  }, [isLoadingImage]);
+  };
+
+  const importDicomWeb = async (req: {
+    url: string;
+  }): Promise<OmeImportResult> => {
+    try {
+      const series = normalizeDicomWebSeriesUrl(req.url);
+      const duplicate = await findDuplicateImportTarget(
+        useDocumentStore.getState().images,
+        { kind: "url", url: series, dicomWeb: true },
+      );
+      if (duplicate) {
+        return { ok: false, error: duplicateImportError(duplicate) };
+      }
+      await onStartDicomWeb([[series, ""]]);
+      const storyId = useDocumentStore.getState().activeStoryId;
+      if (storyId) {
+        await saveStoryDocument(
+          storyId,
+          useDocumentStore.getState().toDocumentData(),
+        );
+      }
+      setImportRevision((r) => r + 1);
+      return { ok: true };
+    } catch (e) {
+      return {
+        ok: false,
+        error:
+          e instanceof Error ? e.message : "Couldn't load the DICOMweb series.",
+      };
+    }
+  };
+
+  const uploadProps = {
+    onAllow,
+    importRevision,
+    onImportOme: importOme,
+    onImportDicomWeb: importDicomWeb,
+    needsFileAccess: deniedHandleKeys.length > 0,
+    onRequestFileAccess: requestLoaderFileAccess,
+    missingHandleKeys,
+    loadedImageIds: new Set(
+      [...omeLoaderEntries, ...jpegLoaderEntries, ...dicomIndexList].map(
+        (entry) => entry.sourceImageId,
+      ),
+    ),
+    onLocateImage: locateImage,
+    needsStoryRootReconnect: missingStoryRoot,
+    onReconnectStoryRoot: reconnectStoryRoot,
+    onRemoveImage,
+    onReplaceImage,
+  };
+  const routerProps = {
+    ...mainProps,
+    noLoader,
+    dicomIndexList,
+    omeLoaderEntries,
+    exitPlaybackPreview,
+    viewerImages,
+  };
+  const imagesPanel = (
+    <ChannelEditingProvider value={channelEditing}>
+      <ImagesTab
+        renderUpload={(slots) => <Upload {...uploadProps} {...slots} />}
+      />
+    </ChannelEditingProvider>
+  );
+  const viewer = (
+    <div className={styles.viewerHost}>
+      {noLoader ? null : (
+        <ImageViewer
+          key={viewerRemountKey}
+          loaderList={loaderList}
+          mainSettingsList={mainSettingsList}
+          imageLayers={imageLayers}
+          omeLoaderEntries={omeLoaderEntries}
+          canArrange={!presenting}
+        />
+      )}
+      {isLoadingImage ? (
+        <output className={styles.importLoadingOverlay} aria-busy="true">
+          <div className={minervaTheme.spinner} />
+          <span>Loading…</span>
+        </output>
+      ) : null}
+    </div>
+  );
+  const imager = (
+    <div className={styles.full}>
+      <PlaybackModeView
+        {...routerProps}
+        viewer={viewer}
+        imagesPanel={imagesPanel}
+      />
+    </div>
+  );
 
   return (
-    <FileHandler
-      handleKeys={namespacedHandleKeys}
-      useLaunchQueue={useLaunchQueue}
-      onRestoredHandles={onRestoredOmeHandles}
-    >
-      {({ handles, onAllow }) => {
-        const imageLoaded = !noLoader;
-        const handleNamesLabel = handles
-          .map((h) => h.name)
-          .filter(Boolean)
-          .join(", ");
-        let loadedSource: LoadedSourceSummary | undefined;
-        if (imageLoaded) {
-          const img = useDocumentStore.getState().images[0];
-          const w = img?.sizeX ?? 0;
-          const h = img?.sizeY ?? 0;
-          const ch = img?.sizeC ?? 0;
-          let label: string;
-          if (dicomIndexList.length > 0) {
-            label =
-              fileName ||
-              dicomIndexList
-                .map((d) =>
-                  d.modality ? `${d.series} (${d.modality})` : `${d.series}`,
-                )
-                .join(", ") ||
-              "DICOMweb";
-          } else if (omeLoaderEntries.length > 0) {
-            const isUrlSource = handles.length === 0;
-            label = isUrlSource
-              ? lastOmeTiffUrl || fileName || "Remote OME-TIFF"
-              : fileName || handleNamesLabel || "OME-TIFF";
-          } else {
-            label =
-              lastOmeTiffUrl || fileName || handleNamesLabel || "Loading…";
-          }
-          loadedSource = { label, width: w, height: h, channelCount: ch };
-        }
-        const importOme = async (
-          req: OmeImportRequest,
-        ): Promise<OmeImportResult> => {
-          try {
-            if (req.append) {
-              const doc = useDocumentStore.getState();
-              if (req.source.kind === "local") {
-                for (const handle of req.source.handles) {
-                  const duplicate = await findDuplicateImportTarget(
-                    doc.images,
-                    { kind: "local", handle },
-                  );
-                  if (duplicate) {
-                    return {
-                      ok: false,
-                      error: duplicateImportError(duplicate),
-                    };
-                  }
-                }
-              } else {
-                const duplicate = await findDuplicateImportTarget(doc.images, {
-                  kind: "url",
-                  url: req.source.url,
-                  dicomWeb: false,
-                });
-                if (duplicate) {
-                  return { ok: false, error: duplicateImportError(duplicate) };
-                }
-              }
-            }
-            if (req.source.kind === "local") {
-              if (req.append) {
-                const result = await onAppendLocalOmeTiff(
-                  req.source.path,
-                  req.source.handles,
-                  req.role,
-                  req.rgbDisplay,
-                  req.channelNames,
-                );
-                if (!result.ok) return result;
-              } else {
-                await onStartOmeTiff(
-                  req.source.path,
-                  req.source.handles,
-                  req.role,
-                  req.rgbDisplay,
-                  req.channelNames,
-                );
-              }
-            } else if (req.append) {
-              const result = await onAppendOmeTiffUrl(
-                req.source.url,
-                req.role,
-                req.rgbDisplay,
-                req.channelNames,
-              );
-              if (!result.ok) return result;
+    <div className={styles.wrapper}>
+      <ConsumePendingLibraryImport
+        importOme={importOme}
+        importDicomWeb={importDicomWeb}
+        onSettled={clearImageLoading}
+      />
+      {!presenting ? (
+        <StoryTitleBar
+          onReturnToLibrary={returnToLibrary}
+          onExport={() => {
+            if (!canExportWithRemoteUrls(images)) {
+              void startExport("jpeg-ome-tiff");
+            } else if (
+              omeLoaderEntries.length > 0 ||
+              dicomIndexList.length > 0
+            ) {
+              setExportSourcePrompt(true);
             } else {
-              await onStartOmeTiffUrl(
-                req.source.url,
-                req.role,
-                req.rgbDisplay,
-                req.channelNames,
-              );
+              void startExport("remote-url");
             }
-            const storyId = useDocumentStore.getState().activeStoryId;
-            if (storyId) {
-              await saveStoryDocument(
-                storyId,
-                useDocumentStore.getState().toDocumentData(),
-              );
-            }
-            setImportRevision((r) => r + 1);
-            return { ok: true };
-          } catch (e) {
-            return {
-              ok: false,
-              error:
-                e instanceof Error
-                  ? e.message
-                  : "Couldn't load the image file.",
-            };
-          }
-        };
-
-        const importDicomWeb = async (req: {
-          url: string;
-        }): Promise<OmeImportResult> => {
-          try {
-            const series = normalizeDicomWebSeriesUrl(req.url);
-            const duplicate = await findDuplicateImportTarget(
-              useDocumentStore.getState().images,
-              { kind: "url", url: series, dicomWeb: true },
-            );
-            if (duplicate) {
-              return { ok: false, error: duplicateImportError(duplicate) };
-            }
-            await onStartDicomWeb([[series, ""]]);
-            const storyId = useDocumentStore.getState().activeStoryId;
-            if (storyId) {
-              await saveStoryDocument(
-                storyId,
-                useDocumentStore.getState().toDocumentData(),
-              );
-            }
-            setImportRevision((r) => r + 1);
-            return { ok: true };
-          } catch (e) {
-            return {
-              ok: false,
-              error:
-                e instanceof Error
-                  ? e.message
-                  : "Couldn't load the DICOMweb series.",
-            };
-          }
-        };
-
-        const uploadProps = {
-          onAllow,
-          importRevision,
-          imageLoaded,
-          loadedSource,
-          fileName,
-          lastOmeTiffUrl,
-          onImportOme: importOme,
-          onImportDicomWeb: importDicomWeb,
-          needsFileAccess: deniedHandleKeys.length > 0,
-          onRequestFileAccess: requestLoaderFileAccess,
-          missingHandleKeys,
-          loadedImageIds: new Set(
-            [...omeLoaderEntries, ...jpegLoaderEntries, ...dicomIndexList].map(
-              (entry) => entry.sourceImageId,
-            ),
-          ),
-          onLocateImage: locateImage,
-          needsStoryRootReconnect: missingStoryRoot,
-          onReconnectStoryRoot: reconnectStoryRoot,
-          onRemoveImage,
-          onReplaceImage,
-        };
-        const routerProps = {
-          ...mainProps,
-          noLoader,
-          dicomIndexList,
-          omeLoaderEntries,
-          exitPlaybackPreview,
-          viewerImages,
-        };
-        const imagesPanel = (
-          <ImagesTab
-            renderUpload={(slots) => <Upload {...uploadProps} {...slots} />}
-          />
-        );
-        const viewer = (
-          <div className={styles.viewerHost}>
-            {noLoader ? null : (
-              <ImageViewer
-                key={viewerRemountKey}
-                {...imageProps}
-                overlayLayers={overlayLayers}
-                activeTool={activeTool}
-                isDragging={dragState.isDragging}
-                hoveredShapeId={hoverState.hoveredShapeId}
-                onOverlayInteraction={handleOverlayInteraction}
-                canArrange={!presenting}
-              />
-            )}
-            {isLoadingImage ? (
-              <output className={styles.importLoadingOverlay} aria-busy="true">
-                <div className={minervaTheme.spinner} />
-                <span>Loading…</span>
-              </output>
-            ) : null}
-          </div>
-        );
-        const imager = (
-          <div className={styles.full}>
-            <PlaybackModeView
-              {...routerProps}
-              viewer={viewer}
-              imagesPanel={imagesPanel}
-            />
-          </div>
-        );
-
-        return (
-          <div className={styles.wrapper}>
-            <ConsumePendingLibraryImport
-              importOme={importOme}
-              importDicomWeb={importDicomWeb}
-              onSettled={clearImageLoading}
-            />
-            {!presenting ? (
-              <StoryTitleBar
-                onReturnToLibrary={returnToLibrary}
-                onExport={() => {
-                  if (!canExportWithRemoteUrls(images)) {
-                    void startExport("jpeg-ome-tiff");
-                  } else if (
-                    omeLoaderEntries.length > 0 ||
-                    dicomIndexList.length > 0
-                  ) {
-                    setExportSourcePrompt(true);
-                  } else {
-                    void startExport("remote-url");
-                  }
-                }}
-                onEnterPlaybackPreview={enterPlaybackPreview}
-              />
-            ) : null}
-            {imager}
-          </div>
-        );
-      }}
-    </FileHandler>
+          }}
+          onEnterPlaybackPreview={enterPlaybackPreview}
+        />
+      ) : null}
+      {imager}
+    </div>
   );
 };
 
-const LibraryOrAuthor = (props: Props) => {
+const LibraryOrAuthor = () => {
   const storyId = useUrlStoryId();
   if (!storyId) {
     return <MinervaLibraryPage />;
   }
-  return <Content {...props} />;
+  return <Content />;
 };
 
-const Main = (props: Props) => {
+const Main = () => {
   /** Remove HTML shell splash whenever Main mounts (library / author shell). */
   React.useEffect(() => {
     document.getElementById("global-loader")?.remove();
@@ -2471,7 +2030,7 @@ const Main = (props: Props) => {
   if (hasAuthorShellSupport()) {
     return (
       <StoryPersistenceRoot>
-        <LibraryOrAuthor {...props} />
+        <LibraryOrAuthor />
       </StoryPersistenceRoot>
     );
   }

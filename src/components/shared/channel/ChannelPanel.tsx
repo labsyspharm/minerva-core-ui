@@ -46,14 +46,15 @@ import styles from "./ChannelPanel.module.css";
 
 export type ChannelPanelProps = {
   children: ReactNode;
-  hiddenChannel: boolean;
+  /** The legend; false slides it out of view. */
+  shown: boolean;
   noLoader: boolean;
   /** Playback override so the legend matches export colors without writing the document. */
   images?: Image[];
 };
 
 export const ChannelPanel = (props: ChannelPanelProps) => {
-  const hide = props.hiddenChannel;
+  const hide = !props.shown;
   const hidden = props.noLoader;
   const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
   const setActiveChannelGroup = useAppStore((s) => s.setActiveChannelGroup);

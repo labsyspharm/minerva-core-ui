@@ -24,13 +24,12 @@ const inFlight = new Map<
 >();
 
 function cacheKey(
-  imageKey: string,
   sourceImageId: string,
   sourceIndex: number,
   range?: FloatRange | null,
 ): string {
   const span = range ? `\0${range.min}\0${range.max}` : "";
-  return `${imageKey}\u0000${sourceImageId}\u0000${sourceIndex}${span}`;
+  return `${sourceImageId}\u0000${sourceIndex}${span}`;
 }
 
 export function clearOmeHistogramCache(): void {
@@ -68,7 +67,6 @@ export function mergeHistogramsIntoSourceChannelsByChannelId(
  */
 export async function ensureOmeHistogramDistributions(
   loader: Loader,
-  imageKey: string,
   sourceImageId: string,
   sourceIndices: readonly number[],
   ranges?: ReadonlyMap<number, FloatRange>,
@@ -81,7 +79,7 @@ export async function ensureOmeHistogramDistributions(
 
   for (const c of unique) {
     const hit = omeHistogramCache.get(
-      cacheKey(imageKey, sourceImageId, c, ranges?.get(c)),
+      cacheKey(sourceImageId, c, ranges?.get(c)),
     );
     if (hit) {
       result.set(c, hit);
@@ -98,16 +96,14 @@ export async function ensureOmeHistogramDistributions(
   const waits: [number, Promise<ConfigSourceDistribution | undefined>][] = [];
   const start: number[] = [];
   for (const c of toCompute) {
-    const running = inFlight.get(
-      cacheKey(imageKey, sourceImageId, c, ranges?.get(c)),
-    );
+    const running = inFlight.get(cacheKey(sourceImageId, c, ranges?.get(c)));
     if (running) waits.push([c, running]);
     else start.push(c);
   }
   if (start.length > 0) {
     const batch = extractDistributionsForSourceIndices(loader, start, ranges);
     for (const c of start) {
-      const key = cacheKey(imageKey, sourceImageId, c, ranges?.get(c));
+      const key = cacheKey(sourceImageId, c, ranges?.get(c));
       const one = batch
         .then((fresh) => {
           const dist = fresh.get(c);

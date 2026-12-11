@@ -229,29 +229,12 @@
   right: 8px;
   bottom: 8px;
   z-index: var(--minerva-z-menu);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
 }
 
-.buildInfoStamp a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-.buildInfoStamp a:hover {
-  color: var(--minerva-ink);
-}
-
-.buildInfoStamp {
-  margin: 0;
-  padding: 4px 8px;
-  border: 1px solid var(--minerva-edge);
-  background: var(--minerva-paper);
-  color: var(--minerva-quiet);
-  font-size: 11px;
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+/* On minervaTheme.surface, padded like the viewer's info panel. */
+.buildInfoPanel {
+  position: fixed;
+  z-index: var(--minerva-z-menu);
+  padding: 6px 8px;
+  font-family: var(--minerva-font);
 }

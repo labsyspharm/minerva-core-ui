@@ -1,3 +1,4 @@
+/* On minervaTheme.surface. */
 .toolbar {
   position: absolute;
   top: 10px;
@@ -11,8 +12,6 @@
   width: max-content;
   max-width: calc(100% - 20px);
   padding: 4px 6px;
-  border: 1px solid var(--minerva-edge);
-  background: var(--minerva-paper);
   pointer-events: auto;
   transform: translateX(-50%);
 }

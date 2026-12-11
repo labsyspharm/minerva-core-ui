@@ -1,4 +1,4 @@
-import { useAuthorChannelNav } from "@/components/shared/channel/AuthorChannelNav";
+import { useChannelEditing } from "@/components/shared/channel/ChannelEditing";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { resetContrastToAuto } from "@/lib/imaging/channelColorTools";
 import { isGmmEligible } from "@/lib/imaging/channelKind";
@@ -14,7 +14,7 @@ export function ChannelMenu(props: {
   state: ChannelState;
 }) {
   const { chip, state } = props;
-  const editing = useAuthorChannelNav();
+  const editing = useChannelEditing();
   // Where the GMM fit applies: intensity, not 8-bit or H&E.
   const sc = findChannel(state, chip.sourceId);
   if (

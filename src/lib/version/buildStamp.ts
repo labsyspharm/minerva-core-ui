@@ -1,3 +1,5 @@
+const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
+
 function utcShort(iso: string): string | null {
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return null;
@@ -5,26 +7,25 @@ function utcShort(iso: string): string | null {
 }
 
 /**
- * Colophon from `__BUILD_TIME_ISO__` and `__BUILD_GIT_SHA__`: `text` is both
- * ("Updated … UTC · abc1234"), `updated` the time part and `sha` the full sha.
+ * Colophon from `__BUILD_TIME_ISO__` and `__BUILD_GIT_SHA__`: `updated` the
+ * time ("Updated … UTC"), `commit` the short sha and its GitHub URL, `title`
+ * the full time and sha. Null with neither.
  */
 export function buildStamp(): {
-  text: string;
   title: string;
   updated: string;
-  sha: string;
+  commit: { short: string; url: string } | null;
 } | null {
   const iso = typeof __BUILD_TIME_ISO__ === "string" ? __BUILD_TIME_ISO__ : "";
   const sha = typeof __BUILD_GIT_SHA__ === "string" ? __BUILD_GIT_SHA__ : "";
   const label = utcShort(iso);
-  const short = sha.slice(0, 7);
   const updated = label ? `Updated ${label} UTC` : "";
-  const text = [updated, short].filter(Boolean).join(" · ");
-  if (!text) return null;
+  if (!updated && !sha) return null;
   return {
-    text,
     title: [iso, sha].filter(Boolean).join("\n"),
     updated,
-    sha,
+    commit: sha
+      ? { short: sha.slice(0, 7), url: `${REPO_URL}/commit/${sha}` }
+      : null,
   };
 }

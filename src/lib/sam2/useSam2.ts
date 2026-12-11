@@ -135,7 +135,6 @@ export function useSam2() {
     resolve: () => void;
     reject: (e: Error) => void;
   } | null>(null);
-  const opChainRef = React.useRef<Promise<void>>(Promise.resolve());
   const resolveDecodeRef = React.useRef<
     | ((result: {
         masks: { dims: readonly number[]; cpuData: Float32Array };
@@ -313,21 +312,6 @@ export function useSam2() {
     }
   }, [ensureReady]);
 
-  const runExclusive = React.useCallback(async <T>(fn: () => Promise<T>) => {
-    const prev = opChainRef.current;
-    let release: () => void = () => {};
-    const gate = new Promise<void>((res) => {
-      release = res;
-    });
-    opChainRef.current = prev.then(() => gate);
-    await prev;
-    try {
-      return await fn();
-    } finally {
-      release();
-    }
-  }, []);
-
   // ------- Shared decode helper -------
 
   const waitForDecode = React.useCallback(() => {
@@ -397,8 +381,8 @@ export function useSam2() {
         return false;
       }
 
-      const { sam2ViewState, sam2ViewportSize } = useAppStore.getState();
-      if (!sam2ViewState || !sam2ViewportSize) {
+      const { viewerViewState, viewerViewportSize } = useAppStore.getState();
+      if (!viewerViewState || !viewerViewportSize) {
         setError("Couldn't read the current view.");
         return false;
       }
@@ -410,8 +394,8 @@ export function useSam2() {
       try {
         const imageShape = { x: frame.worldWidth, y: frame.worldHeight };
         const viewRect = computeImageViewRect(
-          sam2ViewState,
-          sam2ViewportSize,
+          viewerViewState,
+          viewerViewportSize,
           imageShape,
         );
         const samTransform = computeSamTransform(viewRect);

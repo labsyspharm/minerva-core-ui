@@ -1,5 +1,6 @@
 import "../../index.css";
 import { RouterProvider } from "@tanstack/react-router";
+import { StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Main } from "@/components/Main";
 import { getStoryRecord } from "@/lib/persistence/storyPersistence";
@@ -8,8 +9,16 @@ import { useDocumentStore } from "@/lib/stores/documentStore";
 import { importStoryFromUrl } from "@/lib/storyExport/importStoryFolder";
 import { createAppRouter, parseRootSearch } from "@/router/appRouter";
 
-// Stable array reference, as in index.tsx (FileHandler restore effect deps).
-const OME_TIFF_HANDLE_KEYS = ["img-1"];
+/** Render the author app in `host` (index.tsx's page, or `mountEditor`). */
+export function mountAuthorApp(host: HTMLElement): Root {
+  const root = createRoot(host);
+  root.render(
+    <StrictMode>
+      <RouterProvider router={createAppRouter(Main)} />
+    </StrictMode>,
+  );
+  return root;
+}
 
 /**
  * Copy the published story into this site's library and name the copy in
@@ -47,10 +56,5 @@ export function mountEditor(root: HTMLElement): Root {
   const host = document.createElement("div");
   host.id = "react-output";
   root.replaceChildren(host);
-  const reactRoot = createRoot(host);
-  const router = createAppRouter(Main, {
-    handleKeys: OME_TIFF_HANDLE_KEYS,
-  });
-  reactRoot.render(<RouterProvider router={router} />);
-  return reactRoot;
+  return mountAuthorApp(host);
 }
