@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-BdVOKxea-D9M4VcUA.js","./index-DQVAbWdW.js","./index-CzmuTyMo.css","./sharded-provider-OuvvuTSV-DDEdipug.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-BKiClAt9-mO6qK7gz.js","./index-7aWCNbLu.js","./index-BeVluTbs.css","./sharded-provider-dorCpamL-DsysrMxm.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -10,7 +10,7 @@ var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read fr
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-import { _ as __vitePreload, __tla as __tla_0 } from "./index-DQVAbWdW.js";
+import { _ as __vitePreload, __tla as __tla_0 } from "./index-7aWCNbLu.js";
 let BaseZarrProvider, NetworkTracker, RollingAvg, TolerantFetchStore, UnsupportedDatasetError, openMultiscales, detectCompression, firstChunk, kilnRender, open, root, uint16ToFloat16;
 let __tla = Promise.all([
   (() => {
@@ -57,42 +57,42 @@ let __tla = Promise.all([
   ];
   function normalizedToWorld(p, size) {
     return [
-      ((p[0] ?? 0.5) - 0.5) * (size[0] ?? 1),
-      ((p[1] ?? 0.5) - 0.5) * (size[1] ?? 1),
-      ((p[2] ?? 0.5) - 0.5) * (size[2] ?? 1)
+      (p[0] - 0.5) * size[0],
+      (p[1] - 0.5) * size[1],
+      (p[2] - 0.5) * size[2]
     ];
   }
   function panelPointToNormalized(plane, position, dx, dy, zoom, size) {
     const [h, v] = SLICE_PLANE_AXES[plane];
     const p = [
-      position[0] ?? 0.5,
-      position[1] ?? 0.5,
-      position[2] ?? 0.5
+      ...position
     ];
-    p[h] += dx / zoom / (size[h] ?? 1);
-    p[v] += dy / zoom / (size[v] ?? 1);
+    p[h] += dx / zoom / size[h];
+    p[v] += dy / zoom / size[v];
     return p;
   }
   function fitSliceZoom(plane, size, width, height, margin = 0.95) {
     const [h, v] = SLICE_PLANE_AXES[plane];
-    const zoom = Math.min(width / (size[h] ?? 1), height / (size[v] ?? 1));
-    return Math.max(1e-6, zoom * margin);
+    return Math.min(width / size[h], height / size[v]) * margin;
   }
   function stepVoxels(p, dim, steps) {
-    const i = Math.floor(p * dim) + Math.trunc(steps);
+    const i = Math.floor(p * dim) + steps;
     return (Math.min(dim - 1, Math.max(0, i)) + 0.5) / dim;
   }
   function wheelStepVoxels(axis, zoom, size, dimensions, px) {
-    const pxPerVoxel = zoom * (size[axis] ?? 1) / (dimensions[axis] ?? 1);
-    if (!(pxPerVoxel > 0)) return 1;
+    const pxPerVoxel = zoom * size[axis] / dimensions[axis];
     return Math.max(1, Math.round(px / pxPerVoxel));
   }
   function snapToVoxel(p, dim) {
     return stepVoxels(p, dim, 0);
   }
-  function sliceStreamView(plane, position, zoom, width, height, size) {
+  function sliceStreamView(plane, position, zoom, width, height, size, dimensions) {
     const [h, v, n] = SLICE_PLANE_AXES[plane];
-    const centre = normalizedToWorld(position, size);
+    const p = [
+      ...position
+    ];
+    p[n] = snapToVoxel(p[n], dimensions[n]);
+    const centre = normalizedToWorld(p, size);
     const min = [
       ...centre
     ];
@@ -112,71 +112,6 @@ let __tla = Promise.all([
       max,
       pixelsPerUnit: zoom
     };
-  }
-  UnsupportedDatasetError = class extends Error {
-    constructor(reasons) {
-      super(reasons.join("; "));
-      this.reasons = reasons;
-      this.name = "UnsupportedDatasetError";
-    }
-  };
-  const DB_NAME = "kiln-zarr-handles";
-  const STORE_NAME = "handles";
-  const KEY = "local-zarr-dir";
-  const IMS_KEY = "local-ims-file";
-  async function withStore(mode, run) {
-    const db = await new Promise((resolve2, reject) => {
-      const request = indexedDB.open(DB_NAME, 1);
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => resolve2(request.result);
-      request.onupgradeneeded = () => {
-        if (!request.result.objectStoreNames.contains(STORE_NAME)) {
-          request.result.createObjectStore(STORE_NAME);
-        }
-      };
-    });
-    try {
-      return await new Promise((resolve2, reject) => {
-        const tx = db.transaction(STORE_NAME, mode);
-        const request = run(tx.objectStore(STORE_NAME));
-        tx.oncomplete = () => resolve2(request.result);
-        tx.onerror = () => reject(tx.error ?? request.error);
-        tx.onabort = () => reject(tx.error ?? request.error);
-      });
-    } finally {
-      db.close();
-    }
-  }
-  async function put(key, other, handle) {
-    await withStore("readwrite", (store) => {
-      store.delete(other);
-      return store.put(handle, key);
-    });
-  }
-  async function get(key) {
-    try {
-      return await withStore("readonly", (store) => store.get(key)) ?? null;
-    } catch {
-      return null;
-    }
-  }
-  function storeHandle(handle) {
-    return put(KEY, IMS_KEY, handle);
-  }
-  function storeFileHandle(handle) {
-    return put(IMS_KEY, KEY, handle);
-  }
-  function getHandle() {
-    return get(KEY);
-  }
-  function getFileHandle() {
-    return get(IMS_KEY);
-  }
-  async function clearHandle() {
-    await withStore("readwrite", (store) => {
-      store.delete(KEY);
-      return store.delete(IMS_KEY);
-    });
   }
   const LOGICAL_BRICK_SIZE = 64;
   const PHYSICAL_BRICK_SIZE = 66;
@@ -280,6 +215,179 @@ let __tla = Promise.all([
         at(clipMax, 2, 1)
       ]
     };
+  }
+  class CombinedProvider {
+    constructor(providers) {
+      this.providers = providers;
+      this.slots = [];
+      this.metadata = null;
+      if (providers.length === 0) {
+        throw new Error("CombinedProvider needs at least one provider");
+      }
+    }
+    async initialize() {
+      if (this.metadata) return this.metadata;
+      const metas = await Promise.all(this.providers.map((p) => p.initialize()));
+      const first = metas[0];
+      for (const m of metas) {
+        if (m.bitDepth !== first.bitDepth || m.dimensions.some((d, a) => d !== first.dimensions[a])) {
+          throw new Error(`${m.name} (${m.dimensions.join("\xD7")}) can't be shown with ${first.name} (${first.dimensions.join("\xD7")}): combined volumes need the same size and bit depth`);
+        }
+      }
+      this.slots = metas.flatMap((m, i) => Array.from({
+        length: m.numChannels
+      }, (_, slot) => ({
+        provider: this.providers[i],
+        slot
+      })));
+      if (this.slots.length > MAX_CHANNELS) {
+        throw new Error(`${this.slots.length} channels: at most ${MAX_CHANNELS} show at once`);
+      }
+      const perSlot = (get2, or) => metas.flatMap((m) => Array.from({
+        length: m.numChannels
+      }, (_, i) => {
+        var _a2;
+        return ((_a2 = get2(m)) == null ? void 0 : _a2[i]) ?? or;
+      }));
+      this.metadata = {
+        ...first,
+        numChannels: this.slots.length,
+        channelWindows: perSlot((m) => m.channelWindows, void 0),
+        channelNames: perSlot((m) => m.channelNames, ""),
+        channelColors: perSlot((m) => m.channelColors, [
+          1,
+          1,
+          1
+        ])
+      };
+      return this.metadata;
+    }
+    getMetadata() {
+      if (!this.metadata) {
+        throw new Error("Metadata not loaded. Call initialize() first.");
+      }
+      return this.metadata;
+    }
+    getBrickGrid(lod) {
+      return this.providers[0].getBrickGrid(lod);
+    }
+    async setTargetFormat(format) {
+      await Promise.all(this.providers.map((p) => {
+        var _a2;
+        return (_a2 = p.setTargetFormat) == null ? void 0 : _a2.call(p, format);
+      }));
+    }
+    async loadBrick(lod, bx, by, bz, channelIndex = 0, signal, priority) {
+      const s = this.slots[channelIndex];
+      if (!s) return null;
+      return s.provider.loadBrick(lod, bx, by, bz, s.slot, signal, priority);
+    }
+    setBrickStaleListener(listener) {
+      var _a2;
+      for (const p of this.providers) {
+        (_a2 = p.setBrickStaleListener) == null ? void 0 : _a2.call(p, listener && ((lod, bx, by, bz, ch) => {
+          const slot = this.slots.findIndex((s) => s.provider === p && s.slot === ch);
+          if (slot >= 0) listener(lod, bx, by, bz, slot);
+        }));
+      }
+    }
+    async isBrickEmpty(lod, bx, by, bz, maxThreshold, channels) {
+      const wanted = channels ?? this.slots.map((_, i) => i);
+      if (wanted.length === 0) return false;
+      const empty = await Promise.all(this.providers.map((p) => {
+        const own = wanted.flatMap((i) => {
+          const s = this.slots[i];
+          return (s == null ? void 0 : s.provider) === p ? [
+            s.slot
+          ] : [];
+        });
+        return own.length === 0 ? true : p.isBrickEmpty(lod, bx, by, bz, maxThreshold, own);
+      }));
+      return empty.every(Boolean);
+    }
+    getNetworkStats() {
+      const total = {
+        totalBytesDownloaded: 0,
+        recentBytesPerSecond: 0,
+        requestCount: 0
+      };
+      for (const p of this.providers) {
+        const s = p.getNetworkStats();
+        total.totalBytesDownloaded += s.totalBytesDownloaded;
+        total.recentBytesPerSecond += s.recentBytesPerSecond;
+        total.requestCount += s.requestCount;
+      }
+      return total;
+    }
+    dispose() {
+      for (const p of this.providers) p.dispose();
+      this.metadata = null;
+    }
+  }
+  UnsupportedDatasetError = class extends Error {
+    constructor(reasons) {
+      super(reasons.join("; "));
+      this.reasons = reasons;
+      this.name = "UnsupportedDatasetError";
+    }
+  };
+  const DB_NAME = "kiln-zarr-handles";
+  const STORE_NAME = "handles";
+  const KEY = "local-zarr-dir";
+  const IMS_KEY = "local-ims-file";
+  async function withStore(mode, run) {
+    const db = await new Promise((resolve2, reject) => {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => resolve2(request.result);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains(STORE_NAME)) {
+          request.result.createObjectStore(STORE_NAME);
+        }
+      };
+    });
+    try {
+      return await new Promise((resolve2, reject) => {
+        const tx = db.transaction(STORE_NAME, mode);
+        const request = run(tx.objectStore(STORE_NAME));
+        tx.oncomplete = () => resolve2(request.result);
+        tx.onerror = () => reject(tx.error ?? request.error);
+        tx.onabort = () => reject(tx.error ?? request.error);
+      });
+    } finally {
+      db.close();
+    }
+  }
+  async function put(key, other, handle) {
+    await withStore("readwrite", (store) => {
+      store.delete(other);
+      return store.put(handle, key);
+    });
+  }
+  async function get(key) {
+    try {
+      return await withStore("readonly", (store) => store.get(key)) ?? null;
+    } catch {
+      return null;
+    }
+  }
+  function storeHandle(handle) {
+    return put(KEY, IMS_KEY, handle);
+  }
+  function storeFileHandle(handle) {
+    return put(IMS_KEY, KEY, handle);
+  }
+  function getHandle() {
+    return get(KEY);
+  }
+  function getFileHandle() {
+    return get(IMS_KEY);
+  }
+  async function clearHandle() {
+    await withStore("readwrite", (store) => {
+      store.delete(KEY);
+      return store.delete(IMS_KEY);
+    });
   }
   class ByteLru {
     constructor(budget, sizeOf) {
@@ -5862,837 +5970,10 @@ let __tla = Promise.all([
     }
     const [{ isRemoteZarr: isRemoteZarr2 }, { ZarrDataProvider }, { ShardedDataProvider }] = await Promise.all([
       Promise.resolve().then(() => zarrValidator),
-      __vitePreload(() => import("./zarr-provider-BdVOKxea-D9M4VcUA.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
-      __vitePreload(() => import("./sharded-provider-OuvvuTSV-DDEdipug.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
+      __vitePreload(() => import("./zarr-provider-BKiClAt9-mO6qK7gz.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
+      __vitePreload(() => import("./sharded-provider-dorCpamL-DsysrMxm.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
     ]);
     return await isRemoteZarr2(url) ? new ZarrDataProvider(url) : new ShardedDataProvider(url);
-  }
-  const accumulateWGSL = "// Temporal accumulation - progressive average of current frame with history\n\nstruct AccumUniforms {\n    screenSize: vec2f,\n    weight: f32,\n}\n\n@group(0) @binding(0) var<uniform> params: AccumUniforms;\n@group(0) @binding(1) var currentTexture: texture_2d<f32>;\n@group(0) @binding(2) var historyTexture: texture_2d<f32>;\n@group(0) @binding(3) var outputTexture: texture_storage_2d<rgba16float, write>;\n\n@compute @workgroup_size(8, 8, 1)\nfn main(@builtin(global_invocation_id) gid: vec3u) {\n    let coord = vec2i(gid.xy);\n    if (coord.x >= i32(params.screenSize.x) || coord.y >= i32(params.screenSize.y)) { return; }\n\n    let current = textureLoad(currentTexture, coord, 0);\n    let history = textureLoad(historyTexture, coord, 0);\n    let blended = mix(history, current, params.weight);\n    textureStore(outputTexture, coord, blended);\n}\n";
-  const axisWGSL = "// Axis helper rendering shader (RGB axes)\n\nstruct Uniforms {\n    vp: mat4x4f,\n}\n\n@group(0) @binding(0) var<uniform> uniforms: Uniforms;\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n    @location(0) color: vec3f,\n}\n\n@vertex\nfn vs(@location(0) pos: vec3f, @location(1) color: vec3f) -> VertexOut {\n    var out: VertexOut;\n    out.position = uniforms.vp * vec4f(pos, 1.0);\n    out.color = color;\n    return out;\n}\n\n@fragment\nfn fs(@location(0) color: vec3f) -> @location(0) vec4f {\n    return vec4f(color, 1.0);\n}\n";
-  const blitWGSL = "// Fullscreen blit shader for displaying compute output\n\n@group(0) @binding(0) var blitTexture: texture_2d<f32>;\n@group(0) @binding(1) var blitSampler: sampler;\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n    @location(0) uv: vec2f,\n}\n\n@vertex\nfn vs(@builtin(vertex_index) vertexIndex: u32) -> VertexOut {\n    var positions = array<vec2f, 3>(\n        vec2f(-1.0, -1.0),\n        vec2f(3.0, -1.0),\n        vec2f(-1.0, 3.0)\n    );\n    var uvs = array<vec2f, 3>(\n        vec2f(0.0, 1.0),\n        vec2f(2.0, 1.0),\n        vec2f(0.0, -1.0)\n    );\n\n    var out: VertexOut;\n    out.position = vec4f(positions[vertexIndex], 0.0, 1.0);\n    out.uv = uvs[vertexIndex];\n    return out;\n}\n\n@fragment\nfn fs(@location(0) uv: vec2f) -> @location(0) vec4f {\n    return textureSample(blitTexture, blitSampler, uv);\n}\n";
-  const commonWGSL = "// Common constants and shared functions for volume rendering\n\nconst LOGICAL_BRICK_SIZE: f32 = 64.0;\nconst PHYSICAL_BRICK_SIZE: f32 = 66.0;\nconst ATLAS_SIZE: f32 = 660.0;\nconst ATLAS_GRID: u32 = 10u; // atlas slots per axis\nconst BORDER: f32 = 1.0;\nconst STEPS_PER_BRICK: f32 = 64.0;\nconst MAX_BRICK_TRAVERSALS: u32 = 512u;\nconst LOG2E: f32 = 1.4426950408889634; // pre computed LOG2E\n\n// Lighting constants\nconst AMBIENT: f32 = 0.3;\nconst DIFFUSE: f32 = 0.9;\nconst SPECULAR: f32 = 0.3;\nconst SHININESS: f32 = 32.0;\n\n// Random number generation\nfn hash(n: u32) -> u32 {\n    var x = n;\n    x = ((x >> 16u) ^ x) * 0x45d9f3bu;\n    x = ((x >> 16u) ^ x) * 0x45d9f3bu;\n    x = (x >> 16u) ^ x;\n    return x;\n}\n\nfn rand(seed: u32) -> f32 {\n    return f32(hash(seed)) / f32(0xffffffffu);\n}\n\nfn rayToSeed(rayDir: vec3f) -> u32 {\n    let x = u32((rayDir.x + 1.0) * 32768.0);\n    let y = u32((rayDir.y + 1.0) * 32768.0);\n    let z = u32((rayDir.z + 1.0) * 32768.0);\n    return x + y * 65536u + z * 17u;\n}\n\n// Coordinate transformations\nfn normalizedToVoxel(normalizedPos: vec3f, normalizedSize: vec3f, datasetSize: vec3f) -> vec3f {\n    let unitPos = (normalizedPos / normalizedSize) + 0.5;\n    return unitPos * datasetSize;\n}\n\nfn voxelToNormalized(voxelPos: vec3f, normalizedSize: vec3f, datasetSize: vec3f) -> vec3f {\n    let unitPos = voxelPos / datasetSize;\n    return (unitPos - 0.5) * normalizedSize;\n}\n\n// Ray-box intersection (invDir = 1 / rayDir); returns (tNear, tFar).\nfn intersectBox(rayOrigin: vec3f, invDir: vec3f, boxMin: vec3f, boxMax: vec3f) -> vec2f {\n    let t0 = (boxMin - rayOrigin) * invDir;\n    let t1 = (boxMax - rayOrigin) * invDir;\n    let tmin = min(t0, t1);\n    let tmax = max(t0, t1);\n    let tNear = max(max(tmin.x, tmin.y), tmin.z);\n    let tFar = min(min(tmax.x, tmax.y), tmax.z);\n    return vec2f(tNear, tFar);\n}\n\n// Phong lighting \u2014 lightDir points away from the surface (headlight: pass -rayDir)\nfn phongLighting(normal: vec3f, lightDir: vec3f, baseColor: vec3f) -> vec3f {\n    let N = normalize(normal);\n    let L = normalize(lightDir);\n    let V = L;\n    let R = reflect(-L, N);\n    let ambient = AMBIENT * baseColor;\n    let diffuse = DIFFUSE * max(dot(N, L), 0.0) * baseColor;\n    let specular = SPECULAR * pow(max(dot(R, V), 0.0), SHININESS) * vec3f(1.0);\n    return ambient + diffuse + specular;\n}\n\n// Window/Level: remap a density sub-range to [0,1] for contrast adjustment.\nfn applyWindow(density: f32, windowCenter: f32, windowWidth: f32) -> f32 {\n    let minVal = windowCenter - windowWidth * 0.5;\n    return clamp((density - minVal) / max(windowWidth, 0.001), 0.0, 1.0);\n}\n";
-  const compositingWGSL = "// Volume compositing functions (front-to-back blending)\n\n// Compose a sample using transfer function lookup with windowing; `fade`\n// scales its emission (depth cue), not its opacity.\nfn composeSampleWindowed(density: f32, extinctionScale: f32, windowCenter: f32, windowWidth: f32, fade: f32, color: ptr<function, vec3f>, alpha: ptr<function, f32>) {\n    // Apply windowing to remap density to visible range\n    let windowedDensity = applyWindow(density, windowCenter, windowWidth);\n\n    if (windowedDensity > 0.01) {\n        // Sample 2D transfer function (256x1 texture) - use vec2f(coord, 0.5) for Safari compatibility\n        let tfColor = textureSampleLevel(tfTexture, tfSampler, vec2f(windowedDensity, 0.5), 0.0);\n        let sampleAlpha = 1.0 - exp2(-tfColor.a * extinctionScale);\n        *color += tfColor.rgb * fade * sampleAlpha * (1.0 - *alpha);\n        *alpha += sampleAlpha * (1.0 - *alpha);\n    }\n}\n\n// Compose a multi-channel additive sample (no TF \u2014 each channel has its own color/weight)\n// channelColor: pre-weighted sum of per-channel colors * densities\n// maxDensity: max across all channels (drives absorption)\nfn composeSampleAdditive(channelColor: vec3f, maxDensity: f32, extinctionScale: f32, color: ptr<function, vec3f>, alpha: ptr<function, f32>) {\n    if (maxDensity > 0.01) {\n        let sampleAlpha = 1.0 - exp2(-maxDensity * extinctionScale);\n        let normColor = channelColor / maxDensity; // normalise to avoid over-brightening\n        *color += normColor * sampleAlpha * (1.0 - *alpha);\n        *alpha += sampleAlpha * (1.0 - *alpha);\n    }\n}\n";
-  const dvrWGSL = "// Direct Volume Rendering (DVR) - Front-to-back compositing with windowing\n\nfn rayMarchDVR(\n    rayOrigin: vec3f, rayDir: vec3f, tStart: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f\n) -> vec4f {\n    let maxDim = max(datasetSize.x, max(datasetSize.y, datasetSize.z));\n    let invDir = 1.0 / rayDir;\n\n    let windowCenter = uniforms.windowCenter;\n    let windowWidth = uniforms.windowWidth;\n\n    // precompute per-channel windowing constants, colours and opacities\n    // (colour alpha), plus a bitmask of the visible channels (alpha > 0)\n    var chLower: array<f32, 6>;\n    var chInvWidth: array<f32, 6>;\n    var chColor: array<vec3f, 6>;\n    var chOpacity: array<f32, 6>;\n    var visible = 0u;\n    if (NUM_CHANNELS > 1u) {\n        for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n            let ww = max(chWindowWidth(ch), 0.0001);\n            chLower[ch] = chWindowCenter(ch) - ww * 0.5;\n            chInvWidth[ch] = 1.0 / ww;\n            let c = uniforms.channelColors[ch];\n            chColor[ch] = c.rgb;\n            chOpacity[ch] = c.a;\n            if (c.a > 0.0) { visible |= 1u << ch; }\n        }\n    }\n\n    // precompute float normalisation \u2014 shared by single- and multi-channel\n    // paths (identity for uint data where floatMin=0, floatMax=1)\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    let jitterFrac = rayJitter(rayDir);\n\n    var color = vec3f(0.0);\n    var alpha = 0.0;\n    var t = tStart;\n    var tSample = -1.0;  // sentinel: not yet initialized\n\n    for (var brickIter = 0u; brickIter < MAX_BRICK_TRAVERSALS; brickIter++) {\n        if (t >= tEnd) { break; }\n        if (alpha > uniforms.earlyExitAlpha) { break; }\n\n        let brick = setupBrick(rayOrigin, rayDir, invDir, t, tEnd, normalizedSize, datasetSize);\n\n        // Skip bricks (and, multi-channel, single channels of a brick) whose\n        // stored maximum can't clear the window: a channel below its window\n        // adds nothing, and samples at or below 0.01 composite nothing.\n        var mask = 0u;\n        var peak = 0.0;\n        if (brick.valid) {\n            if (NUM_CHANNELS > 1u) {\n                for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                    if ((visible & (1u << ch)) == 0u) { continue; }\n                    let d = clamp((brickMax(brick.slot, ch, floatInvRange) - chLower[ch]) * chInvWidth[ch], 0.0, 1.0);\n                    if (d > 0.0) {\n                        mask |= 1u << ch;\n                        peak = max(peak, d * chOpacity[ch]);\n                    }\n                }\n            } else {\n                peak = applyWindow(brickMax(brick.slot, 0u, floatInvRange), windowCenter, windowWidth);\n            }\n        }\n        if (peak <= 0.01) {\n            t = nextBrickT(brick);\n            continue;\n        }\n\n        let extinctionScale = brick.stepSize * uniforms.densityScale * maxDim * 0.5 * LOG2E;\n\n        if (tSample < 0.0) {\n            // First valid brick: start the sampling comb with jitter\n            tSample = t + jitterFrac * brick.stepSize;\n        } else if (tSample < t) {\n            // after skipping bricks, advance by whole steps\n            // to preserve the jitter phase instead of snapping to t\n            let steps = ceil((t - tSample) / brick.stepSize);\n            tSample += steps * brick.stepSize;\n        }\n\n        for (var i = 0u; i < brick.numSteps; i++) {\n            if (tSample > brick.tEnd) { break; }\n\n            let pos = rayOrigin + rayDir * tSample;\n            let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n            let fade = depthFade(tSample);\n\n            if (NUM_CHANNELS > 1u) {\n                // Multi-channel: per-channel windowing + additive composite.\n                // A channel's opacity scales its density: what it absorbs and\n                // its share of the emitted colour.\n                var weightedColor = vec3f(0.0);\n                var maxDensity = 0.0;\n                for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                    if ((mask & (1u << ch)) == 0u) { continue; }\n                    let raw = sampleAtlasChAffine(ch, voxel, brick.atlasOffset, brick.atlasScale);\n                    // Normalise raw float range to [0,1] BEFORE per-channel\n                    // windowing (identity for uint data).\n                    let norm = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                    let density = clamp((norm - chLower[ch]) * chInvWidth[ch], 0.0, 1.0) * chOpacity[ch];\n                    weightedColor += density * chColor[ch];\n                    maxDensity = max(maxDensity, density);\n                }\n                composeSampleAdditive(weightedColor * fade, maxDensity, extinctionScale, &color, &alpha);\n            } else {\n                // Single channel: TF-based DVR with windowing and float normalisation\n                let rawDensity = sampleAtlasAffine(voxel, brick.atlasOffset, brick.atlasScale);\n                let density = clamp((rawDensity - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                composeSampleWindowed(density, extinctionScale, windowCenter, windowWidth, fade, &color, &alpha);\n            }\n\n            if (alpha > uniforms.earlyExitAlpha) { break; }\n            tSample += brick.stepSize;\n        }\n\n        t = nextBrickT(brick);\n    }\n\n    return vec4f(color, alpha);\n}\n";
-  const isoWGSL = "// Isosurface rendering with Phong shading and windowing\n\nfn rayMarchISO(\n    rayOrigin: vec3f, rayDir: vec3f, tStart: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f, isoValue: f32\n) -> vec4f {\n    let invDir = 1.0 / rayDir;\n\n    // Get windowing parameters from uniforms\n    let windowCenter = uniforms.windowCenter;\n    let windowWidth = uniforms.windowWidth;\n\n    // precompute float normalisation\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    let jitterFrac = rayJitter(rayDir);\n\n    var prevDensity = 0.0;\n    var prevT = tStart;\n    var t = tStart;\n    var tSample = -1.0;  // sentinel: not yet initialized\n\n    for (var brickIter = 0u; brickIter < MAX_BRICK_TRAVERSALS; brickIter++) {\n        if (t >= tEnd) { break; }\n\n        let brick = setupBrick(rayOrigin, rayDir, invDir, t, tEnd, normalizedSize, datasetSize);\n\n        // Unloaded, empty, or entirely below the iso value: no crossing inside.\n        if (!brick.valid ||\n            applyWindow(brickMax(brick.slot, 0u, floatInvRange), windowCenter, windowWidth) < isoValue) {\n            t = nextBrickT(brick);\n            // Below the iso value up to here: restart the bracket at the exit\n            prevDensity = 0.0;\n            prevT = brick.tEnd;\n            continue;\n        }\n\n        if (tSample < 0.0) {\n            tSample = t + jitterFrac * brick.stepSize;\n        } else if (tSample < t) {\n            let steps = ceil((t - tSample) / brick.stepSize);\n            tSample += steps * brick.stepSize;\n        }\n\n        for (var i = 0u; i < brick.numSteps; i++) {\n            if (tSample > brick.tEnd) { break; }\n\n            let pos = rayOrigin + rayDir * tSample;\n            let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n            let rawDensity = sampleAtlasAffine(voxel, brick.atlasOffset, brick.atlasScale);\n            // Normalize from raw float range to [0, 1] (no-op for uint data where floatMin=0, floatMax=1)\n            let normalizedDensity = clamp((rawDensity - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n            // Apply windowing to density for isosurface comparison\n            let density = applyWindow(normalizedDensity, windowCenter, windowWidth);\n\n            // Check for isosurface crossing (isoValue is in windowed space)\n            if (prevDensity < isoValue && density >= isoValue) {\n                let tSurface = refineIsoSurfaceWindowed(\n                    rayOrigin, rayDir, prevT, tSample, isoValue,\n                    normalizedSize, datasetSize,\n                    windowCenter, windowWidth\n                );\n                let surfacePos = rayOrigin + rayDir * tSurface;\n                let surfaceVoxel = normalizedToVoxel(surfacePos, normalizedSize, datasetSize);\n                // Look up the indirection for the actual surface brick, which may differ\n                // from the current brick when the crossing straddles a brick boundary\n                let surfaceBrickIdx = floor(surfaceVoxel / LOGICAL_BRICK_SIZE);\n                let surfaceIndirection = lookupIndirection(surfaceBrickIdx);\n                let surfaceLodScale = getLodScale(surfaceIndirection);\n                let gradient = computeGradient(surfaceVoxel, surfaceIndirection, surfaceLodScale);\n\n                if (length(gradient) >= 0.001) {\n                    let normal = -normalize(gradient);\n                    let tfColor = textureSampleLevel(tfTexture, tfSampler, vec2f(isoValue, 0.5), 0.0);\n                    let shaded = phongLighting(normal, -rayDir, tfColor.rgb);\n                    return vec4f(shaded * depthFade(tSurface), 1.0);\n                }\n            }\n\n            prevDensity = density;\n            prevT = tSample;\n            tSample += brick.stepSize;\n        }\n\n        t = nextBrickT(brick);\n    }\n\n    // No isosurface found\n    return vec4f(0.0, 0.0, 0.0, 0.0);\n}\n";
-  const mipWGSL = "// Maximum Intensity Projection (MIP) rendering with windowing\n\nfn rayMarchMIP(\n    rayOrigin: vec3f, rayDir: vec3f, tStart: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f\n) -> vec4f {\n    let invDir = 1.0 / rayDir;\n\n    // Get windowing parameters from uniforms\n    let windowCenter = uniforms.windowCenter;\n    let windowWidth = uniforms.windowWidth;\n\n    // precompute per-channel windowing constants and premultiplied colours,\n    // plus a bitmask of the visible channels (alpha > 0)\n    var chLower: array<f32, 6>;\n    var chInvWidth: array<f32, 6>;\n    var chColor: array<vec3f, 6>;\n    var visible = 0u;\n    if (NUM_CHANNELS > 1u) {\n        for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n            let ww = max(chWindowWidth(ch), 0.0001);\n            chLower[ch] = chWindowCenter(ch) - ww * 0.5;\n            chInvWidth[ch] = 1.0 / ww;\n            let c = uniforms.channelColors[ch];\n            chColor[ch] = c.rgb * c.a;\n            if (c.a > 0.0) { visible |= 1u << ch; }\n        }\n    }\n\n    // precompute float normalisation\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    let jitterFrac = rayJitter(rayDir);\n\n    // Windowed, depth-faded maxima: single-channel scalar, multi per channel.\n    // Fading before the maximum (depth-weighted MIP) lets nearer structures\n    // win over brighter ones deep behind them.\n    var maxDensity = 0.0;\n    var chMax: array<f32, 6>;\n    var t = tStart;\n    var tSample = -1.0;\n\n    for (var brickIter = 0u; brickIter < MAX_BRICK_TRAVERSALS; brickIter++) {\n        if (t >= tEnd) { break; }\n\n        let brick = setupBrick(rayOrigin, rayDir, invDir, t, tEnd, normalizedSize, datasetSize);\n\n        // Channels whose stored maximum could still raise their running\n        // maximum; once none can (even at full intensity, faded to here) the\n        // ray is done. The fade only falls along the ray, so the brick's entry\n        // bounds it.\n        let fadeHere = depthFade(t);\n        var mask = 0u;\n        var open = false;\n        if (NUM_CHANNELS > 1u) {\n            for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                if ((visible & (1u << ch)) == 0u || chMax[ch] >= fadeHere) { continue; }\n                open = true;\n                if (brick.valid) {\n                    let d = clamp((brickMax(brick.slot, ch, floatInvRange) - chLower[ch]) * chInvWidth[ch], 0.0, 1.0);\n                    if (d * fadeHere > chMax[ch]) { mask |= 1u << ch; }\n                }\n            }\n        } else {\n            open = maxDensity < fadeHere;\n            if (brick.valid && applyWindow(brickMax(brick.slot, 0u, floatInvRange), windowCenter, windowWidth) * fadeHere > maxDensity) {\n                mask = 1u;\n            }\n        }\n        if (!open) { break; }\n        if (mask == 0u) {\n            t = nextBrickT(brick);\n            continue;\n        }\n\n        if (tSample < 0.0) {\n            tSample = t + jitterFrac * brick.stepSize;\n        } else if (tSample < t) {\n            let steps = ceil((t - tSample) / brick.stepSize);\n            tSample += steps * brick.stepSize;\n        }\n\n        for (var i = 0u; i < brick.numSteps; i++) {\n            if (tSample > brick.tEnd) { break; }\n\n            let pos = rayOrigin + rayDir * tSample;\n            let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n            let fade = depthFade(tSample);\n\n            if (NUM_CHANNELS > 1u) {\n                for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                    if ((mask & (1u << ch)) == 0u) { continue; }\n                    let raw = sampleAtlasChAffine(ch, voxel, brick.atlasOffset, brick.atlasScale);\n                    let norm = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                    let density = clamp((norm - chLower[ch]) * chInvWidth[ch], 0.0, 1.0);\n                    chMax[ch] = max(chMax[ch], density * fade);\n                }\n            } else {\n                let rawDensity = sampleAtlasAffine(voxel, brick.atlasOffset, brick.atlasScale);\n                let density = clamp((rawDensity - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                maxDensity = max(maxDensity, applyWindow(density, windowCenter, windowWidth) * fade);\n            }\n\n            tSample += brick.stepSize;\n        }\n\n        t = nextBrickT(brick);\n    }\n\n    if (NUM_CHANNELS > 1u) {\n        // Composite per-channel max densities with channel colors\n        var rgb = vec3f(0.0);\n        var peak = 0.0;\n        for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n            if ((visible & (1u << ch)) == 0u) { continue; }\n            rgb += chMax[ch] * chColor[ch];\n            peak = max(peak, chMax[ch]);\n        }\n        return vec4f(rgb, peak);\n    }\n\n    // Single-channel: TF lookup at the (already windowed) maximum\n    let windowedDensity = maxDensity;\n    let tfColor = textureSampleLevel(tfTexture, tfSampler, vec2f(windowedDensity, 0.5), 0.0);\n    // Premultiplied output: alpha = windowed max density so the compute\n    // entry point composites the background correctly.\n    return vec4f(tfColor.rgb * windowedDensity, windowedDensity);\n}\n";
-  const raymarchingWGSL = "// Ray marching core - brick traversal and integration\n\n// Brick setup information\nstruct BrickInfo {\n    indirection: vec4u,\n    lodScale: f32,\n    tEnd: f32,\n    numSteps: u32,\n    stepSize: f32,\n    valid: bool,\n    // Linear atlas slot index (for slotMax)\n    slot: u32,\n    // affine atlas transform: atlasPos = atlasOffset + voxelPos * atlasScale\n    // precomputed per brick to replace fmod + divides in the hot loop\n    atlasOffset: vec3f,\n    atlasScale: f32,\n}\n\n// Set up brick traversal parameters\nfn setupBrick(\n    rayOrigin: vec3f, rayDir: vec3f, invDir: vec3f, t: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f\n) -> BrickInfo {\n    var info: BrickInfo;\n\n    let samplePos = rayOrigin + rayDir * t;\n    let voxelPos = clamp(\n        normalizedToVoxel(samplePos, normalizedSize, datasetSize),\n        vec3f(0.0),\n        datasetSize - vec3f(0.001)\n    );\n    let brickIndex = floor(voxelPos / LOGICAL_BRICK_SIZE);\n\n    let brickMinVoxel = brickIndex * LOGICAL_BRICK_SIZE;\n    let brickMaxVoxel = brickMinVoxel + LOGICAL_BRICK_SIZE;\n    let brickMinWorld = voxelToNormalized(brickMinVoxel, normalizedSize, datasetSize);\n    let brickMaxWorld = voxelToNormalized(brickMaxVoxel, normalizedSize, datasetSize);\n\n    let tBrick = intersectBox(rayOrigin, invDir, brickMinWorld, brickMaxWorld);\n    info.tEnd = min(tBrick.y, tEnd);\n\n    info.indirection = lookupIndirection(brickIndex);\n    // w=0 means not loaded, w=255 means known empty - both are invalid\n    info.valid = info.indirection.w > 0u && info.indirection.w < 255u;\n\n    if (info.valid) {\n        info.lodScale = getLodScale(info.indirection);\n        info.slot = (info.indirection.z * ATLAS_GRID + info.indirection.y) * ATLAS_GRID + info.indirection.x;\n\n        // LOD-adaptive step size \u2014 coarse bricks use larger steps\n        // compositing uses exact Beer-Lambert (1 - exp2)\n        let brickWorldSize = length(brickMaxWorld - brickMinWorld);\n        let brickLength = info.tEnd - t;\n        let lodStepMul = min(info.lodScale, 4.0);\n        info.stepSize = (brickWorldSize / STEPS_PER_BRICK) * lodStepMul * uniforms.stepScale;\n        info.numSteps = max(1u, u32(ceil(brickLength / info.stepSize)) + 1u);\n\n        // precompute affine atlas transform for the hot loop\n        let coarseBrickOrigin = floor(brickIndex / info.lodScale) * info.lodScale * LOGICAL_BRICK_SIZE;\n        info.atlasScale = 1.0 / (info.lodScale * ATLAS_SIZE);\n        // BORDER only \u2014 must match the corrected sampleAtlas / sampleAtlasCh\n        // (no extra half-texel; see sampling.wgsl for the derivation).\n        info.atlasOffset = vec3f(info.indirection.xyz) * PHYSICAL_BRICK_SIZE / ATLAS_SIZE\n                         + BORDER / ATLAS_SIZE\n                         - coarseBrickOrigin * info.atlasScale;\n    }\n\n    return info;\n}\n\n// Sample-comb offset in [0, 1) for this ray: a per-pixel random start\n// advanced by the golden ratio each frame, so the accumulated TAA frames\n// cover the step evenly rather than at random.\nfn rayJitter(rayDir: vec3f) -> f32 {\n    if (uniforms.jitter == 0u) { return 0.0; }\n    return fract(rand(rayToSeed(rayDir)) + f32(uniforms.frameIndex % 4096u) * 0.618034);\n}\n\n// Depth cue (core/depth-cue.ts): emission fades with distance `t` from the\n// camera; 1 = no fade.\nfn depthFade(t: f32) -> f32 {\n    return exp(-uniforms.depthCueScale * max(0.0, t - uniforms.depthCueNear));\n}\n\n// Ray parameter just past a brick's exit (scale-sensitive epsilon)\nfn nextBrickT(brick: BrickInfo) -> f32 {\n    return brick.tEnd + max(0.0001, brick.tEnd * 1e-6);\n}\n\n// Largest normalised value channel `ch` holds in an atlas slot, from the\n// per-slot maxima (slot-max.wgsl). Every sample in the brick is at most this.\nfn brickMax(slot: u32, ch: u32, floatInvRange: f32) -> f32 {\n    let raw = slotMax[slot * 2u + ch / 4u][ch % 4u];\n    return clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n}\n\n// Refine isosurface position using bisection with windowing.\n// Uses sampleWithIndirection so bisection across brick boundaries is correct.\nfn refineIsoSurfaceWindowed(\n    rayOrigin: vec3f, rayDir: vec3f, tLow: f32, tHigh: f32, isoValue: f32,\n    normalizedSize: vec3f, datasetSize: vec3f,\n    windowCenter: f32, windowWidth: f32\n) -> f32 {\n    var lo = tLow;\n    var hi = tHigh;\n    for (var i = 0u; i < 4u; i++) {\n        let mid = (lo + hi) * 0.5;\n        let pos = rayOrigin + rayDir * mid;\n        let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n        let rawDensity = sampleWithIndirection(voxel);\n        let normalizedDensity = clamp((rawDensity - uniforms.floatMin) / max(uniforms.floatMax - uniforms.floatMin, 0.0001), 0.0, 1.0);\n        let density = applyWindow(normalizedDensity, windowCenter, windowWidth);\n        if (density >= isoValue) { hi = mid; } else { lo = mid; }\n    }\n    return (lo + hi) * 0.5;\n}\n";
-  const samplingWGSL = "// Volume sampling functions with indirection table support\n\n// Indirection table lookup (exact integer lookup, no interpolation)\nfn lookupIndirection(brickIndex: vec3f) -> vec4u {\n    return textureLoad(indirectionTexture, vec3i(brickIndex), 0);\n}\n\n// Get the scale factor for a LOD level\nfn getLodScale(indirection: vec4u) -> f32 {\n    // w channel stores lod+1 (0 = not loaded, 1+ = lod level, 255 = empty)\n    let lodLevel = f32(indirection.w) - 1.0;\n    return exp2(lodLevel);\n}\n\n// Sample from the atlas texture using indirection mapping\nfn sampleAtlas(voxelPos: vec3f, indirection: vec4u, lodScale: f32) -> f32 {\n    // Position within the logical brick [0, LOGICAL_BRICK_SIZE)\n    let posInBrick = (voxelPos % (LOGICAL_BRICK_SIZE * lodScale)) / lodScale;\n    // Compute atlas base from integer slot indices (exact, no precision loss)\n    let atlasBase = vec3f(indirection.xyz) * PHYSICAL_BRICK_SIZE / ATLAS_SIZE;\n    // Offset by BORDER to skip the border voxel. posInBrick already carries\n    // the voxel-centre +0.5 (voxel i's centre lies at continuous coord i+0.5),\n    // so an extra +0.5 here shifted every sample by half a texel \u2014 half a\n    // *coarse* voxel at LOD>0 \u2014 misaligning adjacent LODs at transitions.\n    let atlasPos = atlasBase + ((posInBrick + BORDER) / ATLAS_SIZE);\n    return textureSampleLevel(volumeTexture, volumeSampler, atlasPos, 0.0).r;\n}\n\n// Per-channel window uniforms are packed as array<vec4f, 2> (ch0\u20133 in [0],\n// ch4\u20135 in [1].xy). Index with ch/4, ch%4.\nfn chWindowCenter(ch: u32) -> f32 {\n    return uniforms.channelWindowCenter[ch / 4u][ch % 4u];\n}\nfn chWindowWidth(ch: u32) -> f32 {\n    return uniforms.channelWindowWidth[ch / 4u][ch % 4u];\n}\n\nfn sampleAtlasChTexture(ch: u32, atlasPos: vec3f) -> f32 {\n    switch (ch) {\n        case 0u: { return textureSampleLevel(volumeTexture,  volumeSampler, atlasPos, 0.0).r; }\n        case 1u: { return textureSampleLevel(volumeTexture1, volumeSampler, atlasPos, 0.0).r; }\n        case 2u: { return textureSampleLevel(volumeTexture2, volumeSampler, atlasPos, 0.0).r; }\n        case 3u: { return textureSampleLevel(volumeTexture3, volumeSampler, atlasPos, 0.0).r; }\n        case 4u: { return textureSampleLevel(volumeTexture4, volumeSampler, atlasPos, 0.0).r; }\n        default: { return textureSampleLevel(volumeTexture5, volumeSampler, atlasPos, 0.0).r; }\n    }\n}\n\n// Sample from a specific channel atlas using the shared indirection mapping\nfn sampleAtlasCh(ch: u32, voxelPos: vec3f, indirection: vec4u, lodScale: f32) -> f32 {\n    let posInBrick = (voxelPos % (LOGICAL_BRICK_SIZE * lodScale)) / lodScale;\n    let atlasBase = vec3f(indirection.xyz) * PHYSICAL_BRICK_SIZE / ATLAS_SIZE;\n    let atlasPos = atlasBase + ((posInBrick + BORDER) / ATLAS_SIZE);\n    return sampleAtlasChTexture(ch, atlasPos);\n}\n\n// hot-path atlas sampling using precomputed affine transform\n// atlasOffset and atlasScale are computed once per brick in setupBrick\nfn sampleAtlasAffine(voxelPos: vec3f, atlasOffset: vec3f, atlasScale: f32) -> f32 {\n    let atlasPos = atlasOffset + voxelPos * atlasScale;\n    return textureSampleLevel(volumeTexture, volumeSampler, atlasPos, 0.0).r;\n}\n\n// multi-channel variant of the affine hot-path sampler.\nfn sampleAtlasChAffine(ch: u32, voxelPos: vec3f, atlasOffset: vec3f, atlasScale: f32) -> f32 {\n    let atlasPos = atlasOffset + voxelPos * atlasScale;\n    return sampleAtlasChTexture(ch, atlasPos);\n}\n\n// Sample with full indirection lookup\nfn sampleWithIndirection(voxelPos: vec3f) -> f32 {\n    let brickIndex = floor(voxelPos / LOGICAL_BRICK_SIZE);\n    let indirection = lookupIndirection(brickIndex);\n    // w=0: not loaded, w=255: known empty brick - both return 0\n    if (indirection.w == 0u || indirection.w == 255u) { return 0.0; }\n    let lodScale = getLodScale(indirection);\n    return sampleAtlas(voxelPos, indirection, lodScale);\n}\n\n// Sample at an offset, reusing the center brick's indirection when the offset\n// stays in the same brick. Falls back to full lookup at brick boundaries.\nfn sampleGradientOffset(\n    offsetPos: vec3f,\n    centerBrickIndex: vec3f,\n    indirection: vec4u,\n    lodScale: f32,\n) -> f32 {\n    let offsetBrickIndex = floor(offsetPos / LOGICAL_BRICK_SIZE);\n    if (all(offsetBrickIndex == centerBrickIndex)) {\n        return sampleAtlas(offsetPos, indirection, lodScale);\n    }\n    return sampleWithIndirection(offsetPos);\n}\n\n// Compute gradient at a position (for isosurface normals)\nfn computeGradient(voxelPos: vec3f, indirection: vec4u, lodScale: f32) -> vec3f {\n    let h = lodScale;\n    let centerBrickIndex = floor(voxelPos / LOGICAL_BRICK_SIZE);\n    let dx = sampleGradientOffset(voxelPos + vec3f(h, 0.0, 0.0), centerBrickIndex, indirection, lodScale) -\n             sampleGradientOffset(voxelPos - vec3f(h, 0.0, 0.0), centerBrickIndex, indirection, lodScale);\n    let dy = sampleGradientOffset(voxelPos + vec3f(0.0, h, 0.0), centerBrickIndex, indirection, lodScale) -\n             sampleGradientOffset(voxelPos - vec3f(0.0, h, 0.0), centerBrickIndex, indirection, lodScale);\n    let dz = sampleGradientOffset(voxelPos + vec3f(0.0, 0.0, h), centerBrickIndex, indirection, lodScale) -\n             sampleGradientOffset(voxelPos - vec3f(0.0, 0.0, h), centerBrickIndex, indirection, lodScale);\n    return vec3f(dx, dy, dz);\n}\n";
-  const slicePlanesWGSL = "// Axis-aligned slice planes: three instanced quads (X, Y, Z) sampled from the atlas.\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n    @location(0)       voxelPos: vec3f,\n}\n\n@vertex\nfn vs(\n    @builtin(vertex_index)   vi: u32,\n    @builtin(instance_index) ii: u32,\n) -> VertexOut {\n    var out: VertexOut;\n    out.voxelPos = vec3f(0.0);\n\n    // Per-instance enable check \u2014 clip away disabled planes\n    var enabled = false;\n    if      (ii == 0u) { enabled = uniforms.sliceXEnabled != 0u; }\n    else if (ii == 1u) { enabled = uniforms.sliceYEnabled != 0u; }\n    else               { enabled = uniforms.sliceZEnabled != 0u; }\n\n    if (!enabled) {\n        out.position = vec4f(2.0, 2.0, 2.0, 1.0); // outside NDC, triangle discarded\n        return out;\n    }\n\n    // Two-triangle quad (CCW): UV at each corner\n    let quad_uv = array<vec2f, 6>(\n        vec2f(0.0, 0.0), vec2f(1.0, 0.0), vec2f(0.0, 1.0),\n        vec2f(1.0, 0.0), vec2f(1.0, 1.0), vec2f(0.0, 1.0),\n    );\n    let uv = quad_uv[vi];\n    let ns = uniforms.normalizedSize;\n    var pos = vec3f(0.0);\n\n    if (ii == 0u) {\n        // X-slice: YZ quad, X locked\n        pos = vec3f(\n            (uniforms.slicePositions.x - 0.5) * ns.x,\n            (uv.x - 0.5) * ns.y,\n            (uv.y - 0.5) * ns.z,\n        );\n    } else if (ii == 1u) {\n        // Y-slice: XZ quad, Y locked\n        pos = vec3f(\n            (uv.x - 0.5) * ns.x,\n            (uniforms.slicePositions.y - 0.5) * ns.y,\n            (uv.y - 0.5) * ns.z,\n        );\n    } else {\n        // Z-slice: XY quad, Z locked\n        pos = vec3f(\n            (uv.x - 0.5) * ns.x,\n            (uv.y - 0.5) * ns.y,\n            (uniforms.slicePositions.z - 0.5) * ns.z,\n        );\n    }\n\n    out.position = uniforms.mvp * vec4f(pos, 1.0);\n    out.voxelPos = normalizedToVoxel(pos, ns, uniforms.datasetSize);\n    return out;\n}\n\n@fragment\nfn fs(@location(0) voxelPos: vec3f) -> @location(0) vec4f {\n    // The same image as the 2D slice panels, opaque over the background.\n    return vec4f(sliceOverBackground(sampleSliceColor(voxelPos), uniforms.background), 1.0);\n}\n";
-  const sliceSampleWGSL = "// Cross-section colour at one point: shared by the 3D slice planes and the 2D\n// slice panels, so both show the same image. Needs a `uniforms` with\n// datasetSize, numChannels, floatMin/floatMax, windowCenter/windowWidth and\n// the per-channel colours and windows.\n\n// Premultiplied (rgb, alpha) at `voxelPos` (finest-level voxel units).\n// Multichannel adds the windowed channels in their colours, as MIP composites\n// its maxima; one channel is windowed through the transfer function. Bricks\n// not loaded yet, and known-empty ones, are transparent.\nfn sampleSliceColor(voxelPos: vec3f) -> vec4f {\n    let p = clamp(voxelPos, vec3f(0.0), uniforms.datasetSize - vec3f(0.001));\n    let indirection = lookupIndirection(floor(p / LOGICAL_BRICK_SIZE));\n    if (indirection.w == 0u || indirection.w == 255u) { return vec4f(0.0); }\n    let lodScale = getLodScale(indirection);\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    if (uniforms.numChannels > 1u) {\n        var rgb = vec3f(0.0);\n        var peak = 0.0;\n        for (var ch = 0u; ch < uniforms.numChannels; ch++) {\n            let c = uniforms.channelColors[ch];\n            if (c.a <= 0.0) { continue; }\n            let raw = sampleAtlasCh(ch, p, indirection, lodScale);\n            let norm = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n            let ww = max(chWindowWidth(ch), 0.0001);\n            let d = clamp((norm - (chWindowCenter(ch) - ww * 0.5)) / ww, 0.0, 1.0);\n            rgb += d * c.rgb * c.a;\n            peak = max(peak, d);\n        }\n        return vec4f(rgb, peak);\n    }\n\n    let raw = sampleAtlas(p, indirection, lodScale);\n    let density = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n    let w = applyWindow(density, uniforms.windowCenter, uniforms.windowWidth);\n    let tf = textureSampleLevel(tfTexture, tfSampler, vec2f(w, 0.5), 0.0);\n    return vec4f(tf.rgb * w, w);\n}\n\n// Opaque colour of a cross-section point over the background.\nfn sliceOverBackground(c: vec4f, background: vec4f) -> vec3f {\n    return min(c.rgb + background.rgb * (1.0 - c.a), vec3f(1.0));\n}\n";
-  const sliceViewWGSL = "// 2D slice panel: one axis-aligned cross-section, looked at straight on, with\n// crosshair lines through the cursor (the panel's centre) marking the other\n// two planes.\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n}\n\n@vertex\nfn vs(@builtin(vertex_index) vi: u32) -> VertexOut {\n    let corners = array<vec2f, 3>(vec2f(-1.0, -1.0), vec2f(3.0, -1.0), vec2f(-1.0, 3.0));\n    var out: VertexOut;\n    out.position = vec4f(corners[vi], 0.0, 1.0);\n    return out;\n}\n\n@fragment\nfn fs(@builtin(position) frag: vec4f) -> @location(0) vec4f {\n    // Device pixels from the panel centre (y down).\n    let px = frag.xy - uniforms.screenSize * 0.5;\n    let world = uniforms.center\n        + uniforms.axisRight * (px.x * uniforms.worldPerPixel)\n        + uniforms.axisDown * (px.y * uniforms.worldPerPixel);\n    let unit = world / uniforms.normalizedSize + 0.5;\n\n    var color = uniforms.outside.rgb;\n    if (all(unit >= vec3f(0.0)) && all(unit <= vec3f(1.0))) {\n        color = sliceOverBackground(sampleSliceColor(unit * uniforms.datasetSize), uniforms.background);\n    }\n\n    let hw = uniforms.crosshairWidth * 0.5;\n    if (hw > 0.0) {\n        let right = uniforms.crosshairRight;\n        let down = uniforms.crosshairDown;\n        if (px.x >= -hw && px.x < hw) {\n            color = mix(color, right.rgb, right.a);\n        } else if (px.y >= -hw && px.y < hw) {\n            color = mix(color, down.rgb, down.a);\n        }\n    }\n    return vec4f(color, 1.0);\n}\n";
-  const slotMaxWGSL = "// Per-slot channel maxima for empty-space skipping. One workgroup reduces one\n// job (slot * SLOT_STRIDE + channel) over the whole physical brick \u2014 border\n// included, since trilinear samples near a brick face blend in border voxels.\n\nconst PHYSICAL_BRICK_SIZE: u32 = 66u;\nconst ATLAS_GRID: u32 = 10u;\nconst SLOT_STRIDE: u32 = 8u;\nconst THREADS: u32 = 128u;\n\n@group(0) @binding(0) var<storage, read> jobs: array<u32>;\n@group(0) @binding(1) var<storage, read_write> slotMax: array<f32>;\n@group(0) @binding(2) var atlas0: texture_3d<f32>;\n@group(0) @binding(3) var atlas1: texture_3d<f32>;\n@group(0) @binding(4) var atlas2: texture_3d<f32>;\n@group(0) @binding(5) var atlas3: texture_3d<f32>;\n@group(0) @binding(6) var atlas4: texture_3d<f32>;\n@group(0) @binding(7) var atlas5: texture_3d<f32>;\n\nvar<workgroup> partial: array<f32, THREADS>;\n\n// Max over this thread's share of the brick's rows (one row = 66 voxels in x).\nfn rowsMax(atlas: texture_3d<f32>, origin: vec3u, thread: u32) -> f32 {\n    let b = PHYSICAL_BRICK_SIZE;\n    var m = -1e30;\n    for (var row = thread; row < b * b; row += THREADS) {\n        let start = origin + vec3u(0u, row % b, row / b);\n        for (var x = 0u; x < b; x++) {\n            m = max(m, textureLoad(atlas, start + vec3u(x, 0u, 0u), 0).r);\n        }\n    }\n    return m;\n}\n\n@compute @workgroup_size(THREADS)\nfn main(\n    @builtin(workgroup_id) wg: vec3u,\n    @builtin(local_invocation_index) thread: u32,\n) {\n    let job = jobs[wg.x];\n    let slot = job / SLOT_STRIDE;\n    let g = ATLAS_GRID;\n    let origin = vec3u(slot % g, (slot / g) % g, slot / (g * g)) * PHYSICAL_BRICK_SIZE;\n\n    var m: f32;\n    switch (job % SLOT_STRIDE) {\n        case 0u: { m = rowsMax(atlas0, origin, thread); }\n        case 1u: { m = rowsMax(atlas1, origin, thread); }\n        case 2u: { m = rowsMax(atlas2, origin, thread); }\n        case 3u: { m = rowsMax(atlas3, origin, thread); }\n        case 4u: { m = rowsMax(atlas4, origin, thread); }\n        default: { m = rowsMax(atlas5, origin, thread); }\n    }\n    partial[thread] = m;\n    workgroupBarrier();\n\n    for (var stride = THREADS / 2u; stride > 0u; stride /= 2u) {\n        if (thread < stride) {\n            partial[thread] = max(partial[thread], partial[thread + stride]);\n        }\n        workgroupBarrier();\n    }\n    if (thread == 0u) {\n        slotMax[job] = partial[0];\n    }\n}\n";
-  function typeInfo(type) {
-    switch (type) {
-      case "f32":
-      case "u32":
-      case "i32":
-        return {
-          size: 4,
-          align: 4
-        };
-      case "vec2f":
-        return {
-          size: 8,
-          align: 8
-        };
-      case "vec3f":
-        return {
-          size: 12,
-          align: 16
-        };
-      case "vec4f":
-        return {
-          size: 16,
-          align: 16
-        };
-      case "mat4x4f":
-        return {
-          size: 64,
-          align: 16
-        };
-      default: {
-        const m = type.match(/^array<vec4f, (\d+)>$/);
-        if (!m) throw new Error(`Unknown WGSL type: ${type}`);
-        return {
-          size: 16 * Number(m[1]),
-          align: 16
-        };
-      }
-    }
-  }
-  function alignUp(offset, align) {
-    return offset + align - 1 & ~(align - 1);
-  }
-  function defineUniformStruct(fields) {
-    let offset = 0;
-    let maxAlign = 0;
-    const offsets = {};
-    const lines = [];
-    for (const { name, type } of fields) {
-      const info = typeInfo(type);
-      offset = alignUp(offset, info.align);
-      offsets[name] = offset;
-      lines.push(`    ${name}: ${type},`);
-      offset += info.size;
-      maxAlign = Math.max(maxAlign, info.align);
-    }
-    offset = alignUp(offset, maxAlign);
-    return {
-      fields: lines.join("\n"),
-      offsets,
-      size: offset
-    };
-  }
-  const COMPUTE_UNIFORMS = defineUniformStruct([
-    {
-      name: "inverseViewProj",
-      type: "mat4x4f"
-    },
-    {
-      name: "cameraPos",
-      type: "vec3f"
-    },
-    {
-      name: "datasetSize",
-      type: "vec3f"
-    },
-    {
-      name: "normalizedSize",
-      type: "vec3f"
-    },
-    {
-      name: "isoValue",
-      type: "f32"
-    },
-    {
-      name: "screenSize",
-      type: "vec2f"
-    },
-    {
-      name: "frameIndex",
-      type: "u32"
-    },
-    {
-      name: "jitter",
-      type: "u32"
-    },
-    {
-      name: "windowCenter",
-      type: "f32"
-    },
-    {
-      name: "windowWidth",
-      type: "f32"
-    },
-    {
-      name: "floatMin",
-      type: "f32"
-    },
-    {
-      name: "floatMax",
-      type: "f32"
-    },
-    {
-      name: "clipMin",
-      type: "vec3f"
-    },
-    {
-      name: "densityScale",
-      type: "f32"
-    },
-    {
-      name: "clipMax",
-      type: "vec3f"
-    },
-    {
-      name: "channelColors",
-      type: "array<vec4f, 6>"
-    },
-    {
-      name: "channelWindowCenter",
-      type: "array<vec4f, 2>"
-    },
-    {
-      name: "channelWindowWidth",
-      type: "array<vec4f, 2>"
-    },
-    {
-      name: "background",
-      type: "vec4f"
-    },
-    {
-      name: "earlyExitAlpha",
-      type: "f32"
-    },
-    {
-      name: "stepScale",
-      type: "f32"
-    },
-    {
-      name: "depthCueNear",
-      type: "f32"
-    },
-    {
-      name: "depthCueScale",
-      type: "f32"
-    }
-  ]);
-  const SLICE_UNIFORMS = defineUniformStruct([
-    {
-      name: "mvp",
-      type: "mat4x4f"
-    },
-    {
-      name: "normalizedSize",
-      type: "vec3f"
-    },
-    {
-      name: "datasetSize",
-      type: "vec3f"
-    },
-    {
-      name: "windowCenter",
-      type: "f32"
-    },
-    {
-      name: "windowWidth",
-      type: "f32"
-    },
-    {
-      name: "floatMin",
-      type: "f32"
-    },
-    {
-      name: "floatMax",
-      type: "f32"
-    },
-    {
-      name: "slicePositions",
-      type: "vec3f"
-    },
-    {
-      name: "sliceXEnabled",
-      type: "u32"
-    },
-    {
-      name: "sliceYEnabled",
-      type: "u32"
-    },
-    {
-      name: "sliceZEnabled",
-      type: "u32"
-    },
-    {
-      name: "numChannels",
-      type: "u32"
-    },
-    {
-      name: "channelColors",
-      type: "array<vec4f, 6>"
-    },
-    {
-      name: "channelWindowCenter",
-      type: "array<vec4f, 2>"
-    },
-    {
-      name: "channelWindowWidth",
-      type: "array<vec4f, 2>"
-    },
-    {
-      name: "background",
-      type: "vec4f"
-    }
-  ]);
-  const SLICE_VIEW_UNIFORMS = defineUniformStruct([
-    {
-      name: "center",
-      type: "vec3f"
-    },
-    {
-      name: "worldPerPixel",
-      type: "f32"
-    },
-    {
-      name: "axisRight",
-      type: "vec3f"
-    },
-    {
-      name: "crosshairWidth",
-      type: "f32"
-    },
-    {
-      name: "axisDown",
-      type: "vec3f"
-    },
-    {
-      name: "numChannels",
-      type: "u32"
-    },
-    {
-      name: "normalizedSize",
-      type: "vec3f"
-    },
-    {
-      name: "windowCenter",
-      type: "f32"
-    },
-    {
-      name: "datasetSize",
-      type: "vec3f"
-    },
-    {
-      name: "windowWidth",
-      type: "f32"
-    },
-    {
-      name: "screenSize",
-      type: "vec2f"
-    },
-    {
-      name: "floatMin",
-      type: "f32"
-    },
-    {
-      name: "floatMax",
-      type: "f32"
-    },
-    {
-      name: "background",
-      type: "vec4f"
-    },
-    {
-      name: "outside",
-      type: "vec4f"
-    },
-    {
-      name: "crosshairRight",
-      type: "vec4f"
-    },
-    {
-      name: "crosshairDown",
-      type: "vec4f"
-    },
-    {
-      name: "channelColors",
-      type: "array<vec4f, 6>"
-    },
-    {
-      name: "channelWindowCenter",
-      type: "array<vec4f, 2>"
-    },
-    {
-      name: "channelWindowWidth",
-      type: "array<vec4f, 2>"
-    }
-  ]);
-  const wireframeWGSL = "// Wireframe rendering shader for proxy box outline\n\nstruct Uniforms {\n    mvp: mat4x4f,\n}\n\n@group(0) @binding(0) var<uniform> uniforms: Uniforms;\n\n@vertex\nfn vs(@location(0) pos: vec3f) -> @builtin(position) vec4f {\n    return uniforms.mvp * vec4f(pos, 1.0);\n}\n\n@fragment\nfn fs() -> @location(0) vec4f {\n    return vec4f(1.0, 1.0, 1.0, 1.0);\n}\n";
-  function injectConfig(shader, atlasSize = ATLAS_SIZE) {
-    return shader.replace(/LOGICAL_BRICK_SIZE: f32 = \d+\.0/, `LOGICAL_BRICK_SIZE: f32 = ${LOGICAL_BRICK_SIZE}.0`).replace(/PHYSICAL_BRICK_SIZE: f32 = \d+\.0/, `PHYSICAL_BRICK_SIZE: f32 = ${PHYSICAL_BRICK_SIZE}.0`).replace(/ATLAS_SIZE: f32 = \d+\.0/, `ATLAS_SIZE: f32 = ${atlasSize}.0`).replace(/ATLAS_GRID: u32 = \d+u/, `ATLAS_GRID: u32 = ${atlasSize / PHYSICAL_BRICK_SIZE}u`).replace(/MAX_BRICK_TRAVERSALS: u32 = \d+u/, `MAX_BRICK_TRAVERSALS: u32 = ${MAX_BRICK_TRAVERSALS}u`);
-  }
-  const sharedBindings = `
-@group(0) @binding(1) var volumeSampler: sampler;
-@group(0) @binding(2) var volumeTexture: texture_3d<f32>;
-@group(0) @binding(3) var tfSampler: sampler;
-@group(0) @binding(4) var tfTexture: texture_2d<f32>;
-@group(0) @binding(6) var indirectionTexture: texture_3d<u32>;
-@group(0) @binding(8) var volumeTexture1: texture_3d<f32>;
-@group(0) @binding(9) var volumeTexture2: texture_3d<f32>;
-@group(0) @binding(10) var volumeTexture3: texture_3d<f32>;
-@group(0) @binding(11) var volumeTexture4: texture_3d<f32>;
-@group(0) @binding(12) var volumeTexture5: texture_3d<f32>;
-`;
-  function buildSharedCode(atlasSize) {
-    return [
-      injectConfig(commonWGSL, atlasSize),
-      samplingWGSL,
-      compositingWGSL
-    ].join("\n");
-  }
-  const RENDER_MODE = {
-    dvr: 0,
-    mip: 1,
-    iso: 2
-  };
-  function buildComputeShader(atlasSize = ATLAS_SIZE) {
-    return `
-override RENDER_MODE: u32 = 0u;
-override NUM_CHANNELS: u32 = 1u;
-
-struct Uniforms {
-${COMPUTE_UNIFORMS.fields}
-}
-
-${buildSharedCode(atlasSize)}
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
-${sharedBindings}
-@group(0) @binding(7) var outputTexture: texture_storage_2d<rgba16float, write>;
-@group(0) @binding(13) var<storage, read> slotMax: array<vec4f>;
-
-${raymarchingWGSL}
-${dvrWGSL}
-${mipWGSL}
-${isoWGSL}
-
-@compute @workgroup_size(8, 8, 1)
-fn main(@builtin(global_invocation_id) globalId: vec3u) {
-    let pixelCoord = vec2i(globalId.xy);
-    let screenSize = vec2i(uniforms.screenSize);
-
-    if (pixelCoord.x >= screenSize.x || pixelCoord.y >= screenSize.y) { return; }
-
-    let ndc = vec2f(
-        (f32(pixelCoord.x) + 0.5) / f32(screenSize.x) * 2.0 - 1.0,
-        1.0 - (f32(pixelCoord.y) + 0.5) / f32(screenSize.y) * 2.0
-    );
-
-    let nearPoint = uniforms.inverseViewProj * vec4f(ndc, -1.0, 1.0);
-    let farPoint = uniforms.inverseViewProj * vec4f(ndc, 1.0, 1.0);
-    let near = nearPoint.xyz / nearPoint.w;
-    let far = farPoint.xyz / farPoint.w;
-
-    let rayOrigin = uniforms.cameraPos;
-    let rayDir = normalize(far - near);
-
-    // The clip box (0\u20131 per axis) lies inside the volume, so one
-    // intersection covers both.
-    let ns = uniforms.normalizedSize;
-    let hit = intersectBox(
-        rayOrigin, 1.0 / rayDir,
-        (clamp(uniforms.clipMin, vec3f(0.0), vec3f(1.0)) - 0.5) * ns,
-        (clamp(uniforms.clipMax, vec3f(0.0), vec3f(1.0)) - 0.5) * ns
-    );
-    let tStart = max(hit.x, 0.0);
-
-    let bg = uniforms.background;
-    if (tStart >= hit.y) {
-        textureStore(outputTexture, pixelCoord, bg);
-        return;
-    }
-
-    var result: vec4f;
-    if (RENDER_MODE == ${RENDER_MODE.mip}u) {
-        result = rayMarchMIP(rayOrigin, rayDir, tStart, hit.y, ns, uniforms.datasetSize);
-    } else if (RENDER_MODE == ${RENDER_MODE.iso}u) {
-        result = rayMarchISO(rayOrigin, rayDir, tStart, hit.y, ns, uniforms.datasetSize, uniforms.isoValue);
-    } else {
-        result = rayMarchDVR(rayOrigin, rayDir, tStart, hit.y, ns, uniforms.datasetSize);
-    }
-
-    // Premultiplied "over" onto the background (bg.a = 0 keeps the volume's alpha).
-    let finalColor = result.rgb + bg.rgb * (1.0 - result.a);
-    let finalAlpha = result.a + bg.a * (1.0 - result.a);
-    textureStore(outputTexture, pixelCoord, vec4f(finalColor, finalAlpha));
-}
-`;
-  }
-  function buildSlotMaxShader(atlasSize) {
-    return slotMaxWGSL.replace(/PHYSICAL_BRICK_SIZE: u32 = \d+u/, `PHYSICAL_BRICK_SIZE: u32 = ${PHYSICAL_BRICK_SIZE}u`).replace(/ATLAS_GRID: u32 = \d+u/, `ATLAS_GRID: u32 = ${atlasSize / PHYSICAL_BRICK_SIZE}u`);
-  }
-  const wireframeShader = wireframeWGSL;
-  const axisShader = axisWGSL;
-  const blitShader = blitWGSL;
-  const accumulateShader = accumulateWGSL;
-  function buildSlicePlanesShader(atlasSize = ATLAS_SIZE) {
-    return [
-      `struct Uniforms {
-${SLICE_UNIFORMS.fields}
-}`,
-      `@group(0) @binding(0) var<uniform> uniforms: Uniforms;`,
-      sharedBindings,
-      injectConfig(commonWGSL, atlasSize),
-      samplingWGSL,
-      sliceSampleWGSL,
-      slicePlanesWGSL
-    ].join("\n");
-  }
-  function buildSliceViewShader(atlasSize = ATLAS_SIZE) {
-    return [
-      `struct Uniforms {
-${SLICE_VIEW_UNIFORMS.fields}
-}`,
-      `@group(0) @binding(0) var<uniform> uniforms: Uniforms;`,
-      sharedBindings,
-      injectConfig(commonWGSL, atlasSize),
-      samplingWGSL,
-      sliceSampleWGSL,
-      sliceViewWGSL
-    ].join("\n");
-  }
-  function createSliceViewPipeline(device, format, atlasSize) {
-    const module = device.createShaderModule({
-      label: "slice view",
-      code: buildSliceViewShader(atlasSize)
-    });
-    return {
-      pipeline: device.createRenderPipeline({
-        label: "slice view",
-        layout: "auto",
-        vertex: {
-          module,
-          entryPoint: "vs"
-        },
-        fragment: {
-          module,
-          entryPoint: "fs",
-          targets: [
-            {
-              format
-            }
-          ]
-        },
-        primitive: {
-          topology: "triangle-list"
-        }
-      }),
-      volumeSampler: device.createSampler({
-        magFilter: "linear",
-        minFilter: "linear"
-      }),
-      tfSampler: device.createSampler({
-        magFilter: "linear",
-        minFilter: "linear",
-        addressModeU: "clamp-to-edge"
-      })
-    };
-  }
-  const canvasOwner$1 = /* @__PURE__ */ new WeakMap();
-  const TRACKPAD_STEP_PX = 25;
-  const MOUSE_NOTCH_PX = 100;
-  const MOUSE_MIN_PX = 50;
-  const WHEEL_STEP_PX = 2;
-  const NOTCH_ZOOM = 1.25;
-  class SliceView {
-    constructor(host, canvas, plane) {
-      this.scratch = new Float32Array(SLICE_VIEW_UNIFORMS.size / 4);
-      this.scratchView = new DataView(this.scratch.buffer);
-      this.listeners = new AbortController();
-      this.dirty = true;
-      this.disposed = false;
-      this.showCrosshair_ = true;
-      this.cssWidth = 0;
-      this.cssHeight = 0;
-      this.pointers = /* @__PURE__ */ new Map();
-      this.pinch = null;
-      this.wheelAccum = 0;
-      if (!(plane in SLICE_PLANE_AXES)) {
-        throw new Error(`Unknown slice plane "${plane}" (xy, xz or yz)`);
-      }
-      this.host = host;
-      this.canvas = canvas;
-      this.plane = plane;
-      const context = canvas.getContext("webgpu");
-      if (!context) throw new Error("Failed to get WebGPU canvas context");
-      this.context = context;
-      canvasOwner$1.set(canvas, this);
-      context.configure({
-        device: host.device,
-        format: host.canvasFormat
-      });
-      const { device, renderer, transferFunction, pipeline } = host;
-      const resources = renderer.resources;
-      this.uniformBuffer = device.createBuffer({
-        label: `slice view ${plane}`,
-        size: SLICE_VIEW_UNIFORMS.size,
-        usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
-      });
-      this.bindGroup = device.createBindGroup({
-        layout: pipeline.pipeline.getBindGroupLayout(0),
-        entries: [
-          {
-            binding: 0,
-            resource: {
-              buffer: this.uniformBuffer
-            }
-          },
-          {
-            binding: 1,
-            resource: pipeline.volumeSampler
-          },
-          {
-            binding: 2,
-            resource: resources.atlasView(0)
-          },
-          {
-            binding: 3,
-            resource: pipeline.tfSampler
-          },
-          {
-            binding: 4,
-            resource: transferFunction.texture.createView()
-          },
-          {
-            binding: 6,
-            resource: resources.indirection.texture.createView()
-          },
-          {
-            binding: 8,
-            resource: resources.atlasView(1)
-          },
-          {
-            binding: 9,
-            resource: resources.atlasView(2)
-          },
-          {
-            binding: 10,
-            resource: resources.atlasView(3)
-          },
-          {
-            binding: 11,
-            resource: resources.atlasView(4)
-          },
-          {
-            binding: 12,
-            resource: resources.atlasView(5)
-          }
-        ]
-      });
-      canvas.style.touchAction = "none";
-      const signal = this.listeners.signal;
-      canvas.addEventListener("pointerdown", (e) => this.onPointerDown(e), {
-        signal
-      });
-      canvas.addEventListener("pointermove", (e) => this.onPointerMove(e), {
-        signal
-      });
-      const end = (e) => this.onPointerUp(e);
-      canvas.addEventListener("pointerup", end, {
-        signal
-      });
-      canvas.addEventListener("pointercancel", end, {
-        signal
-      });
-      canvas.addEventListener("wheel", (e) => this.onWheel(e), {
-        signal,
-        passive: false
-      });
-      canvas.addEventListener("dblclick", (e) => this.onDoubleClick(e), {
-        signal
-      });
-      this.resizeObserver = new ResizeObserver(() => this.resize());
-      this.resizeObserver.observe(canvas);
-      this.resize();
-    }
-    get showCrosshair() {
-      return this.showCrosshair_;
-    }
-    set showCrosshair(value) {
-      this.showCrosshair_ = value;
-      this.dirty = true;
-    }
-    pointAt(clientX, clientY) {
-      const rect = this.canvas.getBoundingClientRect();
-      const p = panelPointToNormalized(this.plane, this.host.slicePosition, clientX - (rect.left + rect.width / 2), clientY - (rect.top + rect.height / 2), this.host.zoom, this.host.config.normalizedSize);
-      return p.every((v) => v >= 0 && v <= 1) ? p : null;
-    }
-    dispose() {
-      if (this.disposed) return;
-      this.disposed = true;
-      this.listeners.abort();
-      this.resizeObserver.disconnect();
-      this.uniformBuffer.destroy();
-      if (canvasOwner$1.get(this.canvas) === this) {
-        canvasOwner$1.delete(this.canvas);
-        this.context.unconfigure();
-      }
-      this.host.detach(this);
-    }
-    get cssSize() {
-      return [
-        this.cssWidth,
-        this.cssHeight
-      ];
-    }
-    get needsRender() {
-      return this.dirty && !this.disposed && canvasOwner$1.get(this.canvas) === this;
-    }
-    markDirty() {
-      this.dirty = true;
-    }
-    streamView() {
-      if (this.disposed || this.cssWidth < 1 || this.cssHeight < 1) return null;
-      return sliceStreamView(this.plane, this.host.slicePosition, this.host.zoom, this.cssWidth, this.cssHeight, this.host.config.normalizedSize);
-    }
-    resize() {
-      if (this.disposed) return;
-      const maxDim = this.host.device.limits.maxTextureDimension2D;
-      const r = this.host.pixelRatio;
-      this.cssWidth = this.canvas.clientWidth;
-      this.cssHeight = this.canvas.clientHeight;
-      const width = Math.max(1, Math.min(Math.round(this.cssWidth * r), maxDim));
-      const height = Math.max(1, Math.min(Math.round(this.cssHeight * r), maxDim));
-      if (this.canvas.width !== width || this.canvas.height !== height) {
-        this.canvas.width = width;
-        this.canvas.height = height;
-      }
-      this.dirty = true;
-      this.host.layoutChanged();
-    }
-    render() {
-      if (this.disposed) return;
-      this.dirty = false;
-      const { renderer, config } = this.host;
-      const [h, v] = SLICE_PLANE_AXES[this.plane];
-      const o = SLICE_VIEW_UNIFORMS.offsets;
-      const d = this.scratch;
-      const dv = this.scratchView;
-      const size = config.normalizedSize;
-      const pos = this.host.slicePosition;
-      const ratio = this.canvas.width / Math.max(1, this.cssWidth);
-      d.fill(0);
-      for (let a = 0; a < 3; a++) {
-        d[o.center / 4 + a] = (pos[a] - 0.5) * size[a];
-      }
-      d[o.worldPerPixel / 4] = 1 / (this.host.zoom * ratio);
-      d[o.axisRight / 4 + h] = 1;
-      d[o.axisDown / 4 + v] = 1;
-      d[o.crosshairWidth / 4] = this.showCrosshair_ ? Math.max(1, Math.round(ratio)) : 0;
-      dv.setUint32(o.numChannels, renderer.numChannels, true);
-      d.set(size, o.normalizedSize / 4);
-      d.set(config.dimensions, o.datasetSize / 4);
-      d[o.windowCenter / 4] = renderer.windowCenter;
-      d[o.windowWidth / 4] = renderer.windowWidth;
-      d[o.screenSize / 4] = this.canvas.width;
-      d[o.screenSize / 4 + 1] = this.canvas.height;
-      d[o.floatMin / 4] = renderer.floatMin;
-      d[o.floatMax / 4] = renderer.floatMax;
-      const bg = renderer.background;
-      d.set(bg, o.background / 4);
-      d.set([
-        bg[0] * 0.55,
-        bg[1] * 0.55,
-        bg[2] * 0.55,
-        1
-      ], o.outside / 4);
-      d.set([
-        ...SLICE_AXIS_COLORS[h],
-        0.85
-      ], o.crosshairRight / 4);
-      d.set([
-        ...SLICE_AXIS_COLORS[v],
-        0.85
-      ], o.crosshairDown / 4);
-      d.set(renderer.channelColors, o.channelColors / 4);
-      d.set(renderer.channelWindowCenter, o.channelWindowCenter / 4);
-      d.set(renderer.channelWindowWidth, o.channelWindowWidth / 4);
-      const device = this.host.device;
-      device.queue.writeBuffer(this.uniformBuffer, 0, d);
-      const encoder = device.createCommandEncoder({
-        label: `slice view ${this.plane}`
-      });
-      const pass = encoder.beginRenderPass({
-        colorAttachments: [
-          {
-            view: this.context.getCurrentTexture().createView(),
-            clearValue: [
-              0,
-              0,
-              0,
-              1
-            ],
-            loadOp: "clear",
-            storeOp: "store"
-          }
-        ]
-      });
-      pass.setPipeline(this.host.pipeline.pipeline);
-      pass.setBindGroup(0, this.bindGroup);
-      pass.draw(3);
-      pass.end();
-      device.queue.submit([
-        encoder.finish()
-      ]);
-    }
-    onPointerDown(e) {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      this.canvas.setPointerCapture(e.pointerId);
-      this.pointers.set(e.pointerId, {
-        x: e.clientX,
-        y: e.clientY
-      });
-      this.pinch = this.pointers.size === 2 ? this.pinchState() : null;
-    }
-    onPointerMove(e) {
-      const last = this.pointers.get(e.pointerId);
-      if (!last) return;
-      if (this.pointers.size === 1) {
-        const dx = e.clientX - last.x;
-        const dy = e.clientY - last.y;
-        last.x = e.clientX;
-        last.y = e.clientY;
-        this.pan(dx, dy);
-        return;
-      }
-      last.x = e.clientX;
-      last.y = e.clientY;
-      const next = this.pinchState();
-      if (this.pinch && next) {
-        if (this.pinch.dist > 0) this.host.zoomBy(next.dist / this.pinch.dist);
-        this.pan(next.cx - this.pinch.cx, next.cy - this.pinch.cy);
-      }
-      this.pinch = next;
-    }
-    onPointerUp(e) {
-      if (!this.pointers.delete(e.pointerId)) return;
-      if (this.canvas.hasPointerCapture(e.pointerId)) {
-        this.canvas.releasePointerCapture(e.pointerId);
-      }
-      this.pinch = this.pointers.size === 2 ? this.pinchState() : null;
-    }
-    pinchState() {
-      const [a, b] = [
-        ...this.pointers.values()
-      ];
-      if (!a || !b) return null;
-      return {
-        dist: Math.hypot(b.x - a.x, b.y - a.y),
-        cx: (a.x + b.x) / 2,
-        cy: (a.y + b.y) / 2
-      };
-    }
-    pan(dx, dy) {
-      if (dx === 0 && dy === 0) return;
-      this.host.moveCursor(panelPointToNormalized(this.plane, this.host.slicePosition, -dx, -dy, this.host.zoom, this.host.config.normalizedSize));
-    }
-    onWheel(e) {
-      e.preventDefault();
-      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
-      const delta = e.deltaY * unit;
-      if (delta === 0) return;
-      if (e.ctrlKey) {
-        const factor = Math.abs(delta) >= MOUSE_MIN_PX ? delta > 0 ? 1 / NOTCH_ZOOM : NOTCH_ZOOM : Math.exp(-delta * 0.01);
-        this.host.zoomBy(factor);
-        return;
-      }
-      let steps;
-      if (Math.abs(delta) >= MOUSE_MIN_PX) {
-        steps = Math.sign(delta) * Math.max(1, Math.round(Math.abs(delta) / MOUSE_NOTCH_PX));
-        this.wheelAccum = 0;
-      } else {
-        this.wheelAccum += delta;
-        steps = Math.trunc(this.wheelAccum / TRACKPAD_STEP_PX);
-        this.wheelAccum -= steps * TRACKPAD_STEP_PX;
-      }
-      if (steps === 0) return;
-      this.stepSlices(steps);
-    }
-    stepSlices(steps) {
-      const n = SLICE_PLANE_AXES[this.plane][2];
-      const { dimensions, normalizedSize } = this.host.config;
-      const voxels = wheelStepVoxels(n, this.host.zoom, normalizedSize, dimensions, WHEEL_STEP_PX);
-      const p = this.host.slicePosition;
-      p[n] = stepVoxels(p[n], dimensions[n], steps * voxels);
-      this.host.moveCursor(p);
-    }
-    onDoubleClick(e) {
-      const p = this.pointAt(e.clientX, e.clientY);
-      if (!p) return;
-      const dims = this.host.config.dimensions;
-      const [h, v] = SLICE_PLANE_AXES[this.plane];
-      p[h] = snapToVoxel(p[h], dims[h]);
-      p[v] = snapToVoxel(p[v], dims[v]);
-      this.host.moveCursor(p);
-    }
   }
   const PARAM_STRIDE = 16;
   const P_MEAN = 0;
@@ -12673,6 +11954,458 @@ fn fs(@builtin(position) pos: vec4f) -> @location(0) vec4f {
     }
     return true;
   }
+  const accumulateWGSL = "// Temporal accumulation - progressive average of current frame with history\n\nstruct AccumUniforms {\n    screenSize: vec2f,\n    weight: f32,\n}\n\n@group(0) @binding(0) var<uniform> params: AccumUniforms;\n@group(0) @binding(1) var currentTexture: texture_2d<f32>;\n@group(0) @binding(2) var historyTexture: texture_2d<f32>;\n@group(0) @binding(3) var outputTexture: texture_storage_2d<rgba16float, write>;\n\n@compute @workgroup_size(8, 8, 1)\nfn main(@builtin(global_invocation_id) gid: vec3u) {\n    let coord = vec2i(gid.xy);\n    if (coord.x >= i32(params.screenSize.x) || coord.y >= i32(params.screenSize.y)) { return; }\n\n    let current = textureLoad(currentTexture, coord, 0);\n    let history = textureLoad(historyTexture, coord, 0);\n    let blended = mix(history, current, params.weight);\n    textureStore(outputTexture, coord, blended);\n}\n";
+  const axisWGSL = "// Axis helper rendering shader (RGB axes)\n\nstruct Uniforms {\n    vp: mat4x4f,\n}\n\n@group(0) @binding(0) var<uniform> uniforms: Uniforms;\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n    @location(0) color: vec3f,\n}\n\n@vertex\nfn vs(@location(0) pos: vec3f, @location(1) color: vec3f) -> VertexOut {\n    var out: VertexOut;\n    out.position = uniforms.vp * vec4f(pos, 1.0);\n    out.color = color;\n    return out;\n}\n\n@fragment\nfn fs(@location(0) color: vec3f) -> @location(0) vec4f {\n    return vec4f(color, 1.0);\n}\n";
+  const blitWGSL = "// Fullscreen blit shader for displaying compute output\n\n@group(0) @binding(0) var blitTexture: texture_2d<f32>;\n@group(0) @binding(1) var blitSampler: sampler;\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n    @location(0) uv: vec2f,\n}\n\n@vertex\nfn vs(@builtin(vertex_index) vertexIndex: u32) -> VertexOut {\n    var positions = array<vec2f, 3>(\n        vec2f(-1.0, -1.0),\n        vec2f(3.0, -1.0),\n        vec2f(-1.0, 3.0)\n    );\n    var uvs = array<vec2f, 3>(\n        vec2f(0.0, 1.0),\n        vec2f(2.0, 1.0),\n        vec2f(0.0, -1.0)\n    );\n\n    var out: VertexOut;\n    out.position = vec4f(positions[vertexIndex], 0.0, 1.0);\n    out.uv = uvs[vertexIndex];\n    return out;\n}\n\n@fragment\nfn fs(@location(0) uv: vec2f) -> @location(0) vec4f {\n    return textureSample(blitTexture, blitSampler, uv);\n}\n";
+  const commonWGSL = "// Common constants and shared functions for volume rendering\n\nconst LOGICAL_BRICK_SIZE: f32 = 64.0;\nconst PHYSICAL_BRICK_SIZE: f32 = 66.0;\nconst ATLAS_SIZE: f32 = 660.0;\nconst ATLAS_GRID: u32 = 10u; // atlas slots per axis\nconst BORDER: f32 = 1.0;\nconst STEPS_PER_BRICK: f32 = 64.0;\nconst MAX_BRICK_TRAVERSALS: u32 = 512u;\nconst LOG2E: f32 = 1.4426950408889634; // pre computed LOG2E\n\n// Lighting constants\nconst AMBIENT: f32 = 0.3;\nconst DIFFUSE: f32 = 0.9;\nconst SPECULAR: f32 = 0.3;\nconst SHININESS: f32 = 32.0;\n\n// Random number generation\nfn hash(n: u32) -> u32 {\n    var x = n;\n    x = ((x >> 16u) ^ x) * 0x45d9f3bu;\n    x = ((x >> 16u) ^ x) * 0x45d9f3bu;\n    x = (x >> 16u) ^ x;\n    return x;\n}\n\nfn rand(seed: u32) -> f32 {\n    return f32(hash(seed)) / f32(0xffffffffu);\n}\n\nfn rayToSeed(rayDir: vec3f) -> u32 {\n    let x = u32((rayDir.x + 1.0) * 32768.0);\n    let y = u32((rayDir.y + 1.0) * 32768.0);\n    let z = u32((rayDir.z + 1.0) * 32768.0);\n    return x + y * 65536u + z * 17u;\n}\n\n// Coordinate transformations\nfn normalizedToVoxel(normalizedPos: vec3f, normalizedSize: vec3f, datasetSize: vec3f) -> vec3f {\n    let unitPos = (normalizedPos / normalizedSize) + 0.5;\n    return unitPos * datasetSize;\n}\n\nfn voxelToNormalized(voxelPos: vec3f, normalizedSize: vec3f, datasetSize: vec3f) -> vec3f {\n    let unitPos = voxelPos / datasetSize;\n    return (unitPos - 0.5) * normalizedSize;\n}\n\n// Ray-box intersection (invDir = 1 / rayDir); returns (tNear, tFar).\nfn intersectBox(rayOrigin: vec3f, invDir: vec3f, boxMin: vec3f, boxMax: vec3f) -> vec2f {\n    let t0 = (boxMin - rayOrigin) * invDir;\n    let t1 = (boxMax - rayOrigin) * invDir;\n    let tmin = min(t0, t1);\n    let tmax = max(t0, t1);\n    let tNear = max(max(tmin.x, tmin.y), tmin.z);\n    let tFar = min(min(tmax.x, tmax.y), tmax.z);\n    return vec2f(tNear, tFar);\n}\n\n// Phong lighting \u2014 lightDir points away from the surface (headlight: pass -rayDir)\nfn phongLighting(normal: vec3f, lightDir: vec3f, baseColor: vec3f) -> vec3f {\n    let N = normalize(normal);\n    let L = normalize(lightDir);\n    let V = L;\n    let R = reflect(-L, N);\n    let ambient = AMBIENT * baseColor;\n    let diffuse = DIFFUSE * max(dot(N, L), 0.0) * baseColor;\n    let specular = SPECULAR * pow(max(dot(R, V), 0.0), SHININESS) * vec3f(1.0);\n    return ambient + diffuse + specular;\n}\n\n// Window/Level: remap a density sub-range to [0,1] for contrast adjustment.\nfn applyWindow(density: f32, windowCenter: f32, windowWidth: f32) -> f32 {\n    let minVal = windowCenter - windowWidth * 0.5;\n    return clamp((density - minVal) / max(windowWidth, 0.001), 0.0, 1.0);\n}\n";
+  const compositingWGSL = "// Volume compositing functions (front-to-back blending)\n\n// Compose a sample using transfer function lookup with windowing; `fade`\n// scales its emission (depth cue), not its opacity.\nfn composeSampleWindowed(density: f32, extinctionScale: f32, windowCenter: f32, windowWidth: f32, fade: f32, color: ptr<function, vec3f>, alpha: ptr<function, f32>) {\n    // Apply windowing to remap density to visible range\n    let windowedDensity = applyWindow(density, windowCenter, windowWidth);\n\n    if (windowedDensity > 0.01) {\n        // Sample 2D transfer function (256x1 texture) - use vec2f(coord, 0.5) for Safari compatibility\n        let tfColor = textureSampleLevel(tfTexture, tfSampler, vec2f(windowedDensity, 0.5), 0.0);\n        let sampleAlpha = 1.0 - exp2(-tfColor.a * extinctionScale);\n        *color += tfColor.rgb * fade * sampleAlpha * (1.0 - *alpha);\n        *alpha += sampleAlpha * (1.0 - *alpha);\n    }\n}\n\n// Compose a multi-channel additive sample (no TF \u2014 each channel has its own color/weight)\n// channelColor: pre-weighted sum of per-channel colors * densities\n// maxDensity: max across all channels (drives absorption)\nfn composeSampleAdditive(channelColor: vec3f, maxDensity: f32, extinctionScale: f32, color: ptr<function, vec3f>, alpha: ptr<function, f32>) {\n    if (maxDensity > 0.01) {\n        let sampleAlpha = 1.0 - exp2(-maxDensity * extinctionScale);\n        let normColor = channelColor / maxDensity; // normalise to avoid over-brightening\n        *color += normColor * sampleAlpha * (1.0 - *alpha);\n        *alpha += sampleAlpha * (1.0 - *alpha);\n    }\n}\n";
+  const dvrWGSL = "// Direct Volume Rendering (DVR) - Front-to-back compositing with windowing\n\nfn rayMarchDVR(\n    rayOrigin: vec3f, rayDir: vec3f, tStart: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f\n) -> vec4f {\n    let maxDim = max(datasetSize.x, max(datasetSize.y, datasetSize.z));\n    let invDir = 1.0 / rayDir;\n\n    let windowCenter = uniforms.windowCenter;\n    let windowWidth = uniforms.windowWidth;\n\n    // precompute per-channel windowing constants, colours and opacities\n    // (colour alpha), plus a bitmask of the visible channels (alpha > 0)\n    var chLower: array<f32, 6>;\n    var chInvWidth: array<f32, 6>;\n    var chColor: array<vec3f, 6>;\n    var chOpacity: array<f32, 6>;\n    var visible = 0u;\n    if (NUM_CHANNELS > 1u) {\n        for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n            let ww = max(chWindowWidth(ch), 0.0001);\n            chLower[ch] = chWindowCenter(ch) - ww * 0.5;\n            chInvWidth[ch] = 1.0 / ww;\n            let c = uniforms.channelColors[ch];\n            chColor[ch] = c.rgb;\n            chOpacity[ch] = c.a;\n            if (c.a > 0.0) { visible |= 1u << ch; }\n        }\n    }\n\n    // precompute float normalisation \u2014 shared by single- and multi-channel\n    // paths (identity for uint data where floatMin=0, floatMax=1)\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    let jitterFrac = rayJitter(rayDir);\n\n    var color = vec3f(0.0);\n    var alpha = 0.0;\n    var t = tStart;\n    var tSample = -1.0;  // sentinel: not yet initialized\n\n    for (var brickIter = 0u; brickIter < MAX_BRICK_TRAVERSALS; brickIter++) {\n        if (t >= tEnd) { break; }\n        if (alpha > uniforms.earlyExitAlpha) { break; }\n\n        let brick = setupBrick(rayOrigin, rayDir, invDir, t, tEnd, normalizedSize, datasetSize);\n\n        // Skip bricks (and, multi-channel, single channels of a brick) whose\n        // stored maximum can't clear the window: a channel below its window\n        // adds nothing, and samples at or below 0.01 composite nothing.\n        var mask = 0u;\n        var peak = 0.0;\n        if (brick.valid) {\n            if (NUM_CHANNELS > 1u) {\n                for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                    if ((visible & (1u << ch)) == 0u) { continue; }\n                    let d = clamp((brickMax(brick.slot, ch, floatInvRange) - chLower[ch]) * chInvWidth[ch], 0.0, 1.0);\n                    if (d > 0.0) {\n                        mask |= 1u << ch;\n                        peak = max(peak, d * chOpacity[ch]);\n                    }\n                }\n            } else {\n                peak = applyWindow(brickMax(brick.slot, 0u, floatInvRange), windowCenter, windowWidth);\n            }\n        }\n        if (peak <= 0.01) {\n            t = nextBrickT(brick);\n            continue;\n        }\n\n        let extinctionScale = brick.stepSize * uniforms.densityScale * maxDim * 0.5 * LOG2E;\n\n        if (tSample < 0.0) {\n            // First valid brick: start the sampling comb with jitter\n            tSample = t + jitterFrac * brick.stepSize;\n        } else if (tSample < t) {\n            // after skipping bricks, advance by whole steps\n            // to preserve the jitter phase instead of snapping to t\n            let steps = ceil((t - tSample) / brick.stepSize);\n            tSample += steps * brick.stepSize;\n        }\n\n        for (var i = 0u; i < brick.numSteps; i++) {\n            if (tSample > brick.tEnd) { break; }\n\n            let pos = rayOrigin + rayDir * tSample;\n            let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n            let fade = depthFade(tSample);\n\n            if (NUM_CHANNELS > 1u) {\n                // Multi-channel: per-channel windowing + additive composite.\n                // A channel's opacity scales its density: what it absorbs and\n                // its share of the emitted colour.\n                var weightedColor = vec3f(0.0);\n                var maxDensity = 0.0;\n                for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                    if ((mask & (1u << ch)) == 0u) { continue; }\n                    let raw = sampleAtlasChAffine(ch, voxel, brick.atlasOffset, brick.atlasScale);\n                    // Normalise raw float range to [0,1] BEFORE per-channel\n                    // windowing (identity for uint data).\n                    let norm = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                    let density = clamp((norm - chLower[ch]) * chInvWidth[ch], 0.0, 1.0) * chOpacity[ch];\n                    weightedColor += density * chColor[ch];\n                    maxDensity = max(maxDensity, density);\n                }\n                composeSampleAdditive(weightedColor * fade, maxDensity, extinctionScale, &color, &alpha);\n            } else {\n                // Single channel: TF-based DVR with windowing and float normalisation\n                let rawDensity = sampleAtlasAffine(voxel, brick.atlasOffset, brick.atlasScale);\n                let density = clamp((rawDensity - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                composeSampleWindowed(density, extinctionScale, windowCenter, windowWidth, fade, &color, &alpha);\n            }\n\n            if (alpha > uniforms.earlyExitAlpha) { break; }\n            tSample += brick.stepSize;\n        }\n\n        t = nextBrickT(brick);\n    }\n\n    return vec4f(color, alpha);\n}\n";
+  const isoWGSL = "// Isosurface rendering with Phong shading and windowing\n\nfn rayMarchISO(\n    rayOrigin: vec3f, rayDir: vec3f, tStart: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f, isoValue: f32\n) -> vec4f {\n    let invDir = 1.0 / rayDir;\n\n    // Get windowing parameters from uniforms\n    let windowCenter = uniforms.windowCenter;\n    let windowWidth = uniforms.windowWidth;\n\n    // precompute float normalisation\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    let jitterFrac = rayJitter(rayDir);\n\n    var prevDensity = 0.0;\n    var prevT = tStart;\n    var t = tStart;\n    var tSample = -1.0;  // sentinel: not yet initialized\n\n    for (var brickIter = 0u; brickIter < MAX_BRICK_TRAVERSALS; brickIter++) {\n        if (t >= tEnd) { break; }\n\n        let brick = setupBrick(rayOrigin, rayDir, invDir, t, tEnd, normalizedSize, datasetSize);\n\n        // Unloaded, empty, or entirely below the iso value: no crossing inside.\n        if (!brick.valid ||\n            applyWindow(brickMax(brick.slot, 0u, floatInvRange), windowCenter, windowWidth) < isoValue) {\n            t = nextBrickT(brick);\n            // Below the iso value up to here: restart the bracket at the exit\n            prevDensity = 0.0;\n            prevT = brick.tEnd;\n            continue;\n        }\n\n        if (tSample < 0.0) {\n            tSample = t + jitterFrac * brick.stepSize;\n        } else if (tSample < t) {\n            let steps = ceil((t - tSample) / brick.stepSize);\n            tSample += steps * brick.stepSize;\n        }\n\n        for (var i = 0u; i < brick.numSteps; i++) {\n            if (tSample > brick.tEnd) { break; }\n\n            let pos = rayOrigin + rayDir * tSample;\n            let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n            let rawDensity = sampleAtlasAffine(voxel, brick.atlasOffset, brick.atlasScale);\n            // Normalize from raw float range to [0, 1] (no-op for uint data where floatMin=0, floatMax=1)\n            let normalizedDensity = clamp((rawDensity - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n            // Apply windowing to density for isosurface comparison\n            let density = applyWindow(normalizedDensity, windowCenter, windowWidth);\n\n            // Check for isosurface crossing (isoValue is in windowed space)\n            if (prevDensity < isoValue && density >= isoValue) {\n                let tSurface = refineIsoSurfaceWindowed(\n                    rayOrigin, rayDir, prevT, tSample, isoValue,\n                    normalizedSize, datasetSize,\n                    windowCenter, windowWidth\n                );\n                let surfacePos = rayOrigin + rayDir * tSurface;\n                let surfaceVoxel = normalizedToVoxel(surfacePos, normalizedSize, datasetSize);\n                // Look up the indirection for the actual surface brick, which may differ\n                // from the current brick when the crossing straddles a brick boundary\n                let surfaceBrickIdx = floor(surfaceVoxel / LOGICAL_BRICK_SIZE);\n                let surfaceIndirection = lookupIndirection(surfaceBrickIdx);\n                let surfaceLodScale = getLodScale(surfaceIndirection);\n                let gradient = computeGradient(surfaceVoxel, surfaceIndirection, surfaceLodScale);\n\n                if (length(gradient) >= 0.001) {\n                    let normal = -normalize(gradient);\n                    let tfColor = textureSampleLevel(tfTexture, tfSampler, vec2f(isoValue, 0.5), 0.0);\n                    let shaded = phongLighting(normal, -rayDir, tfColor.rgb);\n                    return vec4f(shaded * depthFade(tSurface), 1.0);\n                }\n            }\n\n            prevDensity = density;\n            prevT = tSample;\n            tSample += brick.stepSize;\n        }\n\n        t = nextBrickT(brick);\n    }\n\n    // No isosurface found\n    return vec4f(0.0, 0.0, 0.0, 0.0);\n}\n";
+  const mipWGSL = "// Maximum Intensity Projection (MIP) rendering with windowing\n\nfn rayMarchMIP(\n    rayOrigin: vec3f, rayDir: vec3f, tStart: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f\n) -> vec4f {\n    let invDir = 1.0 / rayDir;\n\n    // Get windowing parameters from uniforms\n    let windowCenter = uniforms.windowCenter;\n    let windowWidth = uniforms.windowWidth;\n\n    // precompute per-channel windowing constants and premultiplied colours,\n    // plus a bitmask of the visible channels (alpha > 0)\n    var chLower: array<f32, 6>;\n    var chInvWidth: array<f32, 6>;\n    var chColor: array<vec3f, 6>;\n    var visible = 0u;\n    if (NUM_CHANNELS > 1u) {\n        for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n            let ww = max(chWindowWidth(ch), 0.0001);\n            chLower[ch] = chWindowCenter(ch) - ww * 0.5;\n            chInvWidth[ch] = 1.0 / ww;\n            let c = uniforms.channelColors[ch];\n            chColor[ch] = c.rgb * c.a;\n            if (c.a > 0.0) { visible |= 1u << ch; }\n        }\n    }\n\n    // precompute float normalisation\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    let jitterFrac = rayJitter(rayDir);\n\n    // Windowed, depth-faded maxima: single-channel scalar, multi per channel.\n    // Fading before the maximum (depth-weighted MIP) lets nearer structures\n    // win over brighter ones deep behind them.\n    var maxDensity = 0.0;\n    var chMax: array<f32, 6>;\n    var t = tStart;\n    var tSample = -1.0;\n\n    for (var brickIter = 0u; brickIter < MAX_BRICK_TRAVERSALS; brickIter++) {\n        if (t >= tEnd) { break; }\n\n        let brick = setupBrick(rayOrigin, rayDir, invDir, t, tEnd, normalizedSize, datasetSize);\n\n        // Channels whose stored maximum could still raise their running\n        // maximum; once none can (even at full intensity, faded to here) the\n        // ray is done. The fade only falls along the ray, so the brick's entry\n        // bounds it.\n        let fadeHere = depthFade(t);\n        var mask = 0u;\n        var open = false;\n        if (NUM_CHANNELS > 1u) {\n            for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                if ((visible & (1u << ch)) == 0u || chMax[ch] >= fadeHere) { continue; }\n                open = true;\n                if (brick.valid) {\n                    let d = clamp((brickMax(brick.slot, ch, floatInvRange) - chLower[ch]) * chInvWidth[ch], 0.0, 1.0);\n                    if (d * fadeHere > chMax[ch]) { mask |= 1u << ch; }\n                }\n            }\n        } else {\n            open = maxDensity < fadeHere;\n            if (brick.valid && applyWindow(brickMax(brick.slot, 0u, floatInvRange), windowCenter, windowWidth) * fadeHere > maxDensity) {\n                mask = 1u;\n            }\n        }\n        if (!open) { break; }\n        if (mask == 0u) {\n            t = nextBrickT(brick);\n            continue;\n        }\n\n        if (tSample < 0.0) {\n            tSample = t + jitterFrac * brick.stepSize;\n        } else if (tSample < t) {\n            let steps = ceil((t - tSample) / brick.stepSize);\n            tSample += steps * brick.stepSize;\n        }\n\n        for (var i = 0u; i < brick.numSteps; i++) {\n            if (tSample > brick.tEnd) { break; }\n\n            let pos = rayOrigin + rayDir * tSample;\n            let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n            let fade = depthFade(tSample);\n\n            if (NUM_CHANNELS > 1u) {\n                for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n                    if ((mask & (1u << ch)) == 0u) { continue; }\n                    let raw = sampleAtlasChAffine(ch, voxel, brick.atlasOffset, brick.atlasScale);\n                    let norm = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                    let density = clamp((norm - chLower[ch]) * chInvWidth[ch], 0.0, 1.0);\n                    chMax[ch] = max(chMax[ch], density * fade);\n                }\n            } else {\n                let rawDensity = sampleAtlasAffine(voxel, brick.atlasOffset, brick.atlasScale);\n                let density = clamp((rawDensity - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n                maxDensity = max(maxDensity, applyWindow(density, windowCenter, windowWidth) * fade);\n            }\n\n            tSample += brick.stepSize;\n        }\n\n        t = nextBrickT(brick);\n    }\n\n    if (NUM_CHANNELS > 1u) {\n        // Composite per-channel max densities with channel colors\n        var rgb = vec3f(0.0);\n        var peak = 0.0;\n        for (var ch = 0u; ch < NUM_CHANNELS; ch++) {\n            if ((visible & (1u << ch)) == 0u) { continue; }\n            rgb += chMax[ch] * chColor[ch];\n            peak = max(peak, chMax[ch]);\n        }\n        return vec4f(rgb, peak);\n    }\n\n    // Single-channel: TF lookup at the (already windowed) maximum\n    let windowedDensity = maxDensity;\n    let tfColor = textureSampleLevel(tfTexture, tfSampler, vec2f(windowedDensity, 0.5), 0.0);\n    // Premultiplied output: alpha = windowed max density so the compute\n    // entry point composites the background correctly.\n    return vec4f(tfColor.rgb * windowedDensity, windowedDensity);\n}\n";
+  const raymarchingWGSL = "// Ray marching core - brick traversal and integration\n\n// Brick setup information\nstruct BrickInfo {\n    indirection: vec4u,\n    lodScale: f32,\n    tEnd: f32,\n    numSteps: u32,\n    stepSize: f32,\n    valid: bool,\n    // Linear atlas slot index (for slotMax)\n    slot: u32,\n    // affine atlas transform: atlasPos = atlasOffset + voxelPos * atlasScale\n    // precomputed per brick to replace fmod + divides in the hot loop\n    atlasOffset: vec3f,\n    atlasScale: f32,\n}\n\n// Set up brick traversal parameters\nfn setupBrick(\n    rayOrigin: vec3f, rayDir: vec3f, invDir: vec3f, t: f32, tEnd: f32,\n    normalizedSize: vec3f, datasetSize: vec3f\n) -> BrickInfo {\n    var info: BrickInfo;\n\n    let samplePos = rayOrigin + rayDir * t;\n    let voxelPos = clamp(\n        normalizedToVoxel(samplePos, normalizedSize, datasetSize),\n        vec3f(0.0),\n        datasetSize - vec3f(0.001)\n    );\n    let brickIndex = floor(voxelPos / LOGICAL_BRICK_SIZE);\n\n    let brickMinVoxel = brickIndex * LOGICAL_BRICK_SIZE;\n    let brickMaxVoxel = brickMinVoxel + LOGICAL_BRICK_SIZE;\n    let brickMinWorld = voxelToNormalized(brickMinVoxel, normalizedSize, datasetSize);\n    let brickMaxWorld = voxelToNormalized(brickMaxVoxel, normalizedSize, datasetSize);\n\n    let tBrick = intersectBox(rayOrigin, invDir, brickMinWorld, brickMaxWorld);\n    info.tEnd = min(tBrick.y, tEnd);\n\n    info.indirection = lookupIndirection(brickIndex);\n    // w=0 means not loaded, w=255 means known empty - both are invalid\n    info.valid = info.indirection.w > 0u && info.indirection.w < 255u;\n\n    if (info.valid) {\n        info.lodScale = getLodScale(info.indirection);\n        info.slot = (info.indirection.z * ATLAS_GRID + info.indirection.y) * ATLAS_GRID + info.indirection.x;\n\n        // LOD-adaptive step size \u2014 coarse bricks use larger steps\n        // compositing uses exact Beer-Lambert (1 - exp2)\n        let brickWorldSize = length(brickMaxWorld - brickMinWorld);\n        let brickLength = info.tEnd - t;\n        let lodStepMul = min(info.lodScale, 4.0);\n        info.stepSize = (brickWorldSize / STEPS_PER_BRICK) * lodStepMul * uniforms.stepScale;\n        info.numSteps = max(1u, u32(ceil(brickLength / info.stepSize)) + 1u);\n\n        // precompute affine atlas transform for the hot loop\n        let coarseBrickOrigin = floor(brickIndex / info.lodScale) * info.lodScale * LOGICAL_BRICK_SIZE;\n        info.atlasScale = 1.0 / (info.lodScale * ATLAS_SIZE);\n        // BORDER only \u2014 must match the corrected sampleAtlas / sampleAtlasCh\n        // (no extra half-texel; see sampling.wgsl for the derivation).\n        info.atlasOffset = vec3f(info.indirection.xyz) * PHYSICAL_BRICK_SIZE / ATLAS_SIZE\n                         + BORDER / ATLAS_SIZE\n                         - coarseBrickOrigin * info.atlasScale;\n    }\n\n    return info;\n}\n\n// Sample-comb offset in [0, 1) for this ray: a per-pixel random start\n// advanced by the golden ratio each frame, so the accumulated TAA frames\n// cover the step evenly rather than at random.\nfn rayJitter(rayDir: vec3f) -> f32 {\n    if (uniforms.jitter == 0u) { return 0.0; }\n    return fract(rand(rayToSeed(rayDir)) + f32(uniforms.frameIndex % 4096u) * 0.618034);\n}\n\n// Depth cue (core/depth-cue.ts): emission fades with distance `t` from the\n// camera; 1 = no fade.\nfn depthFade(t: f32) -> f32 {\n    return exp(-uniforms.depthCueScale * max(0.0, t - uniforms.depthCueNear));\n}\n\n// Ray parameter just past a brick's exit (scale-sensitive epsilon)\nfn nextBrickT(brick: BrickInfo) -> f32 {\n    return brick.tEnd + max(0.0001, brick.tEnd * 1e-6);\n}\n\n// Largest normalised value channel `ch` holds in an atlas slot, from the\n// per-slot maxima (slot-max.wgsl). Every sample in the brick is at most this.\nfn brickMax(slot: u32, ch: u32, floatInvRange: f32) -> f32 {\n    let raw = slotMax[slot * 2u + ch / 4u][ch % 4u];\n    return clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n}\n\n// Refine isosurface position using bisection with windowing.\n// Uses sampleWithIndirection so bisection across brick boundaries is correct.\nfn refineIsoSurfaceWindowed(\n    rayOrigin: vec3f, rayDir: vec3f, tLow: f32, tHigh: f32, isoValue: f32,\n    normalizedSize: vec3f, datasetSize: vec3f,\n    windowCenter: f32, windowWidth: f32\n) -> f32 {\n    var lo = tLow;\n    var hi = tHigh;\n    for (var i = 0u; i < 4u; i++) {\n        let mid = (lo + hi) * 0.5;\n        let pos = rayOrigin + rayDir * mid;\n        let voxel = normalizedToVoxel(pos, normalizedSize, datasetSize);\n        let rawDensity = sampleWithIndirection(voxel);\n        let normalizedDensity = clamp((rawDensity - uniforms.floatMin) / max(uniforms.floatMax - uniforms.floatMin, 0.0001), 0.0, 1.0);\n        let density = applyWindow(normalizedDensity, windowCenter, windowWidth);\n        if (density >= isoValue) { hi = mid; } else { lo = mid; }\n    }\n    return (lo + hi) * 0.5;\n}\n";
+  const samplingWGSL = "// Volume sampling functions with indirection table support\n\n// Indirection table lookup (exact integer lookup, no interpolation)\nfn lookupIndirection(brickIndex: vec3f) -> vec4u {\n    return textureLoad(indirectionTexture, vec3i(brickIndex), 0);\n}\n\n// Get the scale factor for a LOD level\nfn getLodScale(indirection: vec4u) -> f32 {\n    // w channel stores lod+1 (0 = not loaded, 1+ = lod level, 255 = empty)\n    let lodLevel = f32(indirection.w) - 1.0;\n    return exp2(lodLevel);\n}\n\n// Sample from the atlas texture using indirection mapping\nfn sampleAtlas(voxelPos: vec3f, indirection: vec4u, lodScale: f32) -> f32 {\n    // Position within the logical brick [0, LOGICAL_BRICK_SIZE)\n    let posInBrick = (voxelPos % (LOGICAL_BRICK_SIZE * lodScale)) / lodScale;\n    // Compute atlas base from integer slot indices (exact, no precision loss)\n    let atlasBase = vec3f(indirection.xyz) * PHYSICAL_BRICK_SIZE / ATLAS_SIZE;\n    // Offset by BORDER to skip the border voxel. posInBrick already carries\n    // the voxel-centre +0.5 (voxel i's centre lies at continuous coord i+0.5),\n    // so an extra +0.5 here shifted every sample by half a texel \u2014 half a\n    // *coarse* voxel at LOD>0 \u2014 misaligning adjacent LODs at transitions.\n    let atlasPos = atlasBase + ((posInBrick + BORDER) / ATLAS_SIZE);\n    return textureSampleLevel(volumeTexture, volumeSampler, atlasPos, 0.0).r;\n}\n\n// Per-channel window uniforms are packed as array<vec4f, 2> (ch0\u20133 in [0],\n// ch4\u20135 in [1].xy). Index with ch/4, ch%4.\nfn chWindowCenter(ch: u32) -> f32 {\n    return uniforms.channelWindowCenter[ch / 4u][ch % 4u];\n}\nfn chWindowWidth(ch: u32) -> f32 {\n    return uniforms.channelWindowWidth[ch / 4u][ch % 4u];\n}\n\nfn sampleAtlasChTexture(ch: u32, atlasPos: vec3f) -> f32 {\n    switch (ch) {\n        case 0u: { return textureSampleLevel(volumeTexture,  volumeSampler, atlasPos, 0.0).r; }\n        case 1u: { return textureSampleLevel(volumeTexture1, volumeSampler, atlasPos, 0.0).r; }\n        case 2u: { return textureSampleLevel(volumeTexture2, volumeSampler, atlasPos, 0.0).r; }\n        case 3u: { return textureSampleLevel(volumeTexture3, volumeSampler, atlasPos, 0.0).r; }\n        case 4u: { return textureSampleLevel(volumeTexture4, volumeSampler, atlasPos, 0.0).r; }\n        default: { return textureSampleLevel(volumeTexture5, volumeSampler, atlasPos, 0.0).r; }\n    }\n}\n\n// Sample from a specific channel atlas using the shared indirection mapping\nfn sampleAtlasCh(ch: u32, voxelPos: vec3f, indirection: vec4u, lodScale: f32) -> f32 {\n    let posInBrick = (voxelPos % (LOGICAL_BRICK_SIZE * lodScale)) / lodScale;\n    let atlasBase = vec3f(indirection.xyz) * PHYSICAL_BRICK_SIZE / ATLAS_SIZE;\n    let atlasPos = atlasBase + ((posInBrick + BORDER) / ATLAS_SIZE);\n    return sampleAtlasChTexture(ch, atlasPos);\n}\n\n// hot-path atlas sampling using precomputed affine transform\n// atlasOffset and atlasScale are computed once per brick in setupBrick\nfn sampleAtlasAffine(voxelPos: vec3f, atlasOffset: vec3f, atlasScale: f32) -> f32 {\n    let atlasPos = atlasOffset + voxelPos * atlasScale;\n    return textureSampleLevel(volumeTexture, volumeSampler, atlasPos, 0.0).r;\n}\n\n// multi-channel variant of the affine hot-path sampler.\nfn sampleAtlasChAffine(ch: u32, voxelPos: vec3f, atlasOffset: vec3f, atlasScale: f32) -> f32 {\n    let atlasPos = atlasOffset + voxelPos * atlasScale;\n    return sampleAtlasChTexture(ch, atlasPos);\n}\n\n// Sample with full indirection lookup\nfn sampleWithIndirection(voxelPos: vec3f) -> f32 {\n    let brickIndex = floor(voxelPos / LOGICAL_BRICK_SIZE);\n    let indirection = lookupIndirection(brickIndex);\n    // w=0: not loaded, w=255: known empty brick - both return 0\n    if (indirection.w == 0u || indirection.w == 255u) { return 0.0; }\n    let lodScale = getLodScale(indirection);\n    return sampleAtlas(voxelPos, indirection, lodScale);\n}\n\n// Sample at an offset, reusing the center brick's indirection when the offset\n// stays in the same brick. Falls back to full lookup at brick boundaries.\nfn sampleGradientOffset(\n    offsetPos: vec3f,\n    centerBrickIndex: vec3f,\n    indirection: vec4u,\n    lodScale: f32,\n) -> f32 {\n    let offsetBrickIndex = floor(offsetPos / LOGICAL_BRICK_SIZE);\n    if (all(offsetBrickIndex == centerBrickIndex)) {\n        return sampleAtlas(offsetPos, indirection, lodScale);\n    }\n    return sampleWithIndirection(offsetPos);\n}\n\n// Compute gradient at a position (for isosurface normals)\nfn computeGradient(voxelPos: vec3f, indirection: vec4u, lodScale: f32) -> vec3f {\n    let h = lodScale;\n    let centerBrickIndex = floor(voxelPos / LOGICAL_BRICK_SIZE);\n    let dx = sampleGradientOffset(voxelPos + vec3f(h, 0.0, 0.0), centerBrickIndex, indirection, lodScale) -\n             sampleGradientOffset(voxelPos - vec3f(h, 0.0, 0.0), centerBrickIndex, indirection, lodScale);\n    let dy = sampleGradientOffset(voxelPos + vec3f(0.0, h, 0.0), centerBrickIndex, indirection, lodScale) -\n             sampleGradientOffset(voxelPos - vec3f(0.0, h, 0.0), centerBrickIndex, indirection, lodScale);\n    let dz = sampleGradientOffset(voxelPos + vec3f(0.0, 0.0, h), centerBrickIndex, indirection, lodScale) -\n             sampleGradientOffset(voxelPos - vec3f(0.0, 0.0, h), centerBrickIndex, indirection, lodScale);\n    return vec3f(dx, dy, dz);\n}\n";
+  const slicePlanesWGSL = "// Axis-aligned slice planes: three instanced quads (X, Y, Z) sampled from the atlas.\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n    @location(0)       voxelPos: vec3f,\n}\n\n@vertex\nfn vs(\n    @builtin(vertex_index)   vi: u32,\n    @builtin(instance_index) ii: u32,\n) -> VertexOut {\n    var out: VertexOut;\n    out.voxelPos = vec3f(0.0);\n\n    // Per-instance enable check \u2014 clip away disabled planes\n    var enabled = false;\n    if      (ii == 0u) { enabled = uniforms.sliceXEnabled != 0u; }\n    else if (ii == 1u) { enabled = uniforms.sliceYEnabled != 0u; }\n    else               { enabled = uniforms.sliceZEnabled != 0u; }\n\n    if (!enabled) {\n        out.position = vec4f(2.0, 2.0, 2.0, 1.0); // outside NDC, triangle discarded\n        return out;\n    }\n\n    // Two-triangle quad (CCW): UV at each corner\n    let quad_uv = array<vec2f, 6>(\n        vec2f(0.0, 0.0), vec2f(1.0, 0.0), vec2f(0.0, 1.0),\n        vec2f(1.0, 0.0), vec2f(1.0, 1.0), vec2f(0.0, 1.0),\n    );\n    let uv = quad_uv[vi];\n    let ns = uniforms.normalizedSize;\n    var pos = vec3f(0.0);\n\n    if (ii == 0u) {\n        // X-slice: YZ quad, X locked\n        pos = vec3f(\n            (uniforms.slicePositions.x - 0.5) * ns.x,\n            (uv.x - 0.5) * ns.y,\n            (uv.y - 0.5) * ns.z,\n        );\n    } else if (ii == 1u) {\n        // Y-slice: XZ quad, Y locked\n        pos = vec3f(\n            (uv.x - 0.5) * ns.x,\n            (uniforms.slicePositions.y - 0.5) * ns.y,\n            (uv.y - 0.5) * ns.z,\n        );\n    } else {\n        // Z-slice: XY quad, Z locked\n        pos = vec3f(\n            (uv.x - 0.5) * ns.x,\n            (uv.y - 0.5) * ns.y,\n            (uniforms.slicePositions.z - 0.5) * ns.z,\n        );\n    }\n\n    out.position = uniforms.mvp * vec4f(pos, 1.0);\n    out.voxelPos = normalizedToVoxel(pos, ns, uniforms.datasetSize);\n    return out;\n}\n\n@fragment\nfn fs(@location(0) voxelPos: vec3f) -> @location(0) vec4f {\n    // The same image as the 2D slice panels, opaque over the background.\n    return vec4f(sliceOverBackground(sampleSliceColor(voxelPos), uniforms.background), 1.0);\n}\n";
+  const sliceSampleWGSL = "// Cross-section colour at one point: shared by the 3D slice planes and the 2D\n// slice panels, so both show the same image. Needs a `uniforms` with\n// datasetSize, numChannels, floatMin/floatMax, windowCenter/windowWidth and\n// the per-channel colours and windows.\n\n// Premultiplied (rgb, alpha) at `voxelPos` (finest-level voxel units).\n// Multichannel adds the windowed channels in their colours, as MIP composites\n// its maxima; one channel is windowed through the transfer function. Bricks\n// not loaded yet, and known-empty ones, are transparent.\nfn sampleSliceColor(voxelPos: vec3f) -> vec4f {\n    let p = clamp(voxelPos, vec3f(0.0), uniforms.datasetSize - vec3f(0.001));\n    let indirection = lookupIndirection(floor(p / LOGICAL_BRICK_SIZE));\n    if (indirection.w == 0u || indirection.w == 255u) { return vec4f(0.0); }\n    let lodScale = getLodScale(indirection);\n    let floatInvRange = 1.0 / max(uniforms.floatMax - uniforms.floatMin, 0.0001);\n\n    if (uniforms.numChannels > 1u) {\n        var rgb = vec3f(0.0);\n        var peak = 0.0;\n        for (var ch = 0u; ch < uniforms.numChannels; ch++) {\n            let c = uniforms.channelColors[ch];\n            if (c.a <= 0.0) { continue; }\n            let raw = sampleAtlasCh(ch, p, indirection, lodScale);\n            let norm = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n            let ww = max(chWindowWidth(ch), 0.0001);\n            let d = clamp((norm - (chWindowCenter(ch) - ww * 0.5)) / ww, 0.0, 1.0);\n            rgb += d * c.rgb * c.a;\n            peak = max(peak, d);\n        }\n        return vec4f(rgb, peak);\n    }\n\n    let raw = sampleAtlas(p, indirection, lodScale);\n    let density = clamp((raw - uniforms.floatMin) * floatInvRange, 0.0, 1.0);\n    let w = applyWindow(density, uniforms.windowCenter, uniforms.windowWidth);\n    let tf = textureSampleLevel(tfTexture, tfSampler, vec2f(w, 0.5), 0.0);\n    return vec4f(tf.rgb * tf.a, tf.a);\n}\n\n// Opaque colour of a cross-section point over the background.\nfn sliceOverBackground(c: vec4f, background: vec4f) -> vec3f {\n    return min(c.rgb + background.rgb * (1.0 - c.a), vec3f(1.0));\n}\n";
+  const sliceViewWGSL = "// 2D slice panel: one axis-aligned cross-section, looked at straight on, with\n// crosshair lines through the cursor (the panel's centre) marking the other\n// two planes.\n\nstruct VertexOut {\n    @builtin(position) position: vec4f,\n}\n\n@vertex\nfn vs(@builtin(vertex_index) vi: u32) -> VertexOut {\n    let corners = array<vec2f, 3>(vec2f(-1.0, -1.0), vec2f(3.0, -1.0), vec2f(-1.0, 3.0));\n    var out: VertexOut;\n    out.position = vec4f(corners[vi], 0.0, 1.0);\n    return out;\n}\n\n@fragment\nfn fs(@builtin(position) frag: vec4f) -> @location(0) vec4f {\n    // Device pixels from the panel centre (y down).\n    let px = frag.xy - uniforms.screenSize * 0.5;\n    let world = uniforms.center\n        + uniforms.axisRight * (px.x * uniforms.worldPerPixel)\n        + uniforms.axisDown * (px.y * uniforms.worldPerPixel);\n    let unit = world / uniforms.normalizedSize + 0.5;\n\n    var color = uniforms.outside.rgb;\n    if (all(unit >= vec3f(0.0)) && all(unit <= vec3f(1.0))) {\n        color = sliceOverBackground(sampleSliceColor(unit * uniforms.datasetSize), uniforms.background);\n    }\n\n    let hw = uniforms.crosshairWidth * 0.5;\n    if (hw > 0.0) {\n        let right = uniforms.crosshairRight;\n        let down = uniforms.crosshairDown;\n        if (px.x >= -hw && px.x < hw) {\n            color = mix(color, right.rgb, right.a);\n        } else if (px.y >= -hw && px.y < hw) {\n            color = mix(color, down.rgb, down.a);\n        }\n    }\n    return vec4f(color, 1.0);\n}\n";
+  const slotMaxWGSL = "// Per-slot channel maxima for empty-space skipping. One workgroup reduces one\n// job (slot * SLOT_STRIDE + channel) over the whole physical brick \u2014 border\n// included, since trilinear samples near a brick face blend in border voxels.\n\nconst PHYSICAL_BRICK_SIZE: u32 = 66u;\nconst ATLAS_GRID: u32 = 10u;\nconst SLOT_STRIDE: u32 = 8u;\nconst THREADS: u32 = 128u;\n\n@group(0) @binding(0) var<storage, read> jobs: array<u32>;\n@group(0) @binding(1) var<storage, read_write> slotMax: array<f32>;\n@group(0) @binding(2) var atlas0: texture_3d<f32>;\n@group(0) @binding(3) var atlas1: texture_3d<f32>;\n@group(0) @binding(4) var atlas2: texture_3d<f32>;\n@group(0) @binding(5) var atlas3: texture_3d<f32>;\n@group(0) @binding(6) var atlas4: texture_3d<f32>;\n@group(0) @binding(7) var atlas5: texture_3d<f32>;\n\nvar<workgroup> partial: array<f32, THREADS>;\n\n// Max over this thread's share of the brick's rows (one row = 66 voxels in x).\nfn rowsMax(atlas: texture_3d<f32>, origin: vec3u, thread: u32) -> f32 {\n    let b = PHYSICAL_BRICK_SIZE;\n    var m = -1e30;\n    for (var row = thread; row < b * b; row += THREADS) {\n        let start = origin + vec3u(0u, row % b, row / b);\n        for (var x = 0u; x < b; x++) {\n            m = max(m, textureLoad(atlas, start + vec3u(x, 0u, 0u), 0).r);\n        }\n    }\n    return m;\n}\n\n@compute @workgroup_size(THREADS)\nfn main(\n    @builtin(workgroup_id) wg: vec3u,\n    @builtin(local_invocation_index) thread: u32,\n) {\n    let job = jobs[wg.x];\n    let slot = job / SLOT_STRIDE;\n    let g = ATLAS_GRID;\n    let origin = vec3u(slot % g, (slot / g) % g, slot / (g * g)) * PHYSICAL_BRICK_SIZE;\n\n    var m: f32;\n    switch (job % SLOT_STRIDE) {\n        case 0u: { m = rowsMax(atlas0, origin, thread); }\n        case 1u: { m = rowsMax(atlas1, origin, thread); }\n        case 2u: { m = rowsMax(atlas2, origin, thread); }\n        case 3u: { m = rowsMax(atlas3, origin, thread); }\n        case 4u: { m = rowsMax(atlas4, origin, thread); }\n        default: { m = rowsMax(atlas5, origin, thread); }\n    }\n    partial[thread] = m;\n    workgroupBarrier();\n\n    for (var stride = THREADS / 2u; stride > 0u; stride /= 2u) {\n        if (thread < stride) {\n            partial[thread] = max(partial[thread], partial[thread + stride]);\n        }\n        workgroupBarrier();\n    }\n    if (thread == 0u) {\n        slotMax[job] = partial[0];\n    }\n}\n";
+  function typeInfo(type) {
+    switch (type) {
+      case "f32":
+      case "u32":
+      case "i32":
+        return {
+          size: 4,
+          align: 4
+        };
+      case "vec2f":
+        return {
+          size: 8,
+          align: 8
+        };
+      case "vec3f":
+        return {
+          size: 12,
+          align: 16
+        };
+      case "vec4f":
+        return {
+          size: 16,
+          align: 16
+        };
+      case "mat4x4f":
+        return {
+          size: 64,
+          align: 16
+        };
+      default: {
+        const m = type.match(/^array<vec4f, (\d+)>$/);
+        if (!m) throw new Error(`Unknown WGSL type: ${type}`);
+        return {
+          size: 16 * Number(m[1]),
+          align: 16
+        };
+      }
+    }
+  }
+  function alignUp(offset, align) {
+    return offset + align - 1 & ~(align - 1);
+  }
+  function defineUniformStruct(fields) {
+    let offset = 0;
+    let maxAlign = 0;
+    const offsets = {};
+    const lines = [];
+    for (const { name, type } of fields) {
+      const info = typeInfo(type);
+      offset = alignUp(offset, info.align);
+      offsets[name] = offset;
+      lines.push(`    ${name}: ${type},`);
+      offset += info.size;
+      maxAlign = Math.max(maxAlign, info.align);
+    }
+    offset = alignUp(offset, maxAlign);
+    return {
+      fields: lines.join("\n"),
+      offsets,
+      size: offset
+    };
+  }
+  const COMPUTE_UNIFORMS = defineUniformStruct([
+    {
+      name: "inverseViewProj",
+      type: "mat4x4f"
+    },
+    {
+      name: "cameraPos",
+      type: "vec3f"
+    },
+    {
+      name: "datasetSize",
+      type: "vec3f"
+    },
+    {
+      name: "normalizedSize",
+      type: "vec3f"
+    },
+    {
+      name: "isoValue",
+      type: "f32"
+    },
+    {
+      name: "screenSize",
+      type: "vec2f"
+    },
+    {
+      name: "frameIndex",
+      type: "u32"
+    },
+    {
+      name: "jitter",
+      type: "u32"
+    },
+    {
+      name: "windowCenter",
+      type: "f32"
+    },
+    {
+      name: "windowWidth",
+      type: "f32"
+    },
+    {
+      name: "floatMin",
+      type: "f32"
+    },
+    {
+      name: "floatMax",
+      type: "f32"
+    },
+    {
+      name: "clipMin",
+      type: "vec3f"
+    },
+    {
+      name: "densityScale",
+      type: "f32"
+    },
+    {
+      name: "clipMax",
+      type: "vec3f"
+    },
+    {
+      name: "channelColors",
+      type: "array<vec4f, 6>"
+    },
+    {
+      name: "channelWindowCenter",
+      type: "array<vec4f, 2>"
+    },
+    {
+      name: "channelWindowWidth",
+      type: "array<vec4f, 2>"
+    },
+    {
+      name: "background",
+      type: "vec4f"
+    },
+    {
+      name: "earlyExitAlpha",
+      type: "f32"
+    },
+    {
+      name: "stepScale",
+      type: "f32"
+    },
+    {
+      name: "depthCueNear",
+      type: "f32"
+    },
+    {
+      name: "depthCueScale",
+      type: "f32"
+    }
+  ]);
+  const SLICE_UNIFORMS = defineUniformStruct([
+    {
+      name: "mvp",
+      type: "mat4x4f"
+    },
+    {
+      name: "normalizedSize",
+      type: "vec3f"
+    },
+    {
+      name: "datasetSize",
+      type: "vec3f"
+    },
+    {
+      name: "windowCenter",
+      type: "f32"
+    },
+    {
+      name: "windowWidth",
+      type: "f32"
+    },
+    {
+      name: "floatMin",
+      type: "f32"
+    },
+    {
+      name: "floatMax",
+      type: "f32"
+    },
+    {
+      name: "slicePositions",
+      type: "vec3f"
+    },
+    {
+      name: "sliceXEnabled",
+      type: "u32"
+    },
+    {
+      name: "sliceYEnabled",
+      type: "u32"
+    },
+    {
+      name: "sliceZEnabled",
+      type: "u32"
+    },
+    {
+      name: "numChannels",
+      type: "u32"
+    },
+    {
+      name: "channelColors",
+      type: "array<vec4f, 6>"
+    },
+    {
+      name: "channelWindowCenter",
+      type: "array<vec4f, 2>"
+    },
+    {
+      name: "channelWindowWidth",
+      type: "array<vec4f, 2>"
+    },
+    {
+      name: "background",
+      type: "vec4f"
+    }
+  ]);
+  const SLICE_VIEW_UNIFORMS = defineUniformStruct([
+    {
+      name: "center",
+      type: "vec3f"
+    },
+    {
+      name: "worldPerPixel",
+      type: "f32"
+    },
+    {
+      name: "axisRight",
+      type: "vec3f"
+    },
+    {
+      name: "crosshairWidth",
+      type: "f32"
+    },
+    {
+      name: "axisDown",
+      type: "vec3f"
+    },
+    {
+      name: "numChannels",
+      type: "u32"
+    },
+    {
+      name: "normalizedSize",
+      type: "vec3f"
+    },
+    {
+      name: "windowCenter",
+      type: "f32"
+    },
+    {
+      name: "datasetSize",
+      type: "vec3f"
+    },
+    {
+      name: "windowWidth",
+      type: "f32"
+    },
+    {
+      name: "screenSize",
+      type: "vec2f"
+    },
+    {
+      name: "floatMin",
+      type: "f32"
+    },
+    {
+      name: "floatMax",
+      type: "f32"
+    },
+    {
+      name: "background",
+      type: "vec4f"
+    },
+    {
+      name: "outside",
+      type: "vec4f"
+    },
+    {
+      name: "crosshairRight",
+      type: "vec4f"
+    },
+    {
+      name: "crosshairDown",
+      type: "vec4f"
+    },
+    {
+      name: "channelColors",
+      type: "array<vec4f, 6>"
+    },
+    {
+      name: "channelWindowCenter",
+      type: "array<vec4f, 2>"
+    },
+    {
+      name: "channelWindowWidth",
+      type: "array<vec4f, 2>"
+    }
+  ]);
+  const wireframeWGSL = "// Wireframe rendering shader for proxy box outline\n\nstruct Uniforms {\n    mvp: mat4x4f,\n}\n\n@group(0) @binding(0) var<uniform> uniforms: Uniforms;\n\n@vertex\nfn vs(@location(0) pos: vec3f) -> @builtin(position) vec4f {\n    return uniforms.mvp * vec4f(pos, 1.0);\n}\n\n@fragment\nfn fs() -> @location(0) vec4f {\n    return vec4f(1.0, 1.0, 1.0, 1.0);\n}\n";
+  function injectConfig(shader, atlasSize = ATLAS_SIZE) {
+    return shader.replace(/LOGICAL_BRICK_SIZE: f32 = \d+\.0/, `LOGICAL_BRICK_SIZE: f32 = ${LOGICAL_BRICK_SIZE}.0`).replace(/PHYSICAL_BRICK_SIZE: f32 = \d+\.0/, `PHYSICAL_BRICK_SIZE: f32 = ${PHYSICAL_BRICK_SIZE}.0`).replace(/ATLAS_SIZE: f32 = \d+\.0/, `ATLAS_SIZE: f32 = ${atlasSize}.0`).replace(/ATLAS_GRID: u32 = \d+u/, `ATLAS_GRID: u32 = ${atlasSize / PHYSICAL_BRICK_SIZE}u`).replace(/MAX_BRICK_TRAVERSALS: u32 = \d+u/, `MAX_BRICK_TRAVERSALS: u32 = ${MAX_BRICK_TRAVERSALS}u`);
+  }
+  const sharedBindings = `
+@group(0) @binding(1) var volumeSampler: sampler;
+@group(0) @binding(2) var volumeTexture: texture_3d<f32>;
+@group(0) @binding(3) var tfSampler: sampler;
+@group(0) @binding(4) var tfTexture: texture_2d<f32>;
+@group(0) @binding(6) var indirectionTexture: texture_3d<u32>;
+@group(0) @binding(8) var volumeTexture1: texture_3d<f32>;
+@group(0) @binding(9) var volumeTexture2: texture_3d<f32>;
+@group(0) @binding(10) var volumeTexture3: texture_3d<f32>;
+@group(0) @binding(11) var volumeTexture4: texture_3d<f32>;
+@group(0) @binding(12) var volumeTexture5: texture_3d<f32>;
+`;
+  function buildSharedCode(atlasSize) {
+    return [
+      injectConfig(commonWGSL, atlasSize),
+      samplingWGSL,
+      compositingWGSL
+    ].join("\n");
+  }
+  const RENDER_MODE = {
+    dvr: 0,
+    mip: 1,
+    iso: 2
+  };
+  function buildComputeShader(atlasSize = ATLAS_SIZE) {
+    return `
+override RENDER_MODE: u32 = 0u;
+override NUM_CHANNELS: u32 = 1u;
+
+struct Uniforms {
+${COMPUTE_UNIFORMS.fields}
+}
+
+${buildSharedCode(atlasSize)}
+
+@group(0) @binding(0) var<uniform> uniforms: Uniforms;
+${sharedBindings}
+@group(0) @binding(7) var outputTexture: texture_storage_2d<rgba16float, write>;
+@group(0) @binding(13) var<storage, read> slotMax: array<vec4f>;
+
+${raymarchingWGSL}
+${dvrWGSL}
+${mipWGSL}
+${isoWGSL}
+
+@compute @workgroup_size(8, 8, 1)
+fn main(@builtin(global_invocation_id) globalId: vec3u) {
+    let pixelCoord = vec2i(globalId.xy);
+    let screenSize = vec2i(uniforms.screenSize);
+
+    if (pixelCoord.x >= screenSize.x || pixelCoord.y >= screenSize.y) { return; }
+
+    let ndc = vec2f(
+        (f32(pixelCoord.x) + 0.5) / f32(screenSize.x) * 2.0 - 1.0,
+        1.0 - (f32(pixelCoord.y) + 0.5) / f32(screenSize.y) * 2.0
+    );
+
+    let nearPoint = uniforms.inverseViewProj * vec4f(ndc, -1.0, 1.0);
+    let farPoint = uniforms.inverseViewProj * vec4f(ndc, 1.0, 1.0);
+    let near = nearPoint.xyz / nearPoint.w;
+    let far = farPoint.xyz / farPoint.w;
+
+    let rayOrigin = uniforms.cameraPos;
+    let rayDir = normalize(far - near);
+
+    // The clip box (0\u20131 per axis) lies inside the volume, so one
+    // intersection covers both.
+    let ns = uniforms.normalizedSize;
+    let hit = intersectBox(
+        rayOrigin, 1.0 / rayDir,
+        (clamp(uniforms.clipMin, vec3f(0.0), vec3f(1.0)) - 0.5) * ns,
+        (clamp(uniforms.clipMax, vec3f(0.0), vec3f(1.0)) - 0.5) * ns
+    );
+    let tStart = max(hit.x, 0.0);
+
+    let bg = uniforms.background;
+    if (tStart >= hit.y) {
+        textureStore(outputTexture, pixelCoord, bg);
+        return;
+    }
+
+    var result: vec4f;
+    if (RENDER_MODE == ${RENDER_MODE.mip}u) {
+        result = rayMarchMIP(rayOrigin, rayDir, tStart, hit.y, ns, uniforms.datasetSize);
+    } else if (RENDER_MODE == ${RENDER_MODE.iso}u) {
+        result = rayMarchISO(rayOrigin, rayDir, tStart, hit.y, ns, uniforms.datasetSize, uniforms.isoValue);
+    } else {
+        result = rayMarchDVR(rayOrigin, rayDir, tStart, hit.y, ns, uniforms.datasetSize);
+    }
+
+    // Premultiplied "over" onto the background (bg.a = 0 keeps the volume's alpha).
+    let finalColor = result.rgb + bg.rgb * (1.0 - result.a);
+    let finalAlpha = result.a + bg.a * (1.0 - result.a);
+    textureStore(outputTexture, pixelCoord, vec4f(finalColor, finalAlpha));
+}
+`;
+  }
+  function buildSlotMaxShader(atlasSize) {
+    return slotMaxWGSL.replace(/PHYSICAL_BRICK_SIZE: u32 = \d+u/, `PHYSICAL_BRICK_SIZE: u32 = ${PHYSICAL_BRICK_SIZE}u`).replace(/ATLAS_GRID: u32 = \d+u/, `ATLAS_GRID: u32 = ${atlasSize / PHYSICAL_BRICK_SIZE}u`);
+  }
+  const wireframeShader = wireframeWGSL;
+  const axisShader = axisWGSL;
+  const blitShader = blitWGSL;
+  const accumulateShader = accumulateWGSL;
+  function buildSlicePlanesShader(atlasSize = ATLAS_SIZE) {
+    return [
+      `struct Uniforms {
+${SLICE_UNIFORMS.fields}
+}`,
+      `@group(0) @binding(0) var<uniform> uniforms: Uniforms;`,
+      sharedBindings,
+      injectConfig(commonWGSL, atlasSize),
+      samplingWGSL,
+      sliceSampleWGSL,
+      slicePlanesWGSL
+    ].join("\n");
+  }
+  function buildSliceViewShader(atlasSize = ATLAS_SIZE) {
+    return [
+      `struct Uniforms {
+${SLICE_VIEW_UNIFORMS.fields}
+}`,
+      `@group(0) @binding(0) var<uniform> uniforms: Uniforms;`,
+      sharedBindings,
+      injectConfig(commonWGSL, atlasSize),
+      samplingWGSL,
+      sliceSampleWGSL,
+      sliceViewWGSL
+    ].join("\n");
+  }
   function createBox(size) {
     const [sx, sy, sz] = size;
     const hx = sx / 2, hy = sy / 2, hz = sz / 2;
@@ -12860,6 +12593,11 @@ fn fs(@builtin(position) pos: vec4f) -> @location(0) vec4f {
       this.scaleSets = /* @__PURE__ */ new Map();
       this.prevVP = null;
       this.outlineScratch = new Float32Array(3 * 8 * 6);
+      this.outlinePosition = [
+        Number.NaN,
+        Number.NaN,
+        Number.NaN
+      ];
       this.screenWidth = 1;
       this.screenHeight = 1;
       this.frameIndex = 0;
@@ -13072,19 +12810,7 @@ fn fs(@builtin(position) pos: vec4f) -> @location(0) vec4f {
           entryPoint: "fs",
           targets: [
             {
-              format,
-              blend: {
-                color: {
-                  srcFactor: "src-alpha",
-                  dstFactor: "one-minus-src-alpha",
-                  operation: "add"
-                },
-                alpha: {
-                  srcFactor: "one",
-                  dstFactor: "one-minus-src-alpha",
-                  operation: "add"
-                }
-              }
+              format
             }
           ]
         },
@@ -13676,60 +13402,26 @@ fn fs(@builtin(position) pos: vec4f) -> @location(0) vec4f {
       this.device.queue.writeBuffer(this.sliceUniformBuffer, 0, d);
     }
     updateSliceOutlines() {
+      const at = this.outlinePosition;
+      if (at[0] === this.sliceX && at[1] === this.sliceY && at[2] === this.sliceZ) {
+        return;
+      }
+      at[0] = this.sliceX;
+      at[1] = this.sliceY;
+      at[2] = this.sliceZ;
       const ns = this.config.normalizedSize;
-      const positions = [
-        this.sliceX,
-        this.sliceY,
-        this.sliceZ
-      ];
       const out = this.outlineScratch;
       let i = 0;
-      const corner = (n, h, v, sh, sv) => {
-        const p = [
-          0,
-          0,
-          0
-        ];
-        p[n] = (positions[n] - 0.5) * ns[n];
-        p[h] = sh * ns[h] * 0.5;
-        p[v] = sv * ns[v] * 0.5;
-        const c = SLICE_AXIS_COLORS[n];
-        out.set([
-          p[0],
-          p[1],
-          p[2],
-          c[0],
-          c[1],
-          c[2]
-        ], i);
-        i += 6;
-      };
       for (let n = 0; n < 3; n++) {
         const h = (n + 1) % 3;
         const v = (n + 2) % 3;
-        const loop = [
-          [
-            -1,
-            -1
-          ],
-          [
-            1,
-            -1
-          ],
-          [
-            1,
-            1
-          ],
-          [
-            -1,
-            1
-          ]
-        ];
-        for (let k = 0; k < 4; k++) {
-          const a = loop[k];
-          const b = loop[(k + 1) % 4];
-          corner(n, h, v, a[0], a[1]);
-          corner(n, h, v, b[0], b[1]);
+        for (let e = 0; e < 8; e++) {
+          const k = e + 1 >> 1 & 3;
+          out[i + n] = (at[n] - 0.5) * ns[n];
+          out[i + h] = (k === 1 || k === 2 ? 0.5 : -0.5) * ns[h];
+          out[i + v] = (k >= 2 ? 0.5 : -0.5) * ns[v];
+          out.set(SLICE_AXIS_COLORS[n], i + 3);
+          i += 6;
         }
       }
       this.device.queue.writeBuffer(this.outlineVertexBuffer, 0, out);
@@ -14834,6 +14526,355 @@ fn fs(@builtin(position) pos: vec4f) -> @location(0) vec4f {
     }
     atlasView(ch) {
       return ch < this.numChannels ? this.canvases[ch].texture.createView() : this.dummyTexture.createView();
+    }
+  }
+  function createSliceViewPipeline(device, format, atlasSize) {
+    const module = device.createShaderModule({
+      label: "slice view",
+      code: buildSliceViewShader(atlasSize)
+    });
+    return {
+      pipeline: device.createRenderPipeline({
+        label: "slice view",
+        layout: "auto",
+        vertex: {
+          module,
+          entryPoint: "vs"
+        },
+        fragment: {
+          module,
+          entryPoint: "fs",
+          targets: [
+            {
+              format
+            }
+          ]
+        },
+        primitive: {
+          topology: "triangle-list"
+        }
+      }),
+      sampler: device.createSampler({
+        magFilter: "linear",
+        minFilter: "linear"
+      })
+    };
+  }
+  const canvasPanel = /* @__PURE__ */ new WeakMap();
+  const TRACKPAD_STEP_PX = 25;
+  const MOUSE_NOTCH_PX = 100;
+  const MOUSE_MIN_PX = 50;
+  const WHEEL_STEP_PX = 2;
+  const NOTCH_ZOOM = 1.25;
+  class SliceView {
+    constructor(host, canvas, plane) {
+      var _a2;
+      this.scratch = new Float32Array(SLICE_VIEW_UNIFORMS.size / 4);
+      this.scratchView = new DataView(this.scratch.buffer);
+      this.listeners = new AbortController();
+      this.dirty = true;
+      this.disposed = false;
+      this.cssWidth = 0;
+      this.cssHeight = 0;
+      this.pointers = /* @__PURE__ */ new Map();
+      this.pinch = null;
+      this.wheelAccum = 0;
+      if (!(plane in SLICE_PLANE_AXES)) {
+        throw new Error(`Unknown slice plane "${plane}" (xy, xz or yz)`);
+      }
+      this.host = host;
+      this.canvas = canvas;
+      this.plane = plane;
+      const context = canvas.getContext("webgpu");
+      if (!context) throw new Error("Failed to get WebGPU canvas context");
+      this.context = context;
+      (_a2 = canvasPanel.get(canvas)) == null ? void 0 : _a2.dispose();
+      canvasPanel.set(canvas, this);
+      context.configure({
+        device: host.device,
+        format: host.canvasFormat
+      });
+      const { device, renderer, transferFunction, pipeline } = host;
+      const resources = renderer.resources;
+      this.uniformBuffer = device.createBuffer({
+        label: `slice view ${plane}`,
+        size: SLICE_VIEW_UNIFORMS.size,
+        usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
+      });
+      this.bindGroup = device.createBindGroup({
+        layout: pipeline.pipeline.getBindGroupLayout(0),
+        entries: [
+          {
+            binding: 0,
+            resource: {
+              buffer: this.uniformBuffer
+            }
+          },
+          {
+            binding: 1,
+            resource: pipeline.sampler
+          },
+          {
+            binding: 2,
+            resource: resources.atlasView(0)
+          },
+          {
+            binding: 3,
+            resource: pipeline.sampler
+          },
+          {
+            binding: 4,
+            resource: transferFunction.texture.createView()
+          },
+          {
+            binding: 6,
+            resource: resources.indirection.texture.createView()
+          },
+          {
+            binding: 8,
+            resource: resources.atlasView(1)
+          },
+          {
+            binding: 9,
+            resource: resources.atlasView(2)
+          },
+          {
+            binding: 10,
+            resource: resources.atlasView(3)
+          },
+          {
+            binding: 11,
+            resource: resources.atlasView(4)
+          },
+          {
+            binding: 12,
+            resource: resources.atlasView(5)
+          }
+        ]
+      });
+      canvas.style.touchAction = "none";
+      const signal = this.listeners.signal;
+      canvas.addEventListener("pointerdown", (e) => this.onPointerDown(e), {
+        signal
+      });
+      canvas.addEventListener("pointermove", (e) => this.onPointerMove(e), {
+        signal
+      });
+      const end = (e) => this.onPointerUp(e);
+      canvas.addEventListener("pointerup", end, {
+        signal
+      });
+      canvas.addEventListener("pointercancel", end, {
+        signal
+      });
+      canvas.addEventListener("wheel", (e) => this.onWheel(e), {
+        signal,
+        passive: false
+      });
+      canvas.addEventListener("dblclick", (e) => this.onDoubleClick(e), {
+        signal
+      });
+      const [h, v] = SLICE_PLANE_AXES[plane];
+      const o = SLICE_VIEW_UNIFORMS.offsets;
+      const d = this.scratch;
+      d[o.axisRight / 4 + h] = 1;
+      d[o.axisDown / 4 + v] = 1;
+      d.set(SLICE_AXIS_COLORS[h], o.crosshairRight / 4);
+      d[o.crosshairRight / 4 + 3] = 0.85;
+      d.set(SLICE_AXIS_COLORS[v], o.crosshairDown / 4);
+      d[o.crosshairDown / 4 + 3] = 0.85;
+      d.set(host.config.normalizedSize, o.normalizedSize / 4);
+      d.set(host.config.dimensions, o.datasetSize / 4);
+      d[o.outside / 4 + 3] = 1;
+      this.resizeObserver = new ResizeObserver(() => this.resize());
+      this.resizeObserver.observe(canvas);
+      this.resize();
+    }
+    pointAt(clientX, clientY) {
+      const rect = this.canvas.getBoundingClientRect();
+      const p = panelPointToNormalized(this.plane, this.host.slicePosition, clientX - (rect.left + rect.width / 2), clientY - (rect.top + rect.height / 2), this.host.zoom, this.host.config.normalizedSize);
+      return p.every((v) => v >= 0 && v <= 1) ? p : null;
+    }
+    dispose() {
+      if (this.disposed) return;
+      this.disposed = true;
+      this.listeners.abort();
+      this.resizeObserver.disconnect();
+      this.uniformBuffer.destroy();
+      canvasPanel.delete(this.canvas);
+      this.context.unconfigure();
+      this.host.detach(this);
+    }
+    get cssSize() {
+      return [
+        this.cssWidth,
+        this.cssHeight
+      ];
+    }
+    get needsRender() {
+      return this.dirty && !this.disposed;
+    }
+    markDirty() {
+      this.dirty = true;
+    }
+    streamView() {
+      if (this.disposed || this.cssWidth < 1 || this.cssHeight < 1) return null;
+      return sliceStreamView(this.plane, this.host.slicePosition, this.host.zoom, this.cssWidth, this.cssHeight, this.host.config.normalizedSize, this.host.config.dimensions);
+    }
+    resize() {
+      if (this.disposed) return;
+      const maxDim = this.host.device.limits.maxTextureDimension2D;
+      const r = this.host.pixelRatio;
+      this.cssWidth = this.canvas.clientWidth;
+      this.cssHeight = this.canvas.clientHeight;
+      const width = Math.max(1, Math.min(Math.round(this.cssWidth * r), maxDim));
+      const height = Math.max(1, Math.min(Math.round(this.cssHeight * r), maxDim));
+      if (this.canvas.width !== width || this.canvas.height !== height) {
+        this.canvas.width = width;
+        this.canvas.height = height;
+      }
+      this.dirty = true;
+      this.host.layoutChanged();
+    }
+    render(encoder) {
+      this.dirty = false;
+      const { renderer, config } = this.host;
+      const n = SLICE_PLANE_AXES[this.plane][2];
+      const o = SLICE_VIEW_UNIFORMS.offsets;
+      const d = this.scratch;
+      const size = config.normalizedSize;
+      const pos = this.host.slicePosition;
+      const ratio = this.canvas.width / Math.max(1, this.cssWidth);
+      for (let a = 0; a < 3; a++) {
+        const p = a === n ? snapToVoxel(pos[a], config.dimensions[a]) : pos[a];
+        d[o.center / 4 + a] = (p - 0.5) * size[a];
+      }
+      d[o.worldPerPixel / 4] = 1 / (this.host.zoom * ratio);
+      d[o.crosshairWidth / 4] = Math.max(1, Math.round(ratio));
+      this.scratchView.setUint32(o.numChannels, renderer.numChannels, true);
+      d[o.windowCenter / 4] = renderer.windowCenter;
+      d[o.windowWidth / 4] = renderer.windowWidth;
+      d[o.screenSize / 4] = this.canvas.width;
+      d[o.screenSize / 4 + 1] = this.canvas.height;
+      d[o.floatMin / 4] = renderer.floatMin;
+      d[o.floatMax / 4] = renderer.floatMax;
+      const bg = renderer.background;
+      d.set(bg, o.background / 4);
+      for (let c = 0; c < 3; c++) d[o.outside / 4 + c] = bg[c] * 0.55;
+      d.set(renderer.channelColors, o.channelColors / 4);
+      d.set(renderer.channelWindowCenter, o.channelWindowCenter / 4);
+      d.set(renderer.channelWindowWidth, o.channelWindowWidth / 4);
+      this.host.device.queue.writeBuffer(this.uniformBuffer, 0, d);
+      const pass = encoder.beginRenderPass({
+        label: `slice view ${this.plane}`,
+        colorAttachments: [
+          {
+            view: this.context.getCurrentTexture().createView(),
+            clearValue: [
+              0,
+              0,
+              0,
+              1
+            ],
+            loadOp: "clear",
+            storeOp: "store"
+          }
+        ]
+      });
+      pass.setPipeline(this.host.pipeline.pipeline);
+      pass.setBindGroup(0, this.bindGroup);
+      pass.draw(3);
+      pass.end();
+    }
+    onPointerDown(e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      this.canvas.setPointerCapture(e.pointerId);
+      this.pointers.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY
+      });
+      this.pinch = this.pointers.size === 2 ? this.pinchState() : null;
+    }
+    onPointerMove(e) {
+      const last = this.pointers.get(e.pointerId);
+      if (!last) return;
+      if (this.pointers.size === 1) {
+        const dx = e.clientX - last.x;
+        const dy = e.clientY - last.y;
+        last.x = e.clientX;
+        last.y = e.clientY;
+        this.pan(dx, dy);
+        return;
+      }
+      last.x = e.clientX;
+      last.y = e.clientY;
+      const next = this.pinchState();
+      if (this.pinch && next) {
+        if (this.pinch.dist > 0) this.host.zoomBy(next.dist / this.pinch.dist);
+        this.pan(next.cx - this.pinch.cx, next.cy - this.pinch.cy);
+      }
+      this.pinch = next;
+    }
+    onPointerUp(e) {
+      if (!this.pointers.delete(e.pointerId)) return;
+      if (this.canvas.hasPointerCapture(e.pointerId)) {
+        this.canvas.releasePointerCapture(e.pointerId);
+      }
+      this.pinch = this.pointers.size === 2 ? this.pinchState() : null;
+    }
+    pinchState() {
+      const [a, b] = [
+        ...this.pointers.values()
+      ];
+      if (!a || !b) return null;
+      return {
+        dist: Math.hypot(b.x - a.x, b.y - a.y),
+        cx: (a.x + b.x) / 2,
+        cy: (a.y + b.y) / 2
+      };
+    }
+    pan(dx, dy) {
+      if (dx === 0 && dy === 0) return;
+      this.host.moveCursor(panelPointToNormalized(this.plane, this.host.slicePosition, -dx, -dy, this.host.zoom, this.host.config.normalizedSize));
+    }
+    onWheel(e) {
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
+      const delta = e.deltaY * unit;
+      if (delta === 0) return;
+      if (e.ctrlKey) {
+        const factor = Math.abs(delta) >= MOUSE_MIN_PX ? delta > 0 ? 1 / NOTCH_ZOOM : NOTCH_ZOOM : Math.exp(-delta * 0.01);
+        this.host.zoomBy(factor);
+        return;
+      }
+      let steps;
+      if (Math.abs(delta) >= MOUSE_MIN_PX) {
+        steps = Math.sign(delta) * Math.max(1, Math.round(Math.abs(delta) / MOUSE_NOTCH_PX));
+        this.wheelAccum = 0;
+      } else {
+        this.wheelAccum += delta;
+        steps = Math.trunc(this.wheelAccum / TRACKPAD_STEP_PX);
+        this.wheelAccum -= steps * TRACKPAD_STEP_PX;
+      }
+      if (steps === 0) return;
+      this.stepSlices(steps);
+    }
+    stepSlices(steps) {
+      const n = SLICE_PLANE_AXES[this.plane][2];
+      const { dimensions, normalizedSize } = this.host.config;
+      const voxels = wheelStepVoxels(n, this.host.zoom, normalizedSize, dimensions, WHEEL_STEP_PX);
+      const p = this.host.slicePosition;
+      p[n] = stepVoxels(p[n], dimensions[n], steps * voxels);
+      this.host.moveCursor(p);
+    }
+    onDoubleClick(e) {
+      const p = this.pointAt(e.clientX, e.clientY);
+      if (!p) return;
+      const dims = this.host.config.dimensions;
+      const [h, v] = SLICE_PLANE_AXES[this.plane];
+      p[h] = snapToVoxel(p[h], dims[h]);
+      p[v] = snapToVoxel(p[v], dims[v]);
+      this.host.moveCursor(p);
     }
   }
   const SUBGROUP_PRELUDE = "enable subgroups;\ndiagnostic(off, subgroup_uniformity);\n";
@@ -16636,13 +16677,6 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
   function slicePriority(d) {
     return -1 / (2 + d);
   }
-  function sameSliceViews(a, b) {
-    if (a.length !== b.length) return false;
-    return a.every((v, i) => {
-      const w = b[i];
-      return v.axis === w.axis && v.depth === w.depth && v.pixelsPerUnit === w.pixelsPerUnit && v.min.every((x, k) => x === w.min[k]) && v.max.every((x, k) => x === w.max[k]);
-    });
-  }
   function selectResidentSet(candidates, pinnedKeys, capacity, coarsestLod) {
     const pinned = [];
     let unpinned = [];
@@ -17315,16 +17349,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       }
     }
     setSliceViews(views) {
-      if (sameSliceViews(this.sliceViews, views)) return;
-      this.sliceViews = views.map((v) => ({
-        ...v,
-        min: [
-          ...v.min
-        ],
-        max: [
-          ...v.max
-        ]
-      }));
+      this.sliceViews = views;
       this.sliceVersion++;
     }
     clear() {
@@ -17579,7 +17604,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
           } else if (error > this.maxPixelError) {
             split = lod > 0;
           } else if (lod > 0 && error > this.maxPixelError * 0.7) {
-            split = this.hasResidentChildren(bx, by, bz, lod);
+            split = this.hasResidentChildren(bx, by, bz, lod, view);
           } else {
             split = false;
           }
@@ -17915,7 +17940,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       }
       return null;
     }
-    hasResidentChildren(bx, by, bz, lod) {
+    hasResidentChildren(bx, by, bz, lod, plane) {
       const finerLod = lod - 1;
       const finer = this.levelsByLod[finerLod];
       if (!finer) return false;
@@ -17927,6 +17952,11 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
             const cy = by * 2 + dy;
             const cz = bz * 2 + dz;
             if (cx >= gx || cy >= gy || cz >= gz) continue;
+            if (plane) {
+              const { min, max } = this.getBrickAABB(cx, cy, cz, finerLod);
+              const n = plane.axis;
+              if (plane.depth < min[n] || plane.depth > max[n]) continue;
+            }
             const childKey = `lod${finerLod}:${cz}/${cy}/${cx}`;
             if (!this.loadedBricks.has(childKey) && !this.inFlightRequests.has(childKey) && !this.emptyBricks.has(childKey)) {
               return false;
@@ -18027,9 +18057,11 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
   const FINAL_ACCUM_FRAMES = 16;
   const DRAFT_AFTER_MOVE_MS = 150;
   const canvasOwner = /* @__PURE__ */ new WeakMap();
+  const latestCreate = /* @__PURE__ */ new WeakMap();
+  let creates = 0;
   const MIP_FIT_DENSITY = 1;
   class KilnViewer {
-    constructor(device, canvas, context, renderer, camera, transferFunction, streamingManager, dataProvider, metadata, config) {
+    constructor(device, canvas, context, renderer, camera, transferFunction, streamingManager, dataProvider, metadata, config, latest) {
       this.sliceViews_ = [];
       this.sliceHost_ = null;
       this.sliceZoom_ = null;
@@ -18038,6 +18070,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
         Number.NaN,
         Number.NaN
       ];
+      this.sliceStreamsStale = false;
       this.displayMode_ = "volume";
       this.splitFraction_ = 0.5;
       this.splatLayer = null;
@@ -18060,11 +18093,13 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       this.canvas = canvas;
       this.context = context;
       this.canvasFormat = navigator.gpu.getPreferredCanvasFormat();
-      canvasOwner.set(canvas, this);
-      context.configure({
-        device,
-        format: this.canvasFormat
-      });
+      if (latest) {
+        canvasOwner.set(canvas, this);
+        context.configure({
+          device,
+          format: this.canvasFormat
+        });
+      }
       this.renderer = renderer;
       this.camera = camera;
       this.transferFunction = transferFunction;
@@ -18086,6 +18121,8 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
     }
     static async create(canvas, dataProvider, options = {}) {
       var _a2;
+      const call = ++creates;
+      latestCreate.set(canvas, call);
       const adapter = await ((_a2 = navigator.gpu) == null ? void 0 : _a2.requestAdapter({
         powerPreference: "high-performance"
       }));
@@ -18216,7 +18253,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
         const maxLod = metadata.maxLod;
         streamingManager.forcedLod = Math.max(0, Math.min(maxLod, Math.round(options.forcedLod)));
       }
-      const viewer = new KilnViewer(device, canvas, context, renderer, camera, transferFunction, streamingManager, dataProvider, metadata, config);
+      const viewer = new KilnViewer(device, canvas, context, renderer, camera, transferFunction, streamingManager, dataProvider, metadata, config, latestCreate.get(canvas) === call);
       if (options.pixelRatio !== void 0) viewer.pixelRatio = options.pixelRatio;
       if (options.sliceZoom !== void 0) viewer.sliceZoom = options.sliceZoom;
       streamingManager.clipBox = {
@@ -18323,9 +18360,6 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       this.sliceViews_.push(view);
       return view;
     }
-    get sliceViews() {
-      return this.sliceViews_;
-    }
     get slicePosition() {
       const r = this.renderer;
       return [
@@ -18346,12 +18380,13 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
     }
     set sliceZoom(value) {
       this.sliceZoom_ = value === null || !Number.isFinite(value) ? null : Math.min(this.maxSliceZoom(), Math.max(1e-3, value));
+      this.sliceStreamsStale = true;
       for (const view of this.sliceViews_) view.markDirty();
     }
     effectiveSliceZoom() {
-      return this.sliceZoom_ ?? this.fitSliceZoom();
+      return this.sliceZoom_ ?? this.fittedSliceZoom();
     }
-    fitSliceZoom() {
+    fittedSliceZoom() {
       let zoom = Number.POSITIVE_INFINITY;
       for (const view of this.sliceViews_) {
         const [w, h] = view.cssSize;
@@ -18395,22 +18430,22 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
           }
         },
         zoomBy: (factor) => {
-          const fit = this.fitSliceZoom();
+          const fit = this.fittedSliceZoom();
           this.sliceZoom = Math.max(fit / 8, this.effectiveSliceZoom() * factor);
         },
-        layoutChanged: () => {
-          if (this.sliceZoom_ === null) {
-            for (const view of this.sliceViews_) view.markDirty();
-          }
-        },
+        layoutChanged: () => this.slicePanelsChanged(),
         detach: (view) => {
           this.sliceViews_ = this.sliceViews_.filter((v) => v !== view);
-          if (this.sliceZoom_ === null) {
-            for (const v of this.sliceViews_) v.markDirty();
-          }
+          this.slicePanelsChanged();
         }
       };
       return this.sliceHost_;
+    }
+    slicePanelsChanged() {
+      this.sliceStreamsStale = true;
+      if (this.sliceZoom_ === null) {
+        for (const view of this.sliceViews_) view.markDirty();
+      }
     }
     syncSlicePosition() {
       const r = this.renderer;
@@ -18421,6 +18456,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       seen[0] = r.sliceX;
       seen[1] = r.sliceY;
       seen[2] = r.sliceZ;
+      this.sliceStreamsStale = true;
       for (const view of this.sliceViews_) view.markDirty();
       if (r.showSliceOutlines || r.volumeRenderMode === "slice") {
         this.dirty = true;
@@ -18488,9 +18524,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       var _a2;
       if (this.disposed) return;
       this.disposed = true;
-      for (const view of [
-        ...this.sliceViews_
-      ]) view.dispose();
+      for (const view of this.sliceViews_) view.dispose();
       (_a2 = this.splatLayer) == null ? void 0 : _a2.destroy();
       cancelAnimationFrame(this.rafHandle);
       clearTimeout(this.resizeTimer);
@@ -18775,12 +18809,10 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
         this.dirty = true;
       }
       this.syncSlicePosition();
-      const sliceStreams = [];
-      for (const view of this.sliceViews_) {
-        const stream = view.streamView();
-        if (stream) sliceStreams.push(stream);
+      if (this.sliceStreamsStale) {
+        this.sliceStreamsStale = false;
+        this.streamingManager.setSliceViews(this.sliceViews_.flatMap((v) => v.streamView() ?? []));
       }
-      this.streamingManager.setSliceViews(sliceStreams);
       this.streamingManager.update(this.camera, this.canvas);
       if (perfOn && this.displayMode_ === "splats") {
         perfSample("streaming update CPU, splats shown", performance.now() - now);
@@ -18812,8 +18844,16 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
             perfSample("splat frame encode CPU", performance.now() - perf.start);
           }
         }
-        for (const view of this.sliceViews_) {
-          if (view.needsRender) view.render();
+        if (slicesNeedRender) {
+          const encoder = this.device.createCommandEncoder({
+            label: "slice views"
+          });
+          for (const view of this.sliceViews_) {
+            if (view.needsRender) view.render(encoder);
+          }
+          this.device.queue.submit([
+            encoder.finish()
+          ]);
         }
         this.gpuBusy = true;
         const idle = () => {
@@ -18932,12 +18972,12 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
   }
   kilnRender = Object.freeze(Object.defineProperty({
     __proto__: null,
+    CombinedProvider,
     ImarisDataProvider,
     KilnViewer,
     LocalZarrDataProvider,
     SLICE_AXIS_COLORS,
     SLICE_PLANE_AXES,
-    SliceView,
     SplatLayer,
     UnsupportedDatasetError,
     clearHandle,

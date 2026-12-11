@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from './decoder.worker-BlLxw98j.js';
+import { B as BaseDecoder } from './decoder.worker-H4_AkssD.js';
 
 class PackbitsDecoder extends BaseDecoder {
   decodeBlock(buffer) {

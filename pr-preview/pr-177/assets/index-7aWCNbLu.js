@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-QKWzYCin.js","./pako.esm-KbdoS3Oq.js","./lerc-BCSOtBqx.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-B4Rh_hDH.js","./pako.esm-KbdoS3Oq.js","./lerc-BkXR1UM1.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22888,7 +22888,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "a944054c6a10a74703f22a8d6dce2cd134e9c517",
+    "VITE_APP_GIT_SHA": "14ec41ac5339b2aaa33d0136ec456672dc78393d",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82962,26 +82962,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-C05iq_mD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-dMAhBgpj.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-CYASs7V9.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CzzMwNWB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CeDIm1xP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-D-UCMVFJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-QKWzYCin.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DEoivYVy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-BCSOtBqx.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-B4Rh_hDH.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-CCYOTZ-D.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BkXR1UM1.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B5fN02Td.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-XUKwpstX.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DAiHd70d.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-C66GURue.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90406,7 +90406,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     geotiff: "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
-    "kiln-render": "github:simonwarchol/kiln-render#dbed8385569f6c90fe2629e410aecb74cd1894fb",
+    "kiln-render": "github:simonwarchol/kiln-render#0ee43553d53c6eef8348dfc190854636a4eab1d3",
     lefthook: "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
@@ -91290,7 +91290,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-BlLxw98j.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-H4_AkssD.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -98357,7 +98357,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-DhUP8uML.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-e1PESSGF.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -246020,7 +246020,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     if (signal == null ? void 0 : signal.aborted) return null;
     return omeRgbLayoutFromXml(xml2);
   }
-  const loadKiln = () => __vitePreload(() => import("./kiln-render-CH1tPR_N.js").then(async (m2) => {
+  const loadKiln = () => __vitePreload(() => import("./kiln-render-DDig5q2R.js").then(async (m2) => {
     await m2.__tla;
     return m2;
   }).then((n2) => n2.k), true ? [] : void 0, import.meta.url);
@@ -246072,7 +246072,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     });
     const [sizeX, sizeY] = probe.dimensions;
     const leaf = decodeURIComponent(urlFileName(url));
-    const image2 = {
+    return {
       id: imageId,
       sizeX,
       sizeY,
@@ -246097,16 +246097,16 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         format: "ims"
       }
     };
-    return {
-      image: image2
-    };
   }
   function isVolumeImage(im) {
     var _a2;
     return ((_a2 = im == null ? void 0 : im.source) == null ? void 0 : _a2.kind) === "volume";
   }
-  function useVolumeImage() {
-    return useDocumentStore((s2) => s2.images.find(isVolumeImage));
+  function useVolumeImages() {
+    const images = useDocumentStore((s2) => s2.images);
+    return reactExports.useMemo(() => images.filter(isVolumeImage), [
+      images
+    ]);
   }
   async function detectUrlImageFormat(url, signal) {
     if (looksLikeImsUrl(url)) return "volume";
@@ -249621,7 +249621,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function volumeLaunchSrc(images) {
     var _a2;
     const source2 = images.length === 1 ? (_a2 = images[0]) == null ? void 0 : _a2.source : void 0;
-    if ((source2 == null ? void 0 : source2.kind) !== "volume" || source2.handleKey) return null;
+    if ((source2 == null ? void 0 : source2.kind) !== "volume") return null;
     const launch = classifyViewerLaunchUrl(source2.url);
     return (launch == null ? void 0 : launch.kind) === "volume" ? launch.url : null;
   }
@@ -249630,15 +249630,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const query = search2.replace(/^\?/, "");
     const srcAt = /(?:^|&)src=/.exec(query);
     const out = {};
-    const storyid = new URLSearchParams(srcAt ? query.slice(0, srcAt.index) : query).get("storyid");
+    const params2 = new URLSearchParams(srcAt ? query.slice(0, srcAt.index) : query);
+    const storyid = params2.get("storyid");
     if (storyid && uuidSchema.safeParse(storyid).success) out.storyid = storyid;
+    if (params2.get("mode") === "present") out.mode = "present";
     const src = srcAt ? query.slice(srcAt.index + srcAt[0].length).trim() : "";
     if (src && classifyViewerLaunchUrl(src)) out.src = src;
     return out;
   }
-  function stringifyRootSearch({ storyid, src }) {
+  function stringifyRootSearch({ storyid, mode, src }) {
     const parts = [];
     if (storyid) parts.push(`storyid=${storyid}`);
+    if (mode) parts.push(`mode=${mode}`);
     if (src) parts.push(`src=${src}`);
     return parts.length ? `?${parts.join("&")}` : "";
   }
@@ -249677,6 +249680,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         } catch {
           navigate({
             search: (prev) => ({
+              mode: prev.mode,
               src: prev.src
             }),
             replace: true
@@ -249692,21 +249696,32 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function VolumeSrcUrlSync() {
     const storyId = useUrlStoryId();
     const src = useUrlSrc();
-    const volumeSrc = useDocumentStore((s2) => storyId !== null && s2.activeStoryId === storyId ? volumeLaunchSrc(s2.images) : null);
+    const volumeSrc = useDocumentStore((s2) => storyId !== null && s2.activeStoryId === storyId && s2.images.length > 0 ? volumeLaunchSrc(s2.images) : void 0);
     const navigate = rootRouteApi.useNavigate();
     reactExports.useEffect(() => {
       var _a2;
-      if (!storyId || !volumeSrc || src === volumeSrc) return;
-      if (src && ((_a2 = classifyViewerLaunchUrl(src)) == null ? void 0 : _a2.kind) === "story") return;
-      navigate({
-        search: {
-          src: volumeSrc
-        },
-        state: {
-          srcStoryId: storyId
-        },
-        replace: true
-      });
+      if (!storyId || volumeSrc === void 0 || src === volumeSrc) return;
+      const kind = src ? (_a2 = classifyViewerLaunchUrl(src)) == null ? void 0 : _a2.kind : void 0;
+      if (volumeSrc !== null && kind !== "story") {
+        navigate({
+          search: (prev) => ({
+            mode: prev.mode,
+            src: volumeSrc
+          }),
+          state: {
+            srcStoryId: storyId
+          },
+          replace: true
+        });
+      } else if (volumeSrc === null && kind === "volume") {
+        navigate({
+          search: (prev) => ({
+            mode: prev.mode,
+            storyid: storyId
+          }),
+          replace: true
+        });
+      }
     }, [
       storyId,
       src,
@@ -250295,8 +250310,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T17:15:45.540Z";
-    const sha = "a944054c6a10a74703f22a8d6dce2cd134e9c517";
+    const iso = "2026-12-11T20:22:12.684Z";
+    const sha = "14ec41ac5339b2aaa33d0136ec456672dc78393d";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -250591,9 +250606,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }, []);
     const goToStory = reactExports.useCallback((id2, src) => {
       navigate(src ? {
-        search: {
+        search: (prev) => ({
+          mode: prev.mode,
           src
-        },
+        }),
         state: {
           srcStoryId: id2
         },
@@ -252759,7 +252775,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Yx5SJSrA.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-H7YK7FIQ.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -331611,7 +331627,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   }
   function VolumeStoryExporter(props) {
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
-    const volumeImage = useVolumeImage();
+    const volumes = useVolumeImages();
+    const localVolumes = volumes.filter((im) => im.source.handleKey);
     const waypoints = useDocumentStore((s2) => s2.waypoints);
     const activeGroupId = useAppStore((s2) => s2.activeChannelGroupId);
     const looks = reactExports.useMemo(() => looksToTrain(channelGroups, waypoints, activeGroupId), [
@@ -331633,14 +331650,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       const splats = [];
       try {
         await checkStoryPlayer();
-        if (volumeImage == null ? void 0 : volumeImage.source.handleKey) {
-          const name2 = volumeSourceName(volumeImage.source);
+        for (const { source: source2 } of localVolumes) {
+          const name2 = volumeSourceName(source2);
           setPhase({
             kind: "copying",
             name: name2,
             ratio: 0
           });
-          await copyVolumeIntoFolder(volumeImage.source, props.directory_handle, {
+          await copyVolumeIntoFolder(source2, props.directory_handle, {
             signal: abort.signal,
             onProgress: (ratio2) => setPhase({
               kind: "copying",
@@ -331701,10 +331718,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
             const psnr = psnrs.length > 0 ? psnrs.reduce((a2, b2) => a2 + b2, 0) / psnrs.length : void 0;
             rememberTrainedSplats(look, channelClouds);
             report("Saving splats\u2026", 1);
-            const channelIndex = (id2) => {
-              var _a2;
-              return (_a2 = volumeImage == null ? void 0 : volumeImage.channels.find((c2) => c2.id === id2)) == null ? void 0 : _a2.index;
-            };
+            const channelIndex = (id2) => flattenImageChannelsInDocumentOrder(volumes).findIndex((c2) => c2.id === id2);
             for (const { channelId, cloud } of channelClouds) {
               const url = `splats/${splatFileName(look, channelId ? channelIndex(channelId) : void 0)}`;
               await writeDirectoryFile(props.directory_handle, url, writePly(cloud));
@@ -331733,17 +331747,20 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           ratio: 1
         });
         const doc = useDocumentStore.getState().toDocumentData();
-        const images = doc.images.map((im) => isVolumeImage(im) ? {
-          ...im,
-          source: {
-            kind: im.source.kind,
-            url: im.source.url,
-            format: im.source.format,
-            ...splats.length > 0 ? {
-              splats
-            } : {}
-          }
-        } : im);
+        const images = doc.images.map((im) => {
+          var _a2, _b2;
+          return ((_a2 = im.source) == null ? void 0 : _a2.kind) === "volume" ? {
+            ...im,
+            source: {
+              kind: im.source.kind,
+              url: im.source.url,
+              format: im.source.format,
+              ...splats.length > 0 && im.id === ((_b2 = volumes[0]) == null ? void 0 : _b2.id) ? {
+                splats
+              } : {}
+            }
+          } : im;
+        });
         await writeStoryBundleSidecars(props.directory_handle, {
           ...doc,
           images: await paintUngroupedExportColors(images, doc.channelGroups)
@@ -331807,7 +331824,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                 jsxRuntimeExports.jsxs("div", {
                   className: styles$d.exportHint,
                   children: [
-                    (volumeImage == null ? void 0 : volumeImage.source.handleKey) ? `${volumeSourceName(volumeImage.source)} is copied into the story folder; host it where HTTP range requests work.` : "The volume stays at its URL.",
+                    localVolumes.length > 0 ? `${localVolumes.map((im) => volumeSourceName(im.source)).join(", ")} will be copied into the story folder; host the folder where HTTP range requests work.` : "The volume stays at its URL.",
                     " ",
                     "Splats let the published story play back without streaming voxels, and need no full-resolution data."
                   ]
@@ -332914,7 +332931,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const folderPrompt2 = props.exportFolderPrompt;
     const sourcePrompt = props.exportSourcePrompt;
     const overlayOpen = exporting || !!folderPrompt2 || !!sourcePrompt;
-    const hasVolume = !!useVolumeImage();
+    const hasVolume = useVolumeImages().length > 0;
     const exporterProps = {
       stopExport: props.stopExport,
       dicomIndexList: props.dicomIndexList,
@@ -335716,21 +335733,20 @@ uniform classStyleUniforms {
   ImageViewer.displayName = "ImageViewer";
   const MAX_VOLUME_CHANNELS = 6;
   function volumeChannelLayers(inputs) {
-    const { imageId, sourceChannels: sourceChannels2, channelGroups, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering } = inputs;
-    const onImage = sourceChannels2.filter((sc2) => sc2.imageId === imageId && isImageChannel(sc2));
+    const { imageIds, sourceChannels: sourceChannels2, channelGroups, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering } = inputs;
     const activeGroup = activeChannelGroupId ? channelGroups.find((g2) => g2.id === activeChannelGroupId) : void 0;
     const filled = applyVisibilityTransition(sourceChannels2, channelGroups, channelVisibilities, channelGroupRowVisibilities, Object.keys(channelVisibilities).length === 0 ? {
       kind: "fresh"
     } : {
       kind: "sync"
     });
-    const composited = buildCompositedIntensityLayers({
-      onLoader: onImage,
+    const composited = imageIds.flatMap((imageId) => buildCompositedIntensityLayers({
+      onLoader: sourceChannels2.filter((sc2) => sc2.imageId === imageId && isImageChannel(sc2)),
       activeGroup,
       channelGroups,
       stackVisibilities: filled.channelVisibilities,
       groupRowVisibilities: filled.channelGroupRowVisibilities
-    });
+    }));
     const inActive = new Set((activeGroup == null ? void 0 : activeGroup.channels.map((r2) => r2.channelId)) ?? []);
     const ranked = [
       ...composited.filter(({ sc: sc2 }) => inActive.has(sc2.id)),
@@ -335763,7 +335779,6 @@ uniform classStyleUniforms {
       }
       return {
         channelId: sc2.id,
-        sourceIndex: sc2.index,
         color: color2,
         limits
       };
@@ -335782,44 +335797,46 @@ uniform classStyleUniforms {
       width: Math.max(1e-4, (hi2 - lo) / span)
     };
   }
-  function channelsToLoad(wanted, loaded) {
-    if (loaded && wanted.every((c2) => loaded.includes(c2))) return [
-      ...loaded
-    ];
+  function channelsToLoad(wanted, loaded, fallback) {
+    if (loaded.length > 0 && wanted.every((c2) => loaded.includes(c2))) {
+      return [
+        ...loaded
+      ];
+    }
     const unique = [
       ...new Set(wanted)
     ].slice(0, MAX_VOLUME_CHANNELS);
     return unique.length > 0 ? unique : [
-      0
+      fallback
     ];
   }
-  const root$1 = "_root_gutp5_1";
-  const canvas = "_canvas_gutp5_8";
-  const ortho = "_ortho_gutp5_19";
-  const slicePanel = "_slicePanel_gutp5_35";
-  const sliceLabel = "_sliceLabel_gutp5_55";
-  const sliceDepth = "_sliceDepth_gutp5_80";
-  const status = "_status_gutp5_85";
-  const toolbar = "_toolbar_gutp5_100 _toolbar_17nwv_1";
-  const group = "_group_gutp5_107 _group_17nwv_20";
-  const prefix = "_prefix_gutp5_112 _prefix_17nwv_44";
-  const chip = "_chip_gutp5_116";
-  const clipAxis = "_clipAxis_gutp5_135";
-  const axis = "_axis_gutp5_141";
-  const viewPanel = "_viewPanel_gutp5_155";
-  const loading = "_loading_gutp5_180";
-  const auto = "_auto_gutp5_188";
-  const autoRange = "_autoRange_gutp5_197";
-  const value = "_value_gutp5_201";
+  const root$1 = "_root_1nbgr_1";
+  const canvas = "_canvas_1nbgr_8";
+  const ortho = "_ortho_1nbgr_16";
+  const toolbar = "_toolbar_1nbgr_34 _toolbar_17nwv_1";
+  const slicePanel = "_slicePanel_1nbgr_43";
+  const sliceLabel = "_sliceLabel_1nbgr_61";
+  const sliceDepth = "_sliceDepth_1nbgr_86";
+  const status = "_status_1nbgr_91";
+  const group = "_group_1nbgr_113 _group_17nwv_20";
+  const prefix = "_prefix_1nbgr_118 _prefix_17nwv_44";
+  const chip = "_chip_1nbgr_122";
+  const clipAxis = "_clipAxis_1nbgr_141";
+  const axis = "_axis_1nbgr_147";
+  const viewPanel = "_viewPanel_1nbgr_161";
+  const loading = "_loading_1nbgr_186";
+  const auto = "_auto_1nbgr_194";
+  const autoRange = "_autoRange_1nbgr_203";
+  const value = "_value_1nbgr_207";
   const styles$1 = {
     root: root$1,
     canvas,
     ortho,
+    toolbar,
     slicePanel,
     sliceLabel,
     sliceDepth,
     status,
-    toolbar,
     group,
     prefix,
     chip,
@@ -335898,19 +335915,17 @@ uniform classStyleUniforms {
   function withoutCamera({ camera: _camera, ...settings }) {
     return settings;
   }
-  function applyChannels(live2, layers) {
-    const { viewer, provider } = live2;
-    provider.activeChannels.forEach((source2, slot) => {
-      const layer2 = layers.find((l2) => l2.sourceIndex === source2);
-      const info = provider.allChannels[source2];
-      if (!layer2 || !info) {
+  function applyChannels({ viewer, slots }, layers) {
+    slots.forEach(({ channelId, range: range2 }, slot) => {
+      const layer2 = layers.find((l2) => l2.channelId === channelId);
+      if (!layer2) {
         viewer.renderer.setChannelColor(slot, 0, 0, 0, 0);
         viewer.streamingManager.setChannelEnabled(slot, false);
         return;
       }
       const [r2, g2, b2] = layer2.color;
       viewer.renderer.setChannelColor(slot, r2 / 255, g2 / 255, b2 / 255, 1);
-      const w2 = limitsToWindow(layer2.limits, info.range);
+      const w2 = limitsToWindow(layer2.limits, range2);
       viewer.renderer.setChannelWindow(slot, w2.center, w2.width);
       viewer.streamingManager.setChannelEnabled(slot, true);
     });
@@ -335949,10 +335964,16 @@ uniform classStyleUniforms {
     ctx.drawImage(canvas2, x2, y2, side, side, 0, 0, out.width, out.height);
     return out.toDataURL("image/jpeg", WAYPOINT_THUMBNAIL_JPEG_QUALITY);
   }
-  const VolumeViewer = reactExports.memo(function VolumeViewer2({ image: image2, canEdit, documentUrl, preferSplats = false }) {
-    var _a2, _b2, _c2;
-    const url = ((_a2 = image2.source) == null ? void 0 : _a2.kind) === "volume" ? image2.source.url : "";
-    const handleKey = ((_b2 = image2.source) == null ? void 0 : _b2.kind) === "volume" ? image2.source.handleKey : void 0;
+  const VolumeViewer = reactExports.memo(function VolumeViewer2({ images: volumes, canEdit, documentUrl, preferSplats = false }) {
+    var _a2;
+    const image2 = volumes[0];
+    const volumesRef = reactExports.useRef(volumes);
+    volumesRef.current = volumes;
+    const sources = volumes.map((im) => [
+      im.id,
+      im.source.url,
+      im.source.handleKey
+    ].join(" ")).join("\n");
     const splatBase = documentUrl ?? window.location.href;
     const canvasRef = reactExports.useRef(null);
     const liveRef = reactExports.useRef(null);
@@ -335976,7 +335997,7 @@ uniform classStyleUniforms {
     const channelGroupRowVisibilities = useAppStore((s2) => s2.channelGroupRowVisibilities);
     const channelRendering = useAppStore((s2) => s2.channelRendering);
     const layers = reactExports.useMemo(() => volumeChannelLayers({
-      imageId: image2.id,
+      imageIds: volumes.map((im) => im.id),
       sourceChannels: flattenImageChannelsInDocumentOrder(images),
       channelGroups,
       activeChannelGroupId,
@@ -335984,7 +336005,7 @@ uniform classStyleUniforms {
       channelGroupRowVisibilities,
       channelRendering
     }), [
-      image2.id,
+      volumes,
       images,
       channelGroups,
       activeChannelGroupId,
@@ -335994,19 +336015,36 @@ uniform classStyleUniforms {
     ]);
     const layersRef = reactExports.useRef(layers);
     layersRef.current = layers;
-    const [loadSet, setLoadSet] = reactExports.useState(() => channelsToLoad(layers.map((l2) => l2.sourceIndex), null));
+    const [loadSet, setLoadSet] = reactExports.useState(() => {
+      var _a3;
+      return channelsToLoad(layers.map((l2) => l2.channelId), [], ((_a3 = image2.channels[0]) == null ? void 0 : _a3.id) ?? "");
+    });
     reactExports.useEffect(() => {
-      const next2 = channelsToLoad(layers.map((l2) => l2.sourceIndex), loadSet);
+      var _a3, _b2;
+      const known = new Set(volumes.flatMap((im) => im.channels.map((c2) => c2.id)));
+      const failed = typeof status2 === "object";
+      const next2 = channelsToLoad(layers.map((l2) => l2.channelId), failed ? [] : loadSet.filter((id2) => known.has(id2)), ((_b2 = (_a3 = volumes[0]) == null ? void 0 : _a3.channels[0]) == null ? void 0 : _b2.id) ?? "");
       if (next2.join(",") !== loadSet.join(",")) setLoadSet(next2);
       const live2 = liveRef.current;
       if (live2) applyChannels(live2, layers);
     }, [
+      volumes,
       layers,
-      loadSet
+      loadSet,
+      status2
     ]);
     reactExports.useEffect(() => {
       const canvas2 = canvasRef.current;
-      if (!canvas2 || !url) return;
+      const wanted = volumesRef.current.flatMap((im) => {
+        const channels2 = im.channels.filter((c2) => loadSet.includes(c2.id));
+        return channels2.length > 0 ? [
+          {
+            im,
+            channels: channels2
+          }
+        ] : [];
+      });
+      if (!canvas2 || wanted.length === 0) return;
       let cancelled = false;
       setStatus("loading");
       void (async () => {
@@ -336014,22 +336052,25 @@ uniform classStyleUniforms {
           if (!("gpu" in navigator) || !navigator.gpu) {
             throw new Error("3D volumes need WebGPU (a recent Chrome, Edge or Safari).");
           }
-          const opening2 = await openVolumeSource({
-            url,
-            handleKey
-          }, documentUrl);
+          const openings = await Promise.all(wanted.map(({ im }) => openVolumeSource(im.source, documentUrl)));
           if (cancelled) return;
-          if (opening2.kind !== "ready") {
-            setStatus({
-              blocked: opening2
-            });
-            return;
+          const inputs = [];
+          for (const [i2, opening2] of openings.entries()) {
+            if (opening2.kind !== "ready") {
+              setStatus({
+                blocked: opening2,
+                imageId: wanted[i2].im.id
+              });
+              return;
+            }
+            inputs.push(opening2.input);
           }
-          const { ImarisDataProvider, KilnViewer } = await loadKiln();
+          const { CombinedProvider, ImarisDataProvider, KilnViewer } = await loadKiln();
           if (cancelled) return;
-          const provider = new ImarisDataProvider(opening2.input, {
-            channels: loadSet
-          });
+          const files = wanted.map(({ channels: channels2 }, i2) => new ImarisDataProvider(inputs[i2], {
+            channels: channels2.map((c2) => c2.index)
+          }));
+          const provider = files.length === 1 ? files[0] : new CombinedProvider(files);
           const start = viewRef.current;
           const viewer = await KilnViewer.create(canvas2, provider, {
             ...start ? {
@@ -336044,7 +336085,13 @@ uniform classStyleUniforms {
           }
           const live2 = {
             viewer,
-            provider
+            slots: files.flatMap((file, i2) => file.activeChannels.map((index2) => {
+              var _a3;
+              return {
+                channelId: ((_a3 = wanted[i2].channels.find((c2) => c2.index === index2)) == null ? void 0 : _a3.id) ?? "",
+                range: file.allChannels[index2].range
+              };
+            }))
           };
           liveRef.current = live2;
           applyChannels(live2, layersRef.current);
@@ -336083,8 +336130,7 @@ uniform classStyleUniforms {
         useAppStore.getState().setViewerImageLayersLoaded(false);
       };
     }, [
-      url,
-      handleKey,
+      sources,
       documentUrl,
       loadSet,
       attempt
@@ -336149,7 +336195,6 @@ uniform classStyleUniforms {
     const splatSource = showSplats && look ? [
       splatKey(look),
       documentSplatsFor(image2, look).map((s2) => s2.url),
-      image2.channels.map((c2) => `${c2.id}:${c2.index}`),
       loadSet,
       splatsRev
     ].join("|") : null;
@@ -336178,11 +336223,7 @@ uniform classStyleUniforms {
           const parts = await splatCloudsFor(inputs.image, inputs.look, splatBase);
           const kiln = await loadKiln();
           if (cancelled || liveRef.current !== live2 || !parts) return;
-          const slots = parts.map(({ channelId }) => {
-            var _a3;
-            const index2 = (_a3 = inputs.image.channels.find((c2) => c2.id === channelId)) == null ? void 0 : _a3.index;
-            return index2 === void 0 ? -1 : live2.provider.activeChannels.indexOf(index2);
-          });
+          const slots = parts.map(({ channelId }) => live2.slots.findIndex((s2) => s2.channelId === channelId));
           const slotKey = slots.join(",");
           let composed = composedRef.current;
           if ((composed == null ? void 0 : composed.slots) !== slotKey || !sameClouds(composed.parts, parts)) {
@@ -336240,8 +336281,7 @@ uniform classStyleUniforms {
             return;
           }
           const live2 = liveRef.current;
-          const shown = (live2 == null ? void 0 : live2.provider.activeChannels) ?? [];
-          const covered = layersRef.current.every((l2) => shown.includes(l2.sourceIndex));
+          const covered = layersRef.current.every((l2) => live2 == null ? void 0 : live2.slots.some((s2) => s2.channelId === l2.channelId));
           if (live2 && statusRef.current === "ready" && covered && live2.viewer.streamingManager.baseLodLoaded) {
             resolve();
           } else {
@@ -336251,6 +336291,7 @@ uniform classStyleUniforms {
         window.setTimeout(check, 50);
       }),
       trainSplats: async (opts) => {
+        var _a3;
         const live2 = liveRef.current;
         if (!live2) throw new Error("The volume is not open.");
         cancelAnimationFrame(flightRef.current);
@@ -336269,12 +336310,13 @@ uniform classStyleUniforms {
         const { splitByChannel } = await loadKiln();
         const parts = [];
         for (const [slot, part] of splitByChannel(cloud)) {
-          const source2 = live2.provider.activeChannels[slot];
-          const layer2 = layersRef.current.find((l2) => l2.sourceIndex === source2);
-          if (layer2) parts.push({
-            channelId: layer2.channelId,
-            cloud: part
-          });
+          const channelId = (_a3 = live2.slots[slot]) == null ? void 0 : _a3.channelId;
+          if (layersRef.current.some((l2) => l2.channelId === channelId)) {
+            parts.push({
+              channelId,
+              cloud: part
+            });
+          }
         }
         return parts;
       }
@@ -336345,16 +336387,17 @@ uniform classStyleUniforms {
         clipMax
       });
     };
-    const openViewer = status2 === "ready" ? (_c2 = liveRef.current) == null ? void 0 : _c2.viewer : void 0;
+    const openViewer = status2 === "ready" ? (_a2 = liveRef.current) == null ? void 0 : _a2.viewer : void 0;
     return jsxRuntimeExports.jsxs("div", {
-      className: ortho2 ? `${styles$1.root} ${styles$1.ortho}` : styles$1.root,
+      className: cx(styles$1.root, ortho2 && styles$1.ortho),
       children: [
         jsxRuntimeExports.jsx("canvas", {
           ref: canvasRef,
           className: styles$1.canvas
         }),
-        ortho2 && openViewer ? jsxRuntimeExports.jsx(SlicePanels, {
-          viewer: openViewer
+        ortho2 ? jsxRuntimeExports.jsx(SlicePanels, {
+          viewer: openViewer,
+          liveRef
         }) : null,
         status2 === "loading" ? jsxRuntimeExports.jsx("output", {
           className: styles$1.status,
@@ -336393,7 +336436,7 @@ uniform classStyleUniforms {
               });
               return;
             }
-            await locateVolumeFile(image2.id, handle2);
+            await locateVolumeFile(status2.imageId, handle2);
             setAttempt((n2) => n2 + 1);
           }
         }) : null,
@@ -336403,122 +336446,144 @@ uniform classStyleUniforms {
           splatState,
           splatsAvailable,
           onDisplay: setDisplay,
-          layout,
-          onLayout: setLayout,
           detail,
           onDetail: setDetail
         }) : null,
-        canEdit && openViewer && !showSplats ? jsxRuntimeExports.jsxs("div", {
+        openViewer && !showSplats ? jsxRuntimeExports.jsxs("div", {
           className: styles$1.toolbar,
           role: "toolbar",
           "aria-label": "3D view settings",
           children: [
-            jsxRuntimeExports.jsx("div", {
-              className: styles$1.group,
-              children: Object.entries(RENDER_MODE_LABELS).map(([mode, label2]) => jsxRuntimeExports.jsx("button", {
-                type: "button",
-                className: styles$1.chip,
-                "aria-pressed": settings.renderMode === mode,
-                onClick: () => update2({
-                  renderMode: mode
-                }),
-                children: label2
-              }, mode))
-            }),
-            settings.renderMode === "dvr" ? jsxRuntimeExports.jsxs("label", {
-              className: styles$1.group,
-              children: [
-                jsxRuntimeExports.jsx("span", {
-                  className: styles$1.prefix,
-                  children: "Density"
-                }),
-                jsxRuntimeExports.jsx("input", {
-                  type: "range",
-                  "aria-label": "Density",
-                  min: Math.log(0.01),
-                  max: Math.log(10),
-                  step: 0.05,
-                  value: Math.log(settings.density),
-                  onChange: (e2) => update2({
-                    density: Math.exp(Number(e2.currentTarget.value))
-                  })
-                })
-              ]
-            }) : null,
-            jsxRuntimeExports.jsxs("label", {
-              className: styles$1.group,
-              children: [
-                jsxRuntimeExports.jsx("span", {
-                  className: styles$1.prefix,
-                  children: "Depth"
-                }),
-                jsxRuntimeExports.jsx("input", {
-                  type: "range",
-                  "aria-label": "Depth fade",
-                  title: "Dim with distance from the camera",
-                  min: 0,
-                  max: 1,
-                  step: 0.01,
-                  value: settings.depthCue,
-                  onChange: (e2) => update2({
-                    depthCue: Number(e2.currentTarget.value)
-                  })
-                })
-              ]
-            }),
             jsxRuntimeExports.jsxs("div", {
               className: styles$1.group,
               children: [
-                jsxRuntimeExports.jsx("span", {
-                  className: styles$1.prefix,
-                  children: "Clip"
-                }),
-                AXES.map((axis2, i2) => jsxRuntimeExports.jsxs("span", {
-                  className: styles$1.clipAxis,
-                  children: [
-                    jsxRuntimeExports.jsx("span", {
-                      className: styles$1.axis,
-                      children: axis2
-                    }),
-                    jsxRuntimeExports.jsx("input", {
-                      type: "range",
-                      "aria-label": `Clip ${axis2} start`,
-                      min: 0,
-                      max: 1,
-                      step: 0.01,
-                      value: settings.clipMin[i2],
-                      onChange: (e2) => setClip(i2, "min", Number(e2.currentTarget.value))
-                    }),
-                    jsxRuntimeExports.jsx("input", {
-                      type: "range",
-                      "aria-label": `Clip ${axis2} end`,
-                      min: 0,
-                      max: 1,
-                      step: 0.01,
-                      value: settings.clipMax[i2],
-                      onChange: (e2) => setClip(i2, "max", Number(e2.currentTarget.value))
-                    })
-                  ]
-                }, axis2)),
                 jsxRuntimeExports.jsx("button", {
                   type: "button",
                   className: styles$1.chip,
-                  onClick: () => update2({
-                    clipMin: [
-                      0,
-                      0,
-                      0
-                    ],
-                    clipMax: [
-                      1,
-                      1,
-                      1
-                    ]
-                  }),
-                  children: "Reset"
+                  "aria-pressed": layout === "3d",
+                  onClick: () => setLayout("3d"),
+                  children: "3D"
+                }),
+                jsxRuntimeExports.jsx("button", {
+                  type: "button",
+                  className: styles$1.chip,
+                  "aria-pressed": layout === "ortho",
+                  title: "XY, YZ and XZ slices beside the 3D view",
+                  onClick: () => setLayout("ortho"),
+                  children: "Slices"
                 })
               ]
-            })
+            }),
+            canEdit ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+              children: [
+                jsxRuntimeExports.jsx("div", {
+                  className: styles$1.group,
+                  children: Object.entries(RENDER_MODE_LABELS).map(([mode, label2]) => jsxRuntimeExports.jsx("button", {
+                    type: "button",
+                    className: styles$1.chip,
+                    "aria-pressed": settings.renderMode === mode,
+                    onClick: () => update2({
+                      renderMode: mode
+                    }),
+                    children: label2
+                  }, mode))
+                }),
+                settings.renderMode === "dvr" ? jsxRuntimeExports.jsxs("label", {
+                  className: styles$1.group,
+                  children: [
+                    jsxRuntimeExports.jsx("span", {
+                      className: styles$1.prefix,
+                      children: "Density"
+                    }),
+                    jsxRuntimeExports.jsx("input", {
+                      type: "range",
+                      "aria-label": "Density",
+                      min: Math.log(0.01),
+                      max: Math.log(10),
+                      step: 0.05,
+                      value: Math.log(settings.density),
+                      onChange: (e2) => update2({
+                        density: Math.exp(Number(e2.currentTarget.value))
+                      })
+                    })
+                  ]
+                }) : null,
+                jsxRuntimeExports.jsxs("label", {
+                  className: styles$1.group,
+                  children: [
+                    jsxRuntimeExports.jsx("span", {
+                      className: styles$1.prefix,
+                      children: "Depth"
+                    }),
+                    jsxRuntimeExports.jsx("input", {
+                      type: "range",
+                      "aria-label": "Depth fade",
+                      title: "Dim with distance from the camera",
+                      min: 0,
+                      max: 1,
+                      step: 0.01,
+                      value: settings.depthCue,
+                      onChange: (e2) => update2({
+                        depthCue: Number(e2.currentTarget.value)
+                      })
+                    })
+                  ]
+                }),
+                jsxRuntimeExports.jsxs("div", {
+                  className: styles$1.group,
+                  children: [
+                    jsxRuntimeExports.jsx("span", {
+                      className: styles$1.prefix,
+                      children: "Clip"
+                    }),
+                    AXES.map((axis2, i2) => jsxRuntimeExports.jsxs("span", {
+                      className: styles$1.clipAxis,
+                      children: [
+                        jsxRuntimeExports.jsx("span", {
+                          className: styles$1.axis,
+                          children: axis2
+                        }),
+                        jsxRuntimeExports.jsx("input", {
+                          type: "range",
+                          "aria-label": `Clip ${axis2} start`,
+                          min: 0,
+                          max: 1,
+                          step: 0.01,
+                          value: settings.clipMin[i2],
+                          onChange: (e2) => setClip(i2, "min", Number(e2.currentTarget.value))
+                        }),
+                        jsxRuntimeExports.jsx("input", {
+                          type: "range",
+                          "aria-label": `Clip ${axis2} end`,
+                          min: 0,
+                          max: 1,
+                          step: 0.01,
+                          value: settings.clipMax[i2],
+                          onChange: (e2) => setClip(i2, "max", Number(e2.currentTarget.value))
+                        })
+                      ]
+                    }, axis2)),
+                    jsxRuntimeExports.jsx("button", {
+                      type: "button",
+                      className: styles$1.chip,
+                      onClick: () => update2({
+                        clipMin: [
+                          0,
+                          0,
+                          0
+                        ],
+                        clipMax: [
+                          1,
+                          1,
+                          1
+                        ]
+                      }),
+                      children: "Reset"
+                    })
+                  ]
+                })
+              ]
+            }) : null
           ]
         }) : null
       ]
@@ -336539,10 +336604,12 @@ uniform classStyleUniforms {
     }
   ];
   const SLICE_HELP = "Drag to pan \xB7 scroll to step through slices \xB7 pinch to zoom \xB7 double-click to move the cursor";
-  function SlicePanels({ viewer }) {
+  function SlicePanels({ viewer, liveRef }) {
     const canvasesRef = reactExports.useRef([]);
-    const [cursor, setCursor] = reactExports.useState(() => viewer.slicePosition);
+    const [cursor, setCursor] = reactExports.useState(null);
     reactExports.useEffect(() => {
+      var _a2;
+      if (!viewer || ((_a2 = liveRef.current) == null ? void 0 : _a2.viewer) !== viewer) return;
       const views = SLICE_PANELS.flatMap(({ plane }, i2) => {
         const canvas2 = canvasesRef.current[i2];
         return canvas2 ? [
@@ -336552,11 +336619,7 @@ uniform classStyleUniforms {
       const r2 = viewer.renderer;
       r2.showSliceOutlines = true;
       r2.markDirty();
-      viewer.onSlicePositionChange = (p2) => setCursor([
-        p2[0],
-        p2[1],
-        p2[2]
-      ]);
+      viewer.onSlicePositionChange = setCursor;
       setCursor(viewer.slicePosition);
       return () => {
         viewer.onSlicePositionChange = void 0;
@@ -336565,13 +336628,12 @@ uniform classStyleUniforms {
         for (const view of views) view.dispose();
       };
     }, [
-      viewer
+      viewer,
+      liveRef
     ]);
-    const dims = viewer.metadata.dimensions;
     return jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, {
       children: SLICE_PANELS.map(({ plane, normal }, i2) => {
-        const dim = dims[normal];
-        const index2 = Math.min(dim - 1, Math.floor(cursor[normal] * dim));
+        const dim = viewer == null ? void 0 : viewer.metadata.dimensions[normal];
         return jsxRuntimeExports.jsxs("div", {
           className: styles$1.slicePanel,
           "data-plane": plane,
@@ -336584,7 +336646,7 @@ uniform classStyleUniforms {
               title: SLICE_HELP,
               "aria-label": `${plane.toUpperCase()} slice`
             }),
-            jsxRuntimeExports.jsxs("span", {
+            dim && cursor ? jsxRuntimeExports.jsxs("span", {
               className: styles$1.sliceLabel,
               "data-axis": "xyz"[normal],
               children: [
@@ -336594,19 +336656,19 @@ uniform classStyleUniforms {
                   children: [
                     "xyz"[normal],
                     " ",
-                    index2 + 1,
+                    Math.min(dim, Math.floor(cursor[normal] * dim) + 1),
                     "/",
                     dim
                   ]
                 })
               ]
-            })
+            }) : null
           ]
         }, plane);
       })
     });
   }
-  function ViewPanel({ viewer, showSplats, splatState, splatsAvailable, onDisplay, layout, onLayout, detail, onDetail }) {
+  function ViewPanel({ viewer, showSplats, splatState, splatsAvailable, onDisplay, detail, onDetail }) {
     const [streaming, setStreaming] = reactExports.useState(null);
     reactExports.useEffect(() => {
       if (showSplats) return;
@@ -336676,26 +336738,6 @@ uniform classStyleUniforms {
               "aria-pressed": showSplats,
               onClick: () => onDisplay("splats"),
               children: "Splats"
-            })
-          ]
-        }) : null,
-        !showSplats ? jsxRuntimeExports.jsxs("div", {
-          className: styles$1.group,
-          children: [
-            jsxRuntimeExports.jsx("button", {
-              type: "button",
-              className: styles$1.chip,
-              "aria-pressed": layout === "3d",
-              onClick: () => onLayout("3d"),
-              children: "3D"
-            }),
-            jsxRuntimeExports.jsx("button", {
-              type: "button",
-              className: styles$1.chip,
-              "aria-pressed": layout === "ortho",
-              title: "XY, YZ and XZ slices beside the 3D view",
-              onClick: () => onLayout("ortho"),
-              children: "Slices"
             })
           ]
         }) : null,
@@ -337774,7 +337816,7 @@ uniform classStyleUniforms {
     const setImages = useDocumentStore((s2) => s2.setImages);
     const channelGroups = useDocumentStore((s2) => s2.channelGroups);
     const images = useDocumentStore((s2) => s2.images);
-    const volumeImage = images.find(isVolumeImage);
+    const volumes = useVolumeImages();
     const gmmChannelKey = reactExports.useMemo(() => flattenImageChannelsInDocumentOrder(images).map((sc2) => `${sc2.id}:${sc2.imageId}:${sc2.index}`).join("|"), [
       images
     ]);
@@ -337857,7 +337899,7 @@ uniform classStyleUniforms {
     const [directory_handle, setDirectoryHandle] = reactExports.useState(null);
     const [exportFolderPrompt, setExportFolderPrompt] = reactExports.useState(null);
     const [exportSourcePrompt, setExportSourcePrompt] = reactExports.useState(false);
-    const [presenting, setPresenting] = reactExports.useState(false);
+    const [presenting, setPresenting] = reactExports.useState(() => parseRootSearch(window.location.search).mode === "present" && documentWaypoints(useDocumentStore.getState()).length > 0);
     const beginExportToFolder = async (mode, dirHandle) => {
       const doc = useDocumentStore.getState();
       const storyId = doc.activeStoryId;
@@ -338432,6 +338474,13 @@ uniform classStyleUniforms {
       const loadGeneration = omeTiffUrlLoadGenerationRef.current;
       const probe = await probeImsVolume(source2.kind === "url" ? source2.url : await source2.handle.getFile());
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
+      const doc = useDocumentStore.getState();
+      const append = doc.images.length > 0 && doc.images.every(isVolumeImage);
+      const first = doc.images[0];
+      const [sizeX, sizeY] = probe.dimensions;
+      if (append && first && (first.sizeX !== sizeX || first.sizeY !== sizeY)) {
+        throw new Error(`${probe.name} is ${sizeX}\xD7${sizeY} voxels across and ${first.basename} ${first.sizeX}\xD7${first.sizeY}: volumes shown together need the same size.`);
+      }
       const imageId = crypto.randomUUID();
       let handleKey;
       if (source2.kind === "local") {
@@ -338439,10 +338488,25 @@ uniform classStyleUniforms {
         await putFileHandle(handleKey, source2.handle);
         if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
       }
-      const { image: image2 } = buildVolumeImport(source2.kind === "url" ? source2.url : localVolumeUrl(source2.handle.name), probe, {
+      const image2 = buildVolumeImport(source2.kind === "url" ? source2.url : localVolumeUrl(source2.handle.name), probe, {
         imageId,
         handleKey
       });
+      if (append) {
+        const activeId = useAppStore.getState().activeChannelGroupId;
+        publishChannelState([
+          ...doc.images,
+          image2
+        ], doc.channelGroups, {
+          resetActiveGroup: !doc.channelGroups.some((g2) => g2.id === activeId),
+          transition: {
+            kind: "appendIntensity",
+            newChannelIds: image2.channels.map((c2) => c2.id),
+            newGroupRowIds: []
+          }
+        });
+        return;
+      }
       const images2 = await applyPaletteToFlatImportImages([
         image2
       ]);
@@ -338925,7 +338989,7 @@ uniform classStyleUniforms {
       beginImageLoading,
       endImageLoading
     ]);
-    const noLoader = jpegLoaderEntries.length === 0 && omeLoaderEntries.length === 0 && dicomIndexList.length === 0 && !volumeImage;
+    const noLoader = jpegLoaderEntries.length === 0 && omeLoaderEntries.length === 0 && dicomIndexList.length === 0 && volumes.length === 0;
     useSyncJpegChannelFolders(jpegLoaderEntries, images, activeChannelGroupId, channelGroups, setJpegLoaderEntries);
     const viewerImageKey = reactExports.useMemo(() => {
       if (jpegLoaderEntries.length > 0) {
@@ -339346,9 +339410,7 @@ uniform classStyleUniforms {
               ...jpegLoaderEntries,
               ...dicomIndexList
             ].map((entry) => entry.sourceImageId),
-            ...volumeImage ? [
-              volumeImage.id
-            ] : []
+            ...volumes.map((im) => im.id)
           ]),
           onLocateImage: locateImage,
           needsStoryRootReconnect: missingStoryRoot,
@@ -339373,8 +339435,8 @@ uniform classStyleUniforms {
         const viewer = jsxRuntimeExports.jsxs("div", {
           className: styles.viewerHost,
           children: [
-            volumeImage ? jsxRuntimeExports.jsx(VolumeViewer, {
-              image: volumeImage,
+            volumes.length > 0 ? jsxRuntimeExports.jsx(VolumeViewer, {
+              images: volumes,
               canEdit: !presenting
             }) : noLoader ? null : jsxRuntimeExports.jsx(ImageViewer, {
               ...imageProps,

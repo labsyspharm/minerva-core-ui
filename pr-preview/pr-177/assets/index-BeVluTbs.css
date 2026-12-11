@@ -7972,61 +7972,67 @@ body[data-color-mode*='light'] {
   width: 5.5rem;
 }
 
-._root_gutp5_1 {
+._root_1nbgr_1 {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #000;
 }
 
-._canvas_gutp5_8 {
+._canvas_1nbgr_8 {
   display: block;
   width: 100%;
   height: 100%;
   touch-action: none;
 }
 
-/*
- * "Slices" layout, Neuroglancer's four panels: XY | YZ over XZ | 3D. Equal
- * cells and one zoom line up the crosshairs of neighbouring panels.
- */
-._ortho_gutp5_19 {
+/* Equal cells (and one zoom) line up neighbouring panels' crosshairs. */
+._ortho_1nbgr_16 {
   display: grid;
   grid-template-areas:
+    "toolbar toolbar"
     "xy yz"
     "xz volume";
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
   gap: 1px;
   background: var(--minerva-edge);
 }
 
-._ortho_gutp5_19 > ._canvas_gutp5_8 {
+._ortho_1nbgr_16 > ._canvas_1nbgr_8 {
   grid-area: volume;
   background: #000;
 }
 
-._slicePanel_gutp5_35 {
+/* A bar above the panels, not over them. */
+._ortho_1nbgr_16 > ._toolbar_1nbgr_34 {
+  grid-area: toolbar;
+  position: static;
+  width: auto;
+  max-width: none;
+  border: 0;
+  transform: none;
+}
+
+._slicePanel_1nbgr_43 {
   position: relative;
-  min-width: 0;
-  min-height: 0;
   background: #000;
 }
 
-._slicePanel_gutp5_35[data-plane="xy"] {
+._slicePanel_1nbgr_43[data-plane="xy"] {
   grid-area: xy;
 }
 
-._slicePanel_gutp5_35[data-plane="yz"] {
+._slicePanel_1nbgr_43[data-plane="yz"] {
   grid-area: yz;
 }
 
-._slicePanel_gutp5_35[data-plane="xz"] {
+._slicePanel_1nbgr_43[data-plane="xz"] {
   grid-area: xz;
 }
 
 /* Coloured by the plane's normal axis, as kiln's SLICE_AXIS_COLORS. */
-._sliceLabel_gutp5_55 {
+._sliceLabel_1nbgr_61 {
   position: absolute;
   left: 8px;
   bottom: 6px;
@@ -8039,24 +8045,24 @@ body[data-color-mode*='light'] {
   pointer-events: none;
 }
 
-._sliceLabel_gutp5_55[data-axis="x"] {
+._sliceLabel_1nbgr_61[data-axis="x"] {
   color: rgb(255 82 82);
 }
 
-._sliceLabel_gutp5_55[data-axis="y"] {
+._sliceLabel_1nbgr_61[data-axis="y"] {
   color: rgb(77 217 89);
 }
 
-._sliceLabel_gutp5_55[data-axis="z"] {
+._sliceLabel_1nbgr_61[data-axis="z"] {
   color: rgb(89 153 255);
 }
 
-._sliceDepth_gutp5_80 {
+._sliceDepth_1nbgr_86 {
   color: rgb(255 255 255 / 75%);
   font-weight: 400;
 }
 
-._status_gutp5_85 {
+._status_1nbgr_91 {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -8071,20 +8077,20 @@ body[data-color-mode*='light'] {
 }
 
 /* Same placement and frame as ImageArrangeToolbar. */
-._toolbar_gutp5_100 {
+._toolbar_1nbgr_34 {
   color: var(--minerva-quiet);
   font-size: 13px;
   font-weight: 600;
 }
 
-._group_gutp5_107 {
+._group_1nbgr_113 {
   gap: 4px;
 }
 
-._prefix_gutp5_112 {
+._prefix_1nbgr_118 {
 }
 
-._chip_gutp5_116 {
+._chip_1nbgr_122 {
   height: 24px;
   padding: 0 8px;
   border: 1px solid transparent;
@@ -8094,36 +8100,36 @@ body[data-color-mode*='light'] {
   cursor: pointer;
 }
 
-._chip_gutp5_116:hover {
+._chip_1nbgr_122:hover {
   background: var(--minerva-wash);
 }
 
-._chip_gutp5_116[aria-pressed="true"] {
+._chip_1nbgr_122[aria-pressed="true"] {
   border-color: var(--minerva-blue);
   color: var(--minerva-blue);
 }
 
-._clipAxis_gutp5_135 {
+._clipAxis_1nbgr_141 {
   display: inline-flex;
   align-items: center;
   gap: 2px;
 }
 
-._axis_gutp5_141 {
+._axis_1nbgr_147 {
   width: 1em;
   text-align: right;
 }
 
-._clipAxis_gutp5_135 input[type="range"] {
+._clipAxis_1nbgr_141 input[type="range"] {
   width: 56px;
 }
 
-._group_gutp5_107 input[type="range"] {
+._group_1nbgr_113 input[type="range"] {
   accent-color: var(--minerva-blue);
 }
 
 /* Viewing preferences (not saved in waypoints): loading, display, detail. */
-._viewPanel_gutp5_155 {
+._viewPanel_1nbgr_161 {
   position: absolute;
   right: 10px;
   bottom: 10px;
@@ -8142,13 +8148,13 @@ body[data-color-mode*='light'] {
   font-weight: 600;
 }
 
-._viewPanel_gutp5_155 > * + * {
+._viewPanel_1nbgr_161 > * + * {
   margin-left: 6px;
   padding-left: 6px;
   border-left: 1px solid var(--minerva-edge);
 }
 
-._loading_gutp5_180 {
+._loading_1nbgr_186 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -8156,7 +8162,7 @@ body[data-color-mode*='light'] {
   font-variant-numeric: tabular-nums;
 }
 
-._auto_gutp5_188 {
+._auto_1nbgr_194 {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -8165,11 +8171,11 @@ body[data-color-mode*='light'] {
   cursor: pointer;
 }
 
-._autoRange_gutp5_197 {
+._autoRange_1nbgr_203 {
   opacity: 0.6;
 }
 
-._value_gutp5_201 {
+._value_1nbgr_207 {
   min-width: 2.6em;
   color: var(--minerva-ink);
   font-variant-numeric: tabular-nums;
