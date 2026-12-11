@@ -15,9 +15,9 @@ import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
  * The app's whole query: `?storyid=<uuid>` names a library story; `?src=<url>`
  * opens a story JSON, OME-TIFF or DICOMweb series as a library story. The
  * address bar keeps `?src=`; the story it opened is `srcStoryId` in history
- * state.
+ * state. `?mode=present` opens the story in preview instead of the editor.
  */
-type RootSearch = { storyid?: string; src?: string };
+type RootSearch = { storyid?: string; mode?: "present"; src?: string };
 
 const uuidSchema = z.string().uuid();
 
@@ -30,19 +30,22 @@ export function parseRootSearch(search: string): RootSearch {
   const query = search.replace(/^\?/, "");
   const srcAt = /(?:^|&)src=/.exec(query);
   const out: RootSearch = {};
-  const storyid = new URLSearchParams(
+  const params = new URLSearchParams(
     srcAt ? query.slice(0, srcAt.index) : query,
-  ).get("storyid");
+  );
+  const storyid = params.get("storyid");
   if (storyid && uuidSchema.safeParse(storyid).success) out.storyid = storyid;
+  if (params.get("mode") === "present") out.mode = "present";
   const src = srcAt ? query.slice(srcAt.index + srcAt[0].length).trim() : "";
   if (src && classifyViewerLaunchUrl(src)) out.src = src;
   return out;
 }
 
 /** Inverse of {@link parseRootSearch}: `src` goes last, as written. */
-function stringifyRootSearch({ storyid, src }: RootSearch): string {
+function stringifyRootSearch({ storyid, mode, src }: RootSearch): string {
   const parts: string[] = [];
   if (storyid) parts.push(`storyid=${storyid}`);
+  if (mode) parts.push(`mode=${mode}`);
   if (src) parts.push(`src=${src}`);
   return parts.length ? `?${parts.join("&")}` : "";
 }
@@ -110,7 +113,7 @@ export function StoryIdUrlSync() {
           // Not in this library (deleted, or another browser's id). A `?src=`
           // entry falls back to opening its source again.
           navigate({
-            search: (prev: RootSearch) => ({ src: prev.src }),
+            search: (prev: RootSearch) => ({ mode: prev.mode, src: prev.src }),
             replace: true,
           } as never);
         }

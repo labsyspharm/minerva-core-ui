@@ -153,6 +153,7 @@ import {
   type WaypointSeedMirror,
 } from "@/lib/waypoints/seedWaypointConfig";
 import {
+  parseRootSearch,
   rootRouteApi,
   StoryIdUrlSync,
   useUrlStoryId,
@@ -526,7 +527,11 @@ const Content = (props: Props) => {
   } | null>(null);
   /** Remote OME-TIFFs can be linked as is, or saved as a local OME-TIFF copy. */
   const [exportSourcePrompt, setExportSourcePrompt] = useState(false);
-  const [presenting, setPresenting] = useState(false);
+  const [presenting, setPresenting] = useState(
+    () =>
+      parseRootSearch(window.location.search).mode === "present" &&
+      documentWaypoints(useDocumentStore.getState()).length > 0,
+  );
 
   const beginExportToFolder = async (
     mode: StoryExportMode,
