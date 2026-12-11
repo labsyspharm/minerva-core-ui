@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-DY0E70CN-x1nRWFVy.js","./index-BLKplxb8.js","./index-icvG4h55.css","./sharded-provider-CT0BiFF4-DeVFu-Ub.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-DXXF2rof-Df7webR-.js","./index-AhNxtcGT.js","./index-icvG4h55.css","./sharded-provider-CJyCS-6H-Cq_d4wu2.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -10,7 +10,7 @@ var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read fr
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-import { _ as __vitePreload, __tla as __tla_0 } from "./index-BLKplxb8.js";
+import { _ as __vitePreload, __tla as __tla_0 } from "./index-AhNxtcGT.js";
 let BaseZarrProvider, NetworkTracker, RollingAvg, TolerantFetchStore, UnsupportedDatasetError, openMultiscales, detectCompression, firstChunk, kilnRender, open, root, uint16ToFloat16;
 let __tla = Promise.all([
   (() => {
@@ -428,78 +428,6 @@ let __tla = Promise.all([
       this.total = 0;
     }
   }
-  const FILTER_NAMES = {
-    1: "deflate",
-    2: "shuffle",
-    3: "fletcher32",
-    4: "szip",
-    5: "nbit",
-    6: "scaleoffset",
-    32001: "blosc",
-    32004: "lz4",
-    32008: "bitshuffle",
-    32015: "zstd"
-  };
-  const _f32Scratch = new Float32Array(1);
-  const _u32Scratch = new Uint32Array(_f32Scratch.buffer);
-  function float32ToFloat16Bits(f322) {
-    _f32Scratch[0] = f322;
-    const bits = _u32Scratch[0];
-    const sign = bits >> 31 & 1;
-    let exp = bits >> 23 & 255;
-    let frac = bits & 8388607;
-    if (exp === 255) {
-      return sign << 15 | 31744 | (frac ? 1 : 0);
-    }
-    if (exp === 0) {
-      return sign << 15;
-    }
-    exp = exp - 127 + 15;
-    if (exp >= 31) {
-      return sign << 15 | 31744;
-    }
-    if (exp <= 0) {
-      return sign << 15;
-    }
-    frac = frac >> 13;
-    return sign << 15 | exp << 10 | frac;
-  }
-  function float16BitsToFloat32(bits) {
-    const sign = bits >> 15 & 1;
-    const exp = bits >> 10 & 31;
-    const mant = bits & 1023;
-    if (exp === 0) {
-      return (sign ? -1 : 1) * 2 ** -14 * (mant / 1024);
-    }
-    if (exp === 31) {
-      return mant ? NaN : sign ? -Infinity : Infinity;
-    }
-    return (sign ? -1 : 1) * 2 ** (exp - 15) * (1 + mant / 1024);
-  }
-  let _u16ToF16Lut = null;
-  function getUint16ToFloat16Lut() {
-    if (!_u16ToF16Lut) {
-      _u16ToF16Lut = new Uint16Array(65536);
-      for (let i = 0; i < 65536; i++) _u16ToF16Lut[i] = float32ToFloat16Bits(i / 65535);
-    }
-    return _u16ToF16Lut;
-  }
-  let _f16ToF32Lut = null;
-  function getFloat16ToFloat32Lut() {
-    if (!_f16ToF32Lut) {
-      _f16ToF32Lut = new Float32Array(65536);
-      for (let i = 0; i < 65536; i++) _f16ToF32Lut[i] = float16BitsToFloat32(i);
-    }
-    return _f16ToF32Lut;
-  }
-  uint16ToFloat16 = function(uint16Data) {
-    const lut = getUint16ToFloat16Lut();
-    const float16Data = new Uint16Array(uint16Data.length);
-    for (let i = 0; i < uint16Data.length; i++) {
-      float16Data[i] = lut[uint16Data[i]];
-    }
-    return float16Data;
-  };
   class Cursor {
     constructor(buf, pos = 0, sizeOfOffsets = 8, sizeOfLengths = 8) {
       this.buf = buf;
@@ -612,7 +540,7 @@ let __tla = Promise.all([
     for (const d of dims) p *= d;
     return p;
   }
-  async function btree1Leaves(ctx, addr, keySize, kHint = 32) {
+  async function btree1Node(ctx, addr, keySize, kHint = 32) {
     const O = ctx.sizeOfOffsets;
     const headerSize = 8 + 2 * O;
     const guess = headerSize + 2 * kHint * (keySize + O) + keySize;
@@ -635,8 +563,16 @@ let __tla = Promise.all([
         child
       });
     }
-    if (level === 0) return entries;
-    const sub = await Promise.all(entries.map((e) => btree1Leaves(ctx, e.child, keySize, kHint)));
+    return {
+      level,
+      entries,
+      lastKey: c.bytes(keySize)
+    };
+  }
+  async function btree1Leaves(ctx, addr, keySize, kHint = 32) {
+    const node = await btree1Node(ctx, addr, keySize, kHint);
+    if (node.level === 0) return node.entries;
+    const sub = await Promise.all(node.entries.map((e) => btree1Leaves(ctx, e.child, keySize, kHint)));
     return sub.flat();
   }
   async function btree2Records(ctx, addr) {
@@ -707,6 +643,175 @@ let __tla = Promise.all([
     };
     return walk(root2, rootRecords, depth);
   }
+  function boxMeetsRange(lo, hi, a, b) {
+    const n = lo.length;
+    let k = 0;
+    while (k < n && a[k] >= lo[k] && a[k] <= hi[k]) k++;
+    if (k === n) return true;
+    for (let j = k; j >= 0; j--) {
+      const v = Math.max(lo[j], a[j] + 1);
+      if (v > hi[j]) continue;
+      for (let d = 0; d < n; d++) {
+        const p = d < j ? a[d] : d === j ? v : lo[d];
+        if (p !== b[d]) return p < b[d];
+      }
+      return true;
+    }
+    return false;
+  }
+  class ChunkTree {
+    constructor(ctx, root2, ndims, chunkShape, kHint = 32) {
+      this.ctx = ctx;
+      this.root = root2;
+      this.chunkShape = chunkShape;
+      this.kHint = kHint;
+      this.inner = /* @__PURE__ */ new Map();
+      this.reading = /* @__PURE__ */ new Map();
+      this.keySize = 8 + 8 * ndims;
+    }
+    async search(lo, hi, visit, skip) {
+      const walk = async (addr, leaf) => {
+        const node = await this.node(addr, leaf);
+        if (node.level === 0) {
+          visit(addr, this.refs(node));
+          return;
+        }
+        const children = [];
+        this.eachChild(node, (child, a, b) => {
+          if (!boxMeetsRange(lo, hi, a, b)) return;
+          if (node.level === 1 && (skip == null ? void 0 : skip(child))) return;
+          children.push(walk(child, node.level === 1));
+        });
+        await Promise.all(children);
+      };
+      await walk(this.root, false);
+    }
+    async readInner(stop) {
+      const walk = async (addr) => {
+        if (stop()) return false;
+        const node = await this.node(addr, false);
+        if (node.level <= 1) return true;
+        for (const e of node.entries) {
+          if (!await walk(e.child)) return false;
+        }
+        return true;
+      };
+      await walk(this.root);
+    }
+    node(addr, leaf) {
+      const kept = this.inner.get(addr) ?? this.reading.get(addr);
+      if (kept) return kept;
+      const p = btree1Node(this.ctx, addr, this.keySize, this.kHint);
+      if (leaf) {
+        this.reading.set(addr, p);
+        void p.then(() => this.reading.delete(addr), () => this.reading.delete(addr));
+      } else {
+        this.inner.set(addr, p);
+        p.catch(() => this.inner.delete(addr));
+      }
+      return p;
+    }
+    eachChild(node, fn) {
+      const keys = node.entries.map((e) => this.gridKey(e.key));
+      keys.push(this.gridKey(node.lastKey));
+      for (let i = 0; i < node.entries.length; i++) {
+        fn(node.entries[i].child, keys[i], keys[i + 1]);
+      }
+    }
+    gridKey(key) {
+      const k = this.ctx.wrap(key);
+      k.skip(8);
+      return this.chunkShape.map((c) => Math.floor(k.u64() / c));
+    }
+    refs(node) {
+      const rank = this.chunkShape.length;
+      return node.entries.map((e) => {
+        const k = this.ctx.wrap(e.key);
+        const size = k.u32();
+        const filterMask = k.u32();
+        const offset = [];
+        for (let i = 0; i < rank; i++) offset.push(k.u64());
+        return {
+          offset,
+          address: this.ctx.base + e.child,
+          size,
+          filterMask
+        };
+      });
+    }
+  }
+  const FILTER_NAMES = {
+    1: "deflate",
+    2: "shuffle",
+    3: "fletcher32",
+    4: "szip",
+    5: "nbit",
+    6: "scaleoffset",
+    32001: "blosc",
+    32004: "lz4",
+    32008: "bitshuffle",
+    32015: "zstd"
+  };
+  const _f32Scratch = new Float32Array(1);
+  const _u32Scratch = new Uint32Array(_f32Scratch.buffer);
+  function float32ToFloat16Bits(f322) {
+    _f32Scratch[0] = f322;
+    const bits = _u32Scratch[0];
+    const sign = bits >> 31 & 1;
+    let exp = bits >> 23 & 255;
+    let frac = bits & 8388607;
+    if (exp === 255) {
+      return sign << 15 | 31744 | (frac ? 1 : 0);
+    }
+    if (exp === 0) {
+      return sign << 15;
+    }
+    exp = exp - 127 + 15;
+    if (exp >= 31) {
+      return sign << 15 | 31744;
+    }
+    if (exp <= 0) {
+      return sign << 15;
+    }
+    frac = frac >> 13;
+    return sign << 15 | exp << 10 | frac;
+  }
+  function float16BitsToFloat32(bits) {
+    const sign = bits >> 15 & 1;
+    const exp = bits >> 10 & 31;
+    const mant = bits & 1023;
+    if (exp === 0) {
+      return (sign ? -1 : 1) * 2 ** -14 * (mant / 1024);
+    }
+    if (exp === 31) {
+      return mant ? NaN : sign ? -Infinity : Infinity;
+    }
+    return (sign ? -1 : 1) * 2 ** (exp - 15) * (1 + mant / 1024);
+  }
+  let _u16ToF16Lut = null;
+  function getUint16ToFloat16Lut() {
+    if (!_u16ToF16Lut) {
+      _u16ToF16Lut = new Uint16Array(65536);
+      for (let i = 0; i < 65536; i++) _u16ToF16Lut[i] = float32ToFloat16Bits(i / 65535);
+    }
+    return _u16ToF16Lut;
+  }
+  let _f16ToF32Lut = null;
+  function getFloat16ToFloat32Lut() {
+    if (!_f16ToF32Lut) {
+      _f16ToF32Lut = new Float32Array(65536);
+      for (let i = 0; i < 65536; i++) _f16ToF32Lut[i] = float16BitsToFloat32(i);
+    }
+    return _f16ToF32Lut;
+  }
+  uint16ToFloat16 = function(uint16Data) {
+    const lut = getUint16ToFloat16Lut();
+    const float16Data = new Uint16Array(uint16Data.length);
+    for (let i = 0; i < uint16Data.length; i++) {
+      float16Data[i] = lut[uint16Data[i]];
+    }
+    return float16Data;
+  };
   const MSG = {
     DATASPACE: 1,
     LINK_INFO: 2,
@@ -1716,6 +1821,13 @@ let __tla = Promise.all([
       const a = layout.index.address;
       return a === null ? null : this.ctx.base + a;
     }
+    chunkTree() {
+      if (this.tree === void 0) {
+        const layout = this.layout;
+        this.tree = layout.kind === "chunked" && this.chunkShape && layout.index.type === "btree1" && layout.index.address !== null ? new ChunkTree(this.ctx, layout.index.address, layout.dims.length, this.chunkShape, this.ctx.k.chunk) : null;
+      }
+      return this.tree;
+    }
     async readBytes() {
       const layout = this.layout;
       const size = product(this.shape) * this.dtype.size;
@@ -2280,6 +2392,7 @@ let __tla = Promise.all([
       this.onFetched = opts.onFetched;
       this.onCached = opts.onCached;
       this.onIdle = opts.onIdle;
+      this.signal = opts.signal;
       this.store = opts.persistKey && OpfsChunkStore.supported() ? new OpfsChunkStore(opts.persistKey) : null;
     }
     get(c, signal, priority = 0) {
@@ -2423,7 +2536,7 @@ let __tla = Promise.all([
       var _a2;
       const store = this.store;
       try {
-        const bytes = await this.source.read(start, end - start);
+        const bytes = await this.source.read(start, end - start, this.signal);
         (_a2 = this.onFetched) == null ? void 0 : _a2.call(this, end - start, 1);
         for (const m of members) {
           const off = m.req.address - start;
@@ -2627,24 +2740,34 @@ let __tla = Promise.all([
       grid
     };
   }
-  async function readChunkTable(ds) {
+  const UNREAD = -2;
+  function emptyChunkTable(ds) {
     const { chunkShape, grid } = gridOf(ds);
-    const n = grid[0] * grid[1] * grid[2];
-    const table = {
+    return {
       chunkShape,
       grid,
-      address: new Float64Array(n).fill(-1),
-      size: new Uint32Array(n),
+      address: new Float64Array(grid[0] * grid[1] * grid[2]).fill(UNREAD),
+      size: new Uint32Array(grid[0] * grid[1] * grid[2]),
       filterMask: /* @__PURE__ */ new Map()
     };
+  }
+  function setChunk(table, ref) {
+    const { chunkShape: cs, grid } = table;
+    const cx = Math.floor(ref.offset[2] / cs[0]);
+    const cy = Math.floor(ref.offset[1] / cs[1]);
+    const cz = Math.floor(ref.offset[0] / cs[2]);
+    if (cx >= grid[0] || cy >= grid[1] || cz >= grid[2]) return;
+    const i = (cz * grid[1] + cy) * grid[0] + cx;
+    table.address[i] = ref.address;
+    table.size[i] = ref.size;
+    if (ref.filterMask !== 0) table.filterMask.set(i, ref.filterMask);
+    else table.filterMask.delete(i);
+  }
+  async function readChunkTable(ds) {
+    const table = emptyChunkTable(ds);
+    table.address.fill(-1);
     if (!ds.chunkShape) return table;
-    for (const ref of await ds.chunks()) {
-      const i = (Math.floor(ref.offset[0] / chunkShape[2]) * grid[1] + Math.floor(ref.offset[1] / chunkShape[1])) * grid[0] + Math.floor(ref.offset[2] / chunkShape[0]);
-      if (i >= n) continue;
-      table.address[i] = ref.address;
-      table.size[i] = ref.size;
-      if (ref.filterMask !== 0) table.filterMask.set(i, ref.filterMask);
-    }
+    for (const ref of await ds.chunks()) setChunk(table, ref);
     return table;
   }
   const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -3057,7 +3180,7 @@ let __tla = Promise.all([
   const META_PAGES = 8192;
   const META_PAGES_AFTER_INDEX = 256;
   const META_READS_WHILE_FETCHING = 2;
-  const META_READS_IN_BACKGROUND = 6;
+  const META_READS_IDLE = 6;
   const MAX_CLAMPED = 65536;
   const STALE_NOTIFY_MS = 100;
   function createWorker() {
@@ -3097,8 +3220,10 @@ let __tla = Promise.all([
       this.datasetIndex = /* @__PURE__ */ new Map();
       this.indexReads = 0;
       this.indexReady = /* @__PURE__ */ new Set();
+      this.searches = 0;
       this.urgentIndexWaits = 0;
       this.prefetching = false;
+      this.closing = new AbortController();
       this.metaReads = 0;
       this.metaWaiting = [];
       this.format = "f16";
@@ -3156,12 +3281,14 @@ let __tla = Promise.all([
       return {
         read: async (offset, length, signal) => {
           var _a2;
-          while (this.metaReads >= this.metaReadLimit()) {
+          const closed = this.closing.signal;
+          while (!closed.aborted && this.metaReads >= this.metaReadLimit()) {
             await new Promise((go) => this.metaWaiting.push(go));
           }
+          closed.throwIfAborted();
           this.metaReads++;
           try {
-            return await src.read(offset, length, signal);
+            return await src.read(offset, length, signal ?? closed);
           } finally {
             this.metaReads--;
             (_a2 = this.metaWaiting.shift()) == null ? void 0 : _a2();
@@ -3171,9 +3298,9 @@ let __tla = Promise.all([
     }
     metaReadLimit() {
       var _a2;
-      const background = this.indexReads > 0 && this.urgentIndexWaits === 0;
+      const background = this.indexReads + this.searches > 0 && this.urgentIndexWaits === 0;
       if ((_a2 = this.fetcher) == null ? void 0 : _a2.busy) return background ? 0 : META_READS_WHILE_FETCHING;
-      return background ? META_READS_IN_BACKGROUND : Infinity;
+      return META_READS_IDLE;
     }
     wakeMetaReads() {
       for (const go of this.metaWaiting.splice(0)) go();
@@ -3187,17 +3314,24 @@ let __tla = Promise.all([
       const file = this.file;
       if (this.prefetching || !file) return;
       this.prefetching = true;
+      const stop = () => {
+        var _a3;
+        return this.file !== file || !!((_a3 = this.fetcher) == null ? void 0 : _a3.busy) || this.urgentIndexWaits > 0;
+      };
+      this.searches++;
       try {
         const levels = [
           ...new Set(this.pyramid.map((l) => l.source))
         ].reverse();
         for (const level of levels) {
           for (const channel of this.activeChannels) {
-            if (this.file !== file || ((_a2 = this.fetcher) == null ? void 0 : _a2.busy)) return;
-            await this.openDataset(level, channel, true).catch(() => null);
+            if (stop()) return;
+            const idx = await this.openDataset(level, channel, true).catch(() => null);
+            await ((_a2 = idx == null ? void 0 : idx.tree) == null ? void 0 : _a2.readInner(stop).catch(() => void 0));
           }
         }
       } finally {
+        this.searches--;
         this.prefetching = false;
       }
     }
@@ -3287,7 +3421,12 @@ let __tla = Promise.all([
       };
       if (!this.describedByIndex) {
         const coarse = this.pyramid[this.pyramid.length - 1].source;
-        await Promise.all(this.activeChannels.map((c) => this.openDataset(coarse, c)));
+        const dims = info.levels.find((l) => l.index === coarse).dims;
+        await Promise.all(this.activeChannels.map(async (c) => this.ensureChunks(await this.openDataset(coarse, c), [
+          0,
+          0,
+          0
+        ], dims)));
       }
       return this.metadata;
     }
@@ -3319,6 +3458,7 @@ let __tla = Promise.all([
       const cores = navigator.hardwareConcurrency || 4;
       const n = Math.max(1, Math.min(this.options.workers ?? (remote ? Math.ceil(cores / 2) : cores - 1), remote ? 4 : 8));
       this.fetcher = new ChunkFetcher(this.raw, {
+        signal: this.closing.signal,
         budgetBytes: remote ? REMOTE_CHUNK_BUDGET : LOCAL_CHUNK_BUDGET,
         persistKey: remote && this.options.persistentCache !== false ? new URL(this.source, location.href).href : void 0,
         onFetched: (bytes, requests) => this.tracker.record(bytes, requests),
@@ -3420,11 +3560,15 @@ let __tla = Promise.all([
           if (this.describedByIndex && (saved == null ? void 0 : saved.changed(level, channel, ds))) {
             throw new Error(`${this.chunkIndexUrl} was built for another version of the volume: rebuild it`);
           }
-          const table = await (saved == null ? void 0 : saved.table(level, channel, this.timepoint, ds).catch(() => null)) ?? await readChunkTable(ds);
+          const savedTable = await (saved == null ? void 0 : saved.table(level, channel, this.timepoint, ds).catch(() => null));
+          const tree = savedTable ? null : ds.chunkTree();
+          const table = savedTable ?? (tree ? emptyChunkTable(ds) : await readChunkTable(ds));
           this.indexReady.add(key);
           return {
             dataset: ds,
-            ...table
+            ...table,
+            tree,
+            leaves: /* @__PURE__ */ new Set()
           };
         })().finally(() => {
           var _a3;
@@ -3439,6 +3583,50 @@ let __tla = Promise.all([
       if (this.urgentIndexWaits++ === 0) this.wakeMetaReads();
       return p.finally(() => {
         this.urgentIndexWaits--;
+      });
+    }
+    async ensureChunks(idx, lo, hi, urgent = true) {
+      const tree = idx.tree;
+      if (!tree) return;
+      const c0 = [
+        0,
+        1,
+        2
+      ].map((a) => Math.max(0, Math.floor(lo[a] / idx.chunkShape[a])));
+      const c1 = [
+        0,
+        1,
+        2
+      ].map((a) => Math.min(idx.grid[a] - 1, Math.floor((hi[a] - 1) / idx.chunkShape[a])));
+      const eachChunk = (fn) => {
+        for (let cz = c0[2]; cz <= c1[2]; cz++) for (let cy = c0[1]; cy <= c1[1]; cy++) for (let cx = c0[0]; cx <= c1[0]; cx++) fn(chunkIndex(idx, cx, cy, cz));
+      };
+      let unread = false;
+      eachChunk((i) => {
+        if (idx.address[i] === UNREAD) unread = true;
+      });
+      if (!unread) return;
+      this.searches++;
+      if (urgent && this.urgentIndexWaits++ === 0) this.wakeMetaReads();
+      try {
+        await tree.search([
+          c0[2],
+          c0[1],
+          c0[0]
+        ], [
+          c1[2],
+          c1[1],
+          c1[0]
+        ], (leaf, chunks) => {
+          for (const ref of chunks) setChunk(idx, ref);
+          idx.leaves.add(leaf);
+        }, (leaf) => idx.leaves.has(leaf));
+      } finally {
+        this.searches--;
+        if (urgent) this.urgentIndexWaits--;
+      }
+      eachChunk((i) => {
+        if (idx.address[i] === UNREAD) idx.address[i] = -1;
       });
     }
     getMetadata() {
@@ -3463,6 +3651,16 @@ let __tla = Promise.all([
         let sx = axisSampling(bx, level.dims[0], src.dims[0], level.ratio[0]);
         let sy = axisSampling(by, level.dims[1], src.dims[1], level.ratio[1]);
         let sz = axisSampling(bz, level.dims[2], src.dims[2], level.ratio[2]);
+        await this.ensureChunks(idx, [
+          sx.lo,
+          sy.lo,
+          sz.lo
+        ], [
+          sx.hi,
+          sy.hi,
+          sz.hi
+        ]);
+        if (signal == null ? void 0 : signal.aborted) return null;
         let plan = null;
         if (lod < this.pyramid.length - 1) {
           plan = planBorders([
@@ -3587,7 +3785,7 @@ let __tla = Promise.all([
           ...brickStats
         };
       } catch (e) {
-        if (signal == null ? void 0 : signal.aborted) return null;
+        if ((signal == null ? void 0 : signal.aborted) || this.closing.signal.aborted) return null;
         if (e instanceof Error && e.message === "cancelled") return null;
         console.warn(`[Kiln] IMS brick lod${lod}:${bx}-${by}-${bz} ch${channelIndex} failed:`, e);
         return null;
@@ -3751,6 +3949,8 @@ let __tla = Promise.all([
     }
     dispose() {
       var _a2;
+      this.closing.abort();
+      this.wakeMetaReads();
       for (const w of this.workers) w.terminate();
       this.workers = [];
       this.ownerMirror = [];
@@ -5970,8 +6170,8 @@ let __tla = Promise.all([
     }
     const [{ isRemoteZarr: isRemoteZarr2 }, { ZarrDataProvider }, { ShardedDataProvider }] = await Promise.all([
       Promise.resolve().then(() => zarrValidator),
-      __vitePreload(() => import("./zarr-provider-DY0E70CN-x1nRWFVy.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
-      __vitePreload(() => import("./sharded-provider-CT0BiFF4-DeVFu-Ub.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
+      __vitePreload(() => import("./zarr-provider-DXXF2rof-Df7webR-.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
+      __vitePreload(() => import("./sharded-provider-CJyCS-6H-Cq_d4wu2.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
     ]);
     return await isRemoteZarr2(url) ? new ZarrDataProvider(url) : new ShardedDataProvider(url);
   }
@@ -18123,6 +18323,16 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       var _a2;
       const call = ++creates;
       latestCreate.set(canvas, call);
+      const superseded = (gpu, resources2) => {
+        if (latestCreate.get(canvas) === call) return null;
+        resources2 == null ? void 0 : resources2.destroy();
+        try {
+          gpu.destroy();
+        } catch {
+        }
+        dataProvider.dispose();
+        return new DOMException("Superseded by a newer KilnViewer.create on this canvas", "AbortError");
+      };
       const adapter = await ((_a2 = navigator.gpu) == null ? void 0 : _a2.requestAdapter({
         powerPreference: "high-performance"
       }));
@@ -18137,6 +18347,8 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       if ("setTargetFormat" in dataProvider) {
         await dataProvider.setTargetFormat(textureFormat);
       }
+      const before = superseded(device);
+      if (before) throw before;
       const config = new DatasetConfig(metadata.dimensions, metadata.voxelSpacing);
       const bytesPerVoxel = textureFormat === "r8unorm" ? 1 : 2;
       const hints = adapterMemoryHints(adapter, readDeviceMemoryGiB());
@@ -18150,6 +18362,8 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
       const created = await createVolumeResourcesFittingDevice(adapter, device, effectiveBitDepth, textureFormat, config, metadata.numChannels, gridSize);
       device = created.device;
       const resources = created.resources;
+      const after = superseded(device, resources);
+      if (after) throw after;
       gridSize = created.gridSize;
       atlasSize = gridSize * PHYSICAL_BRICK_SIZE;
       const atlasVramMB = Math.round(metadata.numChannels * atlasSize ** 3 * bytesPerVoxel / 1e6);

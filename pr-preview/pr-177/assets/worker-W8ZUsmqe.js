@@ -11344,7 +11344,7 @@ const dependencies = {
 	geotiff: "2.1.4-beta.0",
 	"gl-matrix": "^3.4.3",
 	"idb-keyval": "^6.2.1",
-	"kiln-render": "github:simonwarchol/kiln-render#37290c28b39c458b75659ee62159f290d7727b1c",
+	"kiln-render": "github:simonwarchol/kiln-render#5ec99d43af022bda01f9cb224b4d663569b978cc",
 	lefthook: "^2.1.1",
 	"lzw-tiff-decoder": "^0.1.1",
 	"onnxruntime-web": "1.24.1",
