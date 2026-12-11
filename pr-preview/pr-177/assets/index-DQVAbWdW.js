@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-ZyIfGWy0.js","./pako.esm-KbdoS3Oq.js","./lerc-BHitwAYQ.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-QKWzYCin.js","./pako.esm-KbdoS3Oq.js","./lerc-BCSOtBqx.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22888,7 +22888,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "68d918e63c8a05630e1d657447317d239533083e",
+    "VITE_APP_GIT_SHA": "a944054c6a10a74703f22a8d6dce2cd134e9c517",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82962,26 +82962,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-Da8aq5Le.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DPVPDLvl.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-C05iq_mD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-dMAhBgpj.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BJ970nKK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-CeDIm1xP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-ZyIfGWy0.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-CmKlyB0Y.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-BHitwAYQ.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-QKWzYCin.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DEoivYVy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BCSOtBqx.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-RF_XqtjA.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B5fN02Td.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-z2x1AD_y.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DAiHd70d.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90406,7 +90406,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     geotiff: "2.1.4-beta.0",
     "gl-matrix": "^3.4.3",
     "idb-keyval": "^6.2.1",
-    "kiln-render": "github:simonwarchol/kiln-render#910b4b9867babf2922576135222da66bd1fd10ad",
+    "kiln-render": "github:simonwarchol/kiln-render#dbed8385569f6c90fe2629e410aecb74cd1894fb",
     lefthook: "^2.1.1",
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
@@ -91290,7 +91290,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-fr2ESVBM.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-BlLxw98j.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -98357,7 +98357,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-Bii4JASs.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-DhUP8uML.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -246020,86 +246020,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     if (signal == null ? void 0 : signal.aborted) return null;
     return omeRgbLayoutFromXml(xml2);
   }
-  const MAX_VOLUME_CHANNELS = 6;
-  function volumeChannelLayers(inputs) {
-    const { imageId, sourceChannels: sourceChannels2, channelGroups, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering } = inputs;
-    const onImage = sourceChannels2.filter((sc2) => sc2.imageId === imageId && isImageChannel(sc2));
-    const activeGroup = activeChannelGroupId ? channelGroups.find((g2) => g2.id === activeChannelGroupId) : void 0;
-    const filled = applyVisibilityTransition(sourceChannels2, channelGroups, channelVisibilities, channelGroupRowVisibilities, Object.keys(channelVisibilities).length === 0 ? {
-      kind: "fresh"
-    } : {
-      kind: "sync"
-    });
-    const composited = buildCompositedIntensityLayers({
-      onLoader: onImage,
-      activeGroup,
-      channelGroups,
-      stackVisibilities: filled.channelVisibilities,
-      groupRowVisibilities: filled.channelGroupRowVisibilities
-    });
-    const inActive = new Set((activeGroup == null ? void 0 : activeGroup.channels.map((r2) => r2.channelId)) ?? []);
-    const ranked = [
-      ...composited.filter(({ sc: sc2 }) => inActive.has(sc2.id)),
-      ...composited.filter(({ sc: sc2 }) => !inActive.has(sc2.id))
-    ];
-    return ranked.slice(0, MAX_VOLUME_CHANNELS).map(({ sc: sc2, gc: gc2 }) => {
-      let limits = gc2 ? [
-        gc2.lowerLimit,
-        gc2.upperLimit
-      ] : effectiveSourceLimits(sc2);
-      const c2 = gc2 ? effectiveDisplayColor(sc2, sourceChannels2, gc2) : effectiveSourceColor(sc2, sourceChannels2);
-      let color2 = [
-        c2.r,
-        c2.g,
-        c2.b
-      ];
-      if ((channelRendering == null ? void 0 : channelRendering.sourceChannelId) === sc2.id) {
-        if (channelRendering.kind === "contrast") {
-          limits = [
-            channelRendering.lower,
-            channelRendering.upper
-          ];
-        } else {
-          color2 = [
-            channelRendering.r,
-            channelRendering.g,
-            channelRendering.b
-          ];
-        }
-      }
-      return {
-        channelId: sc2.id,
-        sourceIndex: sc2.index,
-        color: color2,
-        limits
-      };
-    });
-  }
-  function limitsToWindow(limits, range2) {
-    const span = range2[1] - range2[0];
-    if (!(span > 0)) return {
-      center: 0.5,
-      width: 1
-    };
-    const lo = Math.min(limits[0], limits[1]);
-    const hi2 = Math.max(limits[0], limits[1]);
-    return {
-      center: ((lo + hi2) / 2 - range2[0]) / span,
-      width: Math.max(1e-4, (hi2 - lo) / span)
-    };
-  }
-  function channelsToLoad(wanted, loaded) {
-    if (loaded && wanted.every((c2) => loaded.includes(c2))) return [
-      ...loaded
-    ];
-    const unique = [
-      ...new Set(wanted)
-    ].slice(0, MAX_VOLUME_CHANNELS);
-    return unique.length > 0 ? unique : [
-      0
-    ];
-  }
-  const loadKiln = () => __vitePreload(() => import("./kiln-render-B7Z-nDLi.js").then(async (m2) => {
+  const loadKiln = () => __vitePreload(() => import("./kiln-render-CH1tPR_N.js").then(async (m2) => {
     await m2.__tla;
     return m2;
   }).then((n2) => n2.k), true ? [] : void 0, import.meta.url);
@@ -246127,27 +246048,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       provider.dispose();
     }
   }
-  const to255 = (v2) => Math.round(Math.max(0, Math.min(1, v2)) * 255);
   function buildVolumeImport(url, probe, opts) {
     const imageId = (opts == null ? void 0 : opts.imageId) ?? crypto.randomUUID();
-    const rows2 = [];
     const channels2 = probe.channels.map((c2) => {
       const [lo, hi2] = c2.displayRange ?? c2.range;
-      const color2 = {
-        r: to255(c2.color[0]),
-        g: to255(c2.color[1]),
-        b: to255(c2.color[2])
-      };
-      const id2 = crypto.randomUUID();
-      rows2.push({
-        id: crypto.randomUUID(),
-        channelId: id2,
-        color: color2,
-        lowerLimit: lo,
-        upperLimit: hi2
-      });
       return {
-        id: id2,
+        id: crypto.randomUUID(),
         index: c2.index,
         name: c2.name || `Channel ${c2.index + 1}`,
         kind: "channel",
@@ -246160,7 +246066,6 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           lower: lo,
           upper: hi2
         },
-        color: color2,
         lowerLimit: lo,
         upperLimit: hi2
       };
@@ -246192,18 +246097,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         format: "ims"
       }
     };
-    const channelGroups = [];
-    for (let i2 = 0; i2 < rows2.length; i2 += MAX_VOLUME_CHANNELS) {
-      const members = rows2.slice(i2, i2 + MAX_VOLUME_CHANNELS);
-      channelGroups.push({
-        id: crypto.randomUUID(),
-        name: channels2.length <= MAX_VOLUME_CHANNELS ? "All channels" : `Channels ${i2 + 1}\u2013${i2 + members.length}`,
-        channels: members
-      });
-    }
     return {
-      image: image2,
-      channelGroups
+      image: image2
     };
   }
   function isVolumeImage(im) {
@@ -250400,8 +250295,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T14:54:02.333Z";
-    const sha = "68d918e63c8a05630e1d657447317d239533083e";
+    const iso = "2026-12-11T17:15:45.540Z";
+    const sha = "a944054c6a10a74703f22a8d6dce2cd134e9c517";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -252864,7 +252759,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-oMJptv5h.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Yx5SJSrA.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -335819,6 +335714,85 @@ uniform classStyleUniforms {
     });
   };
   ImageViewer.displayName = "ImageViewer";
+  const MAX_VOLUME_CHANNELS = 6;
+  function volumeChannelLayers(inputs) {
+    const { imageId, sourceChannels: sourceChannels2, channelGroups, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering } = inputs;
+    const onImage = sourceChannels2.filter((sc2) => sc2.imageId === imageId && isImageChannel(sc2));
+    const activeGroup = activeChannelGroupId ? channelGroups.find((g2) => g2.id === activeChannelGroupId) : void 0;
+    const filled = applyVisibilityTransition(sourceChannels2, channelGroups, channelVisibilities, channelGroupRowVisibilities, Object.keys(channelVisibilities).length === 0 ? {
+      kind: "fresh"
+    } : {
+      kind: "sync"
+    });
+    const composited = buildCompositedIntensityLayers({
+      onLoader: onImage,
+      activeGroup,
+      channelGroups,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities
+    });
+    const inActive = new Set((activeGroup == null ? void 0 : activeGroup.channels.map((r2) => r2.channelId)) ?? []);
+    const ranked = [
+      ...composited.filter(({ sc: sc2 }) => inActive.has(sc2.id)),
+      ...composited.filter(({ sc: sc2 }) => !inActive.has(sc2.id))
+    ];
+    return ranked.slice(0, MAX_VOLUME_CHANNELS).map(({ sc: sc2, gc: gc2 }) => {
+      let limits = gc2 ? [
+        gc2.lowerLimit,
+        gc2.upperLimit
+      ] : effectiveSourceLimits(sc2);
+      const c2 = gc2 ? effectiveDisplayColor(sc2, sourceChannels2, gc2) : effectiveSourceColor(sc2, sourceChannels2);
+      let color2 = [
+        c2.r,
+        c2.g,
+        c2.b
+      ];
+      if ((channelRendering == null ? void 0 : channelRendering.sourceChannelId) === sc2.id) {
+        if (channelRendering.kind === "contrast") {
+          limits = [
+            channelRendering.lower,
+            channelRendering.upper
+          ];
+        } else {
+          color2 = [
+            channelRendering.r,
+            channelRendering.g,
+            channelRendering.b
+          ];
+        }
+      }
+      return {
+        channelId: sc2.id,
+        sourceIndex: sc2.index,
+        color: color2,
+        limits
+      };
+    });
+  }
+  function limitsToWindow(limits, range2) {
+    const span = range2[1] - range2[0];
+    if (!(span > 0)) return {
+      center: 0.5,
+      width: 1
+    };
+    const lo = Math.min(limits[0], limits[1]);
+    const hi2 = Math.max(limits[0], limits[1]);
+    return {
+      center: ((lo + hi2) / 2 - range2[0]) / span,
+      width: Math.max(1e-4, (hi2 - lo) / span)
+    };
+  }
+  function channelsToLoad(wanted, loaded) {
+    if (loaded && wanted.every((c2) => loaded.includes(c2))) return [
+      ...loaded
+    ];
+    const unique = [
+      ...new Set(wanted)
+    ].slice(0, MAX_VOLUME_CHANNELS);
+    return unique.length > 0 ? unique : [
+      0
+    ];
+  }
   const root$1 = "_root_gutp5_1";
   const canvas = "_canvas_gutp5_8";
   const ortho = "_ortho_gutp5_19";
@@ -336564,7 +336538,7 @@ uniform classStyleUniforms {
       normal: 1
     }
   ];
-  const SLICE_HELP = "Drag to pan \xB7 scroll to step through slices (Shift: 10) \xB7 Ctrl/\u2318 + scroll or pinch to zoom \xB7 double-click to move the cursor";
+  const SLICE_HELP = "Drag to pan \xB7 scroll to step through slices \xB7 pinch to zoom \xB7 double-click to move the cursor";
   function SlicePanels({ viewer }) {
     const canvasesRef = reactExports.useRef([]);
     const [cursor, setCursor] = reactExports.useState(() => viewer.slicePosition);
@@ -338465,18 +338439,20 @@ uniform classStyleUniforms {
         await putFileHandle(handleKey, source2.handle);
         if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
       }
-      const { image: image2, channelGroups: channelGroups2 } = buildVolumeImport(source2.kind === "url" ? source2.url : localVolumeUrl(source2.handle.name), probe, {
+      const { image: image2 } = buildVolumeImport(source2.kind === "url" ? source2.url : localVolumeUrl(source2.handle.name), probe, {
         imageId,
         handleKey
       });
+      const images2 = await applyPaletteToFlatImportImages([
+        image2
+      ]);
+      if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
       clearOmeDerivedCaches();
       setDicomIndexList([]);
       setOmeLoaderEntries([]);
       setJpegLoaderEntries([]);
       setDeniedHandleKeys([]);
-      publishChannelState([
-        image2
-      ], channelGroups2, {
+      publishChannelState(images2, [], {
         resetActiveGroup: true,
         transition: {
           kind: "fresh"

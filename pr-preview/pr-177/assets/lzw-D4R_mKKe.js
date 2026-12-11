@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from './decoder.worker-fr2ESVBM.js';
+import { B as BaseDecoder } from './decoder.worker-BlLxw98j.js';
 
 const MIN_BITS = 9;
 const CLEAR_CODE = 256; // clear code

@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-Dc7820xu-CuJtthvW.js","./index-BMMWT3HL.js","./index-CzmuTyMo.css","./sharded-provider-D7HOVfxn-DCw8gGf4.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./blosc-Df5UkH12-BGDaQoQB.js","./chunk-INHXZS53-8bbm4Nrf-8bbm4Nrf.js","./lz4-BnwBNtrd-D5Bmw2EP.js","./zstd-Cdrn-L9K-xhPXRdo6.js","./zarr-provider-BdVOKxea-D9M4VcUA.js","./index-DQVAbWdW.js","./index-CzmuTyMo.css","./sharded-provider-OuvvuTSV-DDEdipug.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -10,7 +10,7 @@ var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read fr
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-import { _ as __vitePreload, __tla as __tla_0 } from "./index-BMMWT3HL.js";
+import { _ as __vitePreload, __tla as __tla_0 } from "./index-DQVAbWdW.js";
 let BaseZarrProvider, NetworkTracker, RollingAvg, TolerantFetchStore, UnsupportedDatasetError, openMultiscales, detectCompression, firstChunk, kilnRender, open, root, uint16ToFloat16;
 let __tla = Promise.all([
   (() => {
@@ -81,6 +81,11 @@ let __tla = Promise.all([
   function stepVoxels(p, dim, steps) {
     const i = Math.floor(p * dim) + Math.trunc(steps);
     return (Math.min(dim - 1, Math.max(0, i)) + 0.5) / dim;
+  }
+  function wheelStepVoxels(axis, zoom, size, dimensions, px) {
+    const pxPerVoxel = zoom * (size[axis] ?? 1) / (dimensions[axis] ?? 1);
+    if (!(pxPerVoxel > 0)) return 1;
+    return Math.max(1, Math.round(px / pxPerVoxel));
   }
   function snapToVoxel(p, dim) {
     return stepVoxels(p, dim, 0);
@@ -5857,8 +5862,8 @@ let __tla = Promise.all([
     }
     const [{ isRemoteZarr: isRemoteZarr2 }, { ZarrDataProvider }, { ShardedDataProvider }] = await Promise.all([
       Promise.resolve().then(() => zarrValidator),
-      __vitePreload(() => import("./zarr-provider-Dc7820xu-CuJtthvW.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
-      __vitePreload(() => import("./sharded-provider-D7HOVfxn-DCw8gGf4.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
+      __vitePreload(() => import("./zarr-provider-BdVOKxea-D9M4VcUA.js"), true ? __vite__mapDeps([4,5,6]) : void 0, import.meta.url),
+      __vitePreload(() => import("./sharded-provider-OuvvuTSV-DDEdipug.js"), true ? __vite__mapDeps([7,5,6]) : void 0, import.meta.url)
     ]);
     return await isRemoteZarr2(url) ? new ZarrDataProvider(url) : new ShardedDataProvider(url);
   }
@@ -6353,7 +6358,9 @@ ${SLICE_VIEW_UNIFORMS.fields}
   }
   const canvasOwner$1 = /* @__PURE__ */ new WeakMap();
   const TRACKPAD_STEP_PX = 25;
-  const MOUSE_NOTCH_PX = 50;
+  const MOUSE_NOTCH_PX = 100;
+  const MOUSE_MIN_PX = 50;
+  const WHEEL_STEP_PX = 2;
   const NOTCH_ZOOM = 1.25;
   class SliceView {
     constructor(host, canvas, plane) {
@@ -6650,16 +6657,16 @@ ${SLICE_VIEW_UNIFORMS.fields}
     onWheel(e) {
       e.preventDefault();
       const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
-      const delta = (e.deltaY || (e.shiftKey ? e.deltaX : 0)) * unit;
+      const delta = e.deltaY * unit;
       if (delta === 0) return;
-      if (e.ctrlKey || e.metaKey) {
-        const factor = Math.abs(delta) >= MOUSE_NOTCH_PX ? delta > 0 ? 1 / NOTCH_ZOOM : NOTCH_ZOOM : Math.exp(-delta * 0.01);
+      if (e.ctrlKey) {
+        const factor = Math.abs(delta) >= MOUSE_MIN_PX ? delta > 0 ? 1 / NOTCH_ZOOM : NOTCH_ZOOM : Math.exp(-delta * 0.01);
         this.host.zoomBy(factor);
         return;
       }
       let steps;
-      if (Math.abs(delta) >= MOUSE_NOTCH_PX) {
-        steps = Math.sign(delta);
+      if (Math.abs(delta) >= MOUSE_MIN_PX) {
+        steps = Math.sign(delta) * Math.max(1, Math.round(Math.abs(delta) / MOUSE_NOTCH_PX));
         this.wheelAccum = 0;
       } else {
         this.wheelAccum += delta;
@@ -6667,12 +6674,14 @@ ${SLICE_VIEW_UNIFORMS.fields}
         this.wheelAccum -= steps * TRACKPAD_STEP_PX;
       }
       if (steps === 0) return;
-      this.stepSlices(e.shiftKey ? steps * 10 : steps);
+      this.stepSlices(steps);
     }
     stepSlices(steps) {
       const n = SLICE_PLANE_AXES[this.plane][2];
+      const { dimensions, normalizedSize } = this.host.config;
+      const voxels = wheelStepVoxels(n, this.host.zoom, normalizedSize, dimensions, WHEEL_STEP_PX);
       const p = this.host.slicePosition;
-      p[n] = stepVoxels(p[n], this.host.config.dimensions[n], steps);
+      p[n] = stepVoxels(p[n], dimensions[n], steps * voxels);
       this.host.moveCursor(p);
     }
     onDoubleClick(e) {
@@ -16624,6 +16633,9 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
   const RESET_COALESCE_MS = 250;
   const BACKFILL_BATCH = 8;
   const SLICE_UPDATE_FRAMES = 3;
+  function slicePriority(d) {
+    return -1 / (2 + d);
+  }
   function sameSliceViews(a, b) {
     if (a.length !== b.length) return false;
     return a.every((v, i) => {
@@ -17577,7 +17589,7 @@ fn toRgba8(@builtin(global_invocation_id) gid: vec3u) {
           }
           const key = `lod${lod}:${bz}/${by}/${bx}`;
           if (this.emptyBricks.has(key)) return;
-          const priority = Math.sqrt(d2);
+          const priority = slicePriority(Math.sqrt(d2));
           const known = byKey.get(key);
           if (known) {
             known.distance = Math.min(known.distance, priority);

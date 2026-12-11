@@ -14403,7 +14403,7 @@ ${a}`, d = r.createShaderModule({
         geotiff: "2.1.4-beta.0",
         "gl-matrix": "^3.4.3",
         "idb-keyval": "^6.2.1",
-        "kiln-render": "github:simonwarchol/kiln-render#910b4b9867babf2922576135222da66bd1fd10ad",
+        "kiln-render": "github:simonwarchol/kiln-render#dbed8385569f6c90fe2629e410aecb74cd1894fb",
         lefthook: "^2.1.1",
         "lzw-tiff-decoder": "^0.1.1",
         "onnxruntime-web": "1.24.1",

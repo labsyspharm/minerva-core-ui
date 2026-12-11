@@ -1,5 +1,5 @@
 import { i as inflate_1 } from './pako.esm-KbdoS3Oq.js';
-import { B as BaseDecoder } from './decoder.worker-fr2ESVBM.js';
+import { B as BaseDecoder } from './decoder.worker-BlLxw98j.js';
 
 const LercParameters = {
   AddCompression: 1,
