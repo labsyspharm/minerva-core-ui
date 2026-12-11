@@ -807,8 +807,8 @@ const SLICE_PANELS: { plane: SlicePlane; normal: 0 | 1 | 2 }[] = [
 ];
 
 const SLICE_HELP =
-  "Drag to pan · scroll to step through slices (Shift: 10) · " +
-  "Ctrl/⌘ + scroll or pinch to zoom · double-click to move the cursor";
+  "Drag to pan · scroll to step through slices · pinch to zoom · " +
+  "double-click to move the cursor";
 
 function SlicePanels({ viewer }: { viewer: KilnViewer }) {
   const canvasesRef = React.useRef<(HTMLCanvasElement | null)[]>([]);

@@ -189,8 +189,8 @@ importers:
         specifier: ^6.2.1
         version: 6.2.2
       kiln-render:
-        specifier: github:simonwarchol/kiln-render#910b4b9867babf2922576135222da66bd1fd10ad
-        version: https://codeload.github.com/simonwarchol/kiln-render/tar.gz/910b4b9867babf2922576135222da66bd1fd10ad
+        specifier: github:simonwarchol/kiln-render#dbed8385569f6c90fe2629e410aecb74cd1894fb
+        version: https://codeload.github.com/simonwarchol/kiln-render/tar.gz/dbed8385569f6c90fe2629e410aecb74cd1894fb
       lefthook:
         specifier: ^2.1.1
         version: 2.1.1
@@ -2924,8 +2924,8 @@ packages:
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
 
-  kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/910b4b9867babf2922576135222da66bd1fd10ad:
-    resolution: {gitHosted: true, integrity: sha512-dhvxI1G3Ogi70lkiVS+4K6iPErdbGC+qPyR29tCzzHavTY8xJqPzpLXCOn/BnGpYOtQ5cvXmNHlpA5Pv/TfllA==, tarball: https://codeload.github.com/simonwarchol/kiln-render/tar.gz/910b4b9867babf2922576135222da66bd1fd10ad}
+  kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/dbed8385569f6c90fe2629e410aecb74cd1894fb:
+    resolution: {gitHosted: true, integrity: sha512-/T3z+wahmeTK6JOM04UyaVOrpbK+u6T4bsWKjdDtQqzQH3MCsy9c+nf1NEND++F2eGRsoXbNL+pN7suZsPgjTA==, tarball: https://codeload.github.com/simonwarchol/kiln-render/tar.gz/dbed8385569f6c90fe2629e410aecb74cd1894fb}
     version: 0.4.1
 
   ktx-parse@0.7.1:
@@ -7263,7 +7263,7 @@ snapshots:
     dependencies:
       json-buffer: 3.0.1
 
-  kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/910b4b9867babf2922576135222da66bd1fd10ad:
+  kiln-render@https://codeload.github.com/simonwarchol/kiln-render/tar.gz/dbed8385569f6c90fe2629e410aecb74cd1894fb:
     dependencies:
       '@webgpu/types': 0.1.69
 

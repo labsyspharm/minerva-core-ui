@@ -1307,17 +1307,21 @@ const Content = (props: Props) => {
       await putFileHandle(handleKey, source.handle);
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
     }
-    const { image, channelGroups } = buildVolumeImport(
+    const { image } = buildVolumeImport(
       source.kind === "url" ? source.url : localVolumeUrl(source.handle.name),
       probe,
       { imageId, handleKey },
     );
+    // Flat channels and the shared palette, as for an OME-TIFF; the user
+    // makes groups in the panel.
+    const images = await applyPaletteToFlatImportImages([image]);
+    if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
     clearOmeDerivedCaches();
     setDicomIndexList([]);
     setOmeLoaderEntries([]);
     setJpegLoaderEntries([]);
     setDeniedHandleKeys([]);
-    publishChannelState([image], channelGroups, {
+    publishChannelState(images, [], {
       resetActiveGroup: true,
       transition: { kind: "fresh" },
     });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { visibilitiesShowingOnlyGroup } from "@/lib/imaging/channelCompositor";
-import type { View3d } from "@/lib/stores/documentSchema";
+import type { ChannelGroup, Image, View3d } from "@/lib/stores/documentSchema";
 import { ImageSchema, View3dSchema } from "@/lib/stores/documentSchema";
 import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore";
 import { waypointToConfigWaypoint } from "@/lib/stores/storeUtils";
@@ -56,6 +56,28 @@ const probe = (channels: number): VolumeProbe => ({
     displayRange: [100, 600] as [number, number],
   })),
 });
+
+/**
+ * Groups of up to six channels (the most a volume composites), as an author
+ * would make them: red, at the file's display ranges.
+ */
+const groupsOf = (image: Image): ChannelGroup[] => {
+  const groups: ChannelGroup[] = [];
+  for (let i = 0; i < image.channels.length; i += MAX_VOLUME_CHANNELS) {
+    groups.push({
+      id: crypto.randomUUID(),
+      name: `Channels ${i + 1}+`,
+      channels: image.channels.slice(i, i + MAX_VOLUME_CHANNELS).map((c) => ({
+        id: crypto.randomUUID(),
+        channelId: c.id,
+        color: { r: 255, g: 0, b: 0 },
+        lowerLimit: c.lowerLimit ?? 0,
+        upperLimit: c.upperLimit ?? 0,
+      })),
+    });
+  }
+  return groups;
+};
 
 const view = (patch: Partial<View3d> = {}): View3d => ({
   camera: [0.3, 0, 2, 0, 0, 0],
@@ -132,7 +154,8 @@ describe("volume channels", () => {
   });
 
   it("shows the active group's channels with its colors and limits", () => {
-    const { image, channelGroups } = buildVolumeImport(URL_IMS, probe(8));
+    const { image } = buildVolumeImport(URL_IMS, probe(8));
+    const channelGroups = groupsOf(image);
     const group = channelGroups[1];
     if (!group) throw new Error("expected a second group");
     const sourceChannels = flattenImageChannelsInDocumentOrder([image]);
@@ -254,19 +277,23 @@ describe("volume import", () => {
     });
   });
 
-  it("builds a valid image and groups of at most six channels", () => {
-    const { image, channelGroups } = buildVolumeImport(URL_IMS, probe(18));
+  it("builds an ungrouped image, leaving colours to the import palette", () => {
+    const { image } = buildVolumeImport(URL_IMS, probe(18));
     expect(() => ImageSchema.parse(image)).not.toThrow();
     expect(image.basename).toBe("LSP22408.ims");
-    expect(channelGroups).toHaveLength(3);
-    expect(
-      channelGroups.every((g) => g.channels.length <= MAX_VOLUME_CHANNELS),
-    ).toBe(true);
+    expect(image.channels).toHaveLength(18);
+    expect(image.channels.every((c) => c.color === undefined)).toBe(true);
     expect(image.channels[3]?.floatRange).toEqual({ min: 0, max: 1000 });
+    expect(image.channels[3]).toMatchObject({
+      lowerLimit: 100,
+      upperLimit: 600,
+      gmmContrastLimits: { lower: 100, upper: 600 },
+    });
   });
 
   it("keeps the volume source and waypoint view3d through validation", () => {
-    const { image, channelGroups } = buildVolumeImport(URL_IMS, probe(2));
+    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const channelGroups = groupsOf(image);
     const v = view({ camera: [0.4, 1.2, 1.5, 0.1, 0, -0.1], density: 2 });
     const doc = validateDocumentData({
       metadata: {},
@@ -313,7 +340,7 @@ describe("view3d records", () => {
 
 describe("splat export", () => {
   it("trains each group × render mode the waypoints use, in story order", () => {
-    const { channelGroups: g } = buildVolumeImport(URL_IMS, probe(18));
+    const g = groupsOf(buildVolumeImport(URL_IMS, probe(18)).image);
     const [a, b, c] = g;
     if (!a || !b || !c) throw new Error("expected three groups");
     const v = (renderMode: View3d["renderMode"], density = 0.1) =>
@@ -352,7 +379,7 @@ describe("splat export", () => {
   });
 
   it("trains on the story's own cameras, waypoints first", () => {
-    const { channelGroups: g } = buildVolumeImport(URL_IMS, probe(2));
+    const g = groupsOf(buildVolumeImport(URL_IMS, probe(2)).image);
     const [group] = g;
     if (!group) throw new Error("fixture");
     const at = (ry: number, patch: Partial<View3d> = {}) => ({
@@ -389,7 +416,8 @@ describe("splat export", () => {
   });
 
   it("finds the document's splats for a look", () => {
-    const { image, channelGroups } = buildVolumeImport(URL_IMS, probe(2));
+    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const channelGroups = groupsOf(image);
     const group = channelGroups[0];
     if (!group || image.source?.kind !== "volume") throw new Error("fixture");
     const withSplats = {
@@ -427,7 +455,8 @@ describe("splat export", () => {
   });
 
   it("finds a look's per-channel splat files", () => {
-    const { image, channelGroups } = buildVolumeImport(URL_IMS, probe(2));
+    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const channelGroups = groupsOf(image);
     const group = channelGroups[0];
     if (!group || image.source?.kind !== "volume") throw new Error("fixture");
     const [c0, c1] = image.channels;
@@ -455,7 +484,8 @@ describe("splat export", () => {
   });
 
   it("keeps splat files on the volume source through validation", () => {
-    const { image, channelGroups } = buildVolumeImport(URL_IMS, probe(2));
+    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const channelGroups = groupsOf(image);
     const group = channelGroups[0];
     if (!group || image.source?.kind !== "volume") throw new Error("fixture");
     const splats = [
