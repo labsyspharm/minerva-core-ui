@@ -311,6 +311,16 @@ describe("volume import", () => {
     });
   });
 
+  it("gives integer volumes no float range: contrast runs over the dtype", () => {
+    const image = buildVolumeImport(URL_IMS, { ...probe(2), dtype: "uint16" });
+    expect(image.channels[1]?.floatRange).toBeUndefined();
+    expect(image.channels[1]).toMatchObject({
+      sourceDataTypeId: "uint16",
+      lowerLimit: 100,
+      upperLimit: 600,
+    });
+  });
+
   it("keeps the volume source and waypoint view3d through validation", () => {
     const image = buildVolumeImport(URL_IMS, probe(2));
     const channelGroups = groupsOf(image);

@@ -1,6 +1,18 @@
 import type { ImsChannelInfo } from "kiln-render";
 import { useMemo } from "react";
-import type { ConfigSourceDistribution } from "@/lib/authoring/config";
+import {
+  type ConfigSourceDistribution,
+  histogramBitsFromDtype,
+  histogramDistribution,
+} from "@/lib/authoring/config";
+import {
+  channelFloatRange,
+  type FloatRange,
+  finiteSampleRange,
+  isFloatDtype,
+} from "@/lib/imaging/floatRange";
+import { MAX_HISTOGRAM_TILE_PIXELS } from "@/lib/imaging/histogramBin";
+import { histogramBinTile } from "@/lib/imaging/histogramBinPool";
 import { mergeHistogramsIntoSourceChannelsByChannelId } from "@/lib/imaging/histogramLazy";
 import { urlFileName } from "@/lib/imaging/sourceUrl";
 import type {
@@ -58,8 +70,10 @@ export async function probeImsVolume(
 /**
  * The document image for a volume import: flat channels with the file's
  * names and display ranges (as auto-contrast) but no colour, which the import
- * palette (psudo) adds, as for an OME-TIFF. `handleKey` names a local file's
- * stored handle (see ImageSourceVolume).
+ * palette (psudo) adds, as for an OME-TIFF. A float volume's channels get
+ * its range as their `floatRange`; integer ones have none, so their contrast
+ * runs over the dtype as an OME-TIFF's does. `handleKey` names a local
+ * file's stored handle (see ImageSourceVolume).
  */
 export function buildVolumeImport(
   url: string,
@@ -67,6 +81,7 @@ export function buildVolumeImport(
   opts?: { imageId?: string; handleKey?: string },
 ): Image {
   const imageId = opts?.imageId ?? crypto.randomUUID();
+  const float = isFloatDtype(probe.dtype);
   const channels: ImageChannel[] = probe.channels.map((c) => {
     const [lo, hi] = c.displayRange ?? c.range;
     return {
@@ -75,7 +90,7 @@ export function buildVolumeImport(
       name: c.name || `Channel ${c.index + 1}`,
       kind: "channel",
       sourceDataTypeId: probe.dtype,
-      floatRange: { min: c.range[0], max: c.range[1] },
+      ...(float ? { floatRange: { min: c.range[0], max: c.range[1] } } : {}),
       gmmContrastLimits: { lower: lo, upper: hi },
       lowerLimit: lo,
       upperLimit: hi,
@@ -120,19 +135,29 @@ export function useVolumeImages(): VolumeImage[] {
   return useMemo(() => images.filter(isVolumeImage), [images]);
 }
 
-/** Per file, the histograms Imaris stores for its channels (read once). */
-const storedHistograms = new Map<
+/** Per file, its channels' histograms (read once). */
+const volumeHistograms = new Map<
   string,
   Promise<Map<number, ConfigSourceDistribution>>
 >();
 
-async function readStoredHistograms(
+/**
+ * Each channel's histogram, binned as 2D bins a low-resolution tile: from
+ * the voxels of a coarse level (a chunk or a few per channel), zeros left
+ * out and a log axis above 8 bits. Imaris's own stored histograms are no
+ * use here: whole-volume counts in linear bins over the full range, where
+ * the zeros outside a stitched region and the dark background fill the
+ * first bin and hide the rest. A float channel is binned over its range
+ * in `floatRanges` (else its samples').
+ */
+async function readVolumeHistograms(
   source: ImageSourceVolume,
+  floatRanges: ReadonlyMap<number, FloatRange>,
 ): Promise<Map<number, ConfigSourceDistribution>> {
   const opening = await openVolumeSource(source);
   if (opening.kind !== "ready") throw new Error(`${opening.name}: no access`);
   const { ImarisDataProvider } = await loadKiln();
-  // One channel opens: histograms are read apart from the voxels.
+  // One channel opens: the samples are read apart from the voxel streaming.
   const provider = new ImarisDataProvider(opening.input, {
     workers: 1,
     channels: [0],
@@ -140,40 +165,32 @@ async function readStoredHistograms(
   try {
     await provider.initialize();
     const read = await Promise.all(
-      provider.allChannels.map(
-        async ({ index }) =>
-          [index, await provider.channelHistogram(index)] as const,
-      ),
+      provider.allChannels.map(async ({ index }) => {
+        // No more voxels than 2D bins from a tile.
+        const s = await provider.channelSample(index, {
+          maxVoxels: MAX_HISTOGRAM_TILE_PIXELS,
+        });
+        const float = isFloatDtype(s.dtype);
+        const bits = histogramBitsFromDtype(s.dtype);
+        if (bits == null) return null;
+        const range = float
+          ? (floatRanges.get(index) ?? finiteSampleRange(s.data))
+          : null;
+        const y = await histogramBinTile(bits, s.dims[0], s.data, range);
+        if (y.length === 0) return null;
+        return [index, histogramDistribution(y, bits, range, float)] as const;
+      }),
     );
-    // 256 bins over the channel's range (its `floatRange`), as 2D's linear ones.
-    return new Map(
-      read.flatMap(([index, h]) =>
-        h
-          ? [
-              [
-                index,
-                {
-                  id: crypto.randomUUID(),
-                  YValues: h.counts,
-                  XScale: "linear",
-                  YScale: "linear",
-                  LowerRange: h.min,
-                  UpperRange: h.max,
-                },
-              ] as const,
-            ]
-          : [],
-      ),
-    );
+    return new Map(read.filter((e) => e !== null));
   } finally {
     provider.dispose();
   }
 }
 
 /**
- * Give `channelIds`' volume channels the histograms their files store, for
- * the contrast editor (2D's come from the loaders). A file that can't be
- * read without a click is skipped, and tried again next time.
+ * Give `channelIds`' volume channels histograms, for the contrast editor
+ * (2D's come from the loaders). A file that can't be read without a click
+ * is skipped, and tried again next time.
  */
 export async function ensureVolumeHistograms(
   channelIds: readonly string[],
@@ -189,11 +206,19 @@ export async function ensureVolumeHistograms(
   await Promise.all(
     volumes.map(async ({ source, channels }) => {
       const key = [source.url, source.handleKey].join("\0");
-      let read = storedHistograms.get(key);
+      let read = volumeHistograms.get(key);
       if (!read) {
-        read = readStoredHistograms(source);
-        storedHistograms.set(key, read);
-        read.catch(() => storedHistograms.delete(key));
+        const floatRanges = new Map(
+          channels.flatMap((c) => {
+            const r = isFloatDtype(c.sourceDataTypeId)
+              ? channelFloatRange(c)
+              : null;
+            return r ? [[c.index, r] as const] : [];
+          }),
+        );
+        read = readVolumeHistograms(source, floatRanges);
+        volumeHistograms.set(key, read);
+        read.catch(() => volumeHistograms.delete(key));
       }
       const histograms = await read.catch(() => null);
       for (const c of channels) {
