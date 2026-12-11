@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { ChannelColorPicker } from "@/components/shared/channel/ChannelEditor";
 import { cx } from "@/components/shared/cx";
 import CloseIcon from "@/components/shared/icons/close.svg?react";
@@ -37,7 +37,7 @@ type Tab = "Color" | "Name";
 
 /**
  * A line's lock and color for Optimize colors, in its histogram's place.
- * Its picker picks a color, which locks it, or names one to aim for; either
+ * Color picks a color, which locks it; Name names one to aim for. Either
  * replaces the other. A name disables the lock switch.
  */
 export function RecolorSlot(props: {
@@ -54,6 +54,11 @@ export function RecolorSlot(props: {
   const disabled = !props.recolorable || tools.optimizing.has(groupId);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [tab, setTab] = useState<Tab>("Color");
+  const open = (t: Tab) => (e: MouseEvent<HTMLButtonElement>) => {
+    setTab(t);
+    setAnchor(e.currentTarget);
+  };
+  const pick = cx(minervaTheme.focusRing, styles.pickTab);
   return (
     <div
       className={styles.recolorSlot}
@@ -71,45 +76,55 @@ export function RecolorSlot(props: {
           onClick={() => lockRow(groupId, rowId, !locked)}
         />
       </span>
-      <span className={styles.aimWrap}>
+      <span className={styles.pickTabs}>
         <button
           type="button"
+          className={pick}
+          aria-pressed={locked}
+          aria-haspopup="dialog"
+          disabled={disabled}
+          onClick={open("Color")}
+        >
+          <span
+            className={styles.swatch}
+            style={{ background: `#${props.hex}` }}
+          />
+          Color
+        </button>
+        <button
+          type="button"
+          className={pick}
+          aria-pressed={Boolean(hint)}
+          aria-haspopup="dialog"
+          disabled={disabled}
+          onClick={open("Name")}
+        >
+          Name
+        </button>
+      </span>
+      <span className={styles.aimWrap}>
+        <span
           className={cx(
-            minervaTheme.focusRing,
             styles.aimField,
             hint?.missed && styles.aimMissed,
+            disabled && styles.aimOff,
           )}
-          aria-haspopup="dialog"
-          aria-expanded={Boolean(anchor)}
-          aria-label={`Color for ${props.name}`}
           title={
             hint?.missed
               ? `Couldn't make ${props.name} ${hint.name}`
               : undefined
           }
-          disabled={disabled}
-          onClick={(e) => {
-            if (anchor) return setAnchor(null);
-            setTab(hint ? "Name" : "Color");
-            setAnchor(e.currentTarget);
-          }}
         >
-          {locked ? (
-            <>
-              <span
-                className={styles.lockDot}
-                style={{ background: `#${props.hex}` }}
-              />
-              <span className={styles.aimText}>#{props.hex.toUpperCase()}</span>
-            </>
-          ) : hint ? (
-            <span className={styles.aimText}>{hint.name}</span>
-          ) : (
-            <span className={cx(styles.aimText, styles.aimNone)}>
-              No preference
-            </span>
-          )}
-        </button>
+          <span
+            className={cx(styles.aimText, !locked && !hint && styles.aimNone)}
+          >
+            {locked
+              ? `#${props.hex.toUpperCase()}`
+              : hint
+                ? hint.name
+                : "No preference"}
+          </span>
+        </span>
         {(locked || hint) && !disabled ? (
           <button
             type="button"
@@ -127,7 +142,6 @@ export function RecolorSlot(props: {
           target={{ scope: "group", groupId, rowId }}
           anchor={anchor}
           onClose={() => setAnchor(null)}
-          head={<PickTabs tab={tab} onTab={setTab} />}
           body={
             tab === "Name" ? (
               <NameList
@@ -141,25 +155,6 @@ export function RecolorSlot(props: {
           }
         />
       ) : null}
-    </div>
-  );
-}
-
-function PickTabs(props: { tab: Tab; onTab: (tab: Tab) => void }) {
-  return (
-    <div role="tablist" className={styles.pickTabs}>
-      {(["Color", "Name"] as const).map((t) => (
-        <button
-          key={t}
-          type="button"
-          role="tab"
-          aria-selected={props.tab === t}
-          className={cx(minervaTheme.focusRing, styles.pickTab)}
-          onClick={() => props.onTab(t)}
-        >
-          {t}
-        </button>
-      ))}
     </div>
   );
 }
