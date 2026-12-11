@@ -142,7 +142,9 @@ export function VolumeSrcUrlSync() {
   const navigate = rootRouteApi.useNavigate();
   React.useEffect(() => {
     if (!storyId || !volumeSrc || src === volumeSrc) return;
-    if (src && classifyViewerLaunchUrl(src)?.kind !== "volume") return;
+    // An image `?src=` (OME-TIFF, DICOMweb) whose story now holds a volume
+    // instead would share the old image, so only a story JSON keeps its link.
+    if (src && classifyViewerLaunchUrl(src)?.kind === "story") return;
     navigate({
       search: { src: volumeSrc },
       state: { srcStoryId: storyId },
