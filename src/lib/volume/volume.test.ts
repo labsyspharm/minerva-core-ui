@@ -148,13 +148,20 @@ describe("volume channels", () => {
   });
 
   it("keeps the streamed set when it covers the wanted channels", () => {
-    expect(channelsToLoad([2, 0], [0, 1, 2])).toEqual([0, 1, 2]);
-    expect(channelsToLoad([7, 8], [0, 1, 2])).toEqual([7, 8]);
-    expect(channelsToLoad([], null)).toEqual([0]);
+    expect(channelsToLoad(["c", "a"], ["a", "b", "c"], "a")).toEqual([
+      "a",
+      "b",
+      "c",
+    ]);
+    expect(channelsToLoad(["x", "y"], ["a", "b", "c"], "a")).toEqual([
+      "x",
+      "y",
+    ]);
+    expect(channelsToLoad([], [], "a")).toEqual(["a"]);
   });
 
   it("shows the active group's channels with its colors and limits", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(8));
+    const image = buildVolumeImport(URL_IMS, probe(8));
     const channelGroups = groupsOf(image);
     const group = channelGroups[1];
     if (!group) throw new Error("expected a second group");
@@ -167,16 +174,42 @@ describe("volume channels", () => {
       stackVisibilities: {},
     });
     const layers = volumeChannelLayers({
-      imageId: image.id,
+      imageIds: [image.id],
       sourceChannels,
       channelGroups,
       activeChannelGroupId: group.id,
       channelVisibilities: vis.channelVisibilities,
       channelGroupRowVisibilities: vis.channelGroupRowVisibilities,
     });
-    expect(layers.map((l) => l.sourceIndex)).toEqual([6, 7]);
+    expect(layers.map((l) => l.channelId)).toEqual(
+      [6, 7].map((i) => image.channels[i]?.id),
+    );
     expect(layers[0]?.limits).toEqual([100, 600]);
     expect(layers[0]?.color).toEqual([255, 0, 0]);
+  });
+
+  it("shows each file's channels apart, not as one RGB image", () => {
+    // 8-bit, and coloured as the import palette leaves them.
+    const [a, b] = [2, 1].map((n) => {
+      const im = buildVolumeImport(URL_IMS, { ...probe(n), dtype: "uint8" });
+      const color = { r: 255, g: 0, b: 255 };
+      return { ...im, channels: im.channels.map((c) => ({ ...c, color })) };
+    });
+    const [bar] = b.channels;
+    if (!bar) throw new Error("expected a channel");
+    const layers = volumeChannelLayers({
+      imageIds: [a.id, b.id],
+      sourceChannels: flattenImageChannelsInDocumentOrder([a, b]),
+      channelGroups: [],
+      activeChannelGroupId: null,
+      // As after adding b to a: a's channels on, the new one off.
+      channelVisibilities: {
+        ...Object.fromEntries(a.channels.map((c) => [c.id, true])),
+        [bar.id]: false,
+      },
+      channelGroupRowVisibilities: {},
+    });
+    expect(layers.map((l) => l.channelId)).toEqual(a.channels.map((c) => c.id));
   });
 });
 
@@ -199,29 +232,16 @@ describe("volume import", () => {
   });
 
   it("shares a volume story at a URL by that URL", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const image = buildVolumeImport(URL_IMS, probe(2));
     expect(volumeLaunchSrc([image])).toBe(URL_IMS);
     // Not a local file, a path relative to document.json, or one of several.
     const local = buildVolumeImport(localVolumeUrl("v.ims"), probe(2), {
       handleKey: "story:s:image:i",
-    }).image;
+    });
     expect(volumeLaunchSrc([local])).toBeNull();
     expect(
       volumeLaunchSrc([
         { ...image, source: { kind: "volume", url: "v.ims", format: "ims" } },
-      ]),
-    ).toBeNull();
-    expect(
-      volumeLaunchSrc([
-        {
-          ...image,
-          source: {
-            kind: "volume",
-            url: URL_IMS,
-            handleKey: "k",
-            format: "ims",
-          },
-        },
       ]),
     ).toBeNull();
     expect(volumeLaunchSrc([image, { ...image, id: "other" }])).toBeNull();
@@ -260,7 +280,7 @@ describe("volume import", () => {
   });
 
   it("exports local volumes as is, unlike local 2D images", () => {
-    const { image } = buildVolumeImport(localVolumeUrl("v.ims"), probe(2), {
+    const image = buildVolumeImport(localVolumeUrl("v.ims"), probe(2), {
       handleKey: "story:s:image:i",
     });
     expect(canExportWithRemoteUrls([image])).toBe(true);
@@ -278,7 +298,7 @@ describe("volume import", () => {
   });
 
   it("builds an ungrouped image, leaving colours to the import palette", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(18));
+    const image = buildVolumeImport(URL_IMS, probe(18));
     expect(() => ImageSchema.parse(image)).not.toThrow();
     expect(image.basename).toBe("LSP22408.ims");
     expect(image.channels).toHaveLength(18);
@@ -292,7 +312,7 @@ describe("volume import", () => {
   });
 
   it("keeps the volume source and waypoint view3d through validation", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const image = buildVolumeImport(URL_IMS, probe(2));
     const channelGroups = groupsOf(image);
     const v = view({ camera: [0.4, 1.2, 1.5, 0.1, 0, -0.1], density: 2 });
     const doc = validateDocumentData({
@@ -340,7 +360,7 @@ describe("view3d records", () => {
 
 describe("splat export", () => {
   it("trains each group × render mode the waypoints use, in story order", () => {
-    const g = groupsOf(buildVolumeImport(URL_IMS, probe(18)).image);
+    const g = groupsOf(buildVolumeImport(URL_IMS, probe(18)));
     const [a, b, c] = g;
     if (!a || !b || !c) throw new Error("expected three groups");
     const v = (renderMode: View3d["renderMode"], density = 0.1) =>
@@ -379,7 +399,7 @@ describe("splat export", () => {
   });
 
   it("trains on the story's own cameras, waypoints first", () => {
-    const g = groupsOf(buildVolumeImport(URL_IMS, probe(2)).image);
+    const g = groupsOf(buildVolumeImport(URL_IMS, probe(2)));
     const [group] = g;
     if (!group) throw new Error("fixture");
     const at = (ry: number, patch: Partial<View3d> = {}) => ({
@@ -416,7 +436,7 @@ describe("splat export", () => {
   });
 
   it("finds the document's splats for a look", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const image = buildVolumeImport(URL_IMS, probe(2));
     const channelGroups = groupsOf(image);
     const group = channelGroups[0];
     if (!group || image.source?.kind !== "volume") throw new Error("fixture");
@@ -455,7 +475,7 @@ describe("splat export", () => {
   });
 
   it("finds a look's per-channel splat files", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const image = buildVolumeImport(URL_IMS, probe(2));
     const channelGroups = groupsOf(image);
     const group = channelGroups[0];
     if (!group || image.source?.kind !== "volume") throw new Error("fixture");
@@ -484,7 +504,7 @@ describe("splat export", () => {
   });
 
   it("keeps splat files on the volume source through validation", () => {
-    const { image } = buildVolumeImport(URL_IMS, probe(2));
+    const image = buildVolumeImport(URL_IMS, probe(2));
     const channelGroups = groupsOf(image);
     const group = channelGroups[0];
     if (!group || image.source?.kind !== "volume") throw new Error("fixture");

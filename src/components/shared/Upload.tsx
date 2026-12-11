@@ -155,7 +155,7 @@ type UploadProps = UploadSlots & {
   onImportDicomWeb?: (req: {
     url: string;
   }) => Promise<OmeImportResult | undefined> | OmeImportResult | undefined;
-  /** 3D volume (Imaris `.ims` URL or file); replaces the story's images. */
+  /** 3D volume (Imaris `.ims` URL or file): added to a volume story, else replaces its images. */
   onImportVolume?: (req: {
     source: VolumeImportSource;
   }) => Promise<OmeImportResult | undefined> | OmeImportResult | undefined;

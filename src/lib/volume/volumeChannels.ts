@@ -14,14 +14,12 @@ import type {
   Channel as SourceChannel,
 } from "@/lib/stores/documentSchema";
 
-/** kiln-render composites at most six channels per volume. */
+/** kiln-render composites at most six channels (from all of a story's volumes). */
 export const MAX_VOLUME_CHANNELS = 6;
 
 /** One displayed channel of a volume, in the same terms as a Viv layer. */
 export type VolumeChannelLayer = {
   channelId: string;
-  /** Source channel index in the file (Imaris `Channel N`). */
-  sourceIndex: number;
   /** sRGB 0…255 */
   color: [number, number, number];
   /** Contrast limits in raw file units. */
@@ -29,7 +27,8 @@ export type VolumeChannelLayer = {
 };
 
 type VolumeChannelInputs = {
-  imageId: string;
+  /** The volume images shown together. */
+  imageIds: readonly string[];
   sourceChannels: SourceChannel[];
   channelGroups: ChannelGroup[];
   activeChannelGroupId: string | null;
@@ -48,7 +47,7 @@ export function volumeChannelLayers(
   inputs: VolumeChannelInputs,
 ): VolumeChannelLayer[] {
   const {
-    imageId,
+    imageIds,
     sourceChannels,
     channelGroups,
     activeChannelGroupId,
@@ -56,9 +55,6 @@ export function volumeChannelLayers(
     channelGroupRowVisibilities,
     channelRendering,
   } = inputs;
-  const onImage = sourceChannels.filter(
-    (sc) => sc.imageId === imageId && isImageChannel(sc),
-  );
   const activeGroup = activeChannelGroupId
     ? channelGroups.find((g) => g.id === activeChannelGroupId)
     : undefined;
@@ -71,13 +67,18 @@ export function volumeChannelLayers(
       ? { kind: "fresh" }
       : { kind: "sync" },
   );
-  const composited = buildCompositedIntensityLayers({
-    onLoader: onImage,
-    activeGroup,
-    channelGroups,
-    stackVisibilities: filled.channelVisibilities,
-    groupRowVisibilities: filled.channelGroupRowVisibilities,
-  });
+  // Per file, as 2D does per loader: three 8-bit channels across files aren't an RGB image.
+  const composited = imageIds.flatMap((imageId) =>
+    buildCompositedIntensityLayers({
+      onLoader: sourceChannels.filter(
+        (sc) => sc.imageId === imageId && isImageChannel(sc),
+      ),
+      activeGroup,
+      channelGroups,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities,
+    }),
+  );
   // Over the cap, the active group's channels win (2D shows up to ten).
   const inActive = new Set(activeGroup?.channels.map((r) => r.channelId) ?? []);
   const ranked = [
@@ -99,7 +100,7 @@ export function volumeChannelLayers(
         color = [channelRendering.r, channelRendering.g, channelRendering.b];
       }
     }
-    return { channelId: sc.id, sourceIndex: sc.index, color, limits };
+    return { channelId: sc.id, color, limits };
   });
 }
 
@@ -122,15 +123,18 @@ export function limitsToWindow(
 }
 
 /**
- * Source channels to stream. Keeps the loaded set when it already covers
- * what is shown (switching groups within it costs nothing); otherwise the
- * wanted channels in display order.
+ * Channels (ids) to stream. Keeps the loaded set when it already covers what
+ * is shown (switching groups within it costs nothing); otherwise the wanted
+ * channels in display order, or `fallback` when none are.
  */
 export function channelsToLoad(
-  wanted: readonly number[],
-  loaded: readonly number[] | null,
-): number[] {
-  if (loaded && wanted.every((c) => loaded.includes(c))) return [...loaded];
+  wanted: readonly string[],
+  loaded: readonly string[],
+  fallback: string,
+): string[] {
+  if (loaded.length > 0 && wanted.every((c) => loaded.includes(c))) {
+    return [...loaded];
+  }
   const unique = [...new Set(wanted)].slice(0, MAX_VOLUME_CHANNELS);
-  return unique.length > 0 ? unique : [0];
+  return unique.length > 0 ? unique : [fallback];
 }

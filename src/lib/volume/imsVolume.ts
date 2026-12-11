@@ -1,4 +1,5 @@
 import type { ImsChannelInfo } from "kiln-render";
+import { useMemo } from "react";
 import { urlFileName } from "@/lib/imaging/sourceUrl";
 import type {
   Image,
@@ -48,17 +49,16 @@ export async function probeImsVolume(
 }
 
 /**
- * The document image for a volume import, ungrouped like a flat OME-TIFF
- * import: channels carry the file's names and display ranges (as their
- * auto-contrast), but no colour, so the import palette (psudo) colours them
- * as it does any other image. `handleKey` names a local file's stored handle
- * (see ImageSourceVolume).
+ * The document image for a volume import: flat channels with the file's
+ * names and display ranges (as auto-contrast) but no colour, which the import
+ * palette (psudo) adds, as for an OME-TIFF. `handleKey` names a local file's
+ * stored handle (see ImageSourceVolume).
  */
 export function buildVolumeImport(
   url: string,
   probe: VolumeProbe,
   opts?: { imageId?: string; handleKey?: string },
-): { image: Image } {
+): Image {
   const imageId = opts?.imageId ?? crypto.randomUUID();
   const channels: ImageChannel[] = probe.channels.map((c) => {
     const [lo, hi] = c.displayRange ?? c.range;
@@ -76,7 +76,7 @@ export function buildVolumeImport(
   });
   const [sizeX, sizeY] = probe.dimensions;
   const leaf = decodeURIComponent(urlFileName(url));
-  const image: Image = {
+  return {
     id: imageId,
     sizeX,
     sizeY,
@@ -99,16 +99,16 @@ export function buildVolumeImport(
       format: "ims",
     },
   };
-  return { image };
 }
 
-export function isVolumeImage(
-  im: Image | undefined,
-): im is Image & { source: ImageSourceVolume } {
+export type VolumeImage = Image & { source: ImageSourceVolume };
+
+export function isVolumeImage(im: Image | undefined): im is VolumeImage {
   return im?.source?.kind === "volume";
 }
 
-/** The story's 3D volume image, if any. */
-export function useVolumeImage() {
-  return useDocumentStore((s) => s.images.find(isVolumeImage));
+/** The story's 3D volume images (shown together), in document order. */
+export function useVolumeImages(): VolumeImage[] {
+  const images = useDocumentStore((s) => s.images);
+  return useMemo(() => images.filter(isVolumeImage), [images]);
 }

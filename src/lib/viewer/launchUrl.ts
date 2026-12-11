@@ -50,12 +50,12 @@ export function classifyViewerLaunchUrl(raw: string): ViewerLaunchUrl | null {
 
 /**
  * The `?src=` that opens the same volume anywhere, for a story that is one
- * volume at an http(s) URL (an `.ims` on S3, say); null for anything else.
- * A volume with a local file (`handleKey`) reads that instead, so has none.
+ * volume at an http(s) URL (an `.ims` on S3, say); null for anything else,
+ * such as a local file's volume (a relative URL).
  */
 export function volumeLaunchSrc(images: readonly Image[]): string | null {
   const source = images.length === 1 ? images[0]?.source : undefined;
-  if (source?.kind !== "volume" || source.handleKey) return null;
+  if (source?.kind !== "volume") return null;
   const launch = classifyViewerLaunchUrl(source.url);
   return launch?.kind === "volume" ? launch.url : null;
 }

@@ -2,9 +2,11 @@
  * 3D viewer for volume images (Imaris `.ims` over HTTP or a local file),
  * rendered by kiln-render with WebGPU. Mirrors what ImageViewer does for 2D:
  *
+ * - a story's volumes (one grid, a file each) show together, as OME-TIFFs
+ *   overlay in 2D;
  * - channel groups, visibility and live contrast/colour edits drive the
- *   volume's channels (at most six composited at once; a group outside the
- *   streamed set re-opens the volume with that group's channels);
+ *   volumes' channels (at most six composited at once; a group outside the
+ *   streamed set re-opens the volumes with that group's channels);
  * - waypoint navigation (`targetWaypointCamera`) flies the orbit camera,
  *   clip box, render mode and density to the waypoint's `view3d`;
  * - waypoint authoring reads the live view through `registerVolumeView` and
@@ -14,21 +16,17 @@
  * - the "Slices" layout adds XY, YZ and XZ slice panels around the 3D view
  *   (Neuroglancer's four panels), sharing one cursor.
  */
-import type {
-  GaussianCloud,
-  ImarisDataProvider,
-  KilnViewer,
-  SlicePlane,
-} from "kiln-render";
+import type { GaussianCloud, KilnViewer, SlicePlane } from "kiln-render";
 import * as React from "react";
+import { cx } from "@/components/shared/cx";
 import { ensureFileHandlePermission, toFile } from "@/lib/imaging/filesystem";
 import { useAppStore } from "@/lib/stores/appStore";
-import type { Image, View3d } from "@/lib/stores/documentSchema";
+import type { View3d } from "@/lib/stores/documentSchema";
 import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
-import { loadKiln } from "@/lib/volume/imsVolume";
+import { loadKiln, type VolumeImage } from "@/lib/volume/imsVolume";
 import {
   documentSplatsFor,
   hasSplatsFor,
@@ -99,11 +97,15 @@ type Status =
   | "ready"
   | { error: string }
   /** A local file that needs a click to read: allow access, or locate it. */
-  | { blocked: Exclude<VolumeOpening, { kind: "ready" }> };
+  | {
+      blocked: Exclude<VolumeOpening, { kind: "ready" }>;
+      imageId: string;
+    };
 
 type Live = {
   viewer: KilnViewer;
-  provider: ImarisDataProvider;
+  /** Per channel slot: the channel shown, and its normalisation range. */
+  slots: { channelId: string; range: [number, number] }[];
 };
 
 /** Viewing preference, not saved in waypoints: 3D alone, or with slices. */
@@ -140,19 +142,20 @@ function withoutCamera({ camera: _camera, ...settings }: View3d) {
   return settings;
 }
 
-function applyChannels(live: Live, layers: VolumeChannelLayer[]): void {
-  const { viewer, provider } = live;
-  provider.activeChannels.forEach((source, slot) => {
-    const layer = layers.find((l) => l.sourceIndex === source);
-    const info = provider.allChannels[source];
-    if (!layer || !info) {
+function applyChannels(
+  { viewer, slots }: Live,
+  layers: VolumeChannelLayer[],
+): void {
+  slots.forEach(({ channelId, range }, slot) => {
+    const layer = layers.find((l) => l.channelId === channelId);
+    if (!layer) {
       viewer.renderer.setChannelColor(slot, 0, 0, 0, 0);
       viewer.streamingManager.setChannelEnabled(slot, false);
       return;
     }
     const [r, g, b] = layer.color;
     viewer.renderer.setChannelColor(slot, r / 255, g / 255, b / 255, 1);
-    const w = limitsToWindow(layer.limits, info.range);
+    const w = limitsToWindow(layer.limits, range);
     viewer.renderer.setChannelWindow(slot, w.center, w.width);
     viewer.streamingManager.setChannelEnabled(slot, true);
   });
@@ -218,8 +221,9 @@ function captureThumbnail(viewer: KilnViewer, canvas: HTMLCanvasElement) {
 }
 
 type VolumeViewerProps = {
-  image: Image;
-  /** Show the render toolbar (authoring); playback only navigates. */
+  /** The story's volume images (at least one), in document order. */
+  images: VolumeImage[];
+  /** Render and clip controls, and Locate file (authoring). */
   canEdit: boolean;
   /**
    * The player's document.json: resolves relative volume and splat URLs.
@@ -231,14 +235,19 @@ type VolumeViewerProps = {
 };
 
 export const VolumeViewer = React.memo(function VolumeViewer({
-  image,
+  images: volumes,
   canEdit,
   documentUrl,
   preferSplats = false,
 }: VolumeViewerProps) {
-  const url = image.source?.kind === "volume" ? image.source.url : "";
-  const handleKey =
-    image.source?.kind === "volume" ? image.source.handleKey : undefined;
+  /** Splats are recorded on the first volume. */
+  const image = volumes[0];
+  const volumesRef = React.useRef(volumes);
+  volumesRef.current = volumes;
+  // What the open viewer depends on: the files, not channel edits.
+  const sources = volumes
+    .map((im) => [im.id, im.source.url, im.source.handleKey].join(" "))
+    .join("\n");
   const splatBase = documentUrl ?? window.location.href;
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const liveRef = React.useRef<Live | null>(null);
@@ -277,7 +286,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
   const layers = React.useMemo(
     () =>
       volumeChannelLayers({
-        imageId: image.id,
+        imageIds: volumes.map((im) => im.id),
         sourceChannels: flattenImageChannelsInDocumentOrder(images),
         channelGroups,
         activeChannelGroupId,
@@ -286,7 +295,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
         channelRendering,
       }),
     [
-      image.id,
+      volumes,
       images,
       channelGroups,
       activeChannelGroupId,
@@ -297,26 +306,41 @@ export const VolumeViewer = React.memo(function VolumeViewer({
   );
   const layersRef = React.useRef(layers);
   layersRef.current = layers;
-  const [loadSet, setLoadSet] = React.useState<number[]>(() =>
+  /** Channel ids streamed. */
+  const [loadSet, setLoadSet] = React.useState<string[]>(() =>
     channelsToLoad(
-      layers.map((l) => l.sourceIndex),
-      null,
+      layers.map((l) => l.channelId),
+      [],
+      image.channels[0]?.id ?? "",
     ),
   );
   React.useEffect(() => {
+    const known = new Set(
+      volumes.flatMap((im) => im.channels.map((c) => c.id)),
+    );
+    // After a failed or blocked open, only what's shown: hiding the file recovers.
+    const failed = typeof status === "object";
     const next = channelsToLoad(
-      layers.map((l) => l.sourceIndex),
-      loadSet,
+      layers.map((l) => l.channelId),
+      failed ? [] : loadSet.filter((id) => known.has(id)),
+      volumes[0]?.channels[0]?.id ?? "",
     );
     if (next.join(",") !== loadSet.join(",")) setLoadSet(next);
     const live = liveRef.current;
     if (live) applyChannels(live, layers);
-  }, [layers, loadSet]);
+  }, [volumes, layers, loadSet, status]);
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !url) return;
+    void sources; // the files changed: open them
     void attempt; // "Retry"
+    // Each file with channels to stream, with them.
+    const wanted = volumesRef.current.flatMap((im) => {
+      const channels = im.channels.filter((c) => loadSet.includes(c.id));
+      return channels.length > 0 ? [{ im, channels }] : [];
+    });
+    // None: `loadSet` names a removed volume's channels until it catches up.
+    if (!canvas || wanted.length === 0) return;
     let cancelled = false;
     setStatus("loading");
     void (async () => {
@@ -326,17 +350,29 @@ export const VolumeViewer = React.memo(function VolumeViewer({
             "3D volumes need WebGPU (a recent Chrome, Edge or Safari).",
           );
         }
-        const opening = await openVolumeSource({ url, handleKey }, documentUrl);
+        const openings = await Promise.all(
+          wanted.map(({ im }) => openVolumeSource(im.source, documentUrl)),
+        );
         if (cancelled) return;
-        if (opening.kind !== "ready") {
-          setStatus({ blocked: opening });
-          return;
+        const inputs: (string | File)[] = [];
+        for (const [i, opening] of openings.entries()) {
+          if (opening.kind !== "ready") {
+            setStatus({ blocked: opening, imageId: wanted[i].im.id });
+            return;
+          }
+          inputs.push(opening.input);
         }
-        const { ImarisDataProvider, KilnViewer } = await loadKiln();
+        const { CombinedProvider, ImarisDataProvider, KilnViewer } =
+          await loadKiln();
         if (cancelled) return;
-        const provider = new ImarisDataProvider(opening.input, {
-          channels: loadSet,
-        });
+        const files = wanted.map(
+          ({ channels }, i) =>
+            new ImarisDataProvider(inputs[i], {
+              channels: channels.map((c) => c.index),
+            }),
+        );
+        const provider =
+          files.length === 1 ? files[0] : new CombinedProvider(files);
         const start = viewRef.current;
         const viewer = await KilnViewer.create(canvas, provider, {
           ...(start ? { cam: start.camera } : {}),
@@ -347,7 +383,16 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           viewer.dispose();
           return;
         }
-        const live = { viewer, provider };
+        const live: Live = {
+          viewer,
+          slots: files.flatMap((file, i) =>
+            file.activeChannels.map((index) => ({
+              channelId:
+                wanted[i].channels.find((c) => c.index === index)?.id ?? "",
+              range: file.allChannels[index].range,
+            })),
+          ),
+        };
         liveRef.current = live;
         applyChannels(live, layersRef.current);
         if (start) writeView(viewer, start);
@@ -379,7 +424,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       }
       useAppStore.getState().setViewerImageLayersLoaded(false);
     };
-  }, [url, handleKey, documentUrl, loadSet, attempt]);
+  }, [sources, documentUrl, loadSet, attempt]);
 
   // Thumbnails wait for this, as for 2D image layers: the coarsest level.
   React.useEffect(() => {
@@ -445,7 +490,6 @@ export const VolumeViewer = React.memo(function VolumeViewer({
       ? [
           splatKey(look),
           documentSplatsFor(image, look).map((s) => s.url),
-          image.channels.map((c) => `${c.id}:${c.index}`),
           loadSet,
           splatsRev,
         ].join("|")
@@ -475,14 +519,9 @@ export const VolumeViewer = React.memo(function VolumeViewer({
         );
         const kiln = await loadKiln();
         if (cancelled || liveRef.current !== live || !parts) return;
-        const slots = parts.map(({ channelId }) => {
-          const index = inputs.image.channels.find(
-            (c) => c.id === channelId,
-          )?.index;
-          return index === undefined
-            ? -1
-            : live.provider.activeChannels.indexOf(index);
-        });
+        const slots = parts.map(({ channelId }) =>
+          live.slots.findIndex((s) => s.channelId === channelId),
+        );
         const slotKey = slots.join(",");
         let composed = composedRef.current;
         if (composed?.slots !== slotKey || !sameClouds(composed.parts, parts)) {
@@ -536,9 +575,8 @@ export const VolumeViewer = React.memo(function VolumeViewer({
                 return;
               }
               const live = liveRef.current;
-              const shown = live?.provider.activeChannels ?? [];
               const covered = layersRef.current.every((l) =>
-                shown.includes(l.sourceIndex),
+                live?.slots.some((s) => s.channelId === l.channelId),
               );
               if (
                 live &&
@@ -567,11 +605,10 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           const { splitByChannel } = await loadKiln();
           const parts: ChannelSplats[] = [];
           for (const [slot, part] of splitByChannel(cloud)) {
-            const source = live.provider.activeChannels[slot];
-            const layer = layersRef.current.find(
-              (l) => l.sourceIndex === source,
-            );
-            if (layer) parts.push({ channelId: layer.channelId, cloud: part });
+            const channelId = live.slots[slot]?.channelId;
+            if (layersRef.current.some((l) => l.channelId === channelId)) {
+              parts.push({ channelId: channelId as string, cloud: part });
+            }
           }
           return parts;
         },
@@ -638,9 +675,9 @@ export const VolumeViewer = React.memo(function VolumeViewer({
 
   const openViewer = status === "ready" ? liveRef.current?.viewer : undefined;
   return (
-    <div className={ortho ? `${styles.root} ${styles.ortho}` : styles.root}>
+    <div className={cx(styles.root, ortho && styles.ortho)}>
       <canvas ref={canvasRef} className={styles.canvas} />
-      {ortho && openViewer ? <SlicePanels viewer={openViewer} /> : null}
+      {ortho ? <SlicePanels viewer={openViewer} liveRef={liveRef} /> : null}
       {status === "loading" ? (
         <output className={styles.status}>Opening volume…</output>
       ) : null}
@@ -672,7 +709,7 @@ export const VolumeViewer = React.memo(function VolumeViewer({
               setStatus({ error: "Choose an Imaris (.ims) file." });
               return;
             }
-            await locateVolumeFile(image.id, handle);
+            await locateVolumeFile(status.imageId, handle);
             setAttempt((n) => n + 1);
           }}
         />
@@ -684,122 +721,140 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           splatState={splatState}
           splatsAvailable={splatsAvailable}
           onDisplay={setDisplay}
-          layout={layout}
-          onLayout={setLayout}
           detail={detail}
           onDetail={setDetail}
         />
       ) : null}
-      {canEdit && openViewer && !showSplats ? (
+      {openViewer && !showSplats ? (
         <div
           className={styles.toolbar}
           role="toolbar"
           aria-label="3D view settings"
         >
           <div className={styles.group}>
-            {(
-              Object.entries(RENDER_MODE_LABELS) as [
-                View3d["renderMode"],
-                string,
-              ][]
-            ).map(([mode, label]) => (
-              <button
-                key={mode}
-                type="button"
-                className={styles.chip}
-                aria-pressed={settings.renderMode === mode}
-                onClick={() => update({ renderMode: mode })}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {/* Density is volume rendering's absorption; MIP and Surface ignore it. */}
-          {settings.renderMode === "dvr" ? (
-            <label className={styles.group}>
-              <span className={styles.prefix}>Density</span>
-              <input
-                type="range"
-                aria-label="Density"
-                min={Math.log(0.01)}
-                max={Math.log(10)}
-                step={0.05}
-                value={Math.log(settings.density)}
-                onChange={(e) =>
-                  update({ density: Math.exp(Number(e.currentTarget.value)) })
-                }
-              />
-            </label>
-          ) : null}
-          <label className={styles.group}>
-            <span className={styles.prefix}>Depth</span>
-            <input
-              type="range"
-              aria-label="Depth fade"
-              title="Dim with distance from the camera"
-              min={0}
-              max={1}
-              step={0.01}
-              value={settings.depthCue}
-              onChange={(e) =>
-                update({ depthCue: Number(e.currentTarget.value) })
-              }
-            />
-          </label>
-          <div className={styles.group}>
-            <span className={styles.prefix}>Clip</span>
-            {AXES.map((axis, i) => (
-              <span key={axis} className={styles.clipAxis}>
-                <span className={styles.axis}>{axis}</span>
-                <input
-                  type="range"
-                  aria-label={`Clip ${axis} start`}
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={settings.clipMin[i]}
-                  onChange={(e) =>
-                    setClip(i, "min", Number(e.currentTarget.value))
-                  }
-                />
-                <input
-                  type="range"
-                  aria-label={`Clip ${axis} end`}
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={settings.clipMax[i]}
-                  onChange={(e) =>
-                    setClip(i, "max", Number(e.currentTarget.value))
-                  }
-                />
-              </span>
-            ))}
             <button
               type="button"
               className={styles.chip}
-              onClick={() =>
-                update({
-                  clipMin: [0, 0, 0],
-                  clipMax: [1, 1, 1],
-                })
-              }
+              aria-pressed={layout === "3d"}
+              onClick={() => setLayout("3d")}
             >
-              Reset
+              3D
+            </button>
+            <button
+              type="button"
+              className={styles.chip}
+              aria-pressed={layout === "ortho"}
+              title="XY, YZ and XZ slices beside the 3D view"
+              onClick={() => setLayout("ortho")}
+            >
+              Slices
             </button>
           </div>
+          {canEdit ? (
+            <>
+              <div className={styles.group}>
+                {(
+                  Object.entries(RENDER_MODE_LABELS) as [
+                    View3d["renderMode"],
+                    string,
+                  ][]
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    className={styles.chip}
+                    aria-pressed={settings.renderMode === mode}
+                    onClick={() => update({ renderMode: mode })}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {/* Density is volume rendering's absorption; MIP and Surface ignore it. */}
+              {settings.renderMode === "dvr" ? (
+                <label className={styles.group}>
+                  <span className={styles.prefix}>Density</span>
+                  <input
+                    type="range"
+                    aria-label="Density"
+                    min={Math.log(0.01)}
+                    max={Math.log(10)}
+                    step={0.05}
+                    value={Math.log(settings.density)}
+                    onChange={(e) =>
+                      update({
+                        density: Math.exp(Number(e.currentTarget.value)),
+                      })
+                    }
+                  />
+                </label>
+              ) : null}
+              <label className={styles.group}>
+                <span className={styles.prefix}>Depth</span>
+                <input
+                  type="range"
+                  aria-label="Depth fade"
+                  title="Dim with distance from the camera"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={settings.depthCue}
+                  onChange={(e) =>
+                    update({ depthCue: Number(e.currentTarget.value) })
+                  }
+                />
+              </label>
+              <div className={styles.group}>
+                <span className={styles.prefix}>Clip</span>
+                {AXES.map((axis, i) => (
+                  <span key={axis} className={styles.clipAxis}>
+                    <span className={styles.axis}>{axis}</span>
+                    <input
+                      type="range"
+                      aria-label={`Clip ${axis} start`}
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      value={settings.clipMin[i]}
+                      onChange={(e) =>
+                        setClip(i, "min", Number(e.currentTarget.value))
+                      }
+                    />
+                    <input
+                      type="range"
+                      aria-label={`Clip ${axis} end`}
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      value={settings.clipMax[i]}
+                      onChange={(e) =>
+                        setClip(i, "max", Number(e.currentTarget.value))
+                      }
+                    />
+                  </span>
+                ))}
+                <button
+                  type="button"
+                  className={styles.chip}
+                  onClick={() =>
+                    update({
+                      clipMin: [0, 0, 0],
+                      clipMax: [1, 1, 1],
+                    })
+                  }
+                >
+                  Reset
+                </button>
+              </div>
+            </>
+          ) : null}
         </div>
       ) : null}
     </div>
   );
 });
 
-/**
- * The slice panels, laid out (CSS) as Neuroglancer's four panels: XY | YZ
- * over XZ | 3D, so each panel's crosshairs line up with its neighbours'.
- * `normal` is the axis a panel steps through; its label is coloured as that
- * plane's outline in 3D and its crosshair in the other panels.
- */
+/** `normal`: the axis a panel steps through, which colours its label. */
 const SLICE_PANELS: { plane: SlicePlane; normal: 0 | 1 | 2 }[] = [
   { plane: "xy", normal: 2 },
   { plane: "yz", normal: 0 },
@@ -810,10 +865,19 @@ const SLICE_HELP =
   "Drag to pan · scroll to step through slices · pinch to zoom · " +
   "double-click to move the cursor";
 
-function SlicePanels({ viewer }: { viewer: KilnViewer }) {
+/** The panels stay while the volume re-opens; `viewer` draws into them. */
+function SlicePanels({
+  viewer,
+  liveRef,
+}: {
+  viewer?: KilnViewer;
+  liveRef: React.RefObject<Live | null>;
+}) {
   const canvasesRef = React.useRef<(HTMLCanvasElement | null)[]>([]);
-  const [cursor, setCursor] = React.useState<Vec3>(() => viewer.slicePosition);
+  const [cursor, setCursor] = React.useState<Vec3 | null>(null);
   React.useEffect(() => {
+    // Not a viewer a re-open disposed in this same commit.
+    if (!viewer || liveRef.current?.viewer !== viewer) return;
     const views = SLICE_PANELS.flatMap(({ plane }, i) => {
       const canvas = canvasesRef.current[i];
       return canvas ? [viewer.addSliceView(canvas, plane)] : [];
@@ -821,7 +885,7 @@ function SlicePanels({ viewer }: { viewer: KilnViewer }) {
     const r = viewer.renderer;
     r.showSliceOutlines = true;
     r.markDirty();
-    viewer.onSlicePositionChange = (p) => setCursor([p[0], p[1], p[2]]);
+    viewer.onSlicePositionChange = setCursor;
     setCursor(viewer.slicePosition);
     return () => {
       viewer.onSlicePositionChange = undefined;
@@ -829,13 +893,11 @@ function SlicePanels({ viewer }: { viewer: KilnViewer }) {
       r.markDirty();
       for (const view of views) view.dispose();
     };
-  }, [viewer]);
-  const dims = viewer.metadata.dimensions;
+  }, [viewer, liveRef]);
   return (
     <>
       {SLICE_PANELS.map(({ plane, normal }, i) => {
-        const dim = dims[normal];
-        const index = Math.min(dim - 1, Math.floor(cursor[normal] * dim));
+        const dim = viewer?.metadata.dimensions[normal];
         return (
           <div key={plane} className={styles.slicePanel} data-plane={plane}>
             <canvas
@@ -846,12 +908,15 @@ function SlicePanels({ viewer }: { viewer: KilnViewer }) {
               title={SLICE_HELP}
               aria-label={`${plane.toUpperCase()} slice`}
             />
-            <span className={styles.sliceLabel} data-axis={"xyz"[normal]}>
-              {plane.toUpperCase()}
-              <span className={styles.sliceDepth}>
-                {"xyz"[normal]} {index + 1}/{dim}
+            {dim && cursor ? (
+              <span className={styles.sliceLabel} data-axis={"xyz"[normal]}>
+                {plane.toUpperCase()}
+                <span className={styles.sliceDepth}>
+                  {"xyz"[normal]}{" "}
+                  {Math.min(dim, Math.floor(cursor[normal] * dim) + 1)}/{dim}
+                </span>
               </span>
-            </span>
+            ) : null}
           </div>
         );
       })}
@@ -871,7 +936,7 @@ type Streaming = {
 
 /**
  * Viewing preferences (not saved in waypoints): loading progress, volume or
- * splats, layout, data detail. Polls streaming progress while the volume is shown;
+ * splats, data detail. Polls streaming progress while the volume is shown;
  * only this panel re-renders with it.
  */
 function ViewPanel({
@@ -880,8 +945,6 @@ function ViewPanel({
   splatState,
   splatsAvailable,
   onDisplay,
-  layout,
-  onLayout,
   detail,
   onDetail,
 }: {
@@ -890,8 +953,6 @@ function ViewPanel({
   splatState: "idle" | "loading" | "error";
   splatsAvailable: boolean;
   onDisplay: (display: "volume" | "splats") => void;
-  layout: Layout;
-  onLayout: (layout: Layout) => void;
   detail: number | null;
   onDetail: (lod: number | null) => void;
 }) {
@@ -961,27 +1022,6 @@ function ViewPanel({
             onClick={() => onDisplay("splats")}
           >
             Splats
-          </button>
-        </div>
-      ) : null}
-      {!showSplats ? (
-        <div className={styles.group}>
-          <button
-            type="button"
-            className={styles.chip}
-            aria-pressed={layout === "3d"}
-            onClick={() => onLayout("3d")}
-          >
-            3D
-          </button>
-          <button
-            type="button"
-            className={styles.chip}
-            aria-pressed={layout === "ortho"}
-            title="XY, YZ and XZ slices beside the 3D view"
-            onClick={() => onLayout("ortho")}
-          >
-            Slices
           </button>
         </div>
       ) : null}

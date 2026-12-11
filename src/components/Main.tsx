@@ -152,6 +152,7 @@ import {
   buildVolumeImport,
   isVolumeImage,
   probeImsVolume,
+  useVolumeImages,
 } from "@/lib/volume/imsVolume";
 import {
   localVolumeUrl,
@@ -458,7 +459,7 @@ const Content = (props: Props) => {
   const channelGroups = useDocumentStore((s) => s.channelGroups);
   const images = useDocumentStore((s) => s.images);
   /** A volume story shows the 3D viewer instead of the 2D one. */
-  const volumeImage = images.find(isVolumeImage);
+  const volumes = useVolumeImages();
   const gmmChannelKey = useMemo(
     () =>
       flattenImageChannelsInDocumentOrder(images)
@@ -1294,7 +1295,11 @@ const Content = (props: Props) => {
     setFileName(basename);
   };
 
-  /** Replace the story's images with one 3D Imaris volume (URL or local file). */
+  /**
+   * Add a 3D Imaris volume (URL or local file): beside the story's volumes
+   * (more channels of the same grid, shown together), or in place of its
+   * images when it has others or none.
+   */
   const onStartVolume = async (source: VolumeImportSource) => {
     omeTiffUrlLoadGenerationRef.current += 1;
     const loadGeneration = omeTiffUrlLoadGenerationRef.current;
@@ -1302,6 +1307,18 @@ const Content = (props: Props) => {
       source.kind === "url" ? source.url : await source.handle.getFile(),
     );
     if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
+    const doc = useDocumentStore.getState();
+    const append = doc.images.length > 0 && doc.images.every(isVolumeImage);
+    // Depth isn't recorded on images: kiln checks it when it opens them.
+    const first = doc.images[0];
+    const [sizeX, sizeY] = probe.dimensions;
+    if (append && first && (first.sizeX !== sizeX || first.sizeY !== sizeY)) {
+      throw new Error(
+        `${probe.name} is ${sizeX}×${sizeY} voxels across and ` +
+          `${first.basename} ${first.sizeX}×${first.sizeY}: volumes shown ` +
+          "together need the same size.",
+      );
+    }
     const imageId = crypto.randomUUID();
     let handleKey: string | undefined;
     if (source.kind === "local") {
@@ -1312,13 +1329,25 @@ const Content = (props: Props) => {
       await putFileHandle(handleKey, source.handle);
       if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
     }
-    const { image } = buildVolumeImport(
+    const image = buildVolumeImport(
       source.kind === "url" ? source.url : localVolumeUrl(source.handle.name),
       probe,
       { imageId, handleKey },
     );
-    // Flat channels and the shared palette, as for an OME-TIFF; the user
-    // makes groups in the panel.
+    if (append) {
+      // Hidden and uncoloured: shown, each channel gets a psudo colour apart
+      // from those on screen (`assignOwnStyleColor`), as in 2D.
+      const activeId = useAppStore.getState().activeChannelGroupId;
+      publishChannelState([...doc.images, image], doc.channelGroups, {
+        resetActiveGroup: !doc.channelGroups.some((g) => g.id === activeId),
+        transition: {
+          kind: "appendIntensity",
+          newChannelIds: image.channels.map((c) => c.id),
+          newGroupRowIds: [],
+        },
+      });
+      return;
+    }
     const images = await applyPaletteToFlatImportImages([image]);
     if (loadGeneration !== omeTiffUrlLoadGenerationRef.current) return;
     clearOmeDerivedCaches();
@@ -1947,7 +1976,7 @@ const Content = (props: Props) => {
     jpegLoaderEntries.length === 0 &&
     omeLoaderEntries.length === 0 &&
     dicomIndexList.length === 0 &&
-    !volumeImage;
+    volumes.length === 0;
 
   useSyncJpegChannelFolders(
     jpegLoaderEntries,
@@ -2461,7 +2490,7 @@ const Content = (props: Props) => {
               ...jpegLoaderEntries,
               ...dicomIndexList,
             ].map((entry) => entry.sourceImageId),
-            ...(volumeImage ? [volumeImage.id] : []),
+            ...volumes.map((im) => im.id),
           ]),
           onLocateImage: locateImage,
           needsStoryRootReconnect: missingStoryRoot,
@@ -2484,8 +2513,8 @@ const Content = (props: Props) => {
         );
         const viewer = (
           <div className={styles.viewerHost}>
-            {volumeImage ? (
-              <VolumeViewer image={volumeImage} canEdit={!presenting} />
+            {volumes.length > 0 ? (
+              <VolumeViewer images={volumes} canEdit={!presenting} />
             ) : noLoader ? null : (
               <ImageViewer
                 key={viewerRemountKey}

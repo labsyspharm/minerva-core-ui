@@ -14,7 +14,7 @@ import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentStore";
 import type { StoryExportMode } from "@/lib/storyExport/storyBundle";
-import { useVolumeImage } from "@/lib/volume/imsVolume";
+import { useVolumeImages } from "@/lib/volume/imsVolume";
 import styles from "./PlaybackModeView.module.css";
 
 export type PlaybackModeViewProps = {
@@ -62,7 +62,7 @@ export const PlaybackModeView = (props: PlaybackModeViewProps) => {
   const folderPrompt = props.exportFolderPrompt;
   const sourcePrompt = props.exportSourcePrompt;
   const overlayOpen = exporting || !!folderPrompt || !!sourcePrompt;
-  const hasVolume = !!useVolumeImage();
+  const hasVolume = useVolumeImages().length > 0;
   const exporterProps = {
     stopExport: props.stopExport,
     dicomIndexList: props.dicomIndexList,

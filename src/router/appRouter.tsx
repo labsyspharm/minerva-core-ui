@@ -132,27 +132,34 @@ export function StoryIdUrlSync() {
  * `?src=<that URL>` instead of `?storyid=`, so the address can be shared: it
  * opens the same volume anywhere, as a `?src=` launch does. Here, history
  * state still names this story, so a reload reopens it. A `?src=` naming a
- * story JSON is left alone.
+ * story JSON is left alone; a volume `?src=` the story no longer holds goes
+ * back to `?storyid=`. `mode` stays.
  */
 export function VolumeSrcUrlSync() {
   const storyId = useUrlStoryId();
   const src = useUrlSrc();
+  // undefined until the story is open with images (a `?src=` launch fills it).
   const volumeSrc = useDocumentStore((s) =>
-    storyId !== null && s.activeStoryId === storyId
+    storyId !== null && s.activeStoryId === storyId && s.images.length > 0
       ? volumeLaunchSrc(s.images)
-      : null,
+      : undefined,
   );
   const navigate = rootRouteApi.useNavigate();
   React.useEffect(() => {
-    if (!storyId || !volumeSrc || src === volumeSrc) return;
-    // An image `?src=` (OME-TIFF, DICOMweb) whose story now holds a volume
-    // instead would share the old image, so only a story JSON keeps its link.
-    if (src && classifyViewerLaunchUrl(src)?.kind === "story") return;
-    navigate({
-      search: { src: volumeSrc },
-      state: { srcStoryId: storyId },
-      replace: true,
-    } as never);
+    if (!storyId || volumeSrc === undefined || src === volumeSrc) return;
+    const kind = src ? classifyViewerLaunchUrl(src)?.kind : undefined;
+    if (volumeSrc !== null && kind !== "story") {
+      navigate({
+        search: (prev: RootSearch) => ({ mode: prev.mode, src: volumeSrc }),
+        state: { srcStoryId: storyId },
+        replace: true,
+      } as never);
+    } else if (volumeSrc === null && kind === "volume") {
+      navigate({
+        search: (prev: RootSearch) => ({ mode: prev.mode, storyid: storyId }),
+        replace: true,
+      } as never);
+    }
   }, [storyId, src, volumeSrc, navigate]);
   return null;
 }

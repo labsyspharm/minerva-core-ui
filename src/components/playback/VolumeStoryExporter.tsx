@@ -1,5 +1,5 @@
 /**
- * Export for stories on a 3D volume. A volume at a URL stays there; a local
+ * Export for stories on 3D volumes. A volume at a URL stays there; a local
  * `.ims` file is copied into the story folder. The export writes
  * document.json + index.html and, optionally, Gaussian splats
  * trained from the volume — for each look the waypoints use (channel group ×
@@ -17,16 +17,15 @@ import { paintUngroupedExportColors } from "@/lib/imaging/psudoPalette";
 import { writeDirectoryFile } from "@/lib/persistence/directoryFiles";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { VolumeSplats } from "@/lib/stores/documentSchema";
-import { useDocumentStore } from "@/lib/stores/documentStore";
+import {
+  flattenImageChannelsInDocumentOrder,
+  useDocumentStore,
+} from "@/lib/stores/documentStore";
 import {
   checkStoryPlayer,
   writeStoryBundleSidecars,
 } from "@/lib/storyExport/storyBundle";
-import {
-  isVolumeImage,
-  loadKiln,
-  useVolumeImage,
-} from "@/lib/volume/imsVolume";
+import { loadKiln, useVolumeImages } from "@/lib/volume/imsVolume";
 import {
   forgetTrainedSplats,
   looksToTrain,
@@ -109,7 +108,8 @@ export function VolumeStoryExporter(props: {
   stopExport: () => void;
 }) {
   const channelGroups = useDocumentStore((s) => s.channelGroups);
-  const volumeImage = useVolumeImage();
+  const volumes = useVolumeImages();
+  const localVolumes = volumes.filter((im) => im.source.handleKey);
   const waypoints = useDocumentStore((s) => s.waypoints);
   const activeGroupId = useAppStore((s) => s.activeChannelGroupId);
   const looks = useMemo(
@@ -129,10 +129,10 @@ export function VolumeStoryExporter(props: {
     const splats: VolumeSplats[] = [];
     try {
       await checkStoryPlayer();
-      if (volumeImage?.source.handleKey) {
-        const name = volumeSourceName(volumeImage.source);
+      for (const { source } of localVolumes) {
+        const name = volumeSourceName(source);
         setPhase({ kind: "copying", name, ratio: 0 });
-        await copyVolumeIntoFolder(volumeImage.source, props.directory_handle, {
+        await copyVolumeIntoFolder(source, props.directory_handle, {
           signal: abort.signal,
           onProgress: (ratio) => setPhase({ kind: "copying", name, ratio }),
         });
@@ -197,8 +197,11 @@ export function VolumeStoryExporter(props: {
               : undefined;
           rememberTrainedSplats(look, channelClouds);
           report("Saving splats…", 1);
+          // Position among the volumes' channels: the file index with one.
           const channelIndex = (id: string) =>
-            volumeImage?.channels.find((c) => c.id === id)?.index;
+            flattenImageChannelsInDocumentOrder(volumes).findIndex(
+              (c) => c.id === id,
+            );
           for (const { channelId, cloud } of channelClouds) {
             const url = `splats/${splatFileName(
               look,
@@ -228,15 +231,18 @@ export function VolumeStoryExporter(props: {
         ratio: 1,
       });
       const doc = useDocumentStore.getState().toDocumentData();
+      // The splats are recorded on the first volume (see VolumeViewer).
       const images = doc.images.map((im) =>
-        isVolumeImage(im)
+        im.source?.kind === "volume"
           ? {
               ...im,
               source: {
                 kind: im.source.kind,
                 url: im.source.url,
                 format: im.source.format,
-                ...(splats.length > 0 ? { splats } : {}),
+                ...(splats.length > 0 && im.id === volumes[0]?.id
+                  ? { splats }
+                  : {}),
               },
             }
           : im,
@@ -292,8 +298,8 @@ export function VolumeStoryExporter(props: {
           <div className={styles.exportMessage}>
             <div>Export 3D story</div>
             <div className={styles.exportHint}>
-              {volumeImage?.source.handleKey
-                ? `${volumeSourceName(volumeImage.source)} is copied into the story folder; host it where HTTP range requests work.`
+              {localVolumes.length > 0
+                ? `${localVolumes.map((im) => volumeSourceName(im.source)).join(", ")} will be copied into the story folder; host the folder where HTTP range requests work.`
                 : "The volume stays at its URL."}{" "}
               Splats let the published story play back without streaming voxels,
               and need no full-resolution data.
