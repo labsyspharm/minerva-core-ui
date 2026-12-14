@@ -46,7 +46,6 @@ import {
 } from "@/lib/stores/documentStore";
 import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
-import { buildStamp } from "@/lib/version/buildStamp";
 import {
   getViewerViewportSnapshotFromDeck,
   orthographicZoomToNumber,
@@ -61,6 +60,7 @@ import {
   WAYPOINT_THUMBNAIL_PIXEL_SIZE,
 } from "@/lib/waypoints/waypointThumbnail";
 import styles from "./ImageViewer.module.css";
+import { ViewerInfo, type ViewerInfoLine } from "./ViewerInfo";
 
 /** Keep in sync with `OrthographicView({ id })` below. */
 const ORTHO_VIEW_ID = "ortho";
@@ -71,9 +71,6 @@ const WAYPOINT_FLY_MS = 1400;
 const CAMERA_IDLE_COMMIT_MS = 160;
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-
-// Fixed for the life of the page.
-const BUILD_STAMP = buildStamp();
 
 function planeWidth(plane: Loader["data"][number]): number {
   const i = plane.labels.indexOf("x");
@@ -107,13 +104,11 @@ function formatPyramidStatus(zoom: number, loader: Loader): string | null {
   return `${resolution + 1}/${planes.length} [${shape.join(", ")}]`;
 }
 
-type PyramidHudLine = { key: string; text: string };
-
 function formatPyramidHudLines(
   zoom: number,
   loaders: LoaderList,
   images: Parameters<typeof uniqueImageDisplayLabels>[0],
-): PyramidHudLine[] {
+): ViewerInfoLine[] {
   const labels = uniqueImageDisplayLabels(images);
   const rows: { key: string; status: string; label: string }[] = [];
   const seen = new Set<string>();
@@ -497,19 +492,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     () => (loaderList.length > 0 ? loaderList[0] : null),
     [loaderList],
   );
-  const [pyramidHud, setPyramidHud] = useState<PyramidHudLine[]>([]);
-  const [pyramidInfoOpen, setPyramidInfoOpen] = useState(false);
-  const pyramidInfoRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!pyramidInfoOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      const root = pyramidInfoRef.current;
-      if (!root || root.contains(event.target as Node)) return;
-      setPyramidInfoOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [pyramidInfoOpen]);
+  const [pyramidHud, setPyramidHud] = useState<ViewerInfoLine[]>([]);
   const publishPyramidHud = useCallback(
     (zoom: number) => {
       const next = formatPyramidHudLines(zoom, loaderList, images);
@@ -1372,64 +1355,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
         />
       ) : null}
       <LoadingWidget ref={loadingWidgetRef} placement="center" />
-      <div className={styles.viewerInfo} ref={pyramidInfoRef}>
-        {pyramidInfoOpen ? (
-          <div
-            className={styles.viewerInfoPanel}
-            role="dialog"
-            aria-label="Image list and resolution"
-          >
-            <div className={styles.viewerInfoPanelHead}>
-              <span>Images</span>
-              <button
-                type="button"
-                className={styles.viewerInfoClose}
-                aria-label="Close image list"
-                onClick={() => setPyramidInfoOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            {pyramidHud.length > 0 ? (
-              <output className={styles.viewerInfoList}>
-                {pyramidHud.map((line) => (
-                  <div key={line.key} title={line.text}>
-                    {line.text}
-                  </div>
-                ))}
-              </output>
-            ) : null}
-            <div
-              className={styles.viewerInfoStamp}
-              title={[BUILD_STAMP?.title, navigator.userAgent]
-                .filter(Boolean)
-                .join("\n")}
-            >
-              {BUILD_STAMP ? <div>{BUILD_STAMP.text}</div> : null}
-            </div>
-            {props.infoFooter ? (
-              <div className={styles.viewerInfoFooter}>{props.infoFooter}</div>
-            ) : null}
-          </div>
-        ) : null}
-        <button
-          type="button"
-          className={styles.viewerInfoButton}
-          aria-label="Image list and resolution"
-          aria-expanded={pyramidInfoOpen}
-          onClick={() => setPyramidInfoOpen((open) => !open)}
-        >
-          {/* A dark disc just past the ring, drawn here so the global button
-              radius cannot square it: reads on light and dark images. */}
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="8" cy="8" r="8" fill="#000" fillOpacity="0.55" />
-            <g fill="none" stroke="#fff" strokeLinecap="round">
-              <circle cx="8" cy="8" r="6.25" strokeWidth="1.25" />
-              <path d="M8 7.2v4.2M8 4.6v.6" strokeWidth="1.4" />
-            </g>
-          </svg>
-        </button>
-      </div>
+      <ViewerInfo lines={pyramidHud} footer={props.infoFooter} />
       {showSquareViewportOverlay && (
         <div
           className={styles.squareViewportOverlay}

@@ -14,7 +14,9 @@
  * - when story export trained splats for the active channel group, they can
  *   be shown instead of the streamed volume (the player starts with them);
  * - the "Slices" layout adds XY, YZ and XZ slice panels around the 3D view
- *   (Neuroglancer's four panels), sharing one cursor.
+ *   (Neuroglancer's four panels), sharing one cursor;
+ * - the bottom-right info button lists the volumes and their size, with the
+ *   player's "Edit this story" (`infoFooter`), as in 2D.
  */
 import type { GaussianCloud, KilnViewer, SlicePlane } from "kiln-render";
 import * as React from "react";
@@ -26,6 +28,7 @@ import {
   flattenImageChannelsInDocumentOrder,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
+import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { loadKiln, type VolumeImage } from "@/lib/volume/imsVolume";
 import {
   documentSplatsFor,
@@ -66,6 +69,7 @@ import {
   WAYPOINT_THUMBNAIL_PIXEL_SIZE,
 } from "@/lib/waypoints/waypointThumbnail";
 import minervaTheme from "../minervaTheme.module.css";
+import { ViewerInfo, type ViewerInfoLine } from "./ViewerInfo";
 import styles from "./VolumeViewer.module.css";
 
 type RenderSettings = Omit<View3d, "camera">;
@@ -256,13 +260,37 @@ type VolumeViewerProps = {
   documentUrl?: string;
   /** Start in splat display when the active group has splats (player). */
   preferSplats?: boolean;
+  /** Last row of the info panel (the player's "Edit this story"). */
+  infoFooter?: React.ReactNode;
 };
+
+/**
+ * The info panel's lines, as 2D's: each volume and the voxel grid they share
+ * (once it's open).
+ */
+function volumeInfoLines(
+  volumes: VolumeImage[],
+  dimensions: readonly number[] | undefined,
+): ViewerInfoLine[] {
+  const labels = uniqueImageDisplayLabels(volumes);
+  const names = volumes.map((im) => ({
+    key: im.id,
+    text: labels.get(im.id) ?? "Volume",
+  }));
+  if (!dimensions) return names;
+  const size = `${dimensions.join(" × ")} voxels`;
+  if (names.length === 1) {
+    return [{ key: names[0].key, text: `${names[0].text} · ${size}` }];
+  }
+  return [...names, { key: "size", text: size }];
+}
 
 export const VolumeViewer = React.memo(function VolumeViewer({
   images: volumes,
   canEdit,
   documentUrl,
   preferSplats = false,
+  infoFooter,
 }: VolumeViewerProps) {
   /** Splats are recorded on the first volume. */
   const image = volumes[0];
@@ -719,6 +747,11 @@ export const VolumeViewer = React.memo(function VolumeViewer({
   };
 
   const openViewer = status === "ready" ? liveRef.current?.viewer : undefined;
+  const dimensions = openViewer?.metadata.dimensions;
+  const infoLines = React.useMemo(
+    () => volumeInfoLines(volumes, dimensions),
+    [volumes, dimensions],
+  );
   return (
     <div ref={rootRef} className={cx(styles.root, ortho && styles.ortho)}>
       <canvas ref={canvasRef} className={styles.canvas} />
@@ -771,6 +804,11 @@ export const VolumeViewer = React.memo(function VolumeViewer({
           onDetail={setDetail}
         />
       ) : null}
+      <ViewerInfo
+        lines={infoLines}
+        footer={infoFooter}
+        className={styles.info}
+      />
       {(openViewer || held) && !showSplats ? (
         <div
           className={styles.toolbar}

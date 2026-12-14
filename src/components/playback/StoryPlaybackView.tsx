@@ -73,7 +73,7 @@ function useStoryPlaybackLayers(
 }
 
 /** Info-panel row; quiet so readers pass over it. Disabled while the story is copied. */
-function EditStoryButton(props: { onEdit: () => Promise<void> }) {
+export function EditStoryButton(props: { onEdit: () => Promise<void> }) {
   const [opening, setOpening] = useState(false);
   return (
     <button

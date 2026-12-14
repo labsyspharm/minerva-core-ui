@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
+import { MadeWithMinerva } from "@/components/playback/MadeWithMinerva";
 import { Presentation } from "@/components/playback/Presentation";
-import { StoryPlaybackView } from "@/components/playback/StoryPlaybackView";
+import {
+  EditStoryButton,
+  StoryPlaybackView,
+} from "@/components/playback/StoryPlaybackView";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
 import { VolumeViewer } from "@/components/shared/viewer/VolumeViewer";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
@@ -101,7 +105,11 @@ export function StoryPlayerApp({
               canEdit={false}
               documentUrl={documentUrl}
               preferSplats
+              infoFooter={
+                onEdit ? <EditStoryButton onEdit={onEdit} /> : undefined
+              }
             />
+            <MadeWithMinerva />
           </div>
         </ChannelPanel>
       ) : (

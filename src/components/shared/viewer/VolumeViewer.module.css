@@ -157,10 +157,18 @@
   accent-color: var(--minerva-blue);
 }
 
-/* Viewing preferences (not saved in waypoints): loading, display, detail. */
+/* Its panel opens over the view panel (and outranks ViewerInfo's own). */
+.root > .info {
+  z-index: 5;
+}
+
+/*
+ * Viewing preferences (not saved in waypoints): loading, display, detail.
+ * Left of the info button (ViewerInfo: 18px, 8px from the corner).
+ */
 .viewPanel {
   position: absolute;
-  right: 10px;
+  right: 32px;
   bottom: 10px;
   z-index: 4;
   display: flex;
@@ -168,7 +176,7 @@
   justify-content: flex-end;
   align-items: center;
   row-gap: 4px;
-  max-width: calc(100% - 20px);
+  max-width: calc(100% - 42px);
   padding: 4px 6px;
   border: 1px solid var(--minerva-edge);
   background: var(--minerva-paper);
