@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-iB-bP4UC.js","./pako.esm-KbdoS3Oq.js","./lerc-CmNHBx6z.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-C_vTyAky.js","./pako.esm-KbdoS3Oq.js","./lerc-CPPAdfcE.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -16688,14 +16688,14 @@ let __tla = (async () => {
       });
     };
   }
-  let key$1 = 0;
+  let key$2 = 0;
   function useKey(id2) {
     return reactExports.useMemo(() => {
       if (id2 == null) {
         return;
       }
-      key$1++;
-      return key$1;
+      key$2++;
+      return key$2;
     }, [
       id2
     ]);
@@ -16750,746 +16750,6 @@ let __tla = (async () => {
   function useAuthorChannelNav() {
     return reactExports.useContext(AuthorChannelNavContext);
   }
-  function _extends() {
-    return _extends = Object.assign ? Object.assign.bind() : function(n2) {
-      for (var e2 = 1; e2 < arguments.length; e2++) {
-        var t2 = arguments[e2];
-        for (var r2 in t2) ({}).hasOwnProperty.call(t2, r2) && (n2[r2] = t2[r2]);
-      }
-      return n2;
-    }, _extends.apply(null, arguments);
-  }
-  var RGB_MAX$1 = 255;
-  var SV_MAX$1 = 100;
-  var rgbaToHsva$1 = (_ref) => {
-    var r2 = _ref.r, g2 = _ref.g, b2 = _ref.b, a2 = _ref.a;
-    var max2 = Math.max(r2, g2, b2);
-    var delta = max2 - Math.min(r2, g2, b2);
-    var hh2 = delta ? max2 === r2 ? (g2 - b2) / delta : max2 === g2 ? 2 + (b2 - r2) / delta : 4 + (r2 - g2) / delta : 0;
-    return {
-      h: 60 * (hh2 < 0 ? hh2 + 6 : hh2),
-      s: max2 ? delta / max2 * SV_MAX$1 : 0,
-      v: max2 / RGB_MAX$1 * SV_MAX$1,
-      a: a2
-    };
-  };
-  var hsvaToHslaString = (hsva) => {
-    var _hsvaToHsla2 = hsvaToHsla(hsva), h2 = _hsvaToHsla2.h, s2 = _hsvaToHsla2.s, l2 = _hsvaToHsla2.l, a2 = _hsvaToHsla2.a;
-    return "hsla(" + h2 + ", " + s2 + "%, " + l2 + "%, " + a2 + ")";
-  };
-  var hsvaToHsla = (_ref5) => {
-    var h2 = _ref5.h, s2 = _ref5.s, v2 = _ref5.v, a2 = _ref5.a;
-    var hh2 = (200 - s2) * v2 / SV_MAX$1;
-    return {
-      h: h2,
-      s: hh2 > 0 && hh2 < 200 ? s2 * v2 / SV_MAX$1 / (hh2 <= SV_MAX$1 ? hh2 : 200 - hh2) * SV_MAX$1 : 0,
-      l: hh2 / 2,
-      a: a2
-    };
-  };
-  var rgbToHex$1 = (_ref7) => {
-    var r2 = _ref7.r, g2 = _ref7.g, b2 = _ref7.b;
-    var bin2 = r2 << 16 | g2 << 8 | b2;
-    return "#" + ((h2) => new Array(7 - h2.length).join("0") + h2)(bin2.toString(16));
-  };
-  var rgbaToHexa = (_ref8) => {
-    var r2 = _ref8.r, g2 = _ref8.g, b2 = _ref8.b, a2 = _ref8.a;
-    var alpha2 = typeof a2 === "number" && (a2 * 255 | 1 << 8).toString(16).slice(1);
-    return "" + rgbToHex$1({
-      r: r2,
-      g: g2,
-      b: b2
-    }) + (alpha2 ? alpha2 : "");
-  };
-  var hexToHsva = (hex) => rgbaToHsva$1(hexToRgba(hex));
-  var hexToRgba = (hex) => {
-    var htemp = hex.replace("#", "");
-    if (/^#?/.test(hex) && htemp.length === 3) {
-      hex = "#" + htemp.charAt(0) + htemp.charAt(0) + htemp.charAt(1) + htemp.charAt(1) + htemp.charAt(2) + htemp.charAt(2);
-    }
-    var reg = new RegExp("[A-Za-z0-9]{2}", "g");
-    var _map2 = hex.match(reg).map((v2) => parseInt(v2, 16)), r2 = _map2[0], g2 = _map2[1], _map2$ = _map2[2], b2 = _map2$ === void 0 ? 0 : _map2$, a2 = _map2[3];
-    return {
-      r: r2,
-      g: g2,
-      b: b2,
-      a: (a2 != null ? a2 : 255) / RGB_MAX$1
-    };
-  };
-  var hsvaToRgba = (_ref9) => {
-    var h2 = _ref9.h, s2 = _ref9.s, v2 = _ref9.v, a2 = _ref9.a;
-    var _h2 = h2 / 60, _s = s2 / SV_MAX$1, _v = v2 / SV_MAX$1, hi2 = Math.floor(_h2) % 6;
-    var f2 = _h2 - Math.floor(_h2), _p = RGB_MAX$1 * _v * (1 - _s), _q = RGB_MAX$1 * _v * (1 - _s * f2), _t = RGB_MAX$1 * _v * (1 - _s * (1 - f2));
-    _v *= RGB_MAX$1;
-    var rgba = {};
-    switch (hi2) {
-      case 0:
-        rgba.r = _v;
-        rgba.g = _t;
-        rgba.b = _p;
-        break;
-      case 1:
-        rgba.r = _q;
-        rgba.g = _v;
-        rgba.b = _p;
-        break;
-      case 2:
-        rgba.r = _p;
-        rgba.g = _v;
-        rgba.b = _t;
-        break;
-      case 3:
-        rgba.r = _p;
-        rgba.g = _q;
-        rgba.b = _v;
-        break;
-      case 4:
-        rgba.r = _t;
-        rgba.g = _p;
-        rgba.b = _v;
-        break;
-      case 5:
-        rgba.r = _v;
-        rgba.g = _p;
-        rgba.b = _q;
-        break;
-    }
-    rgba.r = Math.round(rgba.r);
-    rgba.g = Math.round(rgba.g);
-    rgba.b = Math.round(rgba.b);
-    return _extends({}, rgba, {
-      a: a2
-    });
-  };
-  var rgbaToRgb = (_ref0) => {
-    var r2 = _ref0.r, g2 = _ref0.g, b2 = _ref0.b;
-    return {
-      r: r2,
-      g: g2,
-      b: b2
-    };
-  };
-  var hslaToHsl = (_ref1) => {
-    var h2 = _ref1.h, s2 = _ref1.s, l2 = _ref1.l;
-    return {
-      h: h2,
-      s: s2,
-      l: l2
-    };
-  };
-  var hsvaToHex = (hsva) => rgbToHex$1(hsvaToRgba(hsva));
-  var hsvaToHsv = (_ref10) => {
-    var h2 = _ref10.h, s2 = _ref10.s, v2 = _ref10.v;
-    return {
-      h: h2,
-      s: s2,
-      v: v2
-    };
-  };
-  var rgbToXY = (_ref12) => {
-    var r2 = _ref12.r, g2 = _ref12.g, b2 = _ref12.b;
-    var translateColor = function translateColor2(color2) {
-      return color2 <= 0.04045 ? color2 / 12.92 : Math.pow((color2 + 0.055) / 1.055, 2.4);
-    };
-    var red = translateColor(r2 / 255);
-    var green = translateColor(g2 / 255);
-    var blue = translateColor(b2 / 255);
-    var xyz = {};
-    xyz.x = red * 0.4124 + green * 0.3576 + blue * 0.1805;
-    xyz.y = red * 0.2126 + green * 0.7152 + blue * 0.0722;
-    xyz.bri = red * 0.0193 + green * 0.1192 + blue * 0.9505;
-    return xyz;
-  };
-  var color$2 = (str2) => {
-    var rgb;
-    var hsl;
-    var hsv2;
-    var rgba;
-    var hsla;
-    var hsva;
-    var xy;
-    var hex;
-    var hexa;
-    if (typeof str2 === "string" && validHex(str2)) {
-      hsva = hexToHsva(str2);
-      hex = str2;
-    } else if (typeof str2 !== "string") {
-      hsva = str2;
-    }
-    if (hsva) {
-      hsv2 = hsvaToHsv(hsva);
-      hsla = hsvaToHsla(hsva);
-      rgba = hsvaToRgba(hsva);
-      hexa = rgbaToHexa(rgba);
-      hex = hsvaToHex(hsva);
-      hsl = hslaToHsl(hsla);
-      rgb = rgbaToRgb(rgba);
-      xy = rgbToXY(rgb);
-    }
-    return {
-      rgb,
-      hsl,
-      hsv: hsv2,
-      rgba,
-      hsla,
-      hsva,
-      hex,
-      hexa,
-      xy
-    };
-  };
-  var validHex = (hex) => /^#?([A-Fa-f0-9]{3,4}){1,2}$/.test(hex);
-  function _objectWithoutPropertiesLoose(r2, e2) {
-    if (null == r2) return {};
-    var t2 = {};
-    for (var n2 in r2) if ({}.hasOwnProperty.call(r2, n2)) {
-      if (-1 !== e2.indexOf(n2)) continue;
-      t2[n2] = r2[n2];
-    }
-    return t2;
-  }
-  function useEventCallback(handler2) {
-    var callbackRef = reactExports.useRef(handler2);
-    reactExports.useEffect(() => {
-      callbackRef.current = handler2;
-    });
-    return reactExports.useCallback((value, event) => callbackRef.current && callbackRef.current(value, event), []);
-  }
-  var isTouch = (event) => "touches" in event;
-  var preventDefaultMove = (event) => {
-    !isTouch(event) && event.preventDefault && event.preventDefault();
-  };
-  var clamp$3 = function clamp2(number2, min2, max2) {
-    if (min2 === void 0) {
-      min2 = 0;
-    }
-    if (max2 === void 0) {
-      max2 = 1;
-    }
-    return number2 > max2 ? max2 : number2 < min2 ? min2 : number2;
-  };
-  var getRelativePosition = (node2, event) => {
-    var rect = node2.getBoundingClientRect();
-    var pointer = isTouch(event) ? event.touches[0] : event;
-    return {
-      left: clamp$3((pointer.pageX - (rect.left + window.pageXOffset)) / rect.width),
-      top: clamp$3((pointer.pageY - (rect.top + window.pageYOffset)) / rect.height),
-      width: rect.width,
-      height: rect.height,
-      x: pointer.pageX - (rect.left + window.pageXOffset),
-      y: pointer.pageY - (rect.top + window.pageYOffset)
-    };
-  };
-  var _excluded$8 = [
-    "prefixCls",
-    "className",
-    "onMove",
-    "onDown"
-  ];
-  var Interactive = React$2.forwardRef((props, ref) => {
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-interactive" : _props$prefixCls, className2 = props.className, onMove = props.onMove, onDown = props.onDown, reset = _objectWithoutPropertiesLoose(props, _excluded$8);
-    var container2 = reactExports.useRef(null);
-    var hasTouched = reactExports.useRef(false);
-    var _useState = reactExports.useState(false), isDragging = _useState[0], setDragging = _useState[1];
-    var onMoveCallback = useEventCallback(onMove);
-    var onKeyCallback = useEventCallback(onDown);
-    var isValid2 = (event) => {
-      if (hasTouched.current && !isTouch(event)) return false;
-      hasTouched.current = isTouch(event);
-      return true;
-    };
-    var handleMove = reactExports.useCallback((event) => {
-      preventDefaultMove(event);
-      if (!container2.current) return;
-      var isDown = isTouch(event) ? event.touches.length > 0 : event.buttons > 0;
-      if (!isDown) {
-        setDragging(false);
-        return;
-      }
-      onMoveCallback == null || onMoveCallback(getRelativePosition(container2.current, event), event);
-    }, [
-      onMoveCallback
-    ]);
-    var handleMoveEnd = reactExports.useCallback(() => setDragging(false), []);
-    var toggleDocumentEvents = reactExports.useCallback((state) => {
-      if (state) {
-        window.addEventListener(hasTouched.current ? "touchmove" : "mousemove", handleMove);
-        window.addEventListener(hasTouched.current ? "touchend" : "mouseup", handleMoveEnd);
-      } else {
-        window.removeEventListener("mousemove", handleMove);
-        window.removeEventListener("mouseup", handleMoveEnd);
-        window.removeEventListener("touchmove", handleMove);
-        window.removeEventListener("touchend", handleMoveEnd);
-      }
-    }, [
-      handleMove,
-      handleMoveEnd
-    ]);
-    reactExports.useEffect(() => {
-      toggleDocumentEvents(isDragging);
-      return () => {
-        toggleDocumentEvents(false);
-      };
-    }, [
-      isDragging,
-      handleMove,
-      handleMoveEnd,
-      toggleDocumentEvents
-    ]);
-    var handleMoveStart = reactExports.useCallback((event) => {
-      var activeEl = document.activeElement;
-      activeEl == null || activeEl.blur();
-      preventDefaultMove(event.nativeEvent);
-      if (!isValid2(event.nativeEvent)) return;
-      if (!container2.current) return;
-      onKeyCallback == null || onKeyCallback(getRelativePosition(container2.current, event.nativeEvent), event.nativeEvent);
-      setDragging(true);
-    }, [
-      onKeyCallback
-    ]);
-    return jsxRuntimeExports.jsx("div", _extends({}, reset, {
-      className: [
-        prefixCls,
-        className2 || ""
-      ].filter(Boolean).join(" "),
-      style: _extends({}, reset.style, {
-        touchAction: "none"
-      }),
-      ref: container2,
-      tabIndex: 0,
-      onMouseDown: handleMoveStart,
-      onTouchStart: handleMoveStart
-    }));
-  });
-  Interactive.displayName = "Interactive";
-  var _excluded$7 = [
-    "className",
-    "prefixCls",
-    "left",
-    "top",
-    "style",
-    "fillProps"
-  ];
-  var Pointer$1 = (_ref) => {
-    var className2 = _ref.className, prefixCls = _ref.prefixCls, left = _ref.left, top2 = _ref.top, style2 = _ref.style, fillProps = _ref.fillProps, reset = _objectWithoutPropertiesLoose(_ref, _excluded$7);
-    var styleWrapper = _extends({}, style2, {
-      position: "absolute",
-      left,
-      top: top2
-    });
-    var stylePointer = _extends({
-      width: 18,
-      height: 18,
-      boxShadow: "var(--alpha-pointer-box-shadow)",
-      borderRadius: "50%",
-      backgroundColor: "var(--alpha-pointer-background-color)"
-    }, fillProps == null ? void 0 : fillProps.style, {
-      transform: left ? "translate(-9px, -1px)" : "translate(-1px, -9px)"
-    });
-    return jsxRuntimeExports.jsx("div", _extends({
-      className: prefixCls + "-pointer " + (className2 || ""),
-      style: styleWrapper
-    }, reset, {
-      children: jsxRuntimeExports.jsx("div", _extends({
-        className: prefixCls + "-fill"
-      }, fillProps, {
-        style: stylePointer
-      }))
-    }));
-  };
-  var _excluded$6 = [
-    "prefixCls",
-    "className",
-    "hsva",
-    "background",
-    "bgProps",
-    "innerProps",
-    "pointerProps",
-    "radius",
-    "width",
-    "height",
-    "direction",
-    "reverse",
-    "style",
-    "onChange",
-    "pointer"
-  ];
-  var BACKGROUND_IMG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==";
-  var Alpha = React$2.forwardRef((props, ref) => {
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-alpha" : _props$prefixCls, className2 = props.className, hsva = props.hsva, background = props.background, _props$bgProps = props.bgProps, bgProps = _props$bgProps === void 0 ? {} : _props$bgProps, _props$innerProps = props.innerProps, innerProps = _props$innerProps === void 0 ? {} : _props$innerProps, _props$pointerProps = props.pointerProps, pointerProps = _props$pointerProps === void 0 ? {} : _props$pointerProps, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, width = props.width, _props$height = props.height, height = _props$height === void 0 ? 16 : _props$height, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, style2 = props.style, onChange = props.onChange, pointer = props.pointer, other = _objectWithoutPropertiesLoose(props, _excluded$6);
-    var offsetToAlpha = reactExports.useCallback((offset) => {
-      var value = direction2 === "horizontal" ? offset.left : offset.top;
-      if (direction2 === "horizontal") {
-        return reverse ? 1 - value : value;
-      }
-      return reverse ? value : 1 - value;
-    }, [
-      direction2,
-      reverse
-    ]);
-    var alphaToOffset = reactExports.useCallback((alpha2) => {
-      if (direction2 === "horizontal") {
-        return reverse ? 1 - alpha2 : alpha2;
-      }
-      return reverse ? alpha2 : 1 - alpha2;
-    }, [
-      direction2,
-      reverse
-    ]);
-    var handleChange = (offset) => {
-      var alpha2 = offsetToAlpha(offset);
-      onChange && onChange(_extends({}, hsva, {
-        a: alpha2
-      }), offset);
-    };
-    var colorTo = hsvaToHslaString(Object.assign({}, hsva, {
-      a: 1
-    }));
-    var horizontalGradient = reverse ? "linear-gradient(to right, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)" : "linear-gradient(to right, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)";
-    var verticalGradient = reverse ? "linear-gradient(to bottom, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)" : "linear-gradient(to bottom, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)";
-    var innerBackground = direction2 === "horizontal" ? horizontalGradient : verticalGradient;
-    var comProps = {};
-    if (direction2 === "horizontal") {
-      comProps.left = alphaToOffset(hsva.a) * 100 + "%";
-    } else {
-      comProps.top = alphaToOffset(hsva.a) * 100 + "%";
-    }
-    var styleWrapper = _extends({
-      "--alpha-background-color": "#fff",
-      "--alpha-pointer-background-color": "rgb(248, 248, 248)",
-      "--alpha-pointer-box-shadow": "rgb(0 0 0 / 37%) 0px 1px 4px 0px",
-      borderRadius: radius,
-      background: "url(" + BACKGROUND_IMG + ") left center",
-      backgroundColor: "var(--alpha-background-color)"
-    }, {
-      width,
-      height
-    }, style2, {
-      position: "relative"
-    });
-    var handleKeyDown2 = reactExports.useCallback((event) => {
-      var step = 0.01;
-      var currentAlpha = hsva.a;
-      var newAlpha = currentAlpha;
-      switch (event.key) {
-        case "ArrowLeft":
-          if (direction2 === "horizontal") {
-            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
-            event.preventDefault();
-          }
-          break;
-        case "ArrowRight":
-          if (direction2 === "horizontal") {
-            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
-            event.preventDefault();
-          }
-          break;
-        case "ArrowUp":
-          if (direction2 === "vertical") {
-            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
-            event.preventDefault();
-          }
-          break;
-        case "ArrowDown":
-          if (direction2 === "vertical") {
-            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
-            event.preventDefault();
-          }
-          break;
-        default:
-          return;
-      }
-      if (newAlpha !== currentAlpha) {
-        var syntheticAxisOffset = alphaToOffset(newAlpha);
-        var syntheticOffset = {
-          left: direction2 === "horizontal" ? syntheticAxisOffset : hsva.a,
-          top: direction2 === "vertical" ? syntheticAxisOffset : hsva.a,
-          width: 0,
-          height: 0,
-          x: 0,
-          y: 0
-        };
-        onChange && onChange(_extends({}, hsva, {
-          a: newAlpha
-        }), syntheticOffset);
-      }
-    }, [
-      alphaToOffset,
-      hsva,
-      direction2,
-      onChange,
-      reverse
-    ]);
-    var handleClick = reactExports.useCallback((event) => {
-      event.target.focus();
-    }, []);
-    var pointerElement = pointer && typeof pointer === "function" ? pointer(_extends({
-      prefixCls
-    }, pointerProps, comProps)) : jsxRuntimeExports.jsx(Pointer$1, _extends({}, pointerProps, {
-      prefixCls
-    }, comProps));
-    return jsxRuntimeExports.jsxs("div", _extends({}, other, {
-      className: [
-        prefixCls,
-        prefixCls + "-" + direction2,
-        className2 || ""
-      ].filter(Boolean).join(" "),
-      style: styleWrapper,
-      ref,
-      children: [
-        jsxRuntimeExports.jsx("div", _extends({}, bgProps, {
-          style: _extends({
-            inset: 0,
-            position: "absolute",
-            background: background || innerBackground,
-            borderRadius: radius
-          }, bgProps.style)
-        })),
-        jsxRuntimeExports.jsx(Interactive, _extends({}, innerProps, {
-          style: _extends({}, innerProps.style, {
-            inset: 0,
-            zIndex: 1,
-            position: "absolute",
-            outline: "none"
-          }),
-          onMove: handleChange,
-          onDown: handleChange,
-          onClick: handleClick,
-          onKeyDown: handleKeyDown2,
-          children: pointerElement
-        }))
-      ]
-    }));
-  });
-  Alpha.displayName = "Alpha";
-  var _excluded$5 = [
-    "prefixCls",
-    "className",
-    "hue",
-    "onChange",
-    "direction",
-    "reverse"
-  ];
-  var NORMAL_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%";
-  var REVERSED_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 0, 255) 17%, rgb(0, 0, 255) 33%, rgb(0, 255, 255) 50%, rgb(0, 255, 0) 67%, rgb(255, 255, 0) 83%, rgb(255, 0, 0) 100%";
-  var Hue = React$2.forwardRef((props, ref) => {
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-hue" : _props$prefixCls, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, _onChange = props.onChange, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, other = _objectWithoutPropertiesLoose(props, _excluded$5);
-    var getGradientBackground = reactExports.useCallback(() => {
-      if (direction2 === "horizontal") {
-        var colors = reverse ? REVERSED_COLORS : NORMAL_COLORS;
-        var gradientDirection = "right";
-        return "linear-gradient(to " + gradientDirection + ", " + colors + ")";
-      } else {
-        var _colors = reverse ? NORMAL_COLORS : REVERSED_COLORS;
-        var _gradientDirection = "bottom";
-        return "linear-gradient(to " + _gradientDirection + ", " + _colors + ")";
-      }
-    }, [
-      direction2,
-      reverse
-    ]);
-    var getHueFromInteraction = reactExports.useCallback((interaction) => {
-      var value = direction2 === "horizontal" ? interaction.left : interaction.top;
-      var normalizedValue;
-      if (direction2 === "horizontal") {
-        normalizedValue = reverse ? 1 - value : value;
-      } else {
-        normalizedValue = reverse ? value : 1 - value;
-      }
-      return 360 * normalizedValue;
-    }, [
-      direction2,
-      reverse
-    ]);
-    var gradientBackground = reactExports.useMemo(() => getGradientBackground(), [
-      getGradientBackground
-    ]);
-    return jsxRuntimeExports.jsx(Alpha, _extends({
-      ref,
-      className: prefixCls + " " + (className2 || "")
-    }, other, {
-      direction: direction2,
-      reverse,
-      background: gradientBackground,
-      hsva: {
-        h: hue,
-        s: 100,
-        v: 100,
-        a: hue / 360
-      },
-      onChange: (_2, interaction) => {
-        _onChange && _onChange({
-          h: getHueFromInteraction(interaction)
-        });
-      }
-    }));
-  });
-  Hue.displayName = "Hue";
-  var Pointer = (_ref) => {
-    var className2 = _ref.className, color2 = _ref.color, left = _ref.left, top2 = _ref.top, prefixCls = _ref.prefixCls;
-    var style2 = {
-      position: "absolute",
-      top: top2,
-      left
-    };
-    var stylePointer = {
-      "--saturation-pointer-box-shadow": "rgb(255 255 255) 0px 0px 0px 1.5px, rgb(0 0 0 / 30%) 0px 0px 1px 1px inset, rgb(0 0 0 / 40%) 0px 0px 1px 2px",
-      width: 6,
-      height: 6,
-      transform: "translate(-3px, -3px)",
-      boxShadow: "var(--saturation-pointer-box-shadow)",
-      borderRadius: "50%",
-      backgroundColor: color2
-    };
-    return reactExports.useMemo(() => jsxRuntimeExports.jsx("div", {
-      className: prefixCls + "-pointer " + (className2 || ""),
-      style: style2,
-      children: jsxRuntimeExports.jsx("div", {
-        className: prefixCls + "-fill",
-        style: stylePointer
-      })
-    }), [
-      top2,
-      left,
-      color2,
-      className2,
-      prefixCls
-    ]);
-  };
-  var _excluded$4 = [
-    "prefixCls",
-    "radius",
-    "pointer",
-    "className",
-    "hue",
-    "style",
-    "hsva",
-    "onChange"
-  ];
-  var Saturation = React$2.forwardRef((props, ref) => {
-    var _hsva$h;
-    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-saturation" : _props$prefixCls, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, pointer = props.pointer, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, style2 = props.style, hsva = props.hsva, onChange = props.onChange, other = _objectWithoutPropertiesLoose(props, _excluded$4);
-    var containerStyle = _extends({
-      width: 200,
-      height: 200,
-      borderRadius: radius
-    }, style2, {
-      position: "relative"
-    });
-    var containerRef = reactExports.useRef(null);
-    var combinedRef = reactExports.useCallback((node2) => {
-      containerRef.current = node2;
-      if (typeof ref === "function") {
-        ref(node2);
-      } else if (ref && "current" in ref) {
-        ref.current = node2;
-      }
-    }, [
-      ref
-    ]);
-    var handleChange = reactExports.useCallback((interaction, event) => {
-      onChange && hsva && onChange({
-        h: hsva.h,
-        s: interaction.left * 100,
-        v: (1 - interaction.top) * 100,
-        a: hsva.a
-      });
-      var element2 = containerRef.current;
-      if (element2) {
-        element2.focus();
-      }
-    }, [
-      hsva,
-      onChange
-    ]);
-    var handleKeyDown2 = reactExports.useCallback((event) => {
-      if (!hsva || !onChange) return;
-      var step = 1;
-      var newS = hsva.s;
-      var newV = hsva.v;
-      var changed = false;
-      switch (event.key) {
-        case "ArrowLeft":
-          newS = Math.max(0, hsva.s - step);
-          changed = true;
-          event.preventDefault();
-          break;
-        case "ArrowRight":
-          newS = Math.min(100, hsva.s + step);
-          changed = true;
-          event.preventDefault();
-          break;
-        case "ArrowUp":
-          newV = Math.min(100, hsva.v + step);
-          changed = true;
-          event.preventDefault();
-          break;
-        case "ArrowDown":
-          newV = Math.max(0, hsva.v - step);
-          changed = true;
-          event.preventDefault();
-          break;
-        default:
-          return;
-      }
-      if (changed) {
-        onChange({
-          h: hsva.h,
-          s: newS,
-          v: newV,
-          a: hsva.a
-        });
-      }
-    }, [
-      hsva,
-      onChange
-    ]);
-    var pointerElement = reactExports.useMemo(() => {
-      if (!hsva) return null;
-      var comProps = {
-        top: 100 - hsva.v + "%",
-        left: hsva.s + "%",
-        color: hsvaToHslaString(hsva)
-      };
-      if (pointer && typeof pointer === "function") {
-        return pointer(_extends({
-          prefixCls
-        }, comProps));
-      }
-      return jsxRuntimeExports.jsx(Pointer, _extends({
-        prefixCls
-      }, comProps));
-    }, [
-      hsva,
-      pointer,
-      prefixCls
-    ]);
-    var handleClick = reactExports.useCallback((event) => {
-      event.target.focus();
-    }, []);
-    return jsxRuntimeExports.jsx(Interactive, _extends({
-      className: [
-        prefixCls,
-        className2 || ""
-      ].filter(Boolean).join(" ")
-    }, other, {
-      style: _extends({
-        position: "absolute",
-        inset: 0,
-        cursor: "crosshair",
-        backgroundImage: "linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, hsl(" + ((_hsva$h = hsva == null ? void 0 : hsva.h) != null ? _hsva$h : hue) + ", 100%, 50%))"
-      }, containerStyle, {
-        outline: "none"
-      }),
-      ref: combinedRef,
-      onMove: handleChange,
-      onDown: handleChange,
-      onKeyDown: handleKeyDown2,
-      onClick: handleClick,
-      children: pointerElement
-    }));
-  });
-  Saturation.displayName = "Saturation";
   function cx(...names) {
     return names.filter(Boolean).join(" ");
   }
@@ -17526,206 +16786,561 @@ let __tla = (async () => {
       }
     });
   }
-  const SvgClose = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-  }));
-  const root$a = "_root_isrzh_3";
-  const backdrop = "_backdrop_isrzh_7";
-  const panel$2 = "_panel_isrzh_18";
-  const colorGrid = "_colorGrid_isrzh_27";
-  const colorGridExpanded = "_colorGridExpanded_isrzh_31";
-  const hueRow = "_hueRow_isrzh_35";
-  const iconButton = "_iconButton_isrzh_42";
-  const whiteSwatch = "_whiteSwatch_isrzh_55";
-  const closeIcon = "_closeIcon_isrzh_60";
-  const saturation = "_saturation_isrzh_83";
-  const saturationHidden = "_saturationHidden_isrzh_89";
-  const styles$z = {
-    root: root$a,
-    backdrop,
-    panel: panel$2,
-    colorGrid,
-    colorGridExpanded,
-    hueRow,
-    iconButton,
-    whiteSwatch,
-    closeIcon,
-    saturation,
-    saturationHidden
-  };
-  function colorPickerAnchorPosition(rect) {
-    return {
-      top: Math.min(rect.bottom + 4, window.innerHeight - 318),
-      left: Math.min(rect.left, window.innerWidth - 252)
-    };
+  function arrayMove(array, from, to) {
+    const newArray = array.slice();
+    newArray.splice(to < 0 ? newArray.length + to : to, 0, newArray.splice(from, 1)[0]);
+    return newArray;
   }
-  function isInColorPicker(target) {
-    return target instanceof Element && target.closest("[data-minerva-color-picker]") !== null;
-  }
-  function ColorPickerPopover({ position: position2, onClose, ...pickerProps }) {
-    reactExports.useEffect(() => {
-      if (!position2) return;
-      const onKey = (e2) => {
-        if (e2.key !== "Escape") return;
-        e2.stopPropagation();
-        onClose();
-      };
-      window.addEventListener("keydown", onKey, true);
-      return () => window.removeEventListener("keydown", onKey, true);
-    }, [
-      position2,
-      onClose
-    ]);
-    const currentColor = color$2(pickerProps.color);
-    const [expanded, setExpanded] = reactExports.useState(false);
-    const { h: h2, s: s2, v: v2 } = currentColor.hsva;
-    const isWhite = s2 < 1 && v2 > 99;
-    const hue = reactExports.useRef(h2);
-    if (s2 >= 1) hue.current = h2;
-    const paint = (nextH, nextS, nextV) => {
-      hue.current = nextH;
-      pickerProps.onChange(color$2({
-        h: nextH,
-        s: nextS,
-        v: nextV,
-        a: 1
-      }));
-    };
-    const saturationProps = {
-      hsva: currentColor.hsva,
-      className: expanded ? styles$z.saturation : `${styles$z.saturation} ${styles$z.saturationHidden}`,
-      style: expanded ? void 0 : {
-        height: 0
-      },
-      onChange: ({ h: h22, v: v22, s: s22, a: a2 }) => {
-        pickerProps.onChange(color$2({
-          h: h22,
-          v: v22,
-          s: s22,
-          a: a2
-        }));
+  function getSortedRects(items, rects) {
+    return items.reduce((accumulator, id2, index2) => {
+      const rect = rects.get(id2);
+      if (rect) {
+        accumulator[index2] = rect;
       }
-    };
-    if (!position2 || typeof document === "undefined") return null;
-    return reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-      "data-minerva-color-picker": "",
-      className: styles$z.root,
-      children: [
-        jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: styles$z.backdrop,
-          "aria-label": "Close color picker",
-          onClick: onClose
-        }),
-        jsxRuntimeExports.jsx("div", {
-          className: styles$z.panel,
-          style: {
-            top: position2.top,
-            left: position2.left
-          },
-          children: jsxRuntimeExports.jsxs("div", {
-            className: expanded ? `${styles$z.colorGrid} ${styles$z.colorGridExpanded}` : styles$z.colorGrid,
-            children: [
-              jsxRuntimeExports.jsxs("div", {
-                className: styles$z.hueRow,
-                children: [
-                  jsxRuntimeExports.jsx("button", {
-                    type: "button",
-                    className: styles$z.iconButton,
-                    "aria-expanded": expanded,
-                    title: expanded ? "Fewer colors" : "More colors",
-                    onClick: () => setExpanded(!expanded),
-                    children: jsxRuntimeExports.jsx(ChevronIcon, {
-                      direction: expanded ? "down" : "right"
-                    })
-                  }),
-                  jsxRuntimeExports.jsx(Hue, {
-                    hue: hue.current,
-                    onChange: ({ h: nextH }) => {
-                      const vivid = !expanded && s2 < 1;
-                      paint(nextH, vivid ? 100 : s2, vivid ? 100 : v2);
-                    }
-                  }),
-                  jsxRuntimeExports.jsx("button", {
-                    type: "button",
-                    className: styles$z.whiteSwatch,
-                    "aria-pressed": isWhite,
-                    "aria-label": "White",
-                    title: "White",
-                    onClick: () => paint(hue.current, 0, 100)
-                  }),
-                  jsxRuntimeExports.jsx("button", {
-                    type: "button",
-                    title: "Close",
-                    "aria-label": "Close color picker",
-                    className: styles$z.iconButton,
-                    onClick: (e2) => {
-                      e2.stopPropagation();
-                      onClose();
-                    },
-                    children: jsxRuntimeExports.jsx(SvgClose, {
-                      "aria-hidden": true,
-                      className: styles$z.closeIcon
-                    })
-                  })
-                ]
-              }),
-              jsxRuntimeExports.jsx(Saturation, {
-                ...saturationProps
-              })
-            ]
-          })
-        })
-      ]
-    }), document.body);
+      return accumulator;
+    }, Array(items.length));
   }
-  const SvgAxisBreak = (props) => reactExports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 180 50",
-    fill: "none",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M0 25H54M78 25H180M48 45L60 5M72 45L84 5",
-    stroke: "currentColor",
-    strokeWidth: 6,
-    strokeLinejoin: "miter"
-  }));
-  const bar = "_bar_1i3k3_5";
-  const wordmark$1 = "_wordmark_1i3k3_21";
-  const wordmarkDisplay = "_wordmarkDisplay_1i3k3_33";
-  const title$3 = "_title_1i3k3_37";
-  const field$3 = "_field_1i3k3_38";
-  const input$2 = "_input_1i3k3_63";
-  const surface = "_surface_1i3k3_82";
-  const selectLeft = "_selectLeft_1i3k3_89";
-  const control = "_control_1i3k3_4";
-  const controlRow = "_controlRow_1i3k3_4";
-  const controlActive = "_controlActive_1i3k3_4";
-  const controlText = "_controlText_1i3k3_4";
-  const quietRow = "_quietRow_1i3k3_5";
-  const bare = "_bare_1i3k3_5";
-  const menu$1 = "_menu_1i3k3_182";
-  const menuFixed = "_menuFixed_1i3k3_183";
-  const menuItem$1 = "_menuItem_1i3k3_197";
-  const menuSubItem = "_menuSubItem_1i3k3_222";
-  const strip = "_strip_1i3k3_232";
-  const tabList = "_tabList_1i3k3_240";
-  const tab$1 = "_tab_1i3k3_240";
-  const tabActive = "_tabActive_1i3k3_265";
-  const focusRing = "_focusRing_1i3k3_277";
-  const spinner = "_spinner_1i3k3_293";
-  const spinnerMd = "_spinnerMd_1i3k3_303 _spinner_1i3k3_293";
-  const spinnerSm = "_spinnerSm_1i3k3_309 _spinner_1i3k3_293";
-  const busyOverlay = "_busyOverlay_1i3k3_316";
+  function isValidIndex(index2) {
+    return index2 !== null && index2 >= 0;
+  }
+  function itemsEqual(a2, b2) {
+    if (a2 === b2) {
+      return true;
+    }
+    if (a2.length !== b2.length) {
+      return false;
+    }
+    for (let i2 = 0; i2 < a2.length; i2++) {
+      if (a2[i2] !== b2[i2]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function normalizeDisabled(disabled2) {
+    if (typeof disabled2 === "boolean") {
+      return {
+        draggable: disabled2,
+        droppable: disabled2
+      };
+    }
+    return disabled2;
+  }
+  const rectSortingStrategy = (_ref) => {
+    let { rects, activeIndex, overIndex, index: index2 } = _ref;
+    const newRects = arrayMove(rects, overIndex, activeIndex);
+    const oldRect = rects[index2];
+    const newRect = newRects[index2];
+    if (!newRect || !oldRect) {
+      return null;
+    }
+    return {
+      x: newRect.left - oldRect.left,
+      y: newRect.top - oldRect.top,
+      scaleX: newRect.width / oldRect.width,
+      scaleY: newRect.height / oldRect.height
+    };
+  };
+  const defaultScale$1 = {
+    scaleX: 1,
+    scaleY: 1
+  };
+  const verticalListSortingStrategy = (_ref) => {
+    var _rects$activeIndex;
+    let { activeIndex, activeNodeRect: fallbackActiveRect, index: index2, rects, overIndex } = _ref;
+    const activeNodeRect = (_rects$activeIndex = rects[activeIndex]) != null ? _rects$activeIndex : fallbackActiveRect;
+    if (!activeNodeRect) {
+      return null;
+    }
+    if (index2 === activeIndex) {
+      const overIndexRect = rects[overIndex];
+      if (!overIndexRect) {
+        return null;
+      }
+      return {
+        x: 0,
+        y: activeIndex < overIndex ? overIndexRect.top + overIndexRect.height - (activeNodeRect.top + activeNodeRect.height) : overIndexRect.top - activeNodeRect.top,
+        ...defaultScale$1
+      };
+    }
+    const itemGap = getItemGap$1(rects, index2, activeIndex);
+    if (index2 > activeIndex && index2 <= overIndex) {
+      return {
+        x: 0,
+        y: -activeNodeRect.height - itemGap,
+        ...defaultScale$1
+      };
+    }
+    if (index2 < activeIndex && index2 >= overIndex) {
+      return {
+        x: 0,
+        y: activeNodeRect.height + itemGap,
+        ...defaultScale$1
+      };
+    }
+    return {
+      x: 0,
+      y: 0,
+      ...defaultScale$1
+    };
+  };
+  function getItemGap$1(clientRects, index2, activeIndex) {
+    const currentRect = clientRects[index2];
+    const previousRect = clientRects[index2 - 1];
+    const nextRect = clientRects[index2 + 1];
+    if (!currentRect) {
+      return 0;
+    }
+    if (activeIndex < index2) {
+      return previousRect ? currentRect.top - (previousRect.top + previousRect.height) : nextRect ? nextRect.top - (currentRect.top + currentRect.height) : 0;
+    }
+    return nextRect ? nextRect.top - (currentRect.top + currentRect.height) : previousRect ? currentRect.top - (previousRect.top + previousRect.height) : 0;
+  }
+  const ID_PREFIX = "Sortable";
+  const Context = React$2.createContext({
+    activeIndex: -1,
+    containerId: ID_PREFIX,
+    disableTransforms: false,
+    items: [],
+    overIndex: -1,
+    useDragOverlay: false,
+    sortedRects: [],
+    strategy: rectSortingStrategy,
+    disabled: {
+      draggable: false,
+      droppable: false
+    }
+  });
+  function SortableContext(_ref) {
+    let { children, id: id2, items: userDefinedItems, strategy = rectSortingStrategy, disabled: disabledProp = false } = _ref;
+    const { active: active2, dragOverlay, droppableRects, over, measureDroppableContainers } = useDndContext();
+    const containerId = useUniqueId(ID_PREFIX, id2);
+    const useDragOverlay = Boolean(dragOverlay.rect !== null);
+    const items = reactExports.useMemo(() => userDefinedItems.map((item2) => typeof item2 === "object" && "id" in item2 ? item2.id : item2), [
+      userDefinedItems
+    ]);
+    const isDragging = active2 != null;
+    const activeIndex = active2 ? items.indexOf(active2.id) : -1;
+    const overIndex = over ? items.indexOf(over.id) : -1;
+    const previousItemsRef = reactExports.useRef(items);
+    const itemsHaveChanged = !itemsEqual(items, previousItemsRef.current);
+    const disableTransforms = overIndex !== -1 && activeIndex === -1 || itemsHaveChanged;
+    const disabled2 = normalizeDisabled(disabledProp);
+    useIsomorphicLayoutEffect$1(() => {
+      if (itemsHaveChanged && isDragging) {
+        measureDroppableContainers(items);
+      }
+    }, [
+      itemsHaveChanged,
+      items,
+      isDragging,
+      measureDroppableContainers
+    ]);
+    reactExports.useEffect(() => {
+      previousItemsRef.current = items;
+    }, [
+      items
+    ]);
+    const contextValue = reactExports.useMemo(() => ({
+      activeIndex,
+      containerId,
+      disabled: disabled2,
+      disableTransforms,
+      items,
+      overIndex,
+      useDragOverlay,
+      sortedRects: getSortedRects(items, droppableRects),
+      strategy
+    }), [
+      activeIndex,
+      containerId,
+      disabled2.draggable,
+      disabled2.droppable,
+      disableTransforms,
+      items,
+      overIndex,
+      droppableRects,
+      useDragOverlay,
+      strategy
+    ]);
+    return React$2.createElement(Context.Provider, {
+      value: contextValue
+    }, children);
+  }
+  const defaultNewIndexGetter = (_ref) => {
+    let { id: id2, items, activeIndex, overIndex } = _ref;
+    return arrayMove(items, activeIndex, overIndex).indexOf(id2);
+  };
+  const defaultAnimateLayoutChanges = (_ref2) => {
+    let { containerId, isSorting, wasDragging, index: index2, items, newIndex, previousItems, previousContainerId, transition } = _ref2;
+    if (!transition || !wasDragging) {
+      return false;
+    }
+    if (previousItems !== items && index2 === newIndex) {
+      return false;
+    }
+    if (isSorting) {
+      return true;
+    }
+    return newIndex !== index2 && containerId === previousContainerId;
+  };
+  const defaultTransition = {
+    duration: 200,
+    easing: "ease"
+  };
+  const transitionProperty = "transform";
+  const disabledTransition = CSS.Transition.toString({
+    property: transitionProperty,
+    duration: 0,
+    easing: "linear"
+  });
+  const defaultAttributes = {
+    roleDescription: "sortable"
+  };
+  function useDerivedTransform(_ref) {
+    let { disabled: disabled2, index: index2, node: node2, rect } = _ref;
+    const [derivedTransform, setDerivedtransform] = reactExports.useState(null);
+    const previousIndex = reactExports.useRef(index2);
+    useIsomorphicLayoutEffect$1(() => {
+      if (!disabled2 && index2 !== previousIndex.current && node2.current) {
+        const initial = rect.current;
+        if (initial) {
+          const current = getClientRect(node2.current, {
+            ignoreTransform: true
+          });
+          const delta = {
+            x: initial.left - current.left,
+            y: initial.top - current.top,
+            scaleX: initial.width / current.width,
+            scaleY: initial.height / current.height
+          };
+          if (delta.x || delta.y) {
+            setDerivedtransform(delta);
+          }
+        }
+      }
+      if (index2 !== previousIndex.current) {
+        previousIndex.current = index2;
+      }
+    }, [
+      disabled2,
+      index2,
+      node2,
+      rect
+    ]);
+    reactExports.useEffect(() => {
+      if (derivedTransform) {
+        setDerivedtransform(null);
+      }
+    }, [
+      derivedTransform
+    ]);
+    return derivedTransform;
+  }
+  function useSortable(_ref) {
+    let { animateLayoutChanges = defaultAnimateLayoutChanges, attributes: userDefinedAttributes, disabled: localDisabled, data: customData, getNewIndex = defaultNewIndexGetter, id: id2, strategy: localStrategy, resizeObserverConfig, transition = defaultTransition } = _ref;
+    const { items, containerId, activeIndex, disabled: globalDisabled, disableTransforms, sortedRects, overIndex, useDragOverlay, strategy: globalStrategy } = reactExports.useContext(Context);
+    const disabled2 = normalizeLocalDisabled(localDisabled, globalDisabled);
+    const index2 = items.indexOf(id2);
+    const data2 = reactExports.useMemo(() => ({
+      sortable: {
+        containerId,
+        index: index2,
+        items
+      },
+      ...customData
+    }), [
+      containerId,
+      customData,
+      index2,
+      items
+    ]);
+    const itemsAfterCurrentSortable = reactExports.useMemo(() => items.slice(items.indexOf(id2)), [
+      items,
+      id2
+    ]);
+    const { rect, node: node2, isOver, setNodeRef: setDroppableNodeRef } = useDroppable({
+      id: id2,
+      data: data2,
+      disabled: disabled2.droppable,
+      resizeObserverConfig: {
+        updateMeasurementsFor: itemsAfterCurrentSortable,
+        ...resizeObserverConfig
+      }
+    });
+    const { active: active2, activatorEvent, activeNodeRect, attributes: attributes2, setNodeRef: setDraggableNodeRef, listeners: listeners2, isDragging, over, setActivatorNodeRef, transform } = useDraggable({
+      id: id2,
+      data: data2,
+      attributes: {
+        ...defaultAttributes,
+        ...userDefinedAttributes
+      },
+      disabled: disabled2.draggable
+    });
+    const setNodeRef = useCombinedRefs(setDroppableNodeRef, setDraggableNodeRef);
+    const isSorting = Boolean(active2);
+    const displaceItem = isSorting && !disableTransforms && isValidIndex(activeIndex) && isValidIndex(overIndex);
+    const shouldDisplaceDragSource = !useDragOverlay && isDragging;
+    const dragSourceDisplacement = shouldDisplaceDragSource && displaceItem ? transform : null;
+    const strategy = localStrategy != null ? localStrategy : globalStrategy;
+    const finalTransform = displaceItem ? dragSourceDisplacement != null ? dragSourceDisplacement : strategy({
+      rects: sortedRects,
+      activeNodeRect,
+      activeIndex,
+      overIndex,
+      index: index2
+    }) : null;
+    const newIndex = isValidIndex(activeIndex) && isValidIndex(overIndex) ? getNewIndex({
+      id: id2,
+      items,
+      activeIndex,
+      overIndex
+    }) : index2;
+    const activeId = active2 == null ? void 0 : active2.id;
+    const previous2 = reactExports.useRef({
+      activeId,
+      items,
+      newIndex,
+      containerId
+    });
+    const itemsHaveChanged = items !== previous2.current.items;
+    const shouldAnimateLayoutChanges = animateLayoutChanges({
+      active: active2,
+      containerId,
+      isDragging,
+      isSorting,
+      id: id2,
+      index: index2,
+      items,
+      newIndex: previous2.current.newIndex,
+      previousItems: previous2.current.items,
+      previousContainerId: previous2.current.containerId,
+      transition,
+      wasDragging: previous2.current.activeId != null
+    });
+    const derivedTransform = useDerivedTransform({
+      disabled: !shouldAnimateLayoutChanges,
+      index: index2,
+      node: node2,
+      rect
+    });
+    reactExports.useEffect(() => {
+      if (isSorting && previous2.current.newIndex !== newIndex) {
+        previous2.current.newIndex = newIndex;
+      }
+      if (containerId !== previous2.current.containerId) {
+        previous2.current.containerId = containerId;
+      }
+      if (items !== previous2.current.items) {
+        previous2.current.items = items;
+      }
+    }, [
+      isSorting,
+      newIndex,
+      containerId,
+      items
+    ]);
+    reactExports.useEffect(() => {
+      if (activeId === previous2.current.activeId) {
+        return;
+      }
+      if (activeId != null && previous2.current.activeId == null) {
+        previous2.current.activeId = activeId;
+        return;
+      }
+      const timeoutId = setTimeout(() => {
+        previous2.current.activeId = activeId;
+      }, 50);
+      return () => clearTimeout(timeoutId);
+    }, [
+      activeId
+    ]);
+    return {
+      active: active2,
+      activeIndex,
+      attributes: attributes2,
+      data: data2,
+      rect,
+      index: index2,
+      newIndex,
+      items,
+      isOver,
+      isSorting,
+      isDragging,
+      listeners: listeners2,
+      node: node2,
+      overIndex,
+      over,
+      setNodeRef,
+      setActivatorNodeRef,
+      setDroppableNodeRef,
+      setDraggableNodeRef,
+      transform: derivedTransform != null ? derivedTransform : finalTransform,
+      transition: getTransition()
+    };
+    function getTransition() {
+      if (derivedTransform || itemsHaveChanged && previous2.current.newIndex === index2) {
+        return disabledTransition;
+      }
+      if (shouldDisplaceDragSource && !isKeyboardEvent(activatorEvent) || !transition) {
+        return void 0;
+      }
+      if (isSorting || shouldAnimateLayoutChanges) {
+        return CSS.Transition.toString({
+          ...transition,
+          property: transitionProperty
+        });
+      }
+      return void 0;
+    }
+  }
+  function normalizeLocalDisabled(localDisabled, globalDisabled) {
+    var _localDisabled$dragga, _localDisabled$droppa;
+    if (typeof localDisabled === "boolean") {
+      return {
+        draggable: localDisabled,
+        droppable: false
+      };
+    }
+    return {
+      draggable: (_localDisabled$dragga = localDisabled == null ? void 0 : localDisabled.draggable) != null ? _localDisabled$dragga : globalDisabled.draggable,
+      droppable: (_localDisabled$droppa = localDisabled == null ? void 0 : localDisabled.droppable) != null ? _localDisabled$droppa : globalDisabled.droppable
+    };
+  }
+  function hasSortableData(entry) {
+    if (!entry) {
+      return false;
+    }
+    const data2 = entry.data.current;
+    if (data2 && "sortable" in data2 && typeof data2.sortable === "object" && "containerId" in data2.sortable && "items" in data2.sortable && "index" in data2.sortable) {
+      return true;
+    }
+    return false;
+  }
+  const directions = [
+    KeyboardCode.Down,
+    KeyboardCode.Right,
+    KeyboardCode.Up,
+    KeyboardCode.Left
+  ];
+  const sortableKeyboardCoordinates = (event, _ref) => {
+    let { context: { active: active2, collisionRect, droppableRects, droppableContainers, over, scrollableAncestors } } = _ref;
+    if (directions.includes(event.code)) {
+      event.preventDefault();
+      if (!active2 || !collisionRect) {
+        return;
+      }
+      const filteredContainers = [];
+      droppableContainers.getEnabled().forEach((entry) => {
+        if (!entry || entry != null && entry.disabled) {
+          return;
+        }
+        const rect = droppableRects.get(entry.id);
+        if (!rect) {
+          return;
+        }
+        switch (event.code) {
+          case KeyboardCode.Down:
+            if (collisionRect.top < rect.top) {
+              filteredContainers.push(entry);
+            }
+            break;
+          case KeyboardCode.Up:
+            if (collisionRect.top > rect.top) {
+              filteredContainers.push(entry);
+            }
+            break;
+          case KeyboardCode.Left:
+            if (collisionRect.left > rect.left) {
+              filteredContainers.push(entry);
+            }
+            break;
+          case KeyboardCode.Right:
+            if (collisionRect.left < rect.left) {
+              filteredContainers.push(entry);
+            }
+            break;
+        }
+      });
+      const collisions = closestCorners({
+        collisionRect,
+        droppableRects,
+        droppableContainers: filteredContainers
+      });
+      let closestId = getFirstCollision(collisions, "id");
+      if (closestId === (over == null ? void 0 : over.id) && collisions.length > 1) {
+        closestId = collisions[1].id;
+      }
+      if (closestId != null) {
+        const activeDroppable = droppableContainers.get(active2.id);
+        const newDroppable = droppableContainers.get(closestId);
+        const newRect = newDroppable ? droppableRects.get(newDroppable.id) : null;
+        const newNode = newDroppable == null ? void 0 : newDroppable.node.current;
+        if (newNode && newRect && activeDroppable && newDroppable) {
+          const newScrollAncestors = getScrollableAncestors(newNode);
+          const hasDifferentScrollAncestors = newScrollAncestors.some((element2, index2) => scrollableAncestors[index2] !== element2);
+          const hasSameContainer = isSameContainer(activeDroppable, newDroppable);
+          const isAfterActive = isAfter(activeDroppable, newDroppable);
+          const offset = hasDifferentScrollAncestors || !hasSameContainer ? {
+            x: 0,
+            y: 0
+          } : {
+            x: isAfterActive ? collisionRect.width - newRect.width : 0,
+            y: isAfterActive ? collisionRect.height - newRect.height : 0
+          };
+          const rectCoordinates = {
+            x: newRect.left,
+            y: newRect.top
+          };
+          const newCoordinates = offset.x && offset.y ? rectCoordinates : subtract$3(rectCoordinates, offset);
+          return newCoordinates;
+        }
+      }
+    }
+    return void 0;
+  };
+  function isSameContainer(a2, b2) {
+    if (!hasSortableData(a2) || !hasSortableData(b2)) {
+      return false;
+    }
+    return a2.data.current.sortable.containerId === b2.data.current.sortable.containerId;
+  }
+  function isAfter(a2, b2) {
+    if (!hasSortableData(a2) || !hasSortableData(b2)) {
+      return false;
+    }
+    if (!isSameContainer(a2, b2)) {
+      return false;
+    }
+    return a2.data.current.sortable.index < b2.data.current.sortable.index;
+  }
+  const bar = "_bar_xg417_5";
+  const wordmark$1 = "_wordmark_xg417_21";
+  const wordmarkDisplay = "_wordmarkDisplay_xg417_33";
+  const title$3 = "_title_xg417_37";
+  const field$3 = "_field_xg417_38";
+  const input$2 = "_input_xg417_63";
+  const surface = "_surface_xg417_82";
+  const selectLeft = "_selectLeft_xg417_89";
+  const control = "_control_xg417_4";
+  const controlRow = "_controlRow_xg417_4";
+  const controlActive = "_controlActive_xg417_4";
+  const controlText = "_controlText_xg417_4";
+  const quietRow = "_quietRow_xg417_5";
+  const bare = "_bare_xg417_5";
+  const menu$1 = "_menu_xg417_182";
+  const menuFixed = "_menuFixed_xg417_183";
+  const menuItem$1 = "_menuItem_xg417_197";
+  const menuSubItem = "_menuSubItem_xg417_222";
+  const strip = "_strip_xg417_232";
+  const tabList = "_tabList_xg417_240";
+  const tab$1 = "_tab_xg417_240";
+  const tabActive = "_tabActive_xg417_265";
+  const focusRing = "_focusRing_xg417_277";
+  const spinner = "_spinner_xg417_298";
+  const spinnerMd = "_spinnerMd_xg417_308 _spinner_xg417_298";
+  const spinnerSm = "_spinnerSm_xg417_314 _spinner_xg417_298";
+  const busyOverlay = "_busyOverlay_xg417_321";
   const minervaTheme = {
     bar,
     wordmark: wordmark$1,
@@ -17755,37 +17370,110 @@ let __tla = (async () => {
     spinnerSm,
     busyOverlay
   };
-  function NumberField$1(props) {
-    const { value, onCommit, className: className2, ...input2 } = props;
-    const [draft, setDraft] = reactExports.useState(null);
-    const cancel = reactExports.useRef(false);
-    const start = reactExports.useRef("");
-    const finish = (raw2) => {
-      setDraft(null);
-      const skip = cancel.current || raw2 === start.current;
-      cancel.current = false;
-      const n2 = Number.parseFloat(raw2);
-      if (!skip && Number.isFinite(n2)) onCommit(n2);
+  const handle$3 = "_handle_d3k8g_2";
+  const dragging = "_dragging_d3k8g_17";
+  const styles$z = {
+    handle: handle$3,
+    dragging
+  };
+  const draggingClass = styles$z.dragging;
+  const dragHandleClass = cx(minervaTheme.focusRing, minervaTheme.bare, styles$z.handle);
+  const alongList = ({ transform }) => ({
+    ...transform,
+    x: 0
+  });
+  const innermost = (args) => {
+    const area2 = (id2) => {
+      const r2 = args.droppableRects.get(id2);
+      return r2 ? r2.width * r2.height : Number.POSITIVE_INFINITY;
     };
-    return jsxRuntimeExports.jsx("input", {
-      ...input2,
-      className: cx(minervaTheme.input, className2),
-      type: "text",
-      inputMode: "decimal",
-      value: draft ?? value,
-      onFocus: (e2) => {
-        start.current = e2.currentTarget.value;
-        setDraft(start.current);
-        e2.currentTarget.select();
+    return pointerWithin(args).sort((a2, b2) => area2(a2.id) - area2(b2.id));
+  };
+  const nameOf = (item2) => {
+    var _a2;
+    return String(((_a2 = item2 == null ? void 0 : item2.data.current) == null ? void 0 : _a2.name) ?? "item");
+  };
+  const onOther = (active2, over) => over && over.id !== active2.id ? over : null;
+  const accessibility = {
+    announcements: {
+      onDragStart: ({ active: active2 }) => `Picked up ${nameOf(active2)}.`,
+      onDragOver: ({ active: active2, over }) => {
+        const target = onOther(active2, over);
+        return target ? `Over ${nameOf(target)}.` : void 0;
       },
-      onChange: (e2) => setDraft(e2.target.value),
-      onBlur: (e2) => finish(e2.currentTarget.value),
-      onKeyDown: (e2) => {
-        if (e2.key !== "Enter" && e2.key !== "Escape") return;
-        e2.preventDefault();
-        cancel.current = e2.key === "Escape";
-        e2.currentTarget.blur();
+      onDragEnd: ({ active: active2, over }) => {
+        const target = onOther(active2, over);
+        return target ? `Dropped ${nameOf(active2)} on ${nameOf(target)}.` : `Dropped ${nameOf(active2)}.`;
+      },
+      onDragCancel: ({ active: active2 }) => `Put back ${nameOf(active2)}.`
+    }
+  };
+  function DragDrop(props) {
+    const pointer = useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 4
       }
+    });
+    const keyboard = useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates
+    });
+    const sensors = useSensors(pointer, props.sortable ? keyboard : null);
+    const drop = ({ active: active2, over }) => {
+      if ((over == null ? void 0 : over.id) === active2.id) return;
+      props.onDrop(active2, over);
+    };
+    return jsxRuntimeExports.jsx(DndContext, {
+      accessibility,
+      sensors,
+      collisionDetection: props.sortable ? closestCenter : innermost,
+      modifiers: props.sortable ? [
+        alongList
+      ] : void 0,
+      onDragEnd: drop,
+      children: props.sortable ? jsxRuntimeExports.jsx(SortableContext, {
+        items: props.sortable,
+        strategy: verticalListSortingStrategy,
+        children: props.children
+      }) : props.children
+    });
+  }
+  const SvgPlus = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
+  }));
+  const SvgTrash = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+  }));
+  function PanelButton({ active: active2, className: className2, type = "button", ...rest2 }) {
+    return jsxRuntimeExports.jsx("button", {
+      type,
+      className: cx(className2, active2 && minervaTheme.controlActive),
+      ...rest2
+    });
+  }
+  function PanelIconButton({ variant = "header", className: className2, ...rest2 }) {
+    return jsxRuntimeExports.jsx(PanelButton, {
+      className: cx(variant === "row" ? minervaTheme.controlRow : minervaTheme.control, className2),
+      ...rest2
+    });
+  }
+  function PanelActionButton({ className: className2, ...rest2 }) {
+    return jsxRuntimeExports.jsx(PanelButton, {
+      className: cx(minervaTheme.control, minervaTheme.controlText, className2),
+      ...rest2
     });
   }
   var util;
@@ -22209,71 +21897,6 @@ let __tla = (async () => {
     if (sawMask) return "segmentation";
     return "intensity";
   }
-  const scriptRel = "modulepreload";
-  const assetsURL = function(dep, importerUrl) {
-    return new URL(dep, importerUrl).href;
-  };
-  const seen = {};
-  const __vitePreload = function preload(baseModule, deps, importerUrl) {
-    let promise = Promise.resolve();
-    if (deps && deps.length > 0) {
-      const links = document.getElementsByTagName("link");
-      const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-      const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
-      promise = Promise.allSettled(deps.map((dep) => {
-        dep = assetsURL(dep, importerUrl);
-        if (dep in seen) return;
-        seen[dep] = true;
-        const isCss = dep.endsWith(".css");
-        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
-        const isBaseRelative = !!importerUrl;
-        if (isBaseRelative) {
-          for (let i2 = links.length - 1; i2 >= 0; i2--) {
-            const link22 = links[i2];
-            if (link22.href === dep && (!isCss || link22.rel === "stylesheet")) {
-              return;
-            }
-          }
-        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
-          return;
-        }
-        const link2 = document.createElement("link");
-        link2.rel = isCss ? "stylesheet" : scriptRel;
-        if (!isCss) {
-          link2.as = "script";
-        }
-        link2.crossOrigin = "";
-        link2.href = dep;
-        if (cspNonce) {
-          link2.setAttribute("nonce", cspNonce);
-        }
-        document.head.appendChild(link2);
-        if (isCss) {
-          return new Promise((res, rej) => {
-            link2.addEventListener("load", res);
-            link2.addEventListener("error", () => rej(new Error(`Unable to preload CSS for ${dep}`)));
-          });
-        }
-      }));
-    }
-    function handlePreloadError(err2) {
-      const e2 = new Event("vite:preloadError", {
-        cancelable: true
-      });
-      e2.payload = err2;
-      window.dispatchEvent(e2);
-      if (!e2.defaultPrevented) {
-        throw err2;
-      }
-    }
-    return promise.then((res) => {
-      for (const item2 of res || []) {
-        if (item2.status !== "rejected") continue;
-        handlePreloadError(item2.reason);
-      }
-      return baseModule().catch(handlePreloadError);
-    });
-  };
   function isStackVisible(stackVisibilities, sourceChannelId) {
     return stackVisibilities[sourceChannelId] !== false;
   }
@@ -22549,6 +22172,71 @@ let __tla = (async () => {
       channelGroupRowVisibilities: applyGroupRowVisibilities(channelGroups, groupRowVisibilities, transition, activeGroupId)
     };
   }
+  const scriptRel = "modulepreload";
+  const assetsURL = function(dep, importerUrl) {
+    return new URL(dep, importerUrl).href;
+  };
+  const seen = {};
+  const __vitePreload = function preload(baseModule, deps, importerUrl) {
+    let promise = Promise.resolve();
+    if (deps && deps.length > 0) {
+      const links = document.getElementsByTagName("link");
+      const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+      const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
+      promise = Promise.allSettled(deps.map((dep) => {
+        dep = assetsURL(dep, importerUrl);
+        if (dep in seen) return;
+        seen[dep] = true;
+        const isCss = dep.endsWith(".css");
+        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
+        const isBaseRelative = !!importerUrl;
+        if (isBaseRelative) {
+          for (let i2 = links.length - 1; i2 >= 0; i2--) {
+            const link22 = links[i2];
+            if (link22.href === dep && (!isCss || link22.rel === "stylesheet")) {
+              return;
+            }
+          }
+        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
+          return;
+        }
+        const link2 = document.createElement("link");
+        link2.rel = isCss ? "stylesheet" : scriptRel;
+        if (!isCss) {
+          link2.as = "script";
+        }
+        link2.crossOrigin = "";
+        link2.href = dep;
+        if (cspNonce) {
+          link2.setAttribute("nonce", cspNonce);
+        }
+        document.head.appendChild(link2);
+        if (isCss) {
+          return new Promise((res, rej) => {
+            link2.addEventListener("load", res);
+            link2.addEventListener("error", () => rej(new Error(`Unable to preload CSS for ${dep}`)));
+          });
+        }
+      }));
+    }
+    function handlePreloadError(err2) {
+      const e2 = new Event("vite:preloadError", {
+        cancelable: true
+      });
+      e2.payload = err2;
+      window.dispatchEvent(e2);
+      if (!e2.defaultPrevented) {
+        throw err2;
+      }
+    }
+    return promise.then((res) => {
+      for (const item2 of res || []) {
+        if (item2.status !== "rejected") continue;
+        handlePreloadError(item2.reason);
+      }
+      return baseModule().catch(handlePreloadError);
+    });
+  };
   const IMPORT_DEFAULT_SEED_HEX = [
     "0dabff",
     "c3ff00",
@@ -22584,7 +22272,7 @@ let __tla = (async () => {
       b: n2 & 255
     };
   }
-  function rgbToHex(color2) {
+  function rgbToHex$1(color2) {
     return [
       color2.r ?? 0,
       color2.g ?? 0,
@@ -22592,7 +22280,7 @@ let __tla = (async () => {
     ].map((value) => value.toString(16).padStart(2, "0")).join("");
   }
   function looksLikeImportDefaultSeedColor(color2) {
-    return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex(color2));
+    return IMPORT_DEFAULT_SEED_HEX.includes(rgbToHex$1(color2));
   }
   const UNASSIGNED_STACK_COLOR = {
     r: 160,
@@ -22619,12 +22307,12 @@ let __tla = (async () => {
   }
   function assignedDisplayHex(channel, allChannels, groupRow, rendering) {
     if ((rendering == null ? void 0 : rendering.kind) === "color" && rendering.sourceChannelId === channel.id) {
-      return rgbToHex(rendering);
+      return rgbToHex$1(rendering);
     }
     if (!channel.color && !(groupRow == null ? void 0 : groupRow.color) && !planarRgbDisplayColor(channel, allChannels)) {
       return void 0;
     }
-    return rgbToHex(effectiveDisplayColor(channel, allChannels, groupRow));
+    return rgbToHex$1(effectiveDisplayColor(channel, allChannels, groupRow));
   }
   function hasOwnLimits(channel) {
     const { lowerLimit: lo, upperLimit: hi2 } = channel;
@@ -22781,7 +22469,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "5deca8fb0aff5de148af37ffe775fe1e0ea8d04f"
+    "VITE_APP_GIT_SHA": "a326e9ad344572dad0ccf13ec02f90c3b2b50861"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -23025,7 +22713,7 @@ let __tla = (async () => {
   function isArray$4(value) {
     return Array.isArray(value) || ArrayBuffer.isView(value) && !(value instanceof DataView);
   }
-  function clamp$2(value, min2, max2) {
+  function clamp$3(value, min2, max2) {
     return map$3(value, (value2) => Math.max(min2, Math.min(max2, value2)));
   }
   function lerp$6(a2, b2, t2) {
@@ -37186,7 +36874,7 @@ fn deckgl_premultiplied_alpha(fragColor: vec4<f32>) -> vec4<f32> {
     return vec4(fragColor.rgb * fragColor.a, fragColor.a); 
 };
 `;
-  const color$1 = {
+  const color$2 = {
     name: "color",
     dependencies: [],
     source: colorWGSL,
@@ -39805,7 +39493,7 @@ vec4 project_position_to_clipspace(
     scale$2(result, result, 1 / result[3]);
     return result;
   }
-  function clamp$1(x2, min2, max2) {
+  function clamp$2(x2, min2, max2) {
     return x2 < min2 ? min2 : x2 > max2 ? max2 : x2;
   }
   function ieLog2(x2) {
@@ -39962,7 +39650,7 @@ vec4 project_position_to_clipspace(
       cameraToSeaLevelDistance += center[2] * scale2 / Math.cos(pitchRadians) / height;
     }
     const fovAboveCenter = fovRadians * (0.5 + (offset ? offset[1] : 0) / height);
-    const topHalfSurfaceDistance = Math.sin(fovAboveCenter) * cameraToSeaLevelDistance / Math.sin(clamp$1(Math.PI / 2 - pitchRadians - fovAboveCenter, 0.01, Math.PI - 0.01));
+    const topHalfSurfaceDistance = Math.sin(fovAboveCenter) * cameraToSeaLevelDistance / Math.sin(clamp$2(Math.PI / 2 - pitchRadians - fovAboveCenter, 0.01, Math.PI - 0.01));
     const furthestDistance = Math.sin(pitchRadians) * topHalfSurfaceDistance + cameraToSeaLevelDistance;
     const horizonDistance = cameraToSeaLevelDistance * 10;
     const farZ = Math.min(furthestDistance * farZMultiplier, horizonDistance);
@@ -40028,11 +39716,11 @@ vec4 project_position_to_clipspace(
     const padding = getPaddingObject(options.padding);
     const nw = lngLatToWorld$1([
       west,
-      clamp$1(north, -85.051129, MAX_LATITUDE)
+      clamp$2(north, -85.051129, MAX_LATITUDE)
     ]);
     const se2 = lngLatToWorld$1([
       east,
-      clamp$1(south, -85.051129, MAX_LATITUDE)
+      clamp$2(south, -85.051129, MAX_LATITUDE)
     ]);
     const size = [
       Math.max(Math.abs(se2[0] - nw[0]), minExtent),
@@ -41354,8 +41042,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     });
     if (padding) {
       const { left = 0, right = 0, top: top2 = 0, bottom = 0 } = padding;
-      const offsetX = clamp$2((left + width - right) / 2, 0, width) - width / 2;
-      const offsetY = clamp$2((top2 + height - bottom) / 2, 0, height) - height / 2;
+      const offsetX = clamp$3((left + width - right) / 2, 0, width) - width / 2;
+      const offsetY = clamp$3((top2 + height - bottom) / 2, 0, height) - height / 2;
       matrix[8] -= offsetX * 2 / width;
       matrix[9] += offsetY * 2 / height;
     }
@@ -41469,7 +41157,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     projectFlat(xyz) {
       if (this.isGeospatial) {
         const result = lngLatToWorld$1(xyz);
-        result[1] = clamp$2(result[1], -318, 830);
+        result[1] = clamp$3(result[1], -318, 830);
         return result;
       }
       return xyz;
@@ -41627,7 +41315,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           const { top: top2 = 0, bottom = 0 } = padding;
           offset = [
             0,
-            clamp$2((top2 + height - bottom) / 2, 0, height) - height / 2
+            clamp$3((top2 + height - bottom) / 2, 0, height) - height / 2
           ];
         }
         projectionParameters = getProjectionParameters({
@@ -46798,7 +46486,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
       ]);
       return [
         x2,
-        clamp$2(y3, 0, WEB_MERCATOR_TILE_SIZE)
+        clamp$3(y3, 0, WEB_MERCATOR_TILE_SIZE)
       ];
     }
     const [, y2] = lngLatToWorld$1([
@@ -46807,7 +46495,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
     ]);
     return [
       lng,
-      clamp$2(y2, 0, WEB_MERCATOR_TILE_SIZE)
+      clamp$3(y2, 0, WEB_MERCATOR_TILE_SIZE)
     ];
   }
   class MapState extends ViewState {
@@ -47017,7 +46705,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           props.bearing = mod(bearing + 180, 360) - 180;
         }
       }
-      props.pitch = clamp$2(pitch, minPitch, maxPitch);
+      props.pitch = clamp$3(pitch, minPitch, maxPitch);
       props.zoom = this._constrainZoom(props.zoom, props);
       if (maxBounds) {
         const bl2 = lngLatToWorld(maxBounds[0]);
@@ -47033,8 +46721,8 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           tr2[0] - halfWidth,
           tr2[1] - halfHeight
         ]);
-        props.longitude = clamp$2(props.longitude, minLng, maxLng);
-        props.latitude = clamp$2(props.latitude, minLat, maxLat);
+        props.longitude = clamp$3(props.longitude, minLng, maxLng);
+        props.latitude = clamp$3(props.latitude, minLat, maxLat);
       }
       return props;
     }
@@ -47056,7 +46744,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
         }
         if (minZoom > maxZoom) minZoom = maxZoom;
       }
-      return clamp$2(zoom, minZoom, maxZoom);
+      return clamp$3(zoom, minZoom, maxZoom);
     }
     _zoomFromCenter(scale2) {
       const { width, height } = this.getViewportProps();
@@ -47116,7 +46804,7 @@ fn picking_isColorValid(color: vec3<f32>) -> bool {
           deltaScaleY = 1 - centerY / startY;
         }
       }
-      deltaScaleY = clamp$2(deltaScaleY, -1, 1);
+      deltaScaleY = clamp$3(deltaScaleY, -1, 1);
       const { minPitch, maxPitch } = this.getViewportProps();
       const bearing = startBearing + 180 * deltaScaleX;
       let pitch = startPitch;
@@ -60025,8 +59713,8 @@ void main(void) {
     let top2 = height / 2;
     if (padding) {
       const { left: l2 = 0, right: r2 = 0, top: t2 = 0, bottom: b2 = 0 } = padding;
-      const offsetX = clamp$2((l2 + width - r2) / 2, 0, width) - width / 2;
-      const offsetY = clamp$2((t2 + height - b2) / 2, 0, height) - height / 2;
+      const offsetX = clamp$3((l2 + width - r2) / 2, 0, width) - width / 2;
+      const offsetY = clamp$3((t2 + height - b2) / 2, 0, height) - height / 2;
       left -= offsetX;
       right -= offsetX;
       bottom += offsetY;
@@ -60345,8 +60033,8 @@ void main(void) {
         const maxX = maxBounds[1][0] - halfWidth;
         const minY = maxBounds[0][1] + halfHeight;
         const maxY = maxBounds[1][1] - halfHeight;
-        const x2 = clamp$2(target[0], minX, maxX);
-        const y2 = clamp$2(target[1], minY, maxY);
+        const x2 = clamp$3(target[0], minX, maxX);
+        const y2 = clamp$3(target[1], minY, maxY);
         if (x2 !== target[0] || y2 !== target[1]) {
           props.target = target.slice();
           props.target[0] = x2;
@@ -60376,10 +60064,10 @@ void main(void) {
       }
       switch (zoomAxis) {
         case "X":
-          zoomX = clamp$2(zoomX, minZoomX, maxZoomX);
+          zoomX = clamp$3(zoomX, minZoomX, maxZoomX);
           break;
         case "Y":
-          zoomY = clamp$2(zoomY, minZoomY, maxZoomY);
+          zoomY = clamp$3(zoomY, minZoomY, maxZoomY);
           break;
         default:
           let delta = Math.min(maxZoomX - zoomX, maxZoomY - zoomY, 0);
@@ -61752,7 +61440,7 @@ fn fragmentMain(inp: Varyings) -> @location(0) vec4<f32> {
         source: shaderWGSL$1,
         modules: [
           project32,
-          color$1,
+          color$2,
           picking,
           iconUniforms
         ]
@@ -62287,7 +61975,7 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
         source: shaderWGSL,
         modules: [
           project32,
-          color$1,
+          color$2,
           picking,
           lineUniforms
         ]
@@ -62841,7 +62529,7 @@ fn fragmentMain(varyings: Varyings) -> @location(0) vec4<f32> {
         source,
         modules: [
           project32,
-          color$1,
+          color$2,
           picking,
           scatterplotUniforms
         ]
@@ -82854,26 +82542,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-DWX_MZr8.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DZKz1Jyy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-BR_6XFHX.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-OBYs07RK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-vuDFQBTv.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-CzlQcvsG.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-iB-bP4UC.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BgBs1yOy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CmNHBx6z.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-C_vTyAky.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DW0koote.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-CPPAdfcE.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Crv9rVby.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-C0rLRLRu.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DvAgchVo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-Csj3x_MC.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -90301,7 +89989,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
     "polygon-clipping": "^0.15.7",
-    psudo: "0.18.1",
+    psudo: "0.19.1",
     react: "^18.3.1",
     "react-dom": "^18.3.1",
     "react-is": "^18.3.1",
@@ -91180,7 +90868,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-e--_1stT.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-BOIbfVDL.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -93436,37 +93124,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function buildIdReplacementMap(data2) {
     var _a2;
     const map2 = /* @__PURE__ */ new Map();
-    const note2 = (id2) => {
+    const note = (id2) => {
       if (typeof id2 !== "string" || id2.length === 0) return;
       if (!map2.has(id2)) map2.set(id2, isUuid(id2) ? id2 : crypto.randomUUID());
     };
     for (const im of data2.images) {
-      note2(im == null ? void 0 : im.id);
+      note(im == null ? void 0 : im.id);
       for (const ch2 of im.channels ?? []) {
         const row2 = ch2;
-        if ((row2 == null ? void 0 : row2.id) != null) note2(row2.id);
-        if (((_a2 = row2 == null ? void 0 : row2.sourceDistribution) == null ? void 0 : _a2.id) != null) note2(row2.sourceDistribution.id);
+        if ((row2 == null ? void 0 : row2.id) != null) note(row2.id);
+        if (((_a2 = row2 == null ? void 0 : row2.sourceDistribution) == null ? void 0 : _a2.id) != null) note(row2.sourceDistribution.id);
       }
     }
     for (const g2 of data2.channelGroups) {
-      note2(g2 == null ? void 0 : g2.id);
+      note(g2 == null ? void 0 : g2.id);
       for (const rawGc of g2.channels ?? []) {
         const gc2 = rawGc;
-        note2(gc2 == null ? void 0 : gc2.id);
-        if ((gc2 == null ? void 0 : gc2.channelId) != null) note2(gc2.channelId);
+        note(gc2 == null ? void 0 : gc2.id);
+        if ((gc2 == null ? void 0 : gc2.channelId) != null) note(gc2.channelId);
       }
     }
     for (const w2 of data2.waypoints) {
-      note2(w2 == null ? void 0 : w2.id);
-      if (w2.groupId != null) note2(w2.groupId);
+      note(w2 == null ? void 0 : w2.id);
+      if (w2.groupId != null) note(w2.groupId);
       const sids = w2.shapeIds;
-      if (Array.isArray(sids)) for (const sid of sids) note2(sid);
+      if (Array.isArray(sids)) for (const sid of sids) note(sid);
     }
-    for (const s2 of data2.shapes) note2(s2 == null ? void 0 : s2.id);
+    for (const s2 of data2.shapes) note(s2 == null ? void 0 : s2.id);
     for (const raw2 of data2.featureTables ?? []) {
       const row2 = raw2;
-      note2(row2 == null ? void 0 : row2.id);
-      if ((row2 == null ? void 0 : row2.sourceChannelId) != null) note2(row2.sourceChannelId);
+      note(row2 == null ? void 0 : row2.id);
+      if ((row2 == null ? void 0 : row2.sourceChannelId) != null) note(row2.sourceChannelId);
     }
     return map2;
   }
@@ -96052,9 +95740,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       b: 0
     }
   ];
-  const STACK_SEED_HEX = new Set(STACK_SEED_COLORS.map((c2) => rgbToHex(c2)));
+  const STACK_SEED_HEX = new Set(STACK_SEED_COLORS.map((c2) => rgbToHex$1(c2)));
   function isStackSeedColor(color2) {
-    return STACK_SEED_HEX.has(rgbToHex(color2));
+    return STACK_SEED_HEX.has(rgbToHex$1(color2));
   }
   function defaultContrastLimits(nChannels) {
     const out = new Uint16Array(nChannels * 2);
@@ -96083,9 +95771,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       contrastLimits: defaultContrastLimits(n2),
       luminance: DEFAULT_LUMINANCE,
       excluded: [],
-      colorNames: Array.from({
-        length: n2
-      }, () => ""),
+      colorNames: slots.map((slot) => slot.name ?? ""),
       maxIters: PSUDO_MAX_ITERS,
       confusionSamples: PSUDO_CONFUSION_BASELINE_SAMPLES,
       spatial: PSUDO_INCLUDE_SPATIAL_CHANNEL_OVERLAP,
@@ -96103,47 +95789,38 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   let psudoWarmupPromise = null;
   function warmupPsudoPalette() {
     if (!psudoWarmupPromise) {
-      psudoWarmupPromise = __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
+      psudoWarmupPromise = __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
     }
     return psudoWarmupPromise;
   }
   async function invokePsudoOptimize(inputs) {
-    const psudo = await __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url);
+    const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
     await warmupPsudoPalette();
-    const optimized = await psudo.optimize(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
-    return optimized instanceof Float32Array ? optimized : new Float32Array(optimized);
+    return psudo.optimize_with_status(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
   }
   async function optimizePaletteSlots(slots, lockedIds = /* @__PURE__ */ new Set(), budget) {
     if (slots.length < 2) {
       throw new Error("At least two channels are required to optimize a palette.");
     }
     if (slots.every((slot) => lockedIds.has(slot.id))) {
-      return slots.map((slot) => ({
+      return {
+        colors: slots.map((slot) => ({
+          ...slot.color
+        })),
+        missed: /* @__PURE__ */ new Set()
+      };
+    }
+    const inputs = {
+      ...buildOptimizeInputsFromSlots(slots, lockedIds),
+      ...budget
+    };
+    const run = await invokePsudoOptimize(inputs);
+    return {
+      colors: slots.map((slot, ch2) => inputs.locked[ch2] ? {
         ...slot.color
-      }));
-    }
-    const inputs = buildOptimizeInputsFromSlots(slots, lockedIds);
-    if (budget) {
-      inputs.maxIters = budget.maxIters;
-      inputs.confusionSamples = budget.confusionSamples;
-      inputs.numRestarts = budget.numRestarts;
-    }
-    const nChannels = inputs.colorNames.length;
-    const linear = await invokePsudoOptimize(inputs);
-    const out = [];
-    for (let ch2 = 0; ch2 < nChannels; ch2++) {
-      if (inputs.locked[ch2] === 1) {
-        const i2 = ch2 * 3;
-        out.push({
-          r: inputs.colors[i2],
-          g: inputs.colors[i2 + 1],
-          b: inputs.colors[i2 + 2]
-        });
-      } else {
-        out.push(linearToDisplayRgb(linear, ch2));
-      }
-    }
-    return out;
+      } : linearToDisplayRgb(run.srgb_linear, ch2)),
+      missed: new Set(slots.filter((_2, ch2) => run.name_status[ch2].startsWith("unmet")).map((slot) => slot.id))
+    };
   }
   async function optimizeDistinctPalette(count2) {
     if (count2 <= 0) return [];
@@ -96156,30 +95833,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       id: String(i2),
       color: seedRgbForGroupChannelIndex(i2)
     }));
-    return optimizePaletteSlots(slots, /* @__PURE__ */ new Set(), {
+    const { colors } = await optimizePaletteSlots(slots, /* @__PURE__ */ new Set(), {
       maxIters: CLASS_PALETTE_MAX_ITERS,
       confusionSamples: CLASS_PALETTE_CONFUSION_SAMPLES,
       numRestarts: CLASS_PALETTE_RESTARTS
     });
+    return colors;
   }
   function seedRgbForGroupChannelIndex(index2) {
     return hexToRgb(IMPORT_DEFAULT_SEED_HEX[index2 % IMPORT_DEFAULT_SEED_HEX.length]);
   }
-  function currentGroupColors(group2) {
-    return (group2.channels ?? []).map((gc2) => ({
-      r: gc2.color.r,
-      g: gc2.color.g,
-      b: gc2.color.b
-    }));
-  }
-  async function optimizeChannelGroupWithLocks(group2, lockedChannelRowIds = /* @__PURE__ */ new Set()) {
+  async function optimizeChannelGroupWithLocks(group2, lockedChannelRowIds = /* @__PURE__ */ new Set(), names) {
     const slots = (group2.channels ?? []).map((gc2) => ({
       id: gc2.id,
-      color: asRgbColor(gc2.color)
+      color: asRgbColor(gc2.color),
+      name: names == null ? void 0 : names.get(gc2.id)
     }));
-    if (!slots.some((slot) => !lockedChannelRowIds.has(slot.id))) {
-      return currentGroupColors(group2);
-    }
     return optimizePaletteSlots(slots, lockedChannelRowIds);
   }
   function usesDefaultImportGrouping(channelGroups) {
@@ -96216,7 +95885,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       id: sc2.id,
       color: seeds[i2] ?? seeds[0]
     }));
-    const optimized = await optimizePaletteSlots(slots, /* @__PURE__ */ new Set());
+    const optimized = (await optimizePaletteSlots(slots)).colors;
     return seeds.map((fallback, i2) => optimized[i2] ?? fallback);
   }
   async function applySharedImportPaletteToChannelGroups(channelGroups, sourceChannels2) {
@@ -96494,7 +96163,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     let colors;
     try {
-      colors = await optimizePaletteSlots(slots, lockedIds);
+      colors = (await optimizePaletteSlots(slots, lockedIds)).colors;
     } catch (e2) {
       return;
     }
@@ -96586,7 +96255,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ], true);
     const run = stackPaletteChain.then(async () => {
       try {
-        const colors = await optimizePaletteSlots([
+        const { colors } = await optimizePaletteSlots([
           ...locked,
           {
             id: shown.id,
@@ -96646,7 +96315,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   async function fitChannelGmmContrastFromUint16(u16) {
     if (u16.length === 0) return null;
     try {
-      const psudo = await __vitePreload(() => import("./index-B19y9REJ.js"), true ? [] : void 0, import.meta.url);
+      const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
       await warmupPsudoPalette();
       const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
       if (result && result.length >= 2) {
@@ -97159,9 +96828,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     snapshot = emptySnapshot;
     for (const listener of listeners$1) listener();
   }
+  function makeGroupChannelRow(sc2, slotIndex, sourceChannels2) {
+    const [srcLo, srcHi] = effectiveSourceLimits(sc2);
+    const seed = planarRgbDisplayColor(sc2, sourceChannels2) ?? seedRgbForGroupChannelIndex(slotIndex);
+    return {
+      id: crypto.randomUUID(),
+      lowerLimit: srcLo,
+      upperLimit: srcHi,
+      color: sc2.color ?? seed,
+      channelId: sc2.id,
+      ...isMaskChannel(sc2) ? {
+        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
+      } : {}
+    };
+  }
   const rerun = /* @__PURE__ */ new Set();
   let tools = {
     locks: /* @__PURE__ */ new Map(),
+    hints: /* @__PURE__ */ new Map(),
     optimizing: /* @__PURE__ */ new Set()
   };
   const listeners = /* @__PURE__ */ new Set();
@@ -97192,22 +96876,29 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!set2) return NO_LOCKS;
     return new Set(group2.channels.map((gc2) => gc2.id).filter((id2) => set2.has(id2)));
   }
-  function toggleLock(groupId, rowId) {
-    var _a2;
-    setLock(groupId, rowId, !((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId)));
+  function lockRow(groupId, rowId, on2 = true) {
+    setRow(groupId, rowId, on2);
   }
-  function lockRow(groupId, rowId) {
-    setLock(groupId, rowId, true);
+  function setHint(groupId, rowId, name2) {
+    useAppStore.getState().clearChannelRendering();
+    setRow(groupId, rowId, false, name2);
   }
-  function setLock(groupId, rowId, on2) {
-    var _a2;
-    if (Boolean((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId)) === on2) return;
+  function setRow(groupId, rowId, lock, name2) {
+    var _a2, _b2, _c2;
+    const locked = Boolean((_a2 = tools.locks.get(groupId)) == null ? void 0 : _a2.has(rowId));
+    if (locked === lock && ((_c2 = (_b2 = tools.hints.get(groupId)) == null ? void 0 : _b2.get(rowId)) == null ? void 0 : _c2.name) === name2) return;
     const locks = new Map(tools.locks);
-    const set2 = withId(locks.get(groupId) ?? NO_LOCKS, rowId, on2);
+    const set2 = withId(locks.get(groupId) ?? NO_LOCKS, rowId, lock);
     if (set2.size) locks.set(groupId, set2);
     else locks.delete(groupId);
+    const hints = new Map(tools.hints.get(groupId));
+    if (name2) hints.set(rowId, {
+      name: name2
+    });
+    else hints.delete(rowId);
     update({
-      locks
+      locks,
+      hints: new Map(tools.hints).set(groupId, hints)
     });
   }
   function sourceChannels() {
@@ -97258,6 +96949,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }));
   }
   async function optimizeGroupColors(groupId, locked) {
+    var _a2;
     if (tools.optimizing.has(groupId)) {
       rerun.add(groupId);
       return;
@@ -97268,13 +96960,32 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!canOptimize(group2, channels2)) return seedAwaitingRows(groupId);
     const keep = locked ?? lockedRows(group2);
     const pending2 = pendingIds(group2, channels2, keep);
+    const names = new Map([
+      ...tools.hints.get(groupId) ?? []
+    ].filter(([id2]) => !keep.has(id2)).map(([id2, h2]) => [
+      id2,
+      h2.name
+    ]));
     update({
       optimizing: withId(tools.optimizing, groupId, true)
     });
     setStackPalettePendingMany(pending2, true);
     useAppStore.getState().clearChannelRendering();
     try {
-      const colors = await optimizeChannelGroupWithLocks(group2, keep);
+      const { colors, missed } = await optimizeChannelGroupWithLocks(group2, keep, names);
+      if (names.size) {
+        const marked2 = new Map(tools.hints.get(groupId));
+        for (const [id2, name2] of names) {
+          if (((_a2 = marked2.get(id2)) == null ? void 0 : _a2.name) !== name2) continue;
+          marked2.set(id2, {
+            name: name2,
+            missed: missed.has(id2)
+          });
+        }
+        update({
+          hints: new Map(tools.hints).set(groupId, marked2)
+        });
+      }
       const byRow = new Map(group2.channels.map((gc2, i2) => [
         gc2.id,
         colors[i2]
@@ -97345,6 +97056,2355 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     useAppStore.getState().clearChannelRendering();
   }
+  const RGB_UNIT_CHIP_HEX = "cc00ff";
+  function buildState(args) {
+    const sourceChannels2 = flattenImageChannelsInDocumentOrder(args.images);
+    const filled = applyVisibilityTransition(sourceChannels2, args.groups, args.stack, args.rows, {
+      kind: "sync"
+    });
+    const activeGroup = args.activeGroupId ? args.groups.find((g2) => g2.id === args.activeGroupId) : void 0;
+    const capVis = {
+      channels: sourceChannels2,
+      activeGroup,
+      channelGroups: args.groups,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities
+    };
+    const painted = /* @__PURE__ */ new Set();
+    for (const im of args.images) {
+      for (const layer2 of paintedIntensityLayers(im.id, capVis)) {
+        painted.add(layer2.sc.id);
+      }
+    }
+    for (const sc2 of sourceChannels2) {
+      if (isMaskChannel(sc2) && isMaskSourceRendered({
+        sc: sc2,
+        channelGroups: args.groups,
+        stackVisibilities: filled.channelVisibilities,
+        groupRowVisibilities: filled.channelGroupRowVisibilities
+      })) {
+        painted.add(sc2.id);
+      }
+    }
+    return {
+      images: args.images,
+      groups: args.groups,
+      sourceChannels: sourceChannels2,
+      activeGroupId: args.activeGroupId,
+      activeGroup,
+      stackVisibilities: filled.channelVisibilities,
+      groupRowVisibilities: filled.channelGroupRowVisibilities,
+      paintedIds: painted,
+      imageLabels: uniqueImageDisplayLabels(args.images),
+      channelRendering: args.channelRendering
+    };
+  }
+  function useChannelState() {
+    const images = useDocumentStore((s2) => s2.images);
+    const groups2 = useDocumentStore((s2) => s2.channelGroups);
+    const activeGroupId = useAppStore((s2) => s2.activeChannelGroupId);
+    const stack2 = useAppStore((s2) => s2.channelVisibilities);
+    const rows2 = useAppStore((s2) => s2.channelGroupRowVisibilities);
+    const channelRendering = useAppStore((s2) => {
+      var _a2;
+      return ((_a2 = s2.channelRendering) == null ? void 0 : _a2.kind) === "color" ? s2.channelRendering : null;
+    });
+    return reactExports.useMemo(() => buildState({
+      images,
+      groups: groups2,
+      activeGroupId,
+      stack: stack2,
+      rows: rows2,
+      channelRendering
+    }), [
+      images,
+      groups2,
+      activeGroupId,
+      stack2,
+      rows2,
+      channelRendering
+    ]);
+  }
+  function getChannelState() {
+    var _a2;
+    const doc = useDocumentStore.getState();
+    const app = useAppStore.getState();
+    return buildState({
+      images: doc.images,
+      groups: doc.channelGroups,
+      activeGroupId: app.activeChannelGroupId,
+      stack: app.channelVisibilities,
+      rows: app.channelGroupRowVisibilities,
+      channelRendering: ((_a2 = app.channelRendering) == null ? void 0 : _a2.kind) === "color" ? app.channelRendering : null
+    });
+  }
+  function findChannel(state, sourceId) {
+    return findSourceChannel(state.sourceChannels, sourceId);
+  }
+  function channelsOfImage(state, imageId) {
+    return state.sourceChannels.filter((sc2) => sc2.imageId === imageId);
+  }
+  function isRgbImage(state, imageId) {
+    return isRgbDisplaySource(channelsOfImage(state, imageId).filter(isImageChannel));
+  }
+  function membershipsOf(state, sourceId) {
+    const out = [];
+    for (const group2 of state.groups) {
+      const row2 = group2.channels.find((gc2) => gc2.channelId === sourceId);
+      if (row2) out.push({
+        group: group2,
+        row: row2
+      });
+    }
+    return out;
+  }
+  function rowInGroup(group2, sourceId) {
+    return group2 == null ? void 0 : group2.channels.find((gc2) => gc2.channelId === sourceId);
+  }
+  function isRowVisible(state, rowId) {
+    return isGroupRowVisible(state.groupRowVisibilities, rowId);
+  }
+  function homeMembership(state, sourceId) {
+    const all2 = membershipsOf(state, sourceId);
+    return all2.find((m2) => isRowVisible(state, m2.row.id)) ?? all2.find((m2) => m2.group.id === state.activeGroupId) ?? all2[0] ?? null;
+  }
+  function isChannelShown(state, sourceId) {
+    return isShownViaRow(state, sourceId) || isShownOwnStyle(state, sourceId);
+  }
+  function isShownViaRow(state, sourceId) {
+    return membershipsOf(state, sourceId).some((m2) => isRowVisible(state, m2.row.id));
+  }
+  function isShownOwnStyle(state, sourceId) {
+    return membershipsOf(state, sourceId).length > 0 ? isOwnStyleShown(state.stackVisibilities, sourceId) : isStackVisible(state.stackVisibilities, sourceId);
+  }
+  function isDrawnOwnStyle(state, sourceId) {
+    return !isShownViaRow(state, sourceId) && isShownOwnStyle(state, sourceId);
+  }
+  function withoutOwnStyle(stack2, ids2) {
+    const out = {
+      ...stack2
+    };
+    for (const id2 of ids2) delete out[ownStyleKey(id2)];
+    return out;
+  }
+  function isChannelPainted(state, sourceId) {
+    return state.paintedIds.has(sourceId);
+  }
+  function displayHex(state, sourceId, row2) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2 || row2 && isAwaitingColor(row2)) return "";
+    return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
+  }
+  function shownHex(state, sourceId) {
+    var _a2;
+    return displayHex(state, sourceId, (_a2 = homeMembership(state, sourceId)) == null ? void 0 : _a2.row);
+  }
+  function editorChip(state, sourceId, groupId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return null;
+    const pick = groupId ? membershipsOf(state, sourceId).find((m2) => m2.group.id === groupId) : isShownViaRow(state, sourceId) ? homeMembership(state, sourceId) : null;
+    const visible = pick ? isRowVisible(state, pick.row.id) : isShownOwnStyle(state, sourceId);
+    return {
+      key: `editor:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
+      sourceId,
+      visible,
+      groupId: (pick == null ? void 0 : pick.group.id) ?? null,
+      groupRowId: pick == null ? void 0 : pick.row.id
+    };
+  }
+  function exceedsCap(state, imageId, next2) {
+    return vivIntensityCapExceeded(imageId, {
+      channels: state.sourceChannels,
+      activeGroup: state.activeGroup,
+      channelGroups: state.groups,
+      stackVisibilities: next2.stack,
+      groupRowVisibilities: next2.rows
+    });
+  }
+  function fitsCap(state, sourceIds, next2) {
+    const images = /* @__PURE__ */ new Set();
+    for (const id2 of sourceIds) {
+      const sc2 = findChannel(state, id2);
+      if (sc2 && isImageChannel(sc2)) images.add(sc2.imageId);
+    }
+    for (const imageId of images) {
+      if (exceedsCap(state, imageId, next2)) return false;
+    }
+    return true;
+  }
+  function commitVis(next2) {
+    const app = useAppStore.getState();
+    app.setChannelGroupRowVisibilities(next2.rows);
+    app.setChannelVisibilities(next2.stack);
+  }
+  function commitGroups(nextGroups) {
+    useDocumentStore.getState().setChannelGroups(nextGroups);
+    syncRowVisibilities(nextGroups);
+  }
+  function syncRowVisibilities(nextGroups) {
+    const app = useAppStore.getState();
+    app.setChannelGroupRowVisibilities(applyGroupRowVisibilities(nextGroups, app.channelGroupRowVisibilities, {
+      kind: "sync"
+    }, app.activeChannelGroupId));
+  }
+  function commitGroupsDroppingRows(before, nextGroups) {
+    const stillGrouped = new Set(nextGroups.flatMap((g2) => g2.channels.map((gc2) => gc2.channelId)));
+    const orphans = before.sourceChannels.filter((sc2) => !stillGrouped.has(sc2.id) && membershipsOf(before, sc2.id).length > 0);
+    const doc = useDocumentStore.getState();
+    let images = doc.images;
+    for (const sc2 of orphans) {
+      const home = homeMembership(before, sc2.id);
+      if (!sc2.color && home && isImageChannel(sc2)) {
+        images = patchSourceChannelOnImages(images, sc2.id, {
+          color: {
+            ...home.row.color
+          }
+        });
+      }
+    }
+    if (images !== doc.images) doc.setImagesAndChannelGroups(images, nextGroups);
+    else doc.setChannelGroups(nextGroups);
+    syncRowVisibilities(nextGroups);
+    if (orphans.length === 0) return;
+    const stack2 = {
+      ...useAppStore.getState().channelVisibilities
+    };
+    for (const sc2 of orphans) {
+      stack2[sc2.id] = isOwnStyleShown(before.stackVisibilities, sc2.id);
+      delete stack2[ownStyleKey(sc2.id)];
+    }
+    useAppStore.getState().setChannelVisibilities(stack2);
+  }
+  function adoptHomeStyle(state, rows2, recolor = /* @__PURE__ */ new Set()) {
+    for (const row2 of rows2) {
+      const home = homeMembership(state, row2.channelId);
+      if (!home || isDrawnOwnStyle(state, row2.channelId)) continue;
+      if (!recolor.has(row2.id)) row2.color = {
+        ...home.row.color
+      };
+      row2.lowerLimit = home.row.lowerLimit;
+      row2.upperLimit = home.row.upperLimit;
+      if (home.row.maskVisualization) {
+        row2.maskVisualization = home.row.maskVisualization;
+      }
+    }
+  }
+  function unitSourceIds(state, sourceId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return [];
+    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+      return channelsOfImage(state, sc2.imageId).filter(isImageChannel).map((c2) => c2.id);
+    }
+    return [
+      sc2.id
+    ];
+  }
+  function canShowChannel(state, sourceId) {
+    if (isChannelShown(state, sourceId)) return true;
+    const next2 = showChannelVis(state, sourceId);
+    return !next2 || fitsCap(state, unitSourceIds(state, sourceId), next2);
+  }
+  function showChannelVis(state, sourceId) {
+    const sc2 = findChannel(state, sourceId);
+    if (!sc2) return null;
+    const { stackVisibilities: stack2, groupRowVisibilities: rows2 } = state;
+    if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc2)) {
+      const next2 = {
+        ...stack2
+      };
+      for (const id2 of unitSourceIds(state, sourceId)) {
+        next2[ownStyleKey(id2)] = true;
+      }
+      return {
+        stack: next2,
+        rows: rows2
+      };
+    }
+    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+      const next2 = visibilitiesForRgbUnit({
+        rgbChannels: channelsOfImage(state, sc2.imageId),
+        channelGroups: state.groups,
+        groupRowVisibilities: rows2,
+        stackVisibilities: stack2,
+        visible: true
+      });
+      return {
+        stack: next2.channelVisibilities,
+        rows: next2.channelGroupRowVisibilities
+      };
+    }
+    const home = homeMembership(state, sourceId);
+    if (home) {
+      return {
+        stack: stack2,
+        rows: withGroupRowVisible(rows2, state.groups, home.row.id, true)
+      };
+    }
+    return {
+      stack: {
+        ...stack2,
+        [sourceId]: true
+      },
+      rows: rows2
+    };
+  }
+  function isGroupShown(state, group2) {
+    return group2.channels.some((gc2) => isRowVisible(state, gc2.id));
+  }
+  function groupShownVis(state, group2) {
+    const rows2 = {
+      ...state.groupRowVisibilities
+    };
+    for (const gc2 of group2.channels) rows2[gc2.id] = true;
+    return {
+      stack: withoutOwnStyle(state.stackVisibilities, group2.channels.map((gc2) => gc2.channelId)),
+      rows: rows2
+    };
+  }
+  function canShowGroup(state, group2) {
+    return isGroupShown(state, group2) || fitsCap(state, group2.channels.map((gc2) => gc2.channelId), groupShownVis(state, group2));
+  }
+  const channelActions = {
+    setChannelShown(sourceId, shown) {
+      const state = getChannelState();
+      const sc2 = findChannel(state, sourceId);
+      if (!sc2) return false;
+      if (shown) {
+        const next2 = showChannelVis(state, sourceId);
+        if (!next2 || !fitsCap(state, unitSourceIds(state, sourceId), next2)) {
+          return false;
+        }
+        commitVis(next2);
+        if (isImageChannel(sc2) && !isRgbImage(state, sc2.imageId)) {
+          void assignOwnStyleColor(sourceId);
+        }
+        return true;
+      }
+      const ids2 = unitSourceIds(state, sourceId);
+      if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
+        const next2 = visibilitiesForRgbUnit({
+          rgbChannels: channelsOfImage(state, sc2.imageId),
+          channelGroups: state.groups,
+          groupRowVisibilities: state.groupRowVisibilities,
+          stackVisibilities: state.stackVisibilities,
+          visible: false
+        });
+        commitVis({
+          stack: withoutOwnStyle(next2.channelVisibilities, ids2),
+          rows: next2.channelGroupRowVisibilities
+        });
+        return true;
+      }
+      const rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const m2 of membershipsOf(state, sourceId)) rows2[m2.row.id] = false;
+      commitVis({
+        stack: {
+          ...withoutOwnStyle(state.stackVisibilities, ids2),
+          [sourceId]: false
+        },
+        rows: rows2
+      });
+      return true;
+    },
+    setRowShown(groupId, sourceId, shown) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return false;
+      const ids2 = unitSourceIds(state, sourceId);
+      let rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const id2 of ids2) {
+        const row2 = rowInGroup(group2, id2);
+        if (!row2) continue;
+        rows2 = shown ? withGroupRowVisible(rows2, state.groups, row2.id, true) : {
+          ...rows2,
+          [row2.id]: false
+        };
+      }
+      const next2 = {
+        stack: shown ? withoutOwnStyle(state.stackVisibilities, ids2) : state.stackVisibilities,
+        rows: rows2
+      };
+      if (shown && !fitsCap(state, ids2, next2)) return false;
+      commitVis(next2);
+      return true;
+    },
+    setGroupShown(groupId, shown) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return false;
+      if (shown) {
+        const next2 = groupShownVis(state, group2);
+        const ids2 = group2.channels.map((gc2) => gc2.channelId);
+        if (!fitsCap(state, ids2, next2)) return false;
+        commitVis(next2);
+        return true;
+      }
+      const rows2 = {
+        ...state.groupRowVisibilities
+      };
+      for (const gc2 of group2.channels) rows2[gc2.id] = false;
+      commitVis({
+        stack: state.stackVisibilities,
+        rows: rows2
+      });
+      return true;
+    },
+    toggleRowShown(groupId, sourceId) {
+      const state = getChannelState();
+      const row2 = rowInGroup(state.groups.find((g2) => g2.id === groupId), sourceId);
+      if (!row2) return false;
+      const show = !isRowVisible(state, row2.id);
+      return channelActions.setRowShown(groupId, sourceId, show) && show;
+    },
+    toggleFromImage(sourceId) {
+      const state = getChannelState();
+      if (isChannelShown(state, sourceId)) {
+        channelActions.setChannelShown(sourceId, false);
+        return false;
+      }
+      const group2 = state.activeGroup;
+      return group2 && rowInGroup(group2, sourceId) ? channelActions.setRowShown(group2.id, sourceId, true) : channelActions.setChannelShown(sourceId, true);
+    },
+    renameChannel(sourceId, name2) {
+      const trimmed = name2.trim();
+      if (!trimmed) return;
+      const doc = useDocumentStore.getState();
+      doc.setImages(patchSourceChannelOnImages(doc.images, sourceId, {
+        name: trimmed
+      }));
+    },
+    showGroup(groupId) {
+      useAppStore.getState().showOnlyChannelGroup(groupId);
+    },
+    clearGroup() {
+      useAppStore.getState().clearActiveChannelGroup();
+    },
+    addToGroup(groupId, sourceId, before, styleGroupId) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return;
+      const ids2 = unitSourceIds(state, sourceId).filter((id2) => !rowInGroup(group2, id2));
+      if (ids2.length === 0) return;
+      const wasShown = isChannelShown(state, sourceId);
+      const newRows = ids2.flatMap((id2, i2) => {
+        const sc2 = findChannel(state, id2);
+        return sc2 ? [
+          makeGroupChannelRow(sc2, group2.channels.length + i2, state.sourceChannels)
+        ] : [];
+      });
+      const beforeIds = new Set(before ? unitSourceIds(state, before) : []);
+      const at = group2.channels.findIndex((r2) => beforeIds.has(r2.channelId));
+      const channels2 = [
+        ...group2.channels
+      ];
+      channels2.splice(at < 0 ? channels2.length : at, 0, ...newRows);
+      const nextGroup = {
+        ...group2,
+        channels: channels2
+      };
+      const recolorable = new Set(recolorableRows(nextGroup, state.sourceChannels).map((gc2) => gc2.id));
+      const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
+      const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
+      adoptHomeStyle(state, newRows, recolor);
+      const styleGroup = state.groups.find((g2) => g2.id === styleGroupId);
+      const fitless = /* @__PURE__ */ new Set();
+      for (const row2 of newRows) {
+        const from = rowInGroup(styleGroup, row2.channelId);
+        if (!from) continue;
+        row2.lowerLimit = from.lowerLimit;
+        row2.upperLimit = from.upperLimit;
+        if (from.maskVisualization) {
+          row2.maskVisualization = from.maskVisualization;
+        }
+        if (!isGroupRowAwaitingFit(from.id)) fitless.add(row2.id);
+      }
+      if (optimize) {
+        for (const row2 of newRows) {
+          if (recolor.has(row2.id)) {
+            row2.color = {
+              ...AWAITING_COLOR
+            };
+            row2.awaitingColor = true;
+          }
+        }
+      }
+      awaitGroupRowFits(newRows.filter((row2) => !fitless.has(row2.id)));
+      const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
+      commitGroups(nextGroups);
+      const show = wasShown || state.activeGroupId === groupId;
+      const after = getChannelState();
+      let rows2 = {
+        ...after.groupRowVisibilities
+      };
+      for (const row2 of newRows) {
+        rows2 = show ? withGroupRowVisible(rows2, nextGroups, row2.id, true) : {
+          ...rows2,
+          [row2.id]: false
+        };
+      }
+      const next2 = {
+        stack: withoutOwnStyle(after.stackVisibilities, ids2),
+        rows: rows2
+      };
+      if (show && !fitsCap(after, ids2, next2)) {
+        for (const row2 of newRows) next2.rows[row2.id] = false;
+      }
+      commitVis(next2);
+      if (optimize) colorAwaitingRows(groupId);
+    },
+    moveInGroup(groupId, sourceId, to) {
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!group2) return;
+      const moving = new Set(unitSourceIds(state, sourceId));
+      const target = new Set(unitSourceIds(state, to));
+      const isMoving = (r2) => moving.has(r2.channelId);
+      const isTarget = (r2) => target.has(r2.channelId);
+      const from = group2.channels.findIndex(isMoving);
+      const toIndex = group2.channels.findIndex(isTarget);
+      if (from < 0 || toIndex < 0 || from === toIndex) return;
+      const rows2 = group2.channels.filter(isMoving);
+      const rest2 = group2.channels.filter((r2) => !isMoving(r2));
+      const at = from < toIndex ? rest2.findLastIndex(isTarget) + 1 : rest2.findIndex(isTarget);
+      rest2.splice(at, 0, ...rows2);
+      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        channels: rest2
+      } : g2));
+    },
+    removeFromGroup(groupId, sourceId) {
+      const state = getChannelState();
+      const ids2 = new Set(unitSourceIds(state, sourceId));
+      commitGroupsDroppingRows(state, state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        channels: g2.channels.filter((gc2) => !ids2.has(gc2.channelId))
+      } : g2));
+    },
+    createGroupFromView() {
+      const state = getChannelState();
+      const ids2 = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id) && !isShownViaRow(state, sc2.id)).map((sc2) => sc2.id);
+      const unique = [
+        ...new Set(ids2.flatMap((id2) => unitSourceIds(state, id2)))
+      ];
+      const rows2 = unique.flatMap((id2, i2) => {
+        const sc2 = findChannel(state, id2);
+        return sc2 ? [
+          makeGroupChannelRow(sc2, i2, state.sourceChannels)
+        ] : [];
+      });
+      adoptHomeStyle(state, rows2);
+      awaitGroupRowFits(rows2);
+      const group2 = {
+        id: crypto.randomUUID(),
+        name: `Group ${state.groups.length + 1}`,
+        channels: rows2
+      };
+      commitGroups([
+        ...state.groups,
+        group2
+      ]);
+      channelActions.showGroup(group2.id);
+      return group2.id;
+    },
+    renameGroup(groupId, name2) {
+      const trimmed = name2.trim();
+      const state = getChannelState();
+      const group2 = state.groups.find((g2) => g2.id === groupId);
+      if (!trimmed || !group2 || group2.name === trimmed) return;
+      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
+        ...g2,
+        name: trimmed
+      } : g2));
+    },
+    deleteGroup(groupId) {
+      const state = getChannelState();
+      const next2 = state.groups.filter((g2) => g2.id !== groupId);
+      commitGroupsDroppingRows(state, next2);
+      if (state.activeGroupId === groupId) {
+        if (next2[0]) useAppStore.getState().showOnlyChannelGroup(next2[0].id);
+        else useAppStore.setState({
+          activeChannelGroupId: null
+        });
+      }
+    }
+  };
+  function toUnit(state, sc2) {
+    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
+      key: `rgb:${sc2.imageId}`,
+      id: sc2.id,
+      name: "H&E",
+      rgb: true,
+      imageId: sc2.imageId
+    } : {
+      key: sc2.id,
+      id: sc2.id,
+      name: sc2.name,
+      rgb: false,
+      imageId: sc2.imageId
+    };
+  }
+  const dedupe = (list2) => list2.filter((u2, i2) => list2.findIndex((v2) => v2.key === u2.key) === i2);
+  function imageUnits(state, imageId) {
+    return dedupe(channelsOfImage(state, imageId).map((sc2) => toUnit(state, sc2)));
+  }
+  function groupMembers(state, group2) {
+    return dedupe(group2.channels.flatMap((row2) => {
+      const sc2 = findChannel(state, row2.channelId);
+      return sc2 ? [
+        {
+          ...toUnit(state, sc2),
+          row: row2
+        }
+      ] : [];
+    }));
+  }
+  function groupsUsing(state, unit) {
+    return state.groups.filter((g2) => g2.channels.some((gc2) => gc2.channelId === unit.id));
+  }
+  function channelNameMatchesQuery(name2, query) {
+    const qRaw = query.trim().toLowerCase();
+    if (qRaw.length === 0) return true;
+    const nRaw = name2.toLowerCase();
+    if (nRaw.includes(qRaw)) return true;
+    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
+    if (q2.length === 0) return true;
+    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
+    if (n2.includes(q2)) return true;
+    let i2 = 0;
+    for (let k2 = 0; k2 < n2.length; k2++) {
+      if (n2[k2] === q2[i2]) {
+        i2 += 1;
+        if (i2 === q2.length) return true;
+      }
+    }
+    return false;
+  }
+  const SvgEye = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+  }), reactExports.createElement("circle", {
+    cx: 12,
+    cy: 12,
+    r: 3
+  }));
+  const quiet = "_quiet_1v6qc_2";
+  const ghost = "_ghost_1v6qc_7";
+  const cursorHintHost = "_cursorHintHost_1v6qc_15";
+  const cursorHint = "_cursorHint_1v6qc_15";
+  const styles$y = {
+    quiet,
+    ghost,
+    cursorHintHost,
+    cursorHint
+  };
+  function CursorHint(props) {
+    const [pos, setPos] = reactExports.useState(null);
+    const track = (e2) => {
+      if (props.enabled) setPos({
+        x: e2.clientX,
+        y: e2.clientY
+      });
+    };
+    return jsxRuntimeExports.jsxs("span", {
+      className: cx(styles$y.cursorHintHost, props.className),
+      onPointerEnter: track,
+      onPointerMove: track,
+      onPointerLeave: () => setPos(null),
+      children: [
+        props.children,
+        props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
+          className: styles$y.cursorHint,
+          style: {
+            "--hint-x": `${pos.x}px`,
+            "--hint-y": `${pos.y}px`
+          },
+          children: props.label
+        }), document.body) : null
+      ]
+    });
+  }
+  function ChannelVisibilitySwatch(props) {
+    const { visible, blocked } = props;
+    return jsxRuntimeExports.jsx(CursorHint, {
+      enabled: Boolean(blocked),
+      label: VIEWER_INTENSITY_LIMIT_HINT,
+      children: jsxRuntimeExports.jsx(PanelIconButton, {
+        variant: "row",
+        className: cx((!visible || props.dim) && styles$y.quiet),
+        title: blocked ? void 0 : props.title,
+        "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
+        "aria-pressed": visible,
+        "aria-disabled": blocked || void 0,
+        disabled: props.disabled,
+        onClick: (e2) => {
+          if (!blocked) props.onClick(e2);
+        },
+        children: jsxRuntimeExports.jsx(SvgEye, {
+          "aria-hidden": true,
+          className: cx(!visible && styles$y.ghost)
+        })
+      })
+    });
+  }
+  const SvgMinus = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M19 13H5v-2h14v2z"
+  }));
+  const SvgPencil = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "currentColor",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+  }));
+  const host = "_host_1go60_11";
+  const text$a = "_text_1go60_17";
+  const box = "_box_1go60_27";
+  const peek$1 = "_peek_1go60_3";
+  const pencil = "_pencil_1go60_58";
+  const rename = "_rename_1go60_4";
+  const styles$x = {
+    host,
+    text: text$a,
+    box,
+    peek: peek$1,
+    pencil,
+    rename
+  };
+  function scrolls(el2) {
+    return el2.scrollHeight > el2.clientHeight && /auto|scroll/.test(getComputedStyle(el2).overflowY);
+  }
+  function RenameBox(props) {
+    const byKey = reactExports.useRef(false);
+    const inputRef = reactExports.useRef(null);
+    reactExports.useLayoutEffect(() => {
+      var _a2;
+      (_a2 = inputRef.current) == null ? void 0 : _a2.focus();
+    }, []);
+    return jsxRuntimeExports.jsx("input", {
+      ref: inputRef,
+      className: cx(styles$x.box, styles$x.rename, props.className),
+      style: props.style,
+      defaultValue: props.name,
+      "aria-label": `Rename ${props.name}`,
+      onFocus: (e2) => e2.currentTarget.select(),
+      onBlur: (e2) => props.onDone(e2.currentTarget.value, byKey.current),
+      onPointerDown: (e2) => e2.stopPropagation(),
+      onKeyDown: (e2) => {
+        e2.stopPropagation();
+        if (e2.key !== "Enter" && e2.key !== "Escape") return;
+        e2.preventDefault();
+        if (e2.key === "Escape") e2.currentTarget.value = props.name;
+        byKey.current = true;
+        e2.currentTarget.blur();
+      }
+    });
+  }
+  function TruncatedName(props) {
+    const id2 = reactExports.useId();
+    const anchorName = `--name-${id2.replace(/\W/g, "")}`;
+    const boxStyle = {
+      positionAnchor: anchorName
+    };
+    const { onRenamed } = props;
+    const [own2, setOwn] = reactExports.useState(false);
+    const renaming = Boolean(onRenamed) && (props.renaming ?? own2);
+    const setRenaming = (on2) => {
+      var _a2;
+      setOwn(on2);
+      (_a2 = props.onRenaming) == null ? void 0 : _a2.call(props, on2);
+    };
+    const hostRef = reactExports.useRef(null);
+    const textRef = reactExports.useRef(null);
+    reactExports.useLayoutEffect(() => {
+      const host2 = hostRef.current;
+      const text22 = textRef.current;
+      const place = () => {
+        if (!host2 || !text22 || renaming) return;
+        const box2 = text22.getBoundingClientRect();
+        if (box2.width === 0) return;
+        const range2 = document.createRange();
+        range2.selectNodeContents(text22);
+        const glyphs = range2.getBoundingClientRect();
+        const start = glyphs.width > 0 && glyphs.left >= box2.left - 0.5 ? glyphs.left : box2.left;
+        host2.style.setProperty("--peek-x", `${start - host2.getBoundingClientRect().left}px`);
+      };
+      place();
+      if (!text22) return;
+      const observer = new ResizeObserver(place);
+      observer.observe(text22);
+      return () => observer.disconnect();
+    }, [
+      renaming
+    ]);
+    const scrollList = (e2) => {
+      var _a2;
+      if (!e2.target.closest(`.${styles$x.box}`)) return;
+      let list2 = (_a2 = hostRef.current) == null ? void 0 : _a2.parentElement;
+      while (list2 && !scrolls(list2)) list2 = list2.parentElement;
+      list2 == null ? void 0 : list2.scrollBy(0, e2.deltaMode === 1 ? e2.deltaY * 16 : e2.deltaY);
+    };
+    const text2 = jsxRuntimeExports.jsx("span", {
+      ref: textRef,
+      className: styles$x.text,
+      children: props.name
+    });
+    return jsxRuntimeExports.jsxs("span", {
+      ref: hostRef,
+      className: cx(styles$x.host, props.className),
+      style: {
+        anchorName
+      },
+      onWheel: scrollList,
+      children: [
+        props.children ? props.children(text2, id2, () => setRenaming(true)) : text2,
+        renaming && onRenamed ? jsxRuntimeExports.jsx(RenameBox, {
+          name: props.name,
+          style: boxStyle,
+          className: props.boxClassName,
+          onDone: (typed, byKey) => {
+            var _a2;
+            setRenaming(false);
+            if (byKey) (_a2 = document.getElementById(id2)) == null ? void 0 : _a2.focus();
+            const name2 = typed.trim();
+            if (name2 !== props.name) onRenamed(name2);
+          }
+        }) : jsxRuntimeExports.jsxs("span", {
+          className: cx(styles$x.box, styles$x.peek, props.boxClassName),
+          style: boxStyle,
+          children: [
+            jsxRuntimeExports.jsx("label", {
+              htmlFor: props.children ? id2 : void 0,
+              "aria-hidden": true,
+              children: jsxRuntimeExports.jsx("span", {
+                className: styles$x.text,
+                children: props.name
+              })
+            }),
+            props.after,
+            onRenamed ? jsxRuntimeExports.jsx("button", {
+              type: "button",
+              className: cx(minervaTheme.focusRing, styles$x.pencil),
+              title: "Rename",
+              "aria-label": `Rename ${props.name}`,
+              onClick: () => setRenaming(true),
+              children: jsxRuntimeExports.jsx(SvgPencil, {
+                "aria-hidden": true
+              })
+            }) : null
+          ]
+        })
+      ]
+    });
+  }
+  const chip = "_chip_jc9wv_4";
+  const draggable = "_draggable_jc9wv_9";
+  const cell = "_cell_jc9wv_14";
+  const on = "_on_jc9wv_29";
+  const faded = "_faded_jc9wv_35";
+  const outlined = "_outlined_jc9wv_41";
+  const unassigned = "_unassigned_jc9wv_46";
+  const neutral = "_neutral_jc9wv_51";
+  const unused = "_unused_jc9wv_57";
+  const peek = "_peek_jc9wv_57";
+  const hint = "_hint_jc9wv_69";
+  const button$1 = "_button_jc9wv_76";
+  const marked = "_marked_jc9wv_111";
+  const mark$2 = "_mark_jc9wv_111";
+  const styles$w = {
+    chip,
+    draggable,
+    cell,
+    on,
+    faded,
+    outlined,
+    unassigned,
+    neutral,
+    unused,
+    peek,
+    hint,
+    button: button$1,
+    marked,
+    mark: mark$2
+  };
+  function inkOnHex(hex) {
+    const n2 = Number.parseInt(hex.slice(0, 6), 16);
+    if (Number.isNaN(n2)) return "#000";
+    const r2 = n2 >> 16 & 255;
+    const g2 = n2 >> 8 & 255;
+    const b2 = n2 & 255;
+    return 0.2126 * r2 + 0.7152 * g2 + 0.0722 * b2 > 110 ? "#000" : "#fff";
+  }
+  function chipColorStyle(hex) {
+    return hex ? {
+      "--ch": `#${hex}`,
+      "--ch-ink": inkOnHex(hex)
+    } : void 0;
+  }
+  function ChannelChip(props) {
+    var _a2, _b2;
+    const { hex, tone, blocked, mark: mark2 } = props;
+    const markIcon = mark2 ? jsxRuntimeExports.jsx("span", {
+      className: styles$w.mark,
+      "aria-hidden": "true",
+      children: mark2 === "added" ? jsxRuntimeExports.jsx(SvgMinus, {}) : jsxRuntimeExports.jsx(SvgPlus, {})
+    }) : null;
+    const cell2 = (text2, id2) => jsxRuntimeExports.jsx("div", {
+      className: styles$w.cell,
+      children: jsxRuntimeExports.jsx(CursorHint, {
+        enabled: blocked,
+        label: VIEWER_INTENSITY_LIMIT_HINT,
+        className: styles$w.hint,
+        children: jsxRuntimeExports.jsxs("button", {
+          type: "button",
+          id: id2,
+          className: cx(minervaTheme.focusRing, styles$w.button),
+          "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
+          "aria-pressed": props.pressed,
+          "aria-disabled": blocked || void 0,
+          onClick: () => {
+            var _a3;
+            if (!blocked) (_a3 = props.onClick) == null ? void 0 : _a3.call(props);
+          },
+          children: [
+            text2,
+            markIcon
+          ]
+        })
+      })
+    });
+    return jsxRuntimeExports.jsx("div", {
+      ref: (_a2 = props.drag) == null ? void 0 : _a2.ref,
+      ...(_b2 = props.drag) == null ? void 0 : _b2.listeners,
+      className: cx(props.className, styles$w.chip, styles$w[tone], props.unused && styles$w.unused, mark2 && styles$w.marked, props.drag && styles$w.draggable),
+      style: chipColorStyle(hex),
+      children: jsxRuntimeExports.jsx(TruncatedName, {
+        name: props.name,
+        onRenamed: props.onRenamed,
+        boxClassName: styles$w.peek,
+        after: markIcon,
+        children: cell2
+      })
+    });
+  }
+  function toggleChip(state, unit, on2, toggle2, onShown) {
+    return {
+      name: unit.name,
+      pressed: on2,
+      ariaLabel: `${on2 ? "Hide" : "Show"} ${unit.name}`,
+      blocked: !on2 && !canShowChannel(state, unit.id),
+      onClick: () => {
+        if (toggle2() && !unit.rgb) onShown(unit.id);
+      },
+      onRenamed: unit.rgb ? void 0 : (name2) => channelActions.renameChannel(unit.id, name2)
+    };
+  }
+  function useChipDrag(props) {
+    const { draggable: draggable2, ...data2 } = props;
+    const drag = useDraggable({
+      id: reactExports.useId(),
+      data: data2,
+      disabled: !draggable2
+    });
+    return draggable2 ? {
+      ref: drag.setNodeRef,
+      listeners: drag.listeners
+    } : void 0;
+  }
+  function DraggableChip(props) {
+    const { sourceId, draggable: draggable2, styleGroupId, ...chip2 } = props;
+    const drag = useChipDrag({
+      sourceId,
+      styleGroupId,
+      name: chip2.name,
+      hex: chip2.hex,
+      tone: chip2.tone,
+      draggable: draggable2
+    });
+    return jsxRuntimeExports.jsx(ChannelChip, {
+      ...chip2,
+      drag
+    });
+  }
+  function ChipFace(props) {
+    return jsxRuntimeExports.jsx("span", {
+      className: cx(styles$w.cell, styles$w[props.tone]),
+      style: chipColorStyle(props.hex),
+      children: jsxRuntimeExports.jsx("span", {
+        className: styles$w.button,
+        children: props.name
+      })
+    });
+  }
+  function _extends() {
+    return _extends = Object.assign ? Object.assign.bind() : function(n2) {
+      for (var e2 = 1; e2 < arguments.length; e2++) {
+        var t2 = arguments[e2];
+        for (var r2 in t2) ({}).hasOwnProperty.call(t2, r2) && (n2[r2] = t2[r2]);
+      }
+      return n2;
+    }, _extends.apply(null, arguments);
+  }
+  var RGB_MAX$1 = 255;
+  var SV_MAX$1 = 100;
+  var rgbaToHsva$1 = (_ref) => {
+    var r2 = _ref.r, g2 = _ref.g, b2 = _ref.b, a2 = _ref.a;
+    var max2 = Math.max(r2, g2, b2);
+    var delta = max2 - Math.min(r2, g2, b2);
+    var hh2 = delta ? max2 === r2 ? (g2 - b2) / delta : max2 === g2 ? 2 + (b2 - r2) / delta : 4 + (r2 - g2) / delta : 0;
+    return {
+      h: 60 * (hh2 < 0 ? hh2 + 6 : hh2),
+      s: max2 ? delta / max2 * SV_MAX$1 : 0,
+      v: max2 / RGB_MAX$1 * SV_MAX$1,
+      a: a2
+    };
+  };
+  var hsvaToHslaString = (hsva) => {
+    var _hsvaToHsla2 = hsvaToHsla(hsva), h2 = _hsvaToHsla2.h, s2 = _hsvaToHsla2.s, l2 = _hsvaToHsla2.l, a2 = _hsvaToHsla2.a;
+    return "hsla(" + h2 + ", " + s2 + "%, " + l2 + "%, " + a2 + ")";
+  };
+  var hsvaToHsla = (_ref5) => {
+    var h2 = _ref5.h, s2 = _ref5.s, v2 = _ref5.v, a2 = _ref5.a;
+    var hh2 = (200 - s2) * v2 / SV_MAX$1;
+    return {
+      h: h2,
+      s: hh2 > 0 && hh2 < 200 ? s2 * v2 / SV_MAX$1 / (hh2 <= SV_MAX$1 ? hh2 : 200 - hh2) * SV_MAX$1 : 0,
+      l: hh2 / 2,
+      a: a2
+    };
+  };
+  var rgbToHex = (_ref7) => {
+    var r2 = _ref7.r, g2 = _ref7.g, b2 = _ref7.b;
+    var bin2 = r2 << 16 | g2 << 8 | b2;
+    return "#" + ((h2) => new Array(7 - h2.length).join("0") + h2)(bin2.toString(16));
+  };
+  var rgbaToHexa = (_ref8) => {
+    var r2 = _ref8.r, g2 = _ref8.g, b2 = _ref8.b, a2 = _ref8.a;
+    var alpha2 = typeof a2 === "number" && (a2 * 255 | 1 << 8).toString(16).slice(1);
+    return "" + rgbToHex({
+      r: r2,
+      g: g2,
+      b: b2
+    }) + (alpha2 ? alpha2 : "");
+  };
+  var hexToHsva = (hex) => rgbaToHsva$1(hexToRgba(hex));
+  var hexToRgba = (hex) => {
+    var htemp = hex.replace("#", "");
+    if (/^#?/.test(hex) && htemp.length === 3) {
+      hex = "#" + htemp.charAt(0) + htemp.charAt(0) + htemp.charAt(1) + htemp.charAt(1) + htemp.charAt(2) + htemp.charAt(2);
+    }
+    var reg = new RegExp("[A-Za-z0-9]{2}", "g");
+    var _map2 = hex.match(reg).map((v2) => parseInt(v2, 16)), r2 = _map2[0], g2 = _map2[1], _map2$ = _map2[2], b2 = _map2$ === void 0 ? 0 : _map2$, a2 = _map2[3];
+    return {
+      r: r2,
+      g: g2,
+      b: b2,
+      a: (a2 != null ? a2 : 255) / RGB_MAX$1
+    };
+  };
+  var hsvaToRgba = (_ref9) => {
+    var h2 = _ref9.h, s2 = _ref9.s, v2 = _ref9.v, a2 = _ref9.a;
+    var _h2 = h2 / 60, _s = s2 / SV_MAX$1, _v = v2 / SV_MAX$1, hi2 = Math.floor(_h2) % 6;
+    var f2 = _h2 - Math.floor(_h2), _p = RGB_MAX$1 * _v * (1 - _s), _q = RGB_MAX$1 * _v * (1 - _s * f2), _t = RGB_MAX$1 * _v * (1 - _s * (1 - f2));
+    _v *= RGB_MAX$1;
+    var rgba = {};
+    switch (hi2) {
+      case 0:
+        rgba.r = _v;
+        rgba.g = _t;
+        rgba.b = _p;
+        break;
+      case 1:
+        rgba.r = _q;
+        rgba.g = _v;
+        rgba.b = _p;
+        break;
+      case 2:
+        rgba.r = _p;
+        rgba.g = _v;
+        rgba.b = _t;
+        break;
+      case 3:
+        rgba.r = _p;
+        rgba.g = _q;
+        rgba.b = _v;
+        break;
+      case 4:
+        rgba.r = _t;
+        rgba.g = _p;
+        rgba.b = _v;
+        break;
+      case 5:
+        rgba.r = _v;
+        rgba.g = _p;
+        rgba.b = _q;
+        break;
+    }
+    rgba.r = Math.round(rgba.r);
+    rgba.g = Math.round(rgba.g);
+    rgba.b = Math.round(rgba.b);
+    return _extends({}, rgba, {
+      a: a2
+    });
+  };
+  var rgbaToRgb = (_ref0) => {
+    var r2 = _ref0.r, g2 = _ref0.g, b2 = _ref0.b;
+    return {
+      r: r2,
+      g: g2,
+      b: b2
+    };
+  };
+  var hslaToHsl = (_ref1) => {
+    var h2 = _ref1.h, s2 = _ref1.s, l2 = _ref1.l;
+    return {
+      h: h2,
+      s: s2,
+      l: l2
+    };
+  };
+  var hsvaToHex = (hsva) => rgbToHex(hsvaToRgba(hsva));
+  var hsvaToHsv = (_ref10) => {
+    var h2 = _ref10.h, s2 = _ref10.s, v2 = _ref10.v;
+    return {
+      h: h2,
+      s: s2,
+      v: v2
+    };
+  };
+  var rgbToXY = (_ref12) => {
+    var r2 = _ref12.r, g2 = _ref12.g, b2 = _ref12.b;
+    var translateColor = function translateColor2(color2) {
+      return color2 <= 0.04045 ? color2 / 12.92 : Math.pow((color2 + 0.055) / 1.055, 2.4);
+    };
+    var red = translateColor(r2 / 255);
+    var green = translateColor(g2 / 255);
+    var blue = translateColor(b2 / 255);
+    var xyz = {};
+    xyz.x = red * 0.4124 + green * 0.3576 + blue * 0.1805;
+    xyz.y = red * 0.2126 + green * 0.7152 + blue * 0.0722;
+    xyz.bri = red * 0.0193 + green * 0.1192 + blue * 0.9505;
+    return xyz;
+  };
+  var color$1 = (str2) => {
+    var rgb;
+    var hsl;
+    var hsv2;
+    var rgba;
+    var hsla;
+    var hsva;
+    var xy;
+    var hex;
+    var hexa;
+    if (typeof str2 === "string" && validHex(str2)) {
+      hsva = hexToHsva(str2);
+      hex = str2;
+    } else if (typeof str2 !== "string") {
+      hsva = str2;
+    }
+    if (hsva) {
+      hsv2 = hsvaToHsv(hsva);
+      hsla = hsvaToHsla(hsva);
+      rgba = hsvaToRgba(hsva);
+      hexa = rgbaToHexa(rgba);
+      hex = hsvaToHex(hsva);
+      hsl = hslaToHsl(hsla);
+      rgb = rgbaToRgb(rgba);
+      xy = rgbToXY(rgb);
+    }
+    return {
+      rgb,
+      hsl,
+      hsv: hsv2,
+      rgba,
+      hsla,
+      hsva,
+      hex,
+      hexa,
+      xy
+    };
+  };
+  var validHex = (hex) => /^#?([A-Fa-f0-9]{3,4}){1,2}$/.test(hex);
+  function _objectWithoutPropertiesLoose(r2, e2) {
+    if (null == r2) return {};
+    var t2 = {};
+    for (var n2 in r2) if ({}.hasOwnProperty.call(r2, n2)) {
+      if (-1 !== e2.indexOf(n2)) continue;
+      t2[n2] = r2[n2];
+    }
+    return t2;
+  }
+  function useEventCallback(handler2) {
+    var callbackRef = reactExports.useRef(handler2);
+    reactExports.useEffect(() => {
+      callbackRef.current = handler2;
+    });
+    return reactExports.useCallback((value, event) => callbackRef.current && callbackRef.current(value, event), []);
+  }
+  var isTouch = (event) => "touches" in event;
+  var preventDefaultMove = (event) => {
+    !isTouch(event) && event.preventDefault && event.preventDefault();
+  };
+  var clamp$1 = function clamp2(number2, min2, max2) {
+    if (min2 === void 0) {
+      min2 = 0;
+    }
+    if (max2 === void 0) {
+      max2 = 1;
+    }
+    return number2 > max2 ? max2 : number2 < min2 ? min2 : number2;
+  };
+  var getRelativePosition = (node2, event) => {
+    var rect = node2.getBoundingClientRect();
+    var pointer = isTouch(event) ? event.touches[0] : event;
+    return {
+      left: clamp$1((pointer.pageX - (rect.left + window.pageXOffset)) / rect.width),
+      top: clamp$1((pointer.pageY - (rect.top + window.pageYOffset)) / rect.height),
+      width: rect.width,
+      height: rect.height,
+      x: pointer.pageX - (rect.left + window.pageXOffset),
+      y: pointer.pageY - (rect.top + window.pageYOffset)
+    };
+  };
+  var _excluded$8 = [
+    "prefixCls",
+    "className",
+    "onMove",
+    "onDown"
+  ];
+  var Interactive = React$2.forwardRef((props, ref) => {
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-interactive" : _props$prefixCls, className2 = props.className, onMove = props.onMove, onDown = props.onDown, reset = _objectWithoutPropertiesLoose(props, _excluded$8);
+    var container2 = reactExports.useRef(null);
+    var hasTouched = reactExports.useRef(false);
+    var _useState = reactExports.useState(false), isDragging = _useState[0], setDragging = _useState[1];
+    var onMoveCallback = useEventCallback(onMove);
+    var onKeyCallback = useEventCallback(onDown);
+    var isValid2 = (event) => {
+      if (hasTouched.current && !isTouch(event)) return false;
+      hasTouched.current = isTouch(event);
+      return true;
+    };
+    var handleMove = reactExports.useCallback((event) => {
+      preventDefaultMove(event);
+      if (!container2.current) return;
+      var isDown = isTouch(event) ? event.touches.length > 0 : event.buttons > 0;
+      if (!isDown) {
+        setDragging(false);
+        return;
+      }
+      onMoveCallback == null || onMoveCallback(getRelativePosition(container2.current, event), event);
+    }, [
+      onMoveCallback
+    ]);
+    var handleMoveEnd = reactExports.useCallback(() => setDragging(false), []);
+    var toggleDocumentEvents = reactExports.useCallback((state) => {
+      if (state) {
+        window.addEventListener(hasTouched.current ? "touchmove" : "mousemove", handleMove);
+        window.addEventListener(hasTouched.current ? "touchend" : "mouseup", handleMoveEnd);
+      } else {
+        window.removeEventListener("mousemove", handleMove);
+        window.removeEventListener("mouseup", handleMoveEnd);
+        window.removeEventListener("touchmove", handleMove);
+        window.removeEventListener("touchend", handleMoveEnd);
+      }
+    }, [
+      handleMove,
+      handleMoveEnd
+    ]);
+    reactExports.useEffect(() => {
+      toggleDocumentEvents(isDragging);
+      return () => {
+        toggleDocumentEvents(false);
+      };
+    }, [
+      isDragging,
+      handleMove,
+      handleMoveEnd,
+      toggleDocumentEvents
+    ]);
+    var handleMoveStart = reactExports.useCallback((event) => {
+      var activeEl = document.activeElement;
+      activeEl == null || activeEl.blur();
+      preventDefaultMove(event.nativeEvent);
+      if (!isValid2(event.nativeEvent)) return;
+      if (!container2.current) return;
+      onKeyCallback == null || onKeyCallback(getRelativePosition(container2.current, event.nativeEvent), event.nativeEvent);
+      setDragging(true);
+    }, [
+      onKeyCallback
+    ]);
+    return jsxRuntimeExports.jsx("div", _extends({}, reset, {
+      className: [
+        prefixCls,
+        className2 || ""
+      ].filter(Boolean).join(" "),
+      style: _extends({}, reset.style, {
+        touchAction: "none"
+      }),
+      ref: container2,
+      tabIndex: 0,
+      onMouseDown: handleMoveStart,
+      onTouchStart: handleMoveStart
+    }));
+  });
+  Interactive.displayName = "Interactive";
+  var _excluded$7 = [
+    "className",
+    "prefixCls",
+    "left",
+    "top",
+    "style",
+    "fillProps"
+  ];
+  var Pointer$1 = (_ref) => {
+    var className2 = _ref.className, prefixCls = _ref.prefixCls, left = _ref.left, top2 = _ref.top, style2 = _ref.style, fillProps = _ref.fillProps, reset = _objectWithoutPropertiesLoose(_ref, _excluded$7);
+    var styleWrapper = _extends({}, style2, {
+      position: "absolute",
+      left,
+      top: top2
+    });
+    var stylePointer = _extends({
+      width: 18,
+      height: 18,
+      boxShadow: "var(--alpha-pointer-box-shadow)",
+      borderRadius: "50%",
+      backgroundColor: "var(--alpha-pointer-background-color)"
+    }, fillProps == null ? void 0 : fillProps.style, {
+      transform: left ? "translate(-9px, -1px)" : "translate(-1px, -9px)"
+    });
+    return jsxRuntimeExports.jsx("div", _extends({
+      className: prefixCls + "-pointer " + (className2 || ""),
+      style: styleWrapper
+    }, reset, {
+      children: jsxRuntimeExports.jsx("div", _extends({
+        className: prefixCls + "-fill"
+      }, fillProps, {
+        style: stylePointer
+      }))
+    }));
+  };
+  var _excluded$6 = [
+    "prefixCls",
+    "className",
+    "hsva",
+    "background",
+    "bgProps",
+    "innerProps",
+    "pointerProps",
+    "radius",
+    "width",
+    "height",
+    "direction",
+    "reverse",
+    "style",
+    "onChange",
+    "pointer"
+  ];
+  var BACKGROUND_IMG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==";
+  var Alpha = React$2.forwardRef((props, ref) => {
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-alpha" : _props$prefixCls, className2 = props.className, hsva = props.hsva, background = props.background, _props$bgProps = props.bgProps, bgProps = _props$bgProps === void 0 ? {} : _props$bgProps, _props$innerProps = props.innerProps, innerProps = _props$innerProps === void 0 ? {} : _props$innerProps, _props$pointerProps = props.pointerProps, pointerProps = _props$pointerProps === void 0 ? {} : _props$pointerProps, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, width = props.width, _props$height = props.height, height = _props$height === void 0 ? 16 : _props$height, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, style2 = props.style, onChange = props.onChange, pointer = props.pointer, other = _objectWithoutPropertiesLoose(props, _excluded$6);
+    var offsetToAlpha = reactExports.useCallback((offset) => {
+      var value = direction2 === "horizontal" ? offset.left : offset.top;
+      if (direction2 === "horizontal") {
+        return reverse ? 1 - value : value;
+      }
+      return reverse ? value : 1 - value;
+    }, [
+      direction2,
+      reverse
+    ]);
+    var alphaToOffset = reactExports.useCallback((alpha2) => {
+      if (direction2 === "horizontal") {
+        return reverse ? 1 - alpha2 : alpha2;
+      }
+      return reverse ? alpha2 : 1 - alpha2;
+    }, [
+      direction2,
+      reverse
+    ]);
+    var handleChange = (offset) => {
+      var alpha2 = offsetToAlpha(offset);
+      onChange && onChange(_extends({}, hsva, {
+        a: alpha2
+      }), offset);
+    };
+    var colorTo = hsvaToHslaString(Object.assign({}, hsva, {
+      a: 1
+    }));
+    var horizontalGradient = reverse ? "linear-gradient(to right, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)" : "linear-gradient(to right, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)";
+    var verticalGradient = reverse ? "linear-gradient(to bottom, rgba(244, 67, 54, 0) 0%, " + colorTo + " 100%)" : "linear-gradient(to bottom, " + colorTo + " 0%, rgba(244, 67, 54, 0) 100%)";
+    var innerBackground = direction2 === "horizontal" ? horizontalGradient : verticalGradient;
+    var comProps = {};
+    if (direction2 === "horizontal") {
+      comProps.left = alphaToOffset(hsva.a) * 100 + "%";
+    } else {
+      comProps.top = alphaToOffset(hsva.a) * 100 + "%";
+    }
+    var styleWrapper = _extends({
+      "--alpha-background-color": "#fff",
+      "--alpha-pointer-background-color": "rgb(248, 248, 248)",
+      "--alpha-pointer-box-shadow": "rgb(0 0 0 / 37%) 0px 1px 4px 0px",
+      borderRadius: radius,
+      background: "url(" + BACKGROUND_IMG + ") left center",
+      backgroundColor: "var(--alpha-background-color)"
+    }, {
+      width,
+      height
+    }, style2, {
+      position: "relative"
+    });
+    var handleKeyDown2 = reactExports.useCallback((event) => {
+      var step = 0.01;
+      var currentAlpha = hsva.a;
+      var newAlpha = currentAlpha;
+      switch (event.key) {
+        case "ArrowLeft":
+          if (direction2 === "horizontal") {
+            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
+            event.preventDefault();
+          }
+          break;
+        case "ArrowRight":
+          if (direction2 === "horizontal") {
+            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
+            event.preventDefault();
+          }
+          break;
+        case "ArrowUp":
+          if (direction2 === "vertical") {
+            newAlpha = reverse ? Math.max(0, currentAlpha - step) : Math.min(1, currentAlpha + step);
+            event.preventDefault();
+          }
+          break;
+        case "ArrowDown":
+          if (direction2 === "vertical") {
+            newAlpha = reverse ? Math.min(1, currentAlpha + step) : Math.max(0, currentAlpha - step);
+            event.preventDefault();
+          }
+          break;
+        default:
+          return;
+      }
+      if (newAlpha !== currentAlpha) {
+        var syntheticAxisOffset = alphaToOffset(newAlpha);
+        var syntheticOffset = {
+          left: direction2 === "horizontal" ? syntheticAxisOffset : hsva.a,
+          top: direction2 === "vertical" ? syntheticAxisOffset : hsva.a,
+          width: 0,
+          height: 0,
+          x: 0,
+          y: 0
+        };
+        onChange && onChange(_extends({}, hsva, {
+          a: newAlpha
+        }), syntheticOffset);
+      }
+    }, [
+      alphaToOffset,
+      hsva,
+      direction2,
+      onChange,
+      reverse
+    ]);
+    var handleClick = reactExports.useCallback((event) => {
+      event.target.focus();
+    }, []);
+    var pointerElement = pointer && typeof pointer === "function" ? pointer(_extends({
+      prefixCls
+    }, pointerProps, comProps)) : jsxRuntimeExports.jsx(Pointer$1, _extends({}, pointerProps, {
+      prefixCls
+    }, comProps));
+    return jsxRuntimeExports.jsxs("div", _extends({}, other, {
+      className: [
+        prefixCls,
+        prefixCls + "-" + direction2,
+        className2 || ""
+      ].filter(Boolean).join(" "),
+      style: styleWrapper,
+      ref,
+      children: [
+        jsxRuntimeExports.jsx("div", _extends({}, bgProps, {
+          style: _extends({
+            inset: 0,
+            position: "absolute",
+            background: background || innerBackground,
+            borderRadius: radius
+          }, bgProps.style)
+        })),
+        jsxRuntimeExports.jsx(Interactive, _extends({}, innerProps, {
+          style: _extends({}, innerProps.style, {
+            inset: 0,
+            zIndex: 1,
+            position: "absolute",
+            outline: "none"
+          }),
+          onMove: handleChange,
+          onDown: handleChange,
+          onClick: handleClick,
+          onKeyDown: handleKeyDown2,
+          children: pointerElement
+        }))
+      ]
+    }));
+  });
+  Alpha.displayName = "Alpha";
+  var _excluded$5 = [
+    "prefixCls",
+    "className",
+    "hue",
+    "onChange",
+    "direction",
+    "reverse"
+  ];
+  var NORMAL_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%";
+  var REVERSED_COLORS = "rgb(255, 0, 0) 0%, rgb(255, 0, 255) 17%, rgb(0, 0, 255) 33%, rgb(0, 255, 255) 50%, rgb(0, 255, 0) 67%, rgb(255, 255, 0) 83%, rgb(255, 0, 0) 100%";
+  var Hue = React$2.forwardRef((props, ref) => {
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-hue" : _props$prefixCls, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, _onChange = props.onChange, _props$direction = props.direction, direction2 = _props$direction === void 0 ? "horizontal" : _props$direction, _props$reverse = props.reverse, reverse = _props$reverse === void 0 ? false : _props$reverse, other = _objectWithoutPropertiesLoose(props, _excluded$5);
+    var getGradientBackground = reactExports.useCallback(() => {
+      if (direction2 === "horizontal") {
+        var colors = reverse ? REVERSED_COLORS : NORMAL_COLORS;
+        var gradientDirection = "right";
+        return "linear-gradient(to " + gradientDirection + ", " + colors + ")";
+      } else {
+        var _colors = reverse ? NORMAL_COLORS : REVERSED_COLORS;
+        var _gradientDirection = "bottom";
+        return "linear-gradient(to " + _gradientDirection + ", " + _colors + ")";
+      }
+    }, [
+      direction2,
+      reverse
+    ]);
+    var getHueFromInteraction = reactExports.useCallback((interaction) => {
+      var value = direction2 === "horizontal" ? interaction.left : interaction.top;
+      var normalizedValue;
+      if (direction2 === "horizontal") {
+        normalizedValue = reverse ? 1 - value : value;
+      } else {
+        normalizedValue = reverse ? value : 1 - value;
+      }
+      return 360 * normalizedValue;
+    }, [
+      direction2,
+      reverse
+    ]);
+    var gradientBackground = reactExports.useMemo(() => getGradientBackground(), [
+      getGradientBackground
+    ]);
+    return jsxRuntimeExports.jsx(Alpha, _extends({
+      ref,
+      className: prefixCls + " " + (className2 || "")
+    }, other, {
+      direction: direction2,
+      reverse,
+      background: gradientBackground,
+      hsva: {
+        h: hue,
+        s: 100,
+        v: 100,
+        a: hue / 360
+      },
+      onChange: (_2, interaction) => {
+        _onChange && _onChange({
+          h: getHueFromInteraction(interaction)
+        });
+      }
+    }));
+  });
+  Hue.displayName = "Hue";
+  var Pointer = (_ref) => {
+    var className2 = _ref.className, color2 = _ref.color, left = _ref.left, top2 = _ref.top, prefixCls = _ref.prefixCls;
+    var style2 = {
+      position: "absolute",
+      top: top2,
+      left
+    };
+    var stylePointer = {
+      "--saturation-pointer-box-shadow": "rgb(255 255 255) 0px 0px 0px 1.5px, rgb(0 0 0 / 30%) 0px 0px 1px 1px inset, rgb(0 0 0 / 40%) 0px 0px 1px 2px",
+      width: 6,
+      height: 6,
+      transform: "translate(-3px, -3px)",
+      boxShadow: "var(--saturation-pointer-box-shadow)",
+      borderRadius: "50%",
+      backgroundColor: color2
+    };
+    return reactExports.useMemo(() => jsxRuntimeExports.jsx("div", {
+      className: prefixCls + "-pointer " + (className2 || ""),
+      style: style2,
+      children: jsxRuntimeExports.jsx("div", {
+        className: prefixCls + "-fill",
+        style: stylePointer
+      })
+    }), [
+      top2,
+      left,
+      color2,
+      className2,
+      prefixCls
+    ]);
+  };
+  var _excluded$4 = [
+    "prefixCls",
+    "radius",
+    "pointer",
+    "className",
+    "hue",
+    "style",
+    "hsva",
+    "onChange"
+  ];
+  var Saturation = React$2.forwardRef((props, ref) => {
+    var _hsva$h;
+    var _props$prefixCls = props.prefixCls, prefixCls = _props$prefixCls === void 0 ? "w-color-saturation" : _props$prefixCls, _props$radius = props.radius, radius = _props$radius === void 0 ? 0 : _props$radius, pointer = props.pointer, className2 = props.className, _props$hue = props.hue, hue = _props$hue === void 0 ? 0 : _props$hue, style2 = props.style, hsva = props.hsva, onChange = props.onChange, other = _objectWithoutPropertiesLoose(props, _excluded$4);
+    var containerStyle = _extends({
+      width: 200,
+      height: 200,
+      borderRadius: radius
+    }, style2, {
+      position: "relative"
+    });
+    var containerRef = reactExports.useRef(null);
+    var combinedRef = reactExports.useCallback((node2) => {
+      containerRef.current = node2;
+      if (typeof ref === "function") {
+        ref(node2);
+      } else if (ref && "current" in ref) {
+        ref.current = node2;
+      }
+    }, [
+      ref
+    ]);
+    var handleChange = reactExports.useCallback((interaction, event) => {
+      onChange && hsva && onChange({
+        h: hsva.h,
+        s: interaction.left * 100,
+        v: (1 - interaction.top) * 100,
+        a: hsva.a
+      });
+      var element2 = containerRef.current;
+      if (element2) {
+        element2.focus();
+      }
+    }, [
+      hsva,
+      onChange
+    ]);
+    var handleKeyDown2 = reactExports.useCallback((event) => {
+      if (!hsva || !onChange) return;
+      var step = 1;
+      var newS = hsva.s;
+      var newV = hsva.v;
+      var changed = false;
+      switch (event.key) {
+        case "ArrowLeft":
+          newS = Math.max(0, hsva.s - step);
+          changed = true;
+          event.preventDefault();
+          break;
+        case "ArrowRight":
+          newS = Math.min(100, hsva.s + step);
+          changed = true;
+          event.preventDefault();
+          break;
+        case "ArrowUp":
+          newV = Math.min(100, hsva.v + step);
+          changed = true;
+          event.preventDefault();
+          break;
+        case "ArrowDown":
+          newV = Math.max(0, hsva.v - step);
+          changed = true;
+          event.preventDefault();
+          break;
+        default:
+          return;
+      }
+      if (changed) {
+        onChange({
+          h: hsva.h,
+          s: newS,
+          v: newV,
+          a: hsva.a
+        });
+      }
+    }, [
+      hsva,
+      onChange
+    ]);
+    var pointerElement = reactExports.useMemo(() => {
+      if (!hsva) return null;
+      var comProps = {
+        top: 100 - hsva.v + "%",
+        left: hsva.s + "%",
+        color: hsvaToHslaString(hsva)
+      };
+      if (pointer && typeof pointer === "function") {
+        return pointer(_extends({
+          prefixCls
+        }, comProps));
+      }
+      return jsxRuntimeExports.jsx(Pointer, _extends({
+        prefixCls
+      }, comProps));
+    }, [
+      hsva,
+      pointer,
+      prefixCls
+    ]);
+    var handleClick = reactExports.useCallback((event) => {
+      event.target.focus();
+    }, []);
+    return jsxRuntimeExports.jsx(Interactive, _extends({
+      className: [
+        prefixCls,
+        className2 || ""
+      ].filter(Boolean).join(" ")
+    }, other, {
+      style: _extends({
+        position: "absolute",
+        inset: 0,
+        cursor: "crosshair",
+        backgroundImage: "linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, hsl(" + ((_hsva$h = hsva == null ? void 0 : hsva.h) != null ? _hsva$h : hue) + ", 100%, 50%))"
+      }, containerStyle, {
+        outline: "none"
+      }),
+      ref: combinedRef,
+      onMove: handleChange,
+      onDown: handleChange,
+      onKeyDown: handleKeyDown2,
+      onClick: handleClick,
+      children: pointerElement
+    }));
+  });
+  Saturation.displayName = "Saturation";
+  const SvgClose = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 24 24",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    fill: "currentColor",
+    d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+  }));
+  const root$a = "_root_q1r43_3";
+  const backdrop = "_backdrop_q1r43_7";
+  const panel$2 = "_panel_q1r43_18";
+  const headRow = "_headRow_q1r43_27";
+  const colorGrid = "_colorGrid_q1r43_40";
+  const colorGridExpanded = "_colorGridExpanded_q1r43_44";
+  const hueRow = "_hueRow_q1r43_48";
+  const iconButton = "_iconButton_q1r43_55";
+  const whiteSwatch = "_whiteSwatch_q1r43_68";
+  const closeIcon = "_closeIcon_q1r43_73";
+  const saturation = "_saturation_q1r43_96";
+  const saturationHidden = "_saturationHidden_q1r43_102";
+  const styles$v = {
+    root: root$a,
+    backdrop,
+    panel: panel$2,
+    headRow,
+    colorGrid,
+    colorGridExpanded,
+    hueRow,
+    iconButton,
+    whiteSwatch,
+    closeIcon,
+    saturation,
+    saturationHidden
+  };
+  function colorPickerAnchorPosition(rect) {
+    return {
+      top: Math.min(rect.bottom + 4, window.innerHeight - 318),
+      left: Math.min(rect.left, window.innerWidth - 252)
+    };
+  }
+  function isInColorPicker(target) {
+    return target instanceof Element && target.closest("[data-minerva-color-picker]") !== null;
+  }
+  function ColorPickerPopover({ position: position2, onClose, head: head2, body: body2, ...pickerProps }) {
+    reactExports.useEffect(() => {
+      if (!position2) return;
+      const onKey = (e2) => {
+        if (e2.key !== "Escape") return;
+        e2.stopPropagation();
+        onClose();
+      };
+      window.addEventListener("keydown", onKey, true);
+      return () => window.removeEventListener("keydown", onKey, true);
+    }, [
+      position2,
+      onClose
+    ]);
+    const currentColor = color$1(pickerProps.color);
+    const [expanded, setExpanded] = reactExports.useState(false);
+    const { h: h2, s: s2, v: v2 } = currentColor.hsva;
+    const isWhite = s2 < 1 && v2 > 99;
+    const hue = reactExports.useRef(h2);
+    if (s2 >= 1) hue.current = h2;
+    const paint = (nextH, nextS, nextV) => {
+      hue.current = nextH;
+      pickerProps.onChange(color$1({
+        h: nextH,
+        s: nextS,
+        v: nextV,
+        a: 1
+      }));
+    };
+    const saturationProps = {
+      hsva: currentColor.hsva,
+      className: expanded ? styles$v.saturation : `${styles$v.saturation} ${styles$v.saturationHidden}`,
+      style: expanded ? void 0 : {
+        height: 0
+      },
+      onChange: ({ h: h22, v: v22, s: s22, a: a2 }) => {
+        pickerProps.onChange(color$1({
+          h: h22,
+          v: v22,
+          s: s22,
+          a: a2
+        }));
+      }
+    };
+    if (!position2 || typeof document === "undefined") return null;
+    const close = jsxRuntimeExports.jsx("button", {
+      type: "button",
+      title: "Close",
+      "aria-label": "Close color picker",
+      className: styles$v.iconButton,
+      onClick: (e2) => {
+        e2.stopPropagation();
+        onClose();
+      },
+      children: jsxRuntimeExports.jsx(SvgClose, {
+        "aria-hidden": true,
+        className: styles$v.closeIcon
+      })
+    });
+    return reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
+      "data-minerva-color-picker": "",
+      className: styles$v.root,
+      children: [
+        jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: styles$v.backdrop,
+          "aria-label": "Close color picker",
+          onClick: onClose
+        }),
+        jsxRuntimeExports.jsxs("div", {
+          className: styles$v.panel,
+          style: {
+            top: position2.top,
+            left: position2.left
+          },
+          children: [
+            head2 || body2 ? jsxRuntimeExports.jsxs("div", {
+              className: styles$v.headRow,
+              children: [
+                head2,
+                close
+              ]
+            }) : null,
+            body2 ?? jsxRuntimeExports.jsxs("div", {
+              className: expanded ? `${styles$v.colorGrid} ${styles$v.colorGridExpanded}` : styles$v.colorGrid,
+              children: [
+                jsxRuntimeExports.jsxs("div", {
+                  className: styles$v.hueRow,
+                  children: [
+                    jsxRuntimeExports.jsx("button", {
+                      type: "button",
+                      className: styles$v.iconButton,
+                      "aria-expanded": expanded,
+                      title: expanded ? "Fewer colors" : "More colors",
+                      onClick: () => setExpanded(!expanded),
+                      children: jsxRuntimeExports.jsx(ChevronIcon, {
+                        direction: expanded ? "down" : "right"
+                      })
+                    }),
+                    jsxRuntimeExports.jsx(Hue, {
+                      hue: hue.current,
+                      onChange: ({ h: nextH }) => {
+                        const vivid = !expanded && s2 < 1;
+                        paint(nextH, vivid ? 100 : s2, vivid ? 100 : v2);
+                      }
+                    }),
+                    jsxRuntimeExports.jsx("button", {
+                      type: "button",
+                      className: styles$v.whiteSwatch,
+                      "aria-pressed": isWhite,
+                      "aria-label": "White",
+                      title: "White",
+                      onClick: () => paint(hue.current, 0, 100)
+                    }),
+                    head2 ? null : close
+                  ]
+                }),
+                jsxRuntimeExports.jsx(Saturation, {
+                  ...saturationProps
+                })
+              ]
+            })
+          ]
+        })
+      ]
+    }), document.body);
+  }
+  function useClickOutside(armed, onDismiss, refs) {
+    const onDismissRef = reactExports.useRef(onDismiss);
+    onDismissRef.current = onDismiss;
+    const refsRef = reactExports.useRef(refs);
+    refsRef.current = refs;
+    reactExports.useEffect(() => {
+      if (!armed) return;
+      const onDoc = (e2) => {
+        const target = e2.target;
+        if (!(target instanceof Node)) return;
+        if (isInColorPicker(target)) return;
+        for (const ref of refsRef.current) {
+          const node2 = ref.current;
+          if (!node2 || node2.contains(target)) return;
+        }
+        onDismissRef.current();
+      };
+      document.addEventListener("mousedown", onDoc);
+      return () => document.removeEventListener("mousedown", onDoc);
+    }, [
+      armed
+    ]);
+  }
+  const VIEWPORT_MARGIN = 8;
+  function anchoredMenuPosition(anchor, menu2, opts = {}) {
+    const { gap: gap2 = 4, align = "start" } = opts;
+    const maxTop = window.innerHeight - VIEWPORT_MARGIN - menu2.height;
+    const below = anchor.bottom + gap2;
+    const above = anchor.top - gap2 - menu2.height;
+    let top2 = below;
+    if (below > maxTop) {
+      top2 = above >= VIEWPORT_MARGIN ? above : maxTop;
+    }
+    const left = align === "end" ? anchor.right - menu2.width : anchor.left;
+    const maxLeft = window.innerWidth - VIEWPORT_MARGIN - menu2.width;
+    return {
+      top: Math.max(VIEWPORT_MARGIN, top2),
+      left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
+    };
+  }
+  function AnchoredPopover({ anchor, align = "end", onClose, role, style: style2, onKeyDown, ...rest2 }) {
+    const ref = reactExports.useRef(null);
+    const [at, setAt] = reactExports.useState(null);
+    const placed = at !== null;
+    reactExports.useLayoutEffect(() => {
+      const a2 = anchor.current;
+      const pop = ref.current;
+      if (!a2 || !pop) return;
+      const place = () => {
+        const box2 = a2.getBoundingClientRect();
+        setAt({
+          ...anchoredMenuPosition(box2, pop.getBoundingClientRect(), {
+            align
+          }),
+          ...role === "listbox" && {
+            width: box2.width,
+            minWidth: 0,
+            boxSizing: "border-box"
+          }
+        });
+      };
+      place();
+      const resize = new ResizeObserver(place);
+      resize.observe(pop);
+      return () => resize.disconnect();
+    }, [
+      anchor,
+      align,
+      role
+    ]);
+    reactExports.useEffect(() => {
+      var _a2;
+      if (!placed || role === "listbox") return;
+      const pop = ref.current;
+      (_a2 = (pop == null ? void 0 : pop.querySelector("button:not(:disabled), input:not(:disabled)")) ?? pop) == null ? void 0 : _a2.focus();
+    }, [
+      placed,
+      role
+    ]);
+    useClickOutside(true, onClose, [
+      anchor,
+      ref
+    ]);
+    const closeRef = reactExports.useRef(onClose);
+    reactExports.useLayoutEffect(() => {
+      closeRef.current = onClose;
+    });
+    reactExports.useEffect(() => {
+      const onScroll = (e2) => {
+        var _a2;
+        if (e2.target instanceof Node && ((_a2 = ref.current) == null ? void 0 : _a2.contains(e2.target))) return;
+        if (isInColorPicker(e2.target)) return;
+        closeRef.current();
+      };
+      const onResize = () => closeRef.current();
+      addEventListener("scroll", onScroll, true);
+      addEventListener("resize", onResize);
+      return () => {
+        removeEventListener("scroll", onScroll, true);
+        removeEventListener("resize", onResize);
+      };
+    }, []);
+    return reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
+      ref,
+      role,
+      tabIndex: -1,
+      ...rest2,
+      style: {
+        ...style2,
+        ...at ?? {
+          top: 0,
+          left: 0,
+          visibility: "hidden"
+        }
+      },
+      onKeyDown: (e2) => {
+        var _a2;
+        onKeyDown == null ? void 0 : onKeyDown(e2);
+        if (e2.defaultPrevented) return;
+        if (e2.key !== "Escape") return;
+        e2.preventDefault();
+        e2.stopPropagation();
+        onClose();
+        const a2 = anchor.current;
+        (_a2 = (a2 == null ? void 0 : a2.matches("button")) ? a2 : a2 == null ? void 0 : a2.querySelector("button")) == null ? void 0 : _a2.focus();
+      }
+    }), document.body);
+  }
+  const SvgMore = (props) => reactExports.createElement("svg", {
+    viewBox: "0 0 14 14",
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 3,
+    cy: 7,
+    r: 1.1
+  }), reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 7,
+    cy: 7,
+    r: 1.1
+  }), reactExports.createElement("circle", {
+    fill: "currentColor",
+    cx: 11,
+    cy: 7,
+    r: 1.1
+  }));
+  function MoreMenu(props) {
+    var _a2;
+    const [view, setView] = reactExports.useState(null);
+    const anchor = reactExports.useRef(null);
+    const panel2 = view && "panelOf" in view ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
+    const menu2 = view && "expanded" in view ? view : null;
+    const open2 = menu2 !== null || panel2 !== void 0;
+    const close = (refocus = false) => {
+      var _a3;
+      setView(null);
+      if (refocus) (_a3 = anchor.current) == null ? void 0 : _a3.focus();
+    };
+    const surface2 = {
+      anchor,
+      align: props.align,
+      onClose: () => close(),
+      className: minervaTheme.menuFixed
+    };
+    const pickButton = (item2, onClick, extra) => jsxRuntimeExports.jsx("button", {
+      type: "button",
+      role: "menuitem",
+      className: cx(minervaTheme.menuItem, extra == null ? void 0 : extra.className),
+      disabled: item2.disabled,
+      title: item2.title,
+      "aria-expanded": extra == null ? void 0 : extra.expanded,
+      onClick,
+      children: item2.label
+    }, item2.label);
+    const pick = (item2) => () => {
+      var _a3;
+      close();
+      (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
+    };
+    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          variant: "row",
+          className: props.triggerClassName,
+          title: props.title ?? "More",
+          "aria-label": props.title ?? `More for ${props.name}`,
+          "aria-haspopup": panel2 ? "dialog" : "menu",
+          "aria-expanded": open2,
+          onClick: (e2) => {
+            anchor.current = e2.currentTarget;
+            if (open2) close();
+            else setView({
+              expanded: null
+            });
+          },
+          children: props.icon ?? jsxRuntimeExports.jsx(SvgMore, {
+            "aria-hidden": true
+          })
+        }),
+        panel2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "dialog",
+          "aria-label": panel2.label,
+          ...surface2,
+          className: cx(surface2.className, panel2.className),
+          children: panel2.render(() => close(true))
+        }, panel2.label) : menu2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
+          role: "menu",
+          "aria-label": `${props.name} actions`,
+          ...surface2,
+          children: props.items.map((item2) => jsxRuntimeExports.jsxs(reactExports.Fragment, {
+            children: [
+              pickButton(item2, item2.submenu ? () => setView({
+                expanded: menu2.expanded === item2.label ? null : item2.label
+              }) : item2.panel ? () => setView({
+                panelOf: item2.label
+              }) : pick(item2), item2.submenu ? {
+                expanded: menu2.expanded === item2.label
+              } : void 0),
+              item2.submenu && menu2.expanded === item2.label ? item2.submenu.map((sub2) => pickButton(sub2, pick(sub2), {
+                className: minervaTheme.menuSubItem
+              })) : null
+            ]
+          }, item2.label))
+        }, "menu") : null
+      ]
+    });
+  }
+  function ChannelMenu(props) {
+    const { chip: chip2, state } = props;
+    const editing = useAuthorChannelNav();
+    const sc2 = findChannel(state, chip2.sourceId);
+    if ((editing == null ? void 0 : editing.contrastEditable) === false || !sc2 || !isGmmEligible(sc2, state.sourceChannels)) {
+      return null;
+    }
+    const { groupId, groupRowId: rowId } = chip2;
+    return jsxRuntimeExports.jsx(MoreMenu, {
+      name: sc2.name,
+      items: [
+        {
+          label: "Reset to auto limits",
+          onSelect: () => void resetContrastToAuto(sc2.id, groupId && rowId ? {
+            groupId,
+            rowId
+          } : void 0)
+        }
+      ]
+    });
+  }
+  const clamp = "_clamp_1629x_5";
+  const open = "_open_1629x_14";
+  const more = "_more_1629x_33";
+  const less$2 = "_less_1629x_47";
+  const styles$u = {
+    clamp,
+    open,
+    more,
+    less: less$2
+  };
+  const MORE_GAP = 6;
+  const MORE_CH = 7.5;
+  const reserve = (hidden) => MORE_GAP + MORE_CH * (1 + String(hidden).length);
+  function ClampedChips(props) {
+    const { rows: rows2, open: open2, sig } = props;
+    const ref = reactExports.useRef(null);
+    const [fit, setFit] = reactExports.useState(null);
+    const focusNext = reactExports.useRef(null);
+    const firstHidden = reactExports.useRef(0);
+    reactExports.useLayoutEffect(() => {
+      const el2 = ref.current;
+      if (!el2) return;
+      const measure = () => {
+        const list2 = [
+          ...el2.querySelectorAll(":scope > div:not([data-aux])")
+        ];
+        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
+        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
+        const cut = (k2) => list2.slice(k2).filter((c2) => !isSep(c2)).length;
+        let n2 = list2.length;
+        const tops = [
+          ...new Set(list2.map((c2) => c2.offsetTop))
+        ].sort((a2, b2) => a2 - b2);
+        if (tops.length > rows2) {
+          const lastTop = tops[rows2 - 1];
+          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
+          while (n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > el2.clientWidth - reserve(cut(n2)))) {
+            n2--;
+          }
+        }
+        for (const [i2, c2] of list2.entries()) {
+          c2.style.visibility = !open2 && i2 >= n2 ? "hidden" : "";
+        }
+        const hidden = cut(n2);
+        firstHidden.current = n2;
+        const last2 = list2[n2 - 1];
+        const left = last2 ? end(last2) + MORE_GAP : 0;
+        const top2 = last2 ? last2.offsetTop : 0;
+        setFit((f2) => !hidden ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
+          hidden,
+          left,
+          top: top2
+        });
+      };
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(el2);
+      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
+      return () => ro.disconnect();
+    }, [
+      open2,
+      sig,
+      rows2
+    ]);
+    reactExports.useEffect(() => {
+      var _a2;
+      const el2 = ref.current;
+      const target = focusNext.current;
+      if (!el2 || target === null) return;
+      const to = target === "more" ? el2.querySelector(`.${styles$u.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
+      if (!to) return;
+      focusNext.current = null;
+      to.focus();
+    });
+    return jsxRuntimeExports.jsxs("div", {
+      ref,
+      className: cx(styles$u.clamp, open2 && styles$u.open, props.className),
+      style: {
+        "--rows": rows2
+      },
+      children: [
+        props.children,
+        !fit ? null : open2 ? props.onClose ? jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$u.less),
+          title: "Show fewer",
+          "aria-label": "Show fewer",
+          onClick: () => {
+            var _a2;
+            focusNext.current = "more";
+            (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
+          },
+          children: jsxRuntimeExports.jsx(ChevronIcon, {
+            direction: "up"
+          })
+        }) : null : jsxRuntimeExports.jsx("button", {
+          type: "button",
+          className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$u.more),
+          style: {
+            left: fit.left,
+            top: fit.top
+          },
+          title: "Show all",
+          onClick: () => {
+            focusNext.current = firstHidden.current;
+            props.onOpen();
+          },
+          children: `+${fit.hidden}`
+        })
+      ]
+    });
+  }
+  const CONTROLS = "button, input, select, textarea, a, label[for], [contenteditable='true']";
+  const inCard = (e2) => e2.currentTarget.contains(e2.target);
+  function card(onSelect, opts) {
+    const onClick = (e2) => {
+      if (inCard(e2) && !e2.target.closest(CONTROLS)) onSelect();
+    };
+    return {
+      onClick,
+      onFocus: (opts == null ? void 0 : opts.focus) ? (e2) => {
+        const target = e2.target;
+        if (inCard(e2) && target.matches(":focus-visible")) onSelect();
+      } : void 0
+    };
+  }
+  const authorPanel = "_authorPanel_1boc5_3";
+  const authorPanelBody = "_authorPanelBody_1boc5_14";
+  const emptyMessage = "_emptyMessage_1boc5_21";
+  const thinScrollbar = "_thinScrollbar_1boc5_30";
+  const panel$1 = {
+    authorPanel,
+    authorPanelBody,
+    emptyMessage,
+    thinScrollbar
+  };
+  const SvgAxisBreak = (props) => reactExports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 180 50",
+    fill: "none",
+    width: "1em",
+    height: "1em",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M0 25H54M78 25H180M48 45L60 5M72 45L84 5",
+    stroke: "currentColor",
+    strokeWidth: 6,
+    strokeLinejoin: "miter"
+  }));
+  function NumberField$1(props) {
+    const { value, onCommit, className: className2, ...input2 } = props;
+    const [draft, setDraft] = reactExports.useState(null);
+    const cancel = reactExports.useRef(false);
+    const start = reactExports.useRef("");
+    const finish = (raw2) => {
+      setDraft(null);
+      const skip = cancel.current || raw2 === start.current;
+      cancel.current = false;
+      const n2 = Number.parseFloat(raw2);
+      if (!skip && Number.isFinite(n2)) onCommit(n2);
+    };
+    return jsxRuntimeExports.jsx("input", {
+      ...input2,
+      className: cx(minervaTheme.input, className2),
+      type: "text",
+      inputMode: "decimal",
+      value: draft ?? value,
+      onFocus: (e2) => {
+        start.current = e2.currentTarget.value;
+        setDraft(start.current);
+        e2.currentTarget.select();
+      },
+      onChange: (e2) => setDraft(e2.target.value),
+      onBlur: (e2) => finish(e2.currentTarget.value),
+      onKeyDown: (e2) => {
+        if (e2.key !== "Enter" && e2.key !== "Escape") return;
+        e2.preventDefault();
+        cancel.current = e2.key === "Escape";
+        e2.currentTarget.blur();
+      }
+    });
+  }
   const HISTOGRAM_TRIM_FRACTION = 5e-3;
   function firstTrimBin(yValues) {
     let total = 0;
@@ -97400,7 +99460,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const rangeInputMin = "_rangeInputMin_h9ja8_140";
   const rangeInputMax = "_rangeInputMax_h9ja8_147";
   const limitInput = "_limitInput_h9ja8_186";
-  const styles$y = {
+  const styles$t = {
     wrap: wrap$2,
     histogramHost,
     histogramPlot,
@@ -97747,7 +99807,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       commitRange(lo, hi2);
     };
     const limitField = (which) => jsxRuntimeExports.jsx(NumberField$1, {
-      className: styles$y.limitInput,
+      className: styles$t.limitInput,
       value: formatContrastLimit(snapContrastLimit(which === "minimum" ? props.lowerLimit : props.upperLimit, fractional), range2),
       "aria-label": `${props.channelLabel} contrast ${which} value`,
       onCommit: (n2) => which === "minimum" ? commitTyped(n2, props.upperLimit) : commitTyped(props.lowerLimit, n2)
@@ -97762,27 +99822,27 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const histogramClipWidth = (maxFrac - minFrac) * histogramViewWidth;
     const trimmed = chart.startBin > 0;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$y.wrap,
+      className: styles$t.wrap,
       children: [
         limitField("minimum"),
         jsxRuntimeExports.jsx("div", {
-          className: styles$y.histogramHost,
+          className: styles$t.histogramHost,
           style: props.r != null && props.g != null && props.b != null ? {
             "--histogram-color": `rgb(${props.r},${props.g},${props.b})`
           } : void 0,
           children: jsxRuntimeExports.jsxs("div", {
-            className: cx(styles$y.histogramPlot, trimmed && styles$y.histogramPlotTrimmed),
+            className: cx(styles$t.histogramPlot, trimmed && styles$t.histogramPlotTrimmed),
             children: [
               trimmed ? jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: cx(minervaTheme.focusRing, styles$y.axisBreak),
+                className: cx(minervaTheme.focusRing, styles$t.axisBreak),
                 title: "Full range",
                 "aria-label": `${props.channelLabel} full histogram range`,
                 onClick: () => setExpanded(true),
                 children: jsxRuntimeExports.jsx(SvgAxisBreak, {})
               }) : null,
               jsxRuntimeExports.jsxs("svg", {
-                className: styles$y.histogramSvg,
+                className: styles$t.histogramSvg,
                 viewBox: "1.15 0 96.7 11",
                 preserveAspectRatio: "none",
                 role: "img",
@@ -97814,22 +99874,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                     clipPath: `url(#${histogramClipId}-frame)`,
                     children: [
                       jsxRuntimeExports.jsx("path", {
-                        className: cx(styles$y.histogramFill, styles$y.histogramOutOfRange),
+                        className: cx(styles$t.histogramFill, styles$t.histogramOutOfRange),
                         d: histFillPath
                       }),
                       jsxRuntimeExports.jsx("path", {
-                        className: cx(styles$y.histogramLine, styles$y.histogramOutOfRange),
+                        className: cx(styles$t.histogramLine, styles$t.histogramOutOfRange),
                         d: histLinePath
                       }),
                       jsxRuntimeExports.jsxs("g", {
                         clipPath: `url(#${histogramClipId})`,
                         children: [
                           jsxRuntimeExports.jsx("path", {
-                            className: styles$y.histogramFill,
+                            className: styles$t.histogramFill,
                             d: histFillPath
                           }),
                           jsxRuntimeExports.jsx("path", {
-                            className: styles$y.histogramLine,
+                            className: styles$t.histogramLine,
                             d: histLinePath
                           })
                         ]
@@ -97839,18 +99899,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 ]
               }),
               jsxRuntimeExports.jsx("div", {
-                className: cx(styles$y.histogramLoading, props.histogramLoading && styles$y.histogramLoadingVisible),
+                className: cx(styles$t.histogramLoading, props.histogramLoading && styles$t.histogramLoadingVisible),
                 title: "Loading histogram\u2026",
                 children: jsxRuntimeExports.jsx("div", {
                   className: minervaTheme.spinnerSm
                 })
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$y.sliderRow,
+                className: styles$t.sliderRow,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     type: "range",
-                    className: cx(styles$y.rangeInput, styles$y.rangeInputMin),
+                    className: cx(styles$t.rangeInput, styles$t.rangeInputMin),
                     min: 0,
                     max: scale2.sliderSteps,
                     value: sliderMin,
@@ -97865,7 +99925,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   jsxRuntimeExports.jsx("input", {
                     type: "range",
-                    className: cx(styles$y.rangeInput, styles$y.rangeInputMax),
+                    className: cx(styles$t.rangeInput, styles$t.rangeInputMax),
                     min: 0,
                     max: scale2.sliderSteps,
                     value: sliderMax,
@@ -97886,123 +99946,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const SvgEye = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-  }), reactExports.createElement("circle", {
-    cx: 12,
-    cy: 12,
-    r: 3
-  }));
-  const SvgEyeOff = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"
-  }));
-  function PanelButton({ active: active2, className: className2, type = "button", ...rest2 }) {
-    return jsxRuntimeExports.jsx("button", {
-      type,
-      className: cx(className2, active2 && minervaTheme.controlActive),
-      ...rest2
-    });
-  }
-  function PanelIconButton({ variant = "header", className: className2, ...rest2 }) {
-    return jsxRuntimeExports.jsx(PanelButton, {
-      className: cx(variant === "row" ? minervaTheme.controlRow : minervaTheme.control, className2),
-      ...rest2
-    });
-  }
-  function PanelActionButton({ className: className2, ...rest2 }) {
-    return jsxRuntimeExports.jsx(PanelButton, {
-      className: cx(minervaTheme.control, minervaTheme.controlText, className2),
-      ...rest2
-    });
-  }
-  const quiet = "_quiet_mc5no_2";
-  const note = "_note_mc5no_7";
-  const cursorHintHost = "_cursorHintHost_mc5no_15";
-  const cursorHint = "_cursorHint_mc5no_15";
-  const styles$x = {
-    quiet,
-    note,
-    cursorHintHost,
-    cursorHint
-  };
-  function CursorHint(props) {
-    const [pos, setPos] = reactExports.useState(null);
-    const track = (e2) => {
-      if (props.enabled) setPos({
-        x: e2.clientX,
-        y: e2.clientY
-      });
-    };
-    return jsxRuntimeExports.jsxs("span", {
-      className: cx(styles$x.cursorHintHost, props.className),
-      onPointerEnter: track,
-      onPointerMove: track,
-      onPointerLeave: () => setPos(null),
-      children: [
-        props.children,
-        props.enabled && pos ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$x.cursorHint,
-          style: {
-            "--hint-x": `${pos.x}px`,
-            "--hint-y": `${pos.y}px`
-          },
-          children: props.label
-        }), document.body) : null
-      ]
-    });
-  }
-  function ChannelVisibilitySwatch(props) {
-    const { visible, blocked } = props;
-    return jsxRuntimeExports.jsxs(CursorHint, {
-      enabled: Boolean(blocked),
-      label: VIEWER_INTENSITY_LIMIT_HINT,
-      children: [
-        props.children ? jsxRuntimeExports.jsx("span", {
-          className: styles$x.note,
-          children: props.children
-        }) : null,
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          variant: "row",
-          className: cx((!visible || props.dim) && styles$x.quiet),
-          title: blocked ? void 0 : props.title,
-          "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
-          "aria-pressed": visible,
-          "aria-disabled": blocked || void 0,
-          disabled: props.disabled,
-          onClick: (e2) => {
-            if (!blocked) props.onClick(e2);
-          },
-          children: visible ? jsxRuntimeExports.jsx(SvgEye, {
-            "aria-hidden": true
-          }) : jsxRuntimeExports.jsx(SvgEyeOff, {
-            "aria-hidden": true
-          })
-        })
-      ]
-    });
-  }
   function TrashIcon({ size = 14 }) {
     return jsxRuntimeExports.jsx("svg", {
       "aria-hidden": "true",
@@ -98015,52 +99958,53 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       })
     });
   }
-  const stack = "_stack_6tqpm_1";
-  const addDock = "_addDock_6tqpm_12";
-  const splitArea = "_splitArea_6tqpm_21";
-  const splitTop = "_splitTop_6tqpm_28";
-  const splitGrow = "_splitGrow_6tqpm_38";
-  const splitFixed = "_splitFixed_6tqpm_46";
-  const addStrip = "_addStrip_6tqpm_57";
-  const addStripRow = "_addStripRow_6tqpm_68";
-  const dropZone = "_dropZone_6tqpm_82";
-  const dropZoneTitle = "_dropZoneTitle_6tqpm_92";
-  const orDivider = "_orDivider_6tqpm_98";
-  const urlRow = "_urlRow_6tqpm_109";
-  const urlField = "_urlField_6tqpm_118";
-  const urlInput = "_urlInput_6tqpm_124";
-  const urlAdd = "_urlAdd_6tqpm_132";
-  const windowDrop = "_windowDrop_6tqpm_166";
-  const importError = "_importError_6tqpm_225";
-  const fieldLabel = "_fieldLabel_6tqpm_238";
-  const typeOverlay = "_typeOverlay_6tqpm_252";
-  const typeOverlayBackdrop = "_typeOverlayBackdrop_6tqpm_264";
-  const typeOverlayCard = "_typeOverlayCard_6tqpm_270";
-  const typeOverlayFields = "_typeOverlayFields_6tqpm_284";
-  const typeOverlayFile = "_typeOverlayFile_6tqpm_294";
-  const typeRow = "_typeRow_6tqpm_303";
-  const typeChipActive = "_typeChipActive_6tqpm_311";
-  const typeChipSuggested = "_typeChipSuggested_6tqpm_315";
-  const typeChipMuted = "_typeChipMuted_6tqpm_320";
-  const typeFooter = "_typeFooter_6tqpm_334";
-  const typeImport = "_typeImport_6tqpm_343";
-  const typeSection = "_typeSection_6tqpm_350";
-  const imageCard = "_imageCard_6tqpm_358";
-  const fileAccessRow = "_fileAccessRow_6tqpm_371";
-  const fileAccessName = "_fileAccessName_6tqpm_387";
-  const fileAccessAction = "_fileAccessAction_6tqpm_397";
-  const pointBackdrop = "_pointBackdrop_6tqpm_405";
-  const pointPopup = "_pointPopup_6tqpm_416";
-  const imageCardHeader = "_imageCardHeader_6tqpm_424";
-  const imageCardText = "_imageCardText_6tqpm_432";
-  const imageCardTitle = "_imageCardTitle_6tqpm_440";
-  const imageCardMeta = "_imageCardMeta_6tqpm_448";
-  const imageCardActions = "_imageCardActions_6tqpm_454";
-  const imageCardTextCompact = "_imageCardTextCompact_6tqpm_463";
-  const imageCardTitleCompact = "_imageCardTitleCompact_6tqpm_474";
-  const stackLines = "_stackLines_6tqpm_480";
-  const imageCardRow = "_imageCardRow_6tqpm_490";
-  const styles$w = {
+  const stack = "_stack_sbgqo_1";
+  const addDock = "_addDock_sbgqo_12";
+  const splitArea = "_splitArea_sbgqo_21";
+  const splitTop = "_splitTop_sbgqo_28";
+  const splitGrow = "_splitGrow_sbgqo_38";
+  const splitFixed = "_splitFixed_sbgqo_46";
+  const addStrip = "_addStrip_sbgqo_57";
+  const addStripRow = "_addStripRow_sbgqo_68";
+  const dropZone = "_dropZone_sbgqo_82";
+  const dropZoneTitle = "_dropZoneTitle_sbgqo_92";
+  const orDivider = "_orDivider_sbgqo_98";
+  const urlRow = "_urlRow_sbgqo_109";
+  const urlField = "_urlField_sbgqo_118";
+  const urlInput = "_urlInput_sbgqo_124";
+  const urlAdd = "_urlAdd_sbgqo_132";
+  const windowDrop = "_windowDrop_sbgqo_166";
+  const importError = "_importError_sbgqo_225";
+  const fieldLabel = "_fieldLabel_sbgqo_238";
+  const typeOverlay = "_typeOverlay_sbgqo_252";
+  const typeOverlayBackdrop = "_typeOverlayBackdrop_sbgqo_264";
+  const typeOverlayCard = "_typeOverlayCard_sbgqo_270";
+  const typeOverlayFields = "_typeOverlayFields_sbgqo_284";
+  const typeOverlayFile = "_typeOverlayFile_sbgqo_294";
+  const typeRow = "_typeRow_sbgqo_303";
+  const typeChipActive = "_typeChipActive_sbgqo_311";
+  const typeChipSuggested = "_typeChipSuggested_sbgqo_315";
+  const typeChipMuted = "_typeChipMuted_sbgqo_320";
+  const typeFooter = "_typeFooter_sbgqo_334";
+  const typeImport = "_typeImport_sbgqo_343";
+  const typeSection = "_typeSection_sbgqo_350";
+  const imageCard = "_imageCard_sbgqo_358";
+  const fileAccessRow = "_fileAccessRow_sbgqo_371";
+  const fileAccessName = "_fileAccessName_sbgqo_387";
+  const fileAccessAction = "_fileAccessAction_sbgqo_397";
+  const pointBackdrop = "_pointBackdrop_sbgqo_405";
+  const pointPopup = "_pointPopup_sbgqo_416";
+  const imageCardHeader = "_imageCardHeader_sbgqo_424";
+  const imageCardText = "_imageCardText_sbgqo_432";
+  const imageCardTitle = "_imageCardTitle_sbgqo_440";
+  const imageCardMeta = "_imageCardMeta_sbgqo_448";
+  const imageCardActions = "_imageCardActions_sbgqo_454";
+  const imageCardTextCompact = "_imageCardTextCompact_sbgqo_463";
+  const imageCardTitleCompact = "_imageCardTitleCompact_sbgqo_474";
+  const stackLines = "_stackLines_sbgqo_480";
+  const imageCardRow = "_imageCardRow_sbgqo_490";
+  const imageCardSelected = "_imageCardSelected_sbgqo_508";
+  const styles$s = {
     stack,
     addDock,
     splitArea,
@@ -98105,42 +100049,43 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     imageCardTextCompact,
     imageCardTitleCompact,
     stackLines,
-    imageCardRow
+    imageCardRow,
+    imageCardSelected
   };
   function ImportOverlay(props) {
     const busy = props.busy === true;
     return reactDomExports.createPortal(jsxRuntimeExports.jsxs("div", {
-      className: styles$w.typeOverlay,
+      className: styles$s.typeOverlay,
       role: "dialog",
       "aria-modal": "true",
       "aria-busy": busy,
       "aria-labelledby": props.titleId,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$w.typeOverlayBackdrop,
+          className: styles$s.typeOverlayBackdrop,
           "aria-hidden": "true"
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: `${minervaTheme.surface} ${styles$w.typeOverlayCard}`,
+          className: `${minervaTheme.surface} ${styles$s.typeOverlayCard}`,
           children: [
             jsxRuntimeExports.jsx("div", {
               id: props.titleId,
-              className: styles$w.typeOverlayFile,
+              className: styles$s.typeOverlayFile,
               title: props.title,
               children: props.title
             }),
             props.children != null ? jsxRuntimeExports.jsx("fieldset", {
               disabled: props.importDisabled,
-              className: styles$w.typeOverlayFields,
+              className: styles$s.typeOverlayFields,
               children: props.children
             }) : null,
             props.error ? jsxRuntimeExports.jsx("div", {
-              className: styles$w.importError,
+              className: styles$s.importError,
               role: "alert",
               children: props.error
             }) : null,
             jsxRuntimeExports.jsxs("div", {
-              className: styles$w.typeFooter,
+              className: styles$s.typeFooter,
               children: [
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
@@ -98150,7 +100095,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
                   type: "button",
-                  className: styles$w.typeImport,
+                  className: styles$s.typeImport,
                   disabled: props.importDisabled,
                   onClick: props.onImport,
                   children: busy ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
@@ -98180,16 +100125,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M.75,3.82c0-.93.75-1.67,1.67-1.67h3.77c.45,0,.86.2,1.14.54l1.23,1.14h5.02c.93,0,1.67.75,1.67,1.67v6.69c0,.93-.75,1.67-1.67,1.67H2.42c-.93,0-1.67-.75-1.67-1.67V3.82Z"
   }));
-  const authorPanel = "_authorPanel_1boc5_3";
-  const authorPanelBody = "_authorPanelBody_1boc5_14";
-  const emptyMessage = "_emptyMessage_1boc5_21";
-  const thinScrollbar = "_thinScrollbar_1boc5_30";
-  const panel$1 = {
-    authorPanel,
-    authorPanelBody,
-    emptyMessage,
-    thinScrollbar
-  };
   const CELL_OUTLINE_RGB = [
     [
       82,
@@ -98241,7 +100176,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-f6EFuYBA.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-bG5jEZTi.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -99001,10 +100936,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const accessPrompt = "_accessPrompt_jtb6j_159";
   const loading = "_loading_jtb6j_169";
   const row = "_row_jtb6j_183";
-  const swatch$1 = "_swatch_jtb6j_195";
+  const swatch$2 = "_swatch_jtb6j_195";
   const swatchPending = "_swatchPending_jtb6j_210";
   const name$4 = "_name_jtb6j_215";
-  const styles$v = {
+  const styles$r = {
     attach,
     attachBtn,
     attachLabel,
@@ -99020,7 +100955,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     accessPrompt,
     loading,
     row,
-    swatch: swatch$1,
+    swatch: swatch$2,
     swatchPending,
     name: name$4
   };
@@ -99084,7 +101019,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function TableLoading() {
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$v.loading,
+      className: styles$r.loading,
       children: [
         jsxRuntimeExports.jsx("div", {
           className: minervaTheme.spinnerSm,
@@ -99227,7 +101162,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       children: [
         label2,
         jsxRuntimeExports.jsx("select", {
-          className: styles$v.field,
+          className: styles$r.field,
           value,
           "aria-label": `${label2} column`,
           onChange: (e2) => onChange(e2.target.value),
@@ -99239,7 +101174,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$v.colPick,
+      className: styles$r.colPick,
       children: [
         props.id != null && props.onId ? select("ID", props.id, props.onId) : null,
         select("Name", props.name, props.onName)
@@ -99263,11 +101198,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function FeatureTableGlyph(props) {
     const { wait: wait2, folder, title: title7, ariaLabel, onClick } = props;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$v.attach,
+      className: styles$r.attach,
       children: [
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: `${minervaTheme.focusRing} ${styles$v.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
+          className: `${minervaTheme.focusRing} ${styles$r.attachBtn}${wait2 ? ` ${minervaTheme.busyOverlay}` : ""}`,
           disabled: wait2 || onClick == null,
           title: title7,
           "aria-label": ariaLabel,
@@ -99280,7 +101215,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }) : jsxRuntimeExports.jsx(TableIcon, {})
         }),
         jsxRuntimeExports.jsx("span", {
-          className: styles$v.attachLabel,
+          className: styles$r.attachLabel,
           children: "Class table"
         })
       ]
@@ -99365,12 +101300,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onImport: () => void attach2(),
       children: [
         masks.length > 1 ? jsxRuntimeExports.jsx("div", {
-          className: styles$v.colPick,
+          className: styles$r.colPick,
           children: jsxRuntimeExports.jsxs("label", {
             children: [
               "Mask",
               jsxRuntimeExports.jsx("select", {
-                className: styles$v.field,
+                className: styles$r.field,
                 value: maskId,
                 "aria-label": "Mask",
                 onChange: (e2) => setMaskId(e2.target.value),
@@ -99448,10 +101383,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$v.toolbar,
+          className: styles$r.toolbar,
           children: [
             jsxRuntimeExports.jsx("input", {
-              className: styles$v.field,
+              className: styles$r.field,
               type: "text",
               value: list2.filter,
               placeholder: "Filter classes",
@@ -99464,7 +101399,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$v.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$r.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, true);
@@ -99473,7 +101408,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }),
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$v.textBtn}`,
+              className: `${minervaTheme.focusRing} ${styles$r.textBtn}`,
               disabled: readOnly2,
               onClick: () => {
                 if (waypointId && !readOnly2) setAllClassesVisible(waypointId, featureTableId, false);
@@ -99485,7 +101420,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         jsxRuntimeExports.jsxs("div", {
           ref: scrollerRef,
-          className: `${styles$v.scroller} ${panel$1.thinScrollbar}`,
+          className: `${styles$r.scroller} ${panel$1.thinScrollbar}`,
           onScroll: () => {
             const el2 = scrollerRef.current;
             if (!el2) return;
@@ -99493,7 +101428,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           children: [
             overlay ? jsxRuntimeExports.jsx("div", {
-              className: styles$v.accessPrompt,
+              className: styles$r.accessPrompt,
               children: overlay
             }) : null,
             showBusy && !overlay ? jsxRuntimeExports.jsx(TableLoading, {}) : null,
@@ -99503,7 +101438,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 position: "relative"
               },
               children: list2.rows.map((row2, i2) => jsxRuntimeExports.jsxs("div", {
-                className: styles$v.row,
+                className: styles$r.row,
                 style: {
                   top: (list2.loadedOffset + i2) * ROW_H
                 },
@@ -99517,9 +101452,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   }),
                   row2.color ? jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$v.swatch}`,
+                    className: `${minervaTheme.focusRing} ${styles$r.swatch}`,
                     style: {
-                      backgroundColor: `#${rgbToHex(row2.color)}`
+                      backgroundColor: `#${rgbToHex$1(row2.color)}`
                     },
                     "aria-label": `Change color of ${row2.name}`,
                     disabled: fadeColors || readOnly2,
@@ -99529,19 +101464,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                       const pos = colorPickerAnchorPosition(e2.currentTarget.getBoundingClientRect());
                       setPicker({
                         name: row2.name,
-                        hex: rgbToHex(color2),
+                        hex: rgbToHex$1(color2),
                         ...pos
                       });
                     }
                   }) : jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${styles$v.swatch} ${styles$v.swatchPending} ${minervaTheme.busyOverlay}`,
+                    className: `${styles$r.swatch} ${styles$r.swatchPending} ${minervaTheme.busyOverlay}`,
                     "aria-label": `Assigning color for ${row2.name}\u2026`,
                     disabled: true
                   }),
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$v.name}`,
+                    className: `${minervaTheme.focusRing} ${styles$r.name}`,
                     title: row2.visible ? `Hide ${row2.name}` : `Show ${row2.name}`,
                     "aria-pressed": row2.visible,
                     disabled: readOnly2,
@@ -99600,7 +101535,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$v.textBtn}`,
+      className: `${minervaTheme.focusRing} ${styles$r.textBtn}`,
       disabled: !hasView,
       onClick: () => resetClassView(waypoint.id, featureTableId),
       children: "Reset"
@@ -99627,14 +101562,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     if (!hasIngestedFeatureTable(featureTableId) && !needsReselect) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$v.root,
+      className: styles$r.root,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$v.toolbar,
+          className: styles$r.toolbar,
           children: waypoint ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
             children: [
               jsxRuntimeExports.jsx("span", {
-                className: styles$v.viewTitle,
+                className: styles$r.viewTitle,
                 title: waypoint.title,
                 children: waypoint.title.trim() || "Untitled waypoint"
               }),
@@ -99644,7 +101579,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               })
             ]
           }) : jsxRuntimeExports.jsx("span", {
-            className: styles$v.readOnlyNote,
+            className: styles$r.readOnlyNote,
             children: waypointCount === 0 ? "Add a waypoint to customize classes." : "Select a waypoint to customize classes."
           })
         }),
@@ -99664,7 +101599,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }),
           overlay: needsReselect ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: `${minervaTheme.focusRing} ${styles$v.textBtn}`,
+            className: `${minervaTheme.focusRing} ${styles$r.textBtn}`,
             onClick: () => void restoreFile(),
             children: "Choose file again"
           }) : null
@@ -99684,18 +101619,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     ]);
     if (featureTables.length === 0) return null;
     return jsxRuntimeExports.jsx("div", {
-      className: styles$v.waypointClasses,
+      className: styles$r.waypointClasses,
       children: featureTables.map((featureTable) => {
         const label2 = maskNames.get(featureTable.sourceChannelId) ?? "Mask";
         const loaded = hasIngestedFeatureTable(featureTable.id);
         return jsxRuntimeExports.jsxs("div", {
-          className: styles$v.root,
+          className: styles$r.root,
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$v.toolbar,
+              className: styles$r.toolbar,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$v.viewTitle,
+                  className: styles$r.viewTitle,
                   title: label2,
                   children: label2
                 }),
@@ -99710,7 +101645,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               waypoint,
               readOnly: readOnly2
             }) : jsxRuntimeExports.jsx("span", {
-              className: styles$v.readOnlyNote,
+              className: styles$r.readOnlyNote,
               children: "Table not loaded. Choose the file again in the channel panel."
             })
           ]
@@ -100150,7 +102085,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   const maskVizIconFull = "_maskVizIconFull_e9v6q_143";
   const maskVizSwatchWhite = "_maskVizSwatchWhite_e9v6q_144";
   const maskVizSwatchRandom = "_maskVizSwatchRandom_e9v6q_145";
-  const styles$u = {
+  const styles$q = {
     channelRow,
     channelRowMain,
     channelRowTitle,
@@ -100200,7 +102135,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             awaitingColor: void 0
           } : gc2)
         }));
-        lockRow(target.groupId, target.rowId);
       }
     }
     useAppStore.getState().clearChannelRendering();
@@ -100230,9 +102164,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       g: g2,
       b: b2
     });
+    if (target.scope === "group") lockRow(target.groupId, target.rowId);
   }
   function ChannelColorPicker(props) {
-    const { target } = props;
+    const [target] = reactExports.useState(() => props.target);
     const [color2, setColor] = reactExports.useState(() => {
       const doc = useDocumentStore.getState();
       return colorOfTarget(target, useAppStore.getState().channelRendering, flattenImageChannelsInDocumentOrder(doc.images), doc.channelGroups);
@@ -100260,7 +102195,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         setColor(next2);
         previewLiveColor(target, next2);
       },
-      onClose: props.onClose
+      onClose: props.onClose,
+      head: props.head,
+      body: props.body
     });
   }
   function ChannelColorButton(props) {
@@ -100280,7 +102217,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function MaskVizButton(props) {
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: cx(minervaTheme.focusRing, styles$u.maskVizOption, props.active && styles$u.maskVizOptionActive),
+      className: cx(minervaTheme.focusRing, styles$q.maskVizOption, props.active && styles$q.maskVizOptionActive),
       "aria-pressed": props.active,
       title: props.label,
       "aria-label": props.label,
@@ -100298,19 +102235,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (classColors) colorLabel = "Class colors";
     else if (colored) colorLabel = "Shuffle colors";
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$u.maskModeControls,
+      className: styles$q.maskModeControls,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$u.maskModeGroup,
+          className: styles$q.maskModeGroup,
           children: [
             jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$u.maskVizToggle,
+              className: styles$q.maskVizToggle,
               "aria-label": `${ariaLabel} fill`,
               children: [
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: value.style === "outline",
                   label: "Outline",
-                  iconClass: styles$u.maskVizIconOutline,
+                  iconClass: styles$q.maskVizIconOutline,
                   onClick: () => onChange({
                     ...value,
                     style: "outline"
@@ -100319,7 +102256,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: value.style === "full",
                   label: "Full",
-                  iconClass: styles$u.maskVizIconFull,
+                  iconClass: styles$q.maskVizIconFull,
                   onClick: () => onChange({
                     ...value,
                     style: "full"
@@ -100328,22 +102265,22 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$u.maskModeGroupLabel,
+              className: styles$q.maskModeGroupLabel,
               children: "Fill"
             })
           ]
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$u.maskModeGroup,
+          className: styles$q.maskModeGroup,
           children: [
             jsxRuntimeExports.jsxs("fieldset", {
-              className: styles$u.maskVizToggle,
+              className: styles$q.maskVizToggle,
               "aria-label": `${ariaLabel} color`,
               children: [
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: value.color === "white",
                   label: "White",
-                  iconClass: styles$u.maskVizSwatchWhite,
+                  iconClass: styles$q.maskVizSwatchWhite,
                   onClick: () => onChange({
                     ...value,
                     color: "white"
@@ -100352,7 +102289,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 jsxRuntimeExports.jsx(MaskVizButton, {
                   active: colored,
                   label: colorLabel,
-                  iconClass: styles$u.maskVizSwatchRandom,
+                  iconClass: styles$q.maskVizSwatchRandom,
                   onClick: () => onChange(classColors ? {
                     ...value,
                     color: "random"
@@ -100361,7 +102298,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$u.maskModeGroupLabel,
+              className: styles$q.maskModeGroupLabel,
               children: "Color"
             })
           ]
@@ -100459,42 +102396,41 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ...props.root,
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: cx(styles$u.channelRow, fitting && minervaTheme.busyOverlay),
+          className: cx(styles$q.channelRow, fitting && minervaTheme.busyOverlay),
           "aria-busy": fitting || void 0,
           title: fitting ? "Fitting contrast\u2026" : void 0,
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: cx(styles$u.channelRowMain, mask && styles$u.channelRowMainMask),
+              className: cx(styles$q.channelRowMain, mask && !props.mid && styles$q.channelRowMainMask),
               children: [
                 jsxRuntimeExports.jsx("div", {
-                  className: styles$u.channelRowTitle,
+                  className: styles$q.channelRowTitle,
                   children: props.label
                 }),
-                jsxRuntimeExports.jsxs("div", {
-                  className: styles$u.channelRowMid,
-                  children: [
-                    contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
-                      ...contrast,
-                      histogramLoading: histogramLoading2
-                    }) : null,
-                    mask ? jsxRuntimeExports.jsx(MaskModeControls, {
-                      value: effectiveMaskVisualization(gc2 ?? sc2),
-                      ariaLabel: `Mask display for ${sc2.name}`,
-                      classColors: tableId != null,
-                      onChange: syncMask
-                    }) : null
-                  ]
+                jsxRuntimeExports.jsx("div", {
+                  className: styles$q.channelRowMid,
+                  children: props.mid ?? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+                    children: [
+                      contrast ? jsxRuntimeExports.jsx(ChannelContrastEditor, {
+                        ...contrast,
+                        histogramLoading: histogramLoading2
+                      }) : null,
+                      mask ? jsxRuntimeExports.jsx(MaskModeControls, {
+                        value: effectiveMaskVisualization(gc2 ?? sc2),
+                        ariaLabel: `Mask display for ${sc2.name}`,
+                        classColors: tableId != null,
+                        onChange: syncMask
+                      }) : null
+                    ]
+                  })
                 }),
                 jsxRuntimeExports.jsxs("div", {
-                  className: styles$u.channelRowTrailing,
+                  className: styles$q.channelRowTrailing,
                   children: [
-                    table2 ? table2.maskAction : rgbDisplay ? null : jsxRuntimeExports.jsx(ChannelColorButton, {
+                    table2 ? table2.maskAction : props.mid || rgbDisplay ? null : jsxRuntimeExports.jsx(ChannelColorButton, {
                       busy: palettePendingIds.includes(sc2.id),
                       ariaLabel: `Change color of ${sc2.name}`,
-                      onClick: (e2) => {
-                        e2.stopPropagation();
-                        toggleColor(e2.currentTarget);
-                      }
+                      onClick: (e2) => toggleColor(e2.currentTarget)
                     }),
                     props.actions
                   ]
@@ -100502,7 +102438,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               ]
             }),
             (table2 == null ? void 0 : table2.maskFooter) ? jsxRuntimeExports.jsx("div", {
-              className: styles$u.maskControlsPanel,
+              className: styles$q.maskControlsPanel,
               children: table2.maskFooter
             }) : null
           ]
@@ -100514,1974 +102450,66 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function arrayMove(array, from, to) {
-    const newArray = array.slice();
-    newArray.splice(to < 0 ? newArray.length + to : to, 0, newArray.splice(from, 1)[0]);
-    return newArray;
-  }
-  function getSortedRects(items, rects) {
-    return items.reduce((accumulator, id2, index2) => {
-      const rect = rects.get(id2);
-      if (rect) {
-        accumulator[index2] = rect;
-      }
-      return accumulator;
-    }, Array(items.length));
-  }
-  function isValidIndex(index2) {
-    return index2 !== null && index2 >= 0;
-  }
-  function itemsEqual(a2, b2) {
-    if (a2 === b2) {
-      return true;
-    }
-    if (a2.length !== b2.length) {
-      return false;
-    }
-    for (let i2 = 0; i2 < a2.length; i2++) {
-      if (a2[i2] !== b2[i2]) {
-        return false;
-      }
-    }
-    return true;
-  }
-  function normalizeDisabled(disabled2) {
-    if (typeof disabled2 === "boolean") {
-      return {
-        draggable: disabled2,
-        droppable: disabled2
-      };
-    }
-    return disabled2;
-  }
-  const rectSortingStrategy = (_ref) => {
-    let { rects, activeIndex, overIndex, index: index2 } = _ref;
-    const newRects = arrayMove(rects, overIndex, activeIndex);
-    const oldRect = rects[index2];
-    const newRect = newRects[index2];
-    if (!newRect || !oldRect) {
-      return null;
-    }
-    return {
-      x: newRect.left - oldRect.left,
-      y: newRect.top - oldRect.top,
-      scaleX: newRect.width / oldRect.width,
-      scaleY: newRect.height / oldRect.height
-    };
-  };
-  const defaultScale$1 = {
-    scaleX: 1,
-    scaleY: 1
-  };
-  const verticalListSortingStrategy = (_ref) => {
-    var _rects$activeIndex;
-    let { activeIndex, activeNodeRect: fallbackActiveRect, index: index2, rects, overIndex } = _ref;
-    const activeNodeRect = (_rects$activeIndex = rects[activeIndex]) != null ? _rects$activeIndex : fallbackActiveRect;
-    if (!activeNodeRect) {
-      return null;
-    }
-    if (index2 === activeIndex) {
-      const overIndexRect = rects[overIndex];
-      if (!overIndexRect) {
-        return null;
-      }
-      return {
-        x: 0,
-        y: activeIndex < overIndex ? overIndexRect.top + overIndexRect.height - (activeNodeRect.top + activeNodeRect.height) : overIndexRect.top - activeNodeRect.top,
-        ...defaultScale$1
-      };
-    }
-    const itemGap = getItemGap$1(rects, index2, activeIndex);
-    if (index2 > activeIndex && index2 <= overIndex) {
-      return {
-        x: 0,
-        y: -activeNodeRect.height - itemGap,
-        ...defaultScale$1
-      };
-    }
-    if (index2 < activeIndex && index2 >= overIndex) {
-      return {
-        x: 0,
-        y: activeNodeRect.height + itemGap,
-        ...defaultScale$1
-      };
-    }
-    return {
-      x: 0,
-      y: 0,
-      ...defaultScale$1
-    };
-  };
-  function getItemGap$1(clientRects, index2, activeIndex) {
-    const currentRect = clientRects[index2];
-    const previousRect = clientRects[index2 - 1];
-    const nextRect = clientRects[index2 + 1];
-    if (!currentRect) {
-      return 0;
-    }
-    if (activeIndex < index2) {
-      return previousRect ? currentRect.top - (previousRect.top + previousRect.height) : nextRect ? nextRect.top - (currentRect.top + currentRect.height) : 0;
-    }
-    return nextRect ? nextRect.top - (currentRect.top + currentRect.height) : previousRect ? currentRect.top - (previousRect.top + previousRect.height) : 0;
-  }
-  const ID_PREFIX = "Sortable";
-  const Context = React$2.createContext({
-    activeIndex: -1,
-    containerId: ID_PREFIX,
-    disableTransforms: false,
-    items: [],
-    overIndex: -1,
-    useDragOverlay: false,
-    sortedRects: [],
-    strategy: rectSortingStrategy,
-    disabled: {
-      draggable: false,
-      droppable: false
-    }
-  });
-  function SortableContext(_ref) {
-    let { children, id: id2, items: userDefinedItems, strategy = rectSortingStrategy, disabled: disabledProp = false } = _ref;
-    const { active: active2, dragOverlay, droppableRects, over, measureDroppableContainers } = useDndContext();
-    const containerId = useUniqueId(ID_PREFIX, id2);
-    const useDragOverlay = Boolean(dragOverlay.rect !== null);
-    const items = reactExports.useMemo(() => userDefinedItems.map((item2) => typeof item2 === "object" && "id" in item2 ? item2.id : item2), [
-      userDefinedItems
-    ]);
-    const isDragging = active2 != null;
-    const activeIndex = active2 ? items.indexOf(active2.id) : -1;
-    const overIndex = over ? items.indexOf(over.id) : -1;
-    const previousItemsRef = reactExports.useRef(items);
-    const itemsHaveChanged = !itemsEqual(items, previousItemsRef.current);
-    const disableTransforms = overIndex !== -1 && activeIndex === -1 || itemsHaveChanged;
-    const disabled2 = normalizeDisabled(disabledProp);
-    useIsomorphicLayoutEffect$1(() => {
-      if (itemsHaveChanged && isDragging) {
-        measureDroppableContainers(items);
-      }
-    }, [
-      itemsHaveChanged,
-      items,
-      isDragging,
-      measureDroppableContainers
-    ]);
-    reactExports.useEffect(() => {
-      previousItemsRef.current = items;
-    }, [
-      items
-    ]);
-    const contextValue = reactExports.useMemo(() => ({
-      activeIndex,
-      containerId,
-      disabled: disabled2,
-      disableTransforms,
-      items,
-      overIndex,
-      useDragOverlay,
-      sortedRects: getSortedRects(items, droppableRects),
-      strategy
-    }), [
-      activeIndex,
-      containerId,
-      disabled2.draggable,
-      disabled2.droppable,
-      disableTransforms,
-      items,
-      overIndex,
-      droppableRects,
-      useDragOverlay,
-      strategy
-    ]);
-    return React$2.createElement(Context.Provider, {
-      value: contextValue
-    }, children);
-  }
-  const defaultNewIndexGetter = (_ref) => {
-    let { id: id2, items, activeIndex, overIndex } = _ref;
-    return arrayMove(items, activeIndex, overIndex).indexOf(id2);
-  };
-  const defaultAnimateLayoutChanges = (_ref2) => {
-    let { containerId, isSorting, wasDragging, index: index2, items, newIndex, previousItems, previousContainerId, transition } = _ref2;
-    if (!transition || !wasDragging) {
-      return false;
-    }
-    if (previousItems !== items && index2 === newIndex) {
-      return false;
-    }
-    if (isSorting) {
-      return true;
-    }
-    return newIndex !== index2 && containerId === previousContainerId;
-  };
-  const defaultTransition = {
-    duration: 200,
-    easing: "ease"
-  };
-  const transitionProperty = "transform";
-  const disabledTransition = CSS.Transition.toString({
-    property: transitionProperty,
-    duration: 0,
-    easing: "linear"
-  });
-  const defaultAttributes = {
-    roleDescription: "sortable"
-  };
-  function useDerivedTransform(_ref) {
-    let { disabled: disabled2, index: index2, node: node2, rect } = _ref;
-    const [derivedTransform, setDerivedtransform] = reactExports.useState(null);
-    const previousIndex = reactExports.useRef(index2);
-    useIsomorphicLayoutEffect$1(() => {
-      if (!disabled2 && index2 !== previousIndex.current && node2.current) {
-        const initial = rect.current;
-        if (initial) {
-          const current = getClientRect(node2.current, {
-            ignoreTransform: true
-          });
-          const delta = {
-            x: initial.left - current.left,
-            y: initial.top - current.top,
-            scaleX: initial.width / current.width,
-            scaleY: initial.height / current.height
-          };
-          if (delta.x || delta.y) {
-            setDerivedtransform(delta);
-          }
-        }
-      }
-      if (index2 !== previousIndex.current) {
-        previousIndex.current = index2;
-      }
-    }, [
-      disabled2,
-      index2,
-      node2,
-      rect
-    ]);
-    reactExports.useEffect(() => {
-      if (derivedTransform) {
-        setDerivedtransform(null);
-      }
-    }, [
-      derivedTransform
-    ]);
-    return derivedTransform;
-  }
-  function useSortable(_ref) {
-    let { animateLayoutChanges = defaultAnimateLayoutChanges, attributes: userDefinedAttributes, disabled: localDisabled, data: customData, getNewIndex = defaultNewIndexGetter, id: id2, strategy: localStrategy, resizeObserverConfig, transition = defaultTransition } = _ref;
-    const { items, containerId, activeIndex, disabled: globalDisabled, disableTransforms, sortedRects, overIndex, useDragOverlay, strategy: globalStrategy } = reactExports.useContext(Context);
-    const disabled2 = normalizeLocalDisabled(localDisabled, globalDisabled);
-    const index2 = items.indexOf(id2);
-    const data2 = reactExports.useMemo(() => ({
-      sortable: {
-        containerId,
-        index: index2,
-        items
-      },
-      ...customData
-    }), [
-      containerId,
-      customData,
-      index2,
-      items
-    ]);
-    const itemsAfterCurrentSortable = reactExports.useMemo(() => items.slice(items.indexOf(id2)), [
-      items,
-      id2
-    ]);
-    const { rect, node: node2, isOver, setNodeRef: setDroppableNodeRef } = useDroppable({
-      id: id2,
-      data: data2,
-      disabled: disabled2.droppable,
-      resizeObserverConfig: {
-        updateMeasurementsFor: itemsAfterCurrentSortable,
-        ...resizeObserverConfig
-      }
-    });
-    const { active: active2, activatorEvent, activeNodeRect, attributes: attributes2, setNodeRef: setDraggableNodeRef, listeners: listeners2, isDragging, over, setActivatorNodeRef, transform } = useDraggable({
-      id: id2,
-      data: data2,
-      attributes: {
-        ...defaultAttributes,
-        ...userDefinedAttributes
-      },
-      disabled: disabled2.draggable
-    });
-    const setNodeRef = useCombinedRefs(setDroppableNodeRef, setDraggableNodeRef);
-    const isSorting = Boolean(active2);
-    const displaceItem = isSorting && !disableTransforms && isValidIndex(activeIndex) && isValidIndex(overIndex);
-    const shouldDisplaceDragSource = !useDragOverlay && isDragging;
-    const dragSourceDisplacement = shouldDisplaceDragSource && displaceItem ? transform : null;
-    const strategy = localStrategy != null ? localStrategy : globalStrategy;
-    const finalTransform = displaceItem ? dragSourceDisplacement != null ? dragSourceDisplacement : strategy({
-      rects: sortedRects,
-      activeNodeRect,
-      activeIndex,
-      overIndex,
-      index: index2
-    }) : null;
-    const newIndex = isValidIndex(activeIndex) && isValidIndex(overIndex) ? getNewIndex({
-      id: id2,
-      items,
-      activeIndex,
-      overIndex
-    }) : index2;
-    const activeId = active2 == null ? void 0 : active2.id;
-    const previous2 = reactExports.useRef({
-      activeId,
-      items,
-      newIndex,
-      containerId
-    });
-    const itemsHaveChanged = items !== previous2.current.items;
-    const shouldAnimateLayoutChanges = animateLayoutChanges({
-      active: active2,
-      containerId,
-      isDragging,
-      isSorting,
-      id: id2,
-      index: index2,
-      items,
-      newIndex: previous2.current.newIndex,
-      previousItems: previous2.current.items,
-      previousContainerId: previous2.current.containerId,
-      transition,
-      wasDragging: previous2.current.activeId != null
-    });
-    const derivedTransform = useDerivedTransform({
-      disabled: !shouldAnimateLayoutChanges,
-      index: index2,
-      node: node2,
-      rect
-    });
-    reactExports.useEffect(() => {
-      if (isSorting && previous2.current.newIndex !== newIndex) {
-        previous2.current.newIndex = newIndex;
-      }
-      if (containerId !== previous2.current.containerId) {
-        previous2.current.containerId = containerId;
-      }
-      if (items !== previous2.current.items) {
-        previous2.current.items = items;
-      }
-    }, [
-      isSorting,
-      newIndex,
-      containerId,
-      items
-    ]);
-    reactExports.useEffect(() => {
-      if (activeId === previous2.current.activeId) {
-        return;
-      }
-      if (activeId != null && previous2.current.activeId == null) {
-        previous2.current.activeId = activeId;
-        return;
-      }
-      const timeoutId = setTimeout(() => {
-        previous2.current.activeId = activeId;
-      }, 50);
-      return () => clearTimeout(timeoutId);
-    }, [
-      activeId
-    ]);
-    return {
-      active: active2,
-      activeIndex,
-      attributes: attributes2,
-      data: data2,
-      rect,
-      index: index2,
-      newIndex,
-      items,
-      isOver,
-      isSorting,
-      isDragging,
-      listeners: listeners2,
-      node: node2,
-      overIndex,
-      over,
-      setNodeRef,
-      setActivatorNodeRef,
-      setDroppableNodeRef,
-      setDraggableNodeRef,
-      transform: derivedTransform != null ? derivedTransform : finalTransform,
-      transition: getTransition()
-    };
-    function getTransition() {
-      if (derivedTransform || itemsHaveChanged && previous2.current.newIndex === index2) {
-        return disabledTransition;
-      }
-      if (shouldDisplaceDragSource && !isKeyboardEvent(activatorEvent) || !transition) {
-        return void 0;
-      }
-      if (isSorting || shouldAnimateLayoutChanges) {
-        return CSS.Transition.toString({
-          ...transition,
-          property: transitionProperty
-        });
-      }
-      return void 0;
-    }
-  }
-  function normalizeLocalDisabled(localDisabled, globalDisabled) {
-    var _localDisabled$dragga, _localDisabled$droppa;
-    if (typeof localDisabled === "boolean") {
-      return {
-        draggable: localDisabled,
-        droppable: false
-      };
-    }
-    return {
-      draggable: (_localDisabled$dragga = localDisabled == null ? void 0 : localDisabled.draggable) != null ? _localDisabled$dragga : globalDisabled.draggable,
-      droppable: (_localDisabled$droppa = localDisabled == null ? void 0 : localDisabled.droppable) != null ? _localDisabled$droppa : globalDisabled.droppable
-    };
-  }
-  function hasSortableData(entry) {
-    if (!entry) {
-      return false;
-    }
-    const data2 = entry.data.current;
-    if (data2 && "sortable" in data2 && typeof data2.sortable === "object" && "containerId" in data2.sortable && "items" in data2.sortable && "index" in data2.sortable) {
-      return true;
-    }
-    return false;
-  }
-  const directions = [
-    KeyboardCode.Down,
-    KeyboardCode.Right,
-    KeyboardCode.Up,
-    KeyboardCode.Left
-  ];
-  const sortableKeyboardCoordinates = (event, _ref) => {
-    let { context: { active: active2, collisionRect, droppableRects, droppableContainers, over, scrollableAncestors } } = _ref;
-    if (directions.includes(event.code)) {
-      event.preventDefault();
-      if (!active2 || !collisionRect) {
-        return;
-      }
-      const filteredContainers = [];
-      droppableContainers.getEnabled().forEach((entry) => {
-        if (!entry || entry != null && entry.disabled) {
-          return;
-        }
-        const rect = droppableRects.get(entry.id);
-        if (!rect) {
-          return;
-        }
-        switch (event.code) {
-          case KeyboardCode.Down:
-            if (collisionRect.top < rect.top) {
-              filteredContainers.push(entry);
-            }
-            break;
-          case KeyboardCode.Up:
-            if (collisionRect.top > rect.top) {
-              filteredContainers.push(entry);
-            }
-            break;
-          case KeyboardCode.Left:
-            if (collisionRect.left > rect.left) {
-              filteredContainers.push(entry);
-            }
-            break;
-          case KeyboardCode.Right:
-            if (collisionRect.left < rect.left) {
-              filteredContainers.push(entry);
-            }
-            break;
-        }
-      });
-      const collisions = closestCorners({
-        collisionRect,
-        droppableRects,
-        droppableContainers: filteredContainers
-      });
-      let closestId = getFirstCollision(collisions, "id");
-      if (closestId === (over == null ? void 0 : over.id) && collisions.length > 1) {
-        closestId = collisions[1].id;
-      }
-      if (closestId != null) {
-        const activeDroppable = droppableContainers.get(active2.id);
-        const newDroppable = droppableContainers.get(closestId);
-        const newRect = newDroppable ? droppableRects.get(newDroppable.id) : null;
-        const newNode = newDroppable == null ? void 0 : newDroppable.node.current;
-        if (newNode && newRect && activeDroppable && newDroppable) {
-          const newScrollAncestors = getScrollableAncestors(newNode);
-          const hasDifferentScrollAncestors = newScrollAncestors.some((element2, index2) => scrollableAncestors[index2] !== element2);
-          const hasSameContainer = isSameContainer(activeDroppable, newDroppable);
-          const isAfterActive = isAfter(activeDroppable, newDroppable);
-          const offset = hasDifferentScrollAncestors || !hasSameContainer ? {
-            x: 0,
-            y: 0
-          } : {
-            x: isAfterActive ? collisionRect.width - newRect.width : 0,
-            y: isAfterActive ? collisionRect.height - newRect.height : 0
-          };
-          const rectCoordinates = {
-            x: newRect.left,
-            y: newRect.top
-          };
-          const newCoordinates = offset.x && offset.y ? rectCoordinates : subtract$3(rectCoordinates, offset);
-          return newCoordinates;
-        }
-      }
-    }
-    return void 0;
-  };
-  function isSameContainer(a2, b2) {
-    if (!hasSortableData(a2) || !hasSortableData(b2)) {
-      return false;
-    }
-    return a2.data.current.sortable.containerId === b2.data.current.sortable.containerId;
-  }
-  function isAfter(a2, b2) {
-    if (!hasSortableData(a2) || !hasSortableData(b2)) {
-      return false;
-    }
-    if (!isSameContainer(a2, b2)) {
-      return false;
-    }
-    return a2.data.current.sortable.index < b2.data.current.sortable.index;
-  }
-  const handle$3 = "_handle_d3k8g_2";
-  const dragging = "_dragging_d3k8g_17";
-  const styles$t = {
-    handle: handle$3,
-    dragging
-  };
-  const draggingClass = styles$t.dragging;
-  const dragHandleClass = cx(minervaTheme.focusRing, minervaTheme.bare, styles$t.handle);
-  const alongList = ({ transform }) => ({
-    ...transform,
-    x: 0
-  });
-  const innermost = (args) => {
-    const area2 = (id2) => {
-      const r2 = args.droppableRects.get(id2);
-      return r2 ? r2.width * r2.height : Number.POSITIVE_INFINITY;
-    };
-    return pointerWithin(args).sort((a2, b2) => area2(a2.id) - area2(b2.id));
-  };
-  const nameOf = (item2) => {
-    var _a2;
-    return String(((_a2 = item2 == null ? void 0 : item2.data.current) == null ? void 0 : _a2.name) ?? "item");
-  };
-  const onOther = (active2, over) => over && over.id !== active2.id ? over : null;
-  const accessibility = {
-    announcements: {
-      onDragStart: ({ active: active2 }) => `Picked up ${nameOf(active2)}.`,
-      onDragOver: ({ active: active2, over }) => {
-        const target = onOther(active2, over);
-        return target ? `Over ${nameOf(target)}.` : void 0;
-      },
-      onDragEnd: ({ active: active2, over }) => {
-        const target = onOther(active2, over);
-        return target ? `Dropped ${nameOf(active2)} on ${nameOf(target)}.` : `Dropped ${nameOf(active2)}.`;
-      },
-      onDragCancel: ({ active: active2 }) => `Put back ${nameOf(active2)}.`
-    }
-  };
-  function DragDrop(props) {
-    const pointer = useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: 4
-      }
-    });
-    const keyboard = useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates
-    });
-    const sensors = useSensors(pointer, props.sortable ? keyboard : null);
-    const drop = ({ active: active2, over }) => {
-      if ((over == null ? void 0 : over.id) === active2.id) return;
-      props.onDrop(active2, over);
-    };
-    return jsxRuntimeExports.jsx(DndContext, {
-      accessibility,
-      sensors,
-      collisionDetection: props.sortable ? closestCenter : innermost,
-      modifiers: props.sortable ? [
-        alongList
-      ] : void 0,
-      onDragEnd: drop,
-      children: props.sortable ? jsxRuntimeExports.jsx(SortableContext, {
-        items: props.sortable,
-        strategy: verticalListSortingStrategy,
-        children: props.children
-      }) : props.children
-    });
-  }
-  const SvgPlus = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z"
-  }));
-  function makeGroupChannelRow(sc2, slotIndex, sourceChannels2) {
-    const [srcLo, srcHi] = effectiveSourceLimits(sc2);
-    const seed = planarRgbDisplayColor(sc2, sourceChannels2) ?? seedRgbForGroupChannelIndex(slotIndex);
-    return {
-      id: crypto.randomUUID(),
-      lowerLimit: srcLo,
-      upperLimit: srcHi,
-      color: sc2.color ?? seed,
-      channelId: sc2.id,
-      ...isMaskChannel(sc2) ? {
-        maskVisualization: sc2.maskVisualization ?? DEFAULT_MASK_VISUALIZATION
-      } : {}
-    };
-  }
-  const RGB_UNIT_CHIP_HEX = "cc00ff";
-  function buildState(args) {
-    const sourceChannels2 = flattenImageChannelsInDocumentOrder(args.images);
-    const filled = applyVisibilityTransition(sourceChannels2, args.groups, args.stack, args.rows, {
-      kind: "sync"
-    });
-    const activeGroup = args.activeGroupId ? args.groups.find((g2) => g2.id === args.activeGroupId) : void 0;
-    const capVis = {
-      channels: sourceChannels2,
-      activeGroup,
-      channelGroups: args.groups,
-      stackVisibilities: filled.channelVisibilities,
-      groupRowVisibilities: filled.channelGroupRowVisibilities
-    };
-    const painted = /* @__PURE__ */ new Set();
-    for (const im of args.images) {
-      for (const layer2 of paintedIntensityLayers(im.id, capVis)) {
-        painted.add(layer2.sc.id);
-      }
-    }
-    for (const sc2 of sourceChannels2) {
-      if (isMaskChannel(sc2) && isMaskSourceRendered({
-        sc: sc2,
-        channelGroups: args.groups,
-        stackVisibilities: filled.channelVisibilities,
-        groupRowVisibilities: filled.channelGroupRowVisibilities
-      })) {
-        painted.add(sc2.id);
-      }
-    }
-    return {
-      images: args.images,
-      groups: args.groups,
-      sourceChannels: sourceChannels2,
-      activeGroupId: args.activeGroupId,
-      activeGroup,
-      stackVisibilities: filled.channelVisibilities,
-      groupRowVisibilities: filled.channelGroupRowVisibilities,
-      paintedIds: painted,
-      imageLabels: uniqueImageDisplayLabels(args.images),
-      channelRendering: args.channelRendering
-    };
-  }
-  function useChannelState() {
-    const images = useDocumentStore((s2) => s2.images);
-    const groups2 = useDocumentStore((s2) => s2.channelGroups);
-    const activeGroupId = useAppStore((s2) => s2.activeChannelGroupId);
-    const stack2 = useAppStore((s2) => s2.channelVisibilities);
-    const rows2 = useAppStore((s2) => s2.channelGroupRowVisibilities);
-    const channelRendering = useAppStore((s2) => {
-      var _a2;
-      return ((_a2 = s2.channelRendering) == null ? void 0 : _a2.kind) === "color" ? s2.channelRendering : null;
-    });
-    return reactExports.useMemo(() => buildState({
-      images,
-      groups: groups2,
-      activeGroupId,
-      stack: stack2,
-      rows: rows2,
-      channelRendering
-    }), [
-      images,
-      groups2,
-      activeGroupId,
-      stack2,
-      rows2,
-      channelRendering
-    ]);
-  }
-  function getChannelState() {
-    var _a2;
-    const doc = useDocumentStore.getState();
-    const app = useAppStore.getState();
-    return buildState({
-      images: doc.images,
-      groups: doc.channelGroups,
-      activeGroupId: app.activeChannelGroupId,
-      stack: app.channelVisibilities,
-      rows: app.channelGroupRowVisibilities,
-      channelRendering: ((_a2 = app.channelRendering) == null ? void 0 : _a2.kind) === "color" ? app.channelRendering : null
-    });
-  }
-  function findChannel(state, sourceId) {
-    return findSourceChannel(state.sourceChannels, sourceId);
-  }
-  function channelsOfImage(state, imageId) {
-    return state.sourceChannels.filter((sc2) => sc2.imageId === imageId);
-  }
-  function isRgbImage(state, imageId) {
-    return isRgbDisplaySource(channelsOfImage(state, imageId).filter(isImageChannel));
-  }
-  function membershipsOf(state, sourceId) {
-    const out = [];
-    for (const group2 of state.groups) {
-      const row2 = group2.channels.find((gc2) => gc2.channelId === sourceId);
-      if (row2) out.push({
-        group: group2,
-        row: row2
-      });
-    }
-    return out;
-  }
-  function rowInGroup(group2, sourceId) {
-    return group2 == null ? void 0 : group2.channels.find((gc2) => gc2.channelId === sourceId);
-  }
-  function isRowVisible(state, rowId) {
-    return isGroupRowVisible(state.groupRowVisibilities, rowId);
-  }
-  function homeMembership(state, sourceId) {
-    const all2 = membershipsOf(state, sourceId);
-    return all2.find((m2) => isRowVisible(state, m2.row.id)) ?? all2.find((m2) => m2.group.id === state.activeGroupId) ?? all2[0] ?? null;
-  }
-  function isChannelShown(state, sourceId) {
-    return isShownViaRow(state, sourceId) || isShownOwnStyle(state, sourceId);
-  }
-  function isShownViaRow(state, sourceId) {
-    return membershipsOf(state, sourceId).some((m2) => isRowVisible(state, m2.row.id));
-  }
-  function isShownOwnStyle(state, sourceId) {
-    return membershipsOf(state, sourceId).length > 0 ? isOwnStyleShown(state.stackVisibilities, sourceId) : isStackVisible(state.stackVisibilities, sourceId);
-  }
-  function isDrawnOwnStyle(state, sourceId) {
-    return !isShownViaRow(state, sourceId) && isShownOwnStyle(state, sourceId);
-  }
-  function withoutOwnStyle(stack2, ids2) {
-    const out = {
-      ...stack2
-    };
-    for (const id2 of ids2) delete out[ownStyleKey(id2)];
-    return out;
-  }
-  function isChannelPainted(state, sourceId) {
-    return state.paintedIds.has(sourceId);
-  }
-  function displayHex(state, sourceId, row2) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2 || row2 && isAwaitingColor(row2)) return "";
-    return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
-  }
-  function shownHex(state, sourceId) {
-    var _a2;
-    return displayHex(state, sourceId, (_a2 = homeMembership(state, sourceId)) == null ? void 0 : _a2.row);
-  }
-  function editorChip(state, sourceId, groupId) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2) return null;
-    const pick = groupId ? membershipsOf(state, sourceId).find((m2) => m2.group.id === groupId) : isShownViaRow(state, sourceId) ? homeMembership(state, sourceId) : null;
-    const visible = pick ? isRowVisible(state, pick.row.id) : isShownOwnStyle(state, sourceId);
-    return {
-      key: `editor:${(pick == null ? void 0 : pick.group.id) ?? "src"}:${sourceId}`,
-      sourceId,
-      visible,
-      groupId: (pick == null ? void 0 : pick.group.id) ?? null,
-      groupRowId: pick == null ? void 0 : pick.row.id
-    };
-  }
-  function exceedsCap(state, imageId, next2) {
-    return vivIntensityCapExceeded(imageId, {
-      channels: state.sourceChannels,
-      activeGroup: state.activeGroup,
-      channelGroups: state.groups,
-      stackVisibilities: next2.stack,
-      groupRowVisibilities: next2.rows
-    });
-  }
-  function fitsCap(state, sourceIds, next2) {
-    const images = /* @__PURE__ */ new Set();
-    for (const id2 of sourceIds) {
-      const sc2 = findChannel(state, id2);
-      if (sc2 && isImageChannel(sc2)) images.add(sc2.imageId);
-    }
-    for (const imageId of images) {
-      if (exceedsCap(state, imageId, next2)) return false;
-    }
-    return true;
-  }
-  function commitVis(next2) {
-    const app = useAppStore.getState();
-    app.setChannelGroupRowVisibilities(next2.rows);
-    app.setChannelVisibilities(next2.stack);
-  }
-  function commitGroups(nextGroups) {
-    useDocumentStore.getState().setChannelGroups(nextGroups);
-    syncRowVisibilities(nextGroups);
-  }
-  function syncRowVisibilities(nextGroups) {
-    const app = useAppStore.getState();
-    app.setChannelGroupRowVisibilities(applyGroupRowVisibilities(nextGroups, app.channelGroupRowVisibilities, {
-      kind: "sync"
-    }, app.activeChannelGroupId));
-  }
-  function commitGroupsDroppingRows(before, nextGroups) {
-    const stillGrouped = new Set(nextGroups.flatMap((g2) => g2.channels.map((gc2) => gc2.channelId)));
-    const orphans = before.sourceChannels.filter((sc2) => !stillGrouped.has(sc2.id) && membershipsOf(before, sc2.id).length > 0);
-    const doc = useDocumentStore.getState();
-    let images = doc.images;
-    for (const sc2 of orphans) {
-      const home = homeMembership(before, sc2.id);
-      if (!sc2.color && home && isImageChannel(sc2)) {
-        images = patchSourceChannelOnImages(images, sc2.id, {
-          color: {
-            ...home.row.color
-          }
-        });
-      }
-    }
-    if (images !== doc.images) doc.setImagesAndChannelGroups(images, nextGroups);
-    else doc.setChannelGroups(nextGroups);
-    syncRowVisibilities(nextGroups);
-    if (orphans.length === 0) return;
-    const stack2 = {
-      ...useAppStore.getState().channelVisibilities
-    };
-    for (const sc2 of orphans) {
-      stack2[sc2.id] = isOwnStyleShown(before.stackVisibilities, sc2.id);
-      delete stack2[ownStyleKey(sc2.id)];
-    }
-    useAppStore.getState().setChannelVisibilities(stack2);
-  }
-  function adoptHomeStyle(state, rows2, recolor = /* @__PURE__ */ new Set()) {
-    for (const row2 of rows2) {
-      const home = homeMembership(state, row2.channelId);
-      if (!home || isDrawnOwnStyle(state, row2.channelId)) continue;
-      if (!recolor.has(row2.id)) row2.color = {
-        ...home.row.color
-      };
-      row2.lowerLimit = home.row.lowerLimit;
-      row2.upperLimit = home.row.upperLimit;
-      if (home.row.maskVisualization) {
-        row2.maskVisualization = home.row.maskVisualization;
-      }
-    }
-  }
-  function unitSourceIds(state, sourceId) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2) return [];
-    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
-      return channelsOfImage(state, sc2.imageId).filter(isImageChannel).map((c2) => c2.id);
-    }
-    return [
-      sc2.id
-    ];
-  }
-  function canShowChannel(state, sourceId) {
-    if (isChannelShown(state, sourceId)) return true;
-    const next2 = showChannelVis(state, sourceId);
-    return !next2 || fitsCap(state, unitSourceIds(state, sourceId), next2);
-  }
-  function showChannelVis(state, sourceId) {
-    const sc2 = findChannel(state, sourceId);
-    if (!sc2) return null;
-    const { stackVisibilities: stack2, groupRowVisibilities: rows2 } = state;
-    if (membershipsOf(state, sourceId).length > 0 && isImageChannel(sc2)) {
-      const next2 = {
-        ...stack2
-      };
-      for (const id2 of unitSourceIds(state, sourceId)) {
-        next2[ownStyleKey(id2)] = true;
-      }
-      return {
-        stack: next2,
-        rows: rows2
-      };
-    }
-    if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
-      const next2 = visibilitiesForRgbUnit({
-        rgbChannels: channelsOfImage(state, sc2.imageId),
-        channelGroups: state.groups,
-        groupRowVisibilities: rows2,
-        stackVisibilities: stack2,
-        visible: true
-      });
-      return {
-        stack: next2.channelVisibilities,
-        rows: next2.channelGroupRowVisibilities
-      };
-    }
-    const home = homeMembership(state, sourceId);
-    if (home) {
-      return {
-        stack: stack2,
-        rows: withGroupRowVisible(rows2, state.groups, home.row.id, true)
-      };
-    }
-    return {
-      stack: {
-        ...stack2,
-        [sourceId]: true
-      },
-      rows: rows2
-    };
-  }
-  function isGroupShown(state, group2) {
-    return group2.channels.some((gc2) => isRowVisible(state, gc2.id));
-  }
-  function groupShownVis(state, group2) {
-    const rows2 = {
-      ...state.groupRowVisibilities
-    };
-    for (const gc2 of group2.channels) rows2[gc2.id] = true;
-    return {
-      stack: withoutOwnStyle(state.stackVisibilities, group2.channels.map((gc2) => gc2.channelId)),
-      rows: rows2
-    };
-  }
-  function canShowGroup(state, group2) {
-    return isGroupShown(state, group2) || fitsCap(state, group2.channels.map((gc2) => gc2.channelId), groupShownVis(state, group2));
-  }
-  const channelActions = {
-    setChannelShown(sourceId, shown) {
-      const state = getChannelState();
-      const sc2 = findChannel(state, sourceId);
-      if (!sc2) return false;
-      if (shown) {
-        const next2 = showChannelVis(state, sourceId);
-        if (!next2 || !fitsCap(state, unitSourceIds(state, sourceId), next2)) {
-          return false;
-        }
-        commitVis(next2);
-        if (isImageChannel(sc2) && !isRgbImage(state, sc2.imageId)) {
-          void assignOwnStyleColor(sourceId);
-        }
-        return true;
-      }
-      const ids2 = unitSourceIds(state, sourceId);
-      if (isImageChannel(sc2) && isRgbImage(state, sc2.imageId)) {
-        const next2 = visibilitiesForRgbUnit({
-          rgbChannels: channelsOfImage(state, sc2.imageId),
-          channelGroups: state.groups,
-          groupRowVisibilities: state.groupRowVisibilities,
-          stackVisibilities: state.stackVisibilities,
-          visible: false
-        });
-        commitVis({
-          stack: withoutOwnStyle(next2.channelVisibilities, ids2),
-          rows: next2.channelGroupRowVisibilities
-        });
-        return true;
-      }
-      const rows2 = {
-        ...state.groupRowVisibilities
-      };
-      for (const m2 of membershipsOf(state, sourceId)) rows2[m2.row.id] = false;
-      commitVis({
-        stack: {
-          ...withoutOwnStyle(state.stackVisibilities, ids2),
-          [sourceId]: false
-        },
-        rows: rows2
-      });
-      return true;
-    },
-    setRowShown(groupId, sourceId, shown) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return false;
-      const ids2 = unitSourceIds(state, sourceId);
-      let rows2 = {
-        ...state.groupRowVisibilities
-      };
-      for (const id2 of ids2) {
-        const row2 = rowInGroup(group2, id2);
-        if (!row2) continue;
-        rows2 = shown ? withGroupRowVisible(rows2, state.groups, row2.id, true) : {
-          ...rows2,
-          [row2.id]: false
-        };
-      }
-      const next2 = {
-        stack: shown ? withoutOwnStyle(state.stackVisibilities, ids2) : state.stackVisibilities,
-        rows: rows2
-      };
-      if (shown && !fitsCap(state, ids2, next2)) return false;
-      commitVis(next2);
-      return true;
-    },
-    setGroupShown(groupId, shown) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return false;
-      if (shown) {
-        const next2 = groupShownVis(state, group2);
-        const ids2 = group2.channels.map((gc2) => gc2.channelId);
-        if (!fitsCap(state, ids2, next2)) return false;
-        commitVis(next2);
-        return true;
-      }
-      const rows2 = {
-        ...state.groupRowVisibilities
-      };
-      for (const gc2 of group2.channels) rows2[gc2.id] = false;
-      commitVis({
-        stack: state.stackVisibilities,
-        rows: rows2
-      });
-      return true;
-    },
-    toggleRowShown(groupId, sourceId) {
-      const state = getChannelState();
-      const row2 = rowInGroup(state.groups.find((g2) => g2.id === groupId), sourceId);
-      if (!row2) return false;
-      const show = !isRowVisible(state, row2.id);
-      return channelActions.setRowShown(groupId, sourceId, show) && show;
-    },
-    toggleFromImage(sourceId) {
-      const state = getChannelState();
-      if (isChannelShown(state, sourceId)) {
-        channelActions.setChannelShown(sourceId, false);
-        return false;
-      }
-      const group2 = state.activeGroup;
-      return group2 && rowInGroup(group2, sourceId) ? channelActions.setRowShown(group2.id, sourceId, true) : channelActions.setChannelShown(sourceId, true);
-    },
-    renameChannel(sourceId, name2) {
-      const trimmed = name2.trim();
-      if (!trimmed) return;
-      const doc = useDocumentStore.getState();
-      doc.setImages(patchSourceChannelOnImages(doc.images, sourceId, {
-        name: trimmed
-      }));
-    },
-    showGroup(groupId) {
-      useAppStore.getState().showOnlyChannelGroup(groupId);
-    },
-    clearGroup() {
-      useAppStore.getState().clearActiveChannelGroup();
-    },
-    addToGroup(groupId, sourceId, before, styleGroupId) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return;
-      const ids2 = unitSourceIds(state, sourceId).filter((id2) => !rowInGroup(group2, id2));
-      if (ids2.length === 0) return;
-      const wasShown = isChannelShown(state, sourceId);
-      const newRows = ids2.flatMap((id2, i2) => {
-        const sc2 = findChannel(state, id2);
-        return sc2 ? [
-          makeGroupChannelRow(sc2, group2.channels.length + i2, state.sourceChannels)
-        ] : [];
-      });
-      const beforeIds = new Set(before ? unitSourceIds(state, before) : []);
-      const at = group2.channels.findIndex((r2) => beforeIds.has(r2.channelId));
-      const channels2 = [
-        ...group2.channels
-      ];
-      channels2.splice(at < 0 ? channels2.length : at, 0, ...newRows);
-      const nextGroup = {
-        ...group2,
-        channels: channels2
-      };
-      const recolorable = new Set(recolorableRows(nextGroup, state.sourceChannels).map((gc2) => gc2.id));
-      const recolor = new Set(newRows.filter((row2) => recolorable.has(row2.id) && !isChannelPainted(state, row2.channelId)).map((row2) => row2.id));
-      const optimize = recolor.size > 0 && canOptimize(nextGroup, state.sourceChannels);
-      adoptHomeStyle(state, newRows, recolor);
-      const styleGroup = state.groups.find((g2) => g2.id === styleGroupId);
-      const fitless = /* @__PURE__ */ new Set();
-      for (const row2 of newRows) {
-        const from = rowInGroup(styleGroup, row2.channelId);
-        if (!from) continue;
-        row2.lowerLimit = from.lowerLimit;
-        row2.upperLimit = from.upperLimit;
-        if (from.maskVisualization) {
-          row2.maskVisualization = from.maskVisualization;
-        }
-        if (!isGroupRowAwaitingFit(from.id)) fitless.add(row2.id);
-      }
-      if (optimize) {
-        for (const row2 of newRows) {
-          if (recolor.has(row2.id)) {
-            row2.color = {
-              ...AWAITING_COLOR
-            };
-            row2.awaitingColor = true;
-          }
-        }
-      }
-      awaitGroupRowFits(newRows.filter((row2) => !fitless.has(row2.id)));
-      const nextGroups = state.groups.map((g2) => g2.id === groupId ? nextGroup : g2);
-      commitGroups(nextGroups);
-      const show = wasShown || state.activeGroupId === groupId;
-      const after = getChannelState();
-      let rows2 = {
-        ...after.groupRowVisibilities
-      };
-      for (const row2 of newRows) {
-        rows2 = show ? withGroupRowVisible(rows2, nextGroups, row2.id, true) : {
-          ...rows2,
-          [row2.id]: false
-        };
-      }
-      const next2 = {
-        stack: withoutOwnStyle(after.stackVisibilities, ids2),
-        rows: rows2
-      };
-      if (show && !fitsCap(after, ids2, next2)) {
-        for (const row2 of newRows) next2.rows[row2.id] = false;
-      }
-      commitVis(next2);
-      if (optimize) colorAwaitingRows(groupId);
-    },
-    moveInGroup(groupId, sourceId, to) {
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!group2) return;
-      const moving = new Set(unitSourceIds(state, sourceId));
-      const target = new Set(unitSourceIds(state, to));
-      const isMoving = (r2) => moving.has(r2.channelId);
-      const isTarget = (r2) => target.has(r2.channelId);
-      const from = group2.channels.findIndex(isMoving);
-      const toIndex = group2.channels.findIndex(isTarget);
-      if (from < 0 || toIndex < 0 || from === toIndex) return;
-      const rows2 = group2.channels.filter(isMoving);
-      const rest2 = group2.channels.filter((r2) => !isMoving(r2));
-      const at = from < toIndex ? rest2.findLastIndex(isTarget) + 1 : rest2.findIndex(isTarget);
-      rest2.splice(at, 0, ...rows2);
-      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
-        ...g2,
-        channels: rest2
-      } : g2));
-    },
-    removeFromGroup(groupId, sourceId) {
-      const state = getChannelState();
-      const ids2 = new Set(unitSourceIds(state, sourceId));
-      commitGroupsDroppingRows(state, state.groups.map((g2) => g2.id === groupId ? {
-        ...g2,
-        channels: g2.channels.filter((gc2) => !ids2.has(gc2.channelId))
-      } : g2));
-    },
-    createGroupFromView() {
-      const state = getChannelState();
-      const ids2 = state.sourceChannels.filter((sc2) => state.paintedIds.has(sc2.id) && !isShownViaRow(state, sc2.id)).map((sc2) => sc2.id);
-      const unique = [
-        ...new Set(ids2.flatMap((id2) => unitSourceIds(state, id2)))
-      ];
-      const rows2 = unique.flatMap((id2, i2) => {
-        const sc2 = findChannel(state, id2);
-        return sc2 ? [
-          makeGroupChannelRow(sc2, i2, state.sourceChannels)
-        ] : [];
-      });
-      adoptHomeStyle(state, rows2);
-      awaitGroupRowFits(rows2);
-      const group2 = {
-        id: crypto.randomUUID(),
-        name: `Group ${state.groups.length + 1}`,
-        channels: rows2
-      };
-      commitGroups([
-        ...state.groups,
-        group2
-      ]);
-      channelActions.showGroup(group2.id);
-      return group2.id;
-    },
-    renameGroup(groupId, name2) {
-      const trimmed = name2.trim();
-      const state = getChannelState();
-      const group2 = state.groups.find((g2) => g2.id === groupId);
-      if (!trimmed || !group2 || group2.name === trimmed) return;
-      commitGroups(state.groups.map((g2) => g2.id === groupId ? {
-        ...g2,
-        name: trimmed
-      } : g2));
-    },
-    deleteGroup(groupId) {
-      const state = getChannelState();
-      const next2 = state.groups.filter((g2) => g2.id !== groupId);
-      commitGroupsDroppingRows(state, next2);
-      if (state.activeGroupId === groupId) {
-        if (next2[0]) useAppStore.getState().showOnlyChannelGroup(next2[0].id);
-        else useAppStore.setState({
-          activeChannelGroupId: null
-        });
-      }
-    }
-  };
-  function toUnit(state, sc2) {
-    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
-      key: `rgb:${sc2.imageId}`,
-      id: sc2.id,
-      name: "H&E",
-      rgb: true,
-      imageId: sc2.imageId
-    } : {
-      key: sc2.id,
-      id: sc2.id,
-      name: sc2.name,
-      rgb: false,
-      imageId: sc2.imageId
-    };
-  }
-  const dedupe = (list2) => list2.filter((u2, i2) => list2.findIndex((v2) => v2.key === u2.key) === i2);
-  function imageUnits(state, imageId) {
-    return dedupe(channelsOfImage(state, imageId).map((sc2) => toUnit(state, sc2)));
-  }
-  function groupMembers(state, group2) {
-    return dedupe(group2.channels.flatMap((row2) => {
-      const sc2 = findChannel(state, row2.channelId);
-      return sc2 ? [
-        {
-          ...toUnit(state, sc2),
-          row: row2
-        }
-      ] : [];
-    }));
-  }
-  function groupsUsing(state, unit) {
-    return state.groups.filter((g2) => g2.channels.some((gc2) => gc2.channelId === unit.id));
-  }
-  function channelNameMatchesQuery(name2, query) {
-    const qRaw = query.trim().toLowerCase();
-    if (qRaw.length === 0) return true;
-    const nRaw = name2.toLowerCase();
-    if (nRaw.includes(qRaw)) return true;
-    const q2 = qRaw.replace(/[^a-z0-9]+/g, "");
-    if (q2.length === 0) return true;
-    const n2 = nRaw.replace(/[^a-z0-9]+/g, "");
-    if (n2.includes(q2)) return true;
-    let i2 = 0;
-    for (let k2 = 0; k2 < n2.length; k2++) {
-      if (n2[k2] === q2[i2]) {
-        i2 += 1;
-        if (i2 === q2.length) return true;
-      }
-    }
-    return false;
-  }
-  const SvgCheck = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
-  }));
-  const SvgPencil = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
-  }));
-  const host = "_host_1dikn_11";
-  const text$a = "_text_1dikn_17";
-  const box = "_box_1dikn_27";
-  const peek$1 = "_peek_1dikn_3";
-  const pencil = "_pencil_1dikn_57";
-  const rename = "_rename_1dikn_4";
-  const styles$s = {
-    host,
-    text: text$a,
-    box,
-    peek: peek$1,
-    pencil,
-    rename
-  };
-  function scrolls(el2) {
-    return el2.scrollHeight > el2.clientHeight && /auto|scroll/.test(getComputedStyle(el2).overflowY);
-  }
-  function RenameBox(props) {
-    const byKey = reactExports.useRef(false);
-    const inputRef = reactExports.useRef(null);
-    reactExports.useLayoutEffect(() => {
-      var _a2;
-      (_a2 = inputRef.current) == null ? void 0 : _a2.focus();
-    }, []);
-    return jsxRuntimeExports.jsx("input", {
-      ref: inputRef,
-      className: cx(styles$s.box, styles$s.rename, props.className),
-      style: props.style,
-      defaultValue: props.name,
-      "aria-label": `Rename ${props.name}`,
-      onFocus: (e2) => e2.currentTarget.select(),
-      onBlur: (e2) => props.onDone(e2.currentTarget.value, byKey.current),
-      onPointerDown: (e2) => e2.stopPropagation(),
-      onKeyDown: (e2) => {
-        e2.stopPropagation();
-        if (e2.key !== "Enter" && e2.key !== "Escape") return;
-        e2.preventDefault();
-        if (e2.key === "Escape") e2.currentTarget.value = props.name;
-        byKey.current = true;
-        e2.currentTarget.blur();
-      }
-    });
-  }
-  function TruncatedName(props) {
-    const id2 = reactExports.useId();
-    const anchorName = `--name-${id2.replace(/\W/g, "")}`;
-    const boxStyle = {
-      positionAnchor: anchorName
-    };
-    const { onRenamed } = props;
-    const [own2, setOwn] = reactExports.useState(false);
-    const renaming = Boolean(onRenamed) && (props.renaming ?? own2);
-    const setRenaming = (on2) => {
-      var _a2;
-      setOwn(on2);
-      (_a2 = props.onRenaming) == null ? void 0 : _a2.call(props, on2);
-    };
-    const hostRef = reactExports.useRef(null);
-    const textRef = reactExports.useRef(null);
-    reactExports.useLayoutEffect(() => {
-      const host2 = hostRef.current;
-      const text22 = textRef.current;
-      const place = () => {
-        if (!host2 || !text22 || renaming) return;
-        const box2 = text22.getBoundingClientRect();
-        if (box2.width === 0) return;
-        const range2 = document.createRange();
-        range2.selectNodeContents(text22);
-        const glyphs = range2.getBoundingClientRect();
-        const start = glyphs.width > 0 && glyphs.left >= box2.left - 0.5 ? glyphs.left : box2.left;
-        host2.style.setProperty("--peek-x", `${start - host2.getBoundingClientRect().left}px`);
-      };
-      place();
-      if (!text22) return;
-      const observer = new ResizeObserver(place);
-      observer.observe(text22);
-      return () => observer.disconnect();
-    }, [
-      renaming
-    ]);
-    const scrollList = (e2) => {
-      var _a2;
-      if (!e2.target.closest(`.${styles$s.box}`)) return;
-      let list2 = (_a2 = hostRef.current) == null ? void 0 : _a2.parentElement;
-      while (list2 && !scrolls(list2)) list2 = list2.parentElement;
-      list2 == null ? void 0 : list2.scrollBy(0, e2.deltaMode === 1 ? e2.deltaY * 16 : e2.deltaY);
-    };
-    const text2 = jsxRuntimeExports.jsx("span", {
-      ref: textRef,
-      className: styles$s.text,
-      children: props.name
-    });
-    return jsxRuntimeExports.jsxs("span", {
-      ref: hostRef,
-      className: cx(styles$s.host, props.className),
-      style: {
-        anchorName
-      },
-      onWheel: scrollList,
-      children: [
-        props.children ? props.children(text2, id2, () => setRenaming(true)) : text2,
-        renaming && onRenamed ? jsxRuntimeExports.jsx(RenameBox, {
-          name: props.name,
-          style: boxStyle,
-          className: props.boxClassName,
-          onDone: (typed, byKey) => {
-            var _a2;
-            setRenaming(false);
-            if (byKey) (_a2 = document.getElementById(id2)) == null ? void 0 : _a2.focus();
-            const name2 = typed.trim();
-            if (name2 !== props.name) onRenamed(name2);
-          }
-        }) : jsxRuntimeExports.jsxs("span", {
-          className: cx(styles$s.box, styles$s.peek, props.boxClassName),
-          style: boxStyle,
-          children: [
-            jsxRuntimeExports.jsx("label", {
-              htmlFor: props.children ? id2 : void 0,
-              "aria-hidden": true,
-              children: jsxRuntimeExports.jsx("span", {
-                className: styles$s.text,
-                children: props.name
-              })
-            }),
-            onRenamed ? jsxRuntimeExports.jsx("button", {
-              type: "button",
-              className: cx(minervaTheme.focusRing, styles$s.pencil),
-              title: "Rename",
-              "aria-label": `Rename ${props.name}`,
-              onClick: () => setRenaming(true),
-              children: jsxRuntimeExports.jsx(SvgPencil, {
-                "aria-hidden": true
-              })
-            }) : null
-          ]
-        })
-      ]
-    });
-  }
-  const chip = "_chip_18gs1_4";
-  const draggable = "_draggable_18gs1_9";
-  const cell = "_cell_18gs1_14";
-  const on = "_on_18gs1_29";
-  const faded = "_faded_18gs1_35";
-  const outlined = "_outlined_18gs1_41";
-  const unassigned = "_unassigned_18gs1_46";
-  const neutral = "_neutral_18gs1_51";
-  const peek = "_peek_18gs1_59";
-  const hint = "_hint_18gs1_64";
-  const button$1 = "_button_18gs1_71";
-  const marked = "_marked_18gs1_106";
-  const markText = "_markText_18gs1_116";
-  const mark$2 = "_mark_18gs1_106";
-  const styles$r = {
-    chip,
-    draggable,
-    cell,
-    on,
-    faded,
-    outlined,
-    unassigned,
-    neutral,
-    peek,
-    hint,
-    button: button$1,
-    marked,
-    markText,
-    mark: mark$2
-  };
-  function inkOnHex(hex) {
-    const n2 = Number.parseInt(hex.slice(0, 6), 16);
-    if (Number.isNaN(n2)) return "#000";
-    const r2 = n2 >> 16 & 255;
-    const g2 = n2 >> 8 & 255;
-    const b2 = n2 & 255;
-    return 0.2126 * r2 + 0.7152 * g2 + 0.0722 * b2 > 110 ? "#000" : "#fff";
-  }
-  function chipColorStyle(hex) {
-    return hex ? {
-      "--ch": `#${hex}`,
-      "--ch-ink": inkOnHex(hex)
-    } : void 0;
-  }
-  function ChannelChip(props) {
-    var _a2, _b2;
-    const { hex, tone, blocked, mark: mark2 } = props;
-    const added = mark2 === "added";
-    const cell2 = (text2, id2) => jsxRuntimeExports.jsx("div", {
-      className: cx(styles$r.cell, mark2 && styles$r.marked),
-      children: jsxRuntimeExports.jsx(CursorHint, {
-        enabled: blocked,
-        label: VIEWER_INTENSITY_LIMIT_HINT,
-        className: styles$r.hint,
-        children: jsxRuntimeExports.jsxs("button", {
-          type: "button",
-          id: id2,
-          className: cx(minervaTheme.focusRing, styles$r.button),
-          "aria-label": blocked ? VIEWER_INTENSITY_LIMIT_HINT : props.ariaLabel,
-          "aria-pressed": props.pressed,
-          "aria-disabled": blocked || added || void 0,
-          onClick: () => {
-            if (blocked || added) return;
-            props.onClick();
-          },
-          children: [
-            text2,
-            mark2 ? jsxRuntimeExports.jsx("span", {
-              className: styles$r.mark,
-              "aria-hidden": "true",
-              children: added ? jsxRuntimeExports.jsx(SvgCheck, {}) : jsxRuntimeExports.jsx(SvgPlus, {})
-            }) : null
-          ]
-        })
-      })
-    });
-    return jsxRuntimeExports.jsx("div", {
-      ref: (_a2 = props.drag) == null ? void 0 : _a2.ref,
-      ...(_b2 = props.drag) == null ? void 0 : _b2.listeners,
-      className: cx(props.className, styles$r.chip, styles$r[tone], props.drag && styles$r.draggable),
-      style: chipColorStyle(hex),
-      children: mark2 ? cell2(jsxRuntimeExports.jsx("span", {
-        className: styles$r.markText,
-        children: props.name
-      })) : jsxRuntimeExports.jsx(TruncatedName, {
-        name: props.name,
-        onRenamed: props.onRenamed,
-        boxClassName: styles$r.peek,
-        children: cell2
-      })
-    });
-  }
-  function toggleChip(state, unit, on2, toggle2, onShown) {
-    return {
-      name: unit.name,
-      pressed: on2,
-      ariaLabel: `${on2 ? "Hide" : "Show"} ${unit.name}`,
-      blocked: !on2 && !canShowChannel(state, unit.id),
-      onClick: () => {
-        if (toggle2() && !unit.rgb) onShown(unit.id);
-      },
-      onRenamed: unit.rgb ? void 0 : (name2) => channelActions.renameChannel(unit.id, name2)
-    };
-  }
-  function DraggableChip(props) {
-    const { sourceId, draggable: draggable2, styleGroupId, ...chip2 } = props;
-    const data2 = {
-      sourceId,
-      styleGroupId,
-      name: chip2.name,
-      hex: chip2.hex,
-      tone: chip2.tone
-    };
-    const drag = useDraggable({
-      id: reactExports.useId(),
-      data: data2,
-      disabled: !draggable2
-    });
-    return jsxRuntimeExports.jsx(ChannelChip, {
-      ...chip2,
-      drag: draggable2 ? {
-        ref: drag.setNodeRef,
-        listeners: drag.listeners
-      } : void 0
-    });
-  }
-  function ChipFace(props) {
-    return jsxRuntimeExports.jsx("span", {
-      className: cx(styles$r.cell, styles$r[props.tone]),
-      style: chipColorStyle(props.hex),
-      children: jsxRuntimeExports.jsx("span", {
-        className: styles$r.button,
-        children: props.name
-      })
-    });
-  }
-  function useClickOutside(armed, onDismiss, refs) {
-    const onDismissRef = reactExports.useRef(onDismiss);
-    onDismissRef.current = onDismiss;
-    const refsRef = reactExports.useRef(refs);
-    refsRef.current = refs;
-    reactExports.useEffect(() => {
-      if (!armed) return;
-      const onDoc = (e2) => {
-        const target = e2.target;
-        if (!(target instanceof Node)) return;
-        if (isInColorPicker(target)) return;
-        for (const ref of refsRef.current) {
-          const node2 = ref.current;
-          if (!node2 || node2.contains(target)) return;
-        }
-        onDismissRef.current();
-      };
-      document.addEventListener("mousedown", onDoc);
-      return () => document.removeEventListener("mousedown", onDoc);
-    }, [
-      armed
-    ]);
-  }
-  const VIEWPORT_MARGIN = 8;
-  function anchoredMenuPosition(anchor, menu2, opts = {}) {
-    const { gap: gap2 = 4, align = "start" } = opts;
-    const maxTop = window.innerHeight - VIEWPORT_MARGIN - menu2.height;
-    const below = anchor.bottom + gap2;
-    const above = anchor.top - gap2 - menu2.height;
-    let top2 = below;
-    if (below > maxTop) {
-      top2 = above >= VIEWPORT_MARGIN ? above : maxTop;
-    }
-    const left = align === "end" ? anchor.right - menu2.width : anchor.left;
-    const maxLeft = window.innerWidth - VIEWPORT_MARGIN - menu2.width;
-    return {
-      top: Math.max(VIEWPORT_MARGIN, top2),
-      left: Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))
-    };
-  }
-  function AnchoredPopover({ anchor, align = "end", onClose, role, style: style2, onKeyDown, ...rest2 }) {
-    const ref = reactExports.useRef(null);
-    const [at, setAt] = reactExports.useState(null);
-    const placed = at !== null;
-    reactExports.useLayoutEffect(() => {
-      const a2 = anchor.current;
-      const pop = ref.current;
-      if (!a2 || !pop) return;
-      const place = () => setAt(anchoredMenuPosition(a2.getBoundingClientRect(), pop.getBoundingClientRect(), {
-        align
-      }));
-      place();
-      const resize = new ResizeObserver(place);
-      resize.observe(pop);
-      return () => resize.disconnect();
-    }, [
-      anchor,
-      align
-    ]);
-    reactExports.useEffect(() => {
-      var _a2;
-      if (!placed) return;
-      const pop = ref.current;
-      (_a2 = (pop == null ? void 0 : pop.querySelector("button:not(:disabled), input:not(:disabled)")) ?? pop) == null ? void 0 : _a2.focus();
-    }, [
-      placed
-    ]);
-    useClickOutside(true, onClose, [
-      anchor,
-      ref
-    ]);
-    const closeRef = reactExports.useRef(onClose);
-    reactExports.useLayoutEffect(() => {
-      closeRef.current = onClose;
-    });
-    reactExports.useEffect(() => {
-      const onScroll = (e2) => {
-        var _a2;
-        if (e2.target instanceof Node && ((_a2 = ref.current) == null ? void 0 : _a2.contains(e2.target))) return;
-        if (isInColorPicker(e2.target)) return;
-        closeRef.current();
-      };
-      const onResize = () => closeRef.current();
-      addEventListener("scroll", onScroll, true);
-      addEventListener("resize", onResize);
-      return () => {
-        removeEventListener("scroll", onScroll, true);
-        removeEventListener("resize", onResize);
-      };
-    }, []);
-    return reactDomExports.createPortal(jsxRuntimeExports.jsx("div", {
-      ref,
-      role,
-      tabIndex: -1,
-      ...rest2,
-      style: {
-        ...style2,
-        ...at ?? {
-          top: 0,
-          left: 0,
-          visibility: "hidden"
-        }
-      },
-      onKeyDown: (e2) => {
-        var _a2;
-        onKeyDown == null ? void 0 : onKeyDown(e2);
-        if (e2.defaultPrevented) return;
-        if (e2.key !== "Escape") return;
-        e2.preventDefault();
-        e2.stopPropagation();
-        onClose();
-        const a2 = anchor.current;
-        (_a2 = (a2 == null ? void 0 : a2.matches("button")) ? a2 : a2 == null ? void 0 : a2.querySelector("button")) == null ? void 0 : _a2.focus();
-      }
-    }), document.body);
-  }
-  const SvgMore = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 14 14",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("circle", {
-    fill: "currentColor",
-    cx: 3,
-    cy: 7,
-    r: 1.1
-  }), reactExports.createElement("circle", {
-    fill: "currentColor",
-    cx: 7,
-    cy: 7,
-    r: 1.1
-  }), reactExports.createElement("circle", {
-    fill: "currentColor",
-    cx: 11,
-    cy: 7,
-    r: 1.1
-  }));
-  function MoreMenu(props) {
-    var _a2;
-    const [view, setView] = reactExports.useState(null);
-    const anchor = reactExports.useRef(null);
-    const panel2 = view && "panelOf" in view ? (_a2 = props.items.find((item2) => item2.label === view.panelOf)) == null ? void 0 : _a2.panel : void 0;
-    const menu2 = view && "expanded" in view ? view : null;
-    const open2 = menu2 !== null || panel2 !== void 0;
-    const close = (refocus = false) => {
-      var _a3;
-      setView(null);
-      if (refocus) (_a3 = anchor.current) == null ? void 0 : _a3.focus();
-    };
-    const surface2 = {
-      anchor,
-      align: props.align,
-      onClose: () => close(),
-      className: minervaTheme.menuFixed
-    };
-    const pickButton = (item2, onClick, extra) => jsxRuntimeExports.jsx("button", {
-      type: "button",
-      role: "menuitem",
-      className: cx(minervaTheme.menuItem, extra == null ? void 0 : extra.className),
-      disabled: item2.disabled,
-      title: item2.title,
-      "aria-expanded": extra == null ? void 0 : extra.expanded,
-      onClick,
-      children: item2.label
-    }, item2.label);
-    const pick = (item2) => () => {
-      var _a3;
-      close();
-      (_a3 = item2.onSelect) == null ? void 0 : _a3.call(item2);
-    };
-    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-      children: [
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          variant: "row",
-          className: props.triggerClassName,
-          title: props.title ?? "More",
-          "aria-label": props.title ?? `More for ${props.name}`,
-          "aria-haspopup": panel2 ? "dialog" : "menu",
-          "aria-expanded": open2,
-          onClick: (e2) => {
-            anchor.current = e2.currentTarget;
-            if (open2) close();
-            else setView({
-              expanded: null
-            });
-          },
-          children: props.icon ?? jsxRuntimeExports.jsx(SvgMore, {
-            "aria-hidden": true
-          })
-        }),
-        panel2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
-          role: "dialog",
-          "aria-label": panel2.label,
-          ...surface2,
-          className: cx(surface2.className, panel2.className),
-          children: panel2.render(() => close(true))
-        }, panel2.label) : menu2 ? jsxRuntimeExports.jsx(AnchoredPopover, {
-          role: "menu",
-          "aria-label": `${props.name} actions`,
-          ...surface2,
-          children: props.items.map((item2) => jsxRuntimeExports.jsxs(reactExports.Fragment, {
-            children: [
-              pickButton(item2, item2.submenu ? () => setView({
-                expanded: menu2.expanded === item2.label ? null : item2.label
-              }) : item2.panel ? () => setView({
-                panelOf: item2.label
-              }) : pick(item2), item2.submenu ? {
-                expanded: menu2.expanded === item2.label
-              } : void 0),
-              item2.submenu && menu2.expanded === item2.label ? item2.submenu.map((sub2) => pickButton(sub2, pick(sub2), {
-                className: minervaTheme.menuSubItem
-              })) : null
-            ]
-          }, item2.label))
-        }, "menu") : null
-      ]
-    });
-  }
-  function ChannelMenu(props) {
-    const { chip: chip2, state } = props;
-    const editing = useAuthorChannelNav();
-    const sc2 = findChannel(state, chip2.sourceId);
-    if ((editing == null ? void 0 : editing.contrastEditable) === false || !sc2 || !isGmmEligible(sc2, state.sourceChannels)) {
-      return null;
-    }
-    const { groupId, groupRowId: rowId } = chip2;
-    return jsxRuntimeExports.jsx(MoreMenu, {
-      name: sc2.name,
-      items: [
-        {
-          label: "Reset to auto limits",
-          onSelect: () => void resetContrastToAuto(sc2.id, groupId && rowId ? {
-            groupId,
-            rowId
-          } : void 0)
-        }
-      ]
-    });
-  }
-  const clamp = "_clamp_1629x_5";
-  const open = "_open_1629x_14";
-  const more = "_more_1629x_33";
-  const less$2 = "_less_1629x_47";
-  const styles$q = {
-    clamp,
-    open,
-    more,
-    less: less$2
-  };
-  const MORE_GAP = 6;
-  const MORE_CH = 7.5;
-  const reserve = (hidden) => MORE_GAP + MORE_CH * (1 + String(hidden).length);
-  function ClampedChips(props) {
-    const { rows: rows2, open: open2, sig } = props;
-    const ref = reactExports.useRef(null);
-    const [fit, setFit] = reactExports.useState(null);
-    const focusNext = reactExports.useRef(null);
-    const firstHidden = reactExports.useRef(0);
-    reactExports.useLayoutEffect(() => {
-      const el2 = ref.current;
-      if (!el2) return;
-      const measure = () => {
-        const list2 = [
-          ...el2.querySelectorAll(":scope > div:not([data-aux])")
-        ];
-        const end = (c2) => c2.offsetLeft + c2.offsetWidth;
-        const isSep = (c2) => (c2 == null ? void 0 : c2.dataset.sep) !== void 0;
-        const cut = (k2) => list2.slice(k2).filter((c2) => !isSep(c2)).length;
-        let n2 = list2.length;
-        const tops = [
-          ...new Set(list2.map((c2) => c2.offsetTop))
-        ].sort((a2, b2) => a2 - b2);
-        if (tops.length > rows2) {
-          const lastTop = tops[rows2 - 1];
-          n2 = list2.findIndex((c2) => c2.offsetTop > lastTop);
-          while (n2 > 0 && (isSep(list2[n2 - 1]) || list2[n2 - 1].offsetTop === lastTop && end(list2[n2 - 1]) > el2.clientWidth - reserve(cut(n2)))) {
-            n2--;
-          }
-        }
-        for (const [i2, c2] of list2.entries()) {
-          c2.style.visibility = !open2 && i2 >= n2 ? "hidden" : "";
-        }
-        const hidden = cut(n2);
-        firstHidden.current = n2;
-        const last2 = list2[n2 - 1];
-        const left = last2 ? end(last2) + MORE_GAP : 0;
-        const top2 = last2 ? last2.offsetTop : 0;
-        setFit((f2) => !hidden ? null : (f2 == null ? void 0 : f2.hidden) === hidden && f2.left === left && f2.top === top2 ? f2 : {
-          hidden,
-          left,
-          top: top2
-        });
-      };
-      measure();
-      const ro = new ResizeObserver(measure);
-      ro.observe(el2);
-      for (const c2 of el2.querySelectorAll(":scope > div")) ro.observe(c2);
-      return () => ro.disconnect();
-    }, [
-      open2,
-      sig,
-      rows2
-    ]);
-    reactExports.useEffect(() => {
-      var _a2;
-      const el2 = ref.current;
-      const target = focusNext.current;
-      if (!el2 || target === null) return;
-      const to = target === "more" ? el2.querySelector(`.${styles$q.more}`) : (_a2 = el2.querySelectorAll(":scope > div:not([data-aux])")[target]) == null ? void 0 : _a2.querySelector("button");
-      if (!to) return;
-      focusNext.current = null;
-      to.focus();
-    });
-    return jsxRuntimeExports.jsxs("div", {
-      ref,
-      className: cx(styles$q.clamp, open2 && styles$q.open, props.className),
-      style: {
-        "--rows": rows2
-      },
-      children: [
-        props.children,
-        !fit ? null : open2 ? props.onClose ? jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$q.less),
-          title: "Show fewer",
-          "aria-label": "Show fewer",
-          onClick: () => {
-            var _a2;
-            focusNext.current = "more";
-            (_a2 = props.onClose) == null ? void 0 : _a2.call(props);
-          },
-          children: jsxRuntimeExports.jsx(ChevronIcon, {
-            direction: "up"
-          })
-        }) : null : jsxRuntimeExports.jsx("button", {
-          type: "button",
-          className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$q.more),
-          style: {
-            left: fit.left,
-            top: fit.top
-          },
-          title: "Show all",
-          onClick: () => {
-            focusNext.current = firstHidden.current;
-            props.onOpen();
-          },
-          children: `+${fit.hidden}`
-        })
-      ]
-    });
-  }
-  const SvgTrash = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-  }));
-  const SvgLock = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
-  }));
-  const SvgLockOpen = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "currentColor",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2 .9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"
-  }));
-  const head$1 = "_head_fwpzd_2";
-  const sectionLabel$1 = "_sectionLabel_fwpzd_10";
-  const fold = "_fold_fwpzd_23";
-  const name$3 = "_name_fwpzd_28";
-  const count$2 = "_count_fwpzd_33";
-  const groups = "_groups_fwpzd_38";
-  const list$4 = "_list_fwpzd_50";
-  const group$2 = "_group_fwpzd_38";
-  const active = "_active_fwpzd_76";
-  const addingBar = "_addingBar_fwpzd_86";
-  const addingText = "_addingText_fwpzd_107";
-  const addingFrame = "_addingFrame_fwpzd_117";
-  const addingDim = "_addingDim_fwpzd_123";
-  const nameBox = "_nameBox_fwpzd_129";
-  const line = "_line_fwpzd_159";
-  const acts = "_acts_fwpzd_165";
-  const groupActs = "_groupActs_fwpzd_175";
-  const chLines = "_chLines_fwpzd_189";
-  const chLine = "_chLine_fwpzd_189";
-  const lineLabel = "_lineLabel_fwpzd_220";
-  const lineHandle = "_lineHandle_fwpzd_224";
-  const lineActs = "_lineActs_fwpzd_241";
-  const moreSlot = "_moreSlot_fwpzd_246";
-  const imageLines = "_imageLines_fwpzd_253";
-  const chImage = "_chImage_fwpzd_257";
-  const imageBody = "_imageBody_fwpzd_272";
-  const unused = "_unused_fwpzd_272";
-  const sepRule = "_sepRule_fwpzd_285";
-  const addChip = "_addChip_fwpzd_294";
-  const imagesHead = "_imagesHead_fwpzd_307";
-  const imageEyeCell = "_imageEyeCell_fwpzd_319";
-  const tiles = "_tiles_fwpzd_336";
-  const noMatch = "_noMatch_fwpzd_344";
-  const imageSearch = "_imageSearch_fwpzd_352";
-  const imageBodyInline = "_imageBodyInline_fwpzd_363";
-  const optDialog = "_optDialog_fwpzd_371";
-  const optPanel = "_optPanel_fwpzd_376";
-  const optRows = "_optRows_fwpzd_380";
-  const optRow = "_optRow_fwpzd_380";
-  const optIcon = "_optIcon_fwpzd_398";
-  const optFoot = "_optFoot_fwpzd_416";
-  const optGo = "_optGo_fwpzd_419";
-  const draggedChip = "_draggedChip_fwpzd_425";
-  const leaving = "_leaving_fwpzd_439";
-  const dropGap$1 = "_dropGap_fwpzd_455";
+  const head$1 = "_head_df166_2";
+  const sectionLabel$1 = "_sectionLabel_df166_10";
+  const fold = "_fold_df166_23";
+  const name$3 = "_name_df166_28";
+  const count$2 = "_count_df166_33";
+  const groups = "_groups_df166_38";
+  const list$4 = "_list_df166_48";
+  const imageLines = "_imageLines_df166_49";
+  const group$2 = "_group_df166_38";
+  const active = "_active_df166_81";
+  const addingBar = "_addingBar_df166_92";
+  const addingImages = "_addingImages_df166_105";
+  const addingText = "_addingText_df166_126";
+  const addingFrame = "_addingFrame_df166_136";
+  const addingDim = "_addingDim_df166_142";
+  const eyeCell = "_eyeCell_df166_147";
+  const nameBox = "_nameBox_df166_158";
+  const line = "_line_df166_187";
+  const groupActs = "_groupActs_df166_193";
+  const chLines = "_chLines_df166_204";
+  const chLine = "_chLine_df166_204";
+  const lineLabel = "_lineLabel_df166_237";
+  const lineHandle = "_lineHandle_df166_243";
+  const lineEye = "_lineEye_df166_254";
+  const moreSlot = "_moreSlot_df166_291";
+  const chImage = "_chImage_df166_302";
+  const sepRule = "_sepRule_df166_317";
+  const addChip = "_addChip_df166_326";
+  const imagesHead = "_imagesHead_df166_345";
+  const eyeWithNote = "_eyeWithNote_df166_356";
+  const imageOpacity = "_imageOpacity_df166_363";
+  const imageBody = "_imageBody_df166_373";
+  const tiles = "_tiles_df166_380";
+  const noMatch = "_noMatch_df166_388";
+  const imageSearch = "_imageSearch_df166_396";
+  const nameBody = "_nameBody_df166_397";
+  const nameFilter = "_nameFilter_df166_397";
+  const imageBodyInline = "_imageBodyInline_df166_412";
+  const optHead = "_optHead_df166_418";
+  const recolorSlot = "_recolorSlot_df166_419";
+  const lockCol = "_lockCol_df166_433";
+  const lockSwitch = "_lockSwitch_df166_441";
+  const aimWrap = "_aimWrap_df166_479";
+  const aimField = "_aimField_df166_487";
+  const aimOff = "_aimOff_df166_501";
+  const aimText = "_aimText_df166_505";
+  const aimNone = "_aimNone_df166_511";
+  const swatch$1 = "_swatch_df166_516";
+  const swatchEmpty = "_swatchEmpty_df166_525";
+  const aimClear = "_aimClear_df166_530";
+  const aimMissed = "_aimMissed_df166_543";
+  const pickTabs = "_pickTabs_df166_547";
+  const pickTab = "_pickTab_df166_547";
+  const nameList = "_nameList_df166_595";
+  const nameNone = "_nameNone_df166_602";
+  const nameOption = "_nameOption_df166_607";
+  const optRun = "_optRun_df166_618";
+  const draggedChip = "_draggedChip_df166_644";
+  const leaving = "_leaving_df166_658";
+  const dropGap$1 = "_dropGap_df166_674";
   const styles$p = {
     head: head$1,
     sectionLabel: sectionLabel$1,
@@ -102490,124 +102518,342 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     count: count$2,
     groups,
     list: list$4,
+    imageLines,
     group: group$2,
     active,
     addingBar,
+    addingImages,
     addingText,
     addingFrame,
     addingDim,
+    eyeCell,
     nameBox,
     line,
-    acts,
     groupActs,
     chLines,
     chLine,
     lineLabel,
     lineHandle,
-    lineActs,
+    lineEye,
     moreSlot,
-    imageLines,
     chImage,
-    imageBody,
-    unused,
     sepRule,
     addChip,
     imagesHead,
-    imageEyeCell,
+    eyeWithNote,
+    imageOpacity,
+    imageBody,
     tiles,
     noMatch,
     imageSearch,
+    nameBody,
+    nameFilter,
     imageBodyInline,
-    optDialog,
-    optPanel,
-    optRows,
-    optRow,
-    optIcon,
-    optFoot,
-    optGo,
+    optHead,
+    recolorSlot,
+    lockCol,
+    lockSwitch,
+    aimWrap,
+    aimField,
+    aimOff,
+    aimText,
+    aimNone,
+    swatch: swatch$1,
+    swatchEmpty,
+    aimClear,
+    aimMissed,
+    pickTabs,
+    pickTab,
+    nameList,
+    nameNone,
+    nameOption,
+    optRun,
     draggedChip,
     leaving,
     dropGap: dropGap$1
   };
-  function OptimizePanel(props) {
-    const { group: group2, state } = props;
-    const optimizing = useColorTools().optimizing.has(group2.id);
-    const locked = lockedRows(group2);
-    const rows2 = recolorableRows(group2, state.sourceChannels);
-    const optimizable = canOptimize(group2, state.sourceChannels);
-    const free = rows2.filter((gc2) => !locked.has(gc2.id)).length;
-    const [picking2, setPicking] = reactExports.useState(null);
+  function LineEditor(props) {
+    var _a2;
+    const { chip: chip2, drag } = props;
+    return jsxRuntimeExports.jsx(ChannelEditor, {
+      chip: props.editing,
+      root: {
+        ...props.root,
+        className: cx(styles$p.chLine, minervaTheme.quietRow, (_a2 = props.root) == null ? void 0 : _a2.className)
+      },
+      label: jsxRuntimeExports.jsxs("div", {
+        className: styles$p.lineLabel,
+        children: [
+          jsxRuntimeExports.jsx("span", {
+            className: styles$p.lineEye,
+            children: jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
+              visible: chip2.pressed,
+              title: chip2.pressed ? "Hide" : "Show",
+              ariaLabel: chip2.ariaLabel,
+              blocked: chip2.blocked,
+              onClick: chip2.onClick
+            })
+          }),
+          drag ? jsxRuntimeExports.jsx("span", {
+            ref: drag.gripRef,
+            className: cx(dragHandleClass, styles$p.lineHandle),
+            title: drag.title,
+            "aria-hidden": true,
+            ...drag.listeners,
+            children: "\u22EE\u22EE"
+          }) : null,
+          jsxRuntimeExports.jsx(ChannelChip, {
+            ...chip2,
+            unused: false,
+            drag
+          })
+        ]
+      }),
+      mid: props.mid,
+      actions: jsxRuntimeExports.jsx("span", {
+        className: styles$p.moreSlot,
+        children: props.actions
+      })
+    });
+  }
+  const NAMES = [
+    "green",
+    "blue",
+    "purple",
+    "red",
+    "pink",
+    "yellow",
+    "orange",
+    "brown",
+    "teal",
+    "light blue",
+    "grey",
+    "lime green",
+    "magenta",
+    "light green",
+    "cyan",
+    "dark green",
+    "olive",
+    "navy blue",
+    "lavender",
+    "black",
+    "tan",
+    "yellow green",
+    "maroon",
+    "dark purple",
+    "salmon",
+    "peach",
+    "beige",
+    "mustard",
+    "mauve",
+    "light pink",
+    "dark teal",
+    "white",
+    "off white"
+  ];
+  const key$1 = (text2) => text2.toLowerCase().replace(/[^a-z]/g, "").replaceAll("gray", "grey");
+  new Map(NAMES.map((name2) => [
+    key$1(name2),
+    name2
+  ]));
+  function namesStarting(text2, limit = Infinity) {
+    const typed = key$1(text2);
+    const out = [];
+    for (const name2 of NAMES) {
+      if (out.length === limit) break;
+      if (key$1(name2).startsWith(typed)) out.push(name2);
+    }
+    return out;
+  }
+  function OptimizeHead() {
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$p.optPanel,
+      className: styles$p.optHead,
       children: [
-        jsxRuntimeExports.jsx("ul", {
-          className: styles$p.optRows,
-          children: rows2.map((gc2) => {
-            var _a2;
-            const isLocked = locked.has(gc2.id);
-            const name2 = ((_a2 = findChannel(state, gc2.channelId)) == null ? void 0 : _a2.name) ?? "";
-            const hex = displayHex(state, gc2.channelId, gc2);
-            return jsxRuntimeExports.jsxs("li", {
-              className: styles$p.optRow,
-              children: [
-                jsxRuntimeExports.jsx(ChipFace, {
-                  name: name2,
-                  hex,
-                  tone: hex ? "on" : "unassigned"
-                }),
-                jsxRuntimeExports.jsx("button", {
-                  type: "button",
-                  className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$p.optIcon),
-                  title: "Set color",
-                  "aria-label": `Set color of ${name2}`,
-                  "aria-expanded": (picking2 == null ? void 0 : picking2.target.rowId) === gc2.id,
-                  disabled: optimizing,
-                  onClick: (e2) => {
-                    const anchor = e2.currentTarget;
-                    setPicking((cur) => (cur == null ? void 0 : cur.target.rowId) === gc2.id ? null : {
-                      target: {
-                        scope: "group",
-                        groupId: group2.id,
-                        rowId: gc2.id
-                      },
-                      anchor
-                    });
-                  },
-                  children: jsxRuntimeExports.jsx(SvgAnnotationColor, {
-                    "aria-hidden": true
-                  })
-                }),
-                jsxRuntimeExports.jsx("button", {
-                  type: "button",
-                  className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$p.optIcon),
-                  "aria-pressed": isLocked,
-                  "aria-label": `Lock ${name2}`,
-                  title: isLocked ? "Unlock" : "Lock",
-                  onClick: () => toggleLock(group2.id, gc2.id),
-                  children: isLocked ? jsxRuntimeExports.jsx(SvgLock, {
-                    "aria-hidden": true
-                  }) : jsxRuntimeExports.jsx(SvgLockOpen, {
-                    "aria-hidden": true
-                  })
-                })
-              ]
-            }, gc2.id);
+        jsxRuntimeExports.jsx("span", {
+          className: styles$p.lockCol,
+          children: "Lock"
+        }),
+        jsxRuntimeExports.jsx("span", {
+          children: "Pick or name a color (optional)"
+        })
+      ]
+    });
+  }
+  function RecolorSlot(props) {
+    var _a2, _b2;
+    const { groupId, rowId } = props;
+    const tools2 = useColorTools();
+    const locked = Boolean((_a2 = tools2.locks.get(groupId)) == null ? void 0 : _a2.has(rowId));
+    const hint2 = (_b2 = tools2.hints.get(groupId)) == null ? void 0 : _b2.get(rowId);
+    const disabled2 = !props.recolorable || tools2.optimizing.has(groupId);
+    const [anchor, setAnchor] = reactExports.useState(null);
+    const [tab2, setTab] = reactExports.useState("Color");
+    const open2 = (t2) => (e2) => {
+      setTab(t2);
+      setAnchor(e2.currentTarget);
+    };
+    const pick = cx(minervaTheme.focusRing, styles$p.pickTab);
+    return jsxRuntimeExports.jsxs("div", {
+      className: styles$p.recolorSlot,
+      title: props.recolorable ? void 0 : "Not for RGB images or masks",
+      children: [
+        jsxRuntimeExports.jsx("span", {
+          className: styles$p.lockCol,
+          children: jsxRuntimeExports.jsx("button", {
+            type: "button",
+            role: "switch",
+            "aria-checked": locked,
+            "aria-label": `Lock color of ${props.name}`,
+            className: cx(minervaTheme.focusRing, styles$p.lockSwitch),
+            title: hint2 ? "Clear the name to lock" : void 0,
+            disabled: disabled2 || Boolean(hint2),
+            onClick: () => lockRow(groupId, rowId, !locked)
           })
         }),
-        picking2 ? jsxRuntimeExports.jsx(ChannelColorPicker, {
-          ...picking2,
-          onClose: () => setPicking(null)
-        }, picking2.target.rowId) : null,
-        jsxRuntimeExports.jsx("div", {
-          className: styles$p.optFoot,
-          children: jsxRuntimeExports.jsx(PanelActionButton, {
-            active: true,
-            className: styles$p.optGo,
-            disabled: !optimizable || free === 0 || optimizing,
-            "aria-busy": optimizing || void 0,
-            title: !optimizable ? OPTIMIZE_NEEDS : free === 0 ? "Every color is locked" : void 0,
-            onClick: () => void optimizeGroupColors(group2.id),
-            children: optimizing ? "Optimizing\u2026" : "Optimize"
+        jsxRuntimeExports.jsxs("span", {
+          className: styles$p.pickTabs,
+          children: [
+            jsxRuntimeExports.jsxs("button", {
+              type: "button",
+              className: pick,
+              "aria-pressed": locked,
+              "aria-haspopup": "dialog",
+              disabled: disabled2,
+              onClick: open2("Color"),
+              children: [
+                jsxRuntimeExports.jsx("span", {
+                  className: cx(styles$p.swatch, hint2 && styles$p.swatchEmpty),
+                  style: hint2 ? void 0 : {
+                    background: `#${props.hex}`
+                  }
+                }),
+                "Color"
+              ]
+            }),
+            jsxRuntimeExports.jsx("button", {
+              type: "button",
+              className: pick,
+              "aria-pressed": Boolean(hint2),
+              "aria-haspopup": "dialog",
+              disabled: disabled2,
+              onClick: open2("Name"),
+              children: "Name"
+            })
+          ]
+        }),
+        jsxRuntimeExports.jsxs("span", {
+          className: styles$p.aimWrap,
+          children: [
+            jsxRuntimeExports.jsx("span", {
+              className: cx(styles$p.aimField, (hint2 == null ? void 0 : hint2.missed) && styles$p.aimMissed, disabled2 && styles$p.aimOff),
+              title: (hint2 == null ? void 0 : hint2.missed) ? `Couldn't make ${props.name} ${hint2.name}` : void 0,
+              children: jsxRuntimeExports.jsx("span", {
+                className: cx(styles$p.aimText, !locked && !hint2 && styles$p.aimNone),
+                children: locked ? `#${props.hex.toUpperCase()}` : hint2 ? hint2.name : "No preference"
+              })
+            }),
+            (locked || hint2) && !disabled2 ? jsxRuntimeExports.jsx("button", {
+              type: "button",
+              className: cx(minervaTheme.bare, styles$p.aimClear),
+              title: "Clear",
+              "aria-label": `Clear color for ${props.name}`,
+              onClick: () => lockRow(groupId, rowId, false),
+              children: jsxRuntimeExports.jsx(SvgClose, {
+                "aria-hidden": true
+              })
+            }) : null
+          ]
+        }),
+        anchor ? jsxRuntimeExports.jsx(ChannelColorPicker, {
+          target: {
+            scope: "group",
+            groupId,
+            rowId
+          },
+          anchor,
+          onClose: () => setAnchor(null),
+          body: tab2 === "Name" ? jsxRuntimeExports.jsx(NameList, {
+            current: hint2 == null ? void 0 : hint2.name,
+            onPick: (name2) => {
+              setHint(groupId, rowId, name2);
+              setAnchor(null);
+            }
+          }) : void 0
+        }) : null
+      ]
+    });
+  }
+  function NameList(props) {
+    const [query, setQuery] = reactExports.useState("");
+    const names = namesStarting(query);
+    const input2 = reactExports.useRef(null);
+    reactExports.useEffect(() => {
+      var _a2;
+      return (_a2 = input2.current) == null ? void 0 : _a2.focus();
+    }, []);
+    return jsxRuntimeExports.jsxs("div", {
+      className: styles$p.nameBody,
+      children: [
+        jsxRuntimeExports.jsx("input", {
+          ref: input2,
+          className: cx(minervaTheme.input, styles$p.nameFilter),
+          placeholder: "Filter",
+          "aria-label": "Filter color names",
+          spellCheck: false,
+          autoComplete: "off",
+          value: query,
+          onChange: (e2) => setQuery(e2.target.value),
+          onKeyDown: (e2) => {
+            if (e2.key === "Enter" && names[0]) props.onPick(names[0]);
+          }
+        }),
+        jsxRuntimeExports.jsxs("div", {
+          role: "listbox",
+          "aria-label": "Color names",
+          className: cx(styles$p.nameList, panel$1.thinScrollbar),
+          children: [
+            names.map((name2) => jsxRuntimeExports.jsx("button", {
+              type: "button",
+              role: "option",
+              "aria-selected": name2 === props.current,
+              className: cx(minervaTheme.menuItem, styles$p.nameOption),
+              onClick: () => props.onPick(name2),
+              children: name2
+            }, name2)),
+            names.length ? null : jsxRuntimeExports.jsx("div", {
+              className: cx(styles$p.noMatch, styles$p.nameNone),
+              children: "No matches."
+            })
+          ]
+        })
+      ]
+    });
+  }
+  function OptimizeActions(props) {
+    const { group: group2, state } = props;
+    const running = useColorTools().optimizing.has(group2.id);
+    const locked = lockedRows(group2);
+    const free = recolorableRows(group2, state.sourceChannels).filter((gc2) => !locked.has(gc2.id)).length;
+    const kept = group2.channels.length - free;
+    const optimizable = canOptimize(group2, state.sourceChannels);
+    const note = !optimizable ? OPTIMIZE_NEEDS : free === 0 ? "Nothing to recolor" : `${free} to recolor${kept ? `, ${kept} kept` : ""}`;
+    return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      children: [
+        jsxRuntimeExports.jsx(PanelActionButton, {
+          className: styles$p.optRun,
+          disabled: !optimizable || free === 0 || running,
+          "aria-busy": running || void 0,
+          title: running ? "Optimizing\u2026" : note,
+          onClick: () => void optimizeGroupColors(group2.id),
+          children: "Optimize colors"
+        }),
+        jsxRuntimeExports.jsx(PanelIconButton, {
+          variant: "row",
+          title: "Done",
+          "aria-label": "Done optimizing colors",
+          onClick: props.onDone,
+          children: jsxRuntimeExports.jsx(SvgClose, {
+            "aria-hidden": true
           })
         })
       ]
@@ -102615,6 +102861,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   const toneOf = (hex, drawn) => !hex ? "unassigned" : drawn ? "on" : "outlined";
   const isAdding = (active2) => Boolean(active2) && !(active2 == null ? void 0 : active2.data.current).fromGroupId;
+  const leavesGroup = (chip2, over) => {
+    var _a2;
+    return Boolean(chip2 == null ? void 0 : chip2.fromGroupId) && ((_a2 = over == null ? void 0 : over.data.current) == null ? void 0 : _a2.groupId) !== (chip2 == null ? void 0 : chip2.fromGroupId);
+  };
   const dropGap = jsxRuntimeExports.jsx("div", {
     className: styles$p.dropGap,
     "aria-hidden": true
@@ -102652,8 +102902,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       group2.id
     ]);
     const optimizable = canOptimize(group2, state.sourceChannels);
+    const optimizing = open2 && props.optimizeMode;
+    const recolorable = optimizing ? new Set(recolorableRows(group2, state.sourceChannels).map((gc2) => gc2.id)) : void 0;
     const shown = isGroupShown(state, group2);
-    const adding = props.adding === group2.id;
+    const adding = open2 && props.adding;
     const members = groupMembers(state, group2);
     const byImage = state.images.flatMap((im) => {
       const ms = members.filter((m2) => m2.imageId === im.id);
@@ -102682,31 +102934,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         ...toggleChip(state, m2, visible, () => channelActions.toggleRowShown(group2.id, m2.id), props.onWarm)
       };
     };
-    const lineActs2 = (m2, face, more2) => jsxRuntimeExports.jsxs("span", {
-      className: styles$p.lineActs,
-      children: [
-        jsxRuntimeExports.jsx("span", {
-          className: styles$p.moreSlot,
-          children: more2
-        }),
-        jsxRuntimeExports.jsx(PanelIconButton, {
-          variant: "row",
-          title: "Remove from group",
-          "aria-label": `Remove ${m2.name} from ${group2.name}`,
-          onClick: () => channelActions.removeFromGroup(group2.id, m2.id),
-          children: jsxRuntimeExports.jsx(SvgTrash, {
-            "aria-hidden": true
-          })
-        }),
-        jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
-          visible: face.pressed,
-          title: face.pressed ? "Hide" : "Show",
-          ariaLabel: face.ariaLabel,
-          blocked: face.blocked,
-          onClick: face.onClick
-        })
-      ]
-    });
     const lineId = (m2) => `line:${group2.id}:${m2.key}`;
     const channelLine = (m2) => {
       const editing = editorChip(state, m2.id, group2.id);
@@ -102717,16 +102944,37 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         member: m2,
         chip: face,
         editing,
-        actions: lineActs2(m2, face, jsxRuntimeExports.jsx(ChannelMenu, {
+        actions: jsxRuntimeExports.jsx(ChannelMenu, {
           chip: editing,
           state
-        }))
+        }),
+        mid: recolorable ? jsxRuntimeExports.jsx(RecolorSlot, {
+          groupId: group2.id,
+          rowId: m2.row.id,
+          name: m2.name,
+          hex: face.hex,
+          recolorable: recolorable.has(m2.row.id)
+        }) : void 0
       }, m2.key) : null;
     };
     return jsxRuntimeExports.jsxs("li", {
+      ...card(() => {
+        if (!open2) expand();
+      }),
       ref: drop.setNodeRef,
       className: cx(styles$p.group, open2 && styles$p.active, props.adding && (adding ? styles$p.addingFrame : styles$p.addingDim)),
       children: [
+        jsxRuntimeExports.jsx("span", {
+          className: cx(styles$p.eyeCell, minervaTheme.quietRow),
+          children: jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
+            visible: shown,
+            title: shown ? "Hide all" : "Show all",
+            ariaLabel: `${shown ? "Hide" : "Show"} all of ${group2.name}`,
+            blocked: !canShowGroup(state, group2),
+            disabled: group2.channels.length === 0,
+            onClick: () => channelActions.setGroupShown(group2.id, !shown)
+          })
+        }),
         jsxRuntimeExports.jsx(TruncatedName, {
           name: group2.name,
           className: styles$p.nameBox,
@@ -102749,21 +102997,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }),
         open2 ? jsxRuntimeExports.jsx("span", {
           className: cx(styles$p.groupActs, minervaTheme.quietRow),
-          children: jsxRuntimeExports.jsx(MoreMenu, {
+          children: optimizing ? jsxRuntimeExports.jsx(OptimizeActions, {
+            group: group2,
+            state,
+            onDone: () => props.setOptimizeMode(false)
+          }) : jsxRuntimeExports.jsx(MoreMenu, {
             name: group2.name,
             items: [
               {
                 label: "Optimize colors",
                 disabled: !optimizable,
                 title: optimizable ? void 0 : OPTIMIZE_NEEDS,
-                panel: {
-                  label: `Optimize colors for ${group2.name}`,
-                  className: styles$p.optDialog,
-                  render: () => jsxRuntimeExports.jsx(OptimizePanel, {
-                    group: group2,
-                    state
-                  })
-                }
+                onSelect: () => props.setOptimizeMode(true)
               }
             ]
           })
@@ -102789,31 +103034,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             }, m2.key))
           ])
         }),
-        jsxRuntimeExports.jsxs("div", {
-          className: cx(styles$p.acts, minervaTheme.quietRow),
-          children: [
-            jsxRuntimeExports.jsx(PanelIconButton, {
-              variant: "row",
-              title: "Delete group",
-              "aria-label": `Delete ${group2.name}`,
-              onClick: () => channelActions.deleteGroup(group2.id),
-              children: jsxRuntimeExports.jsx(SvgTrash, {
-                "aria-hidden": true
-              })
-            }),
-            jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
-              visible: shown,
-              title: shown ? "Hide all" : "Show all",
-              ariaLabel: `${shown ? "Hide" : "Show"} all of ${group2.name}`,
-              blocked: !canShowGroup(state, group2),
-              disabled: group2.channels.length === 0,
-              onClick: () => channelActions.setGroupShown(group2.id, !shown)
-            })
-          ]
-        }),
         open2 ? jsxRuntimeExports.jsxs("div", {
           className: styles$p.chLines,
           children: [
+            optimizing ? jsxRuntimeExports.jsx(OptimizeHead, {}) : null,
             byImage.map(({ id: id2, ms }) => jsxRuntimeExports.jsxs(SortableContext, {
               items: ms.map(lineId),
               strategy: verticalListSortingStrategy,
@@ -102828,17 +103052,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             drop.isOver && isAdding(drop.active) ? dropGap : null,
             adding ? null : jsxRuntimeExports.jsx("div", {
               className: styles$p.chLine,
-              children: jsxRuntimeExports.jsx("button", {
+              children: jsxRuntimeExports.jsxs("button", {
                 type: "button",
                 className: cx(minervaTheme.focusRing, minervaTheme.bare, styles$p.addChip),
-                title: "Add channels",
-                "aria-label": `Add channels to ${group2.name}`,
-                onClick: () => props.setAdding(group2.id),
-                children: jsxRuntimeExports.jsx(SvgPlus, {
-                  width: 12,
-                  height: 12,
-                  "aria-hidden": true
-                })
+                title: "Add or remove channels",
+                "aria-label": `Add or remove channels of ${group2.name}`,
+                onClick: () => props.setAdding(true),
+                children: [
+                  jsxRuntimeExports.jsx(SvgPlus, {
+                    "aria-hidden": true
+                  }),
+                  jsxRuntimeExports.jsx("span", {
+                    "aria-hidden": true,
+                    children: "/"
+                  }),
+                  jsxRuntimeExports.jsx(SvgMinus, {
+                    "aria-hidden": true
+                  })
+                ]
               })
             })
           ]
@@ -102863,67 +103094,70 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       id: props.id,
       data: data2
     });
-    const root2 = {
-      ref: s2.setNodeRef,
-      className: cx(styles$p.chLine, minervaTheme.quietRow, s2.isDragging && draggingClass, s2.isDragging && !s2.over && styles$p.leaving),
-      style: {
-        transform: CSS.Translate.toString(s2.transform),
-        transition: s2.transition
-      }
-    };
-    const label2 = jsxRuntimeExports.jsxs("div", {
-      className: styles$p.lineLabel,
-      children: [
-        jsxRuntimeExports.jsx("span", {
-          ref: s2.setActivatorNodeRef,
-          className: cx(dragHandleClass, styles$p.lineHandle),
-          title: "Reorder",
-          "aria-hidden": true,
-          ...s2.listeners,
-          children: "\u22EE\u22EE"
-        }),
-        jsxRuntimeExports.jsx(ChannelChip, {
-          ...chip2,
-          drag: {
-            listeners: s2.listeners
-          }
-        })
-      ]
-    });
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         s2.isOver && isAdding(s2.active) ? dropGap : null,
-        jsxRuntimeExports.jsx(ChannelEditor, {
-          chip: props.editing,
-          root: root2,
-          label: label2,
-          actions: props.actions
+        jsxRuntimeExports.jsx(LineEditor, {
+          editing: props.editing,
+          chip: chip2,
+          actions: props.actions,
+          mid: props.mid,
+          root: {
+            ref: s2.setNodeRef,
+            className: cx(s2.isDragging && draggingClass, s2.isDragging && leavesGroup(data2, s2.over) && styles$p.leaving),
+            style: {
+              transform: CSS.Translate.toString(s2.transform),
+              transition: s2.transition
+            }
+          },
+          drag: {
+            title: "Reorder",
+            gripRef: s2.setActivatorNodeRef,
+            listeners: s2.listeners
+          }
         }, props.editing.key)
       ]
     });
+  }
+  function toggleImage(image2, shown) {
+    const doc = useDocumentStore.getState();
+    doc.setImages(doc.images.map((im) => {
+      if (im.id !== image2.id) return im;
+      return shown ? {
+        ...im,
+        opacity: 0,
+        shownOpacity: clampImageOpacity(im.opacity)
+      } : {
+        ...im,
+        opacity: im.shownOpacity ?? 1,
+        shownOpacity: void 0
+      };
+    }));
   }
   function ImageEye(props) {
     const { image: image2, label: label2 } = props;
     const pct = Math.round(clampImageOpacity(image2.opacity) * 100);
     const shown = pct > 0;
-    return jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
-      visible: shown,
-      dim: !props.drawn,
-      title: shown ? "Hide image" : "Show image",
-      ariaLabel: `${shown ? "Hide" : "Show"} ${label2}`,
-      onClick: () => {
-        const doc = useDocumentStore.getState();
-        doc.setImages(doc.images.map((im) => im.id !== image2.id ? im : shown ? {
-          ...im,
-          opacity: 0,
-          shownOpacity: clampImageOpacity(im.opacity)
-        } : {
-          ...im,
-          opacity: im.shownOpacity ?? 1,
-          shownOpacity: void 0
-        }));
-      },
-      children: shown && pct < 100 ? `${pct}%` : null
+    const note = shown && pct < 100;
+    return jsxRuntimeExports.jsxs("span", {
+      className: cx(styles$p.eyeCell, note && styles$p.eyeWithNote),
+      children: [
+        jsxRuntimeExports.jsx(ChannelVisibilitySwatch, {
+          visible: shown,
+          dim: !props.drawn,
+          title: shown ? "Hide image" : "Show image",
+          ariaLabel: `${shown ? "Hide" : "Show"} ${label2}`,
+          onClick: () => toggleImage(image2, shown)
+        }),
+        note ? jsxRuntimeExports.jsxs("span", {
+          className: styles$p.imageOpacity,
+          title: `Opacity ${pct}%`,
+          children: [
+            pct,
+            "%"
+          ]
+        }) : null
+      ]
     });
   }
   function SectionHead(props) {
@@ -102956,6 +103190,42 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function isImageDrawn(state, units) {
     return units.some((u2) => isChannelPainted(state, u2.id));
   }
+  function HeaderTrash(props) {
+    return jsxRuntimeExports.jsx(PanelIconButton, {
+      variant: "row",
+      title: props.label,
+      "aria-label": props.label,
+      disabled: !props.run,
+      onClick: props.run,
+      children: jsxRuntimeExports.jsx(SvgTrash, {
+        "aria-hidden": true
+      })
+    });
+  }
+  function groupTrash(group2) {
+    if (!group2) return {
+      label: "Select a group to delete"
+    };
+    return {
+      label: `Delete ${group2.name}`,
+      run: () => {
+        if (window.confirm(`Delete \u201C${group2.name}\u201D?`)) {
+          channelActions.deleteGroup(group2.id);
+        }
+      }
+    };
+  }
+  function imageTrash(state, imageId, removeImage) {
+    const image2 = state.images.find((im) => im.id === imageId);
+    if (!image2) return {
+      label: "Select an image to delete"
+    };
+    const name2 = state.imageLabels.get(image2.id) ?? "Image";
+    return {
+      label: `Delete ${name2}`,
+      run: () => removeImage(image2.id)
+    };
+  }
   function ImagesTab(props) {
     const state = useChannelState();
     const [groupsFolded, setGroupsFolded] = reactExports.useState(false);
@@ -102970,33 +103240,60 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         id2
       ]).catch(() => void 0));
     };
-    const [adding, setAdding] = reactExports.useState(null);
-    const addingGroup = adding ? state.groups.find((g2) => g2.id === adding) : void 0;
-    const [seenActive, setSeenActive] = reactExports.useState(state.activeGroupId);
-    if (seenActive !== state.activeGroupId) {
-      setSeenActive(state.activeGroupId);
-      if (adding) setAdding(null);
+    const [ui2, setUi] = reactExports.useState({
+      groupId: state.activeGroupId
+    });
+    if (ui2.groupId !== state.activeGroupId) {
+      setUi({
+        groupId: state.activeGroupId
+      });
     }
-    if (adding && !addingGroup) setAdding(null);
+    const patchUi = (patch2) => setUi((u2) => ({
+      ...u2,
+      ...patch2
+    }));
+    const group2 = state.activeGroup;
+    const addingGroup = ui2.adding ? group2 : void 0;
+    const adding = Boolean(addingGroup);
+    const optimizing = Boolean(ui2.optimizing);
+    const setAdding = (on2) => patchUi({
+      adding: on2
+    });
+    const [selectedImage, selectImage] = reactExports.useState(null);
     const firstSearch = reactExports.useRef(null);
     reactExports.useEffect(() => {
       var _a2;
       if (!adding) return;
       setImagesFolded(false);
       (_a2 = firstSearch.current) == null ? void 0 : _a2.focus();
+    }, [
+      adding
+    ]);
+    reactExports.useEffect(() => {
       const onKey = (e2) => {
-        if (e2.key === "Escape" && !e2.defaultPrevented) setAdding(null);
+        if (e2.key !== "Escape") return;
+        setTimeout(() => {
+          if (e2.defaultPrevented) return;
+          if (adding) setUi((u2) => ({
+            ...u2,
+            adding: false
+          }));
+          else if (optimizing) setUi((u2) => ({
+            ...u2,
+            optimizing: false
+          }));
+          else selectImage(null);
+        });
       };
       addEventListener("keydown", onKey);
       return () => removeEventListener("keydown", onKey);
     }, [
-      adding
+      adding,
+      optimizing
     ]);
     const shared = {
       state,
-      onWarm,
-      adding,
-      setAdding
+      onWarm
     };
     const showGroups = state.images.length > 0 || state.groups.length > 0;
     const label2 = (image2) => state.imageLabels.get(image2.id) ?? "Image";
@@ -103010,55 +103307,73 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         dock: !groupsFolded && state.groups.length > 0,
         body: !imagesFolded
       },
-      picking: Boolean(addingGroup),
-      bodyClassName: addingGroup ? styles$p.addingFrame : void 0,
+      picking: adding,
+      imagesClassName: addingGroup ? styles$p.addingImages : void 0,
+      selectedImageId: selectedImage,
+      onSelectImage: adding ? void 0 : selectImage,
       dockAfter: showGroups ? jsxRuntimeExports.jsxs("section", {
         className: styles$p.groups,
         "aria-label": "Channel groups",
         children: [
-          jsxRuntimeExports.jsx(SectionHead, {
+          jsxRuntimeExports.jsxs(SectionHead, {
             label: "Channel groups",
             folded: groupsFolded,
             count: state.groups.length,
             onToggle: () => setGroupsFolded(!groupsFolded),
-            children: jsxRuntimeExports.jsx(PanelIconButton, {
-              variant: "row",
-              title: "New group from view",
-              "aria-label": "New group",
-              onClick: () => {
-                setGroupsFolded(false);
-                setRenaming(channelActions.createGroupFromView());
-              },
-              children: jsxRuntimeExports.jsx(SvgPlus, {
-                "aria-hidden": true
+            children: [
+              jsxRuntimeExports.jsx(HeaderTrash, {
+                ...groupTrash(group2)
+              }),
+              jsxRuntimeExports.jsx(PanelIconButton, {
+                variant: "row",
+                title: "New group from view",
+                "aria-label": "New group",
+                onClick: () => {
+                  setGroupsFolded(false);
+                  setRenaming(channelActions.createGroupFromView());
+                },
+                children: jsxRuntimeExports.jsx(SvgPlus, {
+                  "aria-hidden": true
+                })
               })
-            })
+            ]
           }),
           groupsFolded ? null : jsxRuntimeExports.jsx(Groups, {
             ...shared,
+            adding,
+            setAdding,
             renaming,
-            setRenaming
+            setRenaming,
+            optimizeMode: optimizing,
+            setOptimizeMode: (on2) => patchUi({
+              optimizing: on2
+            })
           })
         ]
       }) : null,
-      bodyBefore: (addImage) => state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+      bodyBefore: ({ addImage, removeImage }) => state.images.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
         children: [
-          jsxRuntimeExports.jsx(SectionHead, {
+          jsxRuntimeExports.jsxs(SectionHead, {
             className: styles$p.imagesHead,
             label: "Images",
             folded: imagesFolded,
             count: state.images.length,
             onToggle: () => setImagesFolded(!imagesFolded),
-            children: jsxRuntimeExports.jsx(PanelIconButton, {
-              variant: "row",
-              title: "Add image",
-              "aria-label": "Add image",
-              "aria-haspopup": "dialog",
-              onClick: (e2) => addImage(e2.currentTarget),
-              children: jsxRuntimeExports.jsx(SvgPlus, {
-                "aria-hidden": true
+            children: [
+              jsxRuntimeExports.jsx(HeaderTrash, {
+                ...imageTrash(state, selectedImage, removeImage)
+              }),
+              jsxRuntimeExports.jsx(PanelIconButton, {
+                variant: "row",
+                title: "Add image",
+                "aria-label": "Add image",
+                "aria-haspopup": "dialog",
+                onClick: (e2) => addImage(e2.currentTarget),
+                children: jsxRuntimeExports.jsx(SvgPlus, {
+                  "aria-hidden": true
+                })
               })
-            })
+            ]
           }),
           addingGroup ? jsxRuntimeExports.jsxs("div", {
             className: styles$p.addingBar,
@@ -103066,14 +103381,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               jsxRuntimeExports.jsxs("output", {
                 className: styles$p.addingText,
                 children: [
-                  "Adding to ",
+                  "Editing ",
                   jsxRuntimeExports.jsx("b", {
                     children: addingGroup.name
                   })
                 ]
               }),
               jsxRuntimeExports.jsx(PanelActionButton, {
-                onClick: () => setAdding(null),
+                onClick: () => setAdding(false),
                 children: "Done"
               })
             ]
@@ -103096,16 +103411,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 if (e2.key !== "Escape") return;
                 e2.preventDefault();
                 if (e2.currentTarget.value) setQuery(image2.id, "");
-                else setAdding(null);
+                else setAdding(false);
               }
             }) : null,
-            jsxRuntimeExports.jsx("span", {
-              className: styles$p.imageEyeCell,
-              children: addingGroup ? null : jsxRuntimeExports.jsx(ImageEye, {
-                image: image2,
-                label: label2(image2),
-                drawn: isImageDrawn(state, unitsOf(image2))
-              })
+            addingGroup ? null : jsxRuntimeExports.jsx(ImageEye, {
+              image: image2,
+              label: label2(image2),
+              drawn: isImageDrawn(state, unitsOf(image2))
             })
           ]
         });
@@ -103132,7 +103444,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       if (target == null ? void 0 : target.open) {
         channelActions.addToGroup(target.groupId, chip2.sourceId, target.lineOf, chip2.styleGroupId);
       }
-    } else if (!over) {
+    } else if (leavesGroup(chip2, over)) {
       channelActions.removeFromGroup(chip2.fromGroupId, chip2.sourceId);
     } else if ((target == null ? void 0 : target.lineOf) && target.imageId === chip2.imageId) {
       channelActions.moveInGroup(chip2.fromGroupId, chip2.sourceId, target.lineOf);
@@ -103144,7 +103456,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return reactDomExports.createPortal(jsxRuntimeExports.jsx(DragOverlay, {
       dropAnimation: null,
       children: chip2 ? jsxRuntimeExports.jsx("div", {
-        className: cx(styles$p.draggedChip, chip2.fromGroupId && !over && styles$p.leaving),
+        className: cx(styles$p.draggedChip, leavesGroup(chip2, over) && styles$p.leaving),
         children: jsxRuntimeExports.jsx(ChipFace, {
           name: chip2.name,
           hex: chip2.hex,
@@ -103153,21 +103465,41 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }) : null
     }), document.body);
   }
+  function tileFace(state, u2) {
+    const row2 = rowInGroup(state.activeGroup, u2.id);
+    const unused2 = Boolean(state.activeGroup) && !row2 && groupsUsing(state, u2).length === 0;
+    const viaRow = isShownViaRow(state, u2.id);
+    const on2 = viaRow || isDrawnOwnStyle(state, u2.id);
+    if (!on2) {
+      const tone2 = row2 ? "outlined" : "neutral";
+      const hex2 = row2 && !u2.rgb ? displayHex(state, u2.id, row2) : "";
+      return {
+        on: on2,
+        row: row2,
+        unused: unused2,
+        hex: hex2,
+        tone: tone2
+      };
+    }
+    const hex = u2.rgb ? RGB_UNIT_CHIP_HEX : !viaRow ? displayHex(state, u2.id) : row2 && isRowVisible(state, row2.id) ? displayHex(state, u2.id, row2) : shownHex(state, u2.id);
+    const tone = !isChannelPainted(state, u2.id) ? "outlined" : !hex ? "unassigned" : viaRow ? "on" : "faded";
+    return {
+      on: on2,
+      row: row2,
+      unused: unused2,
+      hex,
+      tone
+    };
+  }
   function imageLooks(state, units, onShown) {
-    const target = state.activeGroup;
     return units.map((u2) => {
-      const row2 = rowInGroup(target, u2.id);
-      const inNoGroup = groupsUsing(state, u2).length === 0;
-      const viaRow = isShownViaRow(state, u2.id);
-      const on2 = viaRow || isDrawnOwnStyle(state, u2.id);
-      const hex = u2.rgb ? RGB_UNIT_CHIP_HEX : !viaRow ? displayHex(state, u2.id) : row2 && isRowVisible(state, row2.id) ? displayHex(state, u2.id, row2) : shownHex(state, u2.id);
-      const tone = !on2 ? row2 ? "outlined" : "neutral" : !isChannelPainted(state, u2.id) ? "outlined" : !hex ? "unassigned" : viaRow ? "faded" : "on";
+      const { on: on2, unused: unused2, hex, tone } = tileFace(state, u2);
       return {
         unit: u2,
-        unused: Boolean(target) && !row2 && inNoGroup,
         chip: {
-          hex: on2 ? hex : row2 && !u2.rgb ? displayHex(state, u2.id, row2) : "",
+          hex,
           tone,
+          unused: unused2,
           ...toggleChip(state, u2, on2, () => channelActions.toggleFromImage(u2.id), onShown)
         }
       };
@@ -103175,20 +103507,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function addLooks(state, units, group2) {
     return units.map((u2) => {
-      const row2 = rowInGroup(group2, u2.id);
-      const hex = !row2 ? "" : u2.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, u2.id, row2);
+      const { row: row2, unused: unused2, hex, tone } = tileFace(state, u2);
       return {
         unit: u2,
-        unused: groupsUsing(state, u2).length === 0,
         chip: {
           name: u2.name,
           hex,
-          tone: !row2 ? "neutral" : hex ? "on" : "unassigned",
+          tone,
+          unused: unused2,
           pressed: Boolean(row2),
-          ariaLabel: row2 ? `${u2.name} \xB7 in ${group2.name}` : `Add ${u2.name} to ${group2.name}`,
+          ariaLabel: row2 ? `Remove ${u2.name} from ${group2.name}` : `Add ${u2.name} to ${group2.name}`,
           blocked: false,
           mark: row2 ? "added" : "addable",
-          onClick: () => channelActions.addToGroup(group2.id, u2.id)
+          onClick: () => row2 ? channelActions.removeFromGroup(group2.id, u2.id) : channelActions.addToGroup(group2.id, u2.id)
         }
       };
     });
@@ -103218,12 +103549,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
       setShownNow(null);
     });
-    const chip2 = (t2, className2) => jsxRuntimeExports.jsx(DraggableChip, {
-      sourceId: t2.unit.id,
-      draggable: Boolean(state.activeGroup),
-      className: className2,
-      ...t2.chip
-    }, t2.unit.key);
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsxs(ClampedChips, {
@@ -103239,7 +103564,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
               className: styles$p.noMatch,
               children: "No matches."
             }) : null,
-            tiles2.map((t2) => chip2(t2, cx(t2.unused && styles$p.unused)))
+            tiles2.map((t2) => jsxRuntimeExports.jsx(DraggableChip, {
+              sourceId: t2.unit.id,
+              draggable: Boolean(state.activeGroup),
+              ...t2.chip
+            }, t2.unit.key))
           ]
         }),
         own2.length > 0 ? jsxRuntimeExports.jsx("div", {
@@ -103247,20 +103576,36 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           className: cx(styles$p.chLines, styles$p.imageLines),
           children: own2.map((t2) => {
             const editing = editorChip(state, t2.unit.id);
-            return editing ? jsxRuntimeExports.jsx(ChannelEditor, {
-              chip: editing,
-              root: {
-                className: cx(styles$p.chLine, minervaTheme.quietRow)
-              },
-              label: chip2(t2),
-              actions: jsxRuntimeExports.jsx(ChannelMenu, {
-                chip: editing,
-                state
-              })
+            return editing ? jsxRuntimeExports.jsx(OwnLine, {
+              state,
+              tile: t2,
+              editing
             }, `${t2.unit.key}:${editing.key}`) : null;
           })
         }) : null
       ]
+    });
+  }
+  function OwnLine(props) {
+    const { state, tile: t2 } = props;
+    const drag = useChipDrag({
+      sourceId: t2.unit.id,
+      name: t2.chip.name,
+      hex: t2.chip.hex,
+      tone: t2.chip.tone,
+      draggable: Boolean(state.activeGroup)
+    });
+    return jsxRuntimeExports.jsx(LineEditor, {
+      editing: props.editing,
+      chip: t2.chip,
+      actions: jsxRuntimeExports.jsx(ChannelMenu, {
+        chip: props.editing,
+        state
+      }),
+      drag: drag && {
+        ...drag,
+        title: "Drag into the open group"
+      }
     });
   }
   const SvgMenu = (props) => reactExports.createElement("svg", {
@@ -247718,7 +248063,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function FormatChip({ label: label2, selected, suggested, muted, onClick }) {
     return jsxRuntimeExports.jsx(PanelActionButton, {
       "aria-pressed": selected,
-      className: cx(selected && styles$w.typeChipActive, suggested && styles$w.typeChipSuggested, muted && styles$w.typeChipMuted),
+      className: cx(selected && styles$s.typeChipActive, suggested && styles$s.typeChipSuggested, muted && styles$s.typeChipMuted),
       onClick,
       children: label2
     });
@@ -247800,10 +248145,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     urlError: null
   };
   const Upload = (props) => {
-    const { onAllow, onImportStory, importRevision = 0, imageLoaded = false, loadedSource, fileName = "", lastOmeTiffUrl = null, onImportOme, onImportDicomWeb, needsFileAccess = false, onRequestFileAccess, missingHandleKeys = [], loadedImageIds, onLocateImage, needsStoryRootReconnect = false, onReconnectStoryRoot, onRemoveImage, onReplaceImage, row: row2 = false, disabled: disabled2 = false, renderImageBody, renderImageHeaderExtra, dockAfter, bodyBefore, split = {
+    const { onAllow, onImportStory, importRevision = 0, imageLoaded = false, loadedSource, fileName = "", lastOmeTiffUrl = null, onImportOme, onImportDicomWeb, needsFileAccess = false, onRequestFileAccess, missingHandleKeys = [], loadedImageIds, onLocateImage, needsStoryRootReconnect = false, onReconnectStoryRoot, onRemoveImage, onReplaceImage, row: row2 = false, disabled: disabled2 = false, renderImageBody, renderImageHeaderExtra, dockAfter, bodyBefore, selectedImageId, onSelectImage, split = {
       dock: true,
       body: true
-    }, picking: picking2 = false, bodyClassName } = props;
+    }, picking: picking2 = false, imagesClassName } = props;
     const [pointTarget, setPointTarget] = reactExports.useState(null);
     const [addAt, setAddAt] = reactExports.useState(null);
     const toggleAdd = (el2) => {
@@ -247842,6 +248187,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       if (!pointTarget && !addAt) return;
       const onKey = (e2) => {
         if (e2.key !== "Escape") return;
+        e2.preventDefault();
         setPointTarget(null);
         setAddAt(null);
       };
@@ -248332,6 +248678,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       fileName,
       lastOmeTiffUrl
     };
+    const removeImage = (imageId) => {
+      const index2 = images.findIndex((im) => im.id === imageId);
+      if (index2 < 0 || !onRemoveImage) return;
+      const title7 = imageDisplayLabel(images[index2], index2, labelOpts);
+      if (!window.confirm(`Delete \u201C${title7}\u201D? Its channels are also removed from any channel groups.`)) return;
+      void onRemoveImage(imageId);
+    };
     const renderImageCard = (im, index2) => {
       var _a2, _b2, _c2, _d, _e, _f;
       const title7 = imageDisplayLabel(im, index2, labelOpts);
@@ -248345,107 +248698,94 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       const showAccessRow = needsReselect || needsLocateFile || needsPermission || needsStoryDir;
       const fileReference = showAccessRow ? sourceFileReference(im) : null;
       const pointing = (pointTarget == null ? void 0 : pointTarget.imageId) === im.id ? pointTarget.mode : null;
-      const removeImage = () => {
-        if (!window.confirm(`Delete \u201C${title7}\u201D? Its channels are also removed from any channel groups.`)) return;
-        void (onRemoveImage == null ? void 0 : onRemoveImage(im.id));
-      };
-      const deleteButton = (className2) => onRemoveImage ? jsxRuntimeExports.jsx(PanelIconButton, {
-        variant: "row",
-        className: className2,
-        title: `Delete ${title7}`,
-        "aria-label": `Delete ${title7}`,
-        onClick: removeImage,
-        children: jsxRuntimeExports.jsx(SvgTrash, {
-          "aria-hidden": true
-        })
-      }) : null;
-      return jsxRuntimeExports.jsx("article", {
-        className: cx(styles$w.imageCard, styles$w.imageCardRow),
-        children: showAccessRow ? jsxRuntimeExports.jsxs("div", {
-          className: styles$w.fileAccessRow,
-          children: [
-            fileReference ? jsxRuntimeExports.jsx("div", {
-              className: styles$w.fileAccessName,
-              title: fileReference,
-              children: fileReference
-            }) : null,
-            jsxRuntimeExports.jsx(PanelActionButton, {
-              className: styles$w.fileAccessAction,
-              active: pointing === "locate",
-              "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
-              onClick: (e2) => {
-                if (needsStoryDir) void (onReconnectStoryRoot == null ? void 0 : onReconnectStoryRoot());
-                else if (needsReselect || needsLocateFile) {
-                  togglePoint(im.id, "locate", e2.currentTarget);
-                } else void (onRequestFileAccess == null ? void 0 : onRequestFileAccess());
-              },
-              children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
-            }),
-            deleteButton(styles$w.fileAccessAction)
-          ]
-        }) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-          children: [
-            jsxRuntimeExports.jsxs("div", {
-              className: cx(styles$w.imageCardHeader, minervaTheme.quietRow),
-              children: [
-                jsxRuntimeExports.jsx("div", {
-                  className: styles$w.imageCardTextCompact,
-                  children: jsxRuntimeExports.jsx(TruncatedName, {
-                    name: title7,
-                    className: styles$w.imageCardTitleCompact,
-                    onRenamed: picking2 ? void 0 : (name2) => renameImage(im.id, name2, title7)
-                  })
-                }),
-                renderImageHeaderExtra == null ? void 0 : renderImageHeaderExtra(im),
-                picking2 ? null : jsxRuntimeExports.jsxs("div", {
-                  className: styles$w.imageCardActions,
-                  children: [
-                    jsxRuntimeExports.jsx(PanelIconButton, {
-                      variant: "row",
-                      title: "Arrange",
-                      "aria-label": `Arrange ${title7}`,
-                      "aria-pressed": arrangeImageId === im.id,
-                      active: arrangeImageId === im.id,
-                      onClick: () => setArrangeImageId(arrangeImageId === im.id ? null : im.id),
-                      children: jsxRuntimeExports.jsx(SvgMove, {
-                        "aria-hidden": true
-                      })
-                    }),
-                    onReplaceImage && ((_e = im.source) == null ? void 0 : _e.kind) !== "jpeg" && ((_f = im.source) == null ? void 0 : _f.kind) !== "dicomWeb" ? jsxRuntimeExports.jsx(PanelIconButton, {
-                      variant: "row",
-                      title: "Replace image",
-                      "aria-label": `Replace ${title7}`,
-                      "aria-pressed": pointing === "replace",
-                      active: pointing === "replace",
-                      onClick: (e2) => togglePoint(im.id, "replace", e2.currentTarget),
-                      children: jsxRuntimeExports.jsx(SvgSearch, {
-                        "aria-hidden": true
-                      })
-                    }) : null,
-                    deleteButton()
-                  ]
+      return reactExports.createElement("article", {
+        ...card(() => onSelectImage == null ? void 0 : onSelectImage(im.id), {
+          focus: true
+        }),
+        key: im.id,
+        className: cx(styles$s.imageCard, styles$s.imageCardRow, selectedImageId === im.id && styles$s.imageCardSelected)
+      }, showAccessRow ? jsxRuntimeExports.jsxs("div", {
+        className: styles$s.fileAccessRow,
+        children: [
+          fileReference ? jsxRuntimeExports.jsx("div", {
+            className: styles$s.fileAccessName,
+            title: fileReference,
+            children: fileReference
+          }) : null,
+          jsxRuntimeExports.jsx(PanelActionButton, {
+            className: styles$s.fileAccessAction,
+            active: pointing === "locate",
+            "aria-pressed": needsReselect || needsLocateFile ? pointing === "locate" : void 0,
+            onClick: (e2) => {
+              if (needsStoryDir) void (onReconnectStoryRoot == null ? void 0 : onReconnectStoryRoot());
+              else if (needsReselect || needsLocateFile) {
+                togglePoint(im.id, "locate", e2.currentTarget);
+              } else void (onRequestFileAccess == null ? void 0 : onRequestFileAccess());
+            },
+            children: needsStoryDir ? "Choose story folder" : needsReselect || needsLocateFile ? "Locate file" : "Allow file access"
+          })
+        ]
+      }) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+        children: [
+          jsxRuntimeExports.jsxs("div", {
+            className: cx(styles$s.imageCardHeader, minervaTheme.quietRow),
+            children: [
+              jsxRuntimeExports.jsx("div", {
+                className: styles$s.imageCardTextCompact,
+                children: jsxRuntimeExports.jsx(TruncatedName, {
+                  name: title7,
+                  className: styles$s.imageCardTitleCompact,
+                  onRenamed: picking2 ? void 0 : (name2) => renameImage(im.id, name2, title7)
                 })
-              ]
-            }),
-            renderImageBody == null ? void 0 : renderImageBody(im)
-          ]
-        })
-      }, im.id);
+              }),
+              renderImageHeaderExtra == null ? void 0 : renderImageHeaderExtra(im),
+              picking2 ? null : jsxRuntimeExports.jsxs("div", {
+                className: styles$s.imageCardActions,
+                children: [
+                  jsxRuntimeExports.jsx(PanelIconButton, {
+                    variant: "row",
+                    title: "Arrange",
+                    "aria-label": `Arrange ${title7}`,
+                    "aria-pressed": arrangeImageId === im.id,
+                    active: arrangeImageId === im.id,
+                    onClick: () => setArrangeImageId(arrangeImageId === im.id ? null : im.id),
+                    children: jsxRuntimeExports.jsx(SvgMove, {
+                      "aria-hidden": true
+                    })
+                  }),
+                  onReplaceImage && ((_e = im.source) == null ? void 0 : _e.kind) !== "jpeg" && ((_f = im.source) == null ? void 0 : _f.kind) !== "dicomWeb" ? jsxRuntimeExports.jsx(PanelIconButton, {
+                    variant: "row",
+                    title: "Replace image",
+                    "aria-label": `Replace ${title7}`,
+                    "aria-pressed": pointing === "replace",
+                    active: pointing === "replace",
+                    onClick: (e2) => togglePoint(im.id, "replace", e2.currentTarget),
+                    children: jsxRuntimeExports.jsx(SvgSearch, {
+                      "aria-hidden": true
+                    })
+                  }) : null
+                ]
+              })
+            ]
+          }),
+          renderImageBody == null ? void 0 : renderImageBody(im)
+        ]
+      }));
     };
     const imageCards = images.length > 0 ? images.map((im, i2) => renderImageCard(im, i2)) : imageLoaded && loadedSource ? [
       jsxRuntimeExports.jsx("article", {
-        className: styles$w.imageCard,
+        className: styles$s.imageCard,
         children: jsxRuntimeExports.jsx("div", {
-          className: styles$w.imageCardHeader,
+          className: styles$s.imageCardHeader,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$w.imageCardText,
+            className: styles$s.imageCardText,
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$w.imageCardTitle,
+                className: styles$s.imageCardTitle,
                 children: loadedSource.label
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$w.imageCardMeta,
+                className: styles$s.imageCardMeta,
                 children: formatDims(loadedSource.width, loadedSource.height, loadedSource.channelCount) ?? "Loading dimensions\u2026"
               })
             ]
@@ -248462,36 +248802,36 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const renderAddStrip = (popup) => {
       const strip2 = popup || !pointTarget ? liveStrip : IDLE_STRIP;
       return jsxRuntimeExports.jsxs("div", {
-        className: cx(styles$w.addStrip, !popup && styles$w.addStripRow),
+        className: cx(styles$s.addStrip, !popup && styles$s.addStripRow),
         children: [
           jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: cx(minervaTheme.focusRing, styles$w.dropZone),
+            className: cx(minervaTheme.focusRing, styles$s.dropZone),
             disabled: disabled2,
             "aria-invalid": strip2.dropError ? true : void 0,
             onClick: () => void browseLocal(),
             children: jsxRuntimeExports.jsx("span", {
-              className: cx(styles$w.dropZoneTitle, strip2.dropError && styles$w.importError),
+              className: cx(styles$s.dropZoneTitle, strip2.dropError && styles$s.importError),
               role: strip2.dropError ? "alert" : notice ? "status" : void 0,
               children: strip2.dropError ?? (popup && pointTarget ? "Drop or browse image file" : notice ?? "Drop or browse file")
             })
           }),
           jsxRuntimeExports.jsx("div", {
-            className: styles$w.orDivider,
+            className: styles$s.orDivider,
             children: jsxRuntimeExports.jsx("span", {
               children: "or"
             })
           }),
           jsxRuntimeExports.jsxs("div", {
-            className: styles$w.urlRow,
+            className: styles$s.urlRow,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: styles$w.urlField,
+                className: styles$s.urlField,
                 children: [
                   jsxRuntimeExports.jsx("input", {
                     id: popup ? void 0 : "upload-add-url",
                     type: "url",
-                    className: cx(minervaTheme.input, styles$w.urlInput),
+                    className: cx(minervaTheme.input, styles$s.urlInput),
                     placeholder: "Image URL",
                     "aria-label": "Image URL",
                     "aria-invalid": strip2.urlError ? true : void 0,
@@ -248509,7 +248849,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                     }
                   }),
                   strip2.draft.trim() ? jsxRuntimeExports.jsx(PanelActionButton, {
-                    className: styles$w.urlAdd,
+                    className: styles$s.urlAdd,
                     disabled: disabled2 || !urlReady,
                     onClick: acceptUrlDraft,
                     children: "Add"
@@ -248517,7 +248857,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                 ]
               }),
               strip2.urlError ? jsxRuntimeExports.jsx("div", {
-                className: styles$w.importError,
+                className: styles$s.importError,
                 role: "alert",
                 children: strip2.urlError
               }) : null
@@ -248536,14 +248876,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         dragging2 ? reactDomExports.createPortal(jsxRuntimeExports.jsx("output", {
-          className: styles$w.windowDrop,
+          className: styles$s.windowDrop,
           children: pointTarget ? "Drop image file" : "Drop file"
         }), document.body) : null,
         popupAt ? reactDomExports.createPortal(jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
           children: [
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: styles$w.pointBackdrop,
+              className: styles$s.pointBackdrop,
               "aria-label": "Close",
               onClick: () => {
                 setPointTarget(null);
@@ -248551,7 +248891,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               }
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$w.pointPopup,
+              className: styles$s.pointPopup,
               style: {
                 top: popupAt.top,
                 left: popupAt.left,
@@ -248566,22 +248906,25 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         row2 ? addStrip2 : jsxRuntimeExports.jsx("div", {
           className: panel$1.authorPanel,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$w.splitArea,
+            className: styles$s.splitArea,
             children: [
               dockAfter != null ? jsxRuntimeExports.jsx("div", {
-                className: cx(styles$w.splitTop, split.dock ? styles$w.splitGrow : styles$w.splitFixed),
+                className: cx(styles$s.splitTop, split.dock ? styles$s.splitGrow : styles$s.splitFixed),
                 children: dockAfter
               }) : null,
               jsxRuntimeExports.jsxs("div", {
-                className: cx(panel$1.authorPanelBody, panel$1.thinScrollbar, split.body ? styles$w.splitGrow : styles$w.splitFixed, bodyClassName),
+                className: cx(panel$1.authorPanelBody, panel$1.thinScrollbar, split.body ? styles$s.splitGrow : styles$s.splitFixed),
                 children: [
-                  bodyBefore == null ? void 0 : bodyBefore(toggleAdd),
+                  bodyBefore == null ? void 0 : bodyBefore({
+                    addImage: toggleAdd,
+                    removeImage
+                  }),
                   split.body && imageCards.length > 0 ? jsxRuntimeExports.jsx("div", {
-                    className: cx(styles$w.stack, styles$w.stackLines),
+                    className: cx(styles$s.stack, styles$s.stackLines, imagesClassName),
                     children: imageCards
                   }) : null,
                   imageCards.length === 0 ? jsxRuntimeExports.jsx("div", {
-                    className: styles$w.addDock,
+                    className: styles$s.addDock,
                     children: addStrip2
                   }) : null
                 ]
@@ -248601,10 +248944,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           onImport: () => void runImport(),
           children: [
             jsxRuntimeExports.jsxs("div", {
-              className: styles$w.typeRow,
+              className: styles$s.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$w.fieldLabel,
+                  className: styles$s.fieldLabel,
                   children: "Image type"
                 }),
                 jsxRuntimeExports.jsx(FormatChip, {
@@ -248645,12 +248988,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               ]
             }),
             dicomAllowed ? jsxRuntimeExports.jsx("div", {
-              className: styles$w.typeSection,
+              className: styles$s.typeSection,
               children: jsxRuntimeExports.jsxs("div", {
-                className: styles$w.typeRow,
+                className: styles$s.typeRow,
                 children: [
                   jsxRuntimeExports.jsx("span", {
-                    className: styles$w.fieldLabel,
+                    className: styles$s.fieldLabel,
                     children: "Format"
                   }),
                   FORMAT_OPTIONS.map(({ format, label: label2 }) => jsxRuntimeExports.jsx(FormatChip, {
@@ -248667,10 +249010,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               })
             }) : null,
             overlayRole === "segmentation" || overlayRole === "intensity" && !overlayRgbDisplay ? jsxRuntimeExports.jsxs("div", {
-              className: styles$w.typeRow,
+              className: styles$s.typeRow,
               children: [
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$w.fieldLabel,
+                  className: styles$s.fieldLabel,
                   children: overlayRole === "segmentation" ? "Feature table" : "Markers"
                 }),
                 jsxRuntimeExports.jsx(PanelActionButton, {
@@ -249861,8 +250204,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T17:33:18.256Z";
-    const sha = "5deca8fb0aff5de148af37ffe775fe1e0ea8d04f";
+    const iso = "2026-12-14T16:37:50.504Z";
+    const sha = "a326e9ad344572dad0ccf13ec02f90c3b2b50861";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -252302,7 +252645,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-8xvvaEeY.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-BNqbY6Xg.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -331017,16 +331360,6 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       ]
     });
   };
-  const SvgMinus = (props) => reactExports.createElement("svg", {
-    viewBox: "0 0 24 24",
-    xmlns: "http://www.w3.org/2000/svg",
-    width: "1em",
-    height: "1em",
-    ...props
-  }, reactExports.createElement("path", {
-    fill: "currentColor",
-    d: "M19 13H5v-2h14v2z"
-  }));
   const clickable = "_clickable_hg67w_9";
   const wrapColumn = "_wrapColumn_hg67w_13";
   const styles$8 = {
@@ -331172,7 +331505,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   ];
   function legendChannelFromLayer(sc2, gc2, groupId) {
     const { r: r2, g: g2, b: b2 } = gc2.color;
-    const hex_color = rgbToHex(gc2.color);
+    const hex_color = rgbToHex$1(gc2.color);
     return {
       r: r2,
       g: g2,
@@ -331716,7 +332049,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           showSwatches: viz.color !== "white",
           rows: rows2.map((row2) => ({
             name: row2.name,
-            color: rgbToHex(row2.color),
+            color: rgbToHex$1(row2.color),
             hidden: hiddenNames.has(row2.name)
           }))
         });
@@ -332562,8 +332895,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         if (dragRef.current) {
           dragRef.current = null;
           setPreview(null);
+          e2.preventDefault();
         } else if (!isTextField(e2.target)) {
           setArrangeImageId(null);
+          e2.preventDefault();
         }
       };
       window.addEventListener("pointermove", onMove);
@@ -333940,10 +334275,10 @@ uniform classStyleUniforms {
         const entry = omeLoaderEntries.find((e2) => e2.sourceImageId === sc2.imageId);
         if (!(entry == null ? void 0 : entry.loader)) continue;
         const visualization = effectiveMaskVisualizationForSource(sc2, channelGroups, activeChannelGroupId);
-        const imageOpacity = opacityForImage(images, sc2.imageId, imageOpacityPreview);
-        const paintedVisualization = imageOpacity < 1 ? {
+        const imageOpacity2 = opacityForImage(images, sc2.imageId, imageOpacityPreview);
+        const paintedVisualization = imageOpacity2 < 1 ? {
           ...visualization,
-          opacity: visualization.opacity * imageOpacity
+          opacity: visualization.opacity * imageOpacity2
         } : visualization;
         const orientation = orientationForImage(images, sc2.imageId, imageOrientationPreview);
         const featureTable = featureTables.find((c2) => c2.sourceChannelId === sc2.id);
@@ -334866,6 +335201,21 @@ uniform classStyleUniforms {
     ];
     const flat = flattenImageChannelsInDocumentOrder(nextImages);
     return applySharedImportPaletteToChannelGroups(withNew, flat);
+  }
+  function withDefaultImportGroup(groups2, channels2, transition) {
+    if (groups2.length > 0) return groups2;
+    const imported = transition.kind === "fresh" ? channels2 : transition.kind === "appendIntensity" ? channels2.filter((sc2) => transition.newChannelIds.includes(sc2.id)) : [];
+    const picked = importPaletteSourceChannels(imported);
+    if (picked.length === 0) return groups2;
+    const rows2 = picked.map((sc2, i2) => makeGroupChannelRow(sc2, i2, channels2));
+    awaitGroupRowFits(rows2);
+    return [
+      {
+        id: crypto.randomUUID(),
+        name: "Group 1",
+        channels: rows2
+      }
+    ];
   }
   async function applyPaletteToFlatImportImages(images) {
     const flat = flattenImageChannelsInDocumentOrder(images);
@@ -335888,9 +336238,10 @@ uniform classStyleUniforms {
         ...patch2
       }));
     }, []);
-    const publishChannelState = reactExports.useCallback((nextImages, nextChannelGroups, opts) => {
+    const publishChannelState = reactExports.useCallback((nextImages, importedGroups, opts) => {
       const flat = flattenImageChannelsInDocumentOrder(nextImages);
       setImages(nextImages);
+      const nextChannelGroups = withDefaultImportGroup(importedGroups, flat, opts.transition);
       setChannelGroups(nextChannelGroups);
       if (nextChannelGroups.length === 0) {
         useAppStore.setState({
