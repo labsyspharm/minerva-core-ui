@@ -24,26 +24,26 @@ let __tla = (async ()=>{
     addDecoder([
         undefined,
         1
-    ], ()=>import('./raw-1AK0QDkd.js').then((m)=>m.default), false);
-    addDecoder(5, ()=>import('./lzw-CliLOPOO.js').then((m)=>m.default));
+    ], ()=>import('./raw-D3VkIgvW.js').then((m)=>m.default), false);
+    addDecoder(5, ()=>import('./lzw-CmlwT9W_.js').then((m)=>m.default));
     addDecoder(6, ()=>{
         throw new Error('old style JPEG compression is not supported.');
     });
-    addDecoder(7, ()=>import('./jpeg-DEJyotJX.js').then((m)=>m.default));
+    addDecoder(7, ()=>import('./jpeg-BKDwxRD8.js').then((m)=>m.default));
     addDecoder([
         8,
         32946
-    ], ()=>import('./deflate-C4WbcIn0.js').then((m)=>m.default));
-    addDecoder(32773, ()=>import('./packbits-H-91QbrI.js').then((m)=>m.default));
-    addDecoder(34887, ()=>import('./lerc-BMvL6L6J.js').then(async (m)=>{
+    ], ()=>import('./deflate-Cj1iAu0L.js').then((m)=>m.default));
+    addDecoder(32773, ()=>import('./packbits-BRYZy53t.js').then((m)=>m.default));
+    addDecoder(34887, ()=>import('./lerc-AszcjWi-.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50000, ()=>import('./zstd-vD38SLaU.js').then(async (m)=>{
+    addDecoder(50000, ()=>import('./zstd-DmNjNBn7.js').then(async (m)=>{
             await m.zstd.init();
             return m;
         }).then((m)=>m.default));
-    addDecoder(50001, ()=>import('./webimage-TAxmdWCe.js').then((m)=>m.default), false);
+    addDecoder(50001, ()=>import('./webimage-CeX2sMrB.js').then((m)=>m.default), false);
     function decodeRowAcc(row, stride) {
         let length = row.length - stride;
         let offset = 0;
@@ -1787,6 +1787,7 @@ let __tla = (async ()=>{
         geotiff: "2.1.4-beta.0",
         "gl-matrix": "^3.4.3",
         "idb-keyval": "^6.2.1",
+        "kiln-render": "github:simonwarchol/kiln-render#aac7f7c71ec60613003bad7b829d254e48ae12d4",
         lefthook: "^2.1.1",
         "lzw-tiff-decoder": "^0.1.1",
         "onnxruntime-web": "1.24.1",

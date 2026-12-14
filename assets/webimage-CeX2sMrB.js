@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from './decoder.worker-BOIbfVDL.js';
+import { B as BaseDecoder } from './decoder.worker-CES_wn6p.js';
 
 /**
  * class WebImageDecoder
