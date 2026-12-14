@@ -138,14 +138,8 @@ function createTileLayers(meta) {
   const { channelsVisible, colors, contrastLimits, selections } = meta.settings;
   const { imageID, dicomLoader } = meta;
   const { opacity } = meta;
-  // Key the layer on the planes it fetches, not on contrast or color. A new
-  // plane set (group switch, channel toggle) gets a fresh layer, so tiles that
-  // hold the old channels are never painted with the new colors and limits.
-  // Contrast and color are shader uniforms: a stable id keeps the tile cache,
-  // where a new id would drop it and refetch every tile on each drag step.
-  const planes = selections
-    .map(({ t = 0, c = 0, z = 0 }) => `${t}.${c}.${z}`)
-    .join("_");
+  // Planes only. Contrast and color are uniforms; a new id drops the tile cache.
+  const planes = selections.map((s) => `${s.t}.${s.c}.${s.z}`).join("_");
   return new MultiscaleImageLayer({
     visible: true,
     loader: dicomLoader.data,
