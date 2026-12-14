@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DPn3F-zm.js","./pako.esm-KbdoS3Oq.js","./lerc-k37r4v_T.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CXYDB8xd.js","./pako.esm-KbdoS3Oq.js","./lerc-COvl_GGL.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22469,7 +22469,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "4a22379fb93662c2d231f06b1bcb6c2da6f089dc",
+    "VITE_APP_GIT_SHA": "65fbb929ec58b57c8858286ac19894eb1bfd6580",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82543,26 +82543,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-Bdc0Dlkd.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-Fj0NK-5W.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-Bv7R7hyK.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-Bu4NuW1l.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Cq_86ADP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DScAGDyC.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DPn3F-zm.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BSrW63jg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-k37r4v_T.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-CXYDB8xd.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DQuAjTDW.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-COvl_GGL.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Nws8wanU.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-D3FZESIe.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-D5MzmXZ_.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-FDgFtW7v.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -97777,12 +97777,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }, reactExports.createElement("path", {
     d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
   }));
-  const host = "_host_1dikn_11";
-  const text$a = "_text_1dikn_17";
-  const box = "_box_1dikn_27";
-  const peek$1 = "_peek_1dikn_3";
-  const pencil = "_pencil_1dikn_57";
-  const rename = "_rename_1dikn_4";
+  const host = "_host_1go60_11";
+  const text$a = "_text_1go60_17";
+  const box = "_box_1go60_27";
+  const peek$1 = "_peek_1go60_3";
+  const pencil = "_pencil_1go60_58";
+  const rename = "_rename_1go60_4";
   const styles$x = {
     host,
     text: text$a,
@@ -97901,6 +97901,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 children: props.name
               })
             }),
+            props.after,
             onRenamed ? jsxRuntimeExports.jsx("button", {
               type: "button",
               className: cx(minervaTheme.focusRing, styles$x.pencil),
@@ -97916,21 +97917,20 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const chip = "_chip_11vmi_4";
-  const draggable = "_draggable_11vmi_9";
-  const cell = "_cell_11vmi_14";
-  const on = "_on_11vmi_29";
-  const faded = "_faded_11vmi_35";
-  const outlined = "_outlined_11vmi_41";
-  const unassigned = "_unassigned_11vmi_46";
-  const neutral = "_neutral_11vmi_51";
-  const unused = "_unused_11vmi_57";
-  const peek = "_peek_11vmi_57";
-  const hint = "_hint_11vmi_69";
-  const button$1 = "_button_11vmi_76";
-  const marked = "_marked_11vmi_111";
-  const markText = "_markText_11vmi_117";
-  const mark$2 = "_mark_11vmi_111";
+  const chip = "_chip_jc9wv_4";
+  const draggable = "_draggable_jc9wv_9";
+  const cell = "_cell_jc9wv_14";
+  const on = "_on_jc9wv_29";
+  const faded = "_faded_jc9wv_35";
+  const outlined = "_outlined_jc9wv_41";
+  const unassigned = "_unassigned_jc9wv_46";
+  const neutral = "_neutral_jc9wv_51";
+  const unused = "_unused_jc9wv_57";
+  const peek = "_peek_jc9wv_57";
+  const hint = "_hint_jc9wv_69";
+  const button$1 = "_button_jc9wv_76";
+  const marked = "_marked_jc9wv_111";
+  const mark$2 = "_mark_jc9wv_111";
   const styles$w = {
     chip,
     draggable,
@@ -97945,7 +97945,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     hint,
     button: button$1,
     marked,
-    markText,
     mark: mark$2
   };
   function inkOnHex(hex) {
@@ -97965,8 +97964,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function ChannelChip(props) {
     var _a2, _b2;
     const { hex, tone, blocked, mark: mark2 } = props;
+    const markIcon = mark2 ? jsxRuntimeExports.jsx("span", {
+      className: styles$w.mark,
+      "aria-hidden": "true",
+      children: mark2 === "added" ? jsxRuntimeExports.jsx(SvgMinus, {}) : jsxRuntimeExports.jsx(SvgPlus, {})
+    }) : null;
     const cell2 = (text2, id2) => jsxRuntimeExports.jsx("div", {
-      className: cx(styles$w.cell, mark2 && styles$w.marked),
+      className: styles$w.cell,
       children: jsxRuntimeExports.jsx(CursorHint, {
         enabled: blocked,
         label: VIEWER_INTENSITY_LIMIT_HINT,
@@ -97984,11 +97988,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           },
           children: [
             text2,
-            mark2 ? jsxRuntimeExports.jsx("span", {
-              className: styles$w.mark,
-              "aria-hidden": "true",
-              children: mark2 === "added" ? jsxRuntimeExports.jsx(SvgMinus, {}) : jsxRuntimeExports.jsx(SvgPlus, {})
-            }) : null
+            markIcon
           ]
         })
       })
@@ -97996,15 +97996,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsx("div", {
       ref: (_a2 = props.drag) == null ? void 0 : _a2.ref,
       ...(_b2 = props.drag) == null ? void 0 : _b2.listeners,
-      className: cx(props.className, styles$w.chip, styles$w[tone], props.unused && styles$w.unused, props.drag && styles$w.draggable),
+      className: cx(props.className, styles$w.chip, styles$w[tone], props.unused && styles$w.unused, mark2 && styles$w.marked, props.drag && styles$w.draggable),
       style: chipColorStyle(hex),
-      children: mark2 ? cell2(jsxRuntimeExports.jsx("span", {
-        className: styles$w.markText,
-        children: props.name
-      })) : jsxRuntimeExports.jsx(TruncatedName, {
+      children: jsxRuntimeExports.jsx(TruncatedName, {
         name: props.name,
         onRenamed: props.onRenamed,
         boxClassName: styles$w.peek,
+        after: markIcon,
         children: cell2
       })
     });
@@ -102451,66 +102449,66 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const head$1 = "_head_1nzvq_2";
-  const sectionLabel$1 = "_sectionLabel_1nzvq_10";
-  const fold = "_fold_1nzvq_23";
-  const name$3 = "_name_1nzvq_28";
-  const count$2 = "_count_1nzvq_33";
-  const groups = "_groups_1nzvq_38";
-  const list$4 = "_list_1nzvq_48";
-  const imageLines = "_imageLines_1nzvq_49";
-  const group$2 = "_group_1nzvq_38";
-  const active = "_active_1nzvq_81";
-  const addingBar = "_addingBar_1nzvq_92";
-  const addingText = "_addingText_1nzvq_113";
-  const addingFrame = "_addingFrame_1nzvq_123";
-  const addingDim = "_addingDim_1nzvq_129";
-  const eyeCell = "_eyeCell_1nzvq_134";
-  const nameBox = "_nameBox_1nzvq_145";
-  const line = "_line_1nzvq_174";
-  const groupActs = "_groupActs_1nzvq_180";
-  const chLines = "_chLines_1nzvq_191";
-  const chLine = "_chLine_1nzvq_191";
-  const selected = "_selected_1nzvq_223";
-  const lineLabel = "_lineLabel_1nzvq_239";
-  const lineHandle = "_lineHandle_1nzvq_245";
-  const lineEye = "_lineEye_1nzvq_256";
-  const moreSlot = "_moreSlot_1nzvq_293";
-  const chImage = "_chImage_1nzvq_304";
-  const sepRule = "_sepRule_1nzvq_319";
-  const addChip = "_addChip_1nzvq_328";
-  const imagesHead = "_imagesHead_1nzvq_347";
-  const eyeWithNote = "_eyeWithNote_1nzvq_358";
-  const imageOpacity = "_imageOpacity_1nzvq_365";
-  const imageBody = "_imageBody_1nzvq_375";
-  const tiles = "_tiles_1nzvq_382";
-  const noMatch = "_noMatch_1nzvq_390";
-  const imageSearch = "_imageSearch_1nzvq_398";
-  const nameBody = "_nameBody_1nzvq_399";
-  const nameFilter = "_nameFilter_1nzvq_399";
-  const imageBodyInline = "_imageBodyInline_1nzvq_414";
-  const optHead = "_optHead_1nzvq_420";
-  const recolorSlot = "_recolorSlot_1nzvq_421";
-  const lockCol = "_lockCol_1nzvq_435";
-  const lockSwitch = "_lockSwitch_1nzvq_443";
-  const aimWrap = "_aimWrap_1nzvq_481";
-  const aimField = "_aimField_1nzvq_489";
-  const aimOff = "_aimOff_1nzvq_503";
-  const aimText = "_aimText_1nzvq_507";
-  const aimNone = "_aimNone_1nzvq_513";
-  const swatch$1 = "_swatch_1nzvq_518";
-  const swatchEmpty = "_swatchEmpty_1nzvq_527";
-  const aimClear = "_aimClear_1nzvq_532";
-  const aimMissed = "_aimMissed_1nzvq_545";
-  const pickTabs = "_pickTabs_1nzvq_549";
-  const pickTab = "_pickTab_1nzvq_549";
-  const nameList = "_nameList_1nzvq_597";
-  const nameNone = "_nameNone_1nzvq_604";
-  const nameOption = "_nameOption_1nzvq_609";
-  const optRun = "_optRun_1nzvq_620";
-  const draggedChip = "_draggedChip_1nzvq_646";
-  const leaving = "_leaving_1nzvq_660";
-  const dropGap$1 = "_dropGap_1nzvq_676";
+  const head$1 = "_head_15mef_2";
+  const sectionLabel$1 = "_sectionLabel_15mef_10";
+  const fold = "_fold_15mef_23";
+  const name$3 = "_name_15mef_28";
+  const count$2 = "_count_15mef_33";
+  const groups = "_groups_15mef_38";
+  const list$4 = "_list_15mef_48";
+  const imageLines = "_imageLines_15mef_49";
+  const group$2 = "_group_15mef_38";
+  const active = "_active_15mef_81";
+  const addingBar = "_addingBar_15mef_92";
+  const addingText = "_addingText_15mef_115";
+  const addingFrame = "_addingFrame_15mef_125";
+  const addingDim = "_addingDim_15mef_131";
+  const eyeCell = "_eyeCell_15mef_136";
+  const nameBox = "_nameBox_15mef_147";
+  const line = "_line_15mef_176";
+  const groupActs = "_groupActs_15mef_182";
+  const chLines = "_chLines_15mef_193";
+  const chLine = "_chLine_15mef_193";
+  const selected = "_selected_15mef_225";
+  const lineLabel = "_lineLabel_15mef_241";
+  const lineHandle = "_lineHandle_15mef_247";
+  const lineEye = "_lineEye_15mef_258";
+  const moreSlot = "_moreSlot_15mef_295";
+  const chImage = "_chImage_15mef_306";
+  const sepRule = "_sepRule_15mef_321";
+  const addChip = "_addChip_15mef_330";
+  const imagesHead = "_imagesHead_15mef_349";
+  const eyeWithNote = "_eyeWithNote_15mef_360";
+  const imageOpacity = "_imageOpacity_15mef_367";
+  const imageBody = "_imageBody_15mef_377";
+  const tiles = "_tiles_15mef_384";
+  const noMatch = "_noMatch_15mef_392";
+  const imageSearch = "_imageSearch_15mef_400";
+  const nameBody = "_nameBody_15mef_401";
+  const nameFilter = "_nameFilter_15mef_401";
+  const imageBodyInline = "_imageBodyInline_15mef_416";
+  const optHead = "_optHead_15mef_422";
+  const recolorSlot = "_recolorSlot_15mef_423";
+  const lockCol = "_lockCol_15mef_437";
+  const lockSwitch = "_lockSwitch_15mef_445";
+  const aimWrap = "_aimWrap_15mef_483";
+  const aimField = "_aimField_15mef_491";
+  const aimOff = "_aimOff_15mef_505";
+  const aimText = "_aimText_15mef_509";
+  const aimNone = "_aimNone_15mef_515";
+  const swatch$1 = "_swatch_15mef_520";
+  const swatchEmpty = "_swatchEmpty_15mef_529";
+  const aimClear = "_aimClear_15mef_534";
+  const aimMissed = "_aimMissed_15mef_547";
+  const pickTabs = "_pickTabs_15mef_551";
+  const pickTab = "_pickTab_15mef_551";
+  const nameList = "_nameList_15mef_599";
+  const nameNone = "_nameNone_15mef_606";
+  const nameOption = "_nameOption_15mef_611";
+  const optRun = "_optRun_15mef_622";
+  const draggedChip = "_draggedChip_15mef_648";
+  const leaving = "_leaving_15mef_662";
+  const dropGap$1 = "_dropGap_15mef_678";
   const styles$p = {
     head: head$1,
     sectionLabel: sectionLabel$1,
@@ -249643,15 +249641,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const query = search2.replace(/^\?/, "");
     const srcAt = /(?:^|&)src=/.exec(query);
     const out = {};
-    const storyid = new URLSearchParams(srcAt ? query.slice(0, srcAt.index) : query).get("storyid");
+    const params2 = new URLSearchParams(srcAt ? query.slice(0, srcAt.index) : query);
+    const storyid = params2.get("storyid");
     if (storyid && uuidSchema.safeParse(storyid).success) out.storyid = storyid;
+    if (params2.get("mode") === "present") out.mode = "present";
     const src = srcAt ? query.slice(srcAt.index + srcAt[0].length).trim() : "";
     if (src && classifyViewerLaunchUrl(src)) out.src = src;
     return out;
   }
-  function stringifyRootSearch({ storyid, src }) {
+  function stringifyRootSearch({ storyid, mode, src }) {
     const parts = [];
     if (storyid) parts.push(`storyid=${storyid}`);
+    if (mode) parts.push(`mode=${mode}`);
     if (src) parts.push(`src=${src}`);
     return parts.length ? `?${parts.join("&")}` : "";
   }
@@ -249690,6 +249691,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         } catch {
           navigate({
             search: (prev) => ({
+              mode: prev.mode,
               src: prev.src
             }),
             replace: true
@@ -250241,8 +250243,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-11T15:36:59.364Z";
-    const sha = "4a22379fb93662c2d231f06b1bcb6c2da6f089dc";
+    const iso = "2026-12-14T15:00:37.834Z";
+    const sha = "65fbb929ec58b57c8858286ac19894eb1bfd6580";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -250533,9 +250535,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }, []);
     const goToStory = reactExports.useCallback((id2, src) => {
       navigate(src ? {
-        search: {
+        search: (prev) => ({
+          mode: prev.mode,
           src
-        },
+        }),
         state: {
           srcStoryId: id2
         },
@@ -335236,6 +335239,21 @@ uniform classStyleUniforms {
     const flat = flattenImageChannelsInDocumentOrder(nextImages);
     return applySharedImportPaletteToChannelGroups(withNew, flat);
   }
+  function withDefaultImportGroup(groups2, channels2, transition) {
+    if (groups2.length > 0) return groups2;
+    const imported = transition.kind === "fresh" ? channels2 : transition.kind === "appendIntensity" ? channels2.filter((sc2) => transition.newChannelIds.includes(sc2.id)) : [];
+    const picked = importPaletteSourceChannels(imported);
+    if (picked.length === 0) return groups2;
+    const rows2 = picked.map((sc2, i2) => makeGroupChannelRow(sc2, i2, channels2));
+    awaitGroupRowFits(rows2);
+    return [
+      {
+        id: crypto.randomUUID(),
+        name: "Group 1",
+        channels: rows2
+      }
+    ];
+  }
   async function applyPaletteToFlatImportImages(images) {
     const flat = flattenImageChannelsInDocumentOrder(images);
     const styled = await applySharedImportPaletteToSourceChannels(flat);
@@ -336127,7 +336145,7 @@ uniform classStyleUniforms {
     const [directory_handle, setDirectoryHandle] = reactExports.useState(null);
     const [exportFolderPrompt, setExportFolderPrompt] = reactExports.useState(null);
     const [exportSourcePrompt, setExportSourcePrompt] = reactExports.useState(false);
-    const [presenting, setPresenting] = reactExports.useState(false);
+    const [presenting, setPresenting] = reactExports.useState(() => parseRootSearch(window.location.search).mode === "present" && documentWaypoints(useDocumentStore.getState()).length > 0);
     const beginExportToFolder = async (mode, dirHandle) => {
       const doc = useDocumentStore.getState();
       const storyId = doc.activeStoryId;
@@ -336257,9 +336275,10 @@ uniform classStyleUniforms {
         ...patch2
       }));
     }, []);
-    const publishChannelState = reactExports.useCallback((nextImages, nextChannelGroups, opts) => {
+    const publishChannelState = reactExports.useCallback((nextImages, importedGroups, opts) => {
       const flat = flattenImageChannelsInDocumentOrder(nextImages);
       setImages(nextImages);
+      const nextChannelGroups = withDefaultImportGroup(importedGroups, flat, opts.transition);
       setChannelGroups(nextChannelGroups);
       if (nextChannelGroups.length === 0) {
         useAppStore.setState({
