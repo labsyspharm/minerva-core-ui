@@ -61,9 +61,6 @@ type Board = Shared & {
   /** The group whose name is being edited (a new one starts so). */
   renaming: string | null;
   setRenaming: (groupId: string | null) => void;
-  /** The open group's selected channel; null selects the group. */
-  selected: string | null;
-  setSelected: (sourceId: string | null) => void;
   optimizeMode: boolean;
   setOptimizeMode: (on: boolean) => void;
 };
@@ -171,8 +168,6 @@ function Group(props: Board & { group: ChannelGroup }) {
         member={m}
         chip={face}
         editing={editing}
-        selected={props.selected === m.id}
-        onSelect={() => props.setSelected(m.id)}
         actions={<ChannelMenu chip={editing} state={state} />}
         mid={
           recolorable ? (
@@ -190,9 +185,11 @@ function Group(props: Board & { group: ChannelGroup }) {
   };
 
   return (
-    // A click on the card opens the group, or selects it over its channel.
+    // A click on the card opens the group.
     <li
-      {...card(() => (open ? props.setSelected(null) : expand()))}
+      {...card(() => {
+        if (!open) expand();
+      })}
       ref={drop.setNodeRef}
       className={cx(
         styles.group,
@@ -350,8 +347,6 @@ function ChannelLine(props: {
   chip: ChannelChipProps;
   /** Its editor's chip. */
   editing: ImageChannelChip;
-  selected: boolean;
-  onSelect: () => void;
   actions: ReactNode;
   mid?: ReactNode;
 }) {
@@ -375,8 +370,6 @@ function ChannelLine(props: {
         key={props.editing.key}
         editing={props.editing}
         chip={chip}
-        selected={props.selected}
-        onSelect={props.onSelect}
         actions={props.actions}
         mid={props.mid}
         root={{

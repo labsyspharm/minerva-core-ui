@@ -1,5 +1,4 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { card } from "@/components/shared/cardClick";
 import { ChannelEditor } from "@/components/shared/channel/ChannelEditor";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { cx } from "@/components/shared/cx";
@@ -14,15 +13,12 @@ import {
 import styles from "./Split.module.css";
 
 /**
- * A channel line, an open group's or an image's. Its eye toggles `chip`;
- * any click on it, buttons too, selects it. With `drag`, its chip and grip
- * drag it.
+ * A channel line, an open group's or an image's. Its chip, like its eye,
+ * toggles it. With `drag`, its chip and grip drag it.
  */
 export function LineEditor(props: {
   editing: ImageChannelChip;
   chip: ChannelChipProps;
-  selected: boolean;
-  onSelect: () => void;
   actions: ReactNode;
   /** In its histogram's place. */
   mid?: ReactNode;
@@ -38,11 +34,9 @@ export function LineEditor(props: {
       chip={props.editing}
       root={{
         ...props.root,
-        ...card(props.onSelect, { focus: true, controls: true }),
         className: cx(
           styles.chLine,
           minervaTheme.quietRow,
-          props.selected && styles.selected,
           props.root?.className,
         ),
       }}
@@ -68,15 +62,7 @@ export function LineEditor(props: {
               ⋮⋮
             </span>
           ) : null}
-          <ChannelChip
-            {...chip}
-            pressed={props.selected}
-            ariaLabel={`Select ${chip.name}`}
-            blocked={false}
-            unused={false}
-            onClick={undefined}
-            drag={drag}
-          />
+          <ChannelChip {...chip} unused={false} drag={drag} />
         </div>
       }
       mid={props.mid}

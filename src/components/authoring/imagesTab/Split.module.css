@@ -233,21 +233,6 @@
   padding-left: var(--indent);
 }
 
-.chLine.selected {
-  position: relative;
-  isolation: isolate;
-}
-
-.chLine.selected::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -1px -2px -1px 0;
-  background: color-mix(in srgb, var(--minerva-blue) 22%, transparent);
-  box-shadow: inset 2px 0 0 var(--minerva-blue);
-  pointer-events: none;
-}
-
 /* Grip and eye sit out in the indent, so chips line up with group names. */
 .lineLabel {
   position: relative;

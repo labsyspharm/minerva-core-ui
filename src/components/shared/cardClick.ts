@@ -4,31 +4,25 @@ import type { FocusEvent, MouseEvent } from "react";
 const CONTROLS =
   "button, input, select, textarea, a, label[for], [contenteditable='true']";
 
-/** Not from an inner card, nor a popover portaled out of this one. */
-const onOwnCard = (e: MouseEvent | FocusEvent) =>
-  (e.target as Element).closest("[data-card]") === e.currentTarget;
+/** Inside the card itself, not a popover portaled out of it. */
+const inCard = (e: MouseEvent | FocusEvent) =>
+  e.currentTarget.contains(e.target as Node);
 
 /**
  * Props that make an element a card (`<li {...card(select)}>`): a click on
- * it, off its controls, calls `onSelect`. Cards nest; the innermost wins.
- * With `focus`, keyboard focus inside it (or a click into a field) does too.
- * With `controls`, so does a click on its controls.
+ * it, off its controls, calls `onSelect`. With `focus`, keyboard focus inside
+ * it (or a click into a field) does too.
  */
-export function card(
-  onSelect: () => void,
-  opts?: { focus?: boolean; controls?: boolean },
-) {
+export function card(onSelect: () => void, opts?: { focus?: boolean }) {
   const onClick = (e: MouseEvent) => {
-    if (!onOwnCard(e)) return;
-    if (opts?.controls || !(e.target as Element).closest(CONTROLS)) onSelect();
+    if (inCard(e) && !(e.target as Element).closest(CONTROLS)) onSelect();
   };
   return {
-    "data-card": "",
     onClick,
     onFocus: opts?.focus
       ? (e: FocusEvent) => {
           const target = e.target as Element;
-          if (onOwnCard(e) && target.matches(":focus-visible")) onSelect();
+          if (inCard(e) && target.matches(":focus-visible")) onSelect();
         }
       : undefined,
   };
