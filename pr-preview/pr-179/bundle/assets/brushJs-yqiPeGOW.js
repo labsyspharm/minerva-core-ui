@@ -1,0 +1,1 @@
+function t(){return new Error("Splat training isn't available in the story player; open the story in Minerva to export.")}async function r(){throw t()}class n{constructor(){throw t()}}export{n as BrushApp,r as default};
