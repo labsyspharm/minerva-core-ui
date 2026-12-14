@@ -115,7 +115,6 @@ function createDicomTileLayer(args: {
   const remount = args.remountKey === undefined ? "" : `-r${args.remountKey}`;
   const imageKey = args.entry.sourceImageId || `dicom-${args.entry.series}`;
   return createTileLayers({
-    pyramids: args.entry.pyramids,
     dicomLoader: args.entry.loader,
     settings: args.settings,
     rgbImage,

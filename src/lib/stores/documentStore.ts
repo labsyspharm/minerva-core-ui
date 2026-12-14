@@ -29,6 +29,7 @@ import {
   listStorySummaries,
   setActiveStoryId as persistActiveStoryId,
   saveStoryDocument,
+  UNTITLED_STORY,
 } from "../persistence/storyPersistence";
 import type {
   Channel,
@@ -88,6 +89,8 @@ export type DocumentStore = DocumentState & {
 
   /** Save current doc, load another story from Dexie, persist active id. */
   switchStory: (id: string) => Promise<void>;
+  /** Save current doc, persist no active story, then {@link clearForLibraryView}. */
+  closeStory: () => Promise<void>;
   /** Save current doc, create a new empty story, switch to it. Returns new story id. */
   createStory: (title?: string) => Promise<string>;
   /** Remove a story from Dexie; if it was active, load another or create one. */
@@ -255,6 +258,15 @@ export const useDocumentStore = create<DocumentStore>()(
           clearDocumentHistory();
         },
 
+        closeStory: async () => {
+          const s = get();
+          if (s.activeStoryId) {
+            await saveStoryDocument(s.activeStoryId, s.toDocumentData());
+          }
+          await persistActiveStoryId(null);
+          get().clearForLibraryView();
+        },
+
         switchStory: async (id) => {
           const s = get();
           if (s.activeStoryId) {
@@ -306,7 +318,7 @@ export const useDocumentStore = create<DocumentStore>()(
 
           const summaries = await listStorySummaries();
           if (summaries.length === 0) {
-            const rec = await createStoryRecord("Untitled Story");
+            const rec = await createStoryRecord(UNTITLED_STORY);
             await persistActiveStoryId(rec.id);
             set({
               activeStoryId: rec.id,

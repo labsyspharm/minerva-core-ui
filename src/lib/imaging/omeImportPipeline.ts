@@ -1,13 +1,15 @@
 import { extractChannels } from "@/lib/authoring/config";
+import type { VisibilityTransition } from "@/lib/imaging/channelCompositor";
 import {
   isImageChannel,
   isRgbDisplaySource,
   resolveImageImportRole,
 } from "@/lib/imaging/channelKind";
 import { loadOmeLoaderForRole } from "@/lib/imaging/filesystem";
+import { awaitGroupRowFits } from "@/lib/imaging/gmmScheduler";
+import { makeGroupChannelRow } from "@/lib/imaging/groupRows";
 import type { DecodePool } from "@/lib/imaging/omeDecodePool";
 import type { Loader } from "@/lib/imaging/viv";
-import type { ConfigGroup } from "@/lib/legacy/exhibit";
 import type { Image } from "@/lib/stores/documentSchema";
 import type { Channel, ChannelGroup } from "@/lib/stores/documentStore";
 import { flattenImageChannelsInDocumentOrder } from "@/lib/stores/documentStore";
@@ -25,6 +27,7 @@ import {
 import {
   applySharedImportPaletteToChannelGroups,
   applySharedImportPaletteToSourceChannels,
+  importPaletteSourceChannels,
 } from "./psudoPalette";
 import { seedMaskSourceChannelStyles } from "./sourceChannelStyle";
 import { urlFileName } from "./sourceUrl";
@@ -71,7 +74,6 @@ export function buildOmeImportSlice(args: {
   basename: string;
   sourceImageId: string;
   existingImages: Image[];
-  relevantGroups?: ConfigGroup[];
   /** Persist when import dialog asked RGB vs separate channels. */
   rgbDisplay?: boolean;
   /** 0-based channel index → marker name from an optional markers.csv. */
@@ -83,7 +85,6 @@ export function buildOmeImportSlice(args: {
     basename,
     sourceImageId,
     existingImages,
-    relevantGroups = [],
     rgbDisplay,
     channelNames,
   } = args;
@@ -91,7 +92,6 @@ export function buildOmeImportSlice(args: {
   const extracted = extractChannels(
     loader,
     "Colorimetric",
-    relevantGroups,
     sourceImageId,
     defaultKind,
   );
@@ -113,7 +113,7 @@ export function buildOmeImportSlice(args: {
   if (role === "intensity" && channelNames && channelNames.size > 0) {
     const renamed = renameChannelsFromMarkers(sourceChannels, channelNames);
     if (renamed.applied === 0) {
-      throw new Error("Markers CSV did not match any channel.");
+      throw new Error("Couldn't match the markers CSV to any channel.");
     }
     sourceChannels = renamed.channels;
   }
@@ -155,6 +155,29 @@ export async function finalizeAppendedIntensityGroups(args: {
   const withNew = [...mergedGroups, ...newIntensityGroups];
   const flat = flattenImageChannelsInDocumentOrder(nextImages);
   return applySharedImportPaletteToChannelGroups(withNew, flat);
+}
+
+/**
+ * An import into a story with no groups gets a "Group 1" of the imported
+ * channels the import palette colors (none for H&E or masks).
+ */
+export function withDefaultImportGroup(
+  groups: ChannelGroup[],
+  channels: Channel[],
+  transition: VisibilityTransition,
+): ChannelGroup[] {
+  if (groups.length > 0) return groups;
+  const imported =
+    transition.kind === "fresh"
+      ? channels
+      : transition.kind === "appendIntensity"
+        ? channels.filter((sc) => transition.newChannelIds.includes(sc.id))
+        : [];
+  const picked = importPaletteSourceChannels(imported);
+  if (picked.length === 0) return groups;
+  const rows = picked.map((sc, i) => makeGroupChannelRow(sc, i, channels));
+  awaitGroupRowFits(rows);
+  return [{ id: crypto.randomUUID(), name: "Group 1", channels: rows }];
 }
 
 /** Re-apply source-channel palette into images (fresh replace, no groups). */
@@ -232,7 +255,7 @@ export async function replaceOmeImageInDocument(args: {
     return {
       ok: false,
       reason: "error",
-      error: "Replacement image was not created.",
+      error: "Couldn't create the replacement image.",
     };
   }
 

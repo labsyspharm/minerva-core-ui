@@ -104,6 +104,9 @@ export default defineConfig(({ command }) => {
       ],
     },
     resolve: {
+      // ORT build that loads its wasm from `wasmPaths` (jsDelivr, set in
+      // sam2.worker.ts) instead of having Vite copy it into the site.
+      conditions: ["onnxruntime-web-use-extern-wasm"],
       alias: {
         "@": path.resolve(__dirname, "./src"),
         psudo: path.resolve(__dirname, "./node_modules/psudo/index.js"),

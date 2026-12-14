@@ -42,12 +42,6 @@
   --minerva-cloth-4: hsl(152 30% 46%);
   --minerva-cloth-5: hsl(208 30% 50%);
   --minerva-cloth-6: hsl(280 30% 50%);
-  --cloth-1: var(--minerva-cloth-1);
-  --cloth-2: var(--minerva-cloth-2);
-  --cloth-3: var(--minerva-cloth-3);
-  --cloth-4: var(--minerva-cloth-4);
-  --cloth-5: var(--minerva-cloth-5);
-  --cloth-6: var(--minerva-cloth-6);
 }
 
 :is(#react-output, .minerva-seal) :is(button, input, textarea, select) {

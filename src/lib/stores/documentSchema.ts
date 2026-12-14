@@ -214,7 +214,10 @@ export const ImageSchema = z.object({
     })
     .optional(),
   omeXmlHash: z.string(),
+  /** The file's name; matching (e.g. OME ROI import) and exports use it. */
   basename: z.string(),
+  /** A name the author gave the image; shown instead of the file's. */
+  label: z.string().optional(),
   /** Import intent: intensity stack vs segmentation labels (persisted for Images tab). */
   contentRole: z.enum(["intensity", "segmentation"]).optional(),
   /**
@@ -236,6 +239,8 @@ export const ImageSchema = z.object({
   displayScale: z.number().positive().default(1),
   /** Whole-image alpha (`0…1`). Omitted input parses as 1. */
   opacity: z.number().min(0).max(1).default(1),
+  /** Hidden by its eye (opacity 0): the opacity it shows at again. */
+  shownOpacity: z.number().min(0).max(1).optional(),
   /** µm per pixel on both axes. Omitted uses the file's PhysicalSize. */
   umPerPixel: z.number().positive().optional(),
   channels: z.array(ImageChannelSchema),
@@ -251,6 +256,8 @@ export const ChannelGroupChannelSchema = z.object({
   upperLimit: z.number(),
   /** When {@link ImageChannelSchema.kind} is `mask`, fill + color mode. */
   maskVisualization: MaskVisualizationSchema.optional(),
+  /** Just added, its black `color` waits for an optimized one. */
+  awaitingColor: z.boolean().optional(),
 });
 
 export const ChannelGroupSchema = z.object({

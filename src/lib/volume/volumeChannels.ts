@@ -77,7 +77,6 @@ export function volumeChannelLayers(
     channelGroups,
     stackVisibilities: filled.channelVisibilities,
     groupRowVisibilities: filled.channelGroupRowVisibilities,
-    hasVisibilityMap: true,
   });
   // Over the cap, the active group's channels win (2D shows up to ten).
   const inActive = new Set(activeGroup?.channels.map((r) => r.channelId) ?? []);
