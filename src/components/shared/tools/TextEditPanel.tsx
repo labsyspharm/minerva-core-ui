@@ -82,11 +82,7 @@ export const TextEditPanel: FC<TextEditPanelProps> = ({
           placeholder={placeholder}
           className={`${minervaTheme.input} ${styles.textarea}`}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && e.ctrlKey) {
-              onSubmit();
-            } else if (e.key === "Escape") {
-              onCancel();
-            }
+            if (e.key === "Escape") onCancel();
           }}
         />
       )}
@@ -100,7 +96,6 @@ export const TextEditPanel: FC<TextEditPanelProps> = ({
           onClick={onSubmit}
           disabled={!canSubmit}
           active={canSubmit}
-          title={singleLine ? undefined : `${submitButtonText} (Ctrl+Enter)`}
         >
           {submitButtonText}
         </PanelActionButton>

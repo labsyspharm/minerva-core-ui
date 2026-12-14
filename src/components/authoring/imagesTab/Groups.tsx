@@ -1,20 +1,29 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import type { ChannelChipTone } from "@/components/shared/channel/ChannelChip";
+import { type Active, type Over, useDroppable } from "@dnd-kit/core";
+import {
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { type ReactNode, useEffect, useState } from "react";
+import { card } from "@/components/shared/cardClick";
 import { ChannelVisibilitySwatch } from "@/components/shared/channel/ChannelVisibilitySwatch";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
-import { PlusIcon } from "@/components/shared/common/PlusIcon";
-import { TrashIcon } from "@/components/shared/common/TrashIcon";
+import { cx } from "@/components/shared/cx";
+import { draggingClass } from "@/components/shared/DragDrop";
+import MinusIcon from "@/components/shared/icons/minus.svg?react";
+import PlusIcon from "@/components/shared/icons/plus.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import panel from "@/components/shared/panel/panelShared.module.css";
-import { ScrollName } from "@/components/shared/ScrollName";
+import { TruncatedName } from "@/components/shared/TruncatedName";
 import {
   canOptimize,
   colorAwaitingRows,
   OPTIMIZE_NEEDS,
+  recolorableRows,
 } from "@/lib/imaging/channelColorTools";
 import {
-  canShowChannel,
   canShowGroup,
   channelActions,
   displayHex,
@@ -24,24 +33,21 @@ import {
   isRowVisible,
   RGB_UNIT_CHIP_HEX,
 } from "@/lib/imaging/channelState";
-import {
-  canSplitStains,
-  groupMembers,
-  type Member,
-} from "@/lib/imaging/channelUnits";
+import { groupMembers, type Member } from "@/lib/imaging/channelUnits";
+import type { ImageChannelChip } from "@/lib/imaging/imageChannelOverview";
 import type { ChannelGroup } from "@/lib/stores/documentStore";
-import { ClampedChips } from "./ClampedChips";
-import { cx } from "./cx";
-import { useGroupDrop } from "./dragDrop";
-import { MoreMenu } from "./MoreMenu";
-import { OptimizePanel } from "./OptimizePanel";
 import {
-  EditorActions,
-  InlineEditor,
-  SectionHead,
-  type Shared,
-  UnitChip,
-} from "./parts";
+  type ChannelChipProps,
+  type ChannelChipTone,
+  type ChipDrag,
+  DraggableChip,
+  toggleChip,
+} from "./ChannelChip";
+import { ChannelMenu } from "./ChannelMenu";
+import { ClampedChips } from "./ClampedChips";
+import type { Shared } from "./ImagesTab";
+import { LineEditor } from "./LineEditor";
+import { OptimizeActions, OptimizeHead, RecolorSlot } from "./OptimizeMode";
 import styles from "./Split.module.css";
 
 /** Filled when drawn, outlined when not; no color yet reads as such. */
@@ -49,60 +55,51 @@ const toneOf = (hex: string, drawn: boolean): ChannelChipTone =>
   !hex ? "unassigned" : drawn ? "on" : "outlined";
 
 type Board = Shared & {
+  /** The image tiles are the open group's add list. */
+  adding: boolean;
+  setAdding: (on: boolean) => void;
+  /** The group whose name is being edited (a new one starts so). */
   renaming: string | null;
   setRenaming: (groupId: string | null) => void;
+  optimizeMode: boolean;
+  setOptimizeMode: (on: boolean) => void;
 };
 
 /**
- * The Channel groups section. Its header folds the whole list to that one
- * line; each group is a line of its channel chips, whose "+N" (past the fit)
- * wraps it to show them all. The selected group is the open one: a line per
- * channel, its chip beside its histogram and color. Expanding a group (its
- * chevron) selects it, as clicking its name does; collapsing it deselects
- * it (so does clicking the open group's name). Its name's pencil, or F2,
- * renames it. The dashed "+" chip after its last channel turns the image
- * tiles into its add list (`adding`, owned by the tab), ended by the bar's
- * Done; the chip hides meanwhile. Trashes show on hover or focus: a
- * channel line's removes it from the group, a group line's deletes the
- * group. A group's "⋯" (on hover; always for the open one) holds Optimize
- * colors.
- * Each line's eye shows or hides all of that group, leaving the others (and
- * the selection) alone.
+ * What a chip is dropped on (see `dropChip` in ImagesTab): a group, open or
+ * not, or one of the open group's lines (`lineOf` its channel, of `imageId`).
  */
-export function Groups(
-  props: Shared & { folded: boolean; onFold: (folded: boolean) => void },
-) {
-  const { state, folded, onFold } = props;
-  const [renaming, setRenaming] = useState<string | null>(null);
-  const board = { ...props, renaming, setRenaming };
+export type DropTarget = {
+  name: string;
+  groupId: string;
+  open: boolean;
+  lineOf?: string;
+  imageId?: string;
+};
+
+/**
+ * A chip that adds (an image's, or a closed group's; not an open group's
+ * line): it joins the open group where dropped.
+ */
+const isAdding = (active: Active | null) =>
+  Boolean(active) && !(active?.data.current as ChipDrag).fromGroupId;
+
+/** A group line's chip over anything but its group: dropped, it leaves. */
+export const leavesGroup = (chip: ChipDrag | undefined, over: Over | null) =>
+  Boolean(chip?.fromGroupId) &&
+  (over?.data.current as DropTarget | undefined)?.groupId !== chip?.fromGroupId;
+
+/** In the open group, where an adding chip would land. */
+const dropGap = <div className={styles.dropGap} aria-hidden />;
+
+/** Channel groups. The selected group is the open one. */
+export function Groups(props: Board) {
   return (
-    <section className={styles.groups} aria-label="Channel groups">
-      <SectionHead
-        label="Channel groups"
-        folded={folded}
-        count={state.groups.length}
-        onToggle={() => onFold(!folded)}
-      >
-        <PanelIconButton
-          variant="row"
-          title="New group from view"
-          aria-label="New group"
-          onClick={() => {
-            onFold(false);
-            setRenaming(channelActions.createGroupFromView());
-          }}
-        >
-          <PlusIcon />
-        </PanelIconButton>
-      </SectionHead>
-      {folded ? null : (
-        <ul className={cx(styles.list, panel.thinScrollbar)}>
-          {state.groups.map((group) => (
-            <Group key={group.id} {...board} group={group} />
-          ))}
-        </ul>
-      )}
-    </section>
+    <ul className={cx(styles.list, panel.thinScrollbar)}>
+      {props.state.groups.map((group) => (
+        <Group key={group.id} {...props} group={group} />
+      ))}
+    </ul>
   );
 }
 
@@ -117,15 +114,20 @@ function Group(props: Board & { group: ChannelGroup }) {
     channelActions.showGroup(group.id);
   };
   const collapse = () => channelActions.clearGroup();
-  const { over, dropProps } = useGroupDrop(group.id);
+  // Open, it takes chips that add; closed, a drop on it does nothing.
+  const target: DropTarget = { name: group.name, groupId: group.id, open };
+  const drop = useDroppable({ id: group.id, data: target });
   // Rows still waiting for a color (a reload mid-recolor) get one.
   useEffect(() => {
     colorAwaitingRows(group.id);
   }, [group.id]);
-  const ref = useRef<HTMLLIElement>(null);
   const optimizable = canOptimize(group, state.sourceChannels);
+  const optimizing = open && props.optimizeMode;
+  const recolorable = optimizing
+    ? new Set(recolorableRows(group, state.sourceChannels).map((gc) => gc.id))
+    : undefined;
   const shown = isGroupShown(state, group);
-  const adding = props.adding === group.id;
+  const adding = open && props.adding;
   const members = groupMembers(state, group);
   const byImage = state.images.flatMap((im) => {
     const ms = members.filter((m) => m.imageId === im.id);
@@ -134,147 +136,125 @@ function Group(props: Board & { group: ChannelGroup }) {
 
   // A group shown from elsewhere (a waypoint) scrolls into view.
   useEffect(() => {
-    if (open) ref.current?.scrollIntoView({ block: "nearest" });
-  }, [open]);
+    if (open) drop.node.current?.scrollIntoView({ block: "nearest" });
+  }, [open, drop.node]);
 
-  const chip = (m: Member) => {
+  const chip = (m: Member): ChannelChipProps => {
     const visible = isRowVisible(state, m.row.id);
     const hex = m.rgb ? RGB_UNIT_CHIP_HEX : displayHex(state, m.id, m.row);
-    return (
-      <UnitChip
-        key={m.key}
-        id={m.id}
-        fromGroupId={group.id}
-        name={m.name}
-        hex={hex}
-        tone={toneOf(hex, visible && isChannelPainted(state, m.id))}
-        pressed={visible}
-        ariaLabel={`${visible ? "Hide" : "Show"} ${m.name}`}
-        blocked={!visible && !canShowChannel(state, m.id)}
-        onClick={() => {
-          if (channelActions.toggleRowShown(group.id, m.id) && !m.rgb) {
-            props.onWarm(m.id);
-          }
-        }}
-        onRename={
-          m.rgb ? undefined : (name) => channelActions.renameChannel(m.id, name)
-        }
-      />
-    );
+    return {
+      hex,
+      tone: toneOf(hex, visible && isChannelPainted(state, m.id)),
+      ...toggleChip(
+        state,
+        m,
+        visible,
+        () => channelActions.toggleRowShown(group.id, m.id),
+        props.onWarm,
+      ),
+    };
   };
 
-  // A line's end: its "⋯" (a slot kept empty without one, so every line's
-  // trash lines up), then remove it from the group.
-  const lineActs = (m: Member, more: ReactNode) => (
-    <span className={styles.lineActs}>
-      <span className={styles.moreSlot}>{more}</span>
-      <PanelIconButton
-        variant="row"
-        title="Remove from group"
-        aria-label={`Remove ${m.name} from ${group.name}`}
-        onClick={() => channelActions.removeFromGroup(group.id, m.id)}
-      >
-        <TrashIcon size={14} />
-      </PanelIconButton>
-    </span>
-  );
-
-  // Opened: one line per channel, its chip beside its histogram and color
-  // (packed H&E: its stain toggles, and the stains once separated).
+  // Opened: one line per channel.
+  const lineId = (m: Member) => `line:${group.id}:${m.key}`;
   const channelLine = (m: Member) => {
-    const editing =
-      m.rgb && !canSplitStains(state, m)
-        ? null
-        : editorChip(state, m.id, group.id);
-    if (!editing) {
-      return (
-        <div key={m.key} className={styles.chLine}>
-          <div className={styles.chLabel}>{chip(m)}</div>
-          {lineActs(m, null)}
-        </div>
-      );
-    }
-    return (
-      <InlineEditor
+    const editing = editorChip(state, m.id, group.id);
+    const face = chip(m);
+    return editing ? (
+      <ChannelLine
         key={m.key}
-        chip={editing}
-        className={styles.chLine}
-        label={chip(m)}
-        actions={lineActs(m, <EditorActions chip={editing} state={state} />)}
+        id={lineId(m)}
+        groupId={group.id}
+        member={m}
+        chip={face}
+        editing={editing}
+        actions={<ChannelMenu chip={editing} state={state} />}
+        mid={
+          recolorable ? (
+            <RecolorSlot
+              groupId={group.id}
+              rowId={m.row.id}
+              name={m.name}
+              hex={face.hex}
+              recolorable={recolorable.has(m.row.id)}
+            />
+          ) : undefined
+        }
       />
-    );
+    ) : null;
   };
 
   return (
+    // A click on the card opens the group.
     <li
-      ref={ref}
+      {...card(() => {
+        if (!open) expand();
+      })}
+      ref={drop.setNodeRef}
       className={cx(
         styles.group,
         open && styles.active,
-        over && styles.over,
         // While adding: the group being added to is framed, the rest dim.
         props.adding && (adding ? styles.addingFrame : styles.addingDim),
       )}
-      {...dropProps}
     >
-      <button
-        type="button"
-        className={cx(minervaTheme.focusRing, styles.bare, styles.disclose)}
-        title={open ? "Collapse" : "Expand"}
-        aria-label={`${open ? "Collapse" : "Expand"} ${group.name}`}
-        aria-expanded={open}
-        onClick={open ? collapse : expand}
-      >
-        <ChevronIcon direction={open ? "down" : "right"} />
-      </button>
-      {props.renaming === group.id ? (
-        <input
-          // biome-ignore lint/a11y/noAutofocus: opened by an explicit rename or create.
-          autoFocus
-          className={styles.rename}
-          defaultValue={group.name}
-          aria-label="Group name"
-          onFocus={(e) => e.currentTarget.select()}
-          onBlur={(e) => {
-            channelActions.renameGroup(group.id, e.currentTarget.value);
-            props.setRenaming(null);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              // Ours, not the tab's (which would end adding).
-              e.preventDefault();
-              e.currentTarget.value = group.name;
-            }
-            if (e.key === "Enter" || e.key === "Escape") {
-              e.currentTarget.blur();
-            }
-          }}
+      <span className={cx(styles.eyeCell, minervaTheme.quietRow)}>
+        <ChannelVisibilitySwatch
+          visible={shown}
+          title={shown ? "Hide all" : "Show all"}
+          ariaLabel={`${shown ? "Hide" : "Show"} all of ${group.name}`}
+          blocked={!canShowGroup(state, group)}
+          disabled={group.channels.length === 0}
+          onClick={() => channelActions.setGroupShown(group.id, !shown)}
         />
-      ) : (
-        <ScrollName
-          name={group.name}
-          className={styles.nameBox}
-          renameTitle="Rename (F2)"
-          onRename={() => props.setRenaming(group.id)}
-        >
-          {(text) => (
-            <button
-              type="button"
-              className={cx(minervaTheme.focusRing, styles.bare, styles.name)}
-              onClick={open ? collapse : expand}
-              onKeyDown={(e) => {
-                if (e.key === "F2") {
-                  e.preventDefault();
-                  props.setRenaming(group.id);
-                }
-              }}
-            >
-              {text}
-            </button>
+      </span>
+      <TruncatedName
+        name={group.name}
+        className={styles.nameBox}
+        renaming={props.renaming === group.id}
+        onRenaming={(on) => props.setRenaming(on ? group.id : null)}
+        onRenamed={(name) => channelActions.renameGroup(group.id, name)}
+      >
+        {(text, id) => (
+          <button
+            type="button"
+            id={id}
+            className={cx(
+              minervaTheme.focusRing,
+              minervaTheme.bare,
+              styles.name,
+            )}
+            aria-expanded={open}
+            onClick={open ? collapse : expand}
+          >
+            <ChevronIcon direction={open ? "down" : "right"} />
+            {text}
+          </button>
+        )}
+      </TruncatedName>
+      {open ? (
+        <span className={cx(styles.groupActs, minervaTheme.quietRow)}>
+          {optimizing ? (
+            <OptimizeActions
+              group={group}
+              state={state}
+              onDone={() => props.setOptimizeMode(false)}
+            />
+          ) : (
+            <MoreMenu
+              name={group.name}
+              items={[
+                {
+                  label: "Optimize colors",
+                  disabled: !optimizable,
+                  title: optimizable ? undefined : OPTIMIZE_NEEDS,
+                  onSelect: () => props.setOptimizeMode(true),
+                },
+              ]}
+            />
           )}
-        </ScrollName>
-      )}
-      {open ? null : (
+        </span>
+      ) : (
         <ClampedChips
           rows={1}
           className={styles.line}
@@ -295,84 +275,120 @@ function Group(props: Board & { group: ChannelGroup }) {
                 aria-hidden
               />
             ) : null,
-            ...ms.map(chip),
+            // Closed: its chips drag only into the open group, to add there.
+            ...ms.map((m) => (
+              <DraggableChip
+                key={m.key}
+                sourceId={m.id}
+                styleGroupId={group.id}
+                draggable={Boolean(state.activeGroup)}
+                {...chip(m)}
+              />
+            )),
           ])}
         </ClampedChips>
       )}
-      <div className={styles.acts}>
-        <ChannelVisibilitySwatch
-          visible={shown}
-          title={shown ? "Hide all" : "Show all"}
-          ariaLabel={`${shown ? "Hide" : "Show"} all of ${group.name}`}
-          blocked={!canShowGroup(state, group)}
-          disabled={group.channels.length === 0}
-          onClick={() => channelActions.setGroupShown(group.id, !shown)}
-        />
-        {/* Like a channel line's end, so the trashes line up. */}
-        <span className={styles.lineActs}>
-          <span className={cx(styles.moreSlot, styles.groupMore)}>
-            <MoreMenu
-              name={group.name}
-              items={[
-                {
-                  label: "Optimize colors",
-                  disabled: !optimizable,
-                  title: optimizable ? undefined : OPTIMIZE_NEEDS,
-                  panel: {
-                    label: `Optimize colors for ${group.name}`,
-                    render: (done) => (
-                      <OptimizePanel
-                        group={group}
-                        state={state}
-                        onDone={done}
-                      />
-                    ),
-                  },
-                },
-              ]}
-            />
-          </span>
-          <PanelIconButton
-            variant="row"
-            className={styles.groupTrash}
-            title="Delete group"
-            aria-label={`Delete ${group.name}`}
-            onClick={() => channelActions.deleteGroup(group.id)}
-          >
-            <TrashIcon size={14} />
-          </PanelIconButton>
-        </span>
-      </div>
       {open ? (
         <div className={styles.chLines}>
-          {byImage.flatMap(({ id, ms }) => [
-            byImage.length > 1 ? (
-              <div key={`sep:${id}`} className={styles.chImage}>
-                {state.imageLabels.get(id)}
-              </div>
-            ) : null,
-            ...ms.map(channelLine),
-          ])}
-          {/* Where the next channel lands: adds from the image tiles. */}
+          {optimizing ? <OptimizeHead /> : null}
+          {/* Each image's lines reorder among themselves. */}
+          {byImage.map(({ id, ms }) => (
+            <SortableContext
+              key={id}
+              items={ms.map(lineId)}
+              strategy={verticalListSortingStrategy}
+            >
+              {byImage.length > 1 ? (
+                <div className={styles.chImage}>
+                  {state.imageLabels.get(id)}
+                </div>
+              ) : null}
+              {ms.map(channelLine)}
+            </SortableContext>
+          ))}
+          {/* An adding chip over the group, not a line: it lands last. */}
+          {drop.isOver && isAdding(drop.active) ? dropGap : null}
+          {/* Adds or removes channels from the image tiles. */}
           {adding ? null : (
             <div className={styles.chLine}>
               <button
                 type="button"
                 className={cx(
                   minervaTheme.focusRing,
-                  styles.bare,
+                  minervaTheme.bare,
                   styles.addChip,
                 )}
-                title="Add channels"
-                aria-label={`Add channels to ${group.name}`}
-                onClick={() => props.setAdding(group.id)}
+                title="Add or remove channels"
+                aria-label={`Add or remove channels of ${group.name}`}
+                onClick={() => props.setAdding(true)}
               >
-                <PlusIcon size={12} />
+                <PlusIcon aria-hidden />
+                <span aria-hidden>/</span>
+                <MinusIcon aria-hidden />
               </button>
             </div>
           )}
         </div>
       ) : null}
     </li>
+  );
+}
+
+/**
+ * An open group's channel line. Its chip (or grip) drags it to another of
+ * its image's lines (those between shift over), or out of its group to
+ * leave it (a blank row in its place meanwhile). An adding chip over it
+ * opens a gap above: dropped, it lands there.
+ */
+function ChannelLine(props: {
+  id: string;
+  groupId: string;
+  member: Member;
+  chip: ChannelChipProps;
+  /** Its editor's chip. */
+  editing: ImageChannelChip;
+  actions: ReactNode;
+  mid?: ReactNode;
+}) {
+  const { groupId, member: m, chip } = props;
+  const data: ChipDrag & DropTarget = {
+    sourceId: m.id,
+    fromGroupId: groupId,
+    imageId: m.imageId,
+    name: chip.name,
+    hex: chip.hex,
+    tone: chip.tone,
+    groupId,
+    open: true,
+    lineOf: m.id,
+  };
+  const s = useSortable({ id: props.id, data });
+  return (
+    <>
+      {s.isOver && isAdding(s.active) ? dropGap : null}
+      <LineEditor
+        key={props.editing.key}
+        editing={props.editing}
+        chip={chip}
+        actions={props.actions}
+        mid={props.mid}
+        root={{
+          ref: s.setNodeRef,
+          className: cx(
+            s.isDragging && draggingClass,
+            s.isDragging && leavesGroup(data, s.over) && styles.leaving,
+          ),
+          style: {
+            transform: CSS.Translate.toString(s.transform),
+            transition: s.transition,
+          },
+        }}
+        drag={{
+          title: "Reorder",
+          gripRef: s.setActivatorNodeRef,
+          listeners: s.listeners,
+        }}
+      />
+    </>
   );
 }

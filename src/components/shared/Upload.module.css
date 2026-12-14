@@ -16,7 +16,7 @@
 /*
  * The panel's room: `dockAfter` (splitTop) and the body each take the height
  * their content needs, up to half of it, and scroll past that. A folded one
- * (`splitFixed`) keeps only its header and the other may take all the room.
+ * (`splitFixed`) keeps only its header and the other fills the room.
  */
 .splitArea {
   display: flex;
@@ -45,6 +45,7 @@
 
 .splitTop.splitFixed ~ .splitGrow,
 .splitTop.splitGrow:has(~ .splitFixed) {
+  flex-grow: 1;
   max-height: none;
 }
 
@@ -359,7 +360,6 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-radius: 0;
   background: transparent;
   border: 1px solid var(--minerva-edge);
   overflow: hidden;
@@ -470,7 +470,7 @@
   white-space: nowrap;
 }
 
-/* An image's name (ScrollName: "…" at rest, its pencil and slide on hover). */
+/* An image's name (TruncatedName: "…" at rest, whole with its pencil on hover). */
 .imageCardTitleCompact {
   height: 100%;
   color: var(--minerva-ink);
@@ -483,18 +483,18 @@
 }
 
 /*
- * One grid line per image, like a group line: spacer, name, two cells for
- * `renderImageHeaderExtra`, then Arrange / Replace / Delete, which show on
- * hover or focus but keep their room (nothing shifts, and nothing lands
- * under the pointer). The body goes underneath.
+ * One grid line per image, like a group line: an indent (for its eye), name,
+ * a cell for `renderImageHeaderExtra`'s search, then Arrange / Replace. The
+ * body goes underneath.
  */
 .imageCardRow {
   display: grid;
-  /* 36px indent + 6px gap: names line up with the Images tab's group lines. */
-  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto auto;
+  /* 36px indent + 6px gap: names line up with the group lines'. */
+  grid-template-columns: 36px fit-content(160px) minmax(0, 1fr) auto;
   column-gap: 6px;
   align-items: start;
-  padding: 2px 6px 2px 0;
+  /* Ends 2px in, as a group line's "⋯". */
+  padding: 2px 2px 2px 0;
   border: 0;
   border-top: 1px solid var(--minerva-edge);
   overflow: visible;
@@ -504,30 +504,24 @@
   display: contents;
 }
 
+/* Drawn as the open channel group is. */
+.imageCardSelected {
+  background: var(--minerva-wash);
+  box-shadow: inset 2px 0 0 var(--minerva-blue);
+}
+
 .imageCardRow .imageCardActions {
   grid-row: 1;
-  grid-column: 5;
+  grid-column: 4;
   height: 22px;
 }
 
-.imageCardRow:not(:hover, :focus-within)
-  .imageCardActions:not(:has([aria-pressed="true"])) {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.imageCardRename {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 22px;
-  margin-left: -7px;
-  padding: 0 6px;
-  border: 1px solid var(--minerva-ink);
-  border-radius: 0;
-  background: var(--minerva-paper);
-  color: var(--minerva-ink);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
+/*
+ * Its line's buttons (minervaTheme.quietRow on the header) also ink anywhere
+ * on the line or its chips, but not over the channel lines under them (the
+ * body's rest), which have their own, as a group's.
+ */
+.imageCardRow:hover:not(:has(> .imageCardHeader + * ~ :hover))
+> .imageCardHeader {
+  --control-ink: var(--minerva-ink);
 }

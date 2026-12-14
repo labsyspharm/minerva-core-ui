@@ -64,7 +64,11 @@ const CLASS_PALETTE_RESTARTS = 3;
 const PSUDO_CONTRAST_MIN = 0;
 const PSUDO_CONTRAST_MAX = 65535;
 
-type PaletteSlot = { id: string; color: RgbColor };
+/** A channel's color, and the C3 name it aims at, if any. */
+type PaletteSlot = { id: string; color: RgbColor; name?: string };
+
+/** A run's colors, and the ids of slots whose names it missed. */
+type PaletteRun = { colors: RgbColor[]; missed: Set<string> };
 
 type PsudoOptimizeInputs = {
   colors: Uint16Array;
@@ -74,7 +78,7 @@ type PsudoOptimizeInputs = {
   contrastLimits: Uint16Array;
   luminance: Uint16Array;
   excluded: string[];
-  /** Per-channel C3 hints; use empty strings for name-free optimization. */
+  /** Per-channel C3 names; "" for none. */
   colorNames: string[];
   maxIters: number;
   confusionSamples: number;
@@ -141,7 +145,7 @@ function buildOptimizeInputsFromSlots(
     contrastLimits: defaultContrastLimits(n),
     luminance: DEFAULT_LUMINANCE,
     excluded: [],
-    colorNames: Array.from({ length: n }, () => ""),
+    colorNames: slots.map((slot) => slot.name ?? ""),
     maxIters: PSUDO_MAX_ITERS,
     confusionSamples: PSUDO_CONFUSION_BASELINE_SAMPLES,
     spatial: PSUDO_INCLUDE_SPATIAL_CHANNEL_OVERLAP,
@@ -171,18 +175,16 @@ export function warmupPsudoPalette(): Promise<boolean[]> {
 }
 
 /**
- * Invoke `psudo.optimize`. Argument order matches `psudo` package `index.d.ts`:
- * colors, locked_colors, intensities, contrast_limits, luminance_values,
- * excluded_colors, color_names, max_iters?, confusion_baseline_samples?,
- * include_spatial_channel_overlap?, num_restarts?
+ * Invoke `psudo.optimize_with_status`. Argument order matches `psudo` package
+ * `index.d.ts`: colors, locked_colors, intensities, contrast_limits,
+ * luminance_values, excluded_colors, color_names, max_iters?,
+ * confusion_baseline_samples?, include_spatial_channel_overlap?, num_restarts?
  * Color-only path: empty intensities, `include_spatial_channel_overlap: false`.
  */
-async function invokePsudoOptimize(
-  inputs: PsudoOptimizeInputs,
-): Promise<Float32Array> {
+async function invokePsudoOptimize(inputs: PsudoOptimizeInputs) {
   const psudo = await import("psudo");
   await warmupPsudoPalette();
-  const optimized = await psudo.optimize(
+  return psudo.optimize_with_status(
     inputs.colors,
     inputs.locked,
     inputs.intensities,
@@ -195,9 +197,6 @@ async function invokePsudoOptimize(
     inputs.spatial,
     inputs.numRestarts,
   );
-  return optimized instanceof Float32Array
-    ? optimized
-    : new Float32Array(optimized as ArrayLike<number>);
 }
 
 /** Per-call changes to the default psudo inputs (search budget, luminance window). */
@@ -212,35 +211,35 @@ async function optimizePaletteSlots(
   slots: readonly PaletteSlot[],
   lockedIds: ReadonlySet<string> = new Set(),
   overrides?: PaletteOverrides,
-): Promise<RgbColor[]> {
+): Promise<PaletteRun> {
   if (slots.length < 2) {
     throw new Error(
       "At least two channels are required to optimize a palette.",
     );
   }
   if (slots.every((slot) => lockedIds.has(slot.id))) {
-    return slots.map((slot) => ({ ...slot.color }));
+    return {
+      colors: slots.map((slot) => ({ ...slot.color })),
+      missed: new Set(),
+    };
   }
   const inputs = {
     ...buildOptimizeInputsFromSlots(slots, lockedIds),
     ...overrides,
   };
-  const nChannels = inputs.colorNames.length;
-  const linear = await invokePsudoOptimize(inputs);
-  const out: RgbColor[] = [];
-  for (let ch = 0; ch < nChannels; ch++) {
-    if (inputs.locked[ch] === 1) {
-      const i = ch * 3;
-      out.push({
-        r: inputs.colors[i],
-        g: inputs.colors[i + 1],
-        b: inputs.colors[i + 2],
-      });
-    } else {
-      out.push(linearToDisplayRgb(linear, ch));
-    }
-  }
-  return out;
+  const run = await invokePsudoOptimize(inputs);
+  return {
+    colors: slots.map((slot, ch) =>
+      inputs.locked[ch]
+        ? { ...slot.color }
+        : linearToDisplayRgb(run.srgb_linear, ch),
+    ),
+    missed: new Set(
+      slots
+        .filter((_, ch) => run.name_status[ch].startsWith("unmet"))
+        .map((slot) => slot.id),
+    ),
+  };
 }
 
 /** One psudo color per distinct class name (n=1 skips optimize). */
@@ -253,11 +252,12 @@ export async function optimizeDistinctPalette(
     id: String(i),
     color: seedRgbForGroupChannelIndex(i),
   }));
-  return optimizePaletteSlots(slots, new Set(), {
+  const { colors } = await optimizePaletteSlots(slots, new Set(), {
     maxIters: CLASS_PALETTE_MAX_ITERS,
     confusionSamples: CLASS_PALETTE_CONFUSION_SAMPLES,
     numRestarts: CLASS_PALETTE_RESTARTS,
   });
+  return colors;
 }
 
 /** An intensity channel drawn as an absorbing IHC stain. */
@@ -377,47 +377,57 @@ export function seedRgbForGroupChannelIndex(index: number): RgbColor {
  * Optimized colors for a group's rows, in row order: each draw mode with two
  * colors to tell apart is optimized among its own. Rows left as they are
  * (masks, RGB, locked, or of a mode with nothing to tell apart) get none.
+ * `names`: color names by row id (see colorHints); `missed` holds the rows
+ * whose named color couldn't be met.
  */
 export async function optimizeChannelGroupWithLocks(
   group: ChannelGroup,
   lockedChannelRowIds: ReadonlySet<string> = new Set(),
-): Promise<(RgbColor | undefined)[]> {
+  names?: ReadonlyMap<string, string>,
+): Promise<{ colors: (RgbColor | undefined)[]; missed: Set<string> }> {
   const sourceChannels = flattenImageChannelsInDocumentOrder(
     useDocumentStore.getState().images,
   );
   const modes = groupDrawModes(group, sourceChannels);
+  const named = (slots: PaletteSlot[]) =>
+    slots.map((slot) => ({ ...slot, name: names?.get(slot.id) }));
   const anyUnlocked = (slots: PaletteSlot[]) =>
     slots.some((slot) => !lockedChannelRowIds.has(slot.id));
   const fluorescence =
     modes.canOptimizeFluorescence && anyUnlocked(modes.fluorescence);
   const stains = modes.canOptimizeStains && anyUnlocked(modes.stains);
-  if (!fluorescence && !stains) return group.channels.map(() => undefined);
+  const missed = new Set<string>();
+  if (!fluorescence && !stains) {
+    return { colors: group.channels.map(() => undefined), missed };
+  }
   // Started now so the H&E fit overlaps the fluorescence pass.
   const he = stains ? heContextSlots(modes.he) : null;
   const colorById = new Map<string, RgbColor>();
-  const keep = (slots: PaletteSlot[], colors: RgbColor[]) => {
+  const keep = (slots: PaletteSlot[], run: PaletteRun) => {
     slots.forEach((slot, i) => {
-      colorById.set(slot.id, colors[i]);
+      colorById.set(slot.id, run.colors[i]);
     });
+    for (const id of run.missed) missed.add(id);
   };
   if (fluorescence) {
-    keep(
-      modes.fluorescence,
-      await optimizePaletteSlots(modes.fluorescence, lockedChannelRowIds),
-    );
+    const slots = named(modes.fluorescence);
+    keep(slots, await optimizePaletteSlots(slots, lockedChannelRowIds));
   }
   if (he) {
     const heSlots = await he;
-    const slots = [...modes.stains, ...heSlots];
+    const slots = [...named(modes.stains), ...heSlots];
     const locked = new Set([
       ...lockedChannelRowIds,
       ...heSlots.map((slot) => slot.id),
     ]);
     keep(slots, await optimizePaletteSlots(slots, locked, STAIN_OVERRIDES));
   }
-  return (group.channels ?? []).map((gc) =>
-    lockedChannelRowIds.has(gc.id) ? undefined : colorById.get(gc.id),
-  );
+  return {
+    colors: (group.channels ?? []).map((gc) =>
+      lockedChannelRowIds.has(gc.id) ? undefined : colorById.get(gc.id),
+    ),
+    missed,
+  };
 }
 
 function sameRgb(
@@ -443,7 +453,9 @@ function isImportPaletteSource(sc: Channel, all: Channel[]): boolean {
   );
 }
 
-function importPaletteSourceChannels(sourceChannels: Channel[]): Channel[] {
+export function importPaletteSourceChannels(
+  sourceChannels: Channel[],
+): Channel[] {
   if (sourceChannels.length === 0) return [];
   const firstImageId = sourceChannels[0].imageId;
   const fromFirst = sourceChannels.filter(
@@ -489,7 +501,7 @@ async function optimizeImportPalette(
     id: sc.id,
     color: seeds[i] ?? seeds[0],
   }));
-  const optimized = await optimizePaletteSlots(slots, new Set());
+  const optimized = (await optimizePaletteSlots(slots)).colors;
   return seeds.map((fallback, i) => optimized[i] ?? fallback);
 }
 
@@ -967,7 +979,7 @@ async function recolorAsStain(
           : startingColorAwayFromLocked(context.map((slot) => slot.color)),
       },
     ];
-    const colors = await optimizePaletteSlots(
+    const { colors } = await optimizePaletteSlots(
       slots,
       new Set(context.map((slot) => slot.id)),
       STAIN_OVERRIDES,
@@ -1055,11 +1067,13 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
 
   let colors: RgbColor[];
   try {
-    colors = await optimizePaletteSlots(
-      slots,
-      lockedIds,
-      stain ? STAIN_OVERRIDES : undefined,
-    );
+    colors = (
+      await optimizePaletteSlots(
+        slots,
+        lockedIds,
+        stain ? STAIN_OVERRIDES : undefined,
+      )
+    ).colors;
   } catch (e) {
     if (import.meta.env.DEV) {
       console.warn("[psudo] stack palette optimization failed", e);
@@ -1140,7 +1154,7 @@ export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
       const context = stain
         ? await shownPaletteContext(shown, layers, sourceChannels)
         : locked;
-      const colors = await optimizePaletteSlots(
+      const { colors } = await optimizePaletteSlots(
         [...context, { id: shown.id, color: start }],
         new Set(context.map((slot) => slot.id)),
         stain ? STAIN_OVERRIDES : undefined,

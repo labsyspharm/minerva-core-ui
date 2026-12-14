@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { cx } from "@/components/shared/cx";
 import CheckIcon from "@/components/shared/icons/check.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
@@ -6,7 +7,6 @@ import { CONTOUR_LEVELS_MAX } from "@/lib/imaging/contourExtension";
 import { setStainMode } from "@/lib/imaging/psudoPalette";
 import { useAppStore } from "@/lib/stores/appStore";
 import { useDocumentStore } from "@/lib/stores/documentStore";
-import { cx } from "./cx";
 import styles from "./Split.module.css";
 
 type DrawMode = "contour" | "stain" | null;

@@ -1,8 +1,13 @@
+import type { Active, Over } from "@dnd-kit/core";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import * as React from "react";
 import { WaypointClassViews } from "@/components/shared/channel/FeatureTable";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
 import { PlusIcon } from "@/components/shared/common/PlusIcon";
 import { TrashIcon } from "@/components/shared/common/TrashIcon";
+import { cx } from "@/components/shared/cx";
+import { DragDrop, draggingClass } from "@/components/shared/DragDrop";
 import JumpToViewIcon from "@/components/shared/icons/jump-to-view.svg?react";
 import OverwriteViewIcon from "@/components/shared/icons/overwrite-view.svg?react";
 import AnnotationsIcon from "@/components/shared/icons/shapes.svg?react";
@@ -47,6 +52,86 @@ const countWaypointAnnotations = (story: Waypoint) =>
 
 const annotationCountLabel = (count: number) =>
   `${count} ${count === 1 ? "annotation" : "annotations"}`;
+
+/** A waypoint row, led by the handle that reorders it (none when `disabled`). */
+function SortableRow(props: {
+  id: string;
+  label: string;
+  disabled: boolean;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const sortable = useSortable({
+    id: props.id,
+    disabled: props.disabled,
+    // Read out while dragged or dropped on (`DragDrop`).
+    data: { name: props.label },
+  });
+  return (
+    <li
+      ref={sortable.setNodeRef}
+      className={cx(
+        props.className,
+        // A column for the handle.
+        !props.disabled && styles.compactRowEditable,
+        sortable.isDragging && draggingClass,
+      )}
+      style={{
+        transform: CSS.Translate.toString(sortable.transform),
+        transition: sortable.transition,
+      }}
+    >
+      {props.disabled ? null : (
+        <button
+          type="button"
+          ref={sortable.setActivatorNodeRef}
+          className={styles.dragHandle}
+          title="Reorder"
+          {...sortable.attributes}
+          {...sortable.listeners}
+          aria-label={`Reorder ${props.label}`}
+        >
+          ⋮⋮
+        </button>
+      )}
+      {props.children}
+    </li>
+  );
+}
+
+/** A box in the waypoint detail: its header folds it away. */
+function DetailSection(props: {
+  title: string;
+  count?: number;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={cx(styles.detailCollapsible, minervaTheme.surface)}>
+      <button
+        type="button"
+        className={cx(minervaTheme.focusRing, styles.detailCollapsibleHeader)}
+        aria-expanded={props.open}
+        onClick={props.onToggle}
+      >
+        <ChevronIcon className={styles.detailCollapsibleChevron} />
+        <span className={styles.detailCollapsibleTitle}>
+          {props.title}
+          {props.count === undefined ? null : (
+            <>
+              {" "}
+              <span className={styles.detailCollapsibleCount}>
+                ({props.count})
+              </span>
+            </>
+          )}
+        </span>
+      </button>
+      {props.open ? props.children : null}
+    </div>
+  );
+}
 
 function channelNamesForGroup(
   group: ChannelGroup,
@@ -112,12 +197,12 @@ const WaypointsList = (props: WaypointsListProps) => {
   // Detail view state (master-detail).
   const [detailStoryId, setDetailStoryId] = React.useState<string | null>(null);
 
-  const [detailMarkdownExpanded, setDetailMarkdownExpanded] =
-    React.useState(true);
-  const [detailAnnotationsExpanded, setDetailAnnotationsExpanded] =
-    React.useState(true);
-  const [detailClassesExpanded, setDetailClassesExpanded] =
-    React.useState(true);
+  // Detail sections folded away (by name); a newly opened waypoint shows all.
+  const [folded, setFolded] = React.useState<Record<string, boolean>>({});
+  const fold = (name: string) => ({
+    open: !folded[name],
+    onToggle: () => setFolded((f) => ({ ...f, [name]: !f[name] })),
+  });
 
   React.useEffect(() => {
     setAuthoringWaypointEditorOpen(detailStoryId != null);
@@ -139,11 +224,7 @@ const WaypointsList = (props: WaypointsListProps) => {
   }, [detailStoryId, handleToolChange]);
 
   React.useEffect(() => {
-    if (detailStoryId) {
-      setDetailMarkdownExpanded(true);
-      setDetailAnnotationsExpanded(true);
-      setDetailClassesExpanded(true);
-    }
+    if (detailStoryId) setFolded({});
     setChannelGroupMenuOpen(false);
   }, [detailStoryId]);
 
@@ -168,13 +249,6 @@ const WaypointsList = (props: WaypointsListProps) => {
     };
   }, [channelGroupMenuOpen]);
 
-  // Drag and drop state.
-  const [draggedStoryId, setDraggedStoryId] = React.useState<string | null>(
-    null,
-  );
-  const [dropTargetStoryId, setDropTargetStoryId] = React.useState<
-    string | null
-  >(null);
   const pendingThumbnailCaptureTimeoutRef = React.useRef<number | null>(null);
   const overlayFlashTimeoutRef = React.useRef<number | null>(null);
 
@@ -523,42 +597,14 @@ const WaypointsList = (props: WaypointsListProps) => {
     });
   };
 
-  const handleDragStart = (storyId: string, event: React.DragEvent) => {
-    if (!canEdit) return;
-    setDraggedStoryId(storyId);
-    event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setData("text/plain", storyId);
-  };
-
-  const handleDragEnd = () => {
-    setDraggedStoryId(null);
-    setDropTargetStoryId(null);
-  };
-
-  const handleDragOverRow = (storyId: string, event: React.DragEvent) => {
-    if (!canEdit) return;
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "move";
-    setDropTargetStoryId(storyId);
-  };
-
-  const handleDragLeaveRow = () => {
-    if (!canEdit) return;
-    setDropTargetStoryId(null);
-  };
-
-  const handleDropOnRow = (targetStoryId: string) => {
-    if (!canEdit) return;
-    if (!draggedStoryId || draggedStoryId === targetStoryId) return;
-
-    const fromIndex = waypoints.findIndex((s) => s.id === draggedStoryId);
-    const toIndex = waypoints.findIndex((s) => s.id === targetStoryId);
-    if (fromIndex !== -1 && toIndex !== -1) {
-      reorderStories(fromIndex, toIndex);
-    }
-
-    setDraggedStoryId(null);
-    setDropTargetStoryId(null);
+  const handleReorder = (dragged: Active, over: Over | null) => {
+    if (!over) return;
+    const indexOf = (id: unknown) => waypoints.findIndex((s) => s.id === id);
+    const fromIndex = indexOf(dragged.id);
+    const toIndex = indexOf(over.id);
+    // Gone between pickup and drop (undo): splice treats -1 as the last row.
+    if (fromIndex === -1 || toIndex === -1) return;
+    reorderStories(fromIndex, toIndex);
   };
 
   const listHeader = (
@@ -578,58 +624,35 @@ const WaypointsList = (props: WaypointsListProps) => {
   );
 
   const renderList = () => (
-    <>
+    <DragDrop sortable={waypoints.map((s) => s.id)} onDrop={handleReorder}>
       {listHeader}
       {waypoints.length === 0 ? (
         <div className={panel.emptyMessage}>No waypoints yet</div>
       ) : (
         <ul
-          className={[
+          className={cx(
             styles.rows,
             panel.authorPanelBody,
             panel.thinScrollbar,
-          ].join(" ")}
+          )}
         >
           {waypoints.map((story, index) => {
             const storyId = story.id;
             const annotationCount = countWaypointAnnotations(story);
             const annotationTitle = annotationCountLabel(annotationCount);
             const isActive = activeStoryIndex === index;
-            const isDragging = draggedStoryId === storyId;
-            const isDropTarget = dropTargetStoryId === storyId;
 
             return (
-              <li
+              <SortableRow
                 key={storyId}
-                className={[
+                id={storyId}
+                label={story.title}
+                disabled={!canEdit}
+                className={cx(
                   styles.compactRow,
-                  canEdit ? styles.compactRowEditable : "",
-                  isActive ? minervaTheme.selectLeft : "",
-                  isDragging ? styles.compactRowDragging : "",
-                  isDropTarget ? styles.compactRowDropTarget : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                onDragOver={(e) => handleDragOverRow(storyId, e)}
-                onDragLeave={handleDragLeaveRow}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  handleDropOnRow(storyId);
-                }}
+                  isActive && minervaTheme.selectLeft,
+                )}
               >
-                {canEdit ? (
-                  <button
-                    type="button"
-                    className={styles.dragHandle}
-                    draggable
-                    title="Reorder"
-                    aria-label={`Reorder ${story.title}`}
-                    onDragStart={(e) => handleDragStart(storyId, e)}
-                    onDragEnd={handleDragEnd}
-                  >
-                    ⋮⋮
-                  </button>
-                ) : null}
                 {canEdit ? (
                   <PanelIconButton
                     variant="row"
@@ -724,12 +747,12 @@ const WaypointsList = (props: WaypointsListProps) => {
                     </PanelIconButton>
                   ) : null}
                 </div>
-              </li>
+              </SortableRow>
             );
           })}
         </ul>
       )}
-    </>
+    </DragDrop>
   );
 
   const renderDetail = () => {
@@ -799,7 +822,7 @@ const WaypointsList = (props: WaypointsListProps) => {
         </div>
 
         <div
-          className={[styles.detailBody, panel.thinScrollbar].join(" ")}
+          className={cx(styles.detailBody, panel.thinScrollbar)}
           ref={detailBodyRef}
         >
           <div className={styles.detailBodyInner}>
@@ -886,13 +909,11 @@ const WaypointsList = (props: WaypointsListProps) => {
                               type="button"
                               role="option"
                               aria-selected={isSelected}
-                              className={[
+                              className={cx(
                                 minervaTheme.menuItem,
                                 styles.channelGroupDropdownOption,
-                                isSelected ? minervaTheme.selectLeft : "",
-                              ]
-                                .filter(Boolean)
-                                .join(" ")}
+                                isSelected && minervaTheme.selectLeft,
+                              )}
                               onClick={() => selectChannelGroupByUuid(group.id)}
                             >
                               <span
@@ -914,112 +935,38 @@ const WaypointsList = (props: WaypointsListProps) => {
                 </div>
               </div>
             ) : null}
-            <div
-              className={[
-                styles.detailCollapsible,
-                minervaTheme.surface,
-                styles.detailMarkdownSection,
-                !detailMarkdownExpanded
-                  ? styles.detailCollapsibleCollapsed
-                  : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              <button
-                type="button"
-                className={`${minervaTheme.focusRing} ${styles.detailCollapsibleHeader}`}
-                aria-expanded={detailMarkdownExpanded}
-                onClick={() => setDetailMarkdownExpanded((prev) => !prev)}
-              >
-                <ChevronIcon className={styles.detailCollapsibleChevron} />
-                <span className={styles.detailCollapsibleTitle}>Markdown</span>
-              </button>
-              {detailMarkdownExpanded ? (
-                <div className={styles.detailCollapsibleBody}>
-                  <WaypointContentEditor
-                    key={detailStory.id}
-                    variant="detail"
-                    story={detailStory}
-                    storyIndex={detailStoryIndex}
-                  />
-                </div>
-              ) : null}
-            </div>
+            <DetailSection title="Markdown" {...fold("markdown")}>
+              <WaypointContentEditor
+                key={detailStory.id}
+                variant="detail"
+                story={detailStory}
+                storyIndex={detailStoryIndex}
+              />
+            </DetailSection>
             {classTables.length > 0 ? (
-              <div
-                className={[
-                  styles.detailCollapsible,
-                  minervaTheme.surface,
-                  styles.detailClassesSection,
-                  !detailClassesExpanded
-                    ? styles.detailCollapsibleCollapsed
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
+              <DetailSection
+                title="Classes"
+                count={classTables.length}
+                {...fold("classes")}
               >
-                <button
-                  type="button"
-                  className={`${minervaTheme.focusRing} ${styles.detailCollapsibleHeader}`}
-                  aria-expanded={detailClassesExpanded}
-                  onClick={() => setDetailClassesExpanded((prev) => !prev)}
-                >
-                  <ChevronIcon className={styles.detailCollapsibleChevron} />
-                  <span className={styles.detailCollapsibleTitle}>
-                    Classes{" "}
-                    <span className={styles.detailCollapsibleCount}>
-                      ({classTables.length})
-                    </span>
-                  </span>
-                </button>
-                {detailClassesExpanded ? (
-                  <div className={styles.detailCollapsibleBody}>
-                    <WaypointClassViews
-                      waypoint={detailStory}
-                      featureTables={classTables}
-                      readOnly={!canEdit}
-                    />
-                  </div>
-                ) : null}
-              </div>
+                <WaypointClassViews
+                  waypoint={detailStory}
+                  featureTables={classTables}
+                  readOnly={!canEdit}
+                />
+              </DetailSection>
             ) : null}
-            <div
-              className={[
-                styles.detailCollapsible,
-                minervaTheme.surface,
-                styles.detailAnnotationsSection,
-                !detailAnnotationsExpanded
-                  ? styles.detailCollapsibleCollapsed
-                  : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
+            <DetailSection
+              title="Annotations"
+              count={detailAnnotationCount}
+              {...fold("annotations")}
             >
-              <button
-                type="button"
-                className={`${minervaTheme.focusRing} ${styles.detailCollapsibleHeader}`}
-                aria-expanded={detailAnnotationsExpanded}
-                onClick={() => setDetailAnnotationsExpanded((prev) => !prev)}
-              >
-                <ChevronIcon className={styles.detailCollapsibleChevron} />
-                <span className={styles.detailCollapsibleTitle}>
-                  Annotations{" "}
-                  <span className={styles.detailCollapsibleCount}>
-                    ({detailAnnotationCount})
-                  </span>
-                </span>
-              </button>
-              {detailAnnotationsExpanded ? (
-                <div className={styles.detailCollapsibleBody}>
-                  <WaypointAnnotationEditor
-                    embeddedInScrollParent
-                    story={detailStory}
-                    storyIndex={detailStoryIndex}
-                  />
-                </div>
-              ) : null}
-            </div>
+              <WaypointAnnotationEditor
+                embeddedInScrollParent
+                story={detailStory}
+                storyIndex={detailStoryIndex}
+              />
+            </DetailSection>
           </div>
         </div>
       </div>

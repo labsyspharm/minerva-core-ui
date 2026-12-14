@@ -3,6 +3,7 @@ import {
   fitChannelGmmContrastFromUint16,
 } from "@/lib/imaging/autoContrast";
 import { isGmmEligible } from "@/lib/imaging/channelKind";
+import type { LoaderEntry } from "@/lib/imaging/loaderEntries";
 import {
   hasOwnLimits,
   looksLikeImportDefaultLimits,
@@ -416,7 +417,7 @@ function targetFor(channelId: string): { sc: Channel; loader: Loader } | null {
 }
 
 export function reconcileGmm(args: {
-  loaderEntries: readonly { loader: Loader; sourceImageId: string }[];
+  loaderEntries: readonly LoaderEntry[];
   channels: readonly Channel[];
   visibleChannelIds: ReadonlySet<string>;
 }): void {

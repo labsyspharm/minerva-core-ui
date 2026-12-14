@@ -1,65 +1,51 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes } from "react";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 
-export type PanelIconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  children: ReactNode;
-  /** `header` = 28×28 square; `row` = 24×24 */
-  variant?: "header" | "row";
+type PanelButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** On: washed, underlined. */
   active?: boolean;
 };
 
-/** Shared panel icon button (header actions or row viewport controls). */
-export function PanelIconButton({
-  children,
-  variant = "header",
+/** A button (not a submit, unless `type` says so). */
+function PanelButton({
   active,
   className,
   type = "button",
   ...rest
-}: PanelIconButtonProps) {
-  const base =
-    variant === "row" ? minervaTheme.controlRow : minervaTheme.control;
+}: PanelButtonProps) {
   return (
     <button
       type={type}
-      data-icon-button=""
-      className={[base, active ? minervaTheme.controlActive : null, className]
-        .filter(Boolean)
-        .join(" ")}
+      className={cx(className, active && minervaTheme.controlActive)}
       {...rest}
-    >
-      {children}
-    </button>
+    />
   );
 }
 
-export type PanelActionButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  children: ReactNode;
-  active?: boolean;
-};
-
-/** Shared text CTA used in panel headers. */
-export function PanelActionButton({
-  children,
-  active,
+/** An icon button: `header` (28×28, the default) or `row` (24×24). */
+export function PanelIconButton({
+  variant = "header",
   className,
-  type = "button",
   ...rest
-}: PanelActionButtonProps) {
+}: PanelButtonProps & { variant?: "header" | "row" }) {
   return (
-    <button
-      type={type}
-      className={[
-        minervaTheme.control,
-        minervaTheme.controlText,
-        active ? minervaTheme.controlActive : null,
+    <PanelButton
+      className={cx(
+        variant === "row" ? minervaTheme.controlRow : minervaTheme.control,
         className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      )}
       {...rest}
-    >
-      {children}
-    </button>
+    />
+  );
+}
+
+/** A text button, e.g. in a panel's header. */
+export function PanelActionButton({ className, ...rest }: PanelButtonProps) {
+  return (
+    <PanelButton
+      className={cx(minervaTheme.control, minervaTheme.controlText, className)}
+      {...rest}
+    />
   );
 }

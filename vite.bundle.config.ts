@@ -92,20 +92,14 @@ export default defineConfig({
   ],
   resolve: {
     alias: [
-      // Story CDN player never uses magic wand — drop the ~130MB inlined ORT worker.
+      // Story CDN player leaves out the magic wand. Without this stub, also add
+      // vite.config.js's `onnxruntime-web-use-extern-wasm` condition, or the
+      // ORT wasm gets inlined into the bundle.
       {
         find: "@/lib/sam2/useSam2",
         replacement: path.resolve(
           __dirname,
           "./src/lib/sam2/cdnStubs/useSam2.ts",
-        ),
-      },
-      // Feature-table DuckDB wasm comes from jsDelivr instead of ~100MB inlined.
-      {
-        find: "@/lib/featureTable/duckdbBundles",
-        replacement: path.resolve(
-          __dirname,
-          "./src/lib/featureTable/cdnStubs/duckdbBundles.ts",
         ),
       },
       {
@@ -114,7 +108,7 @@ export default defineConfig({
       },
     ],
   },
-  // Do not copy `public/` (demo tiles, wasm, etc.) into the CDN artifact.
+  // Do not copy `public/` (demo tiles, etc.) into the CDN artifact.
   publicDir: false,
   // Worker and asset URLs resolve beside minerva.js (a CDN folder or the
   // story's `bundle/`), not the site root. `base` stays default: the author

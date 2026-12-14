@@ -1,6 +1,8 @@
 import * as React from "react";
+import { cx } from "@/components/shared/cx";
 import AxisBreakIcon from "@/components/shared/icons/axis-break.svg?react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { NumberField } from "@/components/shared/NumberField";
 import { writeContrastRange } from "@/lib/imaging/channelColorTools";
 import { sourceDtypeMax } from "@/lib/imaging/channelKind";
 import { channelFloatRange } from "@/lib/imaging/floatRange";
@@ -153,11 +155,6 @@ export type ChannelContrastEditorProps = {
   onCommitRange?: (lower: number, upper: number) => void;
   /** Live preview and cleanup key for one stain of an H&E-split channel. */
   heComponent?: HeDeconvComponent;
-  /**
-   * `inline` (Images tab): quiet limits and a taller plot, on one line.
-   * `compact`: the same, with a plot no taller than a chip.
-   */
-  look?: "inline" | "compact";
 };
 
 export function renderingForSource<K extends ChannelRendering["kind"]>(
@@ -284,12 +281,6 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
       if (hi !== sliderMax) setSliderMax(hi);
     }
   }
-  const [minInput, setMinInput] = React.useState(() =>
-    formatContrastLimit(props.lowerLimit, range),
-  );
-  const [maxInput, setMaxInput] = React.useState(() =>
-    formatContrastLimit(props.upperLimit, range),
-  );
   const lastCommittedRangeRef = React.useRef([
     snapContrastLimit(props.lowerLimit, fractional),
     snapContrastLimit(props.upperLimit, fractional),
@@ -303,12 +294,10 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
     const hiStep = scale.toSlider(props.upperLimit);
     setSliderMin(loStep);
     setSliderMax(hiStep);
-    setMinInput(formatContrastLimit(lo, range));
-    setMaxInput(formatContrastLimit(hi, range));
     lastCommittedRangeRef.current = [lo, hi];
     sliderMinRef.current = loStep;
     sliderMaxRef.current = hiStep;
-  }, [props.lowerLimit, props.upperLimit, scale, fractional, range]);
+  }, [props.lowerLimit, props.upperLimit, scale, fractional]);
 
   const previewRange = (lower: number, upper: number) => {
     useAppStore.getState().setChannelRendering({
@@ -361,8 +350,6 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
     const active = scaleRef.current;
     const lo = snapContrastLimit(active.fromSlider(loStep), fractional);
     const hi = snapContrastLimit(active.fromSlider(hiStep), fractional);
-    setMinInput(formatContrastLimit(lo, range));
-    setMaxInput(formatContrastLimit(hi, range));
     if (commit) {
       commitRange(lo, hi);
     } else {
@@ -413,12 +400,6 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
       sliderMaxRef.current = hiStep;
       setSliderMin(loStep);
       setSliderMax(hiStep);
-      setMinInput(
-        formatContrastLimit(snapContrastLimit(lo, fractional), range),
-      );
-      setMaxInput(
-        formatContrastLimit(snapContrastLimit(hi, fractional), range),
-      );
       setExpanded(true);
     };
     const move = (ev: PointerEvent) => {
@@ -454,44 +435,31 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
     syncFromSliders(sliderMinRef.current, sliderMaxRef.current, true);
   };
 
-  const commitFromInputs = () => {
-    const preciseLo = snapContrastLimit(
-      scale.fromSlider(sliderMinRef.current),
-      fractional,
-    );
-    const preciseHi = snapContrastLimit(
-      scale.fromSlider(sliderMaxRef.current),
-      fractional,
-    );
-    let lo =
-      minInput === formatContrastLimit(preciseLo, range)
-        ? preciseLo
-        : Number.parseFloat(minInput);
-    let hi =
-      maxInput === formatContrastLimit(preciseHi, range)
-        ? preciseHi
-        : Number.parseFloat(maxInput);
-    if (!Number.isFinite(lo)) lo = scale.dtypeMin;
-    if (!Number.isFinite(hi)) hi = scale.dtypeMax;
-    lo = snapContrastLimit(
-      Math.max(scale.dtypeMin, Math.min(scale.dtypeMax, lo)),
-      fractional,
-    );
-    hi = snapContrastLimit(
-      Math.max(scale.dtypeMin, Math.min(scale.dtypeMax, hi)),
-      fractional,
-    );
-    if (lo > hi) {
-      const t = lo;
-      lo = hi;
-      hi = t;
-    }
-    setSliderMin(scale.toSlider(lo));
-    setSliderMax(scale.toSlider(hi));
-    setMinInput(formatContrastLimit(lo, range));
-    setMaxInput(formatContrastLimit(hi, range));
+  // A typed limit and the other as it is: within the dtype, low first.
+  const commitTyped = (a: number, b: number) => {
+    const [lo, hi] = [a, b]
+      .map((v) => Math.max(scale.dtypeMin, Math.min(scale.dtypeMax, v)))
+      .sort((x, y) => x - y);
     commitRange(lo, hi);
   };
+  const limitField = (which: "minimum" | "maximum") => (
+    <NumberField
+      className={styles.limitInput}
+      value={formatContrastLimit(
+        snapContrastLimit(
+          which === "minimum" ? props.lowerLimit : props.upperLimit,
+          fractional,
+        ),
+        range,
+      )}
+      aria-label={`${props.channelLabel} contrast ${which} value`}
+      onCommit={(n) =>
+        which === "minimum"
+          ? commitTyped(n, props.upperLimit)
+          : commitTyped(props.lowerLimit, n)
+      }
+    />
+  );
 
   const minFrac = sliderMin / scale.sliderSteps;
   const maxFrac = sliderMax / scale.sliderSteps;
@@ -506,35 +474,9 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
   const trimmed = chart.startBin > 0;
 
   return (
-    <div
-      className={[
-        styles.wrap,
-        props.look ? styles.wrapInline : null,
-        props.look === "compact" ? styles.wrapCompact : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <input
-        type="number"
-        className={`${minervaTheme.input} ${styles.limitInput}`}
-        value={minInput}
-        aria-label={`${props.channelLabel} contrast minimum value`}
-        min={scale.dtypeMin}
-        max={scale.dtypeMax}
-        step={fractional ? "any" : 1}
-        onFocus={() => {
-          editingLimitRef.current = true;
-        }}
-        onChange={(e) => setMinInput(e.target.value)}
-        onBlur={() => {
-          editingLimitRef.current = false;
-          commitFromInputs();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") e.currentTarget.blur();
-        }}
-      />
+    // On one line, quiet limits over a plot no taller than a chip.
+    <div className={styles.wrap}>
+      {limitField("minimum")}
       <div
         className={styles.histogramHost}
         style={
@@ -546,16 +488,15 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
         }
       >
         <div
-          className={
-            trimmed
-              ? `${styles.histogramPlot} ${styles.histogramPlotTrimmed}`
-              : styles.histogramPlot
-          }
+          className={cx(
+            styles.histogramPlot,
+            trimmed && styles.histogramPlotTrimmed,
+          )}
         >
           {trimmed ? (
             <button
               type="button"
-              className={`${minervaTheme.focusRing} ${styles.axisBreak}`}
+              className={cx(minervaTheme.focusRing, styles.axisBreak)}
               title="Full range"
               aria-label={`${props.channelLabel} full histogram range`}
               onClick={() => setExpanded(true)}
@@ -590,11 +531,11 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
             </defs>
             <g clipPath={`url(#${histogramClipId}-frame)`}>
               <path
-                className={`${styles.histogramFill} ${styles.histogramOutOfRange}`}
+                className={cx(styles.histogramFill, styles.histogramOutOfRange)}
                 d={histFillPath}
               />
               <path
-                className={`${styles.histogramLine} ${styles.histogramOutOfRange}`}
+                className={cx(styles.histogramLine, styles.histogramOutOfRange)}
                 d={histLinePath}
               />
               <g clipPath={`url(#${histogramClipId})`}>
@@ -604,9 +545,10 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
             </g>
           </svg>
           <div
-            className={`${styles.histogramLoading}${
-              props.histogramLoading ? ` ${styles.histogramLoadingVisible}` : ""
-            }`}
+            className={cx(
+              styles.histogramLoading,
+              props.histogramLoading && styles.histogramLoadingVisible,
+            )}
             title="Loading histogram…"
           >
             <div className={minervaTheme.spinnerSm} />
@@ -614,7 +556,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
           <div className={styles.sliderRow}>
             <input
               type="range"
-              className={`${styles.rangeInput} ${styles.rangeInputMin}`}
+              className={cx(styles.rangeInput, styles.rangeInputMin)}
               min={0}
               max={scale.sliderSteps}
               value={sliderMin}
@@ -632,7 +574,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
             />
             <input
               type="range"
-              className={`${styles.rangeInput} ${styles.rangeInputMax}`}
+              className={cx(styles.rangeInput, styles.rangeInputMax)}
               min={0}
               max={scale.sliderSteps}
               value={sliderMax}
@@ -650,26 +592,7 @@ export function ChannelContrastEditor(props: ChannelContrastEditorProps) {
           </div>
         </div>
       </div>
-      <input
-        type="number"
-        className={`${minervaTheme.input} ${styles.limitInput}`}
-        value={maxInput}
-        aria-label={`${props.channelLabel} contrast maximum value`}
-        min={scale.dtypeMin}
-        max={scale.dtypeMax}
-        step={fractional ? "any" : 1}
-        onFocus={() => {
-          editingLimitRef.current = true;
-        }}
-        onChange={(e) => setMaxInput(e.target.value)}
-        onBlur={() => {
-          editingLimitRef.current = false;
-          commitFromInputs();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") e.currentTarget.blur();
-        }}
-      />
+      {limitField("maximum")}
     </div>
   );
 }

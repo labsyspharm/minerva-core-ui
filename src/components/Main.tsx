@@ -41,7 +41,7 @@ import {
   normalizeDicomWebSeriesUrl,
   parseDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomIndex, DicomLoader } from "@/lib/imaging/dicomIndex";
+import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -68,6 +68,7 @@ import {
 } from "@/lib/imaging/importSourceMatch";
 import type {
   JpegLoaderEntry,
+  LoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
 import {
@@ -82,6 +83,7 @@ import {
   finalizeAppendedIntensityGroups,
   type OmeImageSource,
   replaceOmeImageInDocument,
+  withDefaultImportGroup,
 } from "@/lib/imaging/omeImportPipeline";
 import { getOmeTiffImageDescriptionOmeXml } from "@/lib/imaging/omeTiff";
 import {
@@ -153,6 +155,7 @@ import {
   type WaypointSeedMirror,
 } from "@/lib/waypoints/seedWaypointConfig";
 import {
+  parseRootSearch,
   rootRouteApi,
   StoryIdUrlSync,
   useUrlStoryId,
@@ -457,14 +460,18 @@ const Content = (props: Props) => {
     void gmmChannelKey;
     const liveImages = useDocumentStore.getState().images;
     const shown = visibleGmmIds(liveImages);
+    const loaderEntries: LoaderEntry[] = [].concat(
+      omeLoaderEntries,
+      dicomIndexList,
+    );
     reconcileGmm({
-      loaderEntries: omeLoaderEntries,
+      loaderEntries,
       channels: flattenImageChannelsInDocumentOrder(liveImages),
       visibleChannelIds: shown,
     });
     prevGmmShownRef.current = shown;
     void ensureInitPalette(activeStoryId);
-  }, [activeStoryId, omeLoaderEntries, gmmChannelKey]);
+  }, [activeStoryId, omeLoaderEntries, gmmChannelKey, dicomIndexList]);
   React.useEffect(() => {
     if (!activeStoryId) return;
     void channelGroups;
@@ -522,7 +529,11 @@ const Content = (props: Props) => {
   } | null>(null);
   /** Remote OME-TIFFs can be linked as is, or saved as a local OME-TIFF copy. */
   const [exportSourcePrompt, setExportSourcePrompt] = useState(false);
-  const [presenting, setPresenting] = useState(false);
+  const [presenting, setPresenting] = useState(
+    () =>
+      parseRootSearch(window.location.search).mode === "present" &&
+      documentWaypoints(useDocumentStore.getState()).length > 0,
+  );
 
   const beginExportToFolder = async (
     mode: StoryExportMode,
@@ -689,7 +700,7 @@ const Content = (props: Props) => {
   const publishChannelState = useCallback(
     (
       nextImages: Image[],
-      nextChannelGroups: ChannelGroup[],
+      importedGroups: ChannelGroup[],
       opts: {
         resetActiveGroup: boolean;
         transition: VisibilityTransition;
@@ -697,6 +708,11 @@ const Content = (props: Props) => {
     ) => {
       const flat = flattenImageChannelsInDocumentOrder(nextImages);
       setImages(nextImages);
+      const nextChannelGroups = withDefaultImportGroup(
+        importedGroups,
+        flat,
+        opts.transition,
+      );
       setChannelGroups(nextChannelGroups);
       if (nextChannelGroups.length === 0) {
         useAppStore.setState({ activeChannelGroupId: null });
@@ -1661,23 +1677,29 @@ const Content = (props: Props) => {
     const indexList = await Promise.all(
       imagePropList.map(async ([series, modalityFallback]) => {
         const {
-          pyramids,
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           displayName,
           modality: dicomModality,
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
-        const loader = parseDicomWeb({
-          pyramids,
-          series,
+        const loader = await parseDicomWeb({
+          rootUrl,
+          studyInstanceUID,
+          seriesInstanceUID,
           little_endian: true,
-        }) as DicomLoader;
+        });
+        // TODO --- fix types
         return {
           series,
-          pyramids,
           modality,
           displayName: label,
-          loader,
+          loader: {
+            ...loader,
+            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
+          },
           sourceImageId: crypto.randomUUID(),
         };
       }),
@@ -2439,7 +2461,6 @@ const Content = (props: Props) => {
                   }
                 }}
                 onEnterPlaybackPreview={enterPlaybackPreview}
-                playbackPreviewDisabled={_waypoints.length === 0}
               />
             ) : null}
             {imager}

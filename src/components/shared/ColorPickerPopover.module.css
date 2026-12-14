@@ -1,3 +1,9 @@
+/* No box of its own: the backdrop and panel are positioned on their own,
+   and a click in either still counts as inside the picker. */
+.root {
+  display: contents;
+}
+
 .backdrop {
   position: fixed;
   inset: 0;
@@ -16,6 +22,19 @@
   background: var(--minerva-paper);
   border: 1px solid var(--minerva-edge);
   border-radius: 0;
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  margin-bottom: 8px;
+}
+
+/* Close. */
+.headRow > :last-child {
+  margin-left: auto;
 }
 
 .colorGrid {
