@@ -1,3 +1,4 @@
+import { isRowLocked } from "@/lib/imaging/channelColorTools";
 import {
   applyVisibilityTransition,
   buildCompositedIntensityLayers,
@@ -10,6 +11,12 @@ import {
   isImageChannel,
   isRgbDisplayChannel,
 } from "@/lib/imaging/channelKind";
+import { loaderForImage } from "@/lib/imaging/gmmScheduler";
+import {
+  DEFAULT_HE_STAIN_COLORS,
+  heStainColorsForFit,
+} from "@/lib/imaging/heStainColors";
+import { ensureHeStainFit } from "@/lib/imaging/heStainFit";
 import {
   hexToRgb,
   IMPORT_DEFAULT_SEED_HEX,
@@ -23,15 +30,22 @@ import type { Channel, ChannelGroup, Image } from "@/lib/stores/documentStore";
 import {
   findSourceChannel,
   flattenImageChannelsInDocumentOrder,
+  joinLastUndoStep,
   useDocumentStore,
 } from "@/lib/stores/documentStore";
 import {
   applySourceChannelsToImages,
+  patchGroupRowOnGroups,
   patchSourceChannelOnImages,
 } from "@/lib/stores/storeUtils";
 
 /** OKLab L bounds × 100 (psudo 0.15+ / palette study default). */
 const DEFAULT_LUMINANCE = new Uint16Array([60, 92]);
+/**
+ * IHC stains are colors on white glass: dark enough to show on it, light
+ * enough to keep their hue over hematoxylin.
+ */
+const STAIN_LUMINANCE = new Uint16Array([40, 75]);
 
 /**
  * psudo README / npm tests: `false` = optimize C3 color-name distance + OKLab
@@ -185,15 +199,18 @@ async function invokePsudoOptimize(inputs: PsudoOptimizeInputs) {
   );
 }
 
-type Budget = Pick<
-  PsudoOptimizeInputs,
-  "maxIters" | "confusionSamples" | "numRestarts"
+/** Per-call changes to the default psudo inputs (search budget, luminance window). */
+type PaletteOverrides = Partial<
+  Pick<
+    PsudoOptimizeInputs,
+    "maxIters" | "confusionSamples" | "numRestarts" | "luminance"
+  >
 >;
 
 async function optimizePaletteSlots(
   slots: readonly PaletteSlot[],
   lockedIds: ReadonlySet<string> = new Set(),
-  budget?: Budget,
+  overrides?: PaletteOverrides,
 ): Promise<PaletteRun> {
   if (slots.length < 2) {
     throw new Error(
@@ -208,7 +225,7 @@ async function optimizePaletteSlots(
   }
   const inputs = {
     ...buildOptimizeInputsFromSlots(slots, lockedIds),
-    ...budget,
+    ...overrides,
   };
   const run = await invokePsudoOptimize(inputs);
   return {
@@ -243,24 +260,181 @@ export async function optimizeDistinctPalette(
   return colors;
 }
 
+/** An intensity channel drawn as an absorbing IHC stain. */
+function isStainChannel(sc: Channel | undefined): boolean {
+  return Boolean(sc?.stain && sc.samples !== 3 && isImageChannel(sc));
+}
+
+/** Stains are colors on glass; see `STAIN_LUMINANCE`. */
+const STAIN_OVERRIDES: PaletteOverrides = { luminance: STAIN_LUMINANCE };
+
+/** White glass: what a stain is set apart from when nothing else is shown. */
+const GLASS_SLOT: PaletteSlot = {
+  id: "glass",
+  color: { r: 255, g: 255, b: 255 },
+};
+
+/**
+ * The H&E that stains among `candidates` (a group's rows, the shown layers)
+ * are drawn over: an RGB channel drawn as brightfield (stains not separated,
+ * or separated as brightfield), preferring packed RGB with an open loader,
+ * which the Macenko fit can read.
+ */
+function heUnder(
+  sourceChannels: Channel[],
+  candidates: readonly Channel[],
+): Channel | undefined {
+  const split = useAppStore.getState().heDeconvByChannelId;
+  const rgb = candidates.filter(
+    (sc) =>
+      split[sc.id]?.mode !== "fluorescence" &&
+      isRgbDisplayChannel(sc, sourceChannels),
+  );
+  return (
+    rgb.find((sc) => sc.samples === 3 && loaderForImage(sc.imageId)) ?? rgb[0]
+  );
+}
+
+/**
+ * Hematoxylin and eosin of `he` as fixed palette entries, so stains are
+ * colored apart from them: Macenko-fitted for packed RGB with an open loader
+ * (the fit reads interleaved pixels), reference colors otherwise.
+ */
+async function heContextSlots(he: Channel | undefined): Promise<PaletteSlot[]> {
+  if (!he) return [];
+  const loader = he.samples === 3 ? loaderForImage(he.imageId) : undefined;
+  const colors = loader
+    ? heStainColorsForFit(
+        await ensureHeStainFit({
+          loader,
+          cacheKey: `${he.imageId}:${he.index}`,
+          channelIndex: he.index,
+        }),
+      )
+    : DEFAULT_HE_STAIN_COLORS;
+  return [
+    { id: "he:hematoxylin", color: colors.hematoxylin },
+    { id: "he:eosin", color: colors.eosin },
+  ];
+}
+
+/**
+ * A group's rows split by draw mode. Glowing and absorbing channels are seen
+ * differently, so each kind is optimized among its own; H&E's two colors join
+ * the stains, so one stain over H&E is enough to optimize.
+ */
+function groupDrawModes(group: ChannelGroup, sourceChannels: Channel[]) {
+  const fluorescence: PaletteSlot[] = [];
+  const stains: PaletteSlot[] = [];
+  const rows: Channel[] = [];
+  for (const gc of group.channels ?? []) {
+    const sc = findSourceChannel(sourceChannels, gc.channelId);
+    if (!sc) continue;
+    rows.push(sc);
+    // Masks and RGB images draw their own colors, not the row's.
+    if (!isImageChannel(sc) || isRgbDisplayChannel(sc, sourceChannels)) {
+      continue;
+    }
+    const slot = { id: gc.id, color: asRgbColor(gc.color) };
+    (isStainChannel(sc) ? stains : fluorescence).push(slot);
+  }
+  // The group's own H&E row, else the H&E shown under it.
+  const he =
+    stains.length > 0
+      ? heUnder(sourceChannels, [
+          ...rows,
+          ...shownIntensityLayers(
+            useDocumentStore.getState().channelGroups,
+            sourceChannels,
+          ).map((layer) => layer.sc),
+        ])
+      : undefined;
+  return {
+    fluorescence,
+    stains,
+    he,
+    canOptimizeFluorescence: fluorescence.length >= 2,
+    canOptimizeStains: stains.length + (he ? 2 : 0) >= 2,
+  };
+}
+
+/** Optimize colors has two colors of one draw mode to tell apart. */
+export function isGroupEligibleForPsudoOptimize(
+  group: ChannelGroup,
+  sourceChannels: Channel[],
+): boolean {
+  const modes = groupDrawModes(group, sourceChannels);
+  return modes.canOptimizeFluorescence || modes.canOptimizeStains;
+}
+
 export function seedRgbForGroupChannelIndex(index: number): RgbColor {
   return hexToRgb(
     IMPORT_DEFAULT_SEED_HEX[index % IMPORT_DEFAULT_SEED_HEX.length],
   );
 }
 
-/** `names`: color names by row id (see colorHints). */
+/**
+ * Optimized colors for a group's rows, in row order: each draw mode with two
+ * colors to tell apart is optimized among its own. Rows left as they are
+ * (masks, RGB, locked, or of a mode with nothing to tell apart) get none.
+ * `names`: color names by row id (see colorHints); `missed` holds the rows
+ * whose named color couldn't be met.
+ */
 export async function optimizeChannelGroupWithLocks(
   group: ChannelGroup,
   lockedChannelRowIds: ReadonlySet<string> = new Set(),
   names?: ReadonlyMap<string, string>,
-): Promise<PaletteRun> {
-  const slots: PaletteSlot[] = (group.channels ?? []).map((gc) => ({
-    id: gc.id,
-    color: asRgbColor(gc.color),
-    name: names?.get(gc.id),
-  }));
-  return optimizePaletteSlots(slots, lockedChannelRowIds);
+): Promise<{ colors: (RgbColor | undefined)[]; missed: Set<string> }> {
+  const sourceChannels = flattenImageChannelsInDocumentOrder(
+    useDocumentStore.getState().images,
+  );
+  const modes = groupDrawModes(group, sourceChannels);
+  const named = (slots: PaletteSlot[]) =>
+    slots.map((slot) => ({ ...slot, name: names?.get(slot.id) }));
+  const anyUnlocked = (slots: PaletteSlot[]) =>
+    slots.some((slot) => !lockedChannelRowIds.has(slot.id));
+  const fluorescence =
+    modes.canOptimizeFluorescence && anyUnlocked(modes.fluorescence);
+  const stains = modes.canOptimizeStains && anyUnlocked(modes.stains);
+  const missed = new Set<string>();
+  if (!fluorescence && !stains) {
+    return { colors: group.channels.map(() => undefined), missed };
+  }
+  // Started now so the H&E fit overlaps the fluorescence pass.
+  const he = stains ? heContextSlots(modes.he) : null;
+  const colorById = new Map<string, RgbColor>();
+  const keep = (slots: PaletteSlot[], run: PaletteRun) => {
+    slots.forEach((slot, i) => {
+      colorById.set(slot.id, run.colors[i]);
+    });
+    for (const id of run.missed) missed.add(id);
+  };
+  if (fluorescence) {
+    const slots = named(modes.fluorescence);
+    keep(slots, await optimizePaletteSlots(slots, lockedChannelRowIds));
+  }
+  if (he) {
+    const heSlots = await he;
+    const slots = [...named(modes.stains), ...heSlots];
+    const locked = new Set([
+      ...lockedChannelRowIds,
+      ...heSlots.map((slot) => slot.id),
+    ]);
+    keep(slots, await optimizePaletteSlots(slots, locked, STAIN_OVERRIDES));
+  }
+  return {
+    colors: (group.channels ?? []).map((gc) =>
+      lockedChannelRowIds.has(gc.id) ? undefined : colorById.get(gc.id),
+    ),
+    missed,
+  };
+}
+
+function sameRgb(
+  a: { r?: number; g?: number; b?: number } | undefined,
+  b: { r?: number; g?: number; b?: number } | undefined,
+): boolean {
+  return a?.r === b?.r && a?.g === b?.g && a?.b === b?.b;
 }
 
 function usesDefaultImportGrouping(channelGroups: ChannelGroup[]): boolean {
@@ -430,6 +604,7 @@ export function resetInitPalette(): void {
   initPaletteKey = null;
   initPaletteInFlight = null;
   prevUngroupedStackVis = null;
+  fillBeforeStain.clear();
 }
 
 /**
@@ -527,10 +702,12 @@ export function ensureInitPalette(storyId: string): Promise<void> {
 }
 
 let stackPaletteChain: Promise<void> = Promise.resolve();
-const stackPalettePending = new Set<string>();
+/** Palette runs in flight per source channel; a channel is pending while any are. */
+const stackPalettePending = new Map<string, number>();
 let stackPalettePendingSnapshot: readonly string[] = [];
 const stackPalettePendingListeners = new Set<() => void>();
 
+/** Each `true` must be paired with a `false` once that run ends. */
 export function setStackPalettePendingMany(
   sourceChannelIds: readonly string[],
   pending: boolean,
@@ -538,16 +715,16 @@ export function setStackPalettePendingMany(
   if (sourceChannelIds.length === 0) return;
   let changed = false;
   for (const id of sourceChannelIds) {
-    if (pending) {
-      if (stackPalettePending.has(id)) continue;
-      stackPalettePending.add(id);
-      changed = true;
+    const runs = (stackPalettePending.get(id) ?? 0) + (pending ? 1 : -1);
+    if (runs > 0) {
+      changed ||= runs === 1 && pending;
+      stackPalettePending.set(id, runs);
     } else if (stackPalettePending.delete(id)) {
       changed = true;
     }
   }
   if (!changed) return;
-  stackPalettePendingSnapshot = [...stackPalettePending];
+  stackPalettePendingSnapshot = [...stackPalettePending.keys()];
   for (const listener of stackPalettePendingListeners) listener();
 }
 
@@ -584,18 +761,37 @@ function markStackPalettePendingIfNeeded(sourceChannelId: string): boolean {
 
 function optimizeUngroupedStackChannel(sourceChannelId: string): Promise<void> {
   const pending = markStackPalettePendingIfNeeded(sourceChannelId);
-  const run = stackPaletteChain.then(async () => {
-    try {
-      await runEnsureStackPalette(sourceChannelId);
-    } finally {
-      if (pending) setStackPalettePendingMany([sourceChannelId], false);
-    }
-  });
-  stackPaletteChain = run.then(
-    () => undefined,
-    () => undefined,
-  );
-  return run;
+  const enqueue = () => {
+    const run = stackPaletteChain.then(async () => {
+      try {
+        await runEnsureStackPalette(sourceChannelId);
+      } finally {
+        if (pending) setStackPalettePendingMany([sourceChannelId], false);
+      }
+    });
+    stackPaletteChain = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  };
+  const doc = useDocumentStore.getState();
+  const sources = flattenImageChannelsInDocumentOrder(doc.images);
+  if (
+    !pending ||
+    !isStainChannel(findSourceChannel(sources, sourceChannelId))
+  ) {
+    return enqueue();
+  }
+  // A stain waits for the H&E fit before joining the queue, so channels shown
+  // after it aren't held up behind the fit.
+  const layers = shownIntensityLayers(doc.channelGroups, sources);
+  return heContextSlots(
+    heUnder(
+      sources,
+      layers.map((layer) => layer.sc),
+    ),
+  ).then(enqueue, enqueue);
 }
 
 export function reconcileUngroupedStackPalette(
@@ -614,6 +810,217 @@ export function reconcileUngroupedStackPalette(
   }
 }
 
+/** The intensity layers the viewer draws now, each with the group row it comes from, if any. */
+function shownIntensityLayers(
+  groups: ChannelGroup[],
+  sourceChannels: Channel[],
+) {
+  const app = useAppStore.getState();
+  const visibility = applyVisibilityTransition(
+    sourceChannels,
+    groups,
+    app.channelVisibilities,
+    app.channelGroupRowVisibilities,
+    { kind: "sync" },
+  );
+  return buildCompositedIntensityLayers({
+    onLoader: sourceChannels.filter(isImageChannel),
+    activeGroup: groups.find((g) => g.id === app.activeChannelGroupId),
+    channelGroups: groups,
+    stackVisibilities: visibility.channelVisibilities,
+    groupRowVisibilities: visibility.channelGroupRowVisibilities,
+  });
+}
+
+/**
+ * Fixed palette entries for coloring `shown`: the other shown channels of its
+ * draw mode, plus the H&E drawn under a stain, or glass when there's neither.
+ */
+async function shownPaletteContext(
+  shown: Channel,
+  layers: ReturnType<typeof shownIntensityLayers>,
+  sourceChannels: Channel[],
+): Promise<PaletteSlot[]> {
+  const slots = slotsOnScreen(shown, layers, sourceChannels);
+  if (!isStainChannel(shown)) return slots;
+  const he = heUnder(
+    sourceChannels,
+    layers.map((layer) => layer.sc),
+  );
+  slots.push(...(await heContextSlots(he)));
+  return slots.length > 0 ? slots : [GLASS_SLOT];
+}
+
+/**
+ * The colors `layers` draw of `shown`'s draw mode (glowing or stain), one per
+ * channel, except `shown`'s own and H&E planes.
+ */
+function slotsOnScreen(
+  shown: Channel,
+  layers: ReturnType<typeof shownIntensityLayers>,
+  sourceChannels: Channel[],
+): PaletteSlot[] {
+  const stain = isStainChannel(shown);
+  const slots: PaletteSlot[] = [];
+  const seen = new Set<string>([shown.id]);
+  for (const { sc, gc } of layers) {
+    if (seen.has(sc.id)) continue;
+    if (sc.samples === 3 || isRgbDisplayChannel(sc, sourceChannels)) continue;
+    if (isStainChannel(sc) !== stain) continue;
+    seen.add(sc.id);
+    const color = gc?.color ?? sc.color;
+    if (color) slots.push({ id: sc.id, color: asRgbColor(color) });
+  }
+  return slots;
+}
+
+/** Where a channel's drawn color lives: a group row, else its source channel. */
+type ColorTarget = { sourceId: string; rowId?: string };
+
+/** `rowId` if the choice was made on a group row, else the shown group row. */
+function colorTarget(
+  sourceId: string,
+  rowId: string | undefined,
+  layers: ReturnType<typeof shownIntensityLayers>,
+): ColorTarget {
+  return {
+    sourceId,
+    rowId: rowId ?? layers.find((layer) => layer.sc.id === sourceId)?.gc?.id,
+  };
+}
+
+function colorAt(
+  target: ColorTarget,
+  doc = useDocumentStore.getState(),
+): { r?: number; g?: number; b?: number } | undefined {
+  if (!target.rowId) {
+    const images = flattenImageChannelsInDocumentOrder(doc.images);
+    return findSourceChannel(images, target.sourceId)?.color;
+  }
+  for (const g of doc.channelGroups) {
+    const gc = g.channels.find((c) => c.id === target.rowId);
+    if (gc) return gc.color;
+  }
+  return undefined;
+}
+
+/**
+ * Fill colors of channels recolored as stains, by row id (or source id for a
+ * source color), given back when they stop being stains.
+ */
+const fillBeforeStain = new Map<
+  string,
+  { sourceId: string; color: RgbColor }
+>();
+
+/**
+ * Draws a source channel as an IHC stain, or stops. Starting picks a stain
+ * color (`recolorAsStain`); stopping gives back the fill colors it replaced.
+ * `rowId` is the group row the choice was made on, if any. One undo step.
+ */
+export function setStainMode(
+  sourceId: string,
+  stain: boolean,
+  rowId?: string,
+): void {
+  const doc = useDocumentStore.getState();
+  let images = patchSourceChannelOnImages(doc.images, sourceId, {
+    stain: stain || undefined,
+  });
+  if (stain) {
+    doc.setImages(images);
+    void recolorAsStain(sourceId, rowId);
+    return;
+  }
+  let groups = doc.channelGroups;
+  for (const [key, fill] of fillBeforeStain) {
+    if (fill.sourceId !== sourceId) continue;
+    fillBeforeStain.delete(key);
+    if (key === sourceId) {
+      images = patchSourceChannelOnImages(images, sourceId, {
+        color: fill.color,
+      });
+    } else {
+      groups = patchGroupRowOnGroups(groups, key, { color: fill.color });
+    }
+  }
+  if (groups === doc.channelGroups) doc.setImages(images);
+  else doc.setImagesAndChannelGroups(images, groups);
+}
+
+/**
+ * Recolors a channel just switched to IHC stain, whose fluorescence color is
+ * usually too pale on glass: apart from the shown stains and H&E, written
+ * where its color lives (see `colorTarget`). Skipped if that color is locked
+ * or changed while the H&E fit or psudo runs; joins the switch's undo step.
+ */
+async function recolorAsStain(
+  sourceChannelId: string,
+  rowId?: string,
+): Promise<void> {
+  const doc = useDocumentStore.getState();
+  const sourceChannels = flattenImageChannelsInDocumentOrder(doc.images);
+  const shown = sourceChannels.find((sc) => sc.id === sourceChannelId);
+  if (!shown || !isStainChannel(shown)) return;
+  const layers = shownIntensityLayers(doc.channelGroups, sourceChannels);
+  const target = colorTarget(shown.id, rowId, layers);
+  const locked = () => Boolean(target.rowId && isRowLocked(target.rowId));
+  if (locked()) return;
+  const current = colorAt(target, doc);
+  setStackPalettePendingMany([shown.id], true);
+  try {
+    const context = await shownPaletteContext(shown, layers, sourceChannels);
+    const slots: PaletteSlot[] = [
+      ...context,
+      {
+        id: shown.id,
+        color: current
+          ? asRgbColor(current)
+          : startingColorAwayFromLocked(context.map((slot) => slot.color)),
+      },
+    ];
+    const { colors } = await optimizePaletteSlots(
+      slots,
+      new Set(context.map((slot) => slot.id)),
+      STAIN_OVERRIDES,
+    );
+    const c = colors[slots.length - 1];
+    const color = { r: c.r, g: c.g, b: c.b };
+    const docNow = useDocumentStore.getState();
+    const now = flattenImageChannelsInDocumentOrder(docNow.images);
+    if (
+      !isStainChannel(findSourceChannel(now, shown.id)) ||
+      locked() ||
+      !sameRgb(colorAt(target, docNow), current)
+    ) {
+      return;
+    }
+    if (current) {
+      fillBeforeStain.set(target.rowId ?? shown.id, {
+        sourceId: shown.id,
+        color: asRgbColor(current),
+      });
+    }
+    joinLastUndoStep(() => {
+      if (target.rowId) {
+        docNow.setChannelGroups(
+          patchGroupRowOnGroups(docNow.channelGroups, target.rowId, { color }),
+        );
+      } else {
+        docNow.setImages(
+          patchSourceChannelOnImages(docNow.images, shown.id, { color }),
+        );
+      }
+    });
+  } catch (e) {
+    if (import.meta.env.DEV) {
+      console.warn("[psudo] stain color optimization failed", e);
+    }
+  } finally {
+    setStackPalettePendingMany([shown.id], false);
+  }
+}
+
 async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
   const doc = useDocumentStore.getState();
   if (sourceChannelInAnyGroup(doc.channelGroups, sourceChannelId)) return;
@@ -629,7 +1036,12 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
   }
   if (shown.color && !isStackSeedColor(shown.color)) return;
 
-  const lockedSlots = slotsOnScreen(sourceChannels, shown.id);
+  const stain = isStainChannel(shown);
+  const lockedSlots = await shownPaletteContext(
+    shown,
+    shownIntensityLayers(doc.channelGroups, sourceChannels),
+    sourceChannels,
+  );
 
   const lockedIds = new Set(lockedSlots.map((slot) => slot.id));
   const unlockedStart = shown.color
@@ -655,7 +1067,13 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
 
   let colors: RgbColor[];
   try {
-    colors = (await optimizePaletteSlots(slots, lockedIds)).colors;
+    colors = (
+      await optimizePaletteSlots(
+        slots,
+        lockedIds,
+        stain ? STAIN_OVERRIDES : undefined,
+      )
+    ).colors;
   } catch (e) {
     if (import.meta.env.DEV) {
       console.warn("[psudo] stack palette optimization failed", e);
@@ -678,45 +1096,6 @@ async function runEnsureStackPalette(sourceChannelId: string): Promise<void> {
   });
   if (!changed) return;
   docNow.setImages(applySourceChannelsToImages(docNow.images, next));
-}
-
-/**
- * The color of every intensity channel on screen now, except `exceptId` and
- * H&E planes (one slot per channel), for psudo to keep while it picks.
- */
-/** Colors the viewer draws now (not H&E), except `exceptId`'s. */
-function slotsOnScreen(
-  sourceChannels: Channel[],
-  exceptId: string,
-): PaletteSlot[] {
-  const doc = useDocumentStore.getState();
-  const groups = doc.channelGroups;
-  const app = useAppStore.getState();
-  const visibility = applyVisibilityTransition(
-    sourceChannels,
-    groups,
-    app.channelVisibilities,
-    app.channelGroupRowVisibilities,
-    { kind: "sync" },
-  );
-  const lockedSlots: PaletteSlot[] = [];
-  const seen = new Set<string>([exceptId]);
-  for (const { sc, gc } of buildCompositedIntensityLayers({
-    onLoader: sourceChannels.filter(isImageChannel),
-    activeGroup: groups.find((g) => g.id === app.activeChannelGroupId),
-    channelGroups: groups,
-    stackVisibilities: visibility.channelVisibilities,
-    groupRowVisibilities: visibility.channelGroupRowVisibilities,
-  })) {
-    if (seen.has(sc.id)) continue;
-    if (sc.samples === 3 || isRgbDisplayChannel(sc, sourceChannels)) continue;
-    seen.add(sc.id);
-    const color = gc?.color ?? sc.color;
-    if (color) {
-      lockedSlots.push({ id: sc.id, color: asRgbColor(color) });
-    }
-  }
-  return lockedSlots;
 }
 
 /** Shown in its own style now (hidden again, e.g. by a double-click, it isn't). */
@@ -747,7 +1126,11 @@ export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
   ) {
     return Promise.resolve();
   }
-  const locked = slotsOnScreen(sourceChannels, shown.id);
+  // A stain is colored apart from the other stains and the H&E under it
+  // (glass when there's neither), so it always gets a pick.
+  const stain = isStainChannel(shown);
+  const layers = shownIntensityLayers(doc.channelGroups, sourceChannels);
+  const locked = slotsOnScreen(shown, layers, sourceChannels);
   const start = startingColorAwayFromLocked(locked.map((slot) => slot.color));
   const write = (color: RgbColor) => {
     const now = useDocumentStore.getState();
@@ -758,7 +1141,7 @@ export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
     );
   };
   if (!shown.color) write(start);
-  if (locked.length === 0) return Promise.resolve();
+  if (locked.length === 0 && !stain) return Promise.resolve();
   const before = shown.color ?? start;
   const colorNow = () =>
     findSourceChannel(
@@ -768,11 +1151,15 @@ export function assignOwnStyleColor(sourceChannelId: string): Promise<void> {
   setStackPalettePendingMany([shown.id], true);
   const run = stackPaletteChain.then(async () => {
     try {
+      const context = stain
+        ? await shownPaletteContext(shown, layers, sourceChannels)
+        : locked;
       const { colors } = await optimizePaletteSlots(
-        [...locked, { id: shown.id, color: start }],
-        new Set(locked.map((slot) => slot.id)),
+        [...context, { id: shown.id, color: start }],
+        new Set(context.map((slot) => slot.id)),
+        stain ? STAIN_OVERRIDES : undefined,
       );
-      const picked = colors[locked.length];
+      const picked = colors[context.length];
       const now = colorNow();
       const unchanged =
         now?.r === before.r && now?.g === before.g && now?.b === before.b;

@@ -544,6 +544,75 @@
   border-color: var(--minerva-danger);
 }
 
+/* Draw as: a radio list, the contour settings under Contour lines. */
+.drawModes {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 6px -8px 0;
+  padding: 0;
+  border: 0;
+}
+
+.drawMode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.drawCheck {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.contourLevel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.35em 0.85em 0.55em 1.6em;
+  color: var(--minerva-quiet);
+}
+
+.contourStepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: 20px;
+  border: 1px solid var(--minerva-edge);
+}
+
+.contourStepper button {
+  width: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--minerva-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+
+.contourStepper button:hover:not(:disabled) {
+  color: var(--minerva-ink);
+  background: var(--minerva-wash);
+}
+
+.contourStepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.contourStepper output {
+  /* Fits "128 px", so both steppers line up. */
+  min-width: 6ch;
+  align-self: center;
+  color: var(--minerva-ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .pickTabs {
   display: flex;
   flex: none;

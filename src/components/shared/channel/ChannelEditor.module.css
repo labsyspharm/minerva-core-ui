@@ -173,3 +173,48 @@
     #ff6b6b
   );
 }
+
+/* Icon over a word (H&E stain toggles). */
+.maskVizOptionCaptioned {
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  width: auto;
+  min-width: 30px;
+  height: auto;
+  padding: 4px 4px 3px;
+}
+
+.maskVizCaption {
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Edge of the fluorescence (black) and brightfield (white) stain icons. */
+.stainIconFrame {
+  stroke: var(--minerva-edge);
+  stroke-width: 1;
+}
+
+/* A separated stain's line, in under its H&E line. */
+.stainLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 12px;
+}
+
+.stainSwatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--minerva-edge);
+}
+
+.stainName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

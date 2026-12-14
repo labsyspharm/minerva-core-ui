@@ -21,7 +21,8 @@ import {
   isFloatDtype,
   quantizeFloatToUint16,
 } from "./floatRange";
-import type { LoaderPlane } from "./loaderTypes";
+import { planeSize } from "./loaderTypes";
+import type { Loader } from "./viv";
 
 const FETCH_CONCURRENCY = 1;
 const FIT_CONCURRENCY = 2;
@@ -29,8 +30,6 @@ const GMM_MAX_SAMPLES = 40_000;
 /** Skip a tile/plane decode above this (uint16 4MP ≈ 8MB). */
 const GMM_MAX_DECODE_PIXELS = 4_000_000;
 const GMM_MAX_TILES = 8;
-
-type Loader = { data: LoaderPlane[] };
 
 type Job = {
   rasterKey: string;
@@ -193,18 +192,6 @@ function commitFitted(
     for (const id of filledRowIds) rowsAwaitingFit.delete(id);
     doc.setChannelGroups(nextGroups);
   }
-}
-
-function planeSize(plane: Loader["data"][number]): {
-  width: number;
-  height: number;
-} {
-  const xi = plane.labels.indexOf("x");
-  const yi = plane.labels.indexOf("y");
-  return {
-    width: xi >= 0 ? plane.shape[xi] : 0,
-    height: yi >= 0 ? plane.shape[yi] : 0,
-  };
 }
 
 function pickTileCoords(nx: number, ny: number): [number, number][] {
@@ -413,6 +400,11 @@ function upsertJob(args: {
   jobsByKey.set(key, job);
   enqueue(job);
   return job;
+}
+
+/** The story's OME loader for `imageId`, as last passed to `reconcileGmm`. */
+export function loaderForImage(imageId: string): Loader | undefined {
+  return loadersByImageId.get(imageId);
 }
 
 function targetFor(channelId: string): { sc: Channel; loader: Loader } | null {

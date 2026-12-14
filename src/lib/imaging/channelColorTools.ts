@@ -7,6 +7,7 @@ import { isImageChannel, isRgbDisplayChannel } from "@/lib/imaging/channelKind";
 import type { ColorName } from "@/lib/imaging/colorHints";
 import { ensureGmm } from "@/lib/imaging/gmmScheduler";
 import {
+  isGroupEligibleForPsudoOptimize,
   optimizeChannelGroupWithLocks,
   seedRgbForGroupChannelIndex,
   setStackPalettePendingMany,
@@ -82,6 +83,12 @@ export function lockedRows(group: ChannelGroup): ReadonlySet<string> {
   return new Set(group.channels.map((gc) => gc.id).filter((id) => set.has(id)));
 }
 
+/** Whether a row's color is locked (row ids are unique across groups). */
+export function isRowLocked(rowId: string): boolean {
+  for (const set of tools.locks.values()) if (set.has(rowId)) return true;
+  return false;
+}
+
 /**
  * A color picked by hand: Optimize colors keeps it. Locking or unlocking
  * drops a row's name.
@@ -138,11 +145,12 @@ export function recolorableRows(
   });
 }
 
-/** Optimize colors needs two rows to tell apart. */
-export const OPTIMIZE_NEEDS = "Needs at least two image channels";
+/** Optimize colors needs two colors of one draw mode to tell apart. */
+export const OPTIMIZE_NEEDS =
+  "Needs two fluorescence channels, two IHC stains, or a stain over H&E";
 
 export function canOptimize(group: ChannelGroup, channels: Channel[]): boolean {
-  return recolorableRows(group, channels).length >= 2;
+  return isGroupEligibleForPsudoOptimize(group, channels);
 }
 
 /** Channels whose swatches wait on the optimizer: recolorable, not locked. */
@@ -184,29 +192,36 @@ function setGroupsInLastStep(groups: ChannelGroup[]) {
   }
 }
 
+/** `groupId`'s rows still waiting for a color (of `only`, if given) get seed colors. */
+function withSeeds(
+  groups: ChannelGroup[],
+  groupId: string,
+  only?: ReadonlySet<string>,
+): ChannelGroup[] {
+  return groups.map((g) =>
+    g.id !== groupId
+      ? g
+      : {
+          ...g,
+          channels: g.channels.map((gc, i) =>
+            isAwaitingColor(gc) && (!only || only.has(gc.id))
+              ? {
+                  ...gc,
+                  color: seedRgbForGroupChannelIndex(i),
+                  awaitingColor: undefined,
+                }
+              : gc,
+          ),
+        },
+  );
+}
+
 /** A group's rows still waiting for a color get seed colors, so they draw. */
 function seedAwaitingRows(groupId: string) {
   const groups = useDocumentStore.getState().channelGroups;
   const group = groups.find((g) => g.id === groupId);
   if (!group?.channels.some(isAwaitingColor)) return;
-  setGroupsInLastStep(
-    groups.map((g) =>
-      g !== group
-        ? g
-        : {
-            ...g,
-            channels: g.channels.map((gc, i) =>
-              isAwaitingColor(gc)
-                ? {
-                    ...gc,
-                    color: seedRgbForGroupChannelIndex(i),
-                    awaitingColor: undefined,
-                  }
-                : gc,
-            ),
-          },
-    ),
-  );
+  setGroupsInLastStep(withSeeds(groups, groupId));
 }
 
 /**
@@ -254,24 +269,42 @@ export async function optimizeGroupColors(
       }
       update({ hints: new Map(tools.hints).set(groupId, marked) });
     }
-    // By row id: rows may have come or gone while it ran.
+    // By row id: rows may have come or gone while it ran. Rows locked or
+    // recolored meanwhile keep their color (the H&E fit can take seconds).
+    const before = new Map(group.channels.map((gc) => [gc.id, gc.color]));
     const byRow = new Map(group.channels.map((gc, i) => [gc.id, colors[i]]));
-    const next = useDocumentStore.getState().channelGroups.map((g) =>
-      g.id !== groupId
-        ? g
-        : {
-            ...g,
-            channels: g.channels.map((gc) => {
-              const c = byRow.get(gc.id);
-              return !c || keep.has(gc.id)
-                ? gc
-                : {
-                    ...gc,
-                    color: { r: c.r, g: c.g, b: c.b },
-                    awaitingColor: undefined,
-                  };
-            }),
-          },
+    const lockedNow = lockedRows(group);
+    const recolored = (gc: ChannelGroupChannel) => {
+      const was = before.get(gc.id);
+      return (
+        was?.r !== gc.color.r || was?.g !== gc.color.g || was?.b !== gc.color.b
+      );
+    };
+    // Rows of a draw mode with nothing to tell apart (one fluorescence
+    // channel beside stains) aren't optimized: waiting ones get seeds.
+    const next = withSeeds(
+      useDocumentStore.getState().channelGroups.map((g) =>
+        g.id !== groupId
+          ? g
+          : {
+              ...g,
+              channels: g.channels.map((gc) => {
+                const c = byRow.get(gc.id);
+                return !c ||
+                  keep.has(gc.id) ||
+                  lockedNow.has(gc.id) ||
+                  recolored(gc)
+                  ? gc
+                  : {
+                      ...gc,
+                      color: { r: c.r, g: c.g, b: c.b },
+                      awaitingColor: undefined,
+                    };
+              }),
+            },
+      ),
+      groupId,
+      new Set(before.keys()),
     );
     // Filling in rows just added completes their add; otherwise a recolor
     // is its own undo step.

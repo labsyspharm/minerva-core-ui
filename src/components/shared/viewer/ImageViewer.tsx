@@ -25,6 +25,10 @@ import {
 import { useFeatureTableLutEpoch } from "@/lib/featureTable/hooks";
 import { isMaskSourceRendered } from "@/lib/imaging/channelCompositor";
 import { isMaskChannel } from "@/lib/imaging/channelKind";
+import {
+  contourSmoothingStepsFor,
+  withContourLayers,
+} from "@/lib/imaging/contourTiles";
 import { opacityForImage } from "@/lib/imaging/imageOpacity";
 import { orientationForImage } from "@/lib/imaging/imageOrientation";
 import type { LoaderList } from "@/lib/imaging/loaderEntries";
@@ -457,6 +461,24 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const activeWaypoint = useActiveWaypoint();
   const hiddenLegendClasses = useAppStore((s) => s.hiddenLegendClasses);
   const featureTableLutEpoch = useFeatureTableLutEpoch();
+  const contourChannelIds = useAppStore((s) => s.contourChannelIds);
+  const contourLevels = useAppStore((s) => s.contourLevels);
+  const contourSmoothing = useAppStore((s) => s.contourSmoothing);
+  const setContourSmoothingSteps = useAppStore(
+    (s) => s.setContourSmoothingSteps,
+  );
+  useEffect(() => {
+    const imageIds = new Set<string>();
+    for (const image of images) {
+      for (const channel of image.channels) {
+        if (contourChannelIds[channel.id]) imageIds.add(image.id);
+      }
+    }
+    const planeSets = loaderList
+      .filter((item) => item.sourceImageId && imageIds.has(item.sourceImageId))
+      .map((item) => item.loader.data);
+    setContourSmoothingSteps(contourSmoothingStepsFor(planeSets));
+  }, [contourChannelIds, images, loaderList, setContourSmoothingSteps]);
   useShapeLayers(authoringWaypointEditorOpen);
   const [viewportSize, setViewportSize] = useState(windowSize);
   /** False until the viewer element reports its size; the window size is only a guess. */
@@ -990,10 +1012,31 @@ export const ImageViewer = (props: ImageViewerProps) => {
     });
   }, [frame]);
 
+  const contourLayerParts = useMemo(() => {
+    const bases: Layer[] = [];
+    const lines: Layer[] = [];
+    for (const layer of imageLayers) {
+      const part = withContourLayers(layer, {
+        contourChannelIds,
+        levels: contourLevels,
+        smoothing: contourSmoothing,
+      });
+      bases.push(part.base);
+      if (part.lines) lines.push(part.lines);
+    }
+    // Lines paint after every image, including a brightfield H&E later in the
+    // list. They are a second pyramid: the fill clones are what image loading
+    // follows, because a line layer's tiles do not share the fill's isLoaded.
+    return { painted: [...bases, ...lines], load: bases };
+  }, [imageLayers, contourChannelIds, contourLevels, contourSmoothing]);
+
+  const contouredImageLayers = contourLayerParts.painted;
+  const imageLoadLayers = contourLayerParts.load;
+
   const allLayers = useMemo(() => {
     const layers: AnyLayer[] = [
       worldPickSurfaceLayer,
-      ...imageLayers,
+      ...contouredImageLayers,
       ...maskDisplayLayers,
       ...overlayLayers,
     ];
@@ -1001,7 +1044,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     return layers;
   }, [
     worldPickSurfaceLayer,
-    imageLayers,
+    contouredImageLayers,
     maskDisplayLayers,
     overlayLayers,
     scaleBarLayer,
@@ -1299,20 +1342,22 @@ export const ImageViewer = (props: ImageViewerProps) => {
 
   const handleAfterRender = useCallback(() => {
     if (loadingWidgetRef.current) {
-      // Display-only overlays (mask opacity/color, annotations) should not
-      // activate the image-data loading spinner.
-      loadingWidgetRef.current.onRedraw({ layers: imageLayers });
+      // Fill clones only. Overlay layers stay out, and contour line layers
+      // are a second pyramid whose isLoaded does not follow the image.
+      loadingWidgetRef.current.onRedraw({ layers: imageLoadLayers });
     }
     // Skip Zustand while the camera is busy — isLoaded flickers as LODs churn.
     if (isCameraBusyRef.current) return;
     const loaded =
-      imageLayers.length > 0 &&
-      imageLayers.every((layer) => (layer as { isLoaded?: boolean }).isLoaded);
+      imageLoadLayers.length > 0 &&
+      imageLoadLayers.every(
+        (layer) => (layer as { isLoaded?: boolean }).isLoaded,
+      );
     if (imageLayersLoadedRef.current !== loaded) {
       imageLayersLoadedRef.current = loaded;
       setViewerImageLayersLoaded(loaded);
     }
-  }, [imageLayers, setViewerImageLayersLoaded]);
+  }, [imageLoadLayers, setViewerImageLayersLoaded]);
 
   useEffect(() => {
     return () => {

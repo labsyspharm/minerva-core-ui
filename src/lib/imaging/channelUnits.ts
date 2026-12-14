@@ -37,6 +37,14 @@ function toUnit(state: ChannelState, sc: Channel): Unit {
 const dedupe = <T extends Unit>(list: T[]): T[] =>
   list.filter((u, i) => list.findIndex((v) => v.key === u.key) === i);
 
+/**
+ * An H&E unit whose stains can be separated: packed RGB, which the stain
+ * shader reads as one interleaved channel (a planar RGB image can't).
+ */
+export function canSplitStains(state: ChannelState, unit: Unit): boolean {
+  return unit.rgb && findChannel(state, unit.id)?.samples === 3;
+}
+
 /** An image's chips in document order. */
 export function imageUnits(state: ChannelState, imageId: string): Unit[] {
   return dedupe(channelsOfImage(state, imageId).map((sc) => toUnit(state, sc)));

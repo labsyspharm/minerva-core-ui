@@ -37,6 +37,8 @@ type ColorPickerPopoverProps = {
   head?: React.ReactNode;
   /** In the picker's place. */
   body?: React.ReactNode;
+  /** Shown under the picker, e.g. a preview of the color in use. */
+  footer?: React.ReactNode;
 } & Omit<React.ComponentProps<typeof Chrome>, "ref">;
 
 /**
@@ -48,6 +50,7 @@ export function ColorPickerPopover({
   onClose,
   head,
   body,
+  footer,
   ...pickerProps
 }: ColorPickerPopoverProps) {
   React.useEffect(() => {
@@ -161,6 +164,7 @@ export function ColorPickerPopover({
             <Saturation {...saturationProps} />
           </div>
         )}
+        {footer}
       </div>
     </div>,
     document.body,

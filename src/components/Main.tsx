@@ -55,6 +55,7 @@ import {
   isGroupRowAwaitingFit,
   reconcileGmm,
 } from "@/lib/imaging/gmmScheduler";
+import { forgetHeStainEstimates } from "@/lib/imaging/heStainFit";
 import {
   clearOmeHistogramCache,
   ensureOmeHistogramDistributions,
@@ -743,7 +744,21 @@ const Content = (props: Props) => {
 
   const clearRemovedImageState = useCallback((removed: Image[]) => {
     if (removed.length === 0) return;
-    useAppStore.getState().clearChannelRendering();
+    const app = useAppStore.getState();
+    app.clearChannelRendering();
+    // A replaced image keeps its channel ids: its H&E split and fit must not.
+    const channelIds = new Set(
+      removed.flatMap((im) => im.channels.map((ch) => ch.id)),
+    );
+    const without = <T,>(byId: Record<string, T>) =>
+      Object.fromEntries(
+        Object.entries(byId).filter(([id]) => !channelIds.has(id)),
+      );
+    for (const im of removed) forgetHeStainEstimates(im.id);
+    useAppStore.setState({
+      heDeconvByChannelId: without(app.heDeconvByChannelId),
+      heStainFitByChannelId: without(app.heStainFitByChannelId),
+    });
     const keys = removed.flatMap((im) =>
       im.source?.kind === "local" ? [im.source.handleKey] : [],
     );

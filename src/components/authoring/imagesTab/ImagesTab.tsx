@@ -32,7 +32,12 @@ import {
   shownHex,
   useChannelState,
 } from "@/lib/imaging/channelState";
-import { groupsUsing, imageUnits, type Unit } from "@/lib/imaging/channelUnits";
+import {
+  canSplitStains,
+  groupsUsing,
+  imageUnits,
+  type Unit,
+} from "@/lib/imaging/channelUnits";
 import {
   channelNameMatchesQuery,
   type ImageChannelChip,
@@ -527,9 +532,13 @@ function ImageChips(
   const tiles = addTo
     ? addLooks(state, matching, addTo)
     : imageLooks(state, matching, onShown);
+  // Packed H&E gets a line too: its stain toggles.
   const own = imageLooks(
     state,
-    props.units.filter((u) => !u.rgb && isDrawnOwnStyle(state, u.id)),
+    props.units.filter(
+      (u) =>
+        (!u.rgb || canSplitStains(state, u)) && isDrawnOwnStyle(state, u.id),
+    ),
     onShown,
   );
   const linesRef = useRef<HTMLDivElement>(null);
