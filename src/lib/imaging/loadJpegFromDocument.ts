@@ -1,4 +1,10 @@
-import { type Dispatch, type SetStateAction, useEffect } from "react";
+import {
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { JpegTileFetcher } from "@/lib/imaging/jpegImage";
 import type { JpegLoaderEntry } from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentSchema";
@@ -196,6 +202,29 @@ async function resolveChannelFolders(opts: {
   );
 }
 
+/** One pyramid's folder map for a group's channels, or null when it has none. */
+async function foldersForGroup(
+  entry: JpegLoaderEntry,
+  images: Image[],
+  rows: GroupChannelRow[],
+  groupId: string | null | undefined,
+): Promise<Record<number, string> | null> {
+  const im = images.find((i) => i.id === entry.sourceImageId);
+  if (!im) return null;
+  const desired = await resolveChannelFolders({
+    groupChannels: rows,
+    image: im,
+    transfer: entry.transfer ?? "contrast",
+  });
+  return pickAvailableChannelFolders({
+    desired,
+    available: entry.availablePyramidFolders,
+    activeGroupId: groupId,
+    groupChannelFolders: entry.groupChannelFolders ?? {},
+    allowOtherGroupFallback: false,
+  });
+}
+
 /**
  * Align each entry's channelFolders with the active group's contrast keys.
  * Mutates the existing folder map in place (loadJpeg closes over that object),
@@ -218,20 +247,12 @@ async function syncJpegEntryChannelFolders(
       // Cube-root folders are contrast-stable; do not remount on contrast edits.
       if (entry.transfer === "cube-root") return entry;
       if (!entry.channelFolders) return entry;
-      const im = images.find((i) => i.id === entry.sourceImageId);
-      if (!im) return entry;
-      const desired = await resolveChannelFolders({
-        groupChannels: channels,
-        image: im,
-        transfer: entry.transfer ?? "contrast",
-      });
-      const folders = pickAvailableChannelFolders({
-        desired,
-        available: entry.availablePyramidFolders,
+      const folders = await foldersForGroup(
+        entry,
+        images,
+        channels,
         activeGroupId,
-        groupChannelFolders: entry.groupChannelFolders ?? {},
-        allowOtherGroupFallback: false,
-      });
+      );
       if (!folders) return entry;
       const applied = applyChannelFoldersInPlace(entry, folders);
       if (applied !== entry) changed = true;
@@ -282,6 +303,67 @@ export function useSyncJpegChannelFolders(
     images,
     setJpegLoaderEntries,
   ]);
+}
+
+/**
+ * JPEG entries for the waypoint lens group. Each pyramid's loader reads one
+ * folder map, and with baked contrast another group's channels live in other
+ * folders, so the lens gets loaders of its own (the base loader's map is
+ * rewritten in place when the reader switches groups). A loader is kept while
+ * its folders are unchanged, so a base-group switch keeps the lens tiles.
+ * Entries without the lens group's folders drop.
+ */
+export function useLensJpegLoaderEntries(
+  jpegLoaderEntries: JpegLoaderEntry[],
+  images: Image[],
+  lensGroup: GroupLike | null | undefined,
+): JpegLoaderEntry[] {
+  const [lensEntries, setLensEntries] = useState<JpegLoaderEntry[]>([]);
+  const keptRef = useRef(new Map<string, JpegLoaderEntry>());
+  const lensGroupId = lensGroup?.id ?? null;
+  const lensChannels = lensGroup?.channels;
+  useEffect(() => {
+    const rows = toGroupChannelRows(lensChannels ?? []);
+    if (!lensGroupId || rows.length === 0 || jpegLoaderEntries.length === 0) {
+      keptRef.current = new Map();
+      setLensEntries((prev) => (prev.length === 0 ? prev : []));
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      const resolved = await Promise.all(
+        jpegLoaderEntries.map(async (entry) => {
+          const folders = await foldersForGroup(
+            entry,
+            images,
+            rows,
+            lensGroupId,
+          );
+          if (!folders) return null;
+          const key = `${entry.imagePath}|${JSON.stringify(folders)}`;
+          const lensEntry = keptRef.current.get(key) ?? {
+            ...entry,
+            channelFolders: folders,
+            loader: entry.loaderForFolders(folders),
+          };
+          return [key, lensEntry] as const;
+        }),
+      );
+      if (cancelled) return;
+      const kept = new Map(resolved.filter((r) => r !== null));
+      keptRef.current = kept;
+      const next = [...kept.values()];
+      setLensEntries((prev) =>
+        prev.length === next.length && prev.every((e, i) => e === next[i])
+          ? prev
+          : next,
+      );
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [jpegLoaderEntries, images, lensGroupId, lensChannels]);
+  return lensEntries;
 }
 
 export async function jpegLoaderEntriesFromImages(opts: {
@@ -352,27 +434,29 @@ export async function jpegLoaderEntriesFromImages(opts: {
         activeGroupId: activeGroup?.id,
         groupChannelFolders,
       }) ?? desired;
-    const loader = loadJpeg({
-      imagePath: storyRootUrl,
-      imageWidth: im.sizeX,
-      imageHeight: im.sizeY,
-      channels: im.channels.map((ch) => ({
-        id: ch.id,
-        name: ch.name,
-        index: ch.index,
-      })),
-      channelFolders,
-      fetchTile: opts.fetchTile,
-      transfer: imageTransfer,
-    });
+    const loaderForFolders = (folders: Record<number, string>) =>
+      loadJpeg({
+        imagePath: storyRootUrl,
+        imageWidth: im.sizeX,
+        imageHeight: im.sizeY,
+        channels: im.channels.map((ch) => ({
+          id: ch.id,
+          name: ch.name,
+          index: ch.index,
+        })),
+        channelFolders: folders,
+        fetchTile: opts.fetchTile,
+        transfer: imageTransfer,
+      });
     entries.push({
-      loader,
+      loader: loaderForFolders(channelFolders),
       sourceImageId: im.id,
       channelFolders,
       imagePath: storyRootUrl,
       transfer: imageTransfer,
       availablePyramidFolders,
       groupChannelFolders,
+      loaderForFolders,
     });
   }
   return entries;

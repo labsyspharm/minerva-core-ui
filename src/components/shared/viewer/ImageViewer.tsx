@@ -14,8 +14,13 @@ import {
 import "@deck.gl/widgets/stylesheet.css";
 
 import type { Layer } from "@deck.gl/core";
+import { MaskExtension } from "@deck.gl/extensions";
 import { PolygonLayer } from "@deck.gl/layers";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
+import {
+  LensRing,
+  type LensSpinnerHandle,
+} from "@/components/shared/viewer/LensRing";
 import { LoadingWidget } from "@/components/shared/viewer/layers/LoadingWidget";
 import {
   classViewFor,
@@ -47,6 +52,14 @@ import {
 import { uniqueImageDisplayLabels } from "@/lib/stores/storeUtils";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
 import { buildStamp } from "@/lib/version/buildStamp";
+import { isTextField } from "@/lib/viewer/isTextField";
+import {
+  clipLensImageLayers,
+  createLensOverlayLayers,
+  drawDeckWithoutLens,
+  lensTilesLoading,
+  setDeckLayersNow,
+} from "@/lib/viewer/lensLayers";
 import {
   getViewerViewportSnapshotFromDeck,
   orthographicZoomToNumber,
@@ -55,6 +68,7 @@ import {
   WAYPOINT_TRANSITION_INTERPOLATOR,
   withOrthoZoom,
 } from "@/lib/viewer/viewerViewport";
+import type { ActiveLens } from "@/lib/waypoints/useWaypointLens";
 import { getWaypointViewState } from "@/lib/waypoints/waypoint";
 import {
   WAYPOINT_THUMBNAIL_JPEG_QUALITY,
@@ -413,7 +427,46 @@ export type ImageViewerProps = {
   preserveDrawingBuffer?: boolean;
   /** Last row of the info panel (the published player's Edit link). */
   infoFooter?: ReactNode;
+  /** Waypoint lens to arm, and its group's layers at a given fade (`useViewerLayers`). */
+  lens?: ActiveLens | null;
+  buildLensImageLayers?: ((opacity: number) => Layer[]) | null;
+  /** Story playback (published player, authoring preview) rather than editing. */
+  playback?: boolean;
 };
+
+const EMPTY_LAYERS: Layer[] = [];
+
+/** A reader's own lens fade, size and magnification, for one waypoint's lens. */
+type LensOverride = {
+  key: string;
+  opacity?: number;
+  radius?: number;
+  magnification?: number;
+};
+
+/** Viewer-local screen point → world, for a flat orthographic camera. */
+function screenToWorld(
+  [sx, sy]: [number, number],
+  flat: { zoom: number; target: [number, number, number] },
+  viewport: { width: number; height: number },
+): [number, number] {
+  const scale = 2 ** flat.zoom;
+  return [
+    (sx - viewport.width / 2) / scale + flat.target[0],
+    (sy - viewport.height / 2) / scale + flat.target[1],
+  ];
+}
+
+/** Keep the lens centre inside the view. */
+function clampToView(
+  [x, y]: [number, number],
+  view: { width: number; height: number },
+): [number, number] {
+  return [
+    Math.min(Math.max(x, 0), view.width),
+    Math.min(Math.max(y, 0), view.height),
+  ];
+}
 
 const _isElement = (x = {}): x is HTMLElement => {
   return ["Width", "Height"].every((k) => `client${k}` in x);
@@ -437,6 +490,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
     squareViewportColor = "rgba(255, 255, 255, 0.9)",
     squareViewportBorderWidth = 2,
     preserveDrawingBuffer = true,
+    lens = null,
+    buildLensImageLayers = null,
+    playback = false,
   } = props;
   const activeChannelGroupId = useAppStore((s) => s.activeChannelGroupId);
   const channelVisibilities = useAppStore((s) => s.channelVisibilities);
@@ -669,6 +725,74 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const cameraRef = useRef<OrthographicViewState>(fitViewState);
   const viewportSizeRef = useRef(viewportSize);
   viewportSizeRef.current = viewportSize;
+
+  // --- Waypoint lens ---------------------------------------------------------
+  // The lens stays at a screen position (the view's centre until dragged)
+  // while the image pans under it. Its clip circle is in world coordinates, so
+  // every camera change rebuilds the layers and hands them to Deck in the same
+  // frame (see handleViewStateChange); a React render would land late.
+  const [lensPlace, setLensPlace] = useState<[number, number] | null>(null);
+  const [lensHidden, setLensHidden] = useState(false);
+  const maskExtension = useMemo(() => new MaskExtension(), []);
+  /** The lens's spinner, told after each frame whether tiles under it load. */
+  const lensSpinnerRef = useRef<LensSpinnerHandle>(null);
+  // Changes made on the lens last until another waypoint's lens shows. Authors
+  // save size and magnification on release (see saveLensDrag); opacity only
+  // ever shapes this view.
+  const lensKey = lens?.waypointId ?? "";
+  const [lensOverride, setLensOverride] = useState<LensOverride>({ key: "" });
+  const own = lensOverride.key === lensKey ? lensOverride : null;
+  const overrideLens = (patch: Omit<LensOverride, "key">) =>
+    setLensOverride((prev) => {
+      const same = prev.key === lensKey;
+      // A drag held past a limit repeats the same value: keep the state, so
+      // nothing re-renders (each render also redraws Deck).
+      const keys = Object.keys(patch) as (keyof typeof patch)[];
+      if (same && keys.every((k) => prev[k] === patch[k])) return prev;
+      return { ...(same ? prev : {}), ...patch, key: lensKey };
+    });
+  const lensOpacity = own?.opacity ?? 1;
+  const lensRadius = own?.radius ?? lens?.radius ?? 0;
+  const lensMagnification = own?.magnification ?? lens?.magnification ?? 1;
+  const saveLensDrag = () => {
+    if (!lens?.save || !own) return;
+    const { radius, magnification } = own;
+    if (radius === undefined && magnification === undefined) return;
+    lens.save({ radius, magnification });
+    // The waypoint now holds them.
+    setLensOverride({ key: lensKey, opacity: own.opacity });
+  };
+  const lensImageLayers = useMemo(
+    () => buildLensImageLayers?.(lensOpacity) ?? EMPTY_LAYERS,
+    [buildLensImageLayers, lensOpacity],
+  );
+  const lensArmed = lens != null && lensImageLayers.length > 0;
+  /** Every layer for a camera while the lens shows, for camera callbacks. */
+  const layersForCameraRef = useRef<
+    ((camera: OrthographicViewState) => AnyLayer[]) | null
+  >(null);
+  // Readers toggle the lens; authors see it whenever they edit a lens waypoint.
+  useEffect(() => {
+    if (!lensArmed || !playback) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "l" && event.key !== "L") return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isTextField(event.target)) return;
+      setLensHidden((hidden) => !hidden);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lensArmed, playback]);
+  // Readers can hide the lens; while editing, drawing tools own the canvas.
+  const lensShown =
+    lensArmed && (playback ? !lensHidden : activeTool === "move");
+  // Keep the centre on screen.
+  const lensCentreScreen = lensShown
+    ? clampToView(
+        lensPlace ?? [viewportSize.width / 2, viewportSize.height / 2],
+        viewportSize,
+      )
+    : null;
   const hasInitialized = useRef(false);
   const waypointTransitionGenRef = useRef(0);
   const inTransitionRef = useRef(false);
@@ -990,22 +1114,79 @@ export const ImageViewer = (props: ImageViewerProps) => {
     });
   }, [frame]);
 
-  const allLayers = useMemo(() => {
-    const layers: AnyLayer[] = [
-      worldPickSurfaceLayer,
-      ...imageLayers,
-      ...maskDisplayLayers,
-      ...overlayLayers,
-    ];
-    if (scaleBarLayer) layers.push(scaleBarLayer);
-    return layers;
-  }, [
-    worldPickSurfaceLayer,
-    imageLayers,
-    maskDisplayLayers,
-    overlayLayers,
-    scaleBarLayer,
-  ]);
+  const lensCx = lensCentreScreen?.[0];
+  const lensCy = lensCentreScreen?.[1];
+  // Unmagnified, the lens image layers do not depend on the camera.
+  const clippedLensImageLayers = useMemo(
+    () =>
+      lensArmed
+        ? clipLensImageLayers(lensImageLayers, maskExtension, lensShown)
+        : EMPTY_LAYERS,
+    [lensArmed, lensImageLayers, maskExtension, lensShown],
+  );
+  const layersBeforeLens = useMemo(
+    () => [worldPickSurfaceLayer, ...imageLayers, ...maskDisplayLayers],
+    [worldPickSurfaceLayer, imageLayers, maskDisplayLayers],
+  );
+  // Over the base masks, under annotations: the lens shows its group only.
+  const layersAfterLens = useMemo(
+    () => (scaleBarLayer ? [...overlayLayers, scaleBarLayer] : overlayLayers),
+    [overlayLayers, scaleBarLayer],
+  );
+  /** Every layer for a camera: the lens clip circle (and magnification) follow it. */
+  const layersForCamera = useCallback(
+    (camera: OrthographicViewState): AnyLayer[] => {
+      const flat = toFlatViewState(camera);
+      if (lensCx === undefined || lensCy === undefined || !flat) {
+        return [
+          ...layersBeforeLens,
+          ...clippedLensImageLayers,
+          ...layersAfterLens,
+        ];
+      }
+      const center = screenToWorld(
+        [lensCx, lensCy],
+        flat,
+        viewportSizeRef.current,
+      );
+      const images =
+        lensMagnification > 1
+          ? clipLensImageLayers(lensImageLayers, maskExtension, true, {
+              centre: center,
+              factor: lensMagnification,
+            })
+          : clippedLensImageLayers;
+      return [
+        ...layersBeforeLens,
+        ...createLensOverlayLayers({
+          center,
+          radiusWorld: lensRadius / 2 ** flat.zoom,
+          backing: lensOpacity >= 1,
+        }),
+        ...images,
+        ...layersAfterLens,
+      ];
+    },
+    [
+      lensCx,
+      lensCy,
+      layersBeforeLens,
+      layersAfterLens,
+      clippedLensImageLayers,
+      lensImageLayers,
+      maskExtension,
+      lensMagnification,
+      lensRadius,
+      lensOpacity,
+    ],
+  );
+  layersForCameraRef.current = lensShown ? layersForCamera : null;
+  // Deck owns the live camera; a render mid-pan must use it, not the last commit.
+  const camera = cameraRef.current;
+  const allLayers = useMemo(
+    () => layersForCamera(camera),
+    [layersForCamera, camera],
+  );
 
   const squareViewportStyle = useMemo(() => {
     const side = Math.max(
@@ -1059,7 +1240,13 @@ export const ImageViewer = (props: ImageViewerProps) => {
     sourceCanvas.height = sh;
     const sourceCtx = sourceCanvas.getContext("2d");
     if (!sourceCtx) return null;
+    // The lens is the reader's tool, not part of the waypoint's picture.
+    const deckWithLens = layersForCameraRef.current
+      ? deckRef.current?.deck
+      : null;
+    if (deckWithLens) drawDeckWithoutLens(deckWithLens);
     sourceCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+    if (deckWithLens) deckWithLens.redraw("lens-restore");
 
     const outputSide = WAYPOINT_THUMBNAIL_PIXEL_SIZE;
     const outputCanvas = document.createElement("canvas");
@@ -1121,17 +1308,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
     (clientX: number, clientY: number): [number, number] | null => {
       const root = rootRef.current;
       const flat = toFlatViewState(cameraRef.current);
-      if (!root || !flat?.target) return null;
-      const scale = 2 ** (flat.zoom ?? 0);
-      if (!Number.isFinite(scale) || scale === 0) return null;
+      if (!root || !flat?.target || !Number.isFinite(2 ** flat.zoom)) {
+        return null;
+      }
       const rect = root.getBoundingClientRect();
-      const vp = viewportSizeRef.current;
-      const sx = clientX - rect.left;
-      const sy = clientY - rect.top;
-      return [
-        (sx - vp.width / 2) / scale + flat.target[0],
-        (sy - vp.height / 2) / scale + flat.target[1],
-      ];
+      return screenToWorld(
+        [clientX - rect.left, clientY - rect.top],
+        flat,
+        viewportSizeRef.current,
+      );
     },
     [],
   );
@@ -1254,6 +1439,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
       } else if (nextViewState) {
         cameraRef.current = nextViewState as OrthographicViewState;
       }
+      // Same frame as the new camera; a React render would land a frame late.
+      const withLens = layersForCameraRef.current;
+      const deck = deckRef.current?.deck;
+      if (withLens && deck) setDeckLayersNow(deck, withLens(cameraRef.current));
       // DeckGL can call this while rendering (a resize re-applies a waypoint
       // transition in deck.setProps); React state updates must wait.
       queueMicrotask(() => {
@@ -1303,6 +1492,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
       // activate the image-data loading spinner.
       loadingWidgetRef.current.onRedraw({ layers: imageLayers });
     }
+    const lensSpinner = lensSpinnerRef.current;
+    const deck = deckRef.current?.deck;
+    if (lensSpinner && deck) lensSpinner.setLoading(lensTilesLoading(deck));
     // Skip Zustand while the camera is busy — isLoaded flickers as LODs churn.
     if (isCameraBusyRef.current) return;
     const loaded =
@@ -1372,6 +1564,50 @@ export const ImageViewer = (props: ImageViewerProps) => {
         />
       ) : null}
       <LoadingWidget ref={loadingWidgetRef} placement="center" />
+      {lensCentreScreen ? (
+        <LensRing
+          centre={lensCentreScreen}
+          radius={lensRadius}
+          opacity={lensOpacity}
+          onMove={(next) =>
+            setLensPlace((prev) => {
+              const at = clampToView(next, viewportSize);
+              return prev?.[0] === at[0] && prev[1] === at[1] ? prev : at;
+            })
+          }
+          onOpacity={(opacity) => overrideLens({ opacity })}
+          onResize={(radius) => overrideLens({ radius })}
+          magnification={lensMagnification}
+          onMagnify={(magnification) => overrideLens({ magnification })}
+          onRelease={saveLensDrag}
+          spinner={lensSpinnerRef}
+          // The lens covers the canvas; hand its wheel to Deck so it still zooms.
+          onWheel={(event) =>
+            getDeckCanvas()?.dispatchEvent(
+              new WheelEvent("wheel", event.nativeEvent),
+            )
+          }
+        />
+      ) : null}
+      {playback && lensArmed && lens ? (
+        <button
+          type="button"
+          className={styles.lensChip}
+          aria-pressed={!lensHidden}
+          title={`${lensHidden ? "Show" : "Hide"} the lens (L)`}
+          onClick={() => setLensHidden((hidden) => !hidden)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" fill="none" strokeWidth="1.5" />
+            {lensHidden ? (
+              <path d="M3 13 13 3" strokeWidth="1.5" strokeLinecap="round" />
+            ) : null}
+          </svg>
+          <span className={styles.lensChipLabel}>
+            {lensHidden ? "Lens off" : `Lens: ${lens.groupName}`}
+          </span>
+        </button>
+      ) : null}
       <div className={styles.viewerInfo} ref={pyramidInfoRef}>
         {pyramidInfoOpen ? (
           <div

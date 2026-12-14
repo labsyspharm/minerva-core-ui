@@ -35,6 +35,7 @@ import type {
   TextShape,
 } from "../shapes/shapeModel";
 import { rectangleToPolygon } from "../shapes/shapeModel";
+import { lensFromMinerva } from "../waypoints/lensConfig";
 import {
   getWaypointBounds,
   isWaypointBounds,
@@ -506,9 +507,14 @@ export function hydrateConfigWaypoint(
     UUID?: string;
     ShapeIds?: string[];
     Group?: string;
+    Lensing?: unknown;
   };
   const id = anyWp.id ?? anyWp.UUID ?? "";
   const shapeIds = anyWp.shapeIds ?? anyWp.ShapeIds ?? [];
+  const toGroupId = (group: string) =>
+    isUuid(group)
+      ? group
+      : (channelGroups.find((g) => g.name === group)?.id ?? group);
   let groupId = anyWp.groupId;
   const legacyGroup = anyWp.Group;
   if (
@@ -516,19 +522,20 @@ export function hydrateConfigWaypoint(
     legacyGroup !== undefined &&
     legacyGroup !== ""
   ) {
-    groupId = isUuid(legacyGroup)
-      ? legacyGroup
-      : (channelGroups.find((g) => g.name === legacyGroup)?.id ?? legacyGroup);
+    groupId = toGroupId(legacyGroup);
   }
+  const lens = wp.lens ?? lensFromMinerva(anyWp.Lensing, toGroupId);
   const next = {
     ...wp,
     id,
     shapeIds,
     ...(groupId !== undefined ? { groupId } : {}),
+    ...(lens ? { lens } : {}),
   } as ConfigWaypoint & Record<string, unknown>;
   delete next.UUID;
   delete next.ShapeIds;
   delete next.Group;
+  delete next.Lensing;
   return next as ConfigWaypoint;
 }
 
@@ -595,6 +602,9 @@ function configWaypointToExportWaypoint(
   if (wp.groupId) {
     out.groupId = wp.groupId;
   }
+  if (wp.lens) {
+    out.lens = { ...wp.lens };
+  }
   if (wp.name !== undefined) {
     out.name = wp.name;
   }
@@ -650,6 +660,9 @@ export function waypointToConfigWaypoint(
   };
   if (wp.groupId !== undefined) {
     out.groupId = wp.groupId;
+  }
+  if (wp.lens !== undefined) {
+    out.lens = { ...wp.lens };
   }
   if (wp.name !== undefined) {
     out.name = wp.name;

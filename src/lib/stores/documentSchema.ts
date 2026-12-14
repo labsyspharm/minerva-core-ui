@@ -287,9 +287,23 @@ const ClassViewSchema = z.object({
     .default([]),
 });
 
+/**
+ * A circle on the image that shows another channel group; readers drag it.
+ * Minerva 1.x's `Lensing: {Group, Rad}` (see `lensFromMinerva`).
+ */
+const WaypointLensSchema = z.object({
+  /** Group drawn inside the lens; references {@link ChannelGroup.id}. */
+  groupId: IdSchema,
+  /** Screen pixels, independent of zoom. */
+  radius: z.number().positive(),
+  /** How much larger the lens group draws than the view. Missing means 1. */
+  magnification: z.number().min(1).optional(),
+});
+
 const waypointObjectZ = z.object({
   id: IdSchema,
   groupId: IdSchema.optional(),
+  lens: WaypointLensSchema.optional(),
   thumbnail: z.string(),
   title: z.string(),
   name: z.string().optional(),
@@ -437,6 +451,7 @@ export type Channel = ImageChannel & {
 export type ChannelGroupChannel = z.infer<typeof ChannelGroupChannelSchema>;
 export type ChannelGroup = z.infer<typeof ChannelGroupSchema>;
 export type Waypoint = z.infer<typeof WaypointSchema>;
+export type WaypointLens = z.infer<typeof WaypointLensSchema>;
 export type ClassView = z.infer<typeof ClassViewSchema>;
 export type SourceDistributionData = z.infer<typeof SourceDistributionSchema>;
 export type FeatureTable = z.infer<typeof FeatureTableSchema>;
