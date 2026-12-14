@@ -138,13 +138,14 @@ function createTileLayers(meta) {
   const { channelsVisible, colors, contrastLimits, selections } = meta.settings;
   const { imageID, dicomLoader } = meta;
   const { opacity } = meta;
+  // Planes only. Contrast and color are uniforms; a new id drops the tile cache.
+  const planes = selections.map((s) => `${s.t}.${s.c}.${s.z}`).join("_");
   return new MultiscaleImageLayer({
     visible: true,
     loader: dicomLoader.data,
     refinementStrategy: "best-available",
     ...TILE_CACHE_PROPS,
-    // Contrast limits in ID force layer recreate (avoids flash on group switch).
-    id: `${imageID}-${contrastLimits.map(([l, u]) => `${l}-${u}`).join("-")}`,
+    id: `${imageID}-${planes}`,
     channelsVisible,
     colors,
     contrastLimits,
