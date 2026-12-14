@@ -28,7 +28,8 @@
   position: fixed;
   top: anchor(top);
   left: calc(anchor(left) + var(--peek-left, -7px));
-  z-index: 3;
+  /* Above a histogram's axis break and handles (ChannelContrastEditor). */
+  z-index: 8;
   box-sizing: border-box;
   width: max-content;
   min-width: calc(anchor-size(width) - var(--peek-left, -7px));

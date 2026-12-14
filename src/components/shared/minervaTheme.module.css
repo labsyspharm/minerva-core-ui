@@ -284,6 +284,11 @@
   outline-offset: -2px;
 }
 
+/* One ring, over its border rather than around it. */
+.input:focus-visible {
+  outline-offset: calc(-1 * var(--minerva-focus-width));
+}
+
 @keyframes minerva-spin {
   to {
     transform: rotate(360deg);

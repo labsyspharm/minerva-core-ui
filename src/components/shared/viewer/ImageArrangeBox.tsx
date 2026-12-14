@@ -138,8 +138,10 @@ export function ImageArrangeBox(props: {
         // Cancel the gesture; the image returns to where it started.
         dragRef.current = null;
         setPreview(null);
+        e.preventDefault();
       } else if (!isTextField(e.target)) {
         setArrangeImageId(null);
+        e.preventDefault();
       }
     };
     window.addEventListener("pointermove", onMove);

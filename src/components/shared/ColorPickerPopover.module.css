@@ -24,6 +24,19 @@
   border-radius: 0;
 }
 
+.headRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  margin-bottom: 8px;
+}
+
+/* Close. */
+.headRow > :last-child {
+  margin-left: auto;
+}
+
 .colorGrid {
   display: grid;
 }

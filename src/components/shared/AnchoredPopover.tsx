@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   type HTMLAttributes,
   type RefObject,
   useEffect,
@@ -15,7 +16,8 @@ import { anchoredMenuPosition } from "@/lib/viewer/anchoredMenuPosition";
  * A fixed popover under `anchor`, right edges lined up (`align` "end", the
  * default) or left ("start"), or above it near the window's bottom; rendered
  * only while open. Placed before paint (hidden until then), it then focuses
- * its first control. Escape closes it and refocuses the anchor (or the button
+ * its first control. A listbox instead takes its combobox's width, and
+ * leaves it focus. Escape closes it and refocuses the anchor (or the button
  * in it); a click elsewhere, a scroll outside it or a resize closes it too. New
  * content (a menu becoming a panel) wants a new `key`, to be focused again.
  */
@@ -31,42 +33,45 @@ export function AnchoredPopover({
   anchor: RefObject<HTMLElement | null>;
   align?: "start" | "end";
   onClose: () => void;
-  role: "menu" | "dialog";
+  role: "menu" | "dialog" | "listbox";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [at, setAt] = useState<{ top: number; left: number } | null>(null);
+  const [at, setAt] = useState<CSSProperties | null>(null);
   const placed = at !== null;
 
   useLayoutEffect(() => {
     const a = anchor.current;
     const pop = ref.current;
     if (!a || !pop) return;
-    const place = () =>
-      setAt(
-        anchoredMenuPosition(
-          a.getBoundingClientRect(),
-          pop.getBoundingClientRect(),
-          { align },
-        ),
-      );
+    const place = () => {
+      const box = a.getBoundingClientRect();
+      setAt({
+        ...anchoredMenuPosition(box, pop.getBoundingClientRect(), { align }),
+        ...(role === "listbox" && {
+          width: box.width,
+          minWidth: 0,
+          boxSizing: "border-box",
+        }),
+      });
+    };
     place();
     // Again whenever its content resizes it.
     const resize = new ResizeObserver(place);
     resize.observe(pop);
     return () => resize.disconnect();
-  }, [anchor, align]);
+  }, [anchor, align, role]);
 
   // Hidden, it can't take focus. With nothing to focus (a menu of disabled
   // items) it takes focus itself, so Escape still reaches it.
   useEffect(() => {
-    if (!placed) return;
+    if (!placed || role === "listbox") return;
     const pop = ref.current;
     (
       pop?.querySelector<HTMLElement>(
         "button:not(:disabled), input:not(:disabled)",
       ) ?? pop
     )?.focus();
-  }, [placed]);
+  }, [placed, role]);
 
   useClickOutside(true, onClose, [anchor, ref]);
   // The latest onClose, for the listeners below (set after render, not in it).
@@ -90,7 +95,7 @@ export function AnchoredPopover({
   }, []);
 
   return createPortal(
-    // biome-ignore lint/a11y/noStaticElementInteractions: role is the caller's (menu or dialog).
+    // biome-ignore lint/a11y/noStaticElementInteractions: role is the caller's (menu, dialog or listbox).
     <div
       ref={ref}
       role={role}

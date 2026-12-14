@@ -3,13 +3,13 @@
   --control-ink: var(--minerva-quiet);
 }
 
-/* Beside the eye (an image's "70%"). */
-.note {
-  align-self: center;
-  margin-right: 2px;
-  color: var(--minerva-quiet);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
+/* Hidden: a faint eye, a little stronger under the pointer or keyboard. */
+.ghost {
+  opacity: 0.3;
+}
+
+button:is(:hover, :focus-visible):not(:disabled) .ghost {
+  opacity: 0.6;
 }
 
 .cursorHintHost {
