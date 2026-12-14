@@ -189,7 +189,13 @@ export const VolumeSplatsSchema = z.object({
 /** 3D volume rendered by kiln-render (WebGPU); never read by the 2D viewer. */
 export const ImageSourceVolumeSchema = z.object({
   kind: z.literal("volume"),
+  /** http(s) URL, or a path relative to `document.json`. */
   url: z.string().min(1),
+  /**
+   * Authoring only: a local file (handle in Dexie `handles`), read instead of
+   * `url`. Story export copies it beside document.json as `url` and drops this.
+   */
+  handleKey: z.string().min(1).optional(),
   format: z.literal("ims"),
   splats: z.array(VolumeSplatsSchema).optional(),
 });

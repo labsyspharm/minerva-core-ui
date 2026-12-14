@@ -1,13 +1,31 @@
 import type { ImsChannelInfo } from "kiln-render";
+import { useMemo } from "react";
+import {
+  type ConfigSourceDistribution,
+  histogramBitsFromDtype,
+  histogramDistribution,
+} from "@/lib/authoring/config";
+import {
+  channelFloatRange,
+  type FloatRange,
+  finiteSampleRange,
+  isFloatDtype,
+} from "@/lib/imaging/floatRange";
+import { MAX_HISTOGRAM_TILE_PIXELS } from "@/lib/imaging/histogramBin";
+import { histogramBinTile } from "@/lib/imaging/histogramBinPool";
+import { mergeHistogramsIntoSourceChannelsByChannelId } from "@/lib/imaging/histogramLazy";
 import { urlFileName } from "@/lib/imaging/sourceUrl";
 import type {
-  ChannelGroup,
   Image,
   ImageChannel,
   ImageSourceVolume,
 } from "@/lib/stores/documentSchema";
-import { useDocumentStore } from "@/lib/stores/documentStore";
-import { MAX_VOLUME_CHANNELS } from "./volumeChannels";
+import {
+  flattenImageChannelsInDocumentOrder,
+  useDocumentStore,
+} from "@/lib/stores/documentStore";
+import { applySourceChannelsToImages } from "@/lib/stores/storeUtils";
+import { openVolumeSource } from "./volumeSource";
 
 /** kiln-render is ~2 MB; only stories with a volume load it. */
 export const loadKiln = () => import("kiln-render");
@@ -31,9 +49,11 @@ export type VolumeProbe = {
 };
 
 /** Read Imaris metadata (header + attributes only; no voxel data). */
-export async function probeImsVolume(url: string): Promise<VolumeProbe> {
+export async function probeImsVolume(
+  source: string | File,
+): Promise<VolumeProbe> {
   const { ImarisDataProvider } = await loadKiln();
-  const provider = new ImarisDataProvider(url, { workers: 1 });
+  const provider = new ImarisDataProvider(source, { workers: 1 });
   try {
     const meta = await provider.initialize();
     return {
@@ -47,50 +67,38 @@ export async function probeImsVolume(url: string): Promise<VolumeProbe> {
   }
 }
 
-const to255 = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 255);
-
 /**
- * Document records for a volume import: the image (channels carry the file's
- * names, colours and display ranges) and channel groups of up to six
- * channels each — the most the volume renderer composites at once.
+ * The document image for a volume import: flat channels with the file's
+ * names and display ranges (as auto-contrast) but no colour, which the import
+ * palette (psudo) adds, as for an OME-TIFF. A float volume's channels get
+ * its range as their `floatRange`; integer ones have none, so their contrast
+ * runs over the dtype as an OME-TIFF's does. `handleKey` names a local
+ * file's stored handle (see ImageSourceVolume).
  */
 export function buildVolumeImport(
   url: string,
   probe: VolumeProbe,
-): { image: Image; channelGroups: ChannelGroup[] } {
-  const imageId = crypto.randomUUID();
-  const rows: ChannelGroup["channels"] = [];
+  opts?: { imageId?: string; handleKey?: string },
+): Image {
+  const imageId = opts?.imageId ?? crypto.randomUUID();
+  const float = isFloatDtype(probe.dtype);
   const channels: ImageChannel[] = probe.channels.map((c) => {
     const [lo, hi] = c.displayRange ?? c.range;
-    const color = {
-      r: to255(c.color[0]),
-      g: to255(c.color[1]),
-      b: to255(c.color[2]),
-    };
-    const id = crypto.randomUUID();
-    rows.push({
-      id: crypto.randomUUID(),
-      channelId: id,
-      color,
-      lowerLimit: lo,
-      upperLimit: hi,
-    });
     return {
-      id,
+      id: crypto.randomUUID(),
       index: c.index,
       name: c.name || `Channel ${c.index + 1}`,
       kind: "channel",
       sourceDataTypeId: probe.dtype,
-      floatRange: { min: c.range[0], max: c.range[1] },
+      ...(float ? { floatRange: { min: c.range[0], max: c.range[1] } } : {}),
       gmmContrastLimits: { lower: lo, upper: hi },
-      color,
       lowerLimit: lo,
       upperLimit: hi,
     };
   });
   const [sizeX, sizeY] = probe.dimensions;
   const leaf = decodeURIComponent(urlFileName(url));
-  const image: Image = {
+  return {
     id: imageId,
     sizeX,
     sizeY,
@@ -106,30 +114,123 @@ export function buildVolumeImport(
     displayScale: 1,
     opacity: 1,
     channels,
-    source: { kind: "volume", url, format: "ims" },
+    source: {
+      kind: "volume",
+      url,
+      ...(opts?.handleKey ? { handleKey: opts.handleKey } : {}),
+      format: "ims",
+    },
   };
-  const channelGroups: ChannelGroup[] = [];
-  for (let i = 0; i < rows.length; i += MAX_VOLUME_CHANNELS) {
-    const members = rows.slice(i, i + MAX_VOLUME_CHANNELS);
-    channelGroups.push({
-      id: crypto.randomUUID(),
-      name:
-        channels.length <= MAX_VOLUME_CHANNELS
-          ? "All channels"
-          : `Channels ${i + 1}–${i + members.length}`,
-      channels: members,
-    });
-  }
-  return { image, channelGroups };
 }
 
-export function isVolumeImage(
-  im: Image | undefined,
-): im is Image & { source: ImageSourceVolume } {
+export type VolumeImage = Image & { source: ImageSourceVolume };
+
+export function isVolumeImage(im: Image | undefined): im is VolumeImage {
   return im?.source?.kind === "volume";
 }
 
-/** The story's 3D volume image, if any. */
-export function useVolumeImage() {
-  return useDocumentStore((s) => s.images.find(isVolumeImage));
+/** The story's 3D volume images (shown together), in document order. */
+export function useVolumeImages(): VolumeImage[] {
+  const images = useDocumentStore((s) => s.images);
+  return useMemo(() => images.filter(isVolumeImage), [images]);
+}
+
+/** Per file, its channels' histograms (read once). */
+const volumeHistograms = new Map<
+  string,
+  Promise<Map<number, ConfigSourceDistribution>>
+>();
+
+/**
+ * Each channel's histogram, binned as 2D bins a low-resolution tile: from
+ * the voxels of a coarse level (a chunk or a few per channel), zeros left
+ * out and a log axis above 8 bits. Imaris's own stored histograms are no
+ * use here: whole-volume counts in linear bins over the full range, where
+ * the zeros outside a stitched region and the dark background fill the
+ * first bin and hide the rest. A float channel is binned over its range
+ * in `floatRanges` (else its samples').
+ */
+async function readVolumeHistograms(
+  source: ImageSourceVolume,
+  floatRanges: ReadonlyMap<number, FloatRange>,
+): Promise<Map<number, ConfigSourceDistribution>> {
+  const opening = await openVolumeSource(source);
+  if (opening.kind !== "ready") throw new Error(`${opening.name}: no access`);
+  const { ImarisDataProvider } = await loadKiln();
+  // One channel opens: the samples are read apart from the voxel streaming.
+  const provider = new ImarisDataProvider(opening.input, {
+    workers: 1,
+    channels: [0],
+  });
+  try {
+    await provider.initialize();
+    const read = await Promise.all(
+      provider.allChannels.map(async ({ index }) => {
+        // No more voxels than 2D bins from a tile.
+        const s = await provider.channelSample(index, {
+          maxVoxels: MAX_HISTOGRAM_TILE_PIXELS,
+        });
+        const float = isFloatDtype(s.dtype);
+        const bits = histogramBitsFromDtype(s.dtype);
+        if (bits == null) return null;
+        const range = float
+          ? (floatRanges.get(index) ?? finiteSampleRange(s.data))
+          : null;
+        const y = await histogramBinTile(bits, s.dims[0], s.data, range);
+        if (y.length === 0) return null;
+        return [index, histogramDistribution(y, bits, range, float)] as const;
+      }),
+    );
+    return new Map(read.filter((e) => e !== null));
+  } finally {
+    provider.dispose();
+  }
+}
+
+/**
+ * Give `channelIds`' volume channels histograms, for the contrast editor
+ * (2D's come from the loaders). A file that can't be read without a click
+ * is skipped, and tried again next time.
+ */
+export async function ensureVolumeHistograms(
+  channelIds: readonly string[],
+): Promise<void> {
+  const ids = new Set(channelIds);
+  const volumes = useDocumentStore
+    .getState()
+    .images.filter(
+      (im): im is VolumeImage =>
+        isVolumeImage(im) && im.channels.some((c) => ids.has(c.id)),
+    );
+  const byChannelId = new Map<string, ConfigSourceDistribution>();
+  await Promise.all(
+    volumes.map(async ({ source, channels }) => {
+      const key = [source.url, source.handleKey].join("\0");
+      let read = volumeHistograms.get(key);
+      if (!read) {
+        const floatRanges = new Map(
+          channels.flatMap((c) => {
+            const r = isFloatDtype(c.sourceDataTypeId)
+              ? channelFloatRange(c)
+              : null;
+            return r ? [[c.index, r] as const] : [];
+          }),
+        );
+        read = readVolumeHistograms(source, floatRanges);
+        volumeHistograms.set(key, read);
+        read.catch(() => volumeHistograms.delete(key));
+      }
+      const histograms = await read.catch(() => null);
+      for (const c of channels) {
+        const h = histograms?.get(c.index);
+        if (h && ids.has(c.id)) byChannelId.set(c.id, h);
+      }
+    }),
+  );
+  if (byChannelId.size === 0) return;
+  const doc = useDocumentStore.getState();
+  const prev = flattenImageChannelsInDocumentOrder(doc.images);
+  const next = mergeHistogramsIntoSourceChannelsByChannelId(prev, byChannelId);
+  if (next !== prev)
+    doc.setImages(applySourceChannelsToImages(doc.images, next));
 }

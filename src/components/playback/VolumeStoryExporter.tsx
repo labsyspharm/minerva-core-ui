@@ -1,6 +1,7 @@
 /**
- * Export for stories on a 3D volume. The volume itself stays at its URL; the
- * export writes document.json + index.html and, optionally, Gaussian splats
+ * Export for stories on 3D volumes. A volume at a URL stays there; a local
+ * `.ims` file is copied into the story folder. The export writes
+ * document.json + index.html and, optionally, Gaussian splats
  * trained from the volume — for each look the waypoints use (channel group ×
  * render mode, × density in volume rendering), one PLY per channel — so the
  * published story can play back without streaming voxels.
@@ -16,16 +17,15 @@ import { paintUngroupedExportColors } from "@/lib/imaging/psudoPalette";
 import { writeDirectoryFile } from "@/lib/persistence/directoryFiles";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { VolumeSplats } from "@/lib/stores/documentSchema";
-import { useDocumentStore } from "@/lib/stores/documentStore";
+import {
+  flattenImageChannelsInDocumentOrder,
+  useDocumentStore,
+} from "@/lib/stores/documentStore";
 import {
   checkStoryPlayer,
   writeStoryBundleSidecars,
 } from "@/lib/storyExport/storyBundle";
-import {
-  isVolumeImage,
-  loadKiln,
-  useVolumeImage,
-} from "@/lib/volume/imsVolume";
+import { loadKiln, useVolumeImages } from "@/lib/volume/imsVolume";
 import {
   forgetTrainedSplats,
   looksToTrain,
@@ -35,6 +35,10 @@ import {
   storyCameras,
 } from "@/lib/volume/splatCache";
 import { RENDER_MODE_LABELS } from "@/lib/volume/view3d";
+import {
+  copyVolumeIntoFolder,
+  volumeSourceName,
+} from "@/lib/volume/volumeSource";
 import { getActiveVolumeView } from "@/lib/volume/volumeViewerBridge";
 import styles from "./ImageExporter.module.css";
 
@@ -93,6 +97,8 @@ function lookLabel(groupName: string, look: SplatLook): string {
 
 type Phase =
   | { kind: "confirm" }
+  /** Local volume file into the story folder, before any training. */
+  | { kind: "copying"; name: string; ratio: number }
   | { kind: "running"; group: number; label: string; ratio: number }
   | { kind: "done"; splats: VolumeSplats[] }
   | { kind: "error"; message: string };
@@ -102,7 +108,8 @@ export function VolumeStoryExporter(props: {
   stopExport: () => void;
 }) {
   const channelGroups = useDocumentStore((s) => s.channelGroups);
-  const volumeImage = useVolumeImage();
+  const volumes = useVolumeImages();
+  const localVolumes = volumes.filter((im) => im.source.handleKey);
   const waypoints = useDocumentStore((s) => s.waypoints);
   const activeGroupId = useAppStore((s) => s.activeChannelGroupId);
   const looks = useMemo(
@@ -122,6 +129,14 @@ export function VolumeStoryExporter(props: {
     const splats: VolumeSplats[] = [];
     try {
       await checkStoryPlayer();
+      for (const { source } of localVolumes) {
+        const name = volumeSourceName(source);
+        setPhase({ kind: "copying", name, ratio: 0 });
+        await copyVolumeIntoFolder(source, props.directory_handle, {
+          signal: abort.signal,
+          onProgress: (ratio) => setPhase({ kind: "copying", name, ratio }),
+        });
+      }
       forgetTrainedSplats();
       if (train) {
         const view = getActiveVolumeView();
@@ -182,8 +197,11 @@ export function VolumeStoryExporter(props: {
               : undefined;
           rememberTrainedSplats(look, channelClouds);
           report("Saving splats…", 1);
+          // Position among the volumes' channels: the file index with one.
           const channelIndex = (id: string) =>
-            volumeImage?.channels.find((c) => c.id === id)?.index;
+            flattenImageChannelsInDocumentOrder(volumes).findIndex(
+              (c) => c.id === id,
+            );
           for (const { channelId, cloud } of channelClouds) {
             const url = `splats/${splatFileName(
               look,
@@ -213,15 +231,18 @@ export function VolumeStoryExporter(props: {
         ratio: 1,
       });
       const doc = useDocumentStore.getState().toDocumentData();
+      // The splats are recorded on the first volume (see VolumeViewer).
       const images = doc.images.map((im) =>
-        isVolumeImage(im)
+        im.source?.kind === "volume"
           ? {
               ...im,
               source: {
                 kind: im.source.kind,
                 url: im.source.url,
                 format: im.source.format,
-                ...(splats.length > 0 ? { splats } : {}),
+                ...(splats.length > 0 && im.id === volumes[0]?.id
+                  ? { splats }
+                  : {}),
               },
             }
           : im,
@@ -277,8 +298,11 @@ export function VolumeStoryExporter(props: {
           <div className={styles.exportMessage}>
             <div>Export 3D story</div>
             <div className={styles.exportHint}>
-              The volume stays at its URL. Splats let the published story play
-              back without streaming voxels, and need no full-resolution data.
+              {localVolumes.length > 0
+                ? `${localVolumes.map((im) => volumeSourceName(im.source)).join(", ")} will be copied into the story folder; host the folder where HTTP range requests work.`
+                : "The volume stays at its URL."}{" "}
+              Splats let the published story play back without streaming voxels,
+              and need no full-resolution data.
             </div>
             <label className={styles.exportOption}>
               <input
@@ -353,7 +377,9 @@ export function VolumeStoryExporter(props: {
   const n = Math.max(1, looks.length);
   const ratio = done
     ? 1
-    : Math.min(1, (phase.group + phase.ratio) / (train ? n : 1));
+    : phase.kind === "copying"
+      ? phase.ratio
+      : Math.min(1, (phase.group + phase.ratio) / (train ? n : 1));
   return (
     <div className={styles.imageExporter}>
       <div className={styles.exportStatus}>
@@ -362,9 +388,11 @@ export function VolumeStoryExporter(props: {
             ? phase.splats.length > 0
               ? `Exported document.json + index.html and ${phase.splats.length} splat file${phase.splats.length === 1 ? "" : "s"}`
               : "Exported document.json + index.html"
-            : train && looks[phase.group]
-              ? `${lookLabel(looks[phase.group].group.name, looks[phase.group].look)} (${phase.group + 1}/${looks.length}): ${phase.label}`
-              : phase.label}
+            : phase.kind === "copying"
+              ? `Copying ${phase.name}…`
+              : train && looks[phase.group]
+                ? `${lookLabel(looks[phase.group].group.name, looks[phase.group].look)} (${phase.group + 1}/${looks.length}): ${phase.label}`
+                : phase.label}
         </div>
         <div
           className={[styles.progressBar, done ? styles.progressBarDone : null]

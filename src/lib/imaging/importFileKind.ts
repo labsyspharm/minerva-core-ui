@@ -6,8 +6,8 @@ const KINDS: Record<
   { label: string; extensions: string[]; mimeTypes: string[] }
 > = {
   image: {
-    label: "OME-TIFF images",
-    extensions: [".tif", ".tiff"],
+    label: "OME-TIFF or Imaris images",
+    extensions: [".tif", ".tiff", ".ims"],
     mimeTypes: ["image/tiff"],
   },
   annotations: {

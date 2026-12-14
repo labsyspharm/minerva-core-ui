@@ -12,6 +12,82 @@
   touch-action: none;
 }
 
+/* Equal cells (and one zoom) line up neighbouring panels' crosshairs. */
+.ortho {
+  display: grid;
+  grid-template-areas:
+    "toolbar toolbar"
+    "xy yz"
+    "xz volume";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--minerva-edge);
+}
+
+.ortho > .canvas {
+  grid-area: volume;
+  background: #000;
+}
+
+/* A bar above the panels, not over them. */
+.ortho > .toolbar {
+  grid-area: toolbar;
+  position: static;
+  width: auto;
+  max-width: none;
+  border: 0;
+  transform: none;
+}
+
+.slicePanel {
+  position: relative;
+  background: #000;
+}
+
+.slicePanel[data-plane="xy"] {
+  grid-area: xy;
+}
+
+.slicePanel[data-plane="yz"] {
+  grid-area: yz;
+}
+
+.slicePanel[data-plane="xz"] {
+  grid-area: xz;
+}
+
+/* Coloured by the plane's normal axis, as kiln's SLICE_AXIS_COLORS. */
+.sliceLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  display: inline-flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+
+.sliceLabel[data-axis="x"] {
+  color: rgb(255 82 82);
+}
+
+.sliceLabel[data-axis="y"] {
+  color: rgb(77 217 89);
+}
+
+.sliceLabel[data-axis="z"] {
+  color: rgb(89 153 255);
+}
+
+.sliceDepth {
+  color: rgb(255 255 255 / 75%);
+  font-weight: 400;
+}
+
 .status {
   position: absolute;
   top: 50%;
@@ -132,4 +208,13 @@
   min-width: 2.6em;
   color: var(--minerva-ink);
   font-variant-numeric: tabular-nums;
+}
+
+/* The last frame, over the canvases while the volume reopens. */
+.held {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
