@@ -95,6 +95,8 @@
   top: 32px;
   z-index: 2;
   display: flex;
+  /* Room for the first image's focused search ring. */
+  margin-bottom: 6px;
   align-items: center;
   gap: 6px;
   /* Text starts where image and group names do (36px column + 6px gap). */

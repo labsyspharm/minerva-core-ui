@@ -114,10 +114,8 @@
   padding: 0 3px;
 }
 
-.markText {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.marked .peek {
+  --peek-pad: 3px;
 }
 
 .mark {

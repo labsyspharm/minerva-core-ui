@@ -279,7 +279,9 @@ function isImportPaletteSource(sc: Channel, all: Channel[]): boolean {
   );
 }
 
-function importPaletteSourceChannels(sourceChannels: Channel[]): Channel[] {
+export function importPaletteSourceChannels(
+  sourceChannels: Channel[],
+): Channel[] {
   if (sourceChannels.length === 0) return [];
   const firstImageId = sourceChannels[0].imageId;
   const fromFirst = sourceChannels.filter(

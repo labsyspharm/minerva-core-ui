@@ -79,8 +79,8 @@ export type ChannelChipProps = ComponentProps<typeof ChannelChip>;
 /**
  * One channel as a compact toggle, as group lines and image tiles draw it.
  * With `drag`, it drags (see `dropChip` in ImagesTab). Hover or focus shows
- * its whole name over the line (TruncatedName; not with a `mark`, which it
- * would cover), the chip itself only wider;
+ * its whole name (and `mark`) over the line (TruncatedName), the chip itself
+ * only wider;
  * with `onRenamed`, its pencil renames it in that box.
  */
 export function ChannelChip(props: {
@@ -106,8 +106,13 @@ export function ChannelChip(props: {
   onRenamed?: (name: string) => void;
 }) {
   const { hex, tone, blocked, mark } = props;
+  const markIcon = mark ? (
+    <span className={styles.mark} aria-hidden="true">
+      {mark === "added" ? <MinusIcon /> : <PlusIcon />}
+    </span>
+  ) : null;
   const cell = (text: ReactNode, id?: string) => (
-    <div className={cx(styles.cell, mark && styles.marked)}>
+    <div className={styles.cell}>
       <CursorHint
         enabled={blocked}
         label={VIEWER_INTENSITY_LIMIT_HINT}
@@ -125,11 +130,7 @@ export function ChannelChip(props: {
           }}
         >
           {text}
-          {mark ? (
-            <span className={styles.mark} aria-hidden="true">
-              {mark === "added" ? <MinusIcon /> : <PlusIcon />}
-            </span>
-          ) : null}
+          {markIcon}
         </button>
       </CursorHint>
     </div>
@@ -143,21 +144,19 @@ export function ChannelChip(props: {
         styles.chip,
         styles[tone],
         props.unused && styles.unused,
+        mark && styles.marked,
         props.drag && styles.draggable,
       )}
       style={chipColorStyle(hex)}
     >
-      {mark ? (
-        cell(<span className={styles.markText}>{props.name}</span>)
-      ) : (
-        <TruncatedName
-          name={props.name}
-          onRenamed={props.onRenamed}
-          boxClassName={styles.peek}
-        >
-          {cell}
-        </TruncatedName>
-      )}
+      <TruncatedName
+        name={props.name}
+        onRenamed={props.onRenamed}
+        boxClassName={styles.peek}
+        after={markIcon}
+      >
+        {cell}
+      </TruncatedName>
     </div>
   );
 }

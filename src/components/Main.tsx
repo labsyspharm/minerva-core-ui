@@ -82,6 +82,7 @@ import {
   finalizeAppendedIntensityGroups,
   type OmeImageSource,
   replaceOmeImageInDocument,
+  withDefaultImportGroup,
 } from "@/lib/imaging/omeImportPipeline";
 import { getOmeTiffImageDescriptionOmeXml } from "@/lib/imaging/omeTiff";
 import {
@@ -693,7 +694,7 @@ const Content = (props: Props) => {
   const publishChannelState = useCallback(
     (
       nextImages: Image[],
-      nextChannelGroups: ChannelGroup[],
+      importedGroups: ChannelGroup[],
       opts: {
         resetActiveGroup: boolean;
         transition: VisibilityTransition;
@@ -701,6 +702,11 @@ const Content = (props: Props) => {
     ) => {
       const flat = flattenImageChannelsInDocumentOrder(nextImages);
       setImages(nextImages);
+      const nextChannelGroups = withDefaultImportGroup(
+        importedGroups,
+        flat,
+        opts.transition,
+      );
       setChannelGroups(nextChannelGroups);
       if (nextChannelGroups.length === 0) {
         useAppStore.setState({ activeChannelGroupId: null });

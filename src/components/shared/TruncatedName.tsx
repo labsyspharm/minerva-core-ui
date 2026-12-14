@@ -78,6 +78,8 @@ export function TruncatedName(props: {
   className?: string;
   /** On the whole-name and rename boxes. */
   boxClassName?: string;
+  /** In the whole-name box, after the name. */
+  after?: ReactNode;
   children?: (text: ReactNode, id: string, rename: () => void) => ReactNode;
 }) {
   const id = useId();
@@ -170,6 +172,7 @@ export function TruncatedName(props: {
           <label htmlFor={props.children ? id : undefined} aria-hidden>
             <span className={styles.text}>{props.name}</span>
           </label>
+          {props.after}
           {onRenamed ? (
             <button
               type="button"
