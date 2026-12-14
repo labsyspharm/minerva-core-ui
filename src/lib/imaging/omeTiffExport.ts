@@ -318,7 +318,7 @@ export function contrastLimitsForExportedChannel(
 
 export type JpegPyramidExportChannel = {
   channelId: string;
-  sourceImageId: string;
+  imageId: string;
   index: number;
   lowerLimit: number;
   upperLimit: number;
@@ -362,7 +362,7 @@ export function jpegPyramidExportChannels(
         );
         out.push({
           channelId: ch.id,
-          sourceImageId: image.id,
+          imageId: image.id,
           index: ch.index,
           lowerLimit: limits.lowerLimit,
           upperLimit: limits.upperLimit,
@@ -388,7 +388,7 @@ export function jpegPyramidExportChannels(
       );
       out.push({
         channelId: row.channelId,
-        sourceImageId: loc.image.id,
+        imageId: loc.image.id,
         index: loc.channel.index,
         lowerLimit: limits.lowerLimit,
         upperLimit: limits.upperLimit,
@@ -411,7 +411,7 @@ export function jpegPyramidExportChannels(
       );
       out.push({
         channelId: ch.id,
-        sourceImageId: image.id,
+        imageId: image.id,
         index: ch.index,
         lowerLimit: limits.lowerLimit,
         upperLimit: limits.upperLimit,

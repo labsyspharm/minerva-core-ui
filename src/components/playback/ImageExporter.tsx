@@ -139,7 +139,7 @@ const createCRange = async (
   planesByImageId: Map<string, LoaderPlane[]>,
 ): Promise<Index[]> => {
   const pending = channels.map(async (ch) => {
-    const loader = planesByImageId.get(ch.sourceImageId);
+    const loader = planesByImageId.get(ch.imageId);
     if (!loader?.length) return null;
     const folderName = await jpegPyramidFolderName(
       ch.channelId,
@@ -309,11 +309,11 @@ export const ImageExporter = (props: ImageExporterProps) => {
     const m = new Map<string, LoaderPlane[]>();
     for (const e of omeLoaderEntries) {
       const data = e.loader.data as LoaderPlane[] | undefined;
-      if (data?.length && e.sourceImageId) m.set(e.sourceImageId, data);
+      if (data?.length && e.imageId) m.set(e.imageId, data);
     }
     for (const d of dicomLoaderEntries) {
-      if (d.sourceImageId && d.loader.data?.length && !m.has(d.sourceImageId)) {
-        m.set(d.sourceImageId, d.loader.data as unknown as LoaderPlane[]);
+      if (d.imageId && d.loader.data?.length && !m.has(d.imageId)) {
+        m.set(d.imageId, d.loader.data as unknown as LoaderPlane[]);
       }
     }
     return m;
@@ -459,10 +459,10 @@ export const ImageExporter = (props: ImageExporterProps) => {
       snap.omeLoaderEntries.length > 0
         ? snap.omeLoaderEntries
         : snap.dicomLoaderEntries
-            .filter((d) => d.sourceImageId)
+            .filter((d) => d.imageId)
             .map((d) => ({
               loader: d.loader as OmeLoaderEntry["loader"],
-              sourceImageId: d.sourceImageId as string,
+              imageId: d.imageId as string,
             }));
     const docAtStart = useDocumentStore.getState();
     const channelGroupsSnapshot = docAtStart.channelGroups;

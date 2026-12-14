@@ -46,7 +46,7 @@ type LegacySourceChannel = {
   Name: string;
   SourceIndex: number;
   Samples: number;
-  sourceImageId: string;
+  imageId: string;
   sourceDataTypeId: string;
   sourceDistribution?: {
     id: string;
@@ -211,7 +211,7 @@ function normalizeLegacySnapshot(raw: Record<string, unknown>): unknown {
     }
 
     for (const sc of sourceChannels) {
-      const imgId = sc.sourceImageId;
+      const imgId = sc.imageId;
       let im = imageByLegacyId.get(imgId);
       if (!im) {
         im = {

@@ -41,7 +41,7 @@ import {
   normalizeDicomWebSeriesUrl,
   parseDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomLoader, DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -176,17 +176,16 @@ function afterImageImportDocumentEffects(): void {
   ensureDefaultWaypoint();
 }
 
-function reconcileLoaderEntries<T extends { sourceImageId: string }>(
+function reconcileLoaderEntries<T extends { imageId: string }>(
   current: T[],
   expectedIds: ReadonlySet<string>,
   incoming: T[] = [],
 ): T[] {
-  const incomingIds = new Set(incoming.map((entry) => entry.sourceImageId));
+  const incomingIds = new Set(incoming.map((entry) => entry.imageId));
   const next = [
     ...current.filter(
       (entry) =>
-        expectedIds.has(entry.sourceImageId) &&
-        !incomingIds.has(entry.sourceImageId),
+        expectedIds.has(entry.imageId) && !incomingIds.has(entry.imageId),
     ),
     ...incoming,
   ];
@@ -780,14 +779,10 @@ const Content = (props: Props) => {
       clearRemovedImageState([removed]);
 
       clearOmeDerivedCaches();
-      setOmeLoaderEntries((prev) =>
-        prev.filter((e) => e.sourceImageId !== imageId),
-      );
-      setJpegLoaderEntries((prev) =>
-        prev.filter((e) => e.sourceImageId !== imageId),
-      );
+      setOmeLoaderEntries((prev) => prev.filter((e) => e.imageId !== imageId));
+      setJpegLoaderEntries((prev) => prev.filter((e) => e.imageId !== imageId));
       setDicomLoaderEntries((prev) =>
-        prev.filter((d) => d.sourceImageId !== imageId),
+        prev.filter((d) => d.imageId !== imageId),
       );
 
       const activeId = useAppStore.getState().activeChannelGroupId;
@@ -892,20 +887,20 @@ const Content = (props: Props) => {
 
         const loaderEntry = {
           loader: prep.loader,
-          sourceImageId: prep.newImageId,
+          imageId: prep.newImageId,
         };
 
         clearRemovedImageState([replacedImage]);
         skipLoaderHydrateRef.current = true;
         setOmeLoaderEntries((prev) => [
-          ...prev.filter((e) => e.sourceImageId !== prep.oldImageId),
+          ...prev.filter((e) => e.imageId !== prep.oldImageId),
           loaderEntry,
         ]);
         setJpegLoaderEntries((prev) =>
-          prev.filter((e) => e.sourceImageId !== prep.oldImageId),
+          prev.filter((e) => e.imageId !== prep.oldImageId),
         );
         setDicomLoaderEntries((prev) =>
-          prev.filter((d) => d.sourceImageId !== prep.oldImageId),
+          prev.filter((d) => d.imageId !== prep.oldImageId),
         );
         setDeniedHandleKeys([]);
         if (prep.oldLocalHandleKey) {
@@ -994,27 +989,27 @@ const Content = (props: Props) => {
         pool: sharedOmeDecodePool(),
         rgbDisplay,
       });
-      const sourceImageId = crypto.randomUUID();
+      const imageId = crypto.randomUUID();
       const basename = i === 0 ? in_f : handle.name;
       const slice = buildOmeImportSlice({
         loader,
         role,
         basename,
-        sourceImageId,
+        imageId,
         existingImages: nextImages,
         rgbDisplay,
         channelNames,
       });
       nextImages = slice.nextImages;
-      entries.push({ loader, sourceImageId });
+      entries.push({ loader, imageId });
     }
 
     const storyId = useDocumentStore.getState().activeStoryId;
     for (let i = 0; i < entries.length; i++) {
-      const { sourceImageId } = entries[i];
+      const { imageId } = entries[i];
       nextImages = await persistLocalImageHandle({
         storyId,
-        imageId: sourceImageId,
+        imageId: imageId,
         handle: handles[i],
         images: nextImages,
       });
@@ -1040,10 +1035,10 @@ const Content = (props: Props) => {
         const entry = entries[i];
         const handle = handles[i];
         if (!entry || !handle) continue;
-        const { loader, sourceImageId } = entry;
+        const { loader, imageId } = entry;
         const file = await handle.getFile();
         const omeXml = await getOmeTiffImageDescriptionOmeXml(file);
-        applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
+        applyOmeRoisFromLoaderToWaypoint(loader, imageId, omeXml);
       }
     }
     setFileName(
@@ -1082,23 +1077,23 @@ const Content = (props: Props) => {
         pool: sharedOmeDecodePool(),
         rgbDisplay,
       });
-      const sourceImageId = crypto.randomUUID();
+      const imageId = crypto.randomUUID();
       const slice = buildOmeImportSlice({
         loader,
         role,
         basename,
-        sourceImageId,
+        imageId,
         existingImages: nextImages,
         rgbDisplay,
         channelNames,
       });
       nextImages = slice.nextImages;
-      newEntries.push({ loader, sourceImageId });
+      newEntries.push({ loader, imageId });
 
       const storyId = useDocumentStore.getState().activeStoryId;
       nextImages = await persistLocalImageHandle({
         storyId,
-        imageId: sourceImageId,
+        imageId: imageId,
         handle,
         images: nextImages,
       });
@@ -1113,7 +1108,7 @@ const Content = (props: Props) => {
     }
 
     const liveEntries = newEntries.filter((entry) =>
-      nextImages.some((im) => im.id === entry.sourceImageId),
+      nextImages.some((im) => im.id === entry.imageId),
     );
     const ChannelGroups = await finalizeAppendedIntensityGroups({
       mergedGroups,
@@ -1142,17 +1137,13 @@ const Content = (props: Props) => {
         if (
           !entry ||
           !handle ||
-          !nextImages.some((im) => im.id === entry.sourceImageId)
+          !nextImages.some((im) => im.id === entry.imageId)
         ) {
           continue;
         }
         const file = await handle.getFile();
         const omeXml = await getOmeTiffImageDescriptionOmeXml(file);
-        applyOmeRoisFromLoaderToWaypoint(
-          entry.loader,
-          entry.sourceImageId,
-          omeXml,
-        );
+        applyOmeRoisFromLoaderToWaypoint(entry.loader, entry.imageId, omeXml);
       }
     }
     return { ok: true };
@@ -1229,13 +1220,13 @@ const Content = (props: Props) => {
       rgbDisplay,
     });
     if (superseded()) return;
-    const sourceImageId = crypto.randomUUID();
+    const imageId = crypto.randomUUID();
     const basename = url.split("/").pop() || "remote.ome.tif";
     const slice = buildOmeImportSlice({
       loader,
       role,
       basename,
-      sourceImageId,
+      imageId,
       existingImages: [],
       rgbDisplay,
       channelNames,
@@ -1253,13 +1244,13 @@ const Content = (props: Props) => {
       nextImages = await applyPaletteToFlatImportImages(nextImages);
       ChannelGroups = [];
     }
-    nextImages = setImageSource(nextImages, sourceImageId, {
+    nextImages = setImageSource(nextImages, imageId, {
       kind: "url",
       url,
     });
     if (superseded()) return;
     skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries([{ loader, sourceImageId }]);
+    setOmeLoaderEntries([{ loader, imageId }]);
     setDeniedHandleKeys([]);
     publishChannelState(nextImages, ChannelGroups, {
       resetActiveGroup: true,
@@ -1269,7 +1260,7 @@ const Content = (props: Props) => {
     if (role !== "segmentation") {
       const omeXml = await getOmeTiffImageDescriptionOmeXml(url);
       if (superseded()) return;
-      applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
+      applyOmeRoisFromLoaderToWaypoint(loader, imageId, omeXml);
     }
     setLastOmeTiffUrl(url);
     setFileName(basename);
@@ -1298,18 +1289,18 @@ const Content = (props: Props) => {
     const flatBefore = flattenImageChannelsInDocumentOrder(doc.images);
     const mergedGroups = doc.channelGroups;
     let nextImages = doc.images;
-    const sourceImageId = crypto.randomUUID();
+    const imageId = crypto.randomUUID();
     const slice = buildOmeImportSlice({
       loader,
       role,
       basename,
-      sourceImageId,
+      imageId,
       existingImages: nextImages,
       rgbDisplay,
       channelNames,
     });
     nextImages = slice.nextImages;
-    nextImages = setImageSource(nextImages, sourceImageId, {
+    nextImages = setImageSource(nextImages, imageId, {
       kind: "url",
       url,
     });
@@ -1332,7 +1323,7 @@ const Content = (props: Props) => {
       return { ok: false, error: "A newer import replaced this one." };
     }
     skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries((prev) => [...prev, { loader, sourceImageId }]);
+    setOmeLoaderEntries((prev) => [...prev, { loader, imageId }]);
     const activeId = useAppStore.getState().activeChannelGroupId;
     publishChannelState(nextImages, ChannelGroups, {
       resetActiveGroup: !ChannelGroups.some((g) => g.id === activeId),
@@ -1347,7 +1338,7 @@ const Content = (props: Props) => {
           error: "A newer import replaced this one.",
         };
       }
-      applyOmeRoisFromLoaderToWaypoint(loader, sourceImageId, omeXml);
+      applyOmeRoisFromLoaderToWaypoint(loader, imageId, omeXml);
     }
     return { ok: true };
   };
@@ -1507,7 +1498,7 @@ const Content = (props: Props) => {
           skipLoaderHydrateRef.current = true;
           current.setImages(setImageSource(current.images, imageId, source));
           setOmeLoaderEntries((prev) => [
-            ...prev.filter((e) => e.sourceImageId !== imageId),
+            ...prev.filter((e) => e.imageId !== imageId),
             ...result.omeLoaderEntries,
           ]);
           if (im.source.kind === "local") {
@@ -1543,7 +1534,7 @@ const Content = (props: Props) => {
           documentUrl: window.location.href,
         });
         applyHydratedLoaders(result);
-        if (result.omeLoaderEntries.some((e) => e.sourceImageId === imageId)) {
+        if (result.omeLoaderEntries.some((e) => e.imageId === imageId)) {
           syncRegistryFromDocument();
           setImportRevision((r) => r + 1);
           setFileName((await source.handle.getFile()).name);
@@ -1684,7 +1675,7 @@ const Content = (props: Props) => {
           modality,
           displayName: label,
           loader,
-          sourceImageId: crypto.randomUUID(),
+          imageId: crypto.randomUUID(),
         };
       }),
     );
@@ -1694,11 +1685,11 @@ const Content = (props: Props) => {
         : "",
     );
     let registry = { SourceChannels: [], ChannelGroups: [] as ChannelGroup[] };
-    for (const { loader, modality, sourceImageId } of indexList) {
+    for (const { loader, modality, imageId } of indexList) {
       const { SourceChannels: sc, ChannelGroups: gr } = extractChannels(
         loader,
         modality,
-        sourceImageId,
+        imageId,
       );
       // Skip eager histograms (one WADO frame per channel); paint with defaults.
       registry = {
@@ -1746,9 +1737,9 @@ const Content = (props: Props) => {
       modality,
       displayName,
       loader,
-      sourceImageId,
+      imageId,
     } of indexList) {
-      nextDocImages = setImageSource(nextDocImages, sourceImageId, {
+      nextDocImages = setImageSource(nextDocImages, imageId, {
         kind: "dicomWeb",
         series,
         modality,
@@ -1756,19 +1747,11 @@ const Content = (props: Props) => {
       });
       nextDocImages = applyLoaderPixelSizeToImage(
         nextDocImages,
-        sourceImageId,
+        imageId,
         loader,
       );
-      nextDocImages = setImageBasename(
-        nextDocImages,
-        sourceImageId,
-        displayName,
-      );
-      nextDocImages = setImageContentRole(
-        nextDocImages,
-        sourceImageId,
-        "intensity",
-      );
+      nextDocImages = setImageBasename(nextDocImages, imageId, displayName);
+      nextDocImages = setImageContentRole(nextDocImages, imageId, "intensity");
     }
     const mergedChannelGroups = [...nextChannelGroups, ...ChannelGroups];
     const isFresh = channelsBefore.length === 0;
@@ -1788,13 +1771,13 @@ const Content = (props: Props) => {
     clearRemovedImageState(removedImages);
     const removedIds = new Set(removedImages.map((im) => im.id));
     setOmeLoaderEntries((prev) =>
-      prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
+      prev.filter((entry) => !removedIds.has(entry.imageId)),
     );
     setJpegLoaderEntries((prev) =>
-      prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
+      prev.filter((entry) => !removedIds.has(entry.imageId)),
     );
     setDicomLoaderEntries((prev) => [
-      ...prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
+      ...prev.filter((entry) => !removedIds.has(entry.imageId)),
       ...indexList,
     ]);
     const activeId = useAppStore.getState().activeChannelGroupId;
@@ -1812,8 +1795,8 @@ const Content = (props: Props) => {
     const expectedIds = new Set(images.map((im) => im.id));
     const loadedIds = new Set(
       [...jpegLoaderEntries, ...omeLoaderEntries, ...dicomLoaderEntries]
-        .filter((entry) => expectedIds.has(entry.sourceImageId))
-        .map((entry) => entry.sourceImageId),
+        .filter((entry) => expectedIds.has(entry.imageId))
+        .map((entry) => entry.imageId),
     );
     const missingImages = images.filter(
       (im) => im.source && !loadedIds.has(im.id),
@@ -1900,7 +1883,7 @@ const Content = (props: Props) => {
       return "jpeg"; // TODO
     }
     if (omeLoaderEntries.length > 0) {
-      return `${fileName || "ome-tiff"}\0${omeLoaderEntries.map((e) => e.sourceImageId).join("\0")}`;
+      return `${fileName || "ome-tiff"}\0${omeLoaderEntries.map((e) => e.imageId).join("\0")}`;
     }
     if (dicomLoaderEntries.length > 0) {
       return dicomLoaderEntries.map((d) => d.series).join("|");
@@ -1917,7 +1900,7 @@ const Content = (props: Props) => {
       const doc = useDocumentStore.getState();
       const prevCh = documentSourceChannels(doc);
       const loaderByImageId = new Map(
-        loaderEntries.map((e) => [e.sourceImageId, e.loader] as const),
+        loaderEntries.map((e) => [e.imageId, e.loader] as const),
       );
 
       type Pair = { imageId: string; index: number; channelId: string };
@@ -2374,7 +2357,7 @@ const Content = (props: Props) => {
               ...omeLoaderEntries,
               ...jpegLoaderEntries,
               ...dicomLoaderEntries,
-            ].map((entry) => entry.sourceImageId),
+            ].map((entry) => entry.imageId),
           ),
           onLocateImage: locateImage,
           needsStoryRootReconnect: missingStoryRoot,

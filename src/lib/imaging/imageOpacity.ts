@@ -14,15 +14,13 @@ export function clampImageOpacity(value: number | undefined): number {
 
 export function opacityForImage(
   images: Image[] | undefined,
-  sourceImageId: string | undefined,
+  imageId: string | undefined,
   preview: ImageOpacityPreview | null | undefined,
 ): number {
-  if (preview && sourceImageId && preview.imageId === sourceImageId) {
+  if (preview && imageId && preview.imageId === imageId) {
     return clampImageOpacity(preview.opacity);
   }
-  const image = sourceImageId
-    ? images?.find((im) => im.id === sourceImageId)
-    : undefined;
+  const image = imageId ? images?.find((im) => im.id === imageId) : undefined;
   return clampImageOpacity(image?.opacity);
 }
 

@@ -758,7 +758,7 @@ export interface AppStore {
   setViewerViewportSize: (size: ViewportSize) => void;
   viewerWorldFrame: WorldFrame | null;
   setViewerWorldFrame: (frame: WorldFrame | null) => void;
-  /** One frame per loaded image, tagged with its `sourceImageId` (ROI file placement). */
+  /** One frame per loaded image, tagged with its `imageId` (ROI file placement). */
   viewerImageFrames: WorldFrame[];
   setViewerImageFrames: (frames: WorldFrame[]) => void;
   /** True when OME-TIFF / DICOM tile stack layers all report `isLoaded` (see ImageViewer). */

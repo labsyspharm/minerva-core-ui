@@ -218,7 +218,7 @@ async function syncJpegEntryChannelFolders(
       // Cube-root folders are contrast-stable; do not remount on contrast edits.
       if (entry.transfer === "cube-root") return entry;
       if (!entry.channelFolders) return entry;
-      const im = images.find((i) => i.id === entry.sourceImageId);
+      const im = images.find((i) => i.id === entry.imageId);
       if (!im) return entry;
       const desired = await resolveChannelFolders({
         groupChannels: channels,
@@ -367,7 +367,7 @@ export async function jpegLoaderEntriesFromImages(opts: {
     });
     entries.push({
       loader,
-      sourceImageId: im.id,
+      imageId: im.id,
       channelFolders,
       imagePath: storyRootUrl,
       transfer: imageTransfer,

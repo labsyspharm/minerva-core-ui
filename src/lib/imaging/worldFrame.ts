@@ -12,7 +12,7 @@ export type WorldFrame = {
   worldWidth: number;
   worldHeight: number;
   /** Document image this frame belongs to, when known. */
-  sourceImageId?: string;
+  imageId?: string;
 };
 
 export const WORLD_MICRON = "µm";

@@ -1,6 +1,6 @@
 import { resolveImageContentRole } from "@/lib/imaging/channelKind";
 import { loadDicomWeb, parseDicomWeb } from "@/lib/imaging/dicom.js";
-import type { DicomLoader, DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
+import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import {
   ensureFileHandlePermission,
   findFile,
@@ -186,7 +186,7 @@ export async function hydrateDocumentLoaders(
       const loader = await loadOmeLoaderForRole(omeLoaderRole(im), source);
       entry = {
         ...omeLoaderForHydrate(loader, im, wrapOmeJpeg, transfer),
-        sourceImageId: im.id,
+        imageId: im.id,
       };
     } catch (e) {
       loaderErrors.push(
@@ -279,7 +279,7 @@ export async function hydrateDocumentLoaders(
           series,
           modality,
           loader,
-          sourceImageId: im.id,
+          imageId: im.id,
         });
         break;
       }

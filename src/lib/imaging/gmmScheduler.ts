@@ -35,7 +35,7 @@ type Loader = { data: LoaderPlane[] };
 type Job = {
   rasterKey: string;
   loader: Loader;
-  sourceImageId: string;
+  imageId: string;
   index: number;
   /** Channels of this raster waiting on its fit (it fills only missing fits). */
   channelIds: Set<string>;
@@ -69,8 +69,8 @@ const fitUsedBox = { n: 0 };
  */
 const rowsAwaitingFit = new Set<string>();
 
-function rasterKey(sourceImageId: string, index: number): string {
-  return `${sourceImageId}\0${index}`;
+function rasterKey(imageId: string, index: number): string {
+  return `${imageId}\0${index}`;
 }
 
 function asWindow(
@@ -406,7 +406,7 @@ function upsertJob(args: {
   const job: Job = {
     rasterKey: key,
     loader,
-    sourceImageId: sc.imageId,
+    imageId: sc.imageId,
     index: sc.index,
     channelIds: new Set([sc.id]),
   };
@@ -432,11 +432,11 @@ export function reconcileGmm(args: {
   const { loaderEntries, channels, visibleChannelIds } = args;
   loadersByImageId.clear();
   for (const entry of loaderEntries) {
-    loadersByImageId.set(entry.sourceImageId, entry.loader);
+    loadersByImageId.set(entry.imageId, entry.loader);
   }
-  const liveIds = new Set(loaderEntries.map((e) => e.sourceImageId));
+  const liveIds = new Set(loaderEntries.map((e) => e.imageId));
   for (const [key, job] of [...jobsByKey]) {
-    if (liveIds.has(job.sourceImageId)) continue;
+    if (liveIds.has(job.imageId)) continue;
     if (!inFlight.has(key)) {
       jobsByKey.delete(key);
       removeFromQueues(key);

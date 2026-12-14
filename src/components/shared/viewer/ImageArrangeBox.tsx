@@ -156,7 +156,7 @@ export function ImageArrangeBox(props: {
     };
   }, [imageId, setPreview, setArrangeImageId]);
 
-  const item = loaders.find((l) => l.sourceImageId === imageId);
+  const item = loaders.find((l) => l.imageId === imageId);
   const o = orientationForImage(images, imageId, preview);
   if (!item || !o) return null;
   const fileFrame = worldFrameFromLoader(item.loader);

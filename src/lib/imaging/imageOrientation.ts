@@ -83,14 +83,14 @@ export function isIdentityOrientation(o: PlacementInput): boolean {
 
 export function orientationForImage(
   images: Image[] | undefined,
-  sourceImageId: string | undefined,
+  imageId: string | undefined,
   preview:
     | { imageId: string; orientation: ImageOrientation }
     | null
     | undefined,
 ): ImageOrientation | undefined {
-  if (!sourceImageId) return undefined;
-  if (preview?.imageId === sourceImageId) return preview.orientation;
-  const image = images?.find((im) => im.id === sourceImageId);
+  if (!imageId) return undefined;
+  if (preview?.imageId === imageId) return preview.orientation;
+  const image = images?.find((im) => im.id === imageId);
   return image ? effectiveOrientation(image) : undefined;
 }

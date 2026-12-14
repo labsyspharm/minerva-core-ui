@@ -137,7 +137,7 @@ type ExtractChannels = (
   loader: Loader,
   modality: string,
   /** OME: stable document `Image.id` for flat channels; defaults to `modality` (DICOM / legacy). */
-  sourceImageId?: string,
+  imageId?: string,
   /** Default persisted kind for every extracted channel (import-only). */
   defaultChannelKind?: "channel" | "mask",
 ) => {
@@ -359,12 +359,12 @@ const extractDistributions: ExtractDistributions = async (loader) => {
 const extractChannels: ExtractChannels = (
   loader,
   modality,
-  sourceImageId,
+  imageId,
   defaultChannelKind = "channel",
 ) => {
   const init = initialize({ planes: loader.data });
   const { Channels, Type } = loader.metadata.Pixels;
-  const channelImageId = sourceImageId ?? modality;
+  const channelImageId = imageId ?? modality;
   const SourceChannels = Channels.map((channel, index) => {
     const name = channel?.Name || `Channel ${index + 1}`;
     return {

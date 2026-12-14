@@ -117,7 +117,7 @@ function formatPyramidHudLines(
   const rows: { key: string; status: string; label: string }[] = [];
   const seen = new Set<string>();
   for (const item of loaders) {
-    const key = item.sourceImageId ?? `${item.modality}:${rows.length}`;
+    const key = item.imageId ?? `${item.modality}:${rows.length}`;
     if (seen.has(key)) continue;
     seen.add(key);
     const status = formatPyramidStatus(zoom, item.loader);
@@ -125,8 +125,7 @@ function formatPyramidHudLines(
     rows.push({
       key,
       status,
-      label:
-        (item.sourceImageId && labels.get(item.sourceImageId)) || item.modality,
+      label: (item.imageId && labels.get(item.imageId)) || item.modality,
     });
   }
   if (rows.length === 0) return [];
@@ -542,7 +541,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     setViewerImageFrames(
       loaderList.map((item) => ({
         ...worldFrameFromLoader(item.loader),
-        sourceImageId: item.sourceImageId,
+        imageId: item.imageId,
       })),
     );
     return () => setViewerImageFrames([]);
@@ -562,9 +561,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
         stackVisibilities: channelVisibilities ?? {},
         groupRowVisibilities: channelGroupRowVisibilities,
       });
-      const entry = omeLoaderEntries.find(
-        (e) => e.sourceImageId === sc.imageId,
-      );
+      const entry = omeLoaderEntries.find((e) => e.imageId === sc.imageId);
       if (!entry?.loader) continue;
       const visualization = effectiveMaskVisualizationForSource(
         sc,

@@ -217,7 +217,7 @@ function geoJsonFileWorldFrame(
       (img) =>
         img.omero != null && numbers.has(String(img.omero.imageIdentifier)),
     ) ?? images.find((img) => stemsMatch(stem, fileStem(img.basename)));
-  return image && imageFrames.find((f) => f.sourceImageId === image.id);
+  return image && imageFrames.find((f) => f.imageId === image.id);
 }
 
 /**
@@ -267,7 +267,7 @@ function applyRoisOnFrame(
 ): AnnotationImportResult {
   const storyShapes = roiShapesToWorld(
     parseRoisFromRoiList(rois),
-    frameModelMatrix(frame, imageOrientation(frame.sourceImageId)),
+    frameModelMatrix(frame, imageOrientation(frame.imageId)),
   );
   if (storyShapes.length === 0) {
     return {
@@ -277,7 +277,7 @@ function applyRoisOnFrame(
     };
   }
   const { added, waypointId } = appendImportedStoryShapesDeduped(
-    scopeImportedShapeIds(storyShapes, frame.sourceImageId),
+    scopeImportedShapeIds(storyShapes, frame.imageId),
   );
   if (added === 0 || waypointId === null) {
     return {

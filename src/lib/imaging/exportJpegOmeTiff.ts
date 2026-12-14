@@ -556,7 +556,7 @@ export async function exportJpegOmeTiffStory(
   const perImage: ImageWork[] = [];
 
   for (const entry of omeLoaderEntries) {
-    const image = images.find((im) => im.id === entry.sourceImageId);
+    const image = images.find((im) => im.id === entry.imageId);
     if (!image) continue;
     const planes = loaderPlanesOrUndef(entry);
     if (!planes) continue;

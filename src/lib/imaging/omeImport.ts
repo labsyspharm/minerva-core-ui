@@ -33,7 +33,7 @@ export function prepareImportedSourceChannels(
 /** Attach extracted channels, pixel size, basename, and content role to the document. */
 export function mergeExtractedChannelsIntoImages(
   images: Image[],
-  sourceImageId: string,
+  imageId: string,
   loader: Loader,
   basename: string,
   role: OmeImageImportRole,
@@ -41,11 +41,11 @@ export function mergeExtractedChannelsIntoImages(
   rgbDisplay?: boolean,
 ): Image[] {
   let next = applySourceChannelsToImages(images, sourceChannels);
-  next = applyLoaderPixelSizeToImage(next, sourceImageId, loader);
-  next = setImageBasename(next, sourceImageId, basename);
-  next = setImageContentRole(next, sourceImageId, role);
+  next = applyLoaderPixelSizeToImage(next, imageId, loader);
+  next = setImageBasename(next, imageId, basename);
+  next = setImageContentRole(next, imageId, role);
   if (rgbDisplay != null) {
-    const idx = next.findIndex((im) => im.id === sourceImageId);
+    const idx = next.findIndex((im) => im.id === imageId);
     if (idx >= 0) {
       next = [...next];
       next[idx] = { ...next[idx], rgbDisplay };

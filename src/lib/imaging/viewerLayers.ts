@@ -84,18 +84,18 @@ function loaderListFromEntries(sources: ViewerLoaderSources): LoaderList {
     jpegLoaderEntries = [],
   } = sources;
   const list = [
-    ...dicomLoaderEntries.map(({ sourceImageId, loader, modality }) => ({
-      sourceImageId,
+    ...dicomLoaderEntries.map(({ imageId, loader, modality }) => ({
+      imageId,
       loader,
       modality,
     })),
-    ...omeLoaderEntries.map(({ sourceImageId, loader }) => ({
-      sourceImageId,
+    ...omeLoaderEntries.map(({ imageId, loader }) => ({
+      imageId,
       loader,
       modality: "Colorimetric" as const,
     })),
-    ...jpegLoaderEntries.map(({ sourceImageId, loader }) => ({
-      sourceImageId,
+    ...jpegLoaderEntries.map(({ imageId, loader }) => ({
+      imageId,
       loader,
       modality: "Colorimetric" as const,
     })),
@@ -113,7 +113,7 @@ function createDicomTileLayer(args: {
 }): Layer | null {
   const rgbImage = args.entry.modality === "Brightfield";
   const remount = args.remountKey === undefined ? "" : `-r${args.remountKey}`;
-  const imageKey = args.entry.sourceImageId || `dicom-${args.entry.series}`;
+  const imageKey = args.entry.imageId || `dicom-${args.entry.series}`;
   return createTileLayers({
     dicomLoader: args.entry.loader,
     settings: args.settings,
@@ -141,7 +141,7 @@ const OME_INTENSITY_OVERLAY_PROPS = {
 function createMultiscaleLayer(args: {
   loader: Loader;
   settings: MainSettings | Record<string, unknown>;
-  /** Stable deck.gl layer id (e.g. sourceImageId); remountKey is appended. */
+  /** Stable deck.gl layer id (e.g. imageId); remountKey is appended. */
   layerId: string;
   /** Appended to the layer id (e.g. after export remount). */
   remountKey?: string | number;
@@ -196,7 +196,7 @@ function createEncodedImageLayer(args: {
     jpegLoader: args.entry.loader.data,
     settings: args.settings,
     transfer: args.entry.transfer ?? "contrast",
-    layerId: `jpeg-${args.entry.sourceImageId}${remount}`,
+    layerId: `jpeg-${args.entry.imageId}${remount}`,
     modelMatrix: layerModelMatrix(args.entry.loader, args.orientation),
     opacity: args.opacity,
   });
@@ -221,8 +221,8 @@ function buildImageLayers(args: {
   const omeSettingsList = args.omeSettingsList ?? [];
   const jpegSettingsList = args.jpegSettingsList ?? [];
   const { images, orientationPreview, opacityPreview } = args;
-  const opacityOf = (sourceImageId: string | undefined) =>
-    opacityForImage(images, sourceImageId, opacityPreview);
+  const opacityOf = (imageId: string | undefined) =>
+    opacityForImage(images, imageId, opacityPreview);
 
   let omeVisiblePainted = 0;
   return [
@@ -235,15 +235,15 @@ function buildImageLayers(args: {
         remountKey: args.remountKey,
         orientation: orientationForImage(
           images,
-          entry.sourceImageId,
+          entry.imageId,
           orientationPreview,
         ),
-        opacity: opacityOf(entry.sourceImageId),
+        opacity: opacityOf(entry.imageId),
       });
       if (!layer) return [];
       return [layer];
     }),
-    ...omeLoaderEntries.flatMap(({ loader, transfer, sourceImageId }, i) => {
+    ...omeLoaderEntries.flatMap(({ loader, transfer, imageId }, i) => {
       const settings = omeSettingsList[i] as MainSettings | undefined;
       // Mask-only loaders have no intensity selections; painted by createMaskTileLayer.
       if (!settings?.selections?.length) return [];
@@ -253,15 +253,11 @@ function buildImageLayers(args: {
         createMultiscaleLayer({
           loader,
           settings,
-          layerId: `mainLayer-${sourceImageId}`,
+          layerId: `mainLayer-${imageId}`,
           remountKey: args.remountKey,
           overlay,
-          orientation: orientationForImage(
-            images,
-            sourceImageId,
-            orientationPreview,
-          ),
-          opacity: opacityOf(sourceImageId),
+          orientation: orientationForImage(images, imageId, orientationPreview),
+          opacity: opacityOf(imageId),
           ...(transfer ? { transfer } : {}),
         }),
       ];
@@ -276,10 +272,10 @@ function buildImageLayers(args: {
           remountKey: args.remountKey,
           orientation: orientationForImage(
             images,
-            entry.sourceImageId,
+            entry.imageId,
             orientationPreview,
           ),
-          opacity: opacityOf(entry.sourceImageId),
+          opacity: opacityOf(entry.imageId),
         }),
       ];
     }),
@@ -358,27 +354,27 @@ export function useViewerLayers(args: {
       const settingsFor = (
         modality: string,
         loader: Loader | undefined,
-        sourceImageId?: string,
+        imageId?: string,
       ) =>
         toDocSettings(
           activeChannelGroupId,
           modality,
           loader,
           channelVisibilities,
-          sourceImageId,
+          imageId,
           channelGroupRowVisibilities,
         ) as MainSettings;
 
       return {
         dicomSettingsList: dicomLoaderEntries.map(
-          ({ loader, modality, sourceImageId }) =>
-            settingsFor(modality, loader, sourceImageId || undefined),
+          ({ loader, modality, imageId }) =>
+            settingsFor(modality, loader, imageId || undefined),
         ),
-        omeSettingsList: omeLoaderEntries.map(({ loader, sourceImageId }) =>
-          settingsFor("Colorimetric", loader, sourceImageId),
+        omeSettingsList: omeLoaderEntries.map(({ loader, imageId }) =>
+          settingsFor("Colorimetric", loader, imageId),
         ),
-        jpegSettingsList: jpegLoaderEntries.map(({ loader, sourceImageId }) =>
-          settingsFor("Colorimetric", loader, sourceImageId),
+        jpegSettingsList: jpegLoaderEntries.map(({ loader, imageId }) =>
+          settingsFor("Colorimetric", loader, imageId),
         ),
       };
     }, [

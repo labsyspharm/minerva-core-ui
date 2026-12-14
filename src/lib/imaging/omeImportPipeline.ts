@@ -72,7 +72,7 @@ export function buildOmeImportSlice(args: {
   loader: Loader;
   role: OmeImageImportRole;
   basename: string;
-  sourceImageId: string;
+  imageId: string;
   existingImages: Image[];
   /** Persist when import dialog asked RGB vs separate channels. */
   rgbDisplay?: boolean;
@@ -83,7 +83,7 @@ export function buildOmeImportSlice(args: {
     loader,
     role,
     basename,
-    sourceImageId,
+    imageId,
     existingImages,
     rgbDisplay,
     channelNames,
@@ -92,7 +92,7 @@ export function buildOmeImportSlice(args: {
   const extracted = extractChannels(
     loader,
     "Colorimetric",
-    sourceImageId,
+    imageId,
     defaultKind,
   );
   let sourceChannels = prepareImportedSourceChannels(
@@ -127,7 +127,7 @@ export function buildOmeImportSlice(args: {
       : undefined;
   const nextImages = mergeExtractedChannelsIntoImages(
     existingImages,
-    sourceImageId,
+    imageId,
     loader,
     basename,
     role,
@@ -247,7 +247,7 @@ export async function replaceOmeImageInDocument(args: {
     loader,
     role,
     basename,
-    sourceImageId: newImageId,
+    imageId: newImageId,
     existingImages: withoutOld,
   });
   const incoming = slice.nextImages.find((im) => im.id === newImageId);

@@ -371,7 +371,7 @@ type ExportZlibOmeTiffOpts = {
 function loaderPlanes(entry: OmeLoaderEntry): LoaderPlane[] {
   const data = entry.loader.data as LoaderPlane[] | undefined;
   if (!data?.length) {
-    throw new Error(`Loader has no pyramid levels for ${entry.sourceImageId}`);
+    throw new Error(`Loader has no pyramid levels for ${entry.imageId}`);
   }
   return data;
 }
