@@ -8,6 +8,11 @@ import {
   type WheelEvent,
 } from "react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import {
+  LENS_MAGNIFICATION_MAX,
+  LENS_RADIUS_MAX_PX,
+  LENS_RADIUS_MIN_PX,
+} from "@/lib/waypoints/lensConfig";
 import styles from "./ImageViewer.module.css";
 
 /**
@@ -22,9 +27,6 @@ import styles from "./ImageViewer.module.css";
 const CAP_PX = 45;
 /** Space kept between neighbouring caps. */
 const CAP_GAP_PX = 3;
-export const LENS_RADIUS_MIN_PX = 65;
-const RADIUS_MAX_PX = 600;
-export const LENS_MAGNIFICATION_MAX = 20;
 /** Centred baselines sit digits' ink ~0.09em high (DM Sans); drop it onto the centroid. */
 const INK_DY = "0.09em";
 
@@ -213,7 +215,7 @@ export function LensRing(props: {
     } else if (d.kind === "resize") {
       const next = Math.hypot(p[0], p[1]) - d.dx;
       props.onResize(
-        Math.min(RADIUS_MAX_PX, Math.max(LENS_RADIUS_MIN_PX, next)),
+        Math.min(LENS_RADIUS_MAX_PX, Math.max(LENS_RADIUS_MIN_PX, next)),
       );
     } else {
       const t = clamp01(arcPosition(sliders[d.kind].arc, p) - d.dx);

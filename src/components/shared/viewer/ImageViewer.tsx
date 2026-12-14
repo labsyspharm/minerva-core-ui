@@ -756,13 +756,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const lensMagnification = own?.magnification ?? lens?.magnification ?? 1;
   const saveLensDrag = () => {
     if (!lens?.save || !own) return;
-    const patch: { radius?: number; magnification?: number } = {};
-    if (own.radius !== undefined) patch.radius = Math.round(own.radius);
-    if (own.magnification !== undefined) {
-      patch.magnification = Math.round(own.magnification * 100) / 100;
-    }
-    if (Object.keys(patch).length === 0) return;
-    lens.save(patch);
+    const { radius, magnification } = own;
+    if (radius === undefined && magnification === undefined) return;
+    lens.save({ radius, magnification });
     // The waypoint now holds them.
     setLensOverride({ key: lensKey, opacity: own.opacity });
   };

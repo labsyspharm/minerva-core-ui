@@ -5,6 +5,7 @@ import {
   type WaypointLens,
 } from "@/lib/stores/documentStore";
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
+import { patchLens } from "@/lib/waypoints/lensConfig";
 
 /** The lens the viewer should arm: whose group to draw, how wide, how magnified. */
 export type ActiveLens = {
@@ -15,18 +16,10 @@ export type ActiveLens = {
   radius: number;
   magnification: number;
   /** Authoring only: save a size or magnification set on the lens itself. */
-  save?: (patch: { radius?: number; magnification?: number }) => void;
+  save?: (
+    patch: Pick<Partial<WaypointLens>, "radius" | "magnification">,
+  ) => void;
 };
-
-/** A saved lens with changes applied; 1× is stored as no magnification. */
-export function patchLens(
-  lens: WaypointLens,
-  patch: Partial<WaypointLens>,
-): WaypointLens {
-  const next = { ...lens, ...patch };
-  if ((next.magnification ?? 1) <= 1) next.magnification = undefined;
-  return next;
-}
 
 /**
  * Playback arms the lens of the waypoint on screen. Authoring arms it only
@@ -58,7 +51,9 @@ export function useWaypointLens(playback: boolean): ActiveLens | null {
   const magnification = lens?.magnification ?? 1;
   return useMemo(() => {
     if (!waypointId || !groupId || !radius) return null;
-    const save = (patch: { radius?: number; magnification?: number }) => {
+    const save = (
+      patch: Pick<Partial<WaypointLens>, "radius" | "magnification">,
+    ) => {
       const waypoints = useDocumentStore.getState().waypoints;
       const index = waypoints.findIndex((w) => w.id === waypointId);
       const saved = waypoints[index]?.lens;

@@ -1,21 +1,20 @@
 import * as React from "react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import {
-  formatMagnification,
-  LENS_MAGNIFICATION_MAX,
-  LENS_RADIUS_MIN_PX,
-} from "@/components/shared/viewer/LensRing";
+import { formatMagnification } from "@/components/shared/viewer/LensRing";
 import type {
   Channel,
   ChannelGroup,
   WaypointLens,
 } from "@/lib/stores/documentStore";
-import { patchLens } from "@/lib/waypoints/useWaypointLens";
+import {
+  LENS_DEFAULT_RADIUS_PX,
+  LENS_MAGNIFICATION_MAX,
+  LENS_RADIUS_MAX_PX,
+  LENS_RADIUS_MIN_PX,
+  patchLens,
+} from "@/lib/waypoints/lensConfig";
 import { ChannelGroupDropdown } from "./ChannelGroupDropdown";
 import styles from "./WaypointsList.module.css";
-
-/** Minerva Story 1.x's documented `"Rad": 100`. */
-const DEFAULT_RADIUS_PX = 100;
 
 /** A labelled range that saves on release, so a drag is one undo step. */
 function LensSlider(props: {
@@ -67,7 +66,7 @@ function LensSlider(props: {
 /** Waypoint detail: show another channel group inside a circle on the image. */
 export function WaypointLensSettings(props: {
   lens: WaypointLens | undefined;
-  /** The waypoint's own group; a lens on it would show nothing new. */
+  /** The waypoint's own group, not offered: unmagnified it shows nothing new. */
   baseGroupId: string | undefined;
   groups: ChannelGroup[];
   sourceChannels: Channel[];
@@ -77,7 +76,10 @@ export function WaypointLensSettings(props: {
   const { lens, baseGroupId, groups, sourceChannels, disabled, onChange } =
     props;
   const groupFieldId = React.useId();
-  const choices = groups.filter((group) => group.id !== baseGroupId);
+  // Keep the lens's group listed even if it became the waypoint's own.
+  const choices = groups.filter(
+    (group) => group.id !== baseGroupId || group.id === lens?.groupId,
+  );
 
   return (
     <section
@@ -95,7 +97,7 @@ export function WaypointLensSettings(props: {
             onChange(
               lens
                 ? undefined
-                : { groupId: choices[0].id, radius: DEFAULT_RADIUS_PX },
+                : { groupId: choices[0].id, radius: LENS_DEFAULT_RADIUS_PX },
             )
           }
         />
@@ -110,19 +112,19 @@ export function WaypointLensSettings(props: {
             groups={choices}
             sourceChannels={sourceChannels}
             selectedId={lens.groupId}
-            onSelect={(groupId) => onChange({ ...lens, groupId })}
+            onSelect={(groupId) => onChange(patchLens(lens, { groupId }))}
             disabled={disabled}
             ariaLabel="Lens channel group"
           />
           <LensSlider
             label="Size"
             min={LENS_RADIUS_MIN_PX}
-            max={300}
+            max={LENS_RADIUS_MAX_PX}
             step={1}
             value={lens.radius}
             format={(radius) => `${radius} px`}
             disabled={disabled}
-            onSave={(radius) => onChange({ ...lens, radius })}
+            onSave={(radius) => onChange(patchLens(lens, { radius }))}
           />
           <LensSlider
             label="Magnification"

@@ -4,6 +4,8 @@
  * for these functions (avoids a runtime cycle).
  */
 
+import { lensFromMinerva } from "../waypoints/lensConfig";
+
 /** Legacy story.json / exhibit keys on a single waypoint object (`shapes` → `shapeIds`, etc.). */
 export function normalizeWaypointRecord(
   raw: Record<string, unknown>,
@@ -29,6 +31,10 @@ export function normalizeWaypointRecord(
     typeof (w as { Group?: unknown }).Group === "string"
   ) {
     w.groupId = (w as { Group: string }).Group;
+  }
+  if (!("lens" in w)) {
+    const lens = lensFromMinerva(w.Lensing);
+    if (lens) w.lens = lens;
   }
   if (!("thumbnail" in w) || w.thumbnail == null) {
     w.thumbnail = "";

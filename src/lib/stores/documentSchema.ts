@@ -287,7 +287,10 @@ const ClassViewSchema = z.object({
     .default([]),
 });
 
-/** A circle on the image that shows another channel group; readers drag it. */
+/**
+ * A circle on the image that shows another channel group; readers drag it.
+ * Minerva 1.x's `Lensing: {Group, Rad}` (see `lensFromMinerva`).
+ */
 const WaypointLensSchema = z.object({
   /** Group drawn inside the lens; references {@link ChannelGroup.id}. */
   groupId: IdSchema,
