@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DOE6zvPD.js","./pako.esm-KbdoS3Oq.js","./lerc-ucqh8rJm.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Bz1hIL6o.js","./pako.esm-KbdoS3Oq.js","./lerc-DHgV1_r6.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -4945,13 +4945,13 @@ let __tla = (async () => {
         invariant();
       }
       if (match === void 0) return;
-      const selected2 = opts.select ? opts.select(match) : match;
+      const selected = opts.select ? opts.select(match) : match;
       if (opts.structuralSharing ?? router.options.defaultStructuralSharing) {
-        const shared = replaceEqualDeep(previousResult.current, selected2);
+        const shared = replaceEqualDeep(previousResult.current, selected);
         previousResult.current = shared;
         return shared;
       }
-      return selected2;
+      return selected;
     });
   }
   function useLoaderData(opts) {
@@ -13217,13 +13217,13 @@ let __tla = (async () => {
     const router = useRouter();
     const previousResult = reactExports.useRef(void 0);
     return useStore$1(router.stores.location, (location2) => {
-      const selected2 = (opts == null ? void 0 : opts.select) ? opts.select(location2) : location2;
+      const selected = (opts == null ? void 0 : opts.select) ? opts.select(location2) : location2;
       if ((opts == null ? void 0 : opts.structuralSharing) ?? router.options.defaultStructuralSharing) {
-        const shared = replaceEqualDeep(previousResult.current, selected2);
+        const shared = replaceEqualDeep(previousResult.current, selected);
         previousResult.current = shared;
         return shared;
       }
-      return selected2;
+      return selected;
     });
   }
   var createRoot;
@@ -22469,7 +22469,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "40a68820872c6832f029c618fdc706a78e16bd7e",
+    "VITE_APP_GIT_SHA": "f330985b6f3edf6b2dca37bef28c44ee9b3ee4ee",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82543,26 +82543,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-D3Dc5elQ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-BWV0p-Y6.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-CWG67VcV.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-D5kBcP4f.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CMNwyrlP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg--6fnlzsw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DOE6zvPD.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-vWTI4RHE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-ucqh8rJm.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Bz1hIL6o.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-v2VCTWg-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DHgV1_r6.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BgeF_wkM.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Cv7IqryG.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DLyt-hW7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BJIbJr8R.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -99337,18 +99337,16 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   }
   const CONTROLS = "button, input, select, textarea, a, label[for], [contenteditable='true']";
-  const onOwnCard = (e2) => e2.target.closest("[data-card]") === e2.currentTarget;
+  const inCard = (e2) => e2.currentTarget.contains(e2.target);
   function card(onSelect, opts) {
     const onClick = (e2) => {
-      if (!onOwnCard(e2)) return;
-      if ((opts == null ? void 0 : opts.controls) || !e2.target.closest(CONTROLS)) onSelect();
+      if (inCard(e2) && !e2.target.closest(CONTROLS)) onSelect();
     };
     return {
-      "data-card": "",
       onClick,
       onFocus: (opts == null ? void 0 : opts.focus) ? (e2) => {
         const target = e2.target;
-        if (onOwnCard(e2) && target.matches(":focus-visible")) onSelect();
+        if (inCard(e2) && target.matches(":focus-visible")) onSelect();
       } : void 0
     };
   }
@@ -102453,67 +102451,66 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  const head$1 = "_head_wagsw_2";
-  const sectionLabel$1 = "_sectionLabel_wagsw_10";
-  const fold = "_fold_wagsw_23";
-  const name$3 = "_name_wagsw_28";
-  const count$2 = "_count_wagsw_33";
-  const groups = "_groups_wagsw_38";
-  const list$4 = "_list_wagsw_48";
-  const imageLines = "_imageLines_wagsw_49";
-  const group$2 = "_group_wagsw_38";
-  const active = "_active_wagsw_81";
-  const addingBar = "_addingBar_wagsw_92";
-  const addingImages = "_addingImages_wagsw_105";
-  const addingText = "_addingText_wagsw_126";
-  const addingFrame = "_addingFrame_wagsw_136";
-  const addingDim = "_addingDim_wagsw_142";
-  const eyeCell = "_eyeCell_wagsw_147";
-  const nameBox = "_nameBox_wagsw_158";
-  const line = "_line_wagsw_187";
-  const groupActs = "_groupActs_wagsw_193";
-  const chLines = "_chLines_wagsw_204";
-  const chLine = "_chLine_wagsw_204";
-  const selected = "_selected_wagsw_236";
-  const lineLabel = "_lineLabel_wagsw_252";
-  const lineHandle = "_lineHandle_wagsw_258";
-  const lineEye = "_lineEye_wagsw_269";
-  const moreSlot = "_moreSlot_wagsw_306";
-  const chImage = "_chImage_wagsw_317";
-  const sepRule = "_sepRule_wagsw_332";
-  const addChip = "_addChip_wagsw_341";
-  const imagesHead = "_imagesHead_wagsw_360";
-  const eyeWithNote = "_eyeWithNote_wagsw_371";
-  const imageOpacity = "_imageOpacity_wagsw_378";
-  const imageBody = "_imageBody_wagsw_388";
-  const tiles = "_tiles_wagsw_395";
-  const noMatch = "_noMatch_wagsw_403";
-  const imageSearch = "_imageSearch_wagsw_411";
-  const nameBody = "_nameBody_wagsw_412";
-  const nameFilter = "_nameFilter_wagsw_412";
-  const imageBodyInline = "_imageBodyInline_wagsw_427";
-  const optHead = "_optHead_wagsw_433";
-  const recolorSlot = "_recolorSlot_wagsw_434";
-  const lockCol = "_lockCol_wagsw_448";
-  const lockSwitch = "_lockSwitch_wagsw_456";
-  const aimWrap = "_aimWrap_wagsw_494";
-  const aimField = "_aimField_wagsw_502";
-  const aimOff = "_aimOff_wagsw_516";
-  const aimText = "_aimText_wagsw_520";
-  const aimNone = "_aimNone_wagsw_526";
-  const swatch$1 = "_swatch_wagsw_531";
-  const swatchEmpty = "_swatchEmpty_wagsw_540";
-  const aimClear = "_aimClear_wagsw_545";
-  const aimMissed = "_aimMissed_wagsw_558";
-  const pickTabs = "_pickTabs_wagsw_562";
-  const pickTab = "_pickTab_wagsw_562";
-  const nameList = "_nameList_wagsw_610";
-  const nameNone = "_nameNone_wagsw_617";
-  const nameOption = "_nameOption_wagsw_622";
-  const optRun = "_optRun_wagsw_633";
-  const draggedChip = "_draggedChip_wagsw_659";
-  const leaving = "_leaving_wagsw_673";
-  const dropGap$1 = "_dropGap_wagsw_689";
+  const head$1 = "_head_df166_2";
+  const sectionLabel$1 = "_sectionLabel_df166_10";
+  const fold = "_fold_df166_23";
+  const name$3 = "_name_df166_28";
+  const count$2 = "_count_df166_33";
+  const groups = "_groups_df166_38";
+  const list$4 = "_list_df166_48";
+  const imageLines = "_imageLines_df166_49";
+  const group$2 = "_group_df166_38";
+  const active = "_active_df166_81";
+  const addingBar = "_addingBar_df166_92";
+  const addingImages = "_addingImages_df166_105";
+  const addingText = "_addingText_df166_126";
+  const addingFrame = "_addingFrame_df166_136";
+  const addingDim = "_addingDim_df166_142";
+  const eyeCell = "_eyeCell_df166_147";
+  const nameBox = "_nameBox_df166_158";
+  const line = "_line_df166_187";
+  const groupActs = "_groupActs_df166_193";
+  const chLines = "_chLines_df166_204";
+  const chLine = "_chLine_df166_204";
+  const lineLabel = "_lineLabel_df166_237";
+  const lineHandle = "_lineHandle_df166_243";
+  const lineEye = "_lineEye_df166_254";
+  const moreSlot = "_moreSlot_df166_291";
+  const chImage = "_chImage_df166_302";
+  const sepRule = "_sepRule_df166_317";
+  const addChip = "_addChip_df166_326";
+  const imagesHead = "_imagesHead_df166_345";
+  const eyeWithNote = "_eyeWithNote_df166_356";
+  const imageOpacity = "_imageOpacity_df166_363";
+  const imageBody = "_imageBody_df166_373";
+  const tiles = "_tiles_df166_380";
+  const noMatch = "_noMatch_df166_388";
+  const imageSearch = "_imageSearch_df166_396";
+  const nameBody = "_nameBody_df166_397";
+  const nameFilter = "_nameFilter_df166_397";
+  const imageBodyInline = "_imageBodyInline_df166_412";
+  const optHead = "_optHead_df166_418";
+  const recolorSlot = "_recolorSlot_df166_419";
+  const lockCol = "_lockCol_df166_433";
+  const lockSwitch = "_lockSwitch_df166_441";
+  const aimWrap = "_aimWrap_df166_479";
+  const aimField = "_aimField_df166_487";
+  const aimOff = "_aimOff_df166_501";
+  const aimText = "_aimText_df166_505";
+  const aimNone = "_aimNone_df166_511";
+  const swatch$1 = "_swatch_df166_516";
+  const swatchEmpty = "_swatchEmpty_df166_525";
+  const aimClear = "_aimClear_df166_530";
+  const aimMissed = "_aimMissed_df166_543";
+  const pickTabs = "_pickTabs_df166_547";
+  const pickTab = "_pickTab_df166_547";
+  const nameList = "_nameList_df166_595";
+  const nameNone = "_nameNone_df166_602";
+  const nameOption = "_nameOption_df166_607";
+  const optRun = "_optRun_df166_618";
+  const draggedChip = "_draggedChip_df166_644";
+  const leaving = "_leaving_df166_658";
+  const dropGap$1 = "_dropGap_df166_674";
   const styles$p = {
     head: head$1,
     sectionLabel: sectionLabel$1,
@@ -102536,7 +102533,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     groupActs,
     chLines,
     chLine,
-    selected,
     lineLabel,
     lineHandle,
     lineEye,
@@ -102584,11 +102580,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       chip: props.editing,
       root: {
         ...props.root,
-        ...card(props.onSelect, {
-          focus: true,
-          controls: true
-        }),
-        className: cx(styles$p.chLine, minervaTheme.quietRow, props.selected && styles$p.selected, (_a2 = props.root) == null ? void 0 : _a2.className)
+        className: cx(styles$p.chLine, minervaTheme.quietRow, (_a2 = props.root) == null ? void 0 : _a2.className)
       },
       label: jsxRuntimeExports.jsxs("div", {
         className: styles$p.lineLabel,
@@ -102613,11 +102605,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           }) : null,
           jsxRuntimeExports.jsx(ChannelChip, {
             ...chip2,
-            pressed: props.selected,
-            ariaLabel: `Select ${chip2.name}`,
-            blocked: false,
             unused: false,
-            onClick: void 0,
             drag
           })
         ]
@@ -102957,8 +102945,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         member: m2,
         chip: face,
         editing,
-        selected: props.selected === m2.id,
-        onSelect: () => props.setSelected(m2.id),
         actions: jsxRuntimeExports.jsx(ChannelMenu, {
           chip: editing,
           state
@@ -102973,7 +102959,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }, m2.key) : null;
     };
     return jsxRuntimeExports.jsxs("li", {
-      ...card(() => open2 ? props.setSelected(null) : expand()),
+      ...card(() => {
+        if (!open2) expand();
+      }),
       ref: drop.setNodeRef,
       className: cx(styles$p.group, open2 && styles$p.active, props.adding && (adding ? styles$p.addingFrame : styles$p.addingDim)),
       children: [
@@ -103113,8 +103101,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         jsxRuntimeExports.jsx(LineEditor, {
           editing: props.editing,
           chip: chip2,
-          selected: props.selected,
-          onSelect: props.onSelect,
           actions: props.actions,
           mid: props.mid,
           root: {
@@ -103217,16 +103203,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       })
     });
   }
-  function groupTrash(group2, channel) {
+  function groupTrash(group2) {
     if (!group2) return {
       label: "Select a group to delete"
     };
-    if (channel) {
-      return {
-        label: `Remove ${channel.name} from ${group2.name}`,
-        run: () => channelActions.removeFromGroup(group2.id, channel.id)
-      };
-    }
     return {
       label: `Delete ${group2.name}`,
       run: () => {
@@ -103236,13 +103216,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
-  function imageTrash(state, sel, removeImage) {
-    const image2 = sel && state.images.find((im) => im.id === sel.imageId);
+  function imageTrash(state, imageId, removeImage) {
+    const image2 = state.images.find((im) => im.id === imageId);
     if (!image2) return {
       label: "Select an image to delete"
-    };
-    if (sel.channel) return {
-      label: "Channels can't be removed from an image"
     };
     const name2 = state.imageLabels.get(image2.id) ?? "Image";
     return {
@@ -103272,10 +103249,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         groupId: state.activeGroupId
       });
     }
-    const patchUi = (patch2) => setUi((u2) => Object.entries(patch2).some(([k2, v2]) => u2[k2] !== v2) ? {
+    const patchUi = (patch2) => setUi((u2) => ({
       ...u2,
       ...patch2
-    } : u2);
+    }));
     const group2 = state.activeGroup;
     const addingGroup = ui2.adding ? group2 : void 0;
     const adding = Boolean(addingGroup);
@@ -103283,18 +103260,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const setAdding = (on2) => patchUi({
       adding: on2
     });
-    const member = group2 && ui2.channel ? groupMembers(state, group2).find((m2) => m2.id === ui2.channel) : void 0;
-    const [picked, setPicked] = reactExports.useState(null);
-    const selectImage = (imageId, channel = null) => setPicked((p2) => (p2 == null ? void 0 : p2.imageId) === imageId && p2.channel === channel ? p2 : {
-      imageId,
-      channel
-    });
-    const imageSel = picked && {
-      imageId: picked.imageId,
-      channel: picked.channel && isDrawnOwnStyle(state, picked.channel) ? picked.channel : null
-    };
-    const imageChannel = (imageSel == null ? void 0 : imageSel.channel) ?? null;
-    const groupChannel = (member == null ? void 0 : member.id) ?? null;
+    const [selectedImage, selectImage] = reactExports.useState(null);
     const firstSearch = reactExports.useRef(null);
     reactExports.useEffect(() => {
       var _a2;
@@ -103317,24 +103283,14 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             ...u2,
             optimizing: false
           }));
-          else if (groupChannel) setUi((u2) => ({
-            ...u2,
-            channel: null
-          }));
-          else if (imageChannel) setPicked((p2) => p2 && {
-            ...p2,
-            channel: null
-          });
-          else setPicked(null);
+          else selectImage(null);
         });
       };
       addEventListener("keydown", onKey);
       return () => removeEventListener("keydown", onKey);
     }, [
       adding,
-      optimizing,
-      groupChannel,
-      imageChannel
+      optimizing
     ]);
     const shared = {
       state,
@@ -103354,7 +103310,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       picking: adding,
       imagesClassName: addingGroup ? styles$p.addingImages : void 0,
-      selectedImageId: (imageSel == null ? void 0 : imageSel.imageId) ?? null,
+      selectedImageId: selectedImage,
       onSelectImage: adding ? void 0 : selectImage,
       dockAfter: showGroups ? jsxRuntimeExports.jsxs("section", {
         className: styles$p.groups,
@@ -103367,7 +103323,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             onToggle: () => setGroupsFolded(!groupsFolded),
             children: [
               jsxRuntimeExports.jsx(HeaderTrash, {
-                ...groupTrash(group2, member)
+                ...groupTrash(group2)
               }),
               jsxRuntimeExports.jsx(PanelIconButton, {
                 variant: "row",
@@ -103389,10 +103345,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             setAdding,
             renaming,
             setRenaming,
-            selected: groupChannel,
-            setSelected: (channel) => patchUi({
-              channel
-            }),
             optimizeMode: optimizing,
             setOptimizeMode: (on2) => patchUi({
               optimizing: on2
@@ -103410,7 +103362,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             onToggle: () => setImagesFolded(!imagesFolded),
             children: [
               jsxRuntimeExports.jsx(HeaderTrash, {
-                ...imageTrash(state, imageSel, removeImage)
+                ...imageTrash(state, selectedImage, removeImage)
               }),
               jsxRuntimeExports.jsx(PanelIconButton, {
                 variant: "row",
@@ -103473,8 +103425,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       },
       renderImageBody: (image2) => jsxRuntimeExports.jsx(ImageChips, {
         ...shared,
-        selected: (imageSel == null ? void 0 : imageSel.imageId) === image2.id ? imageSel.channel : null,
-        onSelect: (channel) => selectImage(image2.id, channel),
         addTo: addingGroup,
         units: unitsOf(image2),
         query: queries.get(image2.id) ?? ""
@@ -103630,9 +103580,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             return editing ? jsxRuntimeExports.jsx(OwnLine, {
               state,
               tile: t2,
-              editing,
-              selected: props.selected === t2.unit.id,
-              onSelect: () => props.onSelect(t2.unit.id)
+              editing
             }, `${t2.unit.key}:${editing.key}`) : null;
           })
         }) : null
@@ -103651,8 +103599,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsx(LineEditor, {
       editing: props.editing,
       chip: t2.chip,
-      selected: props.selected,
-      onSelect: props.onSelect,
       actions: jsxRuntimeExports.jsx(ChannelMenu, {
         chip: props.editing,
         state
@@ -246975,11 +246921,11 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       error: "Markers CSV is empty."
     };
     const header = rows2[0] ?? [];
-    const selected2 = (columns == null ? void 0 : columns.name) || guessMarkerName(header);
+    const selected = (columns == null ? void 0 : columns.name) || guessMarkerName(header);
     let data2 = rows2;
     let nameCol = 0;
-    if (selected2 && header.includes(selected2)) {
-      nameCol = header.indexOf(selected2);
+    if (selected && header.includes(selected)) {
+      nameCol = header.indexOf(selected);
       data2 = rows2.slice(1);
     } else if (/^\d+$/.test(header[0] ?? "") && header.length >= 2) {
       nameCol = header.length - 1;
@@ -248115,10 +248061,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       label: "DICOMweb"
     }
   ];
-  function FormatChip({ label: label2, selected: selected2, suggested, muted, onClick }) {
+  function FormatChip({ label: label2, selected, suggested, muted, onClick }) {
     return jsxRuntimeExports.jsx(PanelActionButton, {
-      "aria-pressed": selected2,
-      className: cx(selected2 && styles$s.typeChipActive, suggested && styles$s.typeChipSuggested, muted && styles$s.typeChipMuted),
+      "aria-pressed": selected,
+      className: cx(selected && styles$s.typeChipActive, suggested && styles$s.typeChipSuggested, muted && styles$s.typeChipMuted),
       onClick,
       children: label2
     });
@@ -248161,12 +248107,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }
     return `Image ${index2 + 1}`;
   }
-  function resolveImportRole(selected2, pathOrName) {
+  function resolveImportRole(selected, pathOrName) {
     const leaf = (pathOrName.split(/[\\/]/).pop() ?? pathOrName).toLowerCase();
     if (/(?:^|[^a-z0-9])(?:masks?|labels?|labelmap|segmentation|segs?)(?:[^a-z0-9]|$)/.test(leaf)) {
       return "segmentation";
     }
-    return selected2;
+    return selected;
   }
   function inferFormat(pending2) {
     if (pending2.kind === "local") return "ome-tiff";
@@ -250262,8 +250208,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-14T15:50:00.984Z";
-    const sha = "40a68820872c6832f029c618fdc706a78e16bd7e";
+    const iso = "2026-12-14T16:30:57.772Z";
+    const sha = "f330985b6f3edf6b2dca37bef28c44ee9b3ee4ee";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -254973,9 +254919,9 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       shapeIds: selectedIds,
       groupId: layersPanelSelectedGroupId
     });
-    const selected2 = new Set(selectedIds);
-    if (selected2.size === 0) return;
-    const toCopy = shapes.filter((s2) => selected2.has(s2.id));
+    const selected = new Set(selectedIds);
+    if (selected.size === 0) return;
+    const toCopy = shapes.filter((s2) => selected.has(s2.id));
     if (toCopy.length === 0) return;
     try {
       await writeShapesToSystemClipboard(toCopy);
@@ -280532,9 +280478,9 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return (tree) => {
       if (!rewrite || typeof rewrite !== "function") return;
       if (selector && typeof selector === "string") {
-        const selected2 = selectAll(selector, tree);
-        if (selected2 && selected2.length > 0) {
-          visit$1(tree, selected2, (node2, index2, parent2) => {
+        const selected = selectAll(selector, tree);
+        if (selected && selected.length > 0) {
+          visit$1(tree, selected, (node2, index2, parent2) => {
             rewrite(node2, index2, parent2);
           });
         }
@@ -300568,7 +300514,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       left: "-9999px"
     };
     document.body.appendChild(el2);
-    const selected2 = document.getSelection().rangeCount > 0 ? document.getSelection().getRangeAt(0) : false;
+    const selected = document.getSelection().rangeCount > 0 ? document.getSelection().getRangeAt(0) : false;
     el2.select();
     let isCopy = false;
     try {
@@ -300578,9 +300524,9 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       isCopy = false;
     }
     document.body.removeChild(el2);
-    if (selected2 && document.getSelection) {
+    if (selected && document.getSelection) {
       document.getSelection().removeAllRanges();
-      document.getSelection().addRange(selected2);
+      document.getSelection().addRange(selected);
     }
     cb2 && cb2(isCopy);
   }
