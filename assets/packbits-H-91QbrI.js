@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from './decoder.worker-CES_wn6p.js';
+import { B as BaseDecoder } from './decoder.worker-BOIbfVDL.js';
 
 class PackbitsDecoder extends BaseDecoder {
   decodeBlock(buffer) {

@@ -4006,7 +4006,7 @@ const objectType = ZodObject.create;
 const unionType = ZodUnion.create;
 const discriminatedUnionType = ZodDiscriminatedUnion.create;
 ZodIntersection.create;
-const tupleType = ZodTuple.create;
+ZodTuple.create;
 const literalType = ZodLiteral.create;
 const enumType = ZodEnum.create;
 ZodPromise.create;
@@ -4023,8 +4023,6 @@ const coerce = {
     bigint: ((arg) => ZodBigInt.create({ ...arg, coerce: true })),
     date: ((arg) => ZodDate.create({ ...arg, coerce: true })),
 };
-
-const DEFAULT_DENSITY = 0.1;
 
 function normalizeWaypointRecord(raw) {
   const w = { ...raw };
@@ -4049,23 +4047,6 @@ function normalizeFeatureTableSource(raw) {
   const s = raw;
   if ("kind" in s || typeof s.handleKey !== "string") return s;
   return { kind: "local", handleKey: s.handleKey };
-}
-const isRecord = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-function normalizeVolumeImage(image) {
-  if (!isRecord(image) || !isRecord(image.source)) return image;
-  if (image.source.kind !== "volume" || !Array.isArray(image.channels)) {
-    return image;
-  }
-  let changed = false;
-  const channels = image.channels.map((ch) => {
-    if (!isRecord(ch) || !("floatRange" in ch)) return ch;
-    const dtype = ch.sourceDataTypeId;
-    if (typeof dtype === "string" && /float/i.test(dtype)) return ch;
-    changed = true;
-    const { floatRange: _range, sourceDistribution: _hist, ...rest } = ch;
-    return rest;
-  });
-  return changed ? { ...image, channels } : image;
 }
 function normalizeRawShape(shape) {
   if (shape === null || typeof shape !== "object" || Array.isArray(shape)) {
@@ -4109,9 +4090,6 @@ function preprocessDocumentDataRaw(raw) {
   }
   const shapes = next.shapes;
   const waypoints = next.waypoints;
-  if (Array.isArray(next.images)) {
-    next = { ...next, images: next.images.map(normalizeVolumeImage) };
-  }
   if (Array.isArray(shapes)) {
     next = {
       ...next,
@@ -4259,37 +4237,11 @@ const ImageSourceDicomWebSchema = objectType({
   series: stringType(),
   modality: stringType()
 });
-const RenderModeSchema = enumType(["dvr", "mip", "iso"]);
-const VolumeSplatsSchema = objectType({
-  groupId: IdSchema,
-  channelId: IdSchema.optional(),
-  /** Render mode the splats reproduce. */
-  renderMode: RenderModeSchema,
-  /** Density the volume rendering used (it changes the look in "dvr"). */
-  density: numberType().positive().optional(),
-  url: stringType().min(1),
-  count: numberType().int().positive(),
-  /** Held-out PSNR (dB) of the splats against the volume render. */
-  psnr: numberType().optional()
-});
-const ImageSourceVolumeSchema = objectType({
-  kind: literalType("volume"),
-  /** http(s) URL, or a path relative to `document.json`. */
-  url: stringType().min(1),
-  /**
-   * Authoring only: a local file (handle in Dexie `handles`), read instead of
-   * `url`. Story export copies it beside document.json as `url` and drops this.
-   */
-  handleKey: stringType().min(1).optional(),
-  format: literalType("ims"),
-  splats: arrayType(VolumeSplatsSchema).optional()
-});
 const ImageSourceSchema = discriminatedUnionType("kind", [
   ImageSourceJpegSchema,
   ImageSourceUrlSchema,
   ImageSourceLocalSchema,
-  ImageSourceDicomWebSchema,
-  ImageSourceVolumeSchema
+  ImageSourceDicomWebSchema
 ]);
 const ImageSchema = objectType({
   id: IdSchema,
@@ -4382,24 +4334,6 @@ const ClassViewSchema = objectType({
   visibility: ClassVisibilitySchema,
   colors: arrayType(objectType({ name: stringType(), color: ColorSchema })).default([])
 });
-const Vec3Schema = tupleType([numberType(), numberType(), numberType()]);
-const View3dSchema = objectType({
-  camera: tupleType([
-    numberType(),
-    numberType(),
-    numberType(),
-    numberType(),
-    numberType(),
-    numberType()
-  ]),
-  // Stories saved by early 3D builds stored only the camera.
-  clipMin: Vec3Schema.default([0, 0, 0]),
-  clipMax: Vec3Schema.default([1, 1, 1]),
-  renderMode: RenderModeSchema.default("dvr"),
-  density: numberType().positive().default(DEFAULT_DENSITY),
-  /** Depth fade, 0 (off) to 1: colour dims with distance from the camera. */
-  depthCue: numberType().min(0).max(1).default(0)
-});
 const waypointObjectZ = objectType({
   id: IdSchema,
   groupId: IdSchema.optional(),
@@ -4410,9 +4344,7 @@ const waypointObjectZ = objectType({
   viewport: ViewportSchema,
   shapeIds: arrayType(IdSchema),
   /** No entry for a mask means every class in the table palette. */
-  classViews: arrayType(ClassViewSchema).default([]),
-  /** Set when the waypoint was saved on a 3D volume. */
-  view3d: View3dSchema.optional()
+  classViews: arrayType(ClassViewSchema).default([])
 });
 const WaypointSchema = preprocessType((raw) => {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
