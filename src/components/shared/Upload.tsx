@@ -131,8 +131,8 @@ export type UploadSlots = {
   split?: { dock: boolean; body: boolean };
   /** Picking channels for a group: each image's rename and actions are off. */
   picking?: boolean;
-  /** On the scrolling body (e.g. a frame while picking). */
-  bodyClassName?: string;
+  /** On the image cards' list (e.g. a frame while picking). */
+  imagesClassName?: string;
 };
 
 type UploadProps = UploadSlots & {
@@ -371,7 +371,7 @@ const Upload = (props: UploadProps) => {
     onSelectImage,
     split = { dock: true, body: true },
     picking = false,
-    bodyClassName,
+    imagesClassName,
   } = props;
 
   const [pointTarget, setPointTarget] = useState<PointTarget | null>(null);
@@ -426,6 +426,7 @@ const Upload = (props: UploadProps) => {
     if (!pointTarget && !addAt) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      e.preventDefault();
       setPointTarget(null);
       setAddAt(null);
     };
@@ -1284,12 +1285,17 @@ const Upload = (props: UploadProps) => {
                 panel.authorPanelBody,
                 panel.thinScrollbar,
                 split.body ? styles.splitGrow : styles.splitFixed,
-                bodyClassName,
               )}
             >
               {bodyBefore?.({ addImage: toggleAdd, removeImage })}
               {split.body && imageCards.length > 0 ? (
-                <div className={cx(styles.stack, styles.stackLines)}>
+                <div
+                  className={cx(
+                    styles.stack,
+                    styles.stackLines,
+                    imagesClassName,
+                  )}
+                >
                   {imageCards}
                 </div>
               ) : null}

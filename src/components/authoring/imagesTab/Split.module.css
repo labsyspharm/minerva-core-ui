@@ -95,8 +95,6 @@
   top: 32px;
   z-index: 2;
   display: flex;
-  /* Room for the first image's focused search ring. */
-  margin-bottom: 6px;
   align-items: center;
   gap: 6px;
   /* Text starts where image and group names do (36px column + 6px gap). */
@@ -104,12 +102,25 @@
   background: color-mix(in srgb, var(--minerva-blue) 22%, var(--minerva-paper));
   color: var(--minerva-ink);
   font-size: 12px;
-  /* The frame's top edge: the images body's outline starts under the sticky
-     header and bar, which cover it. */
+  /* The frame's top and sides; the images under it (.addingImages) go on. */
   box-shadow:
     inset 0 2px 0 var(--minerva-blue),
     inset 2px 0 0 var(--minerva-blue),
     inset -2px 0 0 var(--minerva-blue);
+}
+
+/* The rest of the frame. On the image list, not its scrolling body, whose
+   edge runs past the bar into the scrollbar's gutter. */
+.addingImages {
+  box-shadow:
+    inset 2px 0 0 var(--minerva-blue),
+    inset -2px 0 0 var(--minerva-blue),
+    inset 0 -2px 0 var(--minerva-blue);
+}
+
+.addingImages::after {
+  content: "";
+  height: 8px;
 }
 
 .addingText {

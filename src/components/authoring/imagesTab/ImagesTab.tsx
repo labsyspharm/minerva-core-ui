@@ -36,6 +36,7 @@ import {
   groupMembers,
   groupsUsing,
   imageUnits,
+  type Member,
   type Unit,
 } from "@/lib/imaging/channelUnits";
 import {
@@ -125,9 +126,15 @@ function HeaderTrash(props: Trash) {
   );
 }
 
-/** Deletes the open group. */
-function groupTrash(group?: ChannelGroup): Trash {
+/** Deletes the open group, or removes its selected channel. */
+function groupTrash(group?: ChannelGroup, channel?: Member): Trash {
   if (!group) return { label: "Select a group to delete" };
+  if (channel) {
+    return {
+      label: `Remove ${channel.name} from ${group.name}`,
+      run: () => channelActions.removeFromGroup(group.id, channel.id),
+    };
+  }
   return {
     label: `Delete ${group.name}`,
     run: () => {
@@ -161,7 +168,8 @@ function imageTrash(
  * Each image's eye hides or shows it. A group's "+/−" turns the image tiles
  * into its add list (`adding`): a click adds or removes a channel, until
  * Done or Escape. A click on a card selects it, and Escape steps back out.
- * Each header's trash deletes the open group or the selected image.
+ * The Groups trash deletes the open group (or removes its selected channel),
+ * the Images trash the selected image.
  */
 export function ImagesTab(props: {
   renderUpload: (slots: UploadSlots) => ReactNode;
@@ -217,25 +225,32 @@ export function ImagesTab(props: {
         : null,
   };
   const imageChannel = imageSel?.channel ?? null;
+  const groupChannel = member?.id ?? null;
   const firstSearch = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!adding) return;
     setImagesFolded(false);
     firstSearch.current?.focus();
   }, [adding]);
-  // Escape ends adding, then optimizing, then deselects a channel, then an
-  // image. The search box's own Escape comes first.
+  // Escape steps back one thing: adding, optimizing, the group's channel, the
+  // image's channel, then the image.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (adding) return setUi((u) => ({ ...u, adding: false }));
-      if (optimizing) return setUi((u) => ({ ...u, optimizing: false }));
-      setUi((u) => ({ ...u, channel: null }));
-      setPicked((p) => (p && imageChannel ? { ...p, channel: null } : null));
+      if (e.key !== "Escape") return;
+      // After the other window listeners (Arrange, Upload's fly-out), which
+      // mark an Escape they take as handled.
+      setTimeout(() => {
+        if (e.defaultPrevented) return;
+        if (adding) setUi((u) => ({ ...u, adding: false }));
+        else if (optimizing) setUi((u) => ({ ...u, optimizing: false }));
+        else if (groupChannel) setUi((u) => ({ ...u, channel: null }));
+        else if (imageChannel) setPicked((p) => p && { ...p, channel: null });
+        else setPicked(null);
+      });
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [adding, optimizing, imageChannel]);
+  }, [adding, optimizing, groupChannel, imageChannel]);
   const shared: Shared = { state, onWarm };
   const showGroups = state.images.length > 0 || state.groups.length > 0;
   const label = (image: Image) => state.imageLabels.get(image.id) ?? "Image";
@@ -249,9 +264,10 @@ export function ImagesTab(props: {
       body: !imagesFolded,
     },
     picking: adding,
-    bodyClassName: addingGroup ? styles.addingFrame : undefined,
+    imagesClassName: addingGroup ? styles.addingImages : undefined,
     selectedImageId: imageSel?.imageId ?? null,
-    onSelectImage: selectImage,
+    // Not while adding: focusing the first search would select its image.
+    onSelectImage: adding ? undefined : selectImage,
     dockAfter: showGroups ? (
       <section className={styles.groups} aria-label="Channel groups">
         <SectionHead
@@ -260,7 +276,7 @@ export function ImagesTab(props: {
           count={state.groups.length}
           onToggle={() => setGroupsFolded(!groupsFolded)}
         >
-          <HeaderTrash {...groupTrash(group)} />
+          <HeaderTrash {...groupTrash(group, member)} />
           <PanelIconButton
             variant="row"
             title="New group from view"
@@ -280,7 +296,7 @@ export function ImagesTab(props: {
             setAdding={setAdding}
             renaming={renaming}
             setRenaming={setRenaming}
-            selected={member?.id ?? null}
+            selected={groupChannel}
             setSelected={(channel) => patchUi({ channel })}
             optimizeMode={optimizing}
             setOptimizeMode={(on) => patchUi({ optimizing: on })}

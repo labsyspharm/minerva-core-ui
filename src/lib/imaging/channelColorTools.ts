@@ -245,11 +245,15 @@ export async function optimizeGroupColors(
       keep,
       names,
     );
-    const marked = new Map(tools.hints.get(groupId));
-    for (const [id, h] of marked) {
-      marked.set(id, { ...h, missed: missed.has(id) });
+    // Only the names this run aimed at (still the row's) are met or missed.
+    if (names.size) {
+      const marked = new Map(tools.hints.get(groupId));
+      for (const [id, name] of names) {
+        if (marked.get(id)?.name !== name) continue;
+        marked.set(id, { name, missed: missed.has(id) });
+      }
+      update({ hints: new Map(tools.hints).set(groupId, marked) });
     }
-    update({ hints: new Map(tools.hints).set(groupId, marked) });
     // By row id: rows may have come or gone while it ran.
     const byRow = new Map(group.channels.map((gc, i) => [gc.id, colors[i]]));
     const next = useDocumentStore.getState().channelGroups.map((g) =>
