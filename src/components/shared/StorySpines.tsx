@@ -13,7 +13,7 @@ export function StorySpines() {
           className={styles.spine}
           style={{
             height: `${frac * 100}%`,
-            background: `var(--cloth-${SPINE_CLOTH[i]})`,
+            background: `var(--minerva-cloth-${SPINE_CLOTH[i]})`,
           }}
         />
       ))}

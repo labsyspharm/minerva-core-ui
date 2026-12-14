@@ -1,6 +1,11 @@
 import * as React from "react";
-import { PlusIcon } from "@/components/shared/common/PlusIcon";
+import { cx } from "@/components/shared/cx";
+import InfoIcon from "@/components/shared/icons/info.svg?react";
+import PlusIcon from "@/components/shared/icons/plus.svg?react";
+import TrashIcon from "@/components/shared/icons/trash.svg?react";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
+import { PanelIconButton } from "@/components/shared/panel/PanelButtons";
 import type {
   OmeImportRequest,
   OmeImportResult,
@@ -20,11 +25,12 @@ import {
 } from "@/lib/storyExport/importStoryFolder";
 import { buildStamp } from "@/lib/version/buildStamp";
 import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
-import { rootRouteApi } from "@/router/appRouter";
+import { rootRouteApi, useUrlSrc } from "@/router/appRouter";
 import styles from "./MinervaLibraryPage.module.css";
 
 const APP_TAB_TITLE_PREFIX = "Minerva";
 const BUILD_STAMP = buildStamp();
+const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
 
 /**
  * s3://lsp-private-data/Minerva/CRC01/document.json
@@ -94,18 +100,13 @@ export function ConsumePendingLibraryImport({
 }
 
 function formatShortDate(iso: string): string {
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-      year:
-        d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
-    });
-  } catch {
-    return "";
-  }
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
+  });
 }
 
 function ShelfBoard() {
@@ -177,7 +178,7 @@ function GhostBooks({ bayIndex }: { bayIndex: number }) {
         key: i,
         width,
         height: 22 + Math.floor(rand() * 16),
-        color: `var(--cloth-${1 + Math.floor(rand() * 6)})`,
+        color: `var(--minerva-cloth-${1 + Math.floor(rand() * 6)})`,
       });
       i += 1;
       if (i > 400) break;
@@ -241,33 +242,38 @@ function LibraryBuildInfo() {
   useClickOutside(open, () => setOpen(false), [ref]);
   if (!BUILD_STAMP) return null;
   return (
-    <div className={styles.buildInfo} ref={ref}>
+    <div className={cx(styles.buildInfo, minervaTheme.quietRow)} ref={ref}>
       {open ? (
         <div className={styles.buildInfoStamp} title={BUILD_STAMP.title}>
-          {BUILD_STAMP.text}
+          {BUILD_STAMP.updated}
+          {BUILD_STAMP.updated && BUILD_STAMP.sha ? " · " : null}
+          {BUILD_STAMP.sha ? (
+            <a
+              className={minervaTheme.focusRing}
+              href={`${REPO_URL}/commit/${BUILD_STAMP.sha}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {BUILD_STAMP.sha.slice(0, 7)}
+            </a>
+          ) : null}
         </div>
       ) : null}
-      <button
-        type="button"
-        className={`${minervaTheme.focusRing} ${styles.buildInfoButton}`}
+      <PanelIconButton
+        variant="row"
         aria-label="Build information"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeLinecap="round">
-            <circle cx="8" cy="8" r="6.25" strokeWidth="1.25" />
-            <path d="M8 7.2v4.2M8 4.6v.6" strokeWidth="1.4" />
-          </g>
-        </svg>
-      </button>
+        <InfoIcon aria-hidden />
+      </PanelIconButton>
     </div>
   );
 }
 
 export function MinervaLibraryPage() {
   const navigate = rootRouteApi.useNavigate();
-  const launchUrl = rootRouteApi.useSearch().src;
+  const launchUrl = useUrlSrc();
   const switchStory = useDocumentStore((s) => s.switchStory);
   const createStory = useDocumentStore((s) => s.createStory);
   const deleteStory = useDocumentStore((s) => s.deleteStory);
@@ -275,9 +281,7 @@ export function MinervaLibraryPage() {
   const [summaries, setSummaries] = React.useState<StorySummary[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [busyId, setBusyId] = React.useState<string | null>(null);
-  const [addOpen, setAddOpen] = React.useState(false);
   const [shelfBusy, setShelfBusy] = React.useState(false);
-  const addRef = React.useRef<HTMLDivElement>(null);
 
   const refresh = React.useCallback(() => {
     setError(null);
@@ -285,23 +289,42 @@ export function MinervaLibraryPage() {
       .then(setSummaries)
       .catch((e: unknown) => {
         setSummaries([]);
-        setError(e instanceof Error ? e.message : "Failed to load stories");
+        setError(e instanceof Error ? e.message : "Couldn't load stories.");
       });
   }, []);
 
+  // Leaving a story lands here before it is saved and closed; list once it
+  // is, so its title and thumbnail are current.
+  const storyOpen = useDocumentStore((s) => s.activeStoryId !== null);
   React.useEffect(() => {
-    refresh();
-  }, [refresh]);
+    if (!storyOpen) refresh();
+  }, [storyOpen, refresh]);
 
   React.useEffect(() => {
-    document.title = `${APP_TAB_TITLE_PREFIX} | Minerva Library`;
+    document.title = `${APP_TAB_TITLE_PREFIX} | Library`;
   }, []);
 
-  useClickOutside(addOpen, () => setAddOpen(false), [addRef]);
-
+  /**
+   * Show the story `id` (already the active story). From the shelf: a new
+   * entry, so Back returns here. From `?src=`: the same entry and address,
+   * with the story it opened as in history state (a reload reopens it).
+   * That open replaces the query so a leftover `storyid` cannot override
+   * `src`. `mode` may stay; it does not name a story.
+   */
   const goToStory = React.useCallback(
-    (id: string) => {
-      navigate({ search: { storyid: id }, replace: true } as never);
+    (id: string, src?: string) => {
+      navigate(
+        (src
+          ? {
+              search: (prev: { mode?: "present" }) => ({
+                mode: prev.mode,
+                src,
+              }),
+              state: { srcStoryId: id },
+              replace: true,
+            }
+          : { search: { storyid: id } }) as never,
+      );
     },
     [navigate],
   );
@@ -315,7 +338,7 @@ export function MinervaLibraryPage() {
         await switchStory(id);
         goToStory(id);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : "Could not open story");
+        setError(e instanceof Error ? e.message : "Couldn't open story.");
       } finally {
         setBusyId(null);
       }
@@ -329,28 +352,30 @@ export function MinervaLibraryPage() {
   }, [createStory]);
 
   const handleNew = React.useCallback(async () => {
-    setAddOpen(false);
     setShelfBusy(true);
     setError(null);
     try {
       goToStory(await openNewStory());
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Could not create story");
+      setError(e instanceof Error ? e.message : "Couldn't create story.");
     } finally {
       setShelfBusy(false);
     }
   }, [goToStory, openNewStory]);
 
   const startStoryWithPendingImport = React.useCallback(
-    async (pending: PendingLibraryImport): Promise<OmeImportResult> => {
+    async (
+      pending: PendingLibraryImport,
+      src?: string,
+    ): Promise<OmeImportResult> => {
       setError(null);
       try {
         const id = await openNewStory();
         pendingLibraryImport = pending;
-        goToStory(id);
+        goToStory(id, src);
         return { ok: true };
       } catch (e: unknown) {
-        const error = e instanceof Error ? e.message : "Could not create story";
+        const error = e instanceof Error ? e.message : "Couldn't create story.";
         setError(error);
         return { ok: false, error };
       }
@@ -360,7 +385,6 @@ export function MinervaLibraryPage() {
 
   const handleImport = React.useCallback(
     async (importStory: () => Promise<string>) => {
-      setAddOpen(false);
       setShelfBusy(true);
       setError(null);
       try {
@@ -369,7 +393,7 @@ export function MinervaLibraryPage() {
       } catch (e: unknown) {
         // AbortError = user cancelled the picker; finally still clears busy.
         if (!(e instanceof DOMException && e.name === "AbortError")) {
-          setError(e instanceof Error ? e.message : "Could not import story");
+          setError(e instanceof Error ? e.message : "Couldn't import story.");
         }
       } finally {
         setShelfBusy(false);
@@ -391,11 +415,9 @@ export function MinervaLibraryPage() {
       void (async () => {
         try {
           useAppStore.getState().resetStoryViewerSession();
-          goToStory(await importStoryFromUrl(launch.url));
+          goToStory(await importStoryFromUrl(launch.url), launchUrl);
         } catch (e: unknown) {
-          setError(
-            e instanceof Error ? e.message : "Could not open config.json",
-          );
+          setError(e instanceof Error ? e.message : "Couldn't open story.");
         }
       })();
       return;
@@ -408,12 +430,13 @@ export function MinervaLibraryPage() {
             role: "intensity",
             source: { kind: "url", url: launch.url },
           },
+      launchUrl,
     );
   }, [launchUrl, goToStory, startStoryWithPendingImport]);
 
   const handleDelete = React.useCallback(
     (id: string, title: string) => {
-      if (!window.confirm(`Remove “${title}” from the shelf?`)) return;
+      if (!window.confirm(`Delete “${title}”?`)) return;
       setBusyId(id);
       setError(null);
       void (async () => {
@@ -421,7 +444,7 @@ export function MinervaLibraryPage() {
           await deleteStory(id);
           refresh();
         } catch (e: unknown) {
-          setError(e instanceof Error ? e.message : "Could not delete");
+          setError(e instanceof Error ? e.message : "Couldn't delete story.");
         } finally {
           setBusyId(null);
         }
@@ -440,13 +463,13 @@ export function MinervaLibraryPage() {
       {openingLaunch ? null : (
         <header className={styles.masthead}>
           <h1
-            className={`${minervaTheme.wordmark} ${minervaTheme.wordmarkDisplay}`}
+            className={cx(minervaTheme.wordmark, minervaTheme.wordmarkDisplay)}
           >
             Minerva
           </h1>
           <p className={styles.tagline}>a microscopy viewer for non-experts</p>
           <a
-            className={`${minervaTheme.focusRing} ${styles.exampleLink}`}
+            className={cx(minervaTheme.focusRing, styles.exampleLink)}
             href={`?src=${DEMO_STORY_URL}`}
             onClick={(event) => {
               if (
@@ -472,151 +495,125 @@ export function MinervaLibraryPage() {
         aria-label="Library"
         hidden={openingLaunch}
       >
-        <div className={styles.bookcaseInner}>
-          <div className={styles.shelfBay}>
-            <div className={styles.bayContent}>
-              <div className={styles.intakeRow}>
-                <div className={styles.addWrap} ref={addRef}>
-                  <button
-                    type="button"
-                    className={`${minervaTheme.focusRing} ${styles.addTrigger}`}
-                    disabled={shelfBusy}
-                    aria-label="Add story"
-                    title="New or import story"
-                    aria-expanded={addOpen}
-                    aria-haspopup="menu"
-                    onClick={() => setAddOpen((v) => !v)}
-                  >
-                    <PlusIcon />
-                  </button>
-                  {addOpen ? (
-                    <div
-                      className={`${minervaTheme.menu} ${styles.addMenu}`}
-                      role="menu"
-                    >
-                      <button
-                        type="button"
-                        role="menuitem"
-                        className={minervaTheme.menuItem}
-                        disabled={shelfBusy}
-                        onClick={() => void handleNew()}
-                      >
-                        New story
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        className={minervaTheme.menuItem}
-                        disabled={shelfBusy}
-                        onClick={() =>
-                          void handleImport(importStoryJsonFromPicker)
-                        }
-                      >
-                        Import story
-                      </button>
-                      {hasDirectoryPickerAccess() ? (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          className={minervaTheme.menuItem}
-                          disabled={shelfBusy}
-                          onClick={() =>
-                            void handleImport(importStoryFolderFromPicker)
-                          }
-                        >
-                          Import folder
-                        </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-                <Upload
-                  row
-                  onAllow={toFile}
-                  disabled={shelfBusy}
-                  onImportStory={(file) =>
-                    handleImport(() => importStoryJsonFile(file))
-                  }
-                  onImportOme={(req) =>
-                    startStoryWithPendingImport({ ...req, kind: "ome" })
-                  }
-                  onImportDicomWeb={(req) =>
-                    startStoryWithPendingImport({
-                      kind: "dicomWeb",
-                      url: req.url,
-                    })
-                  }
+        <div className={styles.shelfBay}>
+          <div className={styles.bayContent}>
+            <div className={styles.intakeRow}>
+              <div className={cx(styles.add, minervaTheme.quietRow)}>
+                <MoreMenu
+                  name="Library"
+                  title="New story"
+                  icon={<PlusIcon aria-hidden />}
+                  align="start"
+                  items={[
+                    {
+                      label: "New story",
+                      disabled: shelfBusy,
+                      onSelect: () => void handleNew(),
+                    },
+                    {
+                      label: "Import story",
+                      disabled: shelfBusy,
+                      onSelect: () =>
+                        void handleImport(importStoryJsonFromPicker),
+                    },
+                    ...(hasDirectoryPickerAccess()
+                      ? [
+                          {
+                            label: "Import folder",
+                            disabled: shelfBusy,
+                            onSelect: () =>
+                              void handleImport(importStoryFolderFromPicker),
+                          },
+                        ]
+                      : []),
+                  ]}
                 />
               </div>
+              <Upload
+                row
+                onAllow={toFile}
+                disabled={shelfBusy}
+                onImportStory={(file) =>
+                  handleImport(() => importStoryJsonFile(file))
+                }
+                onImportOme={(req) =>
+                  startStoryWithPendingImport({ ...req, kind: "ome" })
+                }
+                onImportDicomWeb={(req) =>
+                  startStoryWithPendingImport({
+                    kind: "dicomWeb",
+                    url: req.url,
+                  })
+                }
+              />
             </div>
-            <ShelfBoard />
           </div>
-          {bays.map((bay, index) => {
-            const key = bay.kind === "story" ? bay.story.id : `bay-${index}`;
-            return (
-              <div key={key} className={styles.shelfBay}>
-                <div
-                  className={
-                    bay.kind === "empty"
-                      ? `${styles.bayContent} ${styles.bayContentEmpty}`
-                      : styles.bayContent
-                  }
-                  aria-hidden={bay.kind === "empty" ? true : undefined}
-                >
-                  {bay.kind === "empty" ? (
-                    <GhostBooks bayIndex={index} />
-                  ) : null}
-                  {bay.kind === "loading" ? (
-                    <p className={styles.whisper}>Opening the stacks…</p>
-                  ) : null}
-                  {bay.kind === "story" ? (
-                    <div className={styles.storyRow}>
-                      <button
-                        type="button"
-                        className={`${minervaTheme.focusRing} ${styles.rowOpen}`}
-                        disabled={busyId === bay.story.id}
-                        onClick={() => void openStory(bay.story.id)}
-                      >
-                        <span className={styles.rowThumb} aria-hidden>
-                          {bay.story.thumbnail ? (
-                            <img
-                              src={bay.story.thumbnail}
-                              alt=""
-                              className={styles.rowThumbImg}
-                            />
-                          ) : (
-                            <span className={styles.rowThumbBlank} />
-                          )}
-                        </span>
-                        <span className={styles.rowText}>
-                          <span className={styles.rowTitle}>
-                            {bay.story.title}
-                          </span>
-                          <span className={styles.rowDate}>
-                            {formatShortDate(bay.story.modifiedAt)}
-                          </span>
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        className={`${minervaTheme.focusRing} ${styles.scrap}`}
-                        disabled={busyId === bay.story.id}
-                        aria-label={`Remove ${bay.story.title}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDelete(bay.story.id, bay.story.title);
-                        }}
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-                <ShelfBoard />
-              </div>
-            );
-          })}
+          <ShelfBoard />
         </div>
+        {bays.map((bay, index) => {
+          const key = bay.kind === "story" ? bay.story.id : `bay-${index}`;
+          return (
+            <div key={key} className={styles.shelfBay}>
+              <div
+                className={cx(
+                  styles.bayContent,
+                  bay.kind === "empty" && styles.bayContentEmpty,
+                )}
+                aria-hidden={bay.kind === "empty" ? true : undefined}
+              >
+                {bay.kind === "empty" ? <GhostBooks bayIndex={index} /> : null}
+                {bay.kind === "loading" ? (
+                  <p className={styles.whisper}>Loading stories…</p>
+                ) : null}
+                {bay.kind === "story" ? (
+                  <div className={cx(styles.storyRow, minervaTheme.quietRow)}>
+                    <button
+                      type="button"
+                      className={cx(minervaTheme.focusRing, styles.rowOpen)}
+                      disabled={busyId === bay.story.id}
+                      onClick={() => void openStory(bay.story.id)}
+                    >
+                      <span className={styles.rowThumb} aria-hidden>
+                        {bay.story.thumbnail ? (
+                          <img
+                            src={bay.story.thumbnail}
+                            alt=""
+                            className={styles.rowThumbImg}
+                          />
+                        ) : (
+                          <span className={styles.rowThumbBlank} />
+                        )}
+                      </span>
+                      <span className={styles.rowText}>
+                        <span
+                          className={styles.rowTitle}
+                          title={bay.story.title}
+                        >
+                          {bay.story.title}
+                        </span>
+                        <span className={styles.rowDate}>
+                          {formatShortDate(bay.story.modifiedAt)}
+                        </span>
+                      </span>
+                    </button>
+                    <PanelIconButton
+                      variant="row"
+                      disabled={busyId === bay.story.id}
+                      aria-label={`Delete ${bay.story.title}`}
+                      title="Delete story"
+                      onClick={() =>
+                        handleDelete(bay.story.id, bay.story.title)
+                      }
+                    >
+                      <TrashIcon aria-hidden />
+                    </PanelIconButton>
+                  </div>
+                ) : null}
+              </div>
+              <ShelfBoard />
+            </div>
+          );
+        })}
       </section>
       <LibraryBuildInfo />
     </div>

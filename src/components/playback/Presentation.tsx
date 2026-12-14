@@ -6,6 +6,7 @@ import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { PanelActionButton } from "@/components/shared/panel/PanelButtons";
 import { StorySpines } from "@/components/shared/StorySpines";
 import { effectiveWorldFrame } from "@/lib/imaging/worldFrame";
+import { UNTITLED_STORY } from "@/lib/persistence/storyPersistence";
 import { useAppStore } from "@/lib/stores/appStore";
 import type { Waypoint } from "@/lib/stores/documentStore";
 import {
@@ -53,7 +54,7 @@ export function PresentationRibbon(props: {
   exitPlaybackPreview?: () => void;
 }) {
   const documentTitle = useDocumentStore((s) => s.metadata.title ?? "");
-  const ribbonDocTitle = documentTitle.trim() || "Untitled story";
+  const ribbonDocTitle = documentTitle.trim() || UNTITLED_STORY;
   const flushTitle = !props.exitPlaybackPreview;
   return (
     <div className={`${minervaTheme.bar} ${styles.previewRibbon}`}>
@@ -283,7 +284,7 @@ export function PresentationNav(props: { showStoryName: boolean }) {
     <button
       type="button"
       className={styles.tocButton}
-      title="View table of contents"
+      title="Table of contents"
       onMouseDown={(e) => {
         e.preventDefault();
         storyFirst();
@@ -319,7 +320,7 @@ export function PresentationNav(props: { showStoryName: boolean }) {
         className={[styles.navLeft, props.active ? null : styles.navInactive]
           .filter(Boolean)
           .join(" ")}
-        title="View previous waypoint"
+        title="Previous waypoint"
         onMouseDown={handleMouseDown}
       >
         <NavChevron dir="left" px={iconPx} />
@@ -344,7 +345,7 @@ export function PresentationNav(props: { showStoryName: boolean }) {
         className={[styles.navRight, props.active ? null : styles.navInactive]
           .filter(Boolean)
           .join(" ")}
-        title="View next waypoint"
+        title="Next waypoint"
         onMouseDown={handleMouseDown}
       >
         <NavChevron dir="right" px={iconPx} />
@@ -354,7 +355,6 @@ export function PresentationNav(props: { showStoryName: boolean }) {
   const story_next = (
     <p
       className={styles.nextLink}
-      title="View next waypoint"
       onMouseDown={(e) => {
         e.preventDefault();
         storyRight();
@@ -367,7 +367,7 @@ export function PresentationNav(props: { showStoryName: boolean }) {
     const { waypoints: tocWaypoints } = props;
     return (
       <div className={styles.tocWrapper}>
-        <h2 className={styles.heading}>Table of Contents</h2>
+        <h2 className={styles.heading}>Table of contents</h2>
         <ol>
           {tocWaypoints.map((wp: Waypoint, i: number) => {
             const goToStory = (e: MouseEvent) => {

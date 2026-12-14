@@ -1,5 +1,6 @@
 import * as React from "react";
 import { ChevronIcon } from "@/components/shared/common/ChevronIcon";
+import { cx } from "@/components/shared/cx";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import type { Channel, ChannelGroup } from "@/lib/stores/documentStore";
 import { findSourceChannel } from "@/lib/stores/documentStore";
@@ -101,13 +102,11 @@ export function ChannelGroupDropdown(props: {
                   type="button"
                   role="option"
                   aria-selected={isSelected}
-                  className={[
+                  className={cx(
                     minervaTheme.menuItem,
                     styles.channelGroupDropdownOption,
-                    isSelected ? minervaTheme.selectLeft : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
+                    isSelected && minervaTheme.selectLeft,
+                  )}
                   onClick={() => {
                     setOpen(false);
                     onSelect(group.id);

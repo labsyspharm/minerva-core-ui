@@ -256,13 +256,13 @@ function collectRoiElements(doc: Document): Element[] {
  */
 export function parseOmeXmlStringToRois(xml: string): Roi[] {
   if (typeof DOMParser === "undefined") {
-    throw new Error("XML parsing is not available in this environment.");
+    throw new Error("Couldn't parse XML in this browser.");
   }
   const parser = new DOMParser();
   const doc = parser.parseFromString(xml, "application/xml");
   const perr = doc.getElementsByTagName("parsererror")[0];
   if (perr?.textContent?.trim()) {
-    throw new Error("The file is not well-formed XML.");
+    throw new Error("Couldn't read the file as XML.");
   }
 
   const roiEls = collectRoiElements(doc);

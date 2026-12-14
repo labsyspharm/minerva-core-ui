@@ -3,10 +3,7 @@
  */
 
 import * as duckdb from "@duckdb/duckdb-wasm";
-import {
-  createDuckdbWorker,
-  duckdbBundles,
-} from "@/lib/featureTable/duckdbBundles";
+import { jsDelivr } from "@/lib/version/jsDelivr";
 import { parseCsvLine, peekCsvHeaders } from "./columns";
 import { indexTexSize, MAX_CLASS_NAMES } from "./lutLayout";
 import { PERSISTED_COLUMNS, storedTableFormat } from "./persistFormat";
@@ -90,10 +87,20 @@ let duckWorker: Worker | null = null;
 
 async function ensureConn(): Promise<duckdb.AsyncDuckDBConnection> {
   if (conn) return conn;
-  const bundle = await duckdb.selectBundle(duckdbBundles);
-  const mainWorker = bundle.mainWorker;
-  if (!mainWorker) throw new Error("DuckDB worker missing");
-  duckWorker = createDuckdbWorker(mainWorker);
+  const dist = (file: string) =>
+    jsDelivr("@duckdb/duckdb-wasm", `dist/${file}`);
+  const bundle = await duckdb.selectBundle({
+    mvp: {
+      mainModule: dist("duckdb-mvp.wasm"),
+      mainWorker: dist("duckdb-browser-mvp.worker.js"),
+    },
+    eh: {
+      mainModule: dist("duckdb-eh.wasm"),
+      mainWorker: dist("duckdb-browser-eh.worker.js"),
+    },
+  });
+  if (!bundle.mainWorker) throw new Error("DuckDB worker missing");
+  duckWorker = await duckdb.createWorker(bundle.mainWorker);
   db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), duckWorker);
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker ?? undefined);
   conn = await db.connect();
@@ -261,14 +268,14 @@ async function ingest(
     );
     const badId = firstValue(bad);
     if (badId != null && String(badId).length > 0) {
-      throw new Error(`Invalid classID "${String(badId)}"`);
+      throw new Error(`invalid classID “${String(badId)}”`);
     }
     const dup = await c.query(
       `SELECT TRY_CAST(class_id AS UINTEGER) FROM ${raw} WHERE ${valid} GROUP BY 1 HAVING COUNT(*) > 1 LIMIT 1`,
     );
     const dupId = firstValue(dup);
     if (dupId != null) {
-      throw new Error(`Duplicate classID ${Number(dupId)}`);
+      throw new Error(`duplicate classID ${Number(dupId)}`);
     }
     await c.query(
       `CREATE TABLE ${staging} AS SELECT CAST(class_id AS UINTEGER) AS class_id, class_name FROM ${raw} WHERE ${valid} ORDER BY rowid`,
@@ -295,7 +302,7 @@ async function ingest(
       /Referenced column|does not exist/i.test(message) &&
       (message.includes(cols.id) || message.includes(cols.name))
     ) {
-      throw new Error(`CSV is missing "${cols.id}" or "${cols.name}"`);
+      throw new Error(`CSV is missing “${cols.id}” or “${cols.name}”`);
     }
     throw e;
   } finally {

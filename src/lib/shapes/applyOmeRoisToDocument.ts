@@ -176,7 +176,7 @@ export function applyOmeRoisFromAnnotationXmlString(
   if (rois.length === 0) {
     return {
       success: false,
-      error: "No ROIs with drawable shapes were found in the XML.",
+      error: "Couldn't find any drawable ROIs in the XML.",
       shapeCount: 0,
     };
   }
@@ -250,7 +250,7 @@ export function applyRoisFromGeoJsonString(
   if (rois.length === 0) {
     return {
       success: false,
-      error: "No features with drawable geometry were found in the GeoJSON.",
+      error: "Couldn't find any drawable features in the GeoJSON.",
       shapeCount: 0,
     };
   }
@@ -272,7 +272,7 @@ function applyRoisOnFrame(
   if (storyShapes.length === 0) {
     return {
       success: false,
-      error: `No valid annotations could be built from the ${format}.`,
+      error: `Couldn't build any annotations from the ${format}.`,
       shapeCount: 0,
     };
   }
@@ -282,8 +282,7 @@ function applyRoisOnFrame(
   if (added === 0 || waypointId === null) {
     return {
       success: false,
-      error:
-        "All annotations from this file are already present (duplicate import skipped).",
+      error: "All annotations in this file were already imported.",
       shapeCount: 0,
     };
   }

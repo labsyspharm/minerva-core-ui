@@ -4,6 +4,8 @@
   align-items: center;
   gap: 2px;
   flex: 0 0 auto;
+  /* Sits in the channel row's icon run, ahead of those buttons. */
+  margin-right: 8px;
 }
 
 .attachBtn {

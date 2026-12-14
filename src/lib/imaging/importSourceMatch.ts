@@ -129,6 +129,8 @@ export async function findDuplicateImportTarget(
 }
 
 export function duplicateImportError(existing: Image): string {
-  const label = existing.basename.trim() || "an existing image";
-  return `This source is already imported as "${label}".`;
+  const label = existing.basename.trim();
+  return label
+    ? `Couldn't import this source: it's already imported as “${label}”.`
+    : "Couldn't import this source: it's already imported.";
 }

@@ -277,7 +277,7 @@ export async function writeZlibOmeTiff(
       exportFailed =
         e instanceof Error
           ? e
-          : new Error(String(e ?? "Mask OME-TIFF export failed"));
+          : new Error(String(e ?? "Couldn't export masks."));
     }
     localAbort.abort();
   };

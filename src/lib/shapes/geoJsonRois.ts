@@ -135,11 +135,11 @@ export function parseGeoJsonStringToRois(json: string): Roi[] {
   try {
     root = JSON.parse(json);
   } catch {
-    throw new Error("The file is not valid JSON.");
+    throw new Error("Couldn't read the file as JSON.");
   }
   const list = features(root);
   if (list.length === 0) {
-    throw new Error("The file has no GeoJSON features.");
+    throw new Error("Couldn't find any GeoJSON features in the file.");
   }
 
   const rois: Roi[] = [];

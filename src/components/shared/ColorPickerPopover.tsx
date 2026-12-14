@@ -19,24 +19,48 @@ export function colorPickerAnchorPosition(rect: DOMRect): {
   };
 }
 
+/**
+ * Whether `target` is in a color picker. It is its own portal, so a click or
+ * scroll there belongs to the picker, not to whatever menu opened it.
+ */
+export function isInColorPicker(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest("[data-minerva-color-picker]") !== null
+  );
+}
+
 type ColorPickerPopoverProps = {
   position: { top: number; left: number } | null;
   onClose: () => void;
+  /** Over the picker (e.g. tabs). */
+  head?: React.ReactNode;
+  /** In the picker's place. */
+  body?: React.ReactNode;
 } & Omit<React.ComponentProps<typeof Chrome>, "ref">;
 
-/** Fixed popover. Chevron, hue, white, and close share one row. */
+/**
+ * Fixed popover. Chevron, hue, white, and close share one row; with `head` or
+ * `body`, close ends a row over them.
+ */
 export function ColorPickerPopover({
   position,
   onClose,
+  head,
+  body,
   ...pickerProps
 }: ColorPickerPopoverProps) {
   React.useEffect(() => {
     if (!position) return;
+    // Escape is ours first (capture), as the top layer: whatever opened it
+    // (a menu, a dialog) stays open.
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      onClose();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [position, onClose]);
 
   const currentColor = color(pickerProps.color);
@@ -66,8 +90,23 @@ export function ColorPickerPopover({
 
   if (!position || typeof document === "undefined") return null;
 
+  const close = (
+    <button
+      type="button"
+      title="Close"
+      aria-label="Close color picker"
+      className={styles.iconButton}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
+    >
+      <CloseIcon aria-hidden className={styles.closeIcon} />
+    </button>
+  );
+
   return createPortal(
-    <>
+    <div data-minerva-color-picker="" className={styles.root}>
       <button
         type="button"
         className={styles.backdrop}
@@ -75,59 +114,55 @@ export function ColorPickerPopover({
         onClick={onClose}
       />
       <div
-        data-minerva-color-picker=""
         className={styles.panel}
         style={{ top: position.top, left: position.left }}
       >
-        <div
-          className={
-            expanded
-              ? `${styles.colorGrid} ${styles.colorGridExpanded}`
-              : styles.colorGrid
-          }
-        >
-          <div className={styles.hueRow}>
-            <button
-              type="button"
-              className={styles.iconButton}
-              aria-expanded={expanded}
-              title={expanded ? "Fewer colors" : "More colors"}
-              onClick={() => setExpanded(!expanded)}
-            >
-              <ChevronIcon direction={expanded ? "down" : "right"} />
-            </button>
-            <Hue
-              hue={hue.current}
-              onChange={({ h: nextH }) => {
-                const vivid = !expanded && s < 1;
-                paint(nextH, vivid ? 100 : s, vivid ? 100 : v);
-              }}
-            />
-            <button
-              type="button"
-              className={styles.whiteSwatch}
-              aria-pressed={isWhite}
-              aria-label="White"
-              title="White"
-              onClick={() => paint(hue.current, 0, 100)}
-            />
-            <button
-              type="button"
-              title="Close"
-              aria-label="Close color picker"
-              className={styles.iconButton}
-              onClick={(e) => {
-                e.stopPropagation();
-                onClose();
-              }}
-            >
-              <CloseIcon aria-hidden className={styles.closeIcon} />
-            </button>
+        {head || body ? (
+          <div className={styles.headRow}>
+            {head}
+            {close}
           </div>
-          <Saturation {...saturationProps} />
-        </div>
+        ) : null}
+        {body ?? (
+          <div
+            className={
+              expanded
+                ? `${styles.colorGrid} ${styles.colorGridExpanded}`
+                : styles.colorGrid
+            }
+          >
+            <div className={styles.hueRow}>
+              <button
+                type="button"
+                className={styles.iconButton}
+                aria-expanded={expanded}
+                title={expanded ? "Fewer colors" : "More colors"}
+                onClick={() => setExpanded(!expanded)}
+              >
+                <ChevronIcon direction={expanded ? "down" : "right"} />
+              </button>
+              <Hue
+                hue={hue.current}
+                onChange={({ h: nextH }) => {
+                  const vivid = !expanded && s < 1;
+                  paint(nextH, vivid ? 100 : s, vivid ? 100 : v);
+                }}
+              />
+              <button
+                type="button"
+                className={styles.whiteSwatch}
+                aria-pressed={isWhite}
+                aria-label="White"
+                title="White"
+                onClick={() => paint(hue.current, 0, 100)}
+              />
+              {head ? null : close}
+            </div>
+            <Saturation {...saturationProps} />
+          </div>
+        )}
       </div>
-    </>,
+    </div>,
     document.body,
   );
 }

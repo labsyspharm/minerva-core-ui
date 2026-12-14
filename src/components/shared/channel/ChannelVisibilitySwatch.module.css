@@ -1,0 +1,40 @@
+/* The eye, hidden or dim: quiet, even on its row under the pointer. */
+.quiet {
+  --control-ink: var(--minerva-quiet);
+}
+
+/* Hidden: a faint eye, a little stronger under the pointer or keyboard. */
+.ghost {
+  opacity: 0.3;
+}
+
+button:is(:hover, :focus-visible):not(:disabled) .ghost {
+  opacity: 0.6;
+}
+
+.cursorHintHost {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.cursorHint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  margin: 0;
+  padding: 3px 6px;
+  pointer-events: none;
+  /* Percentages in translate() are the hint box, so clamp keeps all edges on-screen. */
+  transform: translate(
+    clamp(8px, calc(var(--hint-x) - 50%), calc(100vw - 100% - 8px)),
+    clamp(8px, calc(var(--hint-y) - 100% - 8px), calc(100vh - 100% - 8px))
+  );
+  background: var(--minerva-ink);
+  color: var(--minerva-paper);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}

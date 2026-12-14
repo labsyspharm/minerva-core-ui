@@ -37,7 +37,7 @@ export async function fetchStoryDocument(
 ): Promise<DocumentData> {
   const res = await fetch(documentUrl);
   if (!res.ok) {
-    throw new Error(`Failed to load ${documentUrl} (${res.status})`);
+    throw new Error(`Couldn't load ${documentUrl} (${res.status}).`);
   }
   return validateDocumentData(await res.json());
 }

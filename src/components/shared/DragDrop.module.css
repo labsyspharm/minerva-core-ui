@@ -1,0 +1,22 @@
+/* A row's "⋮⋮" grip (on minervaTheme.bare). */
+.handle {
+  width: 14px;
+  align-self: center;
+  cursor: grab;
+  user-select: none;
+  font-size: 10px;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+/* The row being dragged: above the rows it passes. */
+.dragging {
+  position: relative;
+  z-index: 1;
+  opacity: 0.5;
+  cursor: grabbing;
+}
