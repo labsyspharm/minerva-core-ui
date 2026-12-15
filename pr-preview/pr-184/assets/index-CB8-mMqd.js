@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CpXGsSk7.js","./pako.esm-KbdoS3Oq.js","./lerc-DBZJXbDB.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-6iXQbTKj.js","./pako.esm-KbdoS3Oq.js","./lerc-j5Q0mrdZ.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "7b7e1b42ae6f41191ddf0be3fbde0c166a32994e",
+    "VITE_APP_GIT_SHA": "ab8ba08a6b752ce9dd085dff6d61330cd93e2b5e",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82551,26 +82551,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BsStEIav.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-Ps2TI_Hf.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-BEpZdIg4.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DE7ZlWok.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-CoZN2fA_.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DnFZLgRF.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CpXGsSk7.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-_LEihGMg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DBZJXbDB.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-6iXQbTKj.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DEqYMO8I.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-j5Q0mrdZ.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Bn18udYy.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B9dBOlKM.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DGK38MDO.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-CQb8FCzo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -101970,7 +101970,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Map(entries);
   };
   const extractChannels = (loader, modality, sourceImageId, defaultChannelKind = "channel") => {
-    var _a2;
     const init2 = initialize$1({
       planes: loader.data
     });
@@ -101988,9 +101987,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         imageId: channelImageId
       };
     });
-    if (SourceChannels.length === 1 && SourceChannels[0].samples === 3 && SourceChannels[0].sourceDataTypeId === "Uint8") {
-      SourceChannels[0].name = ((_a2 = loader.metadata) == null ? void 0 : _a2.Stain) || "H&E";
-    }
     return {
       SourceChannels,
       ChannelGroups: []
@@ -245736,8 +245732,47 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     "256085005"
   ]);
   const NONE_USED = "262001002";
-  function stainingSubstances(instance) {
+  function isHematoxylin(substance) {
+    return substance.code === HEMATOXYLIN || /ha?ematoxylin/i.test(substance.name);
+  }
+  function isEosin(substance) {
+    return EOSIN.has(substance.code) || /eosin/i.test(substance.name);
+  }
+  function stepSubstances(content2) {
     const out = [];
+    for (const item2 of content2) {
+      const name2 = firstCode(item2.ConceptNameCodeSequence);
+      if (!name2 || !USING_SUBSTANCE.has(name2.value)) continue;
+      const code2 = firstCode(item2.ConceptCodeSequence);
+      const label2 = (code2 == null ? void 0 : code2.meaning) || dicomStringTag(item2.TextValue);
+      if (label2) out.push({
+        code: (code2 == null ? void 0 : code2.value) ?? "",
+        name: label2
+      });
+    }
+    return out;
+  }
+  function labelsForStep(substances) {
+    if (substances.some(isHematoxylin) && substances.some(isEosin)) {
+      const rest2 = substances.filter((s2) => !isHematoxylin(s2) && !isEosin(s2)).map((s2) => substanceLabel(s2.name)).filter(Boolean);
+      return [
+        "H&E",
+        ...rest2
+      ];
+    }
+    if (substances.length === 1 && (substances[0].code === NONE_USED || /^none( used)?$/i.test(substanceLabel(substances[0].name)))) {
+      return [
+        "Unstained"
+      ];
+    }
+    return substances.map((s2) => substanceLabel(s2.name)).filter(Boolean);
+  }
+  function substanceLabel(name2) {
+    const short = name2.replace(/\s+(?:Ag\s+)?(?:Immune\s+)?stain$/i, "").trim();
+    return short ? short[0].toUpperCase() + short.slice(1) : name2;
+  }
+  function dicomStainLabels(instance) {
+    const labels = [];
     for (const spec of items(instance == null ? void 0 : instance.SpecimenDescriptionSequence)) {
       for (const step of items(spec.SpecimenPreparationSequence)) {
         const content2 = items(step.SpecimenPreparationStepContentItemSequence);
@@ -245746,40 +245781,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           return ((_a2 = firstCode(item2.ConceptNameCodeSequence)) == null ? void 0 : _a2.value) === PROCESSING_TYPE && ((_b2 = firstCode(item2.ConceptCodeSequence)) == null ? void 0 : _b2.value) === STAINING;
         });
         if (!isStaining) continue;
-        for (const item2 of content2) {
-          const name2 = firstCode(item2.ConceptNameCodeSequence);
-          if (!name2 || !USING_SUBSTANCE.has(name2.value)) continue;
-          const code2 = firstCode(item2.ConceptCodeSequence);
-          const text2 = dicomStringTag(item2.TextValue);
-          const label2 = (code2 == null ? void 0 : code2.meaning) || text2;
-          if (label2) out.push({
-            code: (code2 == null ? void 0 : code2.value) ?? "",
-            name: label2
-          });
+        for (const label2 of labelsForStep(stepSubstances(content2))) {
+          if (!labels.includes(label2)) labels.push(label2);
         }
       }
     }
-    return out;
-  }
-  function substanceLabel(name2) {
-    const short = name2.replace(/\s+(?:Ag\s+)?(?:Immune\s+)?stain$/i, "").trim();
-    return short ? short[0].toUpperCase() + short.slice(1) : name2;
-  }
-  function dicomStainLabel(instance) {
-    const substances = stainingSubstances(instance);
-    if (substances.length === 0) return "";
-    const codes = new Set(substances.map((s2) => s2.code));
-    const names = substances.map((s2) => s2.name.toLowerCase());
-    const hasHematoxylin = codes.has(HEMATOXYLIN) || names.some((n2) => /ha?ematoxylin/.test(n2));
-    const hasEosin = [
-      ...EOSIN
-    ].some((c2) => codes.has(c2)) || names.some((n2) => n2.includes("eosin"));
-    if (hasHematoxylin && hasEosin) return "H&E";
-    if (codes.size === 1 && codes.has(NONE_USED)) return "Unstained";
-    const labels = [
-      ...new Set(substances.map((s2) => substanceLabel(s2.name)))
-    ];
-    return labels.join(" + ");
+    return labels;
   }
   const MIN_UM_PER_PIXEL = 0.01;
   const MAX_UM_PER_PIXEL = 100;
@@ -245856,7 +245863,6 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return {
       displayName: dicomSeriesDisplayName(first, seriesUrl),
       modality: dicomStringTag(first == null ? void 0 : first.Modality) || "SM",
-      stain: dicomStainLabel(first),
       studyInstanceUID,
       seriesInstanceUID,
       rootUrl
@@ -245892,9 +245898,16 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return await readInstances(`${root2}/instances/`);
   };
   const isLoaderPlane = (source2) => /^c,y,x(,_c)?$/.test(source2.labels.join(","));
+  function channelName$1(description, samples, pathCount, index2, stains) {
+    const desc = String(description || "").trim();
+    if (pathCount === 1 && samples === 3) {
+      return stains.join(", ") || desc || "H&E";
+    }
+    return desc || (pathCount === 1 ? stains.join(", ") : "") || `Channel ${index2 + 1}`;
+  }
   const parseDicomWeb = async (meta) => {
     var _a2, _b2, _c2;
-    const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated, stain } = meta;
+    const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
     const client = new api.DICOMwebClient({
       url: rootUrl,
       verbose: false,
@@ -245909,13 +245922,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       throw new Error(`[minerva] dicom: unsupported labels ${(_a2 = data2[0]) == null ? void 0 : _a2.labels}`);
     }
     const { reader, opticalPaths } = metadata;
-    const channels2 = opticalPaths.map(({ identifier, description }) => {
+    const stains = dicomStainLabels(representativeInstance(opticalPaths.length ? reader.getOpticalPathMetadata(opticalPaths[0].identifier) : []));
+    const channels2 = opticalPaths.map(({ identifier, description }, index2) => {
       const channel_metadata = reader.getOpticalPathMetadata(identifier);
-      const { SamplesPerPixel } = channel_metadata[0];
+      const samples = Number(channel_metadata[0].SamplesPerPixel);
       return {
         ID: identifier,
-        Name: description,
-        SamplesPerPixel
+        Name: channelName$1(description, samples, opticalPaths.length, index2, stains),
+        SamplesPerPixel: samples
       };
     });
     const labels = data2[0].labels;
@@ -245937,7 +245951,6 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         ID: "Image:0",
         AquisitionDate: "",
         Description: "",
-        Stain: stain,
         Pixels: {
           Channels: channels2,
           ID: "Pixels:0",
@@ -250326,8 +250339,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-15T17:50:19.719Z";
-    const sha = "7b7e1b42ae6f41191ddf0be3fbde0c166a32994e";
+    const iso = "2026-12-15T18:58:56.717Z";
+    const sha = "ab8ba08a6b752ce9dd085dff6d61330cd93e2b5e";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -335311,6 +335324,15 @@ uniform classStyleUniforms {
     const defaultKind = role === "segmentation" ? "mask" : "channel";
     const extracted = extractChannels(loader, "Colorimetric", sourceImageId, defaultKind);
     let sourceChannels2 = prepareImportedSourceChannels(extracted.SourceChannels, role, basename2, existingImages);
+    const packed = sourceChannels2[0];
+    if (role === "intensity" && sourceChannels2.length === 1 && (packed == null ? void 0 : packed.samples) === 3 && packed.sourceDataTypeId === "Uint8") {
+      sourceChannels2 = [
+        {
+          ...packed,
+          name: "H&E"
+        }
+      ];
+    }
     if (role === "intensity" && rgbDisplay === false) {
       sourceChannels2 = namePackedRgbIfChannels(sourceChannels2);
       sourceChannels2 = sourceChannels2.map((c2, i2) => c2.name === "H&E" ? {
@@ -337125,15 +337147,14 @@ uniform classStyleUniforms {
       clearOmeDerivedCaches();
       setLastOmeTiffUrl(null);
       const indexList = await Promise.all(imagePropList.map(async ([series, modalityFallback]) => {
-        const { rootUrl, studyInstanceUID, seriesInstanceUID, displayName, modality: dicomModality, stain } = await loadDicomWeb(series);
+        const { rootUrl, studyInstanceUID, seriesInstanceUID, displayName, modality: dicomModality } = await loadDicomWeb(series);
         const label2 = displayName || modalityFallback;
         const modality = dicomModality || label2;
         const loader = await parseDicomWeb({
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
-          calibrated: true,
-          stain
+          calibrated: true
         });
         return {
           series,
