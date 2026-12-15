@@ -268,7 +268,7 @@ export async function hydrateDocumentLoaders(
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
-          calibrated: calibrated === true,
+          calibrated,
           little_endian: true,
         });
         // TODO --- fix types

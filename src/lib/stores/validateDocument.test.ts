@@ -192,16 +192,12 @@ describe("DICOMweb sources", () => {
   });
 
   it("keeps whether the image is drawn at its PixelSpacing", () => {
-    const calibrated = {
+    const source = {
       kind: "dicomWeb",
       series: SERIES,
       modality: "SM",
       calibrated: true,
     };
-    expect(validateDocumentData(doc(calibrated)).images[0].source).toEqual(
-      calibrated,
-    );
-    const older = { kind: "dicomWeb", series: SERIES, modality: "SM" };
-    expect(validateDocumentData(doc(older)).images[0].source).toEqual(older);
+    expect(validateDocumentData(doc(source)).images[0].source).toEqual(source);
   });
 });

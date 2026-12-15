@@ -1,6 +1,5 @@
 import { OrthographicView, type OrthographicViewState } from "@deck.gl/core";
 import Deck, { type DeckGLRef } from "@deck.gl/react";
-import { ScaleBarLayer } from "@hms-dbmi/viv";
 import {
   type ReactNode,
   useCallback,
@@ -17,6 +16,7 @@ import type { Layer } from "@deck.gl/core";
 import { PolygonLayer } from "@deck.gl/layers";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
 import { LoadingWidget } from "@/components/shared/viewer/layers/LoadingWidget";
+import { OutlinedScaleBarLayer } from "@/components/shared/viewer/layers/OutlinedScaleBarLayer";
 import {
   classViewFor,
   gpuStyleForFeatureTable,
@@ -950,7 +950,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
       return null;
     }
 
-    return new ScaleBarLayer({
+    return new OutlinedScaleBarLayer({
       id: "scale-bar",
       imageViewState: {
         ...viewState,
@@ -962,7 +962,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
       snap: true,
       height: viewportSize.height,
       width: viewportSize.width,
-    } as ConstructorParameters<typeof ScaleBarLayer>[0]);
+    } as ConstructorParameters<typeof OutlinedScaleBarLayer>[0]);
   }, [viewState, frame, viewportSize.width, viewportSize.height]);
 
   // Invisible layer under the image so gutter picks have geometry (see dragHandlers toCoord).

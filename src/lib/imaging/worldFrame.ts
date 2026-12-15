@@ -73,7 +73,7 @@ function metresPerUnit(unit: string): number | null {
   return prefix in METRE_PREFIX ? METRE_PREFIX[prefix] : null;
 }
 
-function umPerPixelFromAxis(
+export function umPerPixelFromAxis(
   size: number | null | undefined,
   unit: string | null | undefined,
 ): number | null {
