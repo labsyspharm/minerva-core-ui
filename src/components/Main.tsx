@@ -143,8 +143,6 @@ import {
 } from "@/lib/storyExport/importStoryFolder";
 import {
   canExportWithRemoteUrls,
-  hasLinkOnlyImages,
-  LINK_ONLY_COPY_REFUSAL,
   LINKED_EXPORT_NEEDS_URLS,
   type StoryExportMode,
   writeStoryBundleSidecars,
@@ -560,17 +558,13 @@ const Content = (props: Props) => {
   };
 
   const startExport = async (mode: StoryExportMode = "jpeg-ome-tiff") => {
-    const doc = useDocumentStore.getState();
-    if (mode !== "remote-url" && hasLinkOnlyImages(doc.images)) {
-      window.alert(LINK_ONLY_COPY_REFUSAL);
-      return;
-    }
     if (!hasDirectoryPickerAccess()) {
       window.alert(
         "This browser can't export to a folder. Try Chrome or Edge.",
       );
       return;
     }
+    const doc = useDocumentStore.getState();
     if (mode === "remote-url" && !canExportWithRemoteUrls(doc.images)) {
       window.alert(LINKED_EXPORT_NEEDS_URLS);
       return;
@@ -2442,13 +2436,12 @@ const Content = (props: Props) => {
               <StoryTitleBar
                 onReturnToLibrary={returnToLibrary}
                 onExport={() => {
-                  const canCopy =
-                    (omeLoaderEntries.length > 0 ||
-                      dicomIndexList.length > 0) &&
-                    !hasLinkOnlyImages(images);
                   if (!canExportWithRemoteUrls(images)) {
                     void startExport("jpeg-ome-tiff");
-                  } else if (canCopy) {
+                  } else if (
+                    omeLoaderEntries.length > 0 ||
+                    dicomIndexList.length > 0
+                  ) {
                     setExportSourcePrompt(true);
                   } else {
                     void startExport("remote-url");
