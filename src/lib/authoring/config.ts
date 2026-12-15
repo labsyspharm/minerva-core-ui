@@ -377,15 +377,6 @@ const extractChannels: ExtractChannels = (
       imageId: channelImageId,
     };
   });
-  if (
-    SourceChannels.length === 1 &&
-    SourceChannels[0].samples === 3 &&
-    SourceChannels[0].sourceDataTypeId === "Uint8"
-  ) {
-    // Packed RGB is named by its stain (from DICOM), else H&E, and left
-    // ungrouped; the user groups it if they want.
-    SourceChannels[0].name = loader.metadata?.Stain || "H&E";
-  }
   return {
     SourceChannels,
     ChannelGroups: [] as ChannelGroup[],

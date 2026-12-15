@@ -4,7 +4,7 @@ import * as DICOMMicroscopyViewer from "dicom-microscopy-viewer";
 import * as DICOMwebClient from "dicomweb-client";
 import {
   dicomSeriesDisplayName,
-  dicomStainLabel,
+  dicomStainLabels,
   dicomStringTag,
   plausibleUmPerPixel,
 } from "./dicomWebMetadata";
@@ -93,7 +93,6 @@ function dicomWebLoadResult(instances, seriesUrl) {
   return {
     displayName: dicomSeriesDisplayName(first, seriesUrl),
     modality: dicomStringTag(first?.Modality) || "SM",
-    stain: dicomStainLabel(first),
     studyInstanceUID,
     seriesInstanceUID,
     rootUrl,
@@ -146,9 +145,23 @@ const isLoaderPlane = (
 ): source is DICOMMicroscopyViewer.viv.PixelSource & LoaderPlane =>
   /^c,y,x(,_c)?$/.test(source.labels.join(","));
 
+/**
+ * One optical path. A single packed-RGB path is named from the specimen
+ * stains ("H&E, CD3"), else its description, else "H&E". Every other path
+ * keeps its own description.
+ */
+function channelName(description, samples, pathCount, index, stains) {
+  const desc = String(description || "").trim();
+  if (pathCount === 1 && samples === 3) {
+    return stains.join(", ") || desc || "H&E";
+  }
+  return (
+    desc || (pathCount === 1 ? stains.join(", ") : "") || `Channel ${index + 1}`
+  );
+}
+
 const parseDicomWeb = async (meta) => {
-  const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated, stain } =
-    meta;
+  const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
   const client = new DICOMwebClient.api.DICOMwebClient({
     url: rootUrl,
     verbose: false,
@@ -163,13 +176,26 @@ const parseDicomWeb = async (meta) => {
     throw new Error(`[minerva] dicom: unsupported labels ${data[0]?.labels}`);
   }
   const { reader, opticalPaths } = metadata;
-  const channels = opticalPaths.map(({ identifier, description }) => {
+  const stains = dicomStainLabels(
+    representativeInstance(
+      opticalPaths.length
+        ? reader.getOpticalPathMetadata(opticalPaths[0].identifier)
+        : [],
+    ),
+  );
+  const channels = opticalPaths.map(({ identifier, description }, index) => {
     const channel_metadata = reader.getOpticalPathMetadata(identifier);
-    const { SamplesPerPixel } = channel_metadata[0];
+    const samples = Number(channel_metadata[0].SamplesPerPixel);
     return {
       ID: identifier,
-      Name: description,
-      SamplesPerPixel,
+      Name: channelName(
+        description,
+        samples,
+        opticalPaths.length,
+        index,
+        stains,
+      ),
+      SamplesPerPixel: samples,
     };
   });
   const labels = data[0].labels;
@@ -192,7 +218,6 @@ const parseDicomWeb = async (meta) => {
       ID: "Image:0",
       AquisitionDate: "",
       Description: "",
-      Stain: stain,
       Pixels: {
         Channels: channels,
         ID: "Pixels:0",

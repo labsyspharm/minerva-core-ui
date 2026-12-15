@@ -101,6 +101,16 @@ export function buildOmeImportSlice(args: {
     basename,
     existingImages,
   );
+  // Packed RGB OME is one brightfield image, shown as H&E.
+  const packed = sourceChannels[0];
+  if (
+    role === "intensity" &&
+    sourceChannels.length === 1 &&
+    packed?.samples === 3 &&
+    packed.sourceDataTypeId === "Uint8"
+  ) {
+    sourceChannels = [{ ...packed, name: "H&E" }];
+  }
   if (role === "intensity" && rgbDisplay === false) {
     sourceChannels = namePackedRgbIfChannels(sourceChannels);
     sourceChannels = sourceChannels.map((c, i) =>

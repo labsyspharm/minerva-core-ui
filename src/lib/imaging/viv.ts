@@ -223,8 +223,6 @@ type Metadata = {
   Pixels: Pixels;
   /** Present when OME-XML embeds ROIs; Viv's OmeTiff metadata often omits this. */
   ROIs?: Roi[];
-  /** DICOM stain, e.g. "H&E" or "CD3". */
-  Stain?: string;
 };
 
 /** Full-resolution pixel size from OME metadata or finest pyramid level (>1 rejects placeholders). */

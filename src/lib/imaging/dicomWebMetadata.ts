@@ -1,6 +1,7 @@
 /**
- * Reading DICOM slide metadata. Names and stain come from dcmjs-naturalized
- * instances (keyword-named fields; sequences are arrays of objects).
+ * Reading DICOM slide metadata. Names come from dcmjs-naturalized instances
+ * (keyword-named fields; sequences are arrays of objects). Stain labels come
+ * from the substances of each staining step.
  */
 import type * as DMV from "dicom-microscopy-viewer";
 import { umPerPixelFromAxis } from "./worldFrame";
@@ -84,10 +85,62 @@ const NONE_USED = "262001002";
 
 type Substance = { code: string; name: string };
 
-function stainingSubstances(
-  instance: Naturalized | null | undefined,
-): Substance[] {
+function isHematoxylin(substance: Substance): boolean {
+  return (
+    substance.code === HEMATOXYLIN || /ha?ematoxylin/i.test(substance.name)
+  );
+}
+
+function isEosin(substance: Substance): boolean {
+  return EOSIN.has(substance.code) || /eosin/i.test(substance.name);
+}
+
+/** Substances of one staining step, in the order the metadata lists them. */
+function stepSubstances(content: Naturalized[]): Substance[] {
   const out: Substance[] = [];
+  for (const item of content) {
+    const name = firstCode(item.ConceptNameCodeSequence);
+    if (!name || !USING_SUBSTANCE.has(name.value)) continue;
+    const code = firstCode(item.ConceptCodeSequence);
+    const label = code?.meaning || dicomStringTag(item.TextValue);
+    if (label) out.push({ code: code?.value ?? "", name: label });
+  }
+  return out;
+}
+
+/**
+ * Hematoxylin and eosin in the same step are "H&E"; other substances in that
+ * step stay. A step that used nothing is "Unstained".
+ */
+function labelsForStep(substances: Substance[]): string[] {
+  if (substances.some(isHematoxylin) && substances.some(isEosin)) {
+    const rest = substances
+      .filter((s) => !isHematoxylin(s) && !isEosin(s))
+      .map((s) => substanceLabel(s.name))
+      .filter(Boolean);
+    return ["H&E", ...rest];
+  }
+  if (
+    substances.length === 1 &&
+    (substances[0].code === NONE_USED ||
+      /^none( used)?$/i.test(substanceLabel(substances[0].name)))
+  ) {
+    return ["Unstained"];
+  }
+  return substances.map((s) => substanceLabel(s.name)).filter(Boolean);
+}
+
+/** "CD3 Ag Immune stain" → "CD3"; "may-Grunwald giemsa stain" → "May-Grunwald giemsa". */
+function substanceLabel(name: string): string {
+  const short = name.replace(/\s+(?:Ag\s+)?(?:Immune\s+)?stain$/i, "").trim();
+  return short ? short[0].toUpperCase() + short.slice(1) : name;
+}
+
+/** Stain labels for a slide, one per staining step, in specimen order. */
+export function dicomStainLabels(
+  instance: Naturalized | null | undefined,
+): string[] {
+  const labels: string[] = [];
   for (const spec of items(instance?.SpecimenDescriptionSequence)) {
     for (const step of items(spec.SpecimenPreparationSequence)) {
       const content = items(step.SpecimenPreparationStepContentItemSequence);
@@ -97,45 +150,12 @@ function stainingSubstances(
           firstCode(item.ConceptCodeSequence)?.value === STAINING,
       );
       if (!isStaining) continue;
-      for (const item of content) {
-        const name = firstCode(item.ConceptNameCodeSequence);
-        if (!name || !USING_SUBSTANCE.has(name.value)) continue;
-        const code = firstCode(item.ConceptCodeSequence);
-        const text = dicomStringTag(item.TextValue);
-        const label = code?.meaning || text;
-        if (label) out.push({ code: code?.value ?? "", name: label });
+      for (const label of labelsForStep(stepSubstances(content))) {
+        if (!labels.includes(label)) labels.push(label);
       }
     }
   }
-  return out;
-}
-
-/** "CD3 Ag Immune stain" → "CD3"; "may-Grunwald giemsa stain" → "May-Grunwald giemsa". */
-function substanceLabel(name: string): string {
-  const short = name.replace(/\s+(?:Ag\s+)?(?:Immune\s+)?stain$/i, "").trim();
-  return short ? short[0].toUpperCase() + short.slice(1) : name;
-}
-
-/**
- * "H&E", "Unstained", or the staining substances ("CD3", "Wright + Giemsa").
- * Empty when the metadata doesn't say.
- */
-export function dicomStainLabel(
-  instance: Naturalized | null | undefined,
-): string {
-  const substances = stainingSubstances(instance);
-  if (substances.length === 0) return "";
-  const codes = new Set(substances.map((s) => s.code));
-  const names = substances.map((s) => s.name.toLowerCase());
-  const hasHematoxylin =
-    codes.has(HEMATOXYLIN) || names.some((n) => /ha?ematoxylin/.test(n));
-  const hasEosin =
-    [...EOSIN].some((c) => codes.has(c)) ||
-    names.some((n) => n.includes("eosin"));
-  if (hasHematoxylin && hasEosin) return "H&E";
-  if (codes.size === 1 && codes.has(NONE_USED)) return "Unstained";
-  const labels = [...new Set(substances.map((s) => substanceLabel(s.name)))];
-  return labels.join(" + ");
+  return labels;
 }
 
 const MIN_UM_PER_PIXEL = 0.01;

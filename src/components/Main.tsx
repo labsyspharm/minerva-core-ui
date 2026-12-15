@@ -1667,7 +1667,6 @@ const Content = (props: Props) => {
           seriesInstanceUID,
           displayName,
           modality: dicomModality,
-          stain,
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
@@ -1676,7 +1675,6 @@ const Content = (props: Props) => {
           studyInstanceUID,
           seriesInstanceUID,
           calibrated: true,
-          stain,
           little_endian: true,
         });
         // TODO --- fix types
