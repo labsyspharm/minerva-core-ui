@@ -10,6 +10,7 @@ import {
   isJpegOmeTiffImageSource,
   JPEG_OME_TIFF_IMAGE_SOURCE,
 } from "@/lib/imaging/cubeRootEncoding";
+import { isIdcViewerProxyUrl } from "@/lib/imaging/dicomWebUrl";
 import { jpegSourceNeedsLocalRoot } from "@/lib/imaging/loadJpegFromDocument";
 import { isAbsoluteUrl } from "@/lib/imaging/sourceUrl";
 import { getBlob } from "@/lib/persistence/db";
@@ -80,6 +81,20 @@ export function canExportWithRemoteUrls(images: Image[]): boolean {
     if (im.source?.kind !== "url" && im.source?.kind !== "jpeg") return false;
     return /^https?:\/\//i.test(im.source.url.trim());
   });
+}
+
+/**
+ * Why the story can't be exported at all, or null. IDC serves its slides for
+ * viewing only, so they can't be copied into a folder.
+ */
+export function exportBlockedReason(images: Image[]): string | null {
+  const fromIdc = images.some(
+    (im) =>
+      im.source?.kind === "dicomWeb" && isIdcViewerProxyUrl(im.source.series),
+  );
+  return fromIdc
+    ? "Couldn't export this story. The Imaging Data Commons serves its slides for viewing only, so Minerva won't copy them into a folder. To export, download the slides from IDC and open the files in Minerva."
+    : null;
 }
 
 /**

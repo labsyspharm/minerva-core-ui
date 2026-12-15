@@ -143,6 +143,7 @@ import {
 } from "@/lib/storyExport/importStoryFolder";
 import {
   canExportWithRemoteUrls,
+  exportBlockedReason,
   LINKED_EXPORT_NEEDS_URLS,
   type StoryExportMode,
   writeStoryBundleSidecars,
@@ -558,13 +559,18 @@ const Content = (props: Props) => {
   };
 
   const startExport = async (mode: StoryExportMode = "jpeg-ome-tiff") => {
+    const doc = useDocumentStore.getState();
+    const blocked = exportBlockedReason(doc.images);
+    if (blocked) {
+      window.alert(blocked);
+      return;
+    }
     if (!hasDirectoryPickerAccess()) {
       window.alert(
         "This browser can't export to a folder. Try Chrome or Edge.",
       );
       return;
     }
-    const doc = useDocumentStore.getState();
     if (mode === "remote-url" && !canExportWithRemoteUrls(doc.images)) {
       window.alert(LINKED_EXPORT_NEEDS_URLS);
       return;
