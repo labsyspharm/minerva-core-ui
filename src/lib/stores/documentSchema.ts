@@ -159,6 +159,12 @@ export const ImageSourceDicomWebSchema = z.object({
   kind: z.literal("dicomWeb"),
   series: z.string(),
   modality: z.string(),
+  /**
+   * Drawn at the series' PixelSpacing. Without it the image is drawn at 1 µm
+   * per pixel, as every DICOM image was before, so older stories keep their
+   * shapes and waypoints in place.
+   */
+  calibrated: z.boolean().optional(),
 });
 
 export const ImageSourceSchema = z.discriminatedUnion("kind", [

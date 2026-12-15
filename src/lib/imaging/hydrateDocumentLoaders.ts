@@ -259,7 +259,7 @@ export async function hydrateDocumentLoaders(
         break;
       }
       case "dicomWeb": {
-        const { series, modality } = im.source;
+        const { series, modality, calibrated } = im.source;
         if (dicomSeriesSeen.has(series)) break;
         dicomSeriesSeen.add(series);
         const { rootUrl, studyInstanceUID, seriesInstanceUID } =
@@ -268,6 +268,7 @@ export async function hydrateDocumentLoaders(
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
+          calibrated,
           little_endian: true,
         });
         // TODO --- fix types
