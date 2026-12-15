@@ -9,9 +9,9 @@ overrides:
   '@vivjs/types@workspace:*': 0.22.1
   '@vivjs/constants@workspace:*': 0.22.1
   '@vivjs/extensions@workspace:*': 0.22.1
-  '@vivjs/loaders': github:simonwarchol/viv#649113d2d93caff82e0bb5cd95bcd7c776572059&path:packages/loaders
-  '@vivjs/loaders@workspace:*': github:simonwarchol/viv#649113d2d93caff82e0bb5cd95bcd7c776572059&path:packages/loaders
-  '@vivjs/layers': github:simonwarchol/viv#649113d2d93caff82e0bb5cd95bcd7c776572059&path:packages/layers
+  '@vivjs/loaders': github:simonwarchol/viv#68b4f50d893b87a92c55cbcf57fb30d506796d13&path:packages/loaders
+  '@vivjs/loaders@workspace:*': github:simonwarchol/viv#68b4f50d893b87a92c55cbcf57fb30d506796d13&path:packages/loaders
+  '@vivjs/layers': github:simonwarchol/viv#68b4f50d893b87a92c55cbcf57fb30d506796d13&path:packages/layers
   math.gl: ^4.1.0
   '@math.gl/core': ^4.1.0
   '@math.gl/web-mercator': ^4.1.0
@@ -174,8 +174,8 @@ importers:
         specifier: ^4.4.2
         version: 4.4.2
       dicom-microscopy-viewer:
-        specifier: github:simonwarchol/dicom-microscopy-viewer#1428e8a2894727773604908906f1614ec94d870c
-        version: https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c
+        specifier: github:simonwarchol/dicom-microscopy-viewer#178ec435ce7eef804846af07aca78cbfc3680c94
+        version: https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/178ec435ce7eef804846af07aca78cbfc3680c94
       dicomweb-client:
         specifier: ^0.11.3
         version: 0.11.3
@@ -481,6 +481,31 @@ packages:
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
+
+  '@dcmjs-org/core@1.1.1':
+    resolution: {integrity: sha512-etMJFV25hAPDasKYudHg2Aj5SG3wK19QrQ18SkLAibE/adhbizevVVcYEvGu/R4d2vVv4ATiuGcmsOrzKWGfIQ==}
+
+  '@dcmjs-org/dcmjs@1.1.1':
+    resolution: {integrity: sha512-M1hLnSUIEarEk4Mk5Jc43FnX1z3fN/RQ3cdUAyvLFt/vc36XnwnRdXeveyLY57Cg5J+Qa155ZDkgcezrmF59PA==}
+    engines: {node: '>=22.13'}
+
+  '@dcmjs-org/dicomdir@1.1.1':
+    resolution: {integrity: sha512-j6XGv2fOe54VtwdbygkWkfWcNvX2wcGA8c6JTJQN6WlW2zTXqD4TdXA8ioLz9wrwL/KQxntEG/3GXHtga2T+SA==}
+
+  '@dcmjs-org/encapsulated@1.1.1':
+    resolution: {integrity: sha512-G2NinyEWcxNbTSP4RNUgImMSvb/SJ4vr+zjaBwKiV1olFfq9nczXCHjsdW135ajR/wiHZNBgA6wyNigL+KBoBg==}
+
+  '@dcmjs-org/imaging@1.1.1':
+    resolution: {integrity: sha512-SIFvHQtDTusvKtokuRvI7BuscE4pkmyvtm6GNFmT5udFbVC7o27CJJ2GZaFC4ktIEj3r5RpAOpd/j2N4IwE6PQ==}
+
+  '@dcmjs-org/media@1.1.1':
+    resolution: {integrity: sha512-IzQZ61Wq+MTr/z46xQ8bkQyQi8HXKVXf9embLOK6EgipLlMOtEBEpL1lLxOrlMrczDBogL4ZvX7DJdahTWiRcQ==}
+
+  '@dcmjs-org/parser@1.1.1':
+    resolution: {integrity: sha512-+Az/hX5HmRYdJOFk6+cVt1X7/0I7Ryvbw2BF5WnhPLOc7I3b5TKnewYzmhrZH1Nqmh9pChYClWhAU0FygDjnLw==}
+
+  '@dcmjs-org/video@1.1.1':
+    resolution: {integrity: sha512-vfvB9slxRWqMGc30DJbJUMIjKusXlBm67BBZhoiwlkxUv+YNiKsh/fkK/WVwrRZFx9XwnTorUzqP2ff2835iuw==}
 
   '@deck.gl/core@9.3.3':
     resolution: {integrity: sha512-P8IPB0VJyyKBGEUC6wT2sfqNYY/IClzYIqi0iyHBunKTUKQNwiKhPasQLCEfb157KNoCdeZxjnohkyRYqbas+A==}
@@ -1784,8 +1809,8 @@ packages:
       '@deck.gl/core': 9.3.3
       '@luma.gl/shadertools': 9.3.3
 
-  '@vivjs/layers@https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/layers':
-    resolution: {gitHosted: true, path: packages/layers, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059}
+  '@vivjs/layers@https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/layers':
+    resolution: {gitHosted: true, path: packages/layers, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13}
     version: 0.22.1
     peerDependencies:
       '@deck.gl/core': 9.3.3
@@ -1797,8 +1822,8 @@ packages:
       '@luma.gl/shadertools': 9.3.3
       '@luma.gl/webgl': 9.3.3
 
-  '@vivjs/loaders@https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/loaders':
-    resolution: {gitHosted: true, path: packages/loaders, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059}
+  '@vivjs/loaders@https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/loaders':
+    resolution: {gitHosted: true, path: packages/loaders, tarball: https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13}
     version: 0.22.1
 
   '@vivjs/types@0.22.1':
@@ -1847,10 +1872,6 @@ packages:
 
   adm-zip@0.5.16:
     resolution: {integrity: sha512-TGw5yVi4saajsSEgz25grObGHEUaDrniwvA2qwSC060KfqGPdglhvPMA2lPIoxs3PQIItj2iag35fONcQqgUaQ==}
-    engines: {node: '>=12.0'}
-
-  adm-zip@0.5.17:
-    resolution: {integrity: sha512-+Ut8d9LLqwEvHHJl1+PIHqoyDxFgVN847JTVM3Izi3xHDWPE4UtzzXysMZQs64DMcrJfBeS/uoEP4AD3HQHnQQ==}
     engines: {node: '>=12.0'}
 
   ajv@6.12.6:
@@ -2152,9 +2173,8 @@ packages:
   dcmjs@0.41.0:
     resolution: {integrity: sha512-kr46REomItFeWz+0ck4Wif4uS5VVDWVlwdh5GGaCtTYHWfNQmrcCSiQOkrShc7Dc5zP8vNKrHEdORlZXenlg3w==}
 
-  dcmjs@0.52.3:
-    resolution: {integrity: sha512-KfOPlet9eMziDIJ/+rUbqwyVay/tEY6ufT5GXswmjDH1fOtBSFQR0QWlsIYdu/qUGobbHRdg9r1fRlSFzqvsHA==}
-    engines: {node: '>=22.13'}
+  dcmjs@1.1.1:
+    resolution: {integrity: sha512-KcGI5FZbDlSl+GEsP5oMnCyAomk+LbjTJrZMU+ul6tJExl7mpzU7076uIdLNdKlK3We4UR2x9QcDesQfdSlJgg==}
 
   debug@4.4.1:
     resolution: {integrity: sha512-KcKCqiftBJcZr++7ykoDIEwSa3XWowTfNPo92BYxjXiyYEVrUQh2aLyhxBCwww+heortUFxEJYcRzosstTEBYQ==}
@@ -2204,12 +2224,15 @@ packages:
   dexie@4.4.2:
     resolution: {integrity: sha512-zMtV8q79EFE5U8FKZvt0Y/77PCU/Hr/RDxv1EDeo228L+m/HTbeN2AjoQm674rhQCX8n3ljK87lajt7UQuZfvw==}
 
-  dicom-microscopy-viewer@https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c:
-    resolution: {gitHosted: true, integrity: sha512-iU7+DwuNUPaPq/Q+J/ovGkqmhRETcoLsdpirVFxsd7u5J8WbYcNb9M4OIpBpcvddm2AEaxNwZcjuBfYg2xb0fw==, tarball: https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c}
-    version: 0.50.0
+  dicom-microscopy-viewer@https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/178ec435ce7eef804846af07aca78cbfc3680c94:
+    resolution: {gitHosted: true, integrity: sha512-OSraacjugt5ToA+j8HCJXEoo+T/7D7thn8SzQVb0apwyxP/gdfwzvXlR2jPN5dKGf9kUg+FfkvaMmGKUeU6w9Q==, tarball: https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/178ec435ce7eef804846af07aca78cbfc3680c94}
+    version: 0.52.1
 
   dicomweb-client@0.11.3:
     resolution: {integrity: sha512-7t1Rc/01fyFnKlQeNPW9Pvxvmsx8R/BgB2n7BxTuWirRFwlTC5upEeLeS3vO72P+n6/SQZ3+5ij0bgaWDHQG/A==}
+
+  dicomweb-client@0.12.0:
+    resolution: {integrity: sha512-/YopLtpujdhA+ZHKkk+aoCDAYHL4Nk94fC/qBjkWIMOF/warKZyQfzx5vBdEAoLsAFXpaaGCh4U+P226RkQQpA==}
 
   diff@4.0.2:
     resolution: {integrity: sha512-58lmxKSA4BNyLz+HHMUzlOEpg09FV+ev6ZMe3vJihgdxzgcwZ8VoEEPmALCZG9LmqfVoNMMKpttIYTVG6uDY7A==}
@@ -3282,8 +3305,8 @@ packages:
     resolution: {integrity: sha512-gXah6aZrcUxjWg2zR2MwouP2eHlCBzdV4pygudehaKXSGW4v2AsRQUK+lwwXhii6KFZcunEnmSUoYp5CXibxtA==}
     engines: {node: '>= 0.4'}
 
-  ol@10.11.0:
-    resolution: {integrity: sha512-OJ+lrx7kx/1O7Xx18Ff9QkVnwZIEL0OuhJQSy2sYgzzDvyZ2qHvuZEGAajbSstUyBwaS1OtQ4RWnY84tRMDdqg==}
+  ol@10.9.0:
+    resolution: {integrity: sha512-svbbgVQUmEHaKpLQ8kRySojs59Brvgl2zYIrqG9eQNXGfsbi55rQasZIDpwpQzDL6OlzrUb0H4hQaiX9wDoGmA==}
 
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
@@ -3377,8 +3400,8 @@ packages:
     resolution: {integrity: sha512-XDF38WCH3z5OV/OVa8GKUNtLAyneuzbCisx7QUCF8Q6Nutx0WnJrQe5O+kOtBlLfRNUws98Y58Lblp+NJG5T4Q==}
     hasBin: true
 
-  pbf@5.1.2:
-    resolution: {integrity: sha512-mnvGdvOrIvJOBGUEdGkrVXjN8E/VkIJCkf2eS1DH2yv82ORUlLttmDt0rWY38yYZmVwciZwBUvHM20qxBZf40w==}
+  pbf@4.0.1:
+    resolution: {integrity: sha512-SuLdBvS42z33m8ejRbInMapQe8n0D3vN/Xd5fmWM3tufNgRQFBpaW2YVJxQZV4iPNqb0vEFvssMEo5w9c6BTIA==}
     hasBin: true
 
   picocolors@1.1.1:
@@ -4406,6 +4429,56 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
+  '@dcmjs-org/core@1.1.1':
+    dependencies:
+      loglevel: 1.9.2
+      pako: 2.1.0
+
+  '@dcmjs-org/dcmjs@1.1.1':
+    dependencies:
+      '@babel/runtime-corejs3': 7.29.2
+      '@dcmjs-org/core': 1.1.1
+      '@dcmjs-org/encapsulated': 1.1.1
+      '@dcmjs-org/imaging': 1.1.1
+      '@dcmjs-org/media': 1.1.1
+      '@dcmjs-org/parser': 1.1.1
+      '@dcmjs-org/video': 1.1.1
+      gl-matrix: 3.4.4
+      lodash.clonedeep: 4.5.0
+      loglevel: 1.9.2
+      ndarray: 1.0.19
+      pako: 2.1.0
+
+  '@dcmjs-org/dicomdir@1.1.1':
+    dependencies:
+      '@dcmjs-org/core': 1.1.1
+
+  '@dcmjs-org/encapsulated@1.1.1':
+    dependencies:
+      '@dcmjs-org/core': 1.1.1
+
+  '@dcmjs-org/imaging@1.1.1':
+    dependencies:
+      '@dcmjs-org/core': 1.1.1
+
+  '@dcmjs-org/media@1.1.1':
+    dependencies:
+      '@dcmjs-org/dicomdir': 1.1.1
+      '@dcmjs-org/encapsulated': 1.1.1
+      '@dcmjs-org/imaging': 1.1.1
+      '@dcmjs-org/video': 1.1.1
+
+  '@dcmjs-org/parser@1.1.1':
+    dependencies:
+      '@dcmjs-org/core': 1.1.1
+      pako: 2.1.0
+
+  '@dcmjs-org/video@1.1.1':
+    dependencies:
+      '@dcmjs-org/core': 1.1.1
+      '@dcmjs-org/imaging': 1.1.1
+      '@dcmjs-org/parser': 1.1.1
+
   '@deck.gl/core@9.3.3':
     dependencies:
       '@loaders.gl/core': 4.4.5
@@ -4659,8 +4732,8 @@ snapshots:
     dependencies:
       '@vivjs/constants': 0.22.1
       '@vivjs/extensions': 0.22.1(@deck.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3))
-      '@vivjs/layers': https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/layers(e486753ca2584f146add62c3dc387557)
-      '@vivjs/loaders': https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/loaders
+      '@vivjs/layers': https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/layers(e486753ca2584f146add62c3dc387557)
+      '@vivjs/loaders': https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/loaders
       '@vivjs/types': 0.22.1
       '@vivjs/viewers': 0.22.1(d83ab5bd87f60f0963d8a2873ede9650)
       '@vivjs/views': 0.22.1(e486753ca2584f146add62c3dc387557)
@@ -5843,7 +5916,7 @@ snapshots:
       '@luma.gl/shadertools': 9.3.3(@luma.gl/core@9.3.3)
       '@vivjs/constants': 0.22.1
 
-  '@vivjs/layers@https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/layers(e486753ca2584f146add62c3dc387557)':
+  '@vivjs/layers@https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/layers(e486753ca2584f146add62c3dc387557)':
     dependencies:
       '@deck.gl/core': 9.3.3
       '@deck.gl/geo-layers': 9.3.3(@deck.gl/core@9.3.3)(@deck.gl/extensions@9.3.3(@deck.gl/core@9.3.3)(@luma.gl/core@9.3.3)(@luma.gl/engine@9.3.3(@luma.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3))))(@deck.gl/layers@9.3.3(@deck.gl/core@9.3.3)(@loaders.gl/core@4.4.5)(@luma.gl/core@9.3.3)(@luma.gl/engine@9.3.3(@luma.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3))))(@deck.gl/mesh-layers@9.3.3(@deck.gl/core@9.3.3)(@loaders.gl/core@4.4.5)(@luma.gl/core@9.3.3)(@luma.gl/engine@9.3.3(@luma.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3)))(@luma.gl/gltf@9.3.3(@luma.gl/core@9.3.3)(@luma.gl/engine@9.3.3(@luma.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3)))(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3)))(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3)))(@loaders.gl/core@4.4.5)(@luma.gl/core@9.3.3)(@luma.gl/engine@9.3.3(@luma.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3)))
@@ -5857,10 +5930,10 @@ snapshots:
       '@math.gl/culling': 4.1.0
       '@vivjs/constants': 0.22.1
       '@vivjs/extensions': 0.22.1(@deck.gl/core@9.3.3)(@luma.gl/shadertools@9.3.3(@luma.gl/core@9.3.3))
-      '@vivjs/loaders': https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/loaders
+      '@vivjs/loaders': https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/loaders
       '@vivjs/types': 0.22.1
 
-  '@vivjs/loaders@https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/loaders':
+  '@vivjs/loaders@https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/loaders':
     dependencies:
       '@vivjs/types': 0.22.1
       geotiff: 2.1.4-beta.0
@@ -5903,8 +5976,8 @@ snapshots:
       '@luma.gl/shadertools': 9.3.3(@luma.gl/core@9.3.3)
       '@luma.gl/webgl': 9.3.3(@luma.gl/core@9.3.3)
       '@math.gl/core': 4.1.0
-      '@vivjs/layers': https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/layers(e486753ca2584f146add62c3dc387557)
-      '@vivjs/loaders': https://codeload.github.com/simonwarchol/viv/tar.gz/649113d2d93caff82e0bb5cd95bcd7c776572059#path:packages/loaders
+      '@vivjs/layers': https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/layers(e486753ca2584f146add62c3dc387557)
+      '@vivjs/loaders': https://codeload.github.com/simonwarchol/viv/tar.gz/68b4f50d893b87a92c55cbcf57fb30d506796d13#path:packages/loaders
       math.gl: 4.1.0
     transitivePeerDependencies:
       - '@deck.gl/geo-layers'
@@ -5935,8 +6008,6 @@ snapshots:
   acorn@8.14.1: {}
 
   adm-zip@0.5.16: {}
-
-  adm-zip@0.5.17: {}
 
   ajv@6.12.6:
     dependencies:
@@ -6273,15 +6344,9 @@ snapshots:
       ndarray: 1.0.19
       pako: 2.1.0
 
-  dcmjs@0.52.3:
+  dcmjs@1.1.1:
     dependencies:
-      '@babel/runtime-corejs3': 7.29.2
-      adm-zip: 0.5.17
-      gl-matrix: 3.4.4
-      lodash.clonedeep: 4.5.0
-      loglevel: 1.9.2
-      ndarray: 1.0.19
-      pako: 2.1.0
+      '@dcmjs-org/dcmjs': 1.1.1
 
   debug@4.4.1:
     dependencies:
@@ -6323,7 +6388,7 @@ snapshots:
 
   dexie@4.4.2: {}
 
-  dicom-microscopy-viewer@https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c:
+  dicom-microscopy-viewer@https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/178ec435ce7eef804846af07aca78cbfc3680c94:
     dependencies:
       '@cornerstonejs/codec-charls': 1.2.7
       '@cornerstonejs/codec-libjpeg-turbo-8bit': 1.2.8
@@ -6332,14 +6397,16 @@ snapshots:
       '@cornerstonejs/codec-openjph': 2.4.11
       '@imagingdatacommons/dicomicc': 0.2.3
       colormap: 2.3.2
-      dcmjs: 0.52.3
-      dicomweb-client: 0.11.3
+      dcmjs: 1.1.1
+      dicomweb-client: 0.12.0
       image-type: 4.1.0
       mathjs: 11.12.0
-      ol: 10.11.0
+      ol: 10.9.0
       uuid: 9.0.1
 
   dicomweb-client@0.11.3: {}
+
+  dicomweb-client@0.12.0: {}
 
   diff@4.0.2: {}
 
@@ -7815,12 +7882,12 @@ snapshots:
       define-properties: 1.2.1
       es-object-atoms: 1.1.1
 
-  ol@10.11.0:
+  ol@10.9.0:
     dependencies:
       '@types/rbush': 4.0.0
       earcut: 3.2.4
       geotiff: 3.1.0-beta.0
-      pbf: 5.1.2
+      pbf: 4.0.1
       rbush: 4.0.1
       zarrita: 0.7.7
 
@@ -7920,7 +7987,7 @@ snapshots:
       ieee754: 1.2.1
       resolve-protobuf-schema: 2.1.0
 
-  pbf@5.1.2:
+  pbf@4.0.1:
     dependencies:
       resolve-protobuf-schema: 2.1.0
 
