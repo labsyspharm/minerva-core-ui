@@ -9,21 +9,18 @@ import { TILE_CACHE_PROPS } from "./viv";
 
 const { naturalizeDataset } = dcmjs.data.DicomMetaDictionary;
 
-const readInstances = async (series) => {
-  const response = await fetch(`${series}`);
+/** Naturalized DICOM JSON datasets, each keeping its raw `json`. */
+const readDicomJson = async (url) => {
+  const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(
-      `DICOMweb instances request failed (${response.status}) for ${series}`,
-    );
+    throw new Error(`DICOMweb request failed (${response.status}) for ${url}`);
   }
-  // QIDO answers 204 No Content when the series has no instances.
-  if (response.status === 204) return [];
-  const result = await response.json();
-  const naturalized = result.map((json) => ({
-    ...naturalizeDataset(json),
-    json,
-  }));
-  return naturalized;
+  // QIDO answers 204 No Content when nothing matches.
+  const result = response.status === 204 ? [] : await response.json();
+  if (!Array.isArray(result)) {
+    throw new Error("DICOMweb response must be a JSON array.");
+  }
+  return result.map((json) => ({ ...naturalizeDataset(json), json }));
 };
 
 /** Accept series roots or deeper WADO paths (`…/instances`, `…/instances/{sop}/frames/{n}`). */
@@ -57,24 +54,6 @@ const isDicomWeb = async (url, signal) => {
   } catch {
     return false;
   }
-};
-
-const readMetadata = async (series) => {
-  const response = await fetch(`${series}/metadata`);
-  if (!response.ok) {
-    throw new Error(
-      `DICOMweb metadata request failed (${response.status}) for ${series}`,
-    );
-  }
-  const result = await response.json();
-  if (!Array.isArray(result)) {
-    throw new Error("DICOMweb metadata response must be a JSON array.");
-  }
-  const naturalized = result.map((json) => ({
-    ...naturalizeDataset(json),
-    json,
-  }));
-  return naturalized;
 };
 
 /** Trim a naturalized DICOM string / multi-value string tag. */
@@ -131,19 +110,14 @@ function dicomWebLoadResult(instances, seriesUrl) {
 }
 
 /** QIDO instances list + one `/metadata` fetch per SOP (N+1). */
-async function loadDicomWebPerInstance(root) {
-  const instance_list = await listDicomWeb(root);
-  if (instance_list.length === 0) {
-    throw new Error("The server has no images in this series.");
-  }
-  const allMetadata = (
-    await Promise.all(
-      instance_list.map(async ({ SOPInstanceUID }) =>
-        readMetadata(`${root}/instances/${SOPInstanceUID}`),
-      ),
-    )
-  ).flat();
-  return dicomWebLoadResult(allMetadata, root);
+async function readPerInstanceMetadata(root) {
+  const instances = await readDicomJson(`${root}/instances/`);
+  const perInstance = await Promise.all(
+    instances.map(({ SOPInstanceUID }) =>
+      readDicomJson(`${root}/instances/${SOPInstanceUID}/metadata`),
+    ),
+  );
+  return perInstance.flat();
 }
 
 function createTileLayers(meta) {
@@ -167,11 +141,6 @@ function createTileLayers(meta) {
     opacity,
   } as never);
 }
-
-const listDicomWeb = async (series) => {
-  const root = normalizeDicomWebSeriesUrl(series);
-  return await readInstances(`${root}/instances/`);
-};
 
 /** `c,y,x`, or `c,y,x,_c` for interleaved RGB. */
 const isLoaderPlane = (
@@ -269,15 +238,17 @@ const parseDicomWeb = async (meta) => {
 /** Series `/metadata` first; per-instance fallback if that fails. */
 const loadDicomWeb = async (series) => {
   const root = normalizeDicomWebSeriesUrl(series);
-  try {
-    return dicomWebLoadResult(await readMetadata(root), root);
-  } catch (seriesErr) {
+  const instances = await readDicomJson(`${root}/metadata`).catch((err) => {
     console.warn(
       "[minerva] dicom: series /metadata failed; falling back to per-instance metadata",
-      seriesErr,
+      err,
     );
-    return loadDicomWebPerInstance(root);
+    return readPerInstanceMetadata(root);
+  });
+  if (instances.length === 0) {
+    throw new Error("The server has no images in this series.");
   }
+  return dicomWebLoadResult(instances, root);
 };
 
 export {

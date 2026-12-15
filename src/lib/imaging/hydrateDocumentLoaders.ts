@@ -262,26 +262,11 @@ export async function hydrateDocumentLoaders(
         const { series, modality, calibrated } = im.source;
         if (dicomSeriesSeen.has(series)) break;
         dicomSeriesSeen.add(series);
-        const { rootUrl, studyInstanceUID, seriesInstanceUID, seriesMetadata } =
-          await loadDicomWeb(series);
         const loader = await parseDicomWeb({
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          seriesMetadata,
+          ...(await loadDicomWeb(series)),
           calibrated,
-          little_endian: true,
         });
-        // TODO --- fix types
-        dicomIndexList.push({
-          series,
-          modality,
-          loader: {
-            ...loader,
-            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
-          },
-          sourceImageId: im.id,
-        });
+        dicomIndexList.push({ series, modality, loader, sourceImageId: im.id });
         break;
       }
     }

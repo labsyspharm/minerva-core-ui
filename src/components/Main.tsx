@@ -1675,33 +1675,13 @@ const Content = (props: Props) => {
     setLastOmeTiffUrl(null);
     const indexList = await Promise.all(
       imagePropList.map(async ([series, modalityFallback]) => {
-        const {
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          displayName,
-          modality: dicomModality,
-          seriesMetadata,
-        } = await loadDicomWeb(series);
-        const label = displayName || modalityFallback;
-        const modality = dicomModality || label;
-        const loader = await parseDicomWeb({
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          seriesMetadata,
-          calibrated: true,
-          little_endian: true,
-        });
-        // TODO --- fix types
+        const dicom = await loadDicomWeb(series);
+        const label = dicom.displayName || modalityFallback;
         return {
           series,
-          modality,
+          modality: dicom.modality || label,
           displayName: label,
-          loader: {
-            ...loader,
-            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
-          },
+          loader: await parseDicomWeb({ ...dicom, calibrated: true }),
           sourceImageId: crypto.randomUUID(),
         };
       }),
