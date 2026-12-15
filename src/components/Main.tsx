@@ -143,7 +143,8 @@ import {
 } from "@/lib/storyExport/importStoryFolder";
 import {
   canExportWithRemoteUrls,
-  exportBlockedReason,
+  hasLinkOnlyImages,
+  LINK_ONLY_COPY_REFUSAL,
   LINKED_EXPORT_NEEDS_URLS,
   type StoryExportMode,
   writeStoryBundleSidecars,
@@ -560,9 +561,8 @@ const Content = (props: Props) => {
 
   const startExport = async (mode: StoryExportMode = "jpeg-ome-tiff") => {
     const doc = useDocumentStore.getState();
-    const blocked = exportBlockedReason(doc.images);
-    if (blocked) {
-      window.alert(blocked);
+    if (mode !== "remote-url" && hasLinkOnlyImages(doc.images)) {
+      window.alert(LINK_ONLY_COPY_REFUSAL);
       return;
     }
     if (!hasDirectoryPickerAccess()) {
@@ -2442,12 +2442,13 @@ const Content = (props: Props) => {
               <StoryTitleBar
                 onReturnToLibrary={returnToLibrary}
                 onExport={() => {
+                  const canCopy =
+                    (omeLoaderEntries.length > 0 ||
+                      dicomIndexList.length > 0) &&
+                    !hasLinkOnlyImages(images);
                   if (!canExportWithRemoteUrls(images)) {
                     void startExport("jpeg-ome-tiff");
-                  } else if (
-                    omeLoaderEntries.length > 0 ||
-                    dicomIndexList.length > 0
-                  ) {
+                  } else if (canCopy) {
                     setExportSourcePrompt(true);
                   } else {
                     void startExport("remote-url");

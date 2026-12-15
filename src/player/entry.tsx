@@ -4,6 +4,17 @@ import "@/components/shared/minervaTheme.global.css";
 import { StoryPlayerApp } from "@/components/playback/StoryPlayerApp";
 import { beginEditing, isEditingOnThisPage, mountEditor } from "./storyEditor";
 
+declare global {
+  interface Window {
+    PUBLIC_LIB_URL?: string;
+  }
+}
+
+// dicom-microscopy-viewer loads its decode worker from here, beside this file
+// (see vite.bundle.config.ts).
+const playerUrl = import.meta.url;
+window.PUBLIC_LIB_URL ??= new URL("dicom/", playerUrl).href;
+
 const DM_SANS_HREF =
   "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap";
 

@@ -43,19 +43,60 @@ function inlineWorkersForCdn(): Plugin {
  * `new Worker(new URL(..., import.meta.url))` is one (psudo's pool, geotiff's
  * decoder pool). Shadow `Worker` in those modules with SameOriginWorker; Vite
  * still bundles each worker from the unchanged call.
+ *
+ * dicom-microscopy-viewer (a CommonJS bundle, hence `require`) starts its
+ * decode worker from `dicom/` (see `dicomDecodeWorker`) as a module, but the
+ * worker is a classic script and only finds its wasm when loaded as one.
  */
 function sameOriginWorkers(): Plugin {
   const shim = path.resolve(__dirname, "src/player/sameOriginWorker.ts");
   const workerFromUrl = /\bnew\s+Worker\s*\(\s*new\s+URL\s*\(/;
+  // The file itself, not the commonjs plugin's `?commonjs-…` helper modules.
+  const dicomViewerBundle = /\/dicom-microscopy-viewer\/dist\/[^?]+\.js$/;
   return {
     name: "minerva-same-origin-workers",
     enforce: "pre",
     transform(code, id) {
-      if (id === shim || !workerFromUrl.test(code)) return null;
+      if (id === shim) return null;
+      if (dicomViewerBundle.test(id)) {
+        return {
+          code: `var Worker = require(${JSON.stringify(shim)}).ClassicSameOriginWorker;\n${code}`,
+          map: null,
+        };
+      }
+      if (!workerFromUrl.test(code)) return null;
       return {
         code: `import { SameOriginWorker as Worker } from ${JSON.stringify(shim)};\n${code}`,
         map: null,
       };
+    },
+  };
+}
+
+/**
+ * dicom-microscopy-viewer decodes tiles in a worker it loads from
+ * `window.PUBLIC_LIB_URL` (set in `src/player/entry.tsx`), and the worker loads
+ * its codecs' wasm from beside itself, so ship them unhashed in `dicom/`. The
+ * site serves the same files from `public/static/js/`.
+ */
+function dicomDecodeWorker(): Plugin {
+  const dir = path.resolve(
+    __dirname,
+    "node_modules/dicom-microscopy-viewer/dist/dynamic-import",
+  );
+  return {
+    name: "minerva-dicom-decode-worker",
+    generateBundle() {
+      for (const name of fs.readdirSync(dir)) {
+        if (name !== "dataLoader.worker.min.js" && !name.endsWith(".wasm")) {
+          continue;
+        }
+        this.emitFile({
+          type: "asset",
+          fileName: `dicom/${name}`,
+          source: fs.readFileSync(path.join(dir, name)),
+        });
+      }
     },
   };
 }
@@ -81,6 +122,7 @@ export default defineConfig({
     writeBundleManifest(),
     inlineWorkersForCdn(),
     sameOriginWorkers(),
+    dicomDecodeWorker(),
     wasm(),
     topLevelAwait(),
     react(),

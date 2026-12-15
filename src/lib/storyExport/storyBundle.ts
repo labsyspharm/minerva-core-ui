@@ -70,32 +70,40 @@ export type StoryExportMode = "jpeg-pyramid" | "jpeg-ome-tiff" | "remote-url";
 export const LINKED_EXPORT_NEEDS_URLS =
   "Couldn't export with linked images. Every image needs to come from a URL, not a local file.";
 
+function isAbsoluteHttpUrl(url: string): boolean {
+  return /^https?:\/\//i.test(url.trim());
+}
+
 /**
  * True when every pixel source is an absolute http(s) URL (no local / relative
- * files): OME-TIFFs, or the hosted JPEG pyramids of a story opened from its URL.
+ * files): OME-TIFFs, DICOMweb series, or the hosted JPEG pyramids of a story
+ * opened from its URL.
  */
 export function canExportWithRemoteUrls(images: Image[]): boolean {
   const withSource = images.filter((im) => im.source);
   if (withSource.length === 0) return false;
-  return withSource.every((im) => {
-    if (im.source?.kind !== "url" && im.source?.kind !== "jpeg") return false;
-    return /^https?:\/\//i.test(im.source.url.trim());
+  return withSource.every(({ source }) => {
+    if (source.kind === "url" || source.kind === "jpeg") {
+      return isAbsoluteHttpUrl(source.url);
+    }
+    return source.kind === "dicomWeb" && isAbsoluteHttpUrl(source.series);
   });
 }
 
 /**
- * Why the story can't be exported at all, or null. IDC serves its slides for
- * viewing only, so they can't be copied into a folder.
+ * True when the story has slides from IDC. IDC serves them for viewing only, so
+ * an export links to them and never copies them into the folder.
  */
-export function exportBlockedReason(images: Image[]): string | null {
-  const fromIdc = images.some(
+export function hasLinkOnlyImages(images: Image[]): boolean {
+  return images.some(
     (im) =>
       im.source?.kind === "dicomWeb" && isIdcViewerProxyUrl(im.source.series),
   );
-  return fromIdc
-    ? "Couldn't export this story. The Imaging Data Commons serves its slides for viewing only, so Minerva won't copy them into a folder. To export, download the slides from IDC and open the files in Minerva."
-    : null;
 }
+
+/** Why a story with IDC slides can't be exported with copies of its images. */
+export const LINK_ONLY_COPY_REFUSAL =
+  "Couldn't export this story. Minerva can only link to slides from the Imaging Data Commons, not copy them, and the story also has local images, which can't be linked. To export, download the slides from IDC and open the files in Minerva.";
 
 /**
  * Point intensity images at the story-folder JPEG root. Hosted pyramids
