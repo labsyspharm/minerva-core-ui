@@ -196,16 +196,17 @@ const parseDicomWeb = async (meta) => {
   const labels = data[0].labels;
   const shapes = data[0].shape || [];
   const sizes = Object.fromEntries(labels.map((l, i) => [l, shapes[i]]));
-  // Older stories keep the 1 µm per pixel every DICOM image used to get.
-  const umPerPixel = calibrated
+  // Older stories, and spacing we refuse to trust, stay at 1 µm per pixel.
+  const spacing = calibrated
     ? plausibleUmPerPixel(data[0].meta?.physicalSizes)
-    : { x: 1, y: 1 };
-  if (!umPerPixel) {
+    : null;
+  if (calibrated && !spacing) {
     console.warn(
       "[minerva] dicom: ignoring implausible PixelSpacing",
       data[0].meta?.physicalSizes,
     );
   }
+  const umPerPixel = spacing ?? { x: 1, y: 1 };
   return {
     metadata: {
       ID: "Image:0",
@@ -221,8 +222,8 @@ const parseDicomWeb = async (meta) => {
         SizeC: sizes.c || channels.length,
         SizeY: sizes.y || 0,
         SizeX: sizes.x || 0,
-        PhysicalSizeX: umPerPixel?.x,
-        PhysicalSizeY: umPerPixel?.y,
+        PhysicalSizeX: umPerPixel.x,
+        PhysicalSizeY: umPerPixel.y,
         PhysicalSizeXUnit: "µm",
         PhysicalSizeYUnit: "µm",
         PhysicalSizeZUnit: "µm",

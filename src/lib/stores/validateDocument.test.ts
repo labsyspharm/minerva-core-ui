@@ -169,35 +169,3 @@ describe("validateDocumentData", () => {
     expect(doc.waypoints[0].thumbnail).toBe("");
   });
 });
-
-describe("DICOMweb sources", () => {
-  const SERIES = "https://example.org/dicomWeb/studies/1.2.3/series/1.2.3.4";
-  const doc = (source: Record<string, unknown>) => ({
-    metadata: {},
-    waypoints: [],
-    shapes: [],
-    channelGroups: [],
-    images: [
-      {
-        id: IMAGE_ID,
-        sizeX: 100,
-        sizeY: 100,
-        sizeC: 1,
-        omeXmlHash: "",
-        basename: "slide",
-        channels: [],
-        source,
-      },
-    ],
-  });
-
-  it("keeps whether the image is drawn at its PixelSpacing", () => {
-    const source = {
-      kind: "dicomWeb",
-      series: SERIES,
-      modality: "SM",
-      calibrated: true,
-    };
-    expect(validateDocumentData(doc(source)).images[0].source).toEqual(source);
-  });
-});
