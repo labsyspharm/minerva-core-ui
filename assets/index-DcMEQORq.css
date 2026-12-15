@@ -7980,6 +7980,36 @@ body[data-color-mode*='light'] {
 ._knob_y32ny_33:active {
   cursor: grabbing;
 }
+._scaleBar_1f7kf_1 {
+  position: absolute;
+  right: 8.5%;
+  bottom: 8.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  color: rgb(220 220 220);
+  pointer-events: none;
+}
+
+._label_1f7kf_13 {
+  padding: 2px 4px;
+  background: rgb(0 0 0 / 63%);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Black edge keeps the bar readable on pale slides such as H&E. */
+._bar_1f7kf_22 {
+  box-sizing: border-box;
+  height: 20px;
+  border-inline: 2px solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  filter: drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000)
+    drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000);
+}
 ._main_1rfoq_1 {
   position: relative;
   height: 100%;

@@ -4235,7 +4235,13 @@ const ImageSourceLocalSchema = objectType({
 const ImageSourceDicomWebSchema = objectType({
   kind: literalType("dicomWeb"),
   series: stringType(),
-  modality: stringType()
+  modality: stringType(),
+  /**
+   * Drawn at the series' PixelSpacing. Without it the image is drawn at 1 µm
+   * per pixel, as every DICOM image was before, so older stories keep their
+   * shapes and waypoints in place.
+   */
+  calibrated: booleanType().optional()
 });
 const ImageSourceSchema = discriminatedUnionType("kind", [
   ImageSourceJpegSchema,
