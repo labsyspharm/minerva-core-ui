@@ -32,6 +32,7 @@ import { createMaskTileLayer } from "@/lib/imaging/maskTileLayer";
 import { effectiveMaskVisualizationForSource } from "@/lib/imaging/sourceChannelStyle";
 import type { Loader } from "@/lib/imaging/viv";
 import {
+  hasMeasuredPixelSize,
   viewStateToWorld,
   worldFrameFromLoader,
 } from "@/lib/imaging/worldFrame";
@@ -512,12 +513,14 @@ export const ImageViewer = (props: ImageViewerProps) => {
     [loaderList, images],
   );
 
+  const firstImage = useMemo(
+    () => images.find((im) => im.id === firstLoader?.sourceImageId),
+    [images, firstLoader],
+  );
   const frame = useMemo(() => {
     if (!firstLoader) return null;
     const base = worldFrameFromLoader(firstLoader.loader);
-    const um = images.find(
-      (im) => im.id === firstLoader.sourceImageId,
-    )?.umPerPixel;
+    const um = firstImage?.umPerPixel;
     if (typeof um !== "number" || !Number.isFinite(um) || um <= 0) return base;
     return {
       ...base,
@@ -526,7 +529,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
       worldWidth: base.pixelWidth * um,
       worldHeight: base.pixelHeight * um,
     };
-  }, [firstLoader, images]);
+  }, [firstLoader, firstImage]);
+  const showScaleBar =
+    !!firstLoader && hasMeasuredPixelSize(firstImage, firstLoader.loader);
 
   useEffect(() => {
     setViewerWorldFrame(frame);
@@ -1297,7 +1302,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
         onAfterRender={handleAfterRender}
         views={views}
       />
-      {frame && viewportSize.width > 0 ? (
+      {showScaleBar && viewportSize.width > 0 ? (
         <ScaleBar
           zoom={toFlatViewState(viewState)?.zoom ?? 0}
           viewerWidth={viewportSize.width}

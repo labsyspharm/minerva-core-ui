@@ -196,7 +196,8 @@ const parseDicomWeb = async (meta) => {
   const labels = data[0].labels;
   const shapes = data[0].shape || [];
   const sizes = Object.fromEntries(labels.map((l, i) => [l, shapes[i]]));
-  // Older stories, and spacing we refuse to trust, stay at 1 µm per pixel.
+  // Older stories stay at 1 µm per pixel. Spacing we refuse to trust is left
+  // unset, like a file with no size.
   const spacing = calibrated
     ? plausibleUmPerPixel(data[0].meta?.physicalSizes)
     : null;
@@ -206,7 +207,7 @@ const parseDicomWeb = async (meta) => {
       data[0].meta?.physicalSizes,
     );
   }
-  const umPerPixel = spacing ?? { x: 1, y: 1 };
+  const umPerPixel = calibrated ? spacing : { x: 1, y: 1 };
   return {
     metadata: {
       ID: "Image:0",
@@ -222,8 +223,8 @@ const parseDicomWeb = async (meta) => {
         SizeC: sizes.c || channels.length,
         SizeY: sizes.y || 0,
         SizeX: sizes.x || 0,
-        PhysicalSizeX: umPerPixel.x,
-        PhysicalSizeY: umPerPixel.y,
+        PhysicalSizeX: umPerPixel?.x,
+        PhysicalSizeY: umPerPixel?.y,
         PhysicalSizeXUnit: "µm",
         PhysicalSizeYUnit: "µm",
         PhysicalSizeZUnit: "µm",
