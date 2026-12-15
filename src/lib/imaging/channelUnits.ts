@@ -27,7 +27,7 @@ function toUnit(state: ChannelState, sc: Channel): Unit {
     ? {
         key: `rgb:${sc.imageId}`,
         id: sc.id,
-        // Packed RGB keeps its channel's name (a DICOM slide's stain).
+        // Packed RGB has one name of its own; planar RGB's planes are R/G/B.
         name: (sc.samples === 3 && sc.name) || "H&E",
         rgb: true,
         imageId: sc.imageId,

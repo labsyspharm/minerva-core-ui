@@ -4,9 +4,10 @@ import * as DICOMMicroscopyViewer from "dicom-microscopy-viewer";
 import * as DICOMwebClient from "dicomweb-client";
 import {
   dicomSeriesDisplayName,
-  dicomStainLabels,
+  dicomStainName,
   dicomStringTag,
   plausibleUmPerPixel,
+  representativeInstance,
 } from "./dicomWebMetadata";
 import { imageFadeParameters } from "./imageOpacity";
 import type { LoaderPlane } from "./loaderTypes";
@@ -75,15 +76,6 @@ const readMetadata = async (series) => {
   return naturalized;
 };
 
-/** The full-resolution (VOLUME) instance if there is one. */
-function representativeInstance(instances) {
-  const isVolume = (instance) =>
-    []
-      .concat(instance?.ImageType ?? [])
-      .some((t) => String(t).toUpperCase() === "VOLUME");
-  return instances?.find(isVolume) ?? instances?.[0];
-}
-
 function dicomWebLoadResult(instances, seriesUrl) {
   const first = representativeInstance(instances);
   const splitUrl = seriesUrl.split("/");
@@ -145,21 +137,6 @@ const isLoaderPlane = (
 ): source is DICOMMicroscopyViewer.viv.PixelSource & LoaderPlane =>
   /^c,y,x(,_c)?$/.test(source.labels.join(","));
 
-/**
- * One optical path. A single packed-RGB path is named from the specimen
- * stains ("H&E, CD3"), else its description, else "H&E". Every other path
- * keeps its own description.
- */
-function channelName(description, samples, pathCount, index, stains) {
-  const desc = String(description || "").trim();
-  if (pathCount === 1 && samples === 3) {
-    return stains.join(", ") || desc || "H&E";
-  }
-  return (
-    desc || (pathCount === 1 ? stains.join(", ") : "") || `Channel ${index + 1}`
-  );
-}
-
 const parseDicomWeb = async (meta) => {
   const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
   const client = new DICOMwebClient.api.DICOMwebClient({
@@ -176,26 +153,22 @@ const parseDicomWeb = async (meta) => {
     throw new Error(`[minerva] dicom: unsupported labels ${data[0]?.labels}`);
   }
   const { reader, opticalPaths } = metadata;
-  const stains = dicomStainLabels(
-    representativeInstance(
-      opticalPaths.length
-        ? reader.getOpticalPathMetadata(opticalPaths[0].identifier)
-        : [],
-    ),
-  );
-  const channels = opticalPaths.map(({ identifier, description }, index) => {
-    const channel_metadata = reader.getOpticalPathMetadata(identifier);
-    const samples = Number(channel_metadata[0].SamplesPerPixel);
+  // Every level of a path is the same slide, so any one has its specimen.
+  const stain =
+    opticalPaths.length === 1
+      ? dicomStainName(
+          reader.getOpticalPathMetadata(opticalPaths[0].identifier)[0],
+        )
+      : "";
+  const channels = opticalPaths.map(({ identifier, description }) => {
+    const { SamplesPerPixel } = reader.getOpticalPathMetadata(identifier)[0];
+    const desc = String(description ?? "").trim();
     return {
       ID: identifier,
-      Name: channelName(
-        description,
-        samples,
-        opticalPaths.length,
-        index,
-        stains,
-      ),
-      SamplesPerPixel: samples,
+      // An RGB slide is named by its stain, other paths by their description.
+      // Empty takes extractChannels' default.
+      Name: Number(SamplesPerPixel) === 3 ? stain || desc : desc || stain,
+      SamplesPerPixel,
     };
   });
   const labels = data[0].labels;

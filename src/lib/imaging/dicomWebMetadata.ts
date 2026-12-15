@@ -1,7 +1,7 @@
 /**
  * Reading DICOM slide metadata. Names come from dcmjs-naturalized instances
- * (keyword-named fields; sequences are arrays of objects). Stain labels come
- * from the substances of each staining step.
+ * (keyword-named fields; sequences are arrays of objects). The stain name
+ * comes from the substances of the slide's staining steps.
  */
 import type * as DMV from "dicom-microscopy-viewer";
 import { umPerPixelFromAxis } from "./worldFrame";
@@ -31,6 +31,17 @@ function items(value: unknown): Naturalized[] {
 
 function fileLeaf(path: string): string {
   return path.split(/[\\/]/).pop()?.trim() ?? "";
+}
+
+/** The full-resolution (VOLUME) instance if there is one. */
+export function representativeInstance(
+  instances: Naturalized[] | null | undefined,
+): Naturalized | undefined {
+  const isVolume = (instance: Naturalized) =>
+    [instance.ImageType]
+      .flat()
+      .some((t) => String(t).toUpperCase() === "VOLUME");
+  return instances?.find(isVolume) ?? instances?.[0];
 }
 
 /**
@@ -75,59 +86,46 @@ function firstCode(value: unknown): Code | null {
   };
 }
 
-// Codes from the specimen preparation content items.
+// Codes from the specimen preparation content items (SCT, then older SRT).
 const PROCESSING_TYPE = "111701"; // DCM "Processing type"
-const STAINING = "127790008"; // SCT "Staining"
-const USING_SUBSTANCE = new Set(["424361007", "G-C350"]); // SCT, older SRT
-const HEMATOXYLIN = "12710003";
+const STAINING = new Set(["127790008", "P3-00003"]);
+const USING_SUBSTANCE = new Set(["424361007", "G-C350"]);
+const HEMATOXYLIN = new Set(["12710003"]);
 const EOSIN = new Set(["36879007", "256085005"]);
-const NONE_USED = "262001002";
+const NONE_USED = new Set(["262001002"]);
 
-type Substance = { code: string; name: string };
+const isHematoxylin = (s: Code) =>
+  HEMATOXYLIN.has(s.value) || /ha?ematoxylin/i.test(s.meaning);
+const isEosin = (s: Code) => EOSIN.has(s.value) || /eosin/i.test(s.meaning);
+const isNoneUsed = (s: Code) =>
+  NONE_USED.has(s.value) || /^none( used)?$/i.test(s.meaning);
 
-function isHematoxylin(substance: Substance): boolean {
-  return (
-    substance.code === HEMATOXYLIN || /ha?ematoxylin/i.test(substance.name)
-  );
-}
+const conceptName = (item: Naturalized) =>
+  firstCode(item.ConceptNameCodeSequence)?.value ?? "";
+const conceptValue = (item: Naturalized) =>
+  firstCode(item.ConceptCodeSequence)?.value ?? "";
 
-function isEosin(substance: Substance): boolean {
-  return EOSIN.has(substance.code) || /eosin/i.test(substance.name);
-}
-
-/** Substances of one staining step, in the order the metadata lists them. */
-function stepSubstances(content: Naturalized[]): Substance[] {
-  const out: Substance[] = [];
-  for (const item of content) {
-    const name = firstCode(item.ConceptNameCodeSequence);
-    if (!name || !USING_SUBSTANCE.has(name.value)) continue;
-    const code = firstCode(item.ConceptCodeSequence);
-    const label = code?.meaning || dicomStringTag(item.TextValue);
-    if (label) out.push({ code: code?.value ?? "", name: label });
+/** Substances of every staining step, in metadata order. */
+function stainingSubstances(instance: Naturalized | null | undefined): Code[] {
+  const out: Code[] = [];
+  for (const spec of items(instance?.SpecimenDescriptionSequence)) {
+    for (const step of items(spec.SpecimenPreparationSequence)) {
+      const content = items(step.SpecimenPreparationStepContentItemSequence);
+      const isStaining = content.some(
+        (item) =>
+          conceptName(item) === PROCESSING_TYPE &&
+          STAINING.has(conceptValue(item)),
+      );
+      if (!isStaining) continue;
+      for (const item of content) {
+        if (!USING_SUBSTANCE.has(conceptName(item))) continue;
+        const code = firstCode(item.ConceptCodeSequence);
+        const meaning = code?.meaning || dicomStringTag(item.TextValue);
+        if (meaning) out.push({ value: code?.value ?? "", meaning });
+      }
+    }
   }
   return out;
-}
-
-/**
- * Hematoxylin and eosin in the same step are "H&E"; other substances in that
- * step stay. A step that used nothing is "Unstained".
- */
-function labelsForStep(substances: Substance[]): string[] {
-  if (substances.some(isHematoxylin) && substances.some(isEosin)) {
-    const rest = substances
-      .filter((s) => !isHematoxylin(s) && !isEosin(s))
-      .map((s) => substanceLabel(s.name))
-      .filter(Boolean);
-    return ["H&E", ...rest];
-  }
-  if (
-    substances.length === 1 &&
-    (substances[0].code === NONE_USED ||
-      /^none( used)?$/i.test(substanceLabel(substances[0].name)))
-  ) {
-    return ["Unstained"];
-  }
-  return substances.map((s) => substanceLabel(s.name)).filter(Boolean);
 }
 
 /** "CD3 Ag Immune stain" → "CD3"; "may-Grunwald giemsa stain" → "May-Grunwald giemsa". */
@@ -136,26 +134,21 @@ function substanceLabel(name: string): string {
   return short ? short[0].toUpperCase() + short.slice(1) : name;
 }
 
-/** Stain labels for a slide, one per staining step, in specimen order. */
-export function dicomStainLabels(
+/**
+ * The slide's stains, e.g. "H&E, CD3". Hematoxylin with eosin is "H&E"; a
+ * slide stained with nothing is "Unstained". Empty when the metadata has none.
+ */
+export function dicomStainName(
   instance: Naturalized | null | undefined,
-): string[] {
-  const labels: string[] = [];
-  for (const spec of items(instance?.SpecimenDescriptionSequence)) {
-    for (const step of items(spec.SpecimenPreparationSequence)) {
-      const content = items(step.SpecimenPreparationStepContentItemSequence);
-      const isStaining = content.some(
-        (item) =>
-          firstCode(item.ConceptNameCodeSequence)?.value === PROCESSING_TYPE &&
-          firstCode(item.ConceptCodeSequence)?.value === STAINING,
-      );
-      if (!isStaining) continue;
-      for (const label of labelsForStep(stepSubstances(content))) {
-        if (!labels.includes(label)) labels.push(label);
-      }
-    }
-  }
-  return labels;
+): string {
+  const listed = stainingSubstances(instance);
+  const used = listed.filter((s) => !isNoneUsed(s));
+  if (listed.length > 0 && used.length === 0) return "Unstained";
+  const he = used.some(isHematoxylin) && used.some(isEosin);
+  const rest = used
+    .filter((s) => !he || !(isHematoxylin(s) || isEosin(s)))
+    .map((s) => substanceLabel(s.meaning));
+  return [...new Set(he ? ["H&E", ...rest] : rest)].join(", ");
 }
 
 const MIN_UM_PER_PIXEL = 0.01;
