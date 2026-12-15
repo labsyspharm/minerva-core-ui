@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CgEpP1as.js","./pako.esm-KbdoS3Oq.js","./lerc-ChdFEVn1.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Pw834R1Q.js","./pako.esm-KbdoS3Oq.js","./lerc-SQPEdQNG.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "f083fd78b19edab7e5337c747021f52d0a21fcc5",
+    "VITE_APP_GIT_SHA": "5eaad53277da88462ac472f7e2bffe2d109b6a61",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -72698,6 +72698,13 @@ DECKGL_FILTER_COLOR(fragColor, geometry);
     };
     return present(pixels == null ? void 0 : pixels.PhysicalSizeX) || present(pixels == null ? void 0 : pixels.PhysicalSizeY);
   }
+  function hasMeasuredPixelSize(image2, loader) {
+    if ((image2 == null ? void 0 : image2.umPerPixel) != null) return true;
+    const source2 = image2 == null ? void 0 : image2.source;
+    if ((source2 == null ? void 0 : source2.kind) === "jpeg") return false;
+    if ((source2 == null ? void 0 : source2.kind) === "dicomWeb" && !source2.calibrated) return false;
+    return isCalibratedScale(loader);
+  }
   function pixelViewRectFromWorld(rect, scale2) {
     if (isIdentityScale(scale2)) return rect;
     return {
@@ -82544,26 +82551,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CYSwAV9H.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-wGyA2jlk.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DROLW6pm.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-Cq2UXPGH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-D2lzIeIh.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Dg8urczh.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CgEpP1as.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-DAlI2LOo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-ChdFEVn1.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-Pw834R1Q.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DG9dbMv1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-SQPEdQNG.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-4G-QATR5.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B-tXOAes.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-BqZMHlQz.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-CZfuIzbv.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -245836,7 +245843,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     if (calibrated && !spacing) {
       console.warn("[minerva] dicom: ignoring implausible PixelSpacing", (_c2 = data2[0].meta) == null ? void 0 : _c2.physicalSizes);
     }
-    const umPerPixel = spacing ?? {
+    const umPerPixel = calibrated ? spacing : {
       x: 1,
       y: 1
     };
@@ -245855,8 +245862,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           SizeC: sizes.c || channels2.length,
           SizeY: sizes.y || 0,
           SizeX: sizes.x || 0,
-          PhysicalSizeX: umPerPixel.x,
-          PhysicalSizeY: umPerPixel.y,
+          PhysicalSizeX: umPerPixel == null ? void 0 : umPerPixel.x,
+          PhysicalSizeY: umPerPixel == null ? void 0 : umPerPixel.y,
           PhysicalSizeXUnit: "\xB5m",
           PhysicalSizeYUnit: "\xB5m",
           PhysicalSizeZUnit: "\xB5m",
@@ -250233,8 +250240,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-15T14:57:46.425Z";
-    const sha = "f083fd78b19edab7e5337c747021f52d0a21fcc5";
+    const iso = "2026-12-15T15:07:50.824Z";
+    const sha = "5eaad53277da88462ac472f7e2bffe2d109b6a61";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -334321,11 +334328,14 @@ uniform classStyleUniforms {
       loaderList,
       images
     ]);
+    const firstImage = reactExports.useMemo(() => images.find((im) => im.id === (firstLoader == null ? void 0 : firstLoader.sourceImageId)), [
+      images,
+      firstLoader
+    ]);
     const frame2 = reactExports.useMemo(() => {
-      var _a3;
       if (!firstLoader) return null;
       const base2 = worldFrameFromLoader(firstLoader.loader);
-      const um = (_a3 = images.find((im) => im.id === firstLoader.sourceImageId)) == null ? void 0 : _a3.umPerPixel;
+      const um = firstImage == null ? void 0 : firstImage.umPerPixel;
       if (typeof um !== "number" || !Number.isFinite(um) || um <= 0) return base2;
       return {
         ...base2,
@@ -334336,8 +334346,9 @@ uniform classStyleUniforms {
       };
     }, [
       firstLoader,
-      images
+      firstImage
     ]);
+    const showScaleBar = !!firstLoader && hasMeasuredPixelSize(firstImage, firstLoader.loader);
     reactExports.useEffect(() => {
       setViewerWorldFrame(frame2);
       return () => setViewerWorldFrame(null);
@@ -334971,7 +334982,7 @@ uniform classStyleUniforms {
           onAfterRender: handleAfterRender,
           views
         }),
-        frame2 && viewportSize.width > 0 ? jsxRuntimeExports.jsx(ScaleBar, {
+        showScaleBar && viewportSize.width > 0 ? jsxRuntimeExports.jsx(ScaleBar, {
           zoom: ((_a2 = toFlatViewState(viewState)) == null ? void 0 : _a2.zoom) ?? 0,
           viewerWidth: viewportSize.width,
           zoomRef: scaleBarZoomRef

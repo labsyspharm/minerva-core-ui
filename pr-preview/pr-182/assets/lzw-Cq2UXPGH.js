@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-CDQv98Ii.js";
+import { B as BaseDecoder } from "./index-DpPo-ZLi.js";
 const MIN_BITS = 9;
 const CLEAR_CODE = 256;
 const EOI_CODE = 257;
