@@ -229,14 +229,6 @@ function isTiffPyramided(image: GeoTiffImage): boolean {
   return Array.isArray(offsets) && offsets.length > 0;
 }
 
-/** Power-of-two tile size, matching Viv MultiscaleImageLayer. */
-function vivTileSize(image: GeoTiffImage): number {
-  const tw = image.getTileWidth();
-  const th = image.getTileHeight();
-  const size = Math.min(tw, th);
-  return 2 ** Math.floor(Math.log2(Math.max(1, size)));
-}
-
 async function readTiffSample(
   image: GeoTiffImage,
   sample: number,
@@ -295,18 +287,22 @@ async function resolveMaskPyramidImages(
 /**
  * One pyramid level. `images` holds the level's IFD for each channel when the
  * channels are separate IFDs (as Minerva's mask export writes them), else just
- * the one IFD whose samples are the channels.
+ * the one IFD whose samples are the channels. `gridTileSize` is the finest
+ * level's: the mask layer tiles every level on that grid.
  */
 function maskPlaneFromImages(
   images: GeoTiffImage[],
   sizeC: number,
   dtype: Dtype,
+  gridTileSize?: number,
 ): LoaderPlane {
   const [image] = images;
   const width = image.getWidth();
   const height = image.getHeight();
   const tiled = isTiffTiled(image);
-  const tileSize = tiled ? vivTileSize(image) : Math.max(width, height, 1);
+  const tileSize = tiled
+    ? (gridTileSize ?? Math.min(image.getTileWidth(), image.getTileHeight()))
+    : Math.max(width, height, 1);
   const clampC = (c: number) => Math.max(0, Math.min(sizeC - 1, c));
   const readChannel = (
     c: number,
@@ -416,14 +412,19 @@ async function maskLoader(source: Blob | string): Promise<Loader> {
     TiffData: [],
     Channels: channels,
   };
-  return {
-    data: Array.from({ length: levelCount }, (_, level) =>
+  const data: LoaderPlane[] = [];
+  for (let level = 0; level < levelCount; level++) {
+    data.push(
       maskPlaneFromImages(
         channelPyramids.map((pyramid) => pyramid[level]),
         channels.length,
         dtype,
+        data[0]?.tileSize,
       ),
-    ),
+    );
+  }
+  return {
+    data,
     metadata: {
       ID: "Image:0",
       AquisitionDate: "",
@@ -638,7 +639,7 @@ async function appendClassicIfdPyramid(
       new TiffPixelSource(
         async () => image,
         base.dtype as never,
-        vivTileSize(image),
+        base.tileSize,
         shape,
         base.labels as never,
         meta,

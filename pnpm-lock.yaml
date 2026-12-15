@@ -174,8 +174,8 @@ importers:
         specifier: ^4.4.2
         version: 4.4.2
       dicom-microscopy-viewer:
-        specifier: ^0.50.0
-        version: 0.50.0
+        specifier: github:simonwarchol/dicom-microscopy-viewer#1428e8a2894727773604908906f1614ec94d870c
+        version: https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c
       dicomweb-client:
         specifier: ^0.11.3
         version: 0.11.3
@@ -2204,8 +2204,9 @@ packages:
   dexie@4.4.2:
     resolution: {integrity: sha512-zMtV8q79EFE5U8FKZvt0Y/77PCU/Hr/RDxv1EDeo228L+m/HTbeN2AjoQm674rhQCX8n3ljK87lajt7UQuZfvw==}
 
-  dicom-microscopy-viewer@0.50.0:
-    resolution: {integrity: sha512-arUIm0EFVpguOV1UftAOl8RVt6+vUJ2mMnvafZ+uTEbJ/g8noelJsT6Gx4GTpSshW3Nj+Btjcl11jQqgfitkyA==}
+  dicom-microscopy-viewer@https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c:
+    resolution: {gitHosted: true, integrity: sha512-iU7+DwuNUPaPq/Q+J/ovGkqmhRETcoLsdpirVFxsd7u5J8WbYcNb9M4OIpBpcvddm2AEaxNwZcjuBfYg2xb0fw==, tarball: https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c}
+    version: 0.50.0
 
   dicomweb-client@0.11.3:
     resolution: {integrity: sha512-7t1Rc/01fyFnKlQeNPW9Pvxvmsx8R/BgB2n7BxTuWirRFwlTC5upEeLeS3vO72P+n6/SQZ3+5ij0bgaWDHQG/A==}
@@ -6322,7 +6323,7 @@ snapshots:
 
   dexie@4.4.2: {}
 
-  dicom-microscopy-viewer@0.50.0:
+  dicom-microscopy-viewer@https://codeload.github.com/simonwarchol/dicom-microscopy-viewer/tar.gz/1428e8a2894727773604908906f1614ec94d870c:
     dependencies:
       '@cornerstonejs/codec-charls': 1.2.7
       '@cornerstonejs/codec-libjpeg-turbo-8bit': 1.2.8
