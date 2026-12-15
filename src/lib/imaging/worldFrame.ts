@@ -1,7 +1,7 @@
 import { Matrix4 } from "@math.gl/core";
 import { effectiveOrientation } from "@/lib/imaging/imageOrientation";
 import { type Loader, loaderPixelSizeXY } from "@/lib/imaging/viv";
-import type { ImageOrientation } from "@/lib/stores/documentSchema";
+import type { Image, ImageOrientation } from "@/lib/stores/documentSchema";
 import type { ViewRect } from "@/lib/viewer/samViewport";
 
 export type WorldFrame = {
@@ -73,7 +73,7 @@ function metresPerUnit(unit: string): number | null {
   return prefix in METRE_PREFIX ? METRE_PREFIX[prefix] : null;
 }
 
-function umPerPixelFromAxis(
+export function umPerPixelFromAxis(
   size: number | null | undefined,
   unit: string | null | undefined,
 ): number | null {
@@ -278,6 +278,21 @@ function isCalibratedScale(loader: Loader): boolean {
   };
   // 1 µm/px is a real calibration. Identity is only the fallback for a missing size.
   return present(pixels?.PhysicalSizeX) || present(pixels?.PhysicalSizeY);
+}
+
+/**
+ * µm per pixel came from the file or the user, not the 1 µm stand-in that
+ * JPEG pyramids and older DICOM stories are drawn at.
+ */
+export function hasMeasuredPixelSize(
+  image: Image | undefined,
+  loader: Loader,
+): boolean {
+  if (image?.umPerPixel != null) return true;
+  const source = image?.source;
+  if (source?.kind === "jpeg") return false;
+  if (source?.kind === "dicomWeb" && !source.calibrated) return false;
+  return isCalibratedScale(loader);
 }
 
 export function pixelViewRectFromWorld(

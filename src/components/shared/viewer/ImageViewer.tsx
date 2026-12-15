@@ -1,6 +1,5 @@
 import { OrthographicView, type OrthographicViewState } from "@deck.gl/core";
 import Deck, { type DeckGLRef } from "@deck.gl/react";
-import { ScaleBarLayer } from "@hms-dbmi/viv";
 import {
   type ReactNode,
   useCallback,
@@ -17,6 +16,7 @@ import type { Layer } from "@deck.gl/core";
 import { PolygonLayer } from "@deck.gl/layers";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
 import { LoadingWidget } from "@/components/shared/viewer/layers/LoadingWidget";
+import { ScaleBar } from "@/components/shared/viewer/ScaleBar";
 import {
   classViewFor,
   gpuStyleForFeatureTable,
@@ -32,8 +32,8 @@ import { createMaskTileLayer } from "@/lib/imaging/maskTileLayer";
 import { effectiveMaskVisualizationForSource } from "@/lib/imaging/sourceChannelStyle";
 import type { Loader } from "@/lib/imaging/viv";
 import {
+  hasMeasuredPixelSize,
   viewStateToWorld,
-  WORLD_MICRON,
   worldFrameFromLoader,
 } from "@/lib/imaging/worldFrame";
 import { createSam2ImageFetcher } from "@/lib/sam2/sam2ImageFetcher";
@@ -64,7 +64,6 @@ import styles from "./ImageViewer.module.css";
 
 /** Keep in sync with `OrthographicView({ id })` below. */
 const ORTHO_VIEW_ID = "ortho";
-const SCALEBAR_VIEW_ID = "scalebar-overlay";
 
 const WAYPOINT_FLY_MS = 1400;
 /** Wheel flickers isZooming off between notches; wait before syncing React. */
@@ -143,16 +142,8 @@ function formatPyramidHudLines(
   }));
 }
 
-const deckViewStates = (
-  ortho: OrthographicViewState,
-  width: number,
-  height: number,
-) => ({
+const deckViewStates = (ortho: OrthographicViewState) => ({
   [ORTHO_VIEW_ID]: ortho,
-  [SCALEBAR_VIEW_ID]: {
-    zoom: 0,
-    target: [width / 2, height / 2, 0],
-  } as OrthographicViewState,
 });
 
 type InteractionType = "click" | "dragStart" | "drag" | "dragEnd" | "hover";
@@ -222,14 +213,13 @@ const createDragHandlers = (
   const xyFinite = (p: number[] | null | undefined): p is number[] =>
     !!p && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]);
 
-  // Prefer viewport unproject on the slide (any view that is not the scale bar).
+  // Prefer viewport unproject on the slide.
   // Fall back to layer `coordinate` — MultiscaleImageLayer can lie outside tiles.
   const toCoord = (info: PickInfo): [number, number, number] | undefined => {
     const vp = info.viewport;
     const { x, y } = info;
     if (
       vp &&
-      vp.id !== SCALEBAR_VIEW_ID &&
       typeof x === "number" &&
       typeof y === "number" &&
       Number.isFinite(x) &&
@@ -464,6 +454,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const deckRef = useRef<DeckGLRef | null>(null);
   const arrangeLayoutRef = useRef<(() => void) | null>(null);
+  const scaleBarZoomRef = useRef<((zoom: number) => void) | null>(null);
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
 
   // Callback ref: the viewer returns null until loaders exist, so a mount-only
@@ -522,12 +513,14 @@ export const ImageViewer = (props: ImageViewerProps) => {
     [loaderList, images],
   );
 
+  const firstImage = useMemo(
+    () => images.find((im) => im.id === firstLoader?.sourceImageId),
+    [images, firstLoader],
+  );
   const frame = useMemo(() => {
     if (!firstLoader) return null;
     const base = worldFrameFromLoader(firstLoader.loader);
-    const um = images.find(
-      (im) => im.id === firstLoader.sourceImageId,
-    )?.umPerPixel;
+    const um = firstImage?.umPerPixel;
     if (typeof um !== "number" || !Number.isFinite(um) || um <= 0) return base;
     return {
       ...base,
@@ -536,7 +529,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
       worldWidth: base.pixelWidth * um,
       worldHeight: base.pixelHeight * um,
     };
-  }, [firstLoader, images]);
+  }, [firstLoader, firstImage]);
+  const showScaleBar =
+    !!firstLoader && hasMeasuredPixelSize(firstImage, firstLoader.loader);
 
   useEffect(() => {
     setViewerWorldFrame(frame);
@@ -729,8 +724,8 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const setSam2ImageFetcher = useAppStore((s) => s.setSam2ImageFetcher);
 
   const deckInitialViewState = useMemo(
-    () => deckViewStates(orthoSeed, viewportSize.width, viewportSize.height),
-    [orthoSeed, viewportSize.width, viewportSize.height],
+    () => deckViewStates(orthoSeed),
+    [orthoSeed],
   );
   // A waypoint fly seeds Deck directly. Until orthoSeed commits, renders pass
   // that same seed: Deck resets to any other initialViewState, so a render with
@@ -765,16 +760,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
       toFlatViewState(fitViewState)?.zoom;
     if (zoom != null) publishPyramidHud(zoom);
   }, [fitViewState, publishPyramidHud]);
-
-  // Resize changes the scalebar view; re-seed from the live camera so Deck does
-  // not snap ortho back to the last programmatic seed.
-  useEffect(() => {
-    const { width, height } = viewportSize;
-    if (!hasInitialized.current) return;
-    if (width <= 0 || height <= 0) return;
-    if (inTransitionRef.current) return;
-    commitIdleCamera(cameraRef.current, true);
-  }, [viewportSize, commitIdleCamera]);
 
   // Sync viewport size and visible world bounds for brush (canvas-aligned mask)
   useEffect(() => {
@@ -927,8 +912,8 @@ export const ImageViewer = (props: ImageViewerProps) => {
         deck.setProps({
           initialViewState: views,
         } as unknown as Parameters<typeof deck.setProps>[0]);
-      setViews(deckViewStates(from, viewportW, viewportH));
-      flySeedViewsRef.current = deckViewStates(next, viewportW, viewportH);
+      setViews(deckViewStates(from));
+      flySeedViewsRef.current = deckViewStates(next);
       setViews(flySeedViewsRef.current);
     }
     setOrthoSeed(next);
@@ -943,27 +928,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
     clearTargetWaypointCamera,
     commitIdleCamera,
   ]);
-
-  // Memoize scale bar layer
-  const scaleBarLayer = useMemo(() => {
-    if (!frame || viewportSize.width <= 0 || viewportSize.height <= 0) {
-      return null;
-    }
-
-    return new ScaleBarLayer({
-      id: "scale-bar",
-      imageViewState: {
-        ...viewState,
-        width: viewportSize.width,
-        height: viewportSize.height,
-      },
-      unit: WORLD_MICRON,
-      size: 1,
-      snap: true,
-      height: viewportSize.height,
-      width: viewportSize.width,
-    } as ConstructorParameters<typeof ScaleBarLayer>[0]);
-  }, [viewState, frame, viewportSize.width, viewportSize.height]);
 
   // Invisible layer under the image so gutter picks have geometry (see dragHandlers toCoord).
   const worldPickSurfaceLayer = useMemo(() => {
@@ -990,22 +954,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
     });
   }, [frame]);
 
-  const allLayers = useMemo(() => {
-    const layers: AnyLayer[] = [
+  const allLayers = useMemo(
+    (): AnyLayer[] => [
       worldPickSurfaceLayer,
       ...imageLayers,
       ...maskDisplayLayers,
       ...overlayLayers,
-    ];
-    if (scaleBarLayer) layers.push(scaleBarLayer);
-    return layers;
-  }, [
-    worldPickSurfaceLayer,
-    imageLayers,
-    maskDisplayLayers,
-    overlayLayers,
-    scaleBarLayer,
-  ]);
+    ],
+    [worldPickSurfaceLayer, imageLayers, maskDisplayLayers, overlayLayers],
+  );
 
   const squareViewportStyle = useMemo(() => {
     const side = Math.max(
@@ -1203,11 +1160,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
     [activeTool, isDragging, hoveredShapeId],
   );
 
-  // Memoize view configuration — main image view + a fixed overlay for the scale bar
   const views = useMemo(
     () => [
       new OrthographicView({ id: ORTHO_VIEW_ID, controller: controllerConfig }),
-      new OrthographicView({ id: SCALEBAR_VIEW_ID, controller: false }),
     ],
     [controllerConfig],
   );
@@ -1215,14 +1170,12 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const handleViewStateChange = useCallback(
     ({
       viewState: nextViewState,
-      viewId,
       interactionState,
     }: {
       viewState?: OrthographicViewState & {
         ortho?: OrthographicViewState;
         [key: string]: unknown;
       };
-      viewId?: string;
       interactionState?: {
         inTransition?: boolean;
         isDragging?: boolean;
@@ -1230,7 +1183,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
         isZooming?: boolean;
       };
     }) => {
-      if (viewId === SCALEBAR_VIEW_ID) return;
       // Only skip while dragging an annotation (move tool).
       if (isDragging) return;
 
@@ -1257,7 +1209,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
       // DeckGL can call this while rendering (a resize re-applies a waypoint
       // transition in deck.setProps); React state updates must wait.
       queueMicrotask(() => {
-        if (flat) publishPyramidHud(flat.zoom);
+        if (flat) {
+          publishPyramidHud(flat.zoom);
+          scaleBarZoomRef.current?.(flat.zoom);
+        }
         arrangeLayoutRef.current?.();
       });
     },
@@ -1320,17 +1275,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
     };
   }, []);
 
-  // Route scale bar to the fixed overlay view; everything else to the main view
-  const layerFilter = useCallback(
-    ({ layer, viewport }: { layer: Layer; viewport: { id: string } }) => {
-      if (layer.id.startsWith("scale-bar")) {
-        return viewport.id === SCALEBAR_VIEW_ID;
-      }
-      return viewport.id === ORTHO_VIEW_ID;
-    },
-    [],
-  );
-
   if (mainSettingsList.length === 0) {
     return null;
   }
@@ -1356,9 +1300,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
         onDragEnd={dragHandlers.onDragEnd}
         onHover={dragHandlers.onHover}
         onAfterRender={handleAfterRender}
-        layerFilter={layerFilter}
         views={views}
       />
+      {showScaleBar && viewportSize.width > 0 ? (
+        <ScaleBar
+          zoom={toFlatViewState(viewState)?.zoom ?? 0}
+          viewerWidth={viewportSize.width}
+          zoomRef={scaleBarZoomRef}
+        />
+      ) : null}
       {canArrange && arrangeImageId ? (
         <ImageArrangeBox
           imageId={arrangeImageId}

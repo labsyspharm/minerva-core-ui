@@ -1674,6 +1674,7 @@ const Content = (props: Props) => {
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
+          calibrated: true,
           little_endian: true,
         });
         // TODO --- fix types
@@ -1753,6 +1754,7 @@ const Content = (props: Props) => {
         kind: "dicomWeb",
         series,
         modality,
+        calibrated: true,
       });
       nextDocImages = applyLoaderPixelSizeToImage(
         nextDocImages,

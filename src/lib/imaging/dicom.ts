@@ -2,6 +2,7 @@ import { MultiscaleImageLayer } from "@hms-dbmi/viv";
 import * as dcmjs from "dcmjs";
 import * as DICOMMicroscopyViewer from "dicom-microscopy-viewer";
 import * as DICOMwebClient from "dicomweb-client";
+import { plausibleUmPerPixel } from "./dicomWebMetadata";
 import { imageFadeParameters } from "./imageOpacity";
 import type { LoaderPlane } from "./loaderTypes";
 import { TILE_CACHE_PROPS } from "./viv";
@@ -168,7 +169,7 @@ const isLoaderPlane = (
   /^c,y,x(,_c)?$/.test(source.labels.join(","));
 
 const parseDicomWeb = async (meta) => {
-  const { studyInstanceUID, seriesInstanceUID, rootUrl } = meta;
+  const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
   const client = new DICOMwebClient.api.DICOMwebClient({
     url: rootUrl,
     verbose: false,
@@ -195,6 +196,18 @@ const parseDicomWeb = async (meta) => {
   const labels = data[0].labels;
   const shapes = data[0].shape || [];
   const sizes = Object.fromEntries(labels.map((l, i) => [l, shapes[i]]));
+  // Older stories stay at 1 µm per pixel. Spacing we refuse to trust is left
+  // unset, like a file with no size.
+  const spacing = calibrated
+    ? plausibleUmPerPixel(data[0].meta?.physicalSizes)
+    : null;
+  if (calibrated && !spacing) {
+    console.warn(
+      "[minerva] dicom: ignoring implausible PixelSpacing",
+      data[0].meta?.physicalSizes,
+    );
+  }
+  const umPerPixel = calibrated ? spacing : { x: 1, y: 1 };
   return {
     metadata: {
       ID: "Image:0",
@@ -210,8 +223,8 @@ const parseDicomWeb = async (meta) => {
         SizeC: sizes.c || channels.length,
         SizeY: sizes.y || 0,
         SizeX: sizes.x || 0,
-        PhysicalSizeX: 1,
-        PhysicalSizeY: 1,
+        PhysicalSizeX: umPerPixel?.x,
+        PhysicalSizeY: umPerPixel?.y,
         PhysicalSizeXUnit: "µm",
         PhysicalSizeYUnit: "µm",
         PhysicalSizeZUnit: "µm",
