@@ -1,3 +1,4 @@
+import { useLocation } from "@tanstack/react-router";
 import * as React from "react";
 import { cx } from "@/components/shared/cx";
 import InfoIcon from "@/components/shared/icons/info.svg?react";
@@ -69,6 +70,7 @@ export function ConsumePendingLibraryImport({
   importOmeRef.current = importOme;
   const importDicomWebRef = React.useRef(importDicomWeb);
   importDicomWebRef.current = importDicomWeb;
+  const navigate = rootRouteApi.useNavigate();
 
   React.useEffect(() => {
     const pending = pendingLibraryImport;
@@ -90,11 +92,21 @@ export function ConsumePendingLibraryImport({
     // Always settle — Strict Mode remounts this effect after pending is already
     // taken; skipping onSettled leaves the story "Loading…" overlay stuck.
     void imported
-      .then((result) => {
-        if (result.ok === false) window.alert(result.error);
+      .then(async (result) => {
+        if (result.ok !== false) return;
+        // The story was made for this import: delete it and say why in the library.
+        const doc = useDocumentStore.getState();
+        const id = doc.activeStoryId;
+        await doc.closeStory();
+        if (id) await doc.deleteStory(id);
+        navigate({
+          search: {},
+          state: { importError: result.error },
+          replace: true,
+        } as never);
       })
       .finally(onSettled);
-  }, [onSettled]);
+  }, [onSettled, navigate]);
 
   return null;
 }
@@ -278,6 +290,10 @@ export function MinervaLibraryPage() {
   const createStory = useDocumentStore((s) => s.createStory);
   const deleteStory = useDocumentStore((s) => s.deleteStory);
 
+  const importError = useLocation({
+    select: (l) => (l.state as { importError?: string } | null)?.importError,
+  });
+
   const [summaries, setSummaries] = React.useState<StorySummary[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [busyId, setBusyId] = React.useState<string | null>(null);
@@ -458,7 +474,11 @@ export function MinervaLibraryPage() {
 
   return (
     <div className={styles.root}>
-      {error ? <p className={styles.error}>{error}</p> : null}
+      {error ? (
+        <p className={styles.error}>{error}</p>
+      ) : importError ? (
+        <p className={styles.error}>Couldn't open this image. {importError}</p>
+      ) : null}
 
       {openingLaunch ? null : (
         <header className={styles.masthead}>
