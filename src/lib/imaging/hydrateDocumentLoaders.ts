@@ -262,12 +262,13 @@ export async function hydrateDocumentLoaders(
         const { series, modality, calibrated } = im.source;
         if (dicomSeriesSeen.has(series)) break;
         dicomSeriesSeen.add(series);
-        const { rootUrl, studyInstanceUID, seriesInstanceUID } =
+        const { rootUrl, studyInstanceUID, seriesInstanceUID, seriesMetadata } =
           await loadDicomWeb(series);
         const loader = await parseDicomWeb({
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
+          seriesMetadata,
           calibrated,
           little_endian: true,
         });

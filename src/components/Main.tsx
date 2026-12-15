@@ -417,6 +417,20 @@ const Content = (props: Props) => {
   const [missingStoryRoot, setMissingStoryRoot] = useState(false);
   /** Skip auto-hydrate while import sets loaders (avoids racing publishChannelState). */
   const skipLoaderHydrateRef = React.useRef(false);
+  const liveDicomLoadersRef = React.useRef(new Set<DicomIndex["loader"]>());
+  useEffect(() => {
+    const live = new Set(dicomIndexList.map((d) => d.loader));
+    for (const loader of liveDicomLoadersRef.current) {
+      if (!live.has(loader)) loader.destroy?.();
+    }
+    liveDicomLoadersRef.current = live;
+  }, [dicomIndexList]);
+  useEffect(
+    () => () => {
+      for (const loader of liveDicomLoadersRef.current) loader.destroy?.();
+    },
+    [],
+  );
   const {
     setActiveChannelGroup,
     setChannelVisibilities,
@@ -1667,6 +1681,7 @@ const Content = (props: Props) => {
           seriesInstanceUID,
           displayName,
           modality: dicomModality,
+          seriesMetadata,
         } = await loadDicomWeb(series);
         const label = displayName || modalityFallback;
         const modality = dicomModality || label;
@@ -1674,6 +1689,7 @@ const Content = (props: Props) => {
           rootUrl,
           studyInstanceUID,
           seriesInstanceUID,
+          seriesMetadata,
           calibrated: true,
           little_endian: true,
         });
@@ -1795,6 +1811,7 @@ const Content = (props: Props) => {
     setJpegLoaderEntries((prev) =>
       prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
     );
+    skipLoaderHydrateRef.current = true;
     setDicomIndexList((prev) => [
       ...prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
       ...indexList,
@@ -1842,6 +1859,7 @@ const Content = (props: Props) => {
           gen !== loaderHydrationGenRef.current ||
           skipLoaderHydrateRef.current
         ) {
+          for (const d of result.dicomIndexList) d.loader.destroy?.();
           return;
         }
         setJpegLoaderEntries((prev) =>

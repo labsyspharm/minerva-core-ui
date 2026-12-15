@@ -11,6 +11,13 @@ const { naturalizeDataset } = dcmjs.data.DicomMetaDictionary;
 
 const readInstances = async (series) => {
   const response = await fetch(`${series}`);
+  if (!response.ok) {
+    throw new Error(
+      `DICOMweb instances request failed (${response.status}) for ${series}`,
+    );
+  }
+  // QIDO answers 204 No Content when the series has no instances.
+  if (response.status === 204) return [];
   const result = await response.json();
   const naturalized = result.map((json) => ({
     ...naturalizeDataset(json),
@@ -119,12 +126,16 @@ function dicomWebLoadResult(instances, seriesUrl) {
     studyInstanceUID,
     seriesInstanceUID,
     rootUrl,
+    seriesMetadata: instances.map((instance) => instance.json),
   };
 }
 
 /** QIDO instances list + one `/metadata` fetch per SOP (N+1). */
 async function loadDicomWebPerInstance(root) {
   const instance_list = await listDicomWeb(root);
+  if (instance_list.length === 0) {
+    throw new Error("The server has no images in this series.");
+  }
   const allMetadata = (
     await Promise.all(
       instance_list.map(async ({ SOPInstanceUID }) =>
@@ -169,18 +180,29 @@ const isLoaderPlane = (
   /^c,y,x(,_c)?$/.test(source.labels.join(","));
 
 const parseDicomWeb = async (meta) => {
-  const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
+  const {
+    studyInstanceUID,
+    seriesInstanceUID,
+    rootUrl,
+    calibrated,
+    seriesMetadata,
+  } = meta;
   const client = new DICOMwebClient.api.DICOMwebClient({
     url: rootUrl,
     verbose: false,
     singlepart: false,
   });
-  const { data, metadata } = await DICOMMicroscopyViewer.viv.loadDicomWeb({
-    client: client as unknown as DICOMMicroscopyViewer.DicomWebClient,
-    studyInstanceUID,
-    seriesInstanceUID,
-  });
+  // Reuse the metadata loadDicomWeb already fetched.
+  if (seriesMetadata)
+    client.retrieveSeriesMetadata = async () => seriesMetadata;
+  const { data, metadata, destroy } =
+    await DICOMMicroscopyViewer.viv.loadDicomWeb({
+      client: client as unknown as DICOMMicroscopyViewer.DicomWebClient,
+      studyInstanceUID,
+      seriesInstanceUID,
+    });
   if (!data.every(isLoaderPlane)) {
+    destroy();
     throw new Error(`[minerva] dicom: unsupported labels ${data[0]?.labels}`);
   }
   const { reader, opticalPaths } = metadata;
@@ -240,6 +262,7 @@ const parseDicomWeb = async (meta) => {
       },
     },
     data,
+    destroy,
   };
 };
 
