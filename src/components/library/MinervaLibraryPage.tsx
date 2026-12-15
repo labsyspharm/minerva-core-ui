@@ -101,7 +101,7 @@ export function ConsumePendingLibraryImport({
         if (id) await doc.deleteStory(id);
         navigate({
           search: {},
-          state: { importError: result.error },
+          state: { importError: `Couldn't open this image. ${result.error}` },
           replace: true,
         } as never);
       })
@@ -470,15 +470,12 @@ export function MinervaLibraryPage() {
   );
 
   const bays = React.useMemo(() => buildBays(summaries), [summaries]);
+  const shownError = error ?? importError;
   const openingLaunch = Boolean(launchUrl) && error === null;
 
   return (
     <div className={styles.root}>
-      {error ? (
-        <p className={styles.error}>{error}</p>
-      ) : importError ? (
-        <p className={styles.error}>Couldn't open this image. {importError}</p>
-      ) : null}
+      {shownError ? <p className={styles.error}>{shownError}</p> : null}
 
       {openingLaunch ? null : (
         <header className={styles.masthead}>
