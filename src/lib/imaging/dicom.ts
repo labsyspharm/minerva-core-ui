@@ -2,7 +2,12 @@ import { MultiscaleImageLayer } from "@hms-dbmi/viv";
 import * as dcmjs from "dcmjs";
 import * as DICOMMicroscopyViewer from "dicom-microscopy-viewer";
 import * as DICOMwebClient from "dicomweb-client";
-import { plausibleUmPerPixel } from "./dicomWebMetadata";
+import {
+  dicomSeriesDisplayName,
+  dicomStainLabel,
+  dicomStringTag,
+  plausibleUmPerPixel,
+} from "./dicomWebMetadata";
 import { imageFadeParameters } from "./imageOpacity";
 import type { LoaderPlane } from "./loaderTypes";
 import { TILE_CACHE_PROPS } from "./viv";
@@ -70,45 +75,17 @@ const readMetadata = async (series) => {
   return naturalized;
 };
 
-/** Trim a naturalized DICOM string / multi-value string tag. */
-function dicomStringTag(value) {
-  if (value == null) return "";
-  if (typeof value === "string") return value.trim();
-  if (Array.isArray(value) && typeof value[0] === "string") {
-    return value[0].trim();
-  }
-  return "";
+/** The full-resolution (VOLUME) instance if there is one. */
+function representativeInstance(instances) {
+  const isVolume = (instance) =>
+    []
+      .concat(instance?.ImageType ?? [])
+      .some((t) => String(t).toUpperCase() === "VOLUME");
+  return instances?.find(isVolume) ?? instances?.[0];
 }
 
-/**
- * Human label for a DICOMweb series from instance metadata.
- * Prefer original filename (PixelMed private) → container/specimen →
- * series description → series UID tail.
- */
-const dicomSeriesDisplayName = (instance, seriesUrl = "") => {
-  // dcmjs keeps this PixelMed private tag as the hex key.
-  const originalFile = dicomStringTag(instance?.["00091001"]);
-  if (originalFile) return originalFile;
-
-  const container = dicomStringTag(instance?.ContainerIdentifier);
-  if (container) return container;
-
-  const specimen = dicomStringTag(instance?.SpecimenIdentifier);
-  if (specimen) return specimen;
-
-  const seriesDescription = dicomStringTag(instance?.SeriesDescription);
-  if (seriesDescription) return seriesDescription;
-
-  const uid =
-    dicomStringTag(instance?.SeriesInstanceUID) ||
-    String(seriesUrl).match(/\/series\/([^/]+)/i)?.[1] ||
-    "";
-  if (!uid) return "DICOMweb";
-  return uid.length > 18 ? `…${uid.slice(-14)}` : uid;
-};
-
 function dicomWebLoadResult(instances, seriesUrl) {
-  const first = instances?.[0];
+  const first = representativeInstance(instances);
   const splitUrl = seriesUrl.split("/");
   const rootUrl = splitUrl.slice(0, -4).join("/");
   const studyInstanceUID = splitUrl.slice(-3)[0] || "";
@@ -116,6 +93,7 @@ function dicomWebLoadResult(instances, seriesUrl) {
   return {
     displayName: dicomSeriesDisplayName(first, seriesUrl),
     modality: dicomStringTag(first?.Modality) || "SM",
+    stain: dicomStainLabel(first),
     studyInstanceUID,
     seriesInstanceUID,
     rootUrl,
@@ -169,7 +147,8 @@ const isLoaderPlane = (
   /^c,y,x(,_c)?$/.test(source.labels.join(","));
 
 const parseDicomWeb = async (meta) => {
-  const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
+  const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated, stain } =
+    meta;
   const client = new DICOMwebClient.api.DICOMwebClient({
     url: rootUrl,
     verbose: false,
@@ -213,6 +192,7 @@ const parseDicomWeb = async (meta) => {
       ID: "Image:0",
       AquisitionDate: "",
       Description: "",
+      Stain: stain,
       Pixels: {
         Channels: channels,
         ID: "Pixels:0",

@@ -1,6 +1,142 @@
-/** Reading DICOM slide metadata. */
+/**
+ * Reading DICOM slide metadata. Names and stain come from dcmjs-naturalized
+ * instances (keyword-named fields; sequences are arrays of objects).
+ */
 import type * as DMV from "dicom-microscopy-viewer";
 import { umPerPixelFromAxis } from "./worldFrame";
+
+type Naturalized = Record<string, unknown>;
+
+/** Trim a naturalized DICOM string / multi-value string tag. */
+export function dicomStringTag(value: unknown): string {
+  if (value == null) return "";
+  if (typeof value === "string") return value.trim();
+  if (Array.isArray(value) && typeof value[0] === "string") {
+    return value[0].trim();
+  }
+  return "";
+}
+
+function items(value: unknown): Naturalized[] {
+  if (Array.isArray(value)) {
+    return value.filter(
+      (v): v is Naturalized => v != null && typeof v === "object",
+    );
+  }
+  return value != null && typeof value === "object"
+    ? [value as Naturalized]
+    : [];
+}
+
+function fileLeaf(path: string): string {
+  return path.split(/[\\/]/).pop()?.trim() ?? "";
+}
+
+/**
+ * The slide's container identifier (e.g. TCGA-55-8205-01Z-00-DX1), else the
+ * specimen, series description, original file name, or series UID.
+ */
+export function dicomSeriesDisplayName(
+  instance: Naturalized | null | undefined,
+  seriesUrl = "",
+): string {
+  const container = dicomStringTag(instance?.ContainerIdentifier);
+  if (container) return container;
+
+  for (const spec of items(instance?.SpecimenDescriptionSequence)) {
+    const specimen = dicomStringTag(spec.SpecimenIdentifier);
+    if (specimen) return specimen;
+  }
+
+  const seriesDescription = dicomStringTag(instance?.SeriesDescription);
+  if (seriesDescription) return seriesDescription;
+
+  // dcmjs keeps this PixelMed private tag (original file name) as the hex key.
+  const originalFile = fileLeaf(dicomStringTag(instance?.["00091001"]));
+  if (originalFile) return originalFile;
+
+  const uid =
+    dicomStringTag(instance?.SeriesInstanceUID) ||
+    String(seriesUrl).match(/\/series\/([^/?]+)/i)?.[1] ||
+    "";
+  if (!uid) return "DICOMweb";
+  return uid.length > 18 ? `…${uid.slice(-14)}` : uid;
+}
+
+type Code = { value: string; meaning: string };
+
+function firstCode(value: unknown): Code | null {
+  const c = items(value)[0];
+  if (!c) return null;
+  return {
+    value: dicomStringTag(c.CodeValue) || dicomStringTag(c.LongCodeValue),
+    meaning: dicomStringTag(c.CodeMeaning),
+  };
+}
+
+// Codes from the specimen preparation content items.
+const PROCESSING_TYPE = "111701"; // DCM "Processing type"
+const STAINING = "127790008"; // SCT "Staining"
+const USING_SUBSTANCE = new Set(["424361007", "G-C350"]); // SCT, older SRT
+const HEMATOXYLIN = "12710003";
+const EOSIN = new Set(["36879007", "256085005"]);
+const NONE_USED = "262001002";
+
+type Substance = { code: string; name: string };
+
+function stainingSubstances(
+  instance: Naturalized | null | undefined,
+): Substance[] {
+  const out: Substance[] = [];
+  for (const spec of items(instance?.SpecimenDescriptionSequence)) {
+    for (const step of items(spec.SpecimenPreparationSequence)) {
+      const content = items(step.SpecimenPreparationStepContentItemSequence);
+      const isStaining = content.some(
+        (item) =>
+          firstCode(item.ConceptNameCodeSequence)?.value === PROCESSING_TYPE &&
+          firstCode(item.ConceptCodeSequence)?.value === STAINING,
+      );
+      if (!isStaining) continue;
+      for (const item of content) {
+        const name = firstCode(item.ConceptNameCodeSequence);
+        if (!name || !USING_SUBSTANCE.has(name.value)) continue;
+        const code = firstCode(item.ConceptCodeSequence);
+        const text = dicomStringTag(item.TextValue);
+        const label = code?.meaning || text;
+        if (label) out.push({ code: code?.value ?? "", name: label });
+      }
+    }
+  }
+  return out;
+}
+
+/** "CD3 Ag Immune stain" → "CD3"; "may-Grunwald giemsa stain" → "May-Grunwald giemsa". */
+function substanceLabel(name: string): string {
+  const short = name.replace(/\s+(?:Ag\s+)?(?:Immune\s+)?stain$/i, "").trim();
+  return short ? short[0].toUpperCase() + short.slice(1) : name;
+}
+
+/**
+ * "H&E", "Unstained", or the staining substances ("CD3", "Wright + Giemsa").
+ * Empty when the metadata doesn't say.
+ */
+export function dicomStainLabel(
+  instance: Naturalized | null | undefined,
+): string {
+  const substances = stainingSubstances(instance);
+  if (substances.length === 0) return "";
+  const codes = new Set(substances.map((s) => s.code));
+  const names = substances.map((s) => s.name.toLowerCase());
+  const hasHematoxylin =
+    codes.has(HEMATOXYLIN) || names.some((n) => /ha?ematoxylin/.test(n));
+  const hasEosin =
+    [...EOSIN].some((c) => codes.has(c)) ||
+    names.some((n) => n.includes("eosin"));
+  if (hasHematoxylin && hasEosin) return "H&E";
+  if (codes.size === 1 && codes.has(NONE_USED)) return "Unstained";
+  const labels = [...new Set(substances.map((s) => substanceLabel(s.name)))];
+  return labels.join(" + ");
+}
 
 const MIN_UM_PER_PIXEL = 0.01;
 const MAX_UM_PER_PIXEL = 100;
