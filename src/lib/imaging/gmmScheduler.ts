@@ -234,8 +234,7 @@ function pickTileCoords(nx: number, ny: number): [number, number][] {
   return out;
 }
 
-function sampleToUint16(v: number, u8: boolean): number {
-  if (u8) return v << 8;
+function sampleToUint16(v: number): number {
   if (!Number.isFinite(v)) return 0;
   return Math.max(0, Math.min(65535, Math.round(v)));
 }
@@ -267,7 +266,6 @@ async function fetchCoarsestUint16(
     if (maxTile > GMM_MAX_DECODE_PIXELS) continue;
 
     let o = 0;
-    let sawU8 = false;
     for (const [x, y] of pickTileCoords(nx, ny)) {
       if (o >= GMM_MAX_SAMPLES) break;
       let data: ArrayLike<number> | undefined;
@@ -278,9 +276,6 @@ async function fetchCoarsestUint16(
         continue;
       }
       if (!data?.length || data.length > GMM_MAX_DECODE_PIXELS) continue;
-      if (data instanceof Uint8Array || data instanceof Uint8ClampedArray) {
-        sawU8 = true;
-      }
       const stride = Math.max(
         1,
         Math.ceil(data.length / (GMM_MAX_SAMPLES - o)),
@@ -296,7 +291,7 @@ async function fetchCoarsestUint16(
     for (let s = 0; s < o; s++) {
       u16[s] = range
         ? quantizeFloatToUint16(samples[s], range)
-        : sampleToUint16(samples[s], sawU8);
+        : sampleToUint16(samples[s]);
     }
     return { u16, range };
   }

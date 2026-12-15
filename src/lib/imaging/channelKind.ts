@@ -190,7 +190,7 @@ export function planarRgbDisplayColor(
   return PLANAR_RGB_DISPLAY_COLORS[slot];
 }
 
-/** Packed RGB, planar H&E, and 8-bit (full 0–255 window) are not GMM channels. */
+/** Packed RGB and planar H&E are not GMM channels. */
 export function isGmmEligible(
   channel: RgbDisplayChannelFields,
   allChannels: readonly RgbDisplayChannelFields[],
@@ -199,8 +199,7 @@ export function isGmmEligible(
     isImageChannel(channel) &&
     channel.samples !== 3 &&
     !isRgbDisplayChannel(channel, allChannels) &&
-    planarRgbSlotFromName(channel.name ?? "") == null &&
-    !isUint8Dtype(channel.sourceDataTypeId)
+    planarRgbSlotFromName(channel.name ?? "") == null
   );
 }
 
