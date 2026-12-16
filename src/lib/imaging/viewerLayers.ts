@@ -8,6 +8,7 @@ import {
   opacityForImage,
 } from "@/lib/imaging/imageOpacity";
 import type {
+  DicomLoaderEntry,
   JpegLoaderEntry,
   LoaderList,
   MainSettings,
@@ -26,7 +27,6 @@ import type {
 import { buildImageViewerSignature } from "@/lib/viewer/imageViewerSignature";
 import type { JpegExportTransfer } from "./cubeRootEncoding";
 import { createTileLayers } from "./dicom.js";
-import type { DicomLoaderEntry } from "./dicomIndex";
 import { orientationForImage } from "./imageOrientation";
 import { createJpegLayers } from "./jpeg.js";
 import { JPEG_BAKED_CONTRAST_LIMIT } from "./jpegPyramid";

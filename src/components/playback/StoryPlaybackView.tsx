@@ -4,8 +4,8 @@ import { MadeWithMinerva } from "@/components/playback/MadeWithMinerva";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { ImageViewer } from "@/components/shared/viewer/ImageViewer";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import type {
+  DicomLoaderEntry,
   JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";

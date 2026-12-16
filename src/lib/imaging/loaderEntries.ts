@@ -48,6 +48,11 @@ export type LoaderListItem = {
 };
 export type LoaderList = LoaderListItem[];
 
+export type DicomLoaderEntry = LoaderEntry & {
+  series: string;
+  modality: string;
+};
+
 export type MainSettings = {
   selections: readonly { c: number }[];
   contrastLimits: readonly [number, number][];

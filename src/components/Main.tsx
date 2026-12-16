@@ -41,7 +41,6 @@ import {
   normalizeDicomWebSeriesUrl,
   parseDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -66,6 +65,7 @@ import {
   findDuplicateImportTarget,
 } from "@/lib/imaging/importSourceMatch";
 import type {
+  DicomLoaderEntry,
   JpegLoaderEntry,
   LoaderEntry,
   OmeLoaderEntry,
@@ -160,6 +160,19 @@ import {
   useUrlStoryId,
 } from "@/router/appRouter";
 import styles from "./Main.module.css";
+
+const PLACEHOLDER_METADATA = {
+  version: 0,
+  lossy: false,
+  sizeX: 0,
+  sizeY: 0,
+  sizeC: 0,
+  sizeZ: 1,
+  sizeT: 1,
+  pixelDataType: "Uint16",
+  umPerPixel: 0,
+  channelNames: [],
+};
 
 /** When the story title is still blank/untitled, name it after the first image. */
 function maybeDefaultStoryTitleFromFirstImage(): void {
@@ -888,6 +901,8 @@ const Content = (props: Props) => {
         const loaderEntry = {
           loader: prep.loader,
           imageId: prep.newImageId,
+          remote: false,
+          metadata: PLACEHOLDER_METADATA,
         };
 
         clearRemovedImageState([replacedImage]);
@@ -1001,7 +1016,12 @@ const Content = (props: Props) => {
         channelNames,
       });
       nextImages = slice.nextImages;
-      entries.push({ loader, imageId });
+      entries.push({
+        loader,
+        imageId,
+        remote: false,
+        metadata: PLACEHOLDER_METADATA,
+      });
     }
 
     const storyId = useDocumentStore.getState().activeStoryId;
@@ -1088,7 +1108,12 @@ const Content = (props: Props) => {
         channelNames,
       });
       nextImages = slice.nextImages;
-      newEntries.push({ loader, imageId });
+      newEntries.push({
+        loader,
+        imageId,
+        remote: false,
+        metadata: PLACEHOLDER_METADATA,
+      });
 
       const storyId = useDocumentStore.getState().activeStoryId;
       nextImages = await persistLocalImageHandle({
@@ -1250,7 +1275,14 @@ const Content = (props: Props) => {
     });
     if (superseded()) return;
     skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries([{ loader, imageId }]);
+    setOmeLoaderEntries([
+      {
+        loader,
+        imageId,
+        remote: false,
+        metadata: PLACEHOLDER_METADATA,
+      },
+    ]);
     setDeniedHandleKeys([]);
     publishChannelState(nextImages, ChannelGroups, {
       resetActiveGroup: true,
@@ -1323,7 +1355,15 @@ const Content = (props: Props) => {
       return { ok: false, error: "A newer import replaced this one." };
     }
     skipLoaderHydrateRef.current = true;
-    setOmeLoaderEntries((prev) => [...prev, { loader, imageId }]);
+    setOmeLoaderEntries((prev) => [
+      ...prev,
+      {
+        loader,
+        imageId,
+        remote: false,
+        metadata: PLACEHOLDER_METADATA,
+      },
+    ]);
     const activeId = useAppStore.getState().activeChannelGroupId;
     publishChannelState(nextImages, ChannelGroups, {
       resetActiveGroup: !ChannelGroups.some((g) => g.id === activeId),
@@ -1676,6 +1716,8 @@ const Content = (props: Props) => {
           displayName: label,
           loader,
           imageId: crypto.randomUUID(),
+          remote: false,
+          metadata: PLACEHOLDER_METADATA,
         };
       }),
     );

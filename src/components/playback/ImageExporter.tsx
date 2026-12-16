@@ -8,14 +8,16 @@ import {
   type JpegExportTransfer,
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import { exportJpegOmeTiffStory } from "@/lib/imaging/exportJpegOmeTiff";
 import {
   encodeTileJpeg,
   jpegExportConcurrency,
 } from "@/lib/imaging/jpegExportPool";
 import { jpegPyramidFolderName } from "@/lib/imaging/jpegPyramid";
-import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
+import type {
+  DicomLoaderEntry,
+  OmeLoaderEntry,
+} from "@/lib/imaging/loaderEntries";
 import { jpegPyramidExportChannels } from "@/lib/imaging/omeTiffExport";
 import { paintUngroupedExportColors } from "@/lib/imaging/psudoPalette";
 import { writeDirectoryFile } from "@/lib/persistence/directoryFiles";
@@ -56,6 +58,19 @@ type Progress = {
   completed: number;
   total: number;
   done: boolean;
+};
+
+const PLACEHOLDER_METADATA = {
+  version: 0,
+  lossy: false,
+  sizeX: 0,
+  sizeY: 0,
+  sizeC: 0,
+  sizeZ: 1,
+  sizeT: 1,
+  pixelDataType: "Uint16",
+  umPerPixel: 0,
+  channelNames: [],
 };
 
 /** Progress re-renders at most this often; tiles finish far faster. */
@@ -463,6 +478,8 @@ export const ImageExporter = (props: ImageExporterProps) => {
             .map((d) => ({
               loader: d.loader as OmeLoaderEntry["loader"],
               imageId: d.imageId as string,
+              remote: false,
+              metadata: PLACEHOLDER_METADATA,
             }));
     const docAtStart = useDocumentStore.getState();
     const channelGroupsSnapshot = docAtStart.channelGroups;

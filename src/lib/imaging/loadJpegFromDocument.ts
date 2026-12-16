@@ -30,6 +30,19 @@ export type GroupLike = {
   }>;
 };
 
+const PLACEHOLDER_METADATA = {
+  version: 0,
+  lossy: false,
+  sizeX: 0,
+  sizeY: 0,
+  sizeC: 0,
+  sizeZ: 1,
+  sizeT: 1,
+  pixelDataType: "Uint16",
+  umPerPixel: 0,
+  channelNames: [],
+};
+
 function toGroupChannelRows(
   channels: ReadonlyArray<{
     channelId?: string;
@@ -373,6 +386,8 @@ export async function jpegLoaderEntriesFromImages(opts: {
       transfer: imageTransfer,
       availablePyramidFolders,
       groupChannelFolders,
+      remote: false,
+      metadata: PLACEHOLDER_METADATA,
     });
   }
   return entries;

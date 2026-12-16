@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Presentation } from "@/components/playback/Presentation";
 import { StoryPlaybackView } from "@/components/playback/StoryPlaybackView";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import type {
+  DicomLoaderEntry,
   JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";

@@ -1,7 +1,7 @@
 import { hydrateFeatureTables } from "@/lib/featureTable";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import { hydrateDocumentLoaders } from "@/lib/imaging/hydrateDocumentLoaders";
 import type {
+  DicomLoaderEntry,
   JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";

@@ -1,6 +1,5 @@
 import { resolveImageContentRole } from "@/lib/imaging/channelKind";
 import { loadDicomWeb, parseDicomWeb } from "@/lib/imaging/dicom.js";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
 import {
   ensureFileHandlePermission,
   findFile,
@@ -22,7 +21,11 @@ import {
   jpegTransferFromImageSource,
   u8ToU16Lut,
 } from "./cubeRootEncoding";
-import type { JpegLoaderEntry, OmeLoaderEntry } from "./loaderEntries";
+import type {
+  DicomLoaderEntry,
+  JpegLoaderEntry,
+  OmeLoaderEntry,
+} from "./loaderEntries";
 import { type DecodePool, sharedOmeDecodePool } from "./omeDecodePool";
 import type { Loader } from "./viv";
 import { wrapOmeLoaderJpegExport } from "./wrapOmeLoaderCubeRoot";
@@ -72,6 +75,19 @@ type ReadyDocumentLoaders = Pick<
   HydrateDocumentLoadersResult,
   "jpegLoaderEntries" | "omeLoaderEntries" | "dicomLoaderEntries"
 >;
+
+const PLACEHOLDER_METADATA = {
+  version: 0,
+  lossy: false,
+  sizeX: 0,
+  sizeY: 0,
+  sizeC: 0,
+  sizeZ: 1,
+  sizeT: 1,
+  pixelDataType: "Uint16",
+  umPerPixel: 0,
+  channelNames: [],
+};
 
 const omeLoaderRole = (im: Image): "intensity" | "segmentation" =>
   resolveImageContentRole({
@@ -187,6 +203,8 @@ export async function hydrateDocumentLoaders(
       entry = {
         ...omeLoaderForHydrate(loader, im, wrapOmeJpeg, transfer),
         imageId: im.id,
+        remote: false,
+        metadata: PLACEHOLDER_METADATA,
       };
     } catch (e) {
       loaderErrors.push(
@@ -280,6 +298,8 @@ export async function hydrateDocumentLoaders(
           modality,
           loader,
           imageId: im.id,
+          remote: false,
+          metadata: PLACEHOLDER_METADATA,
         });
         break;
       }

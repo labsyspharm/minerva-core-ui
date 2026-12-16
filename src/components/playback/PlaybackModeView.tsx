@@ -9,8 +9,10 @@ import {
   usePresentationNavHidden,
 } from "@/components/playback/Presentation";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
-import type { DicomLoaderEntry } from "@/lib/imaging/dicomIndex";
-import type { OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
+import type {
+  DicomLoaderEntry,
+  OmeLoaderEntry,
+} from "@/lib/imaging/loaderEntries";
 import type { Image } from "@/lib/stores/documentStore";
 import type { StoryExportMode } from "@/lib/storyExport/storyBundle";
 import styles from "./PlaybackModeView.module.css";

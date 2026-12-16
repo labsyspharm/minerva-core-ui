@@ -513,7 +513,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   );
 
   const firstImage = useMemo(
-    () => images.find((im) => im.id === firstLoader?.sourceImageId),
+    () => images.find((im) => im.id === firstLoader?.imageId),
     [images, firstLoader],
   );
   const frame = useMemo(() => {
