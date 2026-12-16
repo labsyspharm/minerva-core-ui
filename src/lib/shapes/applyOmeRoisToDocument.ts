@@ -212,11 +212,7 @@ function geoJsonFileWorldFrame(
   const stem = fileStem(fileName);
   const numbers = new Set(fileName.match(/\d+/g) ?? []);
   const { images } = useDocumentStore.getState();
-  const image =
-    images.find(
-      (img) =>
-        img.omero != null && numbers.has(String(img.omero.imageIdentifier)),
-    ) ?? images.find((img) => stemsMatch(stem, fileStem(img.basename)));
+  const image = images.find((img) => stemsMatch(stem, fileStem(img.basename)));
   return image && imageFrames.find((f) => f.imageId === image.id);
 }
 

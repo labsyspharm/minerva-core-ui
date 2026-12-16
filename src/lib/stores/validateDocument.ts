@@ -72,17 +72,6 @@ type LegacyExhibitImage = {
   };
 };
 
-function normalizeOmero(
-  omero: LegacyExhibitImage["omero"],
-): DocumentData["images"][0]["omero"] | undefined {
-  if (!omero) return undefined;
-  const id = omero.imageIdentifier;
-  return {
-    omeroServerName: omero.omeroServerName,
-    imageIdentifier: typeof id === "string" ? Number.parseInt(id, 10) || 0 : id,
-  };
-}
-
 /** Fold legacy flat `channels[]` into `images[].channels` (each with `id`). */
 function parseMetadataField(raw: unknown): DocumentData["metadata"] {
   const r = DocumentMetadataSchema.safeParse(raw);
@@ -198,7 +187,6 @@ function normalizeLegacySnapshot(raw: Record<string, unknown>): unknown {
           sizeX: im.sizeX,
           sizeY: im.sizeY,
           sizeC: im.sizeC,
-          omero: normalizeOmero(im.omero),
           omeXmlHash: im.omeXmlHash ?? "",
           basename: im.basename ?? "",
           channels: [] as DocumentData["images"][0]["channels"],
@@ -219,7 +207,6 @@ function normalizeLegacySnapshot(raw: Record<string, unknown>): unknown {
           sizeX: 1,
           sizeY: 1,
           sizeC: 0,
-          omero: undefined,
           omeXmlHash: "",
           basename: "",
           channels: [],
