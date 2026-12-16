@@ -9,7 +9,6 @@ import {
 } from "@/lib/imaging/imageOpacity";
 import type {
   DicomLoaderEntry,
-  JpegLoaderEntry,
   LoaderList,
   MainSettings,
   OmeLoaderEntry,
@@ -28,7 +27,6 @@ import { buildImageViewerSignature } from "@/lib/viewer/imageViewerSignature";
 import type { JpegExportTransfer } from "./cubeRootEncoding";
 import { createTileLayers } from "./dicom.js";
 import { orientationForImage } from "./imageOrientation";
-import { createJpegLayers } from "./jpeg.js";
 import { JPEG_BAKED_CONTRAST_LIMIT } from "./jpegPyramid";
 import {
   type Loader,
@@ -73,16 +71,11 @@ function applyChannelRendering<S extends MainSettings>(
 type ViewerLoaderSources = {
   dicomLoaderEntries?: DicomLoaderEntry[];
   omeLoaderEntries?: OmeLoaderEntry[];
-  jpegLoaderEntries?: JpegLoaderEntry[];
 };
 
 /** Loader-list rows in paint order: DICOM → OME → encoded pyramids. */
 function loaderListFromEntries(sources: ViewerLoaderSources): LoaderList {
-  const {
-    dicomLoaderEntries = [],
-    omeLoaderEntries = [],
-    jpegLoaderEntries = [],
-  } = sources;
+  const { dicomLoaderEntries = [], omeLoaderEntries = [] } = sources;
   const list = [
     ...dicomLoaderEntries.map(({ imageId, loader, modality }) => ({
       imageId,
@@ -90,11 +83,6 @@ function loaderListFromEntries(sources: ViewerLoaderSources): LoaderList {
       modality,
     })),
     ...omeLoaderEntries.map(({ imageId, loader }) => ({
-      imageId,
-      loader,
-      modality: "Colorimetric" as const,
-    })),
-    ...jpegLoaderEntries.map(({ imageId, loader }) => ({
       imageId,
       loader,
       modality: "Colorimetric" as const,
@@ -184,31 +172,11 @@ function createMultiscaleLayer(args: {
   } as never);
 }
 
-function createEncodedImageLayer(args: {
-  entry: JpegLoaderEntry;
-  settings: unknown;
-  remountKey?: string | number;
-  orientation?: ImageOrientation | null;
-  opacity: number;
-}): Layer {
-  const remount = args.remountKey === undefined ? "" : `-r${args.remountKey}`;
-  return createJpegLayers({
-    jpegLoader: args.entry.loader.data,
-    settings: args.settings,
-    transfer: args.entry.transfer ?? "contrast",
-    layerId: `jpeg-${args.entry.imageId}${remount}`,
-    modelMatrix: layerModelMatrix(args.entry.loader, args.orientation),
-    opacity: args.opacity,
-  });
-}
-
 function buildImageLayers(args: {
   dicomLoaderEntries?: DicomLoaderEntry[];
   omeLoaderEntries?: OmeLoaderEntry[];
-  jpegLoaderEntries?: JpegLoaderEntry[];
   dicomSettingsList?: unknown[];
   omeSettingsList?: unknown[];
-  jpegSettingsList?: unknown[];
   remountKey?: string | number;
   images?: Image[];
   orientationPreview?: ImageOrientationPreview | null;
@@ -216,10 +184,8 @@ function buildImageLayers(args: {
 }): Layer[] {
   const dicomLoaderEntries = args.dicomLoaderEntries ?? [];
   const omeLoaderEntries = args.omeLoaderEntries ?? [];
-  const jpegLoaderEntries = args.jpegLoaderEntries ?? [];
   const dicomSettingsList = args.dicomSettingsList ?? [];
   const omeSettingsList = args.omeSettingsList ?? [];
-  const jpegSettingsList = args.jpegSettingsList ?? [];
   const { images, orientationPreview, opacityPreview } = args;
   const opacityOf = (imageId: string | undefined) =>
     opacityForImage(images, imageId, opacityPreview);
@@ -262,23 +228,6 @@ function buildImageLayers(args: {
         }),
       ];
     }),
-    ...jpegLoaderEntries.flatMap((entry, i) => {
-      const settings = jpegSettingsList[i] as MainSettings | undefined;
-      if (!settings?.selections?.length) return [];
-      return [
-        createEncodedImageLayer({
-          entry,
-          settings,
-          remountKey: args.remountKey,
-          orientation: orientationForImage(
-            images,
-            entry.imageId,
-            orientationPreview,
-          ),
-          opacity: opacityOf(entry.imageId),
-        }),
-      ];
-    }),
   ];
 }
 
@@ -286,7 +235,6 @@ function buildImageLayers(args: {
 export function useViewerLayers(args: {
   dicomLoaderEntries?: DicomLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
-  jpegLoaderEntries: JpegLoaderEntry[];
   sourceChannels: Channel[];
   channelGroups: ChannelGroup[];
   activeChannelGroupId: string | null;
@@ -306,7 +254,6 @@ export function useViewerLayers(args: {
   const {
     dicomLoaderEntries = [],
     omeLoaderEntries,
-    jpegLoaderEntries,
     sourceChannels,
     channelGroups,
     activeChannelGroupId,
@@ -344,48 +291,42 @@ export function useViewerLayers(args: {
       loaderListFromEntries({
         dicomLoaderEntries,
         omeLoaderEntries,
-        jpegLoaderEntries,
       }),
-    [dicomLoaderEntries, omeLoaderEntries, jpegLoaderEntries],
+    [dicomLoaderEntries, omeLoaderEntries],
   );
 
-  const { dicomSettingsList, omeSettingsList, jpegSettingsList } =
-    useMemo(() => {
-      const settingsFor = (
-        modality: string,
-        loader: Loader | undefined,
-        imageId?: string,
-      ) =>
-        toDocSettings(
-          activeChannelGroupId,
-          modality,
-          loader,
-          channelVisibilities,
-          imageId,
-          channelGroupRowVisibilities,
-        ) as MainSettings;
+  const { dicomSettingsList, omeSettingsList } = useMemo(() => {
+    const settingsFor = (
+      modality: string,
+      loader: Loader | undefined,
+      imageId?: string,
+    ) =>
+      toDocSettings(
+        activeChannelGroupId,
+        modality,
+        loader,
+        channelVisibilities,
+        imageId,
+        channelGroupRowVisibilities,
+      ) as MainSettings;
 
-      return {
-        dicomSettingsList: dicomLoaderEntries.map(
-          ({ loader, modality, imageId }) =>
-            settingsFor(modality, loader, imageId || undefined),
-        ),
-        omeSettingsList: omeLoaderEntries.map(({ loader, imageId }) =>
-          settingsFor("Colorimetric", loader, imageId),
-        ),
-        jpegSettingsList: jpegLoaderEntries.map(({ loader, imageId }) =>
-          settingsFor("Colorimetric", loader, imageId),
-        ),
-      };
-    }, [
-      dicomLoaderEntries,
-      omeLoaderEntries,
-      jpegLoaderEntries,
-      toDocSettings,
-      activeChannelGroupId,
-      channelVisibilities,
-      channelGroupRowVisibilities,
-    ]);
+    return {
+      dicomSettingsList: dicomLoaderEntries.map(
+        ({ loader, modality, imageId }) =>
+          settingsFor(modality, loader, imageId || undefined),
+      ),
+      omeSettingsList: omeLoaderEntries.map(({ loader, imageId }) =>
+        settingsFor("Colorimetric", loader, imageId),
+      ),
+    };
+  }, [
+    dicomLoaderEntries,
+    omeLoaderEntries,
+    toDocSettings,
+    activeChannelGroupId,
+    channelVisibilities,
+    channelGroupRowVisibilities,
+  ]);
 
   const dicomSettingsWithLive = useMemo(
     () =>
@@ -403,21 +344,9 @@ export function useViewerLayers(args: {
     [omeSettingsList, channelRendering],
   );
 
-  const jpegSettingsWithLive = useMemo(
-    () =>
-      jpegSettingsList.map((settings) =>
-        applyChannelRendering(settings as MainSettings, channelRendering),
-      ),
-    [jpegSettingsList, channelRendering],
-  );
-
   const mainSettingsList = useMemo(
-    () => [
-      ...dicomSettingsWithLive,
-      ...omeSettingsWithLive,
-      ...jpegSettingsWithLive,
-    ],
-    [dicomSettingsWithLive, omeSettingsWithLive, jpegSettingsWithLive],
+    () => [...dicomSettingsWithLive, ...omeSettingsWithLive],
+    [dicomSettingsWithLive, omeSettingsWithLive],
   );
 
   const imageLayers = useMemo(
@@ -425,11 +354,9 @@ export function useViewerLayers(args: {
       buildImageLayers({
         dicomLoaderEntries,
         omeLoaderEntries,
-        jpegLoaderEntries,
         // Live rendering must reach layers (not only mainSettingsList props).
         dicomSettingsList: dicomSettingsWithLive,
         omeSettingsList: omeSettingsWithLive,
-        jpegSettingsList: jpegSettingsWithLive,
         remountKey,
         images,
         orientationPreview,
@@ -438,10 +365,8 @@ export function useViewerLayers(args: {
     [
       dicomLoaderEntries,
       omeLoaderEntries,
-      jpegLoaderEntries,
       dicomSettingsWithLive,
       omeSettingsWithLive,
-      jpegSettingsWithLive,
       remountKey,
       images,
       orientationPreview,

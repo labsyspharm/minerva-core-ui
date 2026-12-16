@@ -7,11 +7,7 @@ import {
   loadOmeLoaderForRole,
 } from "@/lib/imaging/filesystem";
 import type { JpegTileFetcher } from "@/lib/imaging/jpegImage";
-import {
-  type GroupLike,
-  isRelativeOmeTiffUrl,
-  jpegLoaderEntriesFromImages,
-} from "@/lib/imaging/loadJpegFromDocument";
+import { isRelativeOmeTiffUrl } from "@/lib/imaging/omeTiff";
 import { getFileHandle } from "@/lib/persistence/fileHandles";
 import type { Image } from "@/lib/stores/documentSchema";
 import {
@@ -21,17 +17,21 @@ import {
   jpegTransferFromImageSource,
   u8ToU16Lut,
 } from "./cubeRootEncoding";
-import type {
-  DicomLoaderEntry,
-  JpegLoaderEntry,
-  OmeLoaderEntry,
-} from "./loaderEntries";
+import type { DicomLoaderEntry, OmeLoaderEntry } from "./loaderEntries";
 import { type DecodePool, sharedOmeDecodePool } from "./omeDecodePool";
 import type { Loader } from "./viv";
 import { wrapOmeLoaderJpegExport } from "./wrapOmeLoaderCubeRoot";
 
+type GroupLike = {
+  id?: string;
+  channels?: ReadonlyArray<{
+    channelId?: string;
+    lowerLimit?: number;
+    upperLimit?: number;
+  }>;
+};
+
 export type HydrateDocumentLoadersResult = {
-  jpegLoaderEntries: JpegLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
   dicomLoaderEntries: DicomLoaderEntry[];
   deniedHandleKeys: string[];
@@ -73,7 +73,7 @@ export type HydrateDocumentLoadersOpts = {
 
 type ReadyDocumentLoaders = Pick<
   HydrateDocumentLoadersResult,
-  "jpegLoaderEntries" | "omeLoaderEntries" | "dicomLoaderEntries"
+  "omeLoaderEntries" | "dicomLoaderEntries"
 >;
 
 const PLACEHOLDER_METADATA = {
@@ -134,7 +134,6 @@ export async function hydrateDocumentLoaders(
   images: Image[],
   opts: HydrateDocumentLoadersOpts = {},
 ): Promise<HydrateDocumentLoadersResult> {
-  const jpegLoaderEntries: JpegLoaderEntry[] = [];
   const dicomLoaderEntries: DicomLoaderEntry[] = [];
   const deniedHandleKeys: string[] = [];
   const missingHandleKeys: string[] = [];
@@ -151,19 +150,6 @@ export async function hydrateDocumentLoaders(
   const documentUrl = opts.documentUrl ?? window.location.href;
   const transfer = jpegTransferFromImageSource(opts.imageSource);
   const wrapOmeJpeg = isJpegOmeTiffImageSource(opts.imageSource);
-
-  jpegLoaderEntries.push(
-    ...(await jpegLoaderEntriesFromImages({
-      images,
-      channelGroups,
-      documentUrl,
-      transfer,
-      ...(opts.fetchTile ? { fetchTile: opts.fetchTile } : {}),
-      ...(opts.existingPyramidFolders
-        ? { existingPyramidFolders: opts.existingPyramidFolders }
-        : {}),
-    })),
-  );
 
   // One slot per image in document order: undefined while an OME image is
   // opening, null once it is settled without a loader (or is not OME).
@@ -186,7 +172,6 @@ export async function hydrateDocumentLoaders(
     if (ready.length === publishedCount) return;
     publishedCount = ready.length;
     onLoaders({
-      jpegLoaderEntries,
       omeLoaderEntries: ready,
       dicomLoaderEntries,
     });
@@ -312,7 +297,6 @@ export async function hydrateDocumentLoaders(
   await Promise.all(remoteOpens);
 
   return {
-    jpegLoaderEntries,
     omeLoaderEntries: readyOme(),
     dicomLoaderEntries,
     deniedHandleKeys,

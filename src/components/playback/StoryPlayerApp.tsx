@@ -3,7 +3,6 @@ import { Presentation } from "@/components/playback/Presentation";
 import { StoryPlaybackView } from "@/components/playback/StoryPlaybackView";
 import type {
   DicomLoaderEntry,
-  JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
 import {
@@ -26,9 +25,6 @@ export function StoryPlayerApp({
   const [imagesShown, setImagesShown] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [jpegLoaderEntries, setJpegLoaderEntries] = useState<JpegLoaderEntry[]>(
-    [],
-  );
   const [omeLoaderEntries, setOmeLoaderEntries] = useState<OmeLoaderEntry[]>(
     [],
   );
@@ -38,17 +34,12 @@ export function StoryPlayerApp({
 
   useEffect(() => {
     let cancelled = false;
-    let jpegShown = false;
     setDocumentReady(false);
     setImagesShown(false);
     setImagesReady(false);
     setError(null);
     const show = (ready: LoadStoryDocumentResult) => {
       if (cancelled) return;
-      // JPEG entries are complete from the first call, and the viewer swaps
-      // their folders afterwards: setting them again would undo that.
-      if (!jpegShown) setJpegLoaderEntries(ready.jpegLoaderEntries);
-      jpegShown = true;
       setOmeLoaderEntries(ready.omeLoaderEntries);
       setDicomLoaderEntries(ready.dicomLoaderEntries);
       setImagesShown(true);
@@ -74,10 +65,7 @@ export function StoryPlayerApp({
     };
   }, [documentUrl]);
 
-  const sourceCount =
-    jpegLoaderEntries.length +
-    omeLoaderEntries.length +
-    dicomLoaderEntries.length;
+  const sourceCount = omeLoaderEntries.length + dicomLoaderEntries.length;
 
   if (error) return <div className={styles.status}>{error}</div>;
   if (!documentReady)
@@ -93,8 +81,6 @@ export function StoryPlayerApp({
   return (
     <Presentation showDocumentTitle>
       <StoryPlaybackView
-        jpegLoaderEntries={jpegLoaderEntries}
-        setJpegLoaderEntries={setJpegLoaderEntries}
         omeLoaderEntries={omeLoaderEntries}
         dicomLoaderEntries={dicomLoaderEntries}
         imagesLoading={!imagesShown}

@@ -6,11 +6,9 @@ import {
 } from "@/lib/featureTable/client";
 import { storedTableFormat } from "@/lib/featureTable/persistFormat";
 import {
-  isJpegEncodedImageSource,
   isJpegOmeTiffImageSource,
   JPEG_OME_TIFF_IMAGE_SOURCE,
 } from "@/lib/imaging/cubeRootEncoding";
-import { jpegSourceNeedsLocalRoot } from "@/lib/imaging/loadJpegFromDocument";
 import { isAbsoluteUrl } from "@/lib/imaging/sourceUrl";
 import { getBlob } from "@/lib/persistence/db";
 import { writeDirectoryFile } from "@/lib/persistence/directoryFiles";
@@ -63,7 +61,7 @@ function playerAssetUrls(version: string): { js: string; css: string } {
 }
 
 /** How pixel data is referenced in an exported story folder. */
-export type StoryExportMode = "jpeg-pyramid" | "jpeg-ome-tiff" | "remote-url";
+export type StoryExportMode = "jpeg-ome-tiff" | "remote-url";
 
 /** Why a linked export can't run when images aren't all URLs. */
 export const LINKED_EXPORT_NEEDS_URLS =
@@ -82,33 +80,11 @@ export function canExportWithRemoteUrls(images: Image[]): boolean {
   });
 }
 
-/**
- * Point intensity images at the story-folder JPEG root. Hosted pyramids
- * (absolute http(s) roots) keep reading from their host.
- */
-export function withPortableJpegSources(images: Image[]): Image[] {
-  return images.map((im) => {
-    if (
-      !im.source ||
-      (im.source.kind !== "jpeg" &&
-        im.source.kind !== "local" &&
-        im.source.kind !== "url") ||
-      (im.source.kind === "jpeg" && !jpegSourceNeedsLocalRoot(im.source.url))
-    ) {
-      return im;
-    }
-    return { ...im, source: { kind: "jpeg" as const, url: "." } };
-  });
-}
-
 function toExportedStoryDocument(
   data: DocumentData,
   mode: StoryExportMode,
 ): DocumentData {
-  let images = data.images;
-  if (mode === "jpeg-pyramid") {
-    images = withPortableJpegSources(data.images);
-  }
+  const images = data.images;
   return validateDocumentData({
     ...data,
     images,
@@ -126,16 +102,14 @@ function imageSourceForExportMode(
 ): string {
   if (mode === "remote-url") {
     // Hosted JPEG pixels keep the marker the player decodes them with.
-    return current && isJpegEncodedImageSource(current)
-      ? current
-      : "remote-url";
+    return current ? current : "remote-url";
   }
   if (mode === "jpeg-ome-tiff") {
     // Preserve contrast vs cube-root variant set by the exporter.
     if (current && isJpegOmeTiffImageSource(current)) return current;
     return JPEG_OME_TIFF_IMAGE_SOURCE;
   }
-  return current ?? "jpeg-pyramid";
+  return current ?? "jpeg-ome-tiff";
 }
 
 function storyIndexHtml(title?: string, version = MINERVA_VERSION): string {
@@ -290,7 +264,7 @@ export async function writeStoryBundleSidecars(
   data: DocumentData,
   opts?: WriteStoryBundleOptions,
 ): Promise<WriteStoryBundleResult> {
-  const mode = opts?.mode ?? "jpeg-pyramid";
+  const mode = opts?.mode ?? "jpeg-ome-tiff";
   if (mode === "remote-url" && !canExportWithRemoteUrls(data.images)) {
     throw new Error(LINKED_EXPORT_NEEDS_URLS);
   }

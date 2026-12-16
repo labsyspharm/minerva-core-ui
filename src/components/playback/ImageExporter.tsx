@@ -410,7 +410,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
     };
   }, [pyramidChannels, directory_handle, planesByImageId, mode, exportArmed]);
   const state: MainState = useMemo(() => {
-    if (mode !== "jpeg-pyramid" || !exportArmed) return null;
+    if (!exportArmed) return null;
     if (cRange === null) {
       return null;
     }
@@ -419,7 +419,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
       return init;
     }
     return null;
-  }, [cRange, mode, exportArmed]);
+  }, [cRange, exportArmed]);
 
   const stopExport = props.stopExport;
 
@@ -580,7 +580,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
   }, [mode, exportArmed, exportError, directory_handle]);
 
   React.useEffect(() => {
-    if (mode !== "jpeg-pyramid" || !exportArmed || exportError) return;
+    if (!exportArmed || exportError) return;
     if (!state) return;
     if (cRange !== null && cRange.length === 0) {
       setExportError("No channels to export.");
@@ -671,7 +671,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
             ),
             metadata: { ...doc.metadata, imageSource: nextSource },
           },
-          { mode: "jpeg-pyramid" },
+          { mode: "jpeg-ome-tiff" },
         );
         setSkippedTables(written.skippedFeatureTables);
         useDocumentStore.getState().setMetadata({ imageSource: nextSource });
@@ -700,7 +700,7 @@ export const ImageExporter = (props: ImageExporterProps) => {
       // Avoid aborting the shared Viv loader after a successful export.
       if (!finishedOk) abort.abort();
     };
-  }, [state, cRange, exportError, directory_handle, mode, exportArmed]);
+  }, [state, cRange, exportError, directory_handle, exportArmed]);
 
   const { completed, total, done } = progress;
   React.useEffect(() => {

@@ -45,10 +45,6 @@ import {
   importFileKind,
 } from "@/lib/imaging/importFileKind";
 import {
-  isRelativeOmeTiffUrl,
-  jpegSourceNeedsLocalRoot,
-} from "@/lib/imaging/loadJpegFromDocument";
-import {
   markerNamesByChannelIndex,
   peekMarkerCsv,
 } from "@/lib/imaging/markerCsv";
@@ -61,6 +57,7 @@ import {
   detectOmeTiffBrightfield,
   detectOmeTiffMask,
   detectOmeTiffRgbLayout,
+  isRelativeOmeTiffUrl,
 } from "@/lib/imaging/omeTiff";
 import { urlFileName } from "@/lib/imaging/sourceUrl";
 import {
@@ -174,7 +171,6 @@ type UploadProps = UploadSlots & {
     source: OmeImageSource,
   ) => void | Promise<void>;
   /** JPEG-pyramid story needs its export directory re-selected. */
-  needsStoryRootReconnect?: boolean;
   onReconnectStoryRoot?: () => void | Promise<void>;
   /** Remove a document image (and its loaders / group rows). */
   onRemoveImage?: (imageId: string) => void | Promise<void>;
@@ -357,7 +353,6 @@ const Upload = (props: UploadProps) => {
     missingHandleKeys = [],
     loadedImageIds,
     onLocateImage,
-    needsStoryRootReconnect = false,
     onReconnectStoryRoot,
     onRemoveImage,
     onReplaceImage,
@@ -1005,13 +1000,7 @@ const Upload = (props: UploadProps) => {
         : relativeUnloaded);
     const needsLocateFile =
       !!onLocateImage && relativeUnloaded && !needsPermission;
-    const needsStoryDir =
-      needsStoryRootReconnect &&
-      !!onReconnectStoryRoot &&
-      im.source?.kind === "jpeg" &&
-      jpegSourceNeedsLocalRoot(im.source.url);
-    const showAccessRow =
-      needsReselect || needsLocateFile || needsPermission || needsStoryDir;
+    const showAccessRow = needsReselect || needsLocateFile || needsPermission;
     const fileReference = showAccessRow ? sourceFileReference(im) : null;
 
     const pointing = pointTarget?.imageId === im.id ? pointTarget.mode : null;
@@ -1043,17 +1032,14 @@ const Upload = (props: UploadProps) => {
                   : undefined
               }
               onClick={(e) => {
-                if (needsStoryDir) void onReconnectStoryRoot?.();
-                else if (needsReselect || needsLocateFile) {
+                if (needsReselect || needsLocateFile) {
                   togglePoint(im.id, "locate", e.currentTarget);
                 } else void onRequestFileAccess?.();
               }}
             >
-              {needsStoryDir
-                ? "Choose story folder"
-                : needsReselect || needsLocateFile
-                  ? "Locate file"
-                  : "Allow file access"}
+              {needsReselect || needsLocateFile
+                ? "Locate file"
+                : "Allow file access"}
             </PanelActionButton>
           </div>
         ) : (

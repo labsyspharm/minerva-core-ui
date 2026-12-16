@@ -7,6 +7,7 @@ import {
   sanitizeOmeXml,
 } from "@/lib/imaging/omeXml";
 import { registerLzwDecoder } from "@/lib/imaging/workers/decoders";
+import { isAbsoluteUrl } from "./sourceUrl";
 
 type GeoTiffImage = {
   fileDirectory?: {
@@ -226,6 +227,12 @@ function sampleMaxForBuffer(
 }
 
 export type BrightfieldTally = { nDark: number; nLight: number };
+
+export function isRelativeOmeTiffUrl(url: string): boolean {
+  const u = url.trim();
+  if (!u || isAbsoluteUrl(u)) return false;
+  return /\.tiff?$/i.test(u);
+}
 
 /** Tile-aligned sample starts at 15% / 50% / 85%. Center-only misses slide background. */
 export function brightfieldSampleOffsets(size: number, tile: number): number[] {

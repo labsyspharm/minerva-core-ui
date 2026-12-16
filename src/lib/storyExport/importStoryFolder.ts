@@ -13,10 +13,7 @@ import {
 import { importFilePickerOptions } from "@/lib/imaging/importFileKind";
 import type { JpegTileFetcher } from "@/lib/imaging/jpegImage";
 import { jpegPyramidFolderName } from "@/lib/imaging/jpegPyramid";
-import {
-  isRelativeOmeTiffUrl,
-  jpegSourceNeedsLocalRoot,
-} from "@/lib/imaging/loadJpegFromDocument";
+import { isRelativeOmeTiffUrl } from "@/lib/imaging/omeTiff";
 import { jpegPyramidExportChannels } from "@/lib/imaging/omeTiffExport";
 import { isAbsoluteUrl } from "@/lib/imaging/sourceUrl";
 import { putBlob } from "@/lib/persistence/db";
@@ -31,11 +28,8 @@ import type { DocumentData } from "@/lib/stores/documentSchema";
 import { useDocumentStore } from "@/lib/stores/documentStore";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
 import { fetchStoryDocument } from "@/lib/story/loadStoryDocument";
-import { withPortableJpegSources } from "./storyBundle";
 
 const NO_FOLDER_ACCESS = "This browser can't open folders. Try Chrome or Edge.";
-
-export { jpegSourceNeedsLocalRoot };
 
 const STORY_ROOT_HANDLE_SUFFIX = ":storyRoot";
 
@@ -233,20 +227,6 @@ async function readDocumentJson(
   return validateDocumentData(raw);
 }
 
-/**
- * Image sources as an imported story reads them. Remote-URL exports keep
- * `kind: "url"`. JPEG-pyramid bundles rewrite to `{ kind: "jpeg", url: "." }`.
- * JPEG OME-TIFF bundles use relative `.ome.tif` URLs (bound to local handles
- * when the story folder is known).
- */
-function portableImportImages(data: DocumentData): DocumentData["images"] {
-  const keep =
-    data.metadata.imageSource === "remote-url" ||
-    data.images.some((im) => im.source?.kind === "local") ||
-    isJpegOmeTiffImageSource(data.metadata.imageSource);
-  return keep ? data.images : withPortableJpegSources(data.images);
-}
-
 async function persistImportedStory(
   data: DocumentData,
   titleFallback: string,
@@ -255,7 +235,7 @@ async function persistImportedStory(
   const title =
     data.metadata.title?.trim() || titleFallback || "Imported story";
   const hasLocalSources = data.images.some((im) => im.source?.kind === "local");
-  const imagesBase = portableImportImages(data);
+  const imagesBase = data.images;
   const rec = await createStoryRecord(title);
   let images = hasLocalSources
     ? imagesBase.map((im) => {
@@ -423,7 +403,7 @@ export async function importStoryFromUrl(documentUrl: string): Promise<string> {
   // Normalize first so legacy sources become the story-root pyramid, then
   // point every relative path at the host.
   const hosted = withHostedSources(
-    { ...data, images: portableImportImages(data) },
+    { ...data, images: data.images },
     documentUrl,
   );
   return persistImportedStory(hosted, "");
@@ -463,14 +443,4 @@ export async function reconnectStoryRootFromPicker(
   );
   await setStoryRootHandle(storyId, root);
   return root;
-}
-
-/** Relative / empty jpeg `source.url` needs a persisted story directory handle. */
-export function storyNeedsLocalJpegRoot(
-  images: DocumentData["images"],
-): boolean {
-  return images.some(
-    (im) =>
-      im.source?.kind === "jpeg" && jpegSourceNeedsLocalRoot(im.source.url),
-  );
 }

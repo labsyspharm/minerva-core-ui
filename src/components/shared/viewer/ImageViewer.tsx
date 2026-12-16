@@ -364,7 +364,6 @@ const useWindowSize = () => {
 import type { MainSettings, OmeLoaderEntry } from "@/lib/imaging/loaderEntries";
 
 export type {
-  JpegLoaderEntry,
   LoaderList,
   LoaderListItem,
   MainSettings,

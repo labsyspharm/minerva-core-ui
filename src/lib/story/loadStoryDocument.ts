@@ -2,7 +2,6 @@ import { hydrateFeatureTables } from "@/lib/featureTable";
 import { hydrateDocumentLoaders } from "@/lib/imaging/hydrateDocumentLoaders";
 import type {
   DicomLoaderEntry,
-  JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
 import { sharedOmeDecodePool } from "@/lib/imaging/omeDecodePool";
@@ -13,7 +12,6 @@ import { useDocumentStore } from "@/lib/stores/documentStore";
 import { validateDocumentData } from "@/lib/stores/validateDocument";
 
 export type LoadStoryDocumentResult = {
-  jpegLoaderEntries: JpegLoaderEntry[];
   omeLoaderEntries: OmeLoaderEntry[];
   dicomLoaderEntries: DicomLoaderEntry[];
 };
@@ -68,15 +66,17 @@ export async function loadStoryDocument(
   const omePool = data.images.some((im) => im.source?.kind === "url")
     ? sharedOmeDecodePool()
     : null;
-  const { jpegLoaderEntries, omeLoaderEntries, dicomLoaderEntries } =
-    await hydrateDocumentLoaders(data.images, {
+  const { omeLoaderEntries, dicomLoaderEntries } = await hydrateDocumentLoaders(
+    data.images,
+    {
       channelGroups: data.channelGroups,
       documentUrl,
       pool: omePool,
       includeLocal: false,
       imageSource: data.metadata.imageSource,
       ...(opts?.onImages ? { onLoaders: opts.onImages } : {}),
-    });
+    },
+  );
 
-  return { jpegLoaderEntries, omeLoaderEntries, dicomLoaderEntries };
+  return { omeLoaderEntries, dicomLoaderEntries };
 }

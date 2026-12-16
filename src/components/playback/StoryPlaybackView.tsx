@@ -1,4 +1,3 @@
-import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { MadeWithMinerva } from "@/components/playback/MadeWithMinerva";
 import { ChannelPanel } from "@/components/shared/channel/ChannelPanel";
@@ -6,10 +5,8 @@ import minervaTheme from "@/components/shared/minervaTheme.module.css";
 import { ImageViewer } from "@/components/shared/viewer/ImageViewer";
 import type {
   DicomLoaderEntry,
-  JpegLoaderEntry,
   OmeLoaderEntry,
 } from "@/lib/imaging/loaderEntries";
-import { useSyncJpegChannelFolders } from "@/lib/imaging/loadJpegFromDocument";
 import { paintUngroupedExportColors } from "@/lib/imaging/psudoPalette";
 import { useViewerLayers } from "@/lib/imaging/viewerLayers";
 import { useAppStore } from "@/lib/stores/appStore";
@@ -22,8 +19,6 @@ import styles from "./StoryPlaybackView.module.css";
 
 /** Loader state shared by CDN player and authoring Story preview. */
 export type StoryPlaybackLoaders = {
-  jpegLoaderEntries: JpegLoaderEntry[];
-  setJpegLoaderEntries: Dispatch<SetStateAction<JpegLoaderEntry[]>>;
   omeLoaderEntries: OmeLoaderEntry[];
   dicomLoaderEntries: DicomLoaderEntry[];
   /** True while image metadata is still opening. The channel list can render. */
@@ -32,12 +27,7 @@ export type StoryPlaybackLoaders = {
 
 /** JPEG folder sync + Viv layers for StoryPlaybackView. */
 function useStoryPlaybackLayers(
-  {
-    jpegLoaderEntries,
-    setJpegLoaderEntries,
-    omeLoaderEntries,
-    dicomLoaderEntries,
-  }: StoryPlaybackLoaders,
+  { omeLoaderEntries, dicomLoaderEntries }: StoryPlaybackLoaders,
   images: Image[],
 ) {
   const channelGroups = useDocumentStore((s) => s.channelGroups);
@@ -51,18 +41,9 @@ function useStoryPlaybackLayers(
     (s) => s.channelGroupRowVisibilities,
   );
 
-  useSyncJpegChannelFolders(
-    jpegLoaderEntries,
-    images,
-    activeChannelGroupId,
-    channelGroups,
-    setJpegLoaderEntries,
-  );
-
   return useViewerLayers({
     dicomLoaderEntries,
     omeLoaderEntries,
-    jpegLoaderEntries,
     sourceChannels,
     channelGroups,
     activeChannelGroupId,
