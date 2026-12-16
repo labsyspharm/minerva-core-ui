@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-upG8bxKR.js";
+import { B as BaseDecoder } from "./index-juFXtdUx.js";
 const dctZigZag = new Int32Array([
   0,
   1,
