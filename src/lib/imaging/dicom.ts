@@ -7,7 +7,6 @@ import {
   dicomStainName,
   dicomStringTag,
   plausibleUmPerPixel,
-  representativeInstance,
 } from "./dicomWebMetadata";
 import { imageFadeParameters } from "./imageOpacity";
 import type { LoaderPlane } from "./loaderTypes";
@@ -63,7 +62,7 @@ const isDicomWeb = async (url, signal) => {
 };
 
 function dicomWebLoadResult(instances, seriesUrl) {
-  const first = representativeInstance(instances);
+  const first = instances?.[0];
   const splitUrl = seriesUrl.split("/");
   const rootUrl = splitUrl.slice(0, -4).join("/");
   const studyInstanceUID = splitUrl.slice(-3)[0] || "";
@@ -144,22 +143,14 @@ const parseDicomWeb = async (meta) => {
     throw new Error(`[minerva] dicom: unsupported labels ${data[0]?.labels}`);
   }
   const { reader, opticalPaths } = metadata;
-  // Every level of a path is the same slide, so any one has its specimen.
-  const stain =
-    opticalPaths.length === 1
-      ? dicomStainName(
-          reader.getOpticalPathMetadata(opticalPaths[0].identifier)[0],
-        )
-      : "";
   const channels = opticalPaths.map(({ identifier, description }) => {
-    const { SamplesPerPixel } = reader.getOpticalPathMetadata(identifier)[0];
-    const desc = String(description ?? "").trim();
+    const [image] = reader.getOpticalPathMetadata(identifier);
+    const rgb = Number(image.SamplesPerPixel) === 3;
     return {
       ID: identifier,
-      // An RGB slide is named by its stain, other paths by their description.
-      // Empty takes extractChannels' default.
-      Name: Number(SamplesPerPixel) === 3 ? stain || desc : desc || stain,
-      SamplesPerPixel,
+      // RGB slides by their stain (H&E, an IHC marker), others by description.
+      Name: (rgb && dicomStainName(image)) || description,
+      SamplesPerPixel: image.SamplesPerPixel,
     };
   });
   const labels = data[0].labels;
