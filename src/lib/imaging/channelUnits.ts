@@ -18,21 +18,26 @@ export type Unit = {
   id: string;
   name: string;
   rgb: boolean;
+  renamable: boolean;
   imageId: string;
 };
 export type Member = Unit & { row: ChannelGroupChannel };
 
 function toUnit(state: ChannelState, sc: Channel): Unit {
-  return isImageChannel(sc) && isRgbImage(state, sc.imageId)
-    ? {
-        key: `rgb:${sc.imageId}`,
-        id: sc.id,
-        // Packed RGB has one name of its own; planar RGB's planes are R/G/B.
-        name: (sc.samples === 3 && sc.name) || "H&E",
-        rgb: true,
-        imageId: sc.imageId,
-      }
-    : { key: sc.id, id: sc.id, name: sc.name, rgb: false, imageId: sc.imageId };
+  if (!isImageChannel(sc) || !isRgbImage(state, sc.imageId)) {
+    const { id, name, imageId } = sc;
+    return { key: id, id, name, rgb: false, renamable: true, imageId };
+  }
+  // Packed RGB has one name of its own; planar RGB's planes are R/G/B.
+  const packed = sc.samples === 3;
+  return {
+    key: `rgb:${sc.imageId}`,
+    id: sc.id,
+    name: (packed && sc.name) || "H&E",
+    rgb: true,
+    renamable: packed,
+    imageId: sc.imageId,
+  };
 }
 
 const dedupe = <T extends Unit>(list: T[]): T[] =>

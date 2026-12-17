@@ -16,7 +16,6 @@ import {
   type ChannelState,
   canShowChannel,
   channelActions,
-  findChannel,
 } from "@/lib/imaging/channelState";
 import type { Unit } from "@/lib/imaging/channelUnits";
 import styles from "./ChannelChip.module.css";
@@ -181,11 +180,9 @@ export function toggleChip(
     onClick: () => {
       if (toggle() && !unit.rgb) onShown(unit.id);
     },
-    // Planar RGB's one chip stands for three planes, so it stays "H&E".
-    onRenamed:
-      unit.rgb && findChannel(state, unit.id)?.samples !== 3
-        ? undefined
-        : (name: string) => channelActions.renameChannel(unit.id, name),
+    onRenamed: unit.renamable
+      ? (name: string) => channelActions.renameChannel(unit.id, name)
+      : undefined,
   };
 }
 

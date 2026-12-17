@@ -37,11 +37,13 @@ import {
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
 import {
-  loadDicomWeb,
   normalizeDicomWebSeriesUrl,
-  parseDicomWeb,
+  openDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import {
+  type DicomIndex,
+  useDestroyDroppedLoaders,
+} from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -417,20 +419,7 @@ const Content = (props: Props) => {
   const [missingStoryRoot, setMissingStoryRoot] = useState(false);
   /** Skip auto-hydrate while import sets loaders (avoids racing publishChannelState). */
   const skipLoaderHydrateRef = React.useRef(false);
-  const liveDicomLoadersRef = React.useRef(new Set<DicomIndex["loader"]>());
-  useEffect(() => {
-    const live = new Set(dicomIndexList.map((d) => d.loader));
-    for (const loader of liveDicomLoadersRef.current) {
-      if (!live.has(loader)) loader.destroy?.();
-    }
-    liveDicomLoadersRef.current = live;
-  }, [dicomIndexList]);
-  useEffect(
-    () => () => {
-      for (const loader of liveDicomLoadersRef.current) loader.destroy?.();
-    },
-    [],
-  );
+  useDestroyDroppedLoaders(dicomIndexList);
   const {
     setActiveChannelGroup,
     setChannelVisibilities,
@@ -1627,7 +1616,7 @@ const Content = (props: Props) => {
     // handle hard-coded channels for dicom-web demo
     const dicomPropList = imagePropList
       .filter(([_series, _modality, type]) => type === "DICOM-WEB")
-      .map(([series, modality]) => [series, modality]) as [string, string][];
+      .map(([series]) => series);
     // handle only one ome-tiff image ( TODO support more )
     const omeTiffPropList = imagePropList
       .filter(([_path, _modality, type]) => type === "OME-TIFF")
@@ -1670,21 +1659,15 @@ const Content = (props: Props) => {
   };
 
   // Dicom Web derived state
-  const onStartDicomWeb = async (imagePropList: [string, string][]) => {
+  const onStartDicomWeb = async (seriesList: string[]) => {
     clearOmeDerivedCaches();
     setLastOmeTiffUrl(null);
     const indexList = await Promise.all(
-      imagePropList.map(async ([series, modalityFallback]) => {
-        const dicom = await loadDicomWeb(series);
-        const label = dicom.displayName || modalityFallback;
-        return {
-          series,
-          modality: dicom.modality || label,
-          displayName: label,
-          loader: await parseDicomWeb({ ...dicom, calibrated: true }),
-          sourceImageId: crypto.randomUUID(),
-        };
-      }),
+      seriesList.map(async (series) => ({
+        series,
+        ...(await openDicomWeb(series, true)),
+        sourceImageId: crypto.randomUUID(),
+      })),
     );
     setFileName(
       indexList.length > 0
@@ -2334,7 +2317,7 @@ const Content = (props: Props) => {
             if (duplicate) {
               return { ok: false, error: duplicateImportError(duplicate) };
             }
-            await onStartDicomWeb([[series, ""]]);
+            await onStartDicomWeb([series]);
             const storyId = useDocumentStore.getState().activeStoryId;
             if (storyId) {
               await saveStoryDocument(

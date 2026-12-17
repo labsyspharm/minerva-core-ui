@@ -38,30 +38,24 @@ function fileStem(path: string): string {
  * The original file name, unless the slide ID already says it (TCGA's is the
  * ID plus a UUID); else the slide ID, specimen, series description or UID.
  */
-export function dicomSeriesDisplayName(
-  instance: Naturalized | null | undefined,
-  seriesUrl = "",
-): string {
-  const container = dicomStringTag(instance?.ContainerIdentifier);
+export function dicomSeriesDisplayName(instance: Naturalized): string {
+  const container = dicomStringTag(instance.ContainerIdentifier);
   // dcmjs keeps this PixelMed private tag as the hex key.
-  const file = fileStem(dicomStringTag(instance?.["00091001"]));
+  const file = fileStem(dicomStringTag(instance["00091001"]));
   const sameAsContainer =
     container && (file.includes(container) || container.includes(file));
   if (file && !sameAsContainer) return file;
   if (container) return container;
 
-  for (const spec of items(instance?.SpecimenDescriptionSequence)) {
+  for (const spec of items(instance.SpecimenDescriptionSequence)) {
     const specimen = dicomStringTag(spec.SpecimenIdentifier);
     if (specimen) return specimen;
   }
 
-  const seriesDescription = dicomStringTag(instance?.SeriesDescription);
+  const seriesDescription = dicomStringTag(instance.SeriesDescription);
   if (seriesDescription) return seriesDescription;
 
-  const uid =
-    dicomStringTag(instance?.SeriesInstanceUID) ||
-    String(seriesUrl).match(/\/series\/([^/?]+)/i)?.[1] ||
-    "";
+  const uid = dicomStringTag(instance.SeriesInstanceUID);
   if (!uid) return "DICOMweb";
   return uid.length > 18 ? `…${uid.slice(-14)}` : uid;
 }
@@ -79,11 +73,9 @@ function substanceLabel(meaning: string): string {
 }
 
 /** The slide's stains, e.g. "H&E" or "H&E, CD3"; empty when none are listed. */
-export function dicomStainName(
-  instance: Naturalized | null | undefined,
-): string {
+export function dicomStainName(instance: Naturalized): string {
   const names = new Set<string>();
-  for (const spec of items(instance?.SpecimenDescriptionSequence)) {
+  for (const spec of items(instance.SpecimenDescriptionSequence)) {
     for (const step of items(spec.SpecimenPreparationSequence)) {
       for (const item of items(
         step.SpecimenPreparationStepContentItemSequence,
