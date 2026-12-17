@@ -4,6 +4,10 @@ import "@/components/shared/minervaTheme.global.css";
 import { StoryPlayerApp } from "@/components/playback/StoryPlayerApp";
 import { beginEditing, isEditingOnThisPage, mountEditor } from "./storyEditor";
 
+// The player doesn't ship dicom-microscopy-viewer's decode worker. Load it from
+// jsDelivr, like DuckDB's and ONNX Runtime's wasm.
+window.PUBLIC_LIB_URL ??= __DICOM_WORKER_DIR__;
+
 const DM_SANS_HREF =
   "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap";
 
