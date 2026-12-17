@@ -79,8 +79,8 @@ export const SourceDistributionSchema = z.object({
 });
 
 /**
- * Per-source-channel auto-fitted contrast limits (`psudo.channel_gmm` on the
- * coarse pyramid plane; histogram percentiles if GMM fails). Cached on the
+ * Per-source-channel auto-fitted contrast limits (`psudo.channel_gmm_f32` on the
+ * coarse pyramid plane; sample percentiles if GMM fails). Cached on the
  * source channel so newly created channel-group rows can pull a sensible
  * default without re-fitting. Field name keeps compatibility with persisted docs.
  */

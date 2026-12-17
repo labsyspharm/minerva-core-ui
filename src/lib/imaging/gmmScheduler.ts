@@ -1,6 +1,6 @@
 import {
   type ContrastLimits,
-  fitChannelGmmContrastFromUint16,
+  fitChannelGmmContrast,
 } from "@/lib/imaging/autoContrast";
 import { isGmmEligible } from "@/lib/imaging/channelKind";
 import type { LoaderEntry } from "@/lib/imaging/loaderEntries";
@@ -14,13 +14,7 @@ import {
   useDocumentStore,
 } from "@/lib/stores/documentStore";
 import { applySourceChannelsToImages } from "@/lib/stores/storeUtils";
-import {
-  dequantizeFromUint16,
-  type FloatRange,
-  finiteSampleRange,
-  isFloatDtype,
-  quantizeFloatToUint16,
-} from "./floatRange";
+import { type FloatRange, finiteSampleRange, isFloatDtype } from "./floatRange";
 import type { LoaderPlane } from "./loaderTypes";
 
 const FETCH_CONCURRENCY = 1;
@@ -234,15 +228,14 @@ function pickTileCoords(nx: number, ny: number): [number, number][] {
   return out;
 }
 
-function sampleToUint16(v: number): number {
-  if (!Number.isFinite(v)) return 0;
-  return Math.max(0, Math.min(65535, Math.round(v)));
-}
-
-type CoarsestSample = { u16: Uint16Array; range: FloatRange | null };
+type CoarsestSample = {
+  samples: Float32Array;
+  integer: boolean;
+  range: FloatRange | null;
+};
 
 /** Coarsest pyramid tiles, at most GMM_MAX_SAMPLES. Never getRaster. */
-async function fetchCoarsestUint16(
+async function fetchCoarsestSamples(
   loader: Loader,
   sourceIndex: number,
 ): Promise<CoarsestSample | null> {
@@ -253,7 +246,7 @@ async function fetchCoarsestUint16(
   if (sourceIndex < 0 || sourceIndex >= nC) return null;
 
   const selection = { t: 0, z: 0, c: sourceIndex };
-  const raw = new Float64Array(GMM_MAX_SAMPLES);
+  const raw = new Float32Array(GMM_MAX_SAMPLES);
 
   for (let i = planes.length - 1; i >= 0; i--) {
     const plane = planes[i];
@@ -285,15 +278,10 @@ async function fetchCoarsestUint16(
       }
     }
     if (o === 0) continue;
-    const samples = raw.subarray(0, o);
-    const range = isFloatDtype(plane.dtype) ? finiteSampleRange(samples) : null;
-    const u16 = new Uint16Array(o);
-    for (let s = 0; s < o; s++) {
-      u16[s] = range
-        ? quantizeFloatToUint16(samples[s], range)
-        : sampleToUint16(samples[s]);
-    }
-    return { u16, range };
+    const samples = raw.slice(0, o);
+    const integer = !isFloatDtype(plane.dtype);
+    const range = integer ? null : finiteSampleRange(samples);
+    return { samples, integer, range };
   }
   return null;
 }
@@ -303,7 +291,7 @@ async function runJob(job: Job, gen: number): Promise<void> {
   let sampled: CoarsestSample | null = null;
   try {
     if (gen !== generation) return;
-    sampled = await fetchCoarsestUint16(job.loader, job.index);
+    sampled = await fetchCoarsestSamples(job.loader, job.index);
   } finally {
     release(fetchUsedBox, fetchWaiters);
     pump();
@@ -321,24 +309,15 @@ async function runJob(job: Job, gen: number): Promise<void> {
   let window: ContrastLimits | null = null;
   try {
     if (gen === generation) {
-      window = await fitChannelGmmContrastFromUint16(sampled.u16);
+      window = await fitChannelGmmContrast(sampled.samples, sampled.integer);
     }
   } finally {
     release(fitUsedBox, fitWaiters);
   }
 
   if (gen !== generation) return;
-  if (sampled.range) {
-    const range = sampled.range;
-    if (window) {
-      window = {
-        lower: dequantizeFromUint16(window.lower, range),
-        upper: dequantizeFromUint16(window.upper, range),
-      };
-    }
-    if (!window || !(window.upper > window.lower)) {
-      window = { lower: range.min, upper: range.max };
-    }
+  if (!window && sampled.range) {
+    window = { lower: sampled.range.min, upper: sampled.range.max };
   }
 
   if (!window) {
