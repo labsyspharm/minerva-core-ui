@@ -42,24 +42,15 @@ function inlineWorkersForCdn(): Plugin {
  * Browsers refuse a cross-origin worker URL, and from a CDN every
  * `new Worker(new URL(..., import.meta.url))` is one (psudo's pool, geotiff's
  * decoder pool). Shadow `Worker` in those modules with SameOriginWorker; Vite
- * still bundles each worker from the unchanged call. dicom-microscopy-viewer's
- * decode worker always comes from jsDelivr (see `src/player/entry.tsx`).
+ * still bundles each worker from the unchanged call.
  */
 function sameOriginWorkers(): Plugin {
   const shim = path.resolve(__dirname, "src/player/sameOriginWorker.ts");
   const workerFromUrl = /\bnew\s+Worker\s*\(\s*new\s+URL\s*\(/;
-  // The CommonJS file itself, not the commonjs plugin's `?commonjs-…` helpers.
-  const dicomViewer = /\/dicom-microscopy-viewer\/dist\/[^?]+\.js$/;
   return {
     name: "minerva-same-origin-workers",
     enforce: "pre",
     transform(code, id) {
-      if (dicomViewer.test(id)) {
-        return {
-          code: `var Worker = require(${JSON.stringify(shim)}).ClassicSameOriginWorker;\n${code}`,
-          map: null,
-        };
-      }
       if (id === shim || !workerFromUrl.test(code)) return null;
       return {
         code: `import { SameOriginWorker as Worker } from ${JSON.stringify(shim)};\n${code}`,
@@ -68,16 +59,6 @@ function sameOriginWorkers(): Plugin {
     },
   };
 }
-
-const dicomViewerVersion: string = JSON.parse(
-  fs.readFileSync(
-    path.resolve(
-      __dirname,
-      "node_modules/dicom-microscopy-viewer/package.json",
-    ),
-    "utf8",
-  ),
-).version;
 
 /**
  * Single browser build of the player and the author app for CDN import
@@ -95,9 +76,6 @@ export default defineConfig({
       process.env.VITE_APP_BUILD_TIME ?? new Date().toISOString(),
     ),
     __BUILD_GIT_SHA__: JSON.stringify(gitSha()),
-    __DICOM_WORKER_DIR__: JSON.stringify(
-      `https://cdn.jsdelivr.net/npm/dicom-microscopy-viewer@${dicomViewerVersion}/dist/dynamic-import/`,
-    ),
   },
   plugins: [
     writeBundleManifest(),
