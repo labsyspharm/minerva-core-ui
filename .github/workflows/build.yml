@@ -131,6 +131,7 @@ jobs:
           force: false
           clean: true
           clean-exclude: |
+            CNAME
             pr-preview/**
 
   deploy-app:
