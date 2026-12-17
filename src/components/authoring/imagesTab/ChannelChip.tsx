@@ -163,8 +163,7 @@ export function ChannelChip(props: {
 
 /**
  * A chip's toggle for channel `unit` (on now): `toggle` hides or shows it,
- * true when that showed it (then `onShown`, but not for H&E, which also
- * keeps its name).
+ * true when that showed it (then `onShown`, but not for H&E).
  */
 export function toggleChip(
   state: ChannelState,
@@ -181,9 +180,9 @@ export function toggleChip(
     onClick: () => {
       if (toggle() && !unit.rgb) onShown(unit.id);
     },
-    onRenamed: unit.rgb
-      ? undefined
-      : (name: string) => channelActions.renameChannel(unit.id, name),
+    onRenamed: unit.renamable
+      ? (name: string) => channelActions.renameChannel(unit.id, name)
+      : undefined,
   };
 }
 

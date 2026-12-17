@@ -1,5 +1,5 @@
 import { resolveImageContentRole } from "@/lib/imaging/channelKind";
-import { loadDicomWeb, parseDicomWeb } from "@/lib/imaging/dicom.js";
+import { openDicomWeb } from "@/lib/imaging/dicom.js";
 import type { DicomIndex } from "@/lib/imaging/dicomIndex";
 import {
   ensureFileHandlePermission,
@@ -262,25 +262,19 @@ export async function hydrateDocumentLoaders(
         const { series, modality, calibrated } = im.source;
         if (dicomSeriesSeen.has(series)) break;
         dicomSeriesSeen.add(series);
-        const { rootUrl, studyInstanceUID, seriesInstanceUID } =
-          await loadDicomWeb(series);
-        const loader = await parseDicomWeb({
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          calibrated,
-          little_endian: true,
-        });
-        // TODO --- fix types
-        dicomIndexList.push({
-          series,
-          modality,
-          loader: {
-            ...loader,
-            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
-          },
-          sourceImageId: im.id,
-        });
+        try {
+          const { loader } = await openDicomWeb(series, calibrated);
+          dicomIndexList.push({
+            series,
+            modality,
+            loader,
+            sourceImageId: im.id,
+          });
+        } catch (e) {
+          loaderErrors.push(
+            e instanceof Error ? e.message : `Couldn't load “${im.basename}”.`,
+          );
+        }
         break;
       }
     }

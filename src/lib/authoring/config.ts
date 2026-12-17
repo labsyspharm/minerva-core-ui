@@ -365,26 +365,24 @@ const extractChannels: ExtractChannels = (
   const init = initialize({ planes: loader.data });
   const { Channels, Type } = loader.metadata.Pixels;
   const channelImageId = sourceImageId ?? modality;
+  const sourceDataTypeId = asID(Type).ID;
+  // A lone packed 8-bit RGB channel is H&E unless the source names it.
+  const packedRgb =
+    Channels.length === 1 &&
+    Channels[0]?.SamplesPerPixel === 3 &&
+    sourceDataTypeId === "Uint8";
   const SourceChannels = Channels.map((channel, index) => {
-    const name = channel?.Name || `Channel ${index + 1}`;
+    const name = channel?.Name || (packedRgb ? "H&E" : `Channel ${index + 1}`);
     return {
       id: crypto.randomUUID(),
       name,
       kind: defaultChannelKind,
       samples: channel.SamplesPerPixel,
       index: init.indices[index].c,
-      sourceDataTypeId: asID(Type).ID,
+      sourceDataTypeId,
       imageId: channelImageId,
     };
   });
-  if (
-    SourceChannels.length === 1 &&
-    SourceChannels[0].samples === 3 &&
-    SourceChannels[0].sourceDataTypeId === "Uint8"
-  ) {
-    // Packed RGB is named H&E but left ungrouped; the user groups it if they want.
-    SourceChannels[0].name = "H&E";
-  }
   return {
     SourceChannels,
     ChannelGroups: [] as ChannelGroup[],
