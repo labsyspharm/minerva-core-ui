@@ -56,7 +56,24 @@ export function hasPendingLibraryImport(): boolean {
   return pendingLibraryImport != null;
 }
 
-/** Runs once on story mount when the library stashed an image import. */
+/** Full-screen, like the startup splash in index.html. */
+function OpeningScreen({ label }: { label: string }) {
+  return (
+    <output className={styles.opening} aria-busy="true">
+      {label}
+      <span className={styles.dots} aria-hidden>
+        <span>.</span>
+        <span>.</span>
+        <span>.</span>
+      </span>
+    </output>
+  );
+}
+
+/**
+ * Runs once on story mount when the library stashed an image import, covering
+ * the page until it settles.
+ */
 export function ConsumePendingLibraryImport({
   importOme,
   importDicomWeb,
@@ -71,6 +88,7 @@ export function ConsumePendingLibraryImport({
   const importDicomWebRef = React.useRef(importDicomWeb);
   importDicomWebRef.current = importDicomWeb;
   const navigate = rootRouteApi.useNavigate();
+  const [opening, setOpening] = React.useState(hasPendingLibraryImport);
 
   React.useEffect(() => {
     const pending = pendingLibraryImport;
@@ -105,10 +123,13 @@ export function ConsumePendingLibraryImport({
           replace: true,
         } as never);
       })
-      .finally(onSettled);
+      .finally(() => {
+        setOpening(false);
+        onSettled();
+      });
   }, [onSettled, navigate]);
 
-  return null;
+  return opening ? <OpeningScreen label="Opening image" /> : null;
 }
 
 function formatShortDate(iso: string): string {
@@ -472,10 +493,17 @@ export function MinervaLibraryPage() {
   const bays = React.useMemo(() => buildBays(summaries), [summaries]);
   const shownError = error ?? importError;
   const openingLaunch = Boolean(launchUrl) && error === null;
+  const openingStory =
+    openingLaunch && classifyViewerLaunchUrl(launchUrl)?.kind === "story";
 
   return (
     <div className={styles.root}>
       {shownError ? <p className={styles.error}>{shownError}</p> : null}
+      {openingLaunch ? (
+        <OpeningScreen
+          label={openingStory ? "Opening story" : "Opening image"}
+        />
+      ) : null}
 
       {openingLaunch ? null : (
         <header className={styles.masthead}>

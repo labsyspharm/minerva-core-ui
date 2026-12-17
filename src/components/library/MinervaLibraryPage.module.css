@@ -74,6 +74,56 @@
   border-bottom: 1px solid var(--minerva-ink);
 }
 
+/* The startup splash's look (#global-loader in index.html). */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--minerva-paper);
+  color: var(--minerva-quiet);
+  font-family: var(--minerva-font);
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.dots span {
+  opacity: 0;
+  animation: blink 1.6s infinite steps(1, end);
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 .whisper {
   margin: 0;
   padding: 4px 6px 4px 0;
