@@ -707,6 +707,18 @@ export const channelActions = {
     );
   },
 
+  /** Name a planar RGB image's unit; its planes keep their R/G/B names. */
+  renameRgbImage(imageId: string, name: string) {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const doc = useDocumentStore.getState();
+    doc.setImages(
+      doc.images.map((im) =>
+        im.id === imageId ? { ...im, rgbName: trimmed } : im,
+      ),
+    );
+  },
+
   /** Make a group active and show exactly it, as opening a waypoint does. */
   showGroup(groupId: string) {
     useAppStore.getState().showOnlyChannelGroup(groupId);

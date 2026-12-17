@@ -119,6 +119,26 @@ export function planarRgbSlotFromName(name: string): 0 | 1 | 2 | null {
   return null;
 }
 
+const PLANAR_RGB_SUFFIX = /(?:[_-][rgb]|\[[rgb]\])$/i;
+
+/**
+ * A planar RGB image's name as one unit: the author's, else its planes'
+ * shared stem (HE_r, HE_g, HE_b → HE), else Brightfield.
+ */
+export function planarRgbName(
+  image: { rgbName?: string } | undefined,
+  planes: readonly { name?: string }[],
+): string {
+  if (image?.rgbName) return image.rgbName;
+  const names = planes.map((p) => p.name ?? "");
+  const stems = names.map((n) => n.replace(PLANAR_RGB_SUFFIX, "").trim());
+  const suffixed = names.every((n) => PLANAR_RGB_SUFFIX.test(n));
+  if (suffixed && stems[0] && stems.every((s) => s === stems[0])) {
+    return stems[0];
+  }
+  return "Brightfield";
+}
+
 /**
  * True for interleaved RGB (SamplesPerPixel=3), named planar RGB (HE_r/g/b),
  * or unnamed 3×uint8 planar (typical H&E). Import may set `rgbDisplay` to

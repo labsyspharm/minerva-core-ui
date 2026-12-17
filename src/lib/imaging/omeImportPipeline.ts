@@ -104,7 +104,7 @@ export function buildOmeImportSlice(args: {
   if (role === "intensity" && rgbDisplay === false) {
     sourceChannels = namePackedRgbIfChannels(sourceChannels);
     sourceChannels = sourceChannels.map((c, i) =>
-      c.name === "H&E" ? { ...c, name: `Channel ${i + 1}` } : c,
+      c.name === "Brightfield" ? { ...c, name: `Channel ${i + 1}` } : c,
     );
   }
   if (role === "segmentation") {

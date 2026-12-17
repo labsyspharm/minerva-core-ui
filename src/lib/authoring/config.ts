@@ -366,13 +366,14 @@ const extractChannels: ExtractChannels = (
   const { Channels, Type } = loader.metadata.Pixels;
   const channelImageId = sourceImageId ?? modality;
   const sourceDataTypeId = asID(Type).ID;
-  // A lone packed 8-bit RGB channel is H&E unless the source names it.
+  // A lone packed 8-bit RGB channel is Brightfield unless the source names it.
   const packedRgb =
     Channels.length === 1 &&
     Channels[0]?.SamplesPerPixel === 3 &&
     sourceDataTypeId === "Uint8";
   const SourceChannels = Channels.map((channel, index) => {
-    const name = channel?.Name || (packedRgb ? "H&E" : `Channel ${index + 1}`);
+    const name =
+      channel?.Name || (packedRgb ? "Brightfield" : `Channel ${index + 1}`);
     return {
       id: crypto.randomUUID(),
       name,

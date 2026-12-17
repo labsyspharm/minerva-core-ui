@@ -4,7 +4,7 @@ import type {
   ChannelGroup,
   ChannelGroupChannel,
 } from "@/lib/stores/documentStore";
-import { isImageChannel } from "./channelKind";
+import { isImageChannel, planarRgbName } from "./channelKind";
 import {
   type ChannelState,
   channelsOfImage,
@@ -18,7 +18,8 @@ export type Unit = {
   id: string;
   name: string;
   rgb: boolean;
-  renamable: boolean;
+  /** Planar RGB: named on its image, since its planes keep R/G/B names. */
+  planar: boolean;
   imageId: string;
 };
 export type Member = Unit & { row: ChannelGroupChannel };
@@ -26,16 +27,18 @@ export type Member = Unit & { row: ChannelGroupChannel };
 function toUnit(state: ChannelState, sc: Channel): Unit {
   if (!isImageChannel(sc) || !isRgbImage(state, sc.imageId)) {
     const { id, name, imageId } = sc;
-    return { key: id, id, name, rgb: false, renamable: true, imageId };
+    return { key: id, id, name, rgb: false, planar: false, imageId };
   }
   // Packed RGB has one name of its own; planar RGB's planes are R/G/B.
   const packed = sc.samples === 3;
+  const image = state.images.find((im) => im.id === sc.imageId);
+  const planes = channelsOfImage(state, sc.imageId).filter(isImageChannel);
   return {
     key: `rgb:${sc.imageId}`,
     id: sc.id,
-    name: (packed && sc.name) || "H&E",
+    name: packed ? sc.name || "Brightfield" : planarRgbName(image, planes),
     rgb: true,
-    renamable: packed,
+    planar: !packed,
     imageId: sc.imageId,
   };
 }

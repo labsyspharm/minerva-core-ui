@@ -180,9 +180,10 @@ export function toggleChip(
     onClick: () => {
       if (toggle() && !unit.rgb) onShown(unit.id);
     },
-    onRenamed: unit.renamable
-      ? (name: string) => channelActions.renameChannel(unit.id, name)
-      : undefined,
+    onRenamed: (name: string) =>
+      unit.planar
+        ? channelActions.renameRgbImage(unit.imageId, name)
+        : channelActions.renameChannel(unit.id, name),
   };
 }
 

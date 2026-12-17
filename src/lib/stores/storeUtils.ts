@@ -286,8 +286,9 @@ export function rebindReplacementImageChannels(
     rgbDisplay: previous.rgbDisplay ?? incoming.rgbDisplay,
     opacity: clampImageOpacity(previous.opacity),
     shownOpacity: previous.shownOpacity,
-    // The author's name for the image outlives a new file.
+    // The author's names outlive a new file.
     label: previous.label,
+    rgbName: previous.rgbName,
   };
 }
 

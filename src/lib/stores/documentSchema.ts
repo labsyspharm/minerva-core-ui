@@ -197,6 +197,8 @@ export const ImageSchema = z.object({
    * false = independent IF channels. Undefined → runtime heuristics.
    */
   rgbDisplay: z.boolean().optional(),
+  /** Planar RGB's name as one unit; its planes keep their R/G/B names. */
+  rgbName: z.string().optional(),
   /** Degrees clockwise around the pixel center. Omitted input parses as 0. */
   rotationDegrees: z.number().default(0),
   /** Omitted input parses as false. */
