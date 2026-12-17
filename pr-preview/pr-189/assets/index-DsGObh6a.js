@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-Cu2P_mmH.js","./pako.esm-KbdoS3Oq.js","./lerc-BE2EHsKW.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BcCVGuS2.js","./pako.esm-KbdoS3Oq.js","./lerc-DvN6ZhdD.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "7b21f93c69a4f3649afd7fd37d2974c0c0303d8f",
+    "VITE_APP_GIT_SHA": "d67233ab6b183cdb05137cb58ed459f1c0053894",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82551,26 +82551,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-s_B5LPSW.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-3emE-krp.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-DB5awLCx.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-B0Vvo8D7.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-C4HkKrUE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Bf_LbU0I.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-Cu2P_mmH.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-Bsd-aT-p.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-BE2EHsKW.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BcCVGuS2.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-s3rK22sg.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DvN6ZhdD.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-D4yD2ZyT.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-0Ej7_sSb.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-sNbn1j3d.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BesrscTJ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -89998,7 +89998,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
     "polygon-clipping": "^0.15.7",
-    psudo: "0.19.1",
+    psudo: "0.19.3",
     react: "^18.3.1",
     "react-dom": "^18.3.1",
     "react-is": "^18.3.1",
@@ -90877,7 +90877,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-BOIbfVDL.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-BHHKIoHU.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -95798,12 +95798,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   let psudoWarmupPromise = null;
   function warmupPsudoPalette() {
     if (!psudoWarmupPromise) {
-      psudoWarmupPromise = __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
+      psudoWarmupPromise = __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
     }
     return psudoWarmupPromise;
   }
   async function invokePsudoOptimize(inputs) {
-    const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
+    const psudo = await __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url);
     await warmupPsudoPalette();
     return psudo.optimize_with_status(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
   }
@@ -96285,55 +96285,41 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     stackPaletteChain = run.then(() => void 0, () => void 0);
     return run;
   }
-  function sanitizeGmmLimits(vmin, vmax) {
-    if (!Number.isFinite(vmin) || !Number.isFinite(vmax)) return null;
-    const lower = Math.max(0, Math.min(65535, Math.round(vmin)));
-    const upperRaw = Math.max(0, Math.min(65535, Math.round(vmax)));
-    const upper = upperRaw <= lower ? Math.min(65535, lower + 1) : upperRaw;
-    if (upper <= lower) return null;
-    return {
+  function toLimits(lower, upper, integer) {
+    if (!Number.isFinite(lower) || !Number.isFinite(upper)) return null;
+    if (integer) {
+      lower = Math.round(lower);
+      upper = Math.max(Math.round(upper), lower + 1);
+    }
+    return upper > lower ? {
       lower,
       upper
-    };
+    } : null;
   }
-  function approximateAutoContrastFromUint16Histogram(u16) {
-    const n2 = u16.length;
+  function approximateAutoContrast(samples, integer) {
+    const sorted = samples.filter(Number.isFinite).sort();
+    const n2 = sorted.length;
     if (n2 === 0) return null;
-    const hist = new Uint32Array(65536);
-    let positive = 0;
-    for (let i2 = 0; i2 < n2; i2++) {
-      const v2 = u16[i2];
-      hist[v2]++;
-      if (v2 > 0) positive++;
-    }
-    const zeroHeavy = hist[0] / n2 >= 1e-3 && positive >= 64;
-    const mass = zeroHeavy ? positive : n2;
-    const startV = zeroHeavy ? 1 : 0;
-    const idxLo = Math.max(0, Math.min(mass - 1, Math.floor(1e-3 * (mass - 1))));
-    const idxHi = Math.min(mass - 1, Math.ceil(0.999 * (mass - 1)));
-    const valuePastSortedIndex = (idx) => {
-      let cum = 0;
-      for (let v2 = startV; v2 < 65536; v2++) {
-        cum += hist[v2];
-        if (cum > idx) return v2;
-      }
-      return 65535;
-    };
-    return sanitizeGmmLimits(valuePastSortedIndex(idxLo), valuePastSortedIndex(idxHi));
+    let firstPositive = 0;
+    while (firstPositive < n2 && sorted[firstPositive] <= 0) firstPositive++;
+    const zeroHeavy = firstPositive / n2 >= 1e-3 && n2 - firstPositive >= 64;
+    const vals = zeroHeavy ? sorted.subarray(firstPositive) : sorted;
+    const m2 = vals.length;
+    return toLimits(vals[Math.floor(1e-3 * (m2 - 1))], vals[Math.ceil(0.999 * (m2 - 1))], integer);
   }
-  async function fitChannelGmmContrastFromUint16(u16) {
-    if (u16.length === 0) return null;
+  async function fitChannelGmmContrast(samples, integer) {
+    if (samples.length === 0) return null;
     try {
-      const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
+      const psudo = await __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url);
       await warmupPsudoPalette();
-      const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
+      const result = await psudo.channel_gmm_f32(samples, void 0, void 0, 40);
       if (result && result.length >= 2) {
-        const limits = sanitizeGmmLimits(result[0], result[1]);
+        const limits = toLimits(result[0], result[1], integer);
         if (limits) return limits;
       }
     } catch {
     }
-    return approximateAutoContrastFromUint16Histogram(u16);
+    return approximateAutoContrast(samples, integer);
   }
   function isFloatDtype(dtype) {
     return dtype != null && /float/i.test(dtype);
@@ -96362,15 +96348,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       min: min2,
       max: max2
     });
-  }
-  function quantizeFloatToUint16(v2, range2) {
-    if (!Number.isFinite(v2)) return 0;
-    const t2 = (v2 - range2.min) / (range2.max - range2.min);
-    const x2 = t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2;
-    return Math.round(x2 * 65535);
-  }
-  function dequantizeFromUint16(q2, range2) {
-    return range2.min + q2 / 65535 * (range2.max - range2.min);
   }
   function channelFloatRange(channel) {
     const stored = channel.floatRange;
@@ -96568,11 +96545,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return out;
   }
-  function sampleToUint16(v2) {
-    if (!Number.isFinite(v2)) return 0;
-    return Math.max(0, Math.min(65535, Math.round(v2)));
-  }
-  async function fetchCoarsestUint16(loader, sourceIndex) {
+  async function fetchCoarsestSamples(loader, sourceIndex) {
     var _a2;
     const planes = loader.data;
     if (!(planes == null ? void 0 : planes.length)) return null;
@@ -96584,7 +96557,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       z: 0,
       c: sourceIndex
     };
-    const raw2 = new Float64Array(GMM_MAX_SAMPLES);
+    const raw2 = new Float32Array(GMM_MAX_SAMPLES);
     for (let i2 = planes.length - 1; i2 >= 0; i2--) {
       const plane = planes[i2];
       const { width, height } = planeSize$1(plane);
@@ -96615,14 +96588,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         }
       }
       if (o2 === 0) continue;
-      const samples = raw2.subarray(0, o2);
-      const range2 = isFloatDtype(plane.dtype) ? finiteSampleRange(samples) : null;
-      const u16 = new Uint16Array(o2);
-      for (let s2 = 0; s2 < o2; s2++) {
-        u16[s2] = range2 ? quantizeFloatToUint16(samples[s2], range2) : sampleToUint16(samples[s2]);
-      }
+      const samples = raw2.slice(0, o2);
+      const integer = !isFloatDtype(plane.dtype);
+      const range2 = integer ? null : finiteSampleRange(samples);
       return {
-        u16,
+        samples,
+        integer,
         range: range2
       };
     }
@@ -96633,7 +96604,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let sampled = null;
     try {
       if (gen !== generation) return;
-      sampled = await fetchCoarsestUint16(job.loader, job.index);
+      sampled = await fetchCoarsestSamples(job.loader, job.index);
     } finally {
       release(fetchUsedBox, fetchWaiters);
       pump();
@@ -96649,26 +96620,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let window2 = null;
     try {
       if (gen === generation) {
-        window2 = await fitChannelGmmContrastFromUint16(sampled.u16);
+        window2 = await fitChannelGmmContrast(sampled.samples, sampled.integer);
       }
     } finally {
       release(fitUsedBox, fitWaiters);
     }
     if (gen !== generation) return;
-    if (sampled.range) {
-      const range2 = sampled.range;
-      if (window2) {
-        window2 = {
-          lower: dequantizeFromUint16(window2.lower, range2),
-          upper: dequantizeFromUint16(window2.upper, range2)
-        };
-      }
-      if (!window2 || !(window2.upper > window2.lower)) {
-        window2 = {
-          lower: range2.min,
-          upper: range2.max
-        };
-      }
+    if (!window2 && sampled.range) {
+      window2 = {
+        lower: sampled.range.min,
+        upper: sampled.range.max
+      };
     }
     if (!window2) {
       failedKeys.add(job.rasterKey);
@@ -100187,7 +100149,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-bG5jEZTi.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-C7BBTsp9.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -250266,8 +250228,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-17T17:22:10.036Z";
-    const sha = "7b21f93c69a4f3649afd7fd37d2974c0c0303d8f";
+    const iso = "2026-12-17T18:08:54.467Z";
+    const sha = "d67233ab6b183cdb05137cb58ed459f1c0053894";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -250286,31 +250248,33 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       sha
     };
   }
-  const root$8 = "_root_cxtp0_6";
-  const masthead = "_masthead_cxtp0_19";
-  const add$1 = "_add_cxtp0_31";
-  const intakeRow = "_intakeRow_cxtp0_36";
-  const tagline = "_tagline_cxtp0_46";
-  const exampleLink = "_exampleLink_cxtp0_54";
-  const error = "_error_cxtp0_68";
-  const whisper = "_whisper_cxtp0_77";
-  const bookcase = "_bookcase_cxtp0_85";
-  const shelfBay = "_shelfBay_cxtp0_95";
-  const bayContent = "_bayContent_cxtp0_100";
-  const bayContentEmpty = "_bayContentEmpty_cxtp0_107";
-  const ghostShelf = "_ghostShelf_cxtp0_111";
-  const ghostBook = "_ghostBook_cxtp0_123";
-  const storyRow = "_storyRow_cxtp0_127";
-  const shelfBoard = "_shelfBoard_cxtp0_136";
-  const rowTitle$1 = "_rowTitle_cxtp0_144";
-  const rowOpen = "_rowOpen_cxtp0_154";
-  const rowThumb = "_rowThumb_cxtp0_178";
-  const rowThumbImg = "_rowThumbImg_cxtp0_186";
-  const rowThumbBlank = "_rowThumbBlank_cxtp0_194";
-  const rowText = "_rowText_cxtp0_201";
-  const rowDate = "_rowDate_cxtp0_210";
-  const buildInfo = "_buildInfo_cxtp0_227";
-  const buildInfoStamp = "_buildInfoStamp_cxtp0_238";
+  const root$8 = "_root_jp0ix_6";
+  const masthead = "_masthead_jp0ix_19";
+  const add$1 = "_add_jp0ix_31";
+  const intakeRow = "_intakeRow_jp0ix_36";
+  const tagline = "_tagline_jp0ix_46";
+  const exampleLink = "_exampleLink_jp0ix_54";
+  const error = "_error_jp0ix_68";
+  const opening$1 = "_opening_jp0ix_78";
+  const dots = "_dots_jp0ix_92";
+  const whisper = "_whisper_jp0ix_127";
+  const bookcase = "_bookcase_jp0ix_135";
+  const shelfBay = "_shelfBay_jp0ix_145";
+  const bayContent = "_bayContent_jp0ix_150";
+  const bayContentEmpty = "_bayContentEmpty_jp0ix_157";
+  const ghostShelf = "_ghostShelf_jp0ix_161";
+  const ghostBook = "_ghostBook_jp0ix_173";
+  const storyRow = "_storyRow_jp0ix_177";
+  const shelfBoard = "_shelfBoard_jp0ix_186";
+  const rowTitle$1 = "_rowTitle_jp0ix_194";
+  const rowOpen = "_rowOpen_jp0ix_204";
+  const rowThumb = "_rowThumb_jp0ix_228";
+  const rowThumbImg = "_rowThumbImg_jp0ix_236";
+  const rowThumbBlank = "_rowThumbBlank_jp0ix_244";
+  const rowText = "_rowText_jp0ix_251";
+  const rowDate = "_rowDate_jp0ix_260";
+  const buildInfo = "_buildInfo_jp0ix_277";
+  const buildInfoStamp = "_buildInfoStamp_jp0ix_288";
   const styles$n = {
     root: root$8,
     masthead,
@@ -250319,6 +250283,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     tagline,
     exampleLink,
     error,
+    opening: opening$1,
+    dots,
     whisper,
     bookcase,
     shelfBay,
@@ -250347,11 +250313,37 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function hasPendingLibraryImport() {
     return pendingLibraryImport != null;
   }
+  function OpeningScreen({ label: label2 }) {
+    return jsxRuntimeExports.jsxs("output", {
+      className: styles$n.opening,
+      "aria-busy": "true",
+      children: [
+        label2,
+        jsxRuntimeExports.jsxs("span", {
+          className: styles$n.dots,
+          "aria-hidden": true,
+          children: [
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            }),
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            }),
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            })
+          ]
+        })
+      ]
+    });
+  }
   function ConsumePendingLibraryImport({ importOme, importDicomWeb, onSettled }) {
     const importOmeRef = reactExports.useRef(importOme);
     importOmeRef.current = importOme;
     const importDicomWebRef = reactExports.useRef(importDicomWeb);
     importDicomWebRef.current = importDicomWeb;
+    const navigate = rootRouteApi.useNavigate();
+    const [opening2, setOpening] = reactExports.useState(hasPendingLibraryImport);
     reactExports.useEffect(() => {
       const pending2 = pendingLibraryImport;
       pendingLibraryImport = null;
@@ -250365,13 +250357,30 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         channelNames: pending2.channelNames,
         source: pending2.source
       });
-      void imported.then((result) => {
-        if (result.ok === false) window.alert(result.error);
-      }).finally(onSettled);
+      void imported.then(async (result) => {
+        if (result.ok !== false) return;
+        const doc = useDocumentStore.getState();
+        const id2 = doc.activeStoryId;
+        await doc.closeStory();
+        if (id2) await doc.deleteStory(id2);
+        navigate({
+          search: {},
+          state: {
+            importError: `Couldn't open this image. ${result.error}`
+          },
+          replace: true
+        });
+      }).finally(() => {
+        setOpening(false);
+        onSettled();
+      });
     }, [
-      onSettled
+      onSettled,
+      navigate
     ]);
-    return null;
+    return opening2 ? jsxRuntimeExports.jsx(OpeningScreen, {
+      label: "Opening image"
+    }) : null;
   }
   function formatShortDate(iso) {
     const d2 = new Date(iso);
@@ -250530,11 +250539,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     });
   }
   function MinervaLibraryPage() {
+    var _a2;
     const navigate = rootRouteApi.useNavigate();
     const launchUrl = useUrlSrc();
     const switchStory = useDocumentStore((s2) => s2.switchStory);
     const createStory = useDocumentStore((s2) => s2.createStory);
     const deleteStory = useDocumentStore((s2) => s2.deleteStory);
+    const importError2 = useLocation({
+      select: (l2) => {
+        var _a3;
+        return (_a3 = l2.state) == null ? void 0 : _a3.importError;
+      }
+    });
     const [summaries, setSummaries] = reactExports.useState(null);
     const [error2, setError] = reactExports.useState(null);
     const [busyId, setBusyId] = reactExports.useState(null);
@@ -250704,13 +250720,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const bays = reactExports.useMemo(() => buildBays(summaries), [
       summaries
     ]);
+    const shownError = error2 ?? importError2;
     const openingLaunch = Boolean(launchUrl) && error2 === null;
+    const openingStory = openingLaunch && ((_a2 = classifyViewerLaunchUrl(launchUrl)) == null ? void 0 : _a2.kind) === "story";
     return jsxRuntimeExports.jsxs("div", {
       className: styles$n.root,
       children: [
-        error2 ? jsxRuntimeExports.jsx("p", {
+        shownError ? jsxRuntimeExports.jsx("p", {
           className: styles$n.error,
-          children: error2
+          children: shownError
+        }) : null,
+        openingLaunch ? jsxRuntimeExports.jsx(OpeningScreen, {
+          label: openingStory ? "Opening story" : "Opening image"
         }) : null,
         openingLaunch ? null : jsxRuntimeExports.jsxs("header", {
           className: styles$n.masthead,
@@ -252707,7 +252728,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-BNqbY6Xg.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Dti9ky9y.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -296693,7 +296714,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     let result = "";
     let lastSegmentLength = 0;
     let lastSlash = -1;
-    let dots = 0;
+    let dots2 = 0;
     let index2 = -1;
     let code2;
     let lastSlashIndex;
@@ -296706,8 +296727,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         code2 = 47;
       }
       if (code2 === 47) {
-        if (lastSlash === index2 - 1 || dots === 1) ;
-        else if (lastSlash !== index2 - 1 && dots === 2) {
+        if (lastSlash === index2 - 1 || dots2 === 1) ;
+        else if (lastSlash !== index2 - 1 && dots2 === 2) {
           if (result.length < 2 || lastSegmentLength !== 2 || result.codePointAt(result.length - 1) !== 46 || result.codePointAt(result.length - 2) !== 46) {
             if (result.length > 2) {
               lastSlashIndex = result.lastIndexOf("/");
@@ -296720,14 +296741,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                   lastSegmentLength = result.length - 1 - result.lastIndexOf("/");
                 }
                 lastSlash = index2;
-                dots = 0;
+                dots2 = 0;
                 continue;
               }
             } else if (result.length > 0) {
               result = "";
               lastSegmentLength = 0;
               lastSlash = index2;
-              dots = 0;
+              dots2 = 0;
               continue;
             }
           }
@@ -296744,11 +296765,11 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           lastSegmentLength = index2 - lastSlash - 1;
         }
         lastSlash = index2;
-        dots = 0;
-      } else if (code2 === 46 && dots > -1) {
-        dots++;
+        dots2 = 0;
+      } else if (code2 === 46 && dots2 > -1) {
+        dots2++;
       } else {
-        dots = -1;
+        dots2 = -1;
       }
     }
     return result;

@@ -11348,7 +11348,7 @@ const dependencies = {
 	"lzw-tiff-decoder": "^0.1.1",
 	"onnxruntime-web": "1.24.1",
 	"polygon-clipping": "^0.15.7",
-	psudo: "0.19.1",
+	psudo: "0.19.3",
 	react: "^18.3.1",
 	"react-dom": "^18.3.1",
 	"react-is": "^18.3.1",
