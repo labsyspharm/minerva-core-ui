@@ -1,6 +1,51 @@
 /* @ts-self-types="./psudo.d.ts" */
 
 /**
+ * Fitted window plus one status string per channel.
+ *
+ * `ok` and `fallback-minmax` each append `[min, max]` to `limits`, in channel
+ * order. `empty` appends nothing: that channel stays the empty array
+ * [`channel_gmm`] already returns, not 0–65535.
+ */
+class ChannelGmmStatus {
+    static __wrap(ptr) {
+        const obj = Object.create(ChannelGmmStatus.prototype);
+        obj.__wbg_ptr = ptr;
+        ChannelGmmStatusFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ChannelGmmStatusFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_channelgmmstatus_free(ptr, 0);
+    }
+    /**
+     * @returns {Float32Array}
+     */
+    get limits() {
+        const ret = wasm.channelgmmstatus_limits(this.__wbg_ptr);
+        var v1 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * @returns {string[]}
+     */
+    get status() {
+        const ret = wasm.channelgmmstatus_status(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+}
+if (Symbol.dispose) ChannelGmmStatus.prototype[Symbol.dispose] = ChannelGmmStatus.prototype.free;
+
+/**
  * Per-channel name status for an already-optimized display sRGB palette (0–1).
  *
  * `name_status[i]` is `""` (no name), `met`, `unmet-infeasible`, `unmet-conflict`,
@@ -388,6 +433,7 @@ function calculate_palette_loss(intensities, colors, contrast_limits, luminance_
 }
 
 /**
+ * Fitted contrast limits, or an empty array when the fit fails or the channel is empty.
  * @param {Uint16Array} array
  * @param {number | null} [subsample]
  * @param {number | null} [tol]
@@ -402,6 +448,65 @@ function channel_gmm(array, subsample, tol, max_iter, n_runs) {
     var v2 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
     wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
     return v2;
+}
+
+/**
+ * [`channel_gmm`] for float samples, or any integer type widened to `f32`
+ * (exact up to 2^24). Fits values above zero, like [`channel_gmm`]; NaN and
+ * infinities are ignored. Limits come back in the input's units.
+ * @param {Float32Array} array
+ * @param {number | null} [subsample]
+ * @param {number | null} [tol]
+ * @param {number | null} [max_iter]
+ * @param {number | null} [n_runs]
+ * @returns {Float32Array}
+ */
+function channel_gmm_f32(array, subsample, tol, max_iter, n_runs) {
+    const ptr0 = passArrayF32ToWasm0(array, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.channel_gmm_f32(ptr0, len0, isLikeNone(subsample) ? Number.MAX_SAFE_INTEGER : (subsample) >>> 0, isLikeNone(tol) ? Number.MAX_SAFE_INTEGER : Math.fround(tol), isLikeNone(max_iter) ? Number.MAX_SAFE_INTEGER : (max_iter) >>> 0, isLikeNone(n_runs) ? Number.MAX_SAFE_INTEGER : (n_runs) >>> 0);
+    var v2 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+    return v2;
+}
+
+/**
+ * [`channel_gmm_with_status`] for [`channel_gmm_f32`]. `fallback-minmax` uses
+ * the subsample's finite values; `empty` also means none of them were finite.
+ * @param {Float32Array} array
+ * @param {number | null} [subsample]
+ * @param {number | null} [tol]
+ * @param {number | null} [max_iter]
+ * @param {number | null} [n_runs]
+ * @returns {ChannelGmmStatus}
+ */
+function channel_gmm_f32_with_status(array, subsample, tol, max_iter, n_runs) {
+    const ptr0 = passArrayF32ToWasm0(array, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.channel_gmm_f32_with_status(ptr0, len0, isLikeNone(subsample) ? Number.MAX_SAFE_INTEGER : (subsample) >>> 0, isLikeNone(tol) ? Number.MAX_SAFE_INTEGER : Math.fround(tol), isLikeNone(max_iter) ? Number.MAX_SAFE_INTEGER : (max_iter) >>> 0, isLikeNone(n_runs) ? Number.MAX_SAFE_INTEGER : (n_runs) >>> 0);
+    return ChannelGmmStatus.__wrap(ret);
+}
+
+/**
+ * Same arguments as [`channel_gmm`].
+ *
+ * `limits` matches [`channel_gmm`] when `status` is `ok`. A successful fit may
+ * sit on the ends of the sample; that is not a failure. When the fit fails,
+ * `status` is `fallback-minmax` and `limits` is the min and max of the
+ * subsampled samples, not 0–65535. `empty` means there were no samples after
+ * subsampling; `limits` stays empty.
+ * @param {Uint16Array} array
+ * @param {number | null} [subsample]
+ * @param {number | null} [tol]
+ * @param {number | null} [max_iter]
+ * @param {number | null} [n_runs]
+ * @returns {ChannelGmmStatus}
+ */
+function channel_gmm_with_status(array, subsample, tol, max_iter, n_runs) {
+    const ptr0 = passArray16ToWasm0(array, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.channel_gmm_with_status(ptr0, len0, isLikeNone(subsample) ? Number.MAX_SAFE_INTEGER : (subsample) >>> 0, isLikeNone(tol) ? Number.MAX_SAFE_INTEGER : Math.fround(tol), isLikeNone(max_iter) ? Number.MAX_SAFE_INTEGER : (max_iter) >>> 0, isLikeNone(n_runs) ? Number.MAX_SAFE_INTEGER : (n_runs) >>> 0);
+    return ChannelGmmStatus.__wrap(ret);
 }
 
 /**
@@ -815,6 +920,9 @@ function __wbg_get_imports() {
     };
 }
 
+const ChannelGmmStatusFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_channelgmmstatus_free(ptr, 1));
 const ColorNameStatusReportFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_colornamestatusreport_free(ptr, 1));
@@ -1124,7 +1232,7 @@ async function __wbg_init(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL(""+new URL('psudo_bg-DFE5VacU.wasm', import.meta.url).href+"", import.meta.url);
+        module_or_path = new URL(""+new URL('psudo_bg-Bz6wDWhb.wasm', import.meta.url).href+"", import.meta.url);
     }
     const imports = __wbg_get_imports();
 
@@ -1170,6 +1278,14 @@ function packNameColor(result) {
   return {
     result: { term: result.term, probability: result.probability },
     transfer: [],
+  };
+}
+
+function packChannelGmmStatus(result) {
+  const limits = cloneFloat32(result.limits);
+  return {
+    result: { limits, status: Array.from(result.status) },
+    transfer: [limits.buffer],
   };
 }
 
@@ -1327,6 +1443,27 @@ self.onmessage = async (event) => {
       case "channel_gmm":
         result = channel_gmm(args[0], args[1], args[2], args[3], args[4]);
         break;
+      case "channel_gmm_with_status":
+        result = channel_gmm_with_status(
+          args[0],
+          args[1],
+          args[2],
+          args[3],
+          args[4]
+        );
+        break;
+      case "channel_gmm_f32":
+        result = channel_gmm_f32(args[0], args[1], args[2], args[3], args[4]);
+        break;
+      case "channel_gmm_f32_with_status":
+        result = channel_gmm_f32_with_status(
+          args[0],
+          args[1],
+          args[2],
+          args[3],
+          args[4]
+        );
+        break;
       case "ln":
         result = ln(args[0]);
         break;
@@ -1354,7 +1491,10 @@ self.onmessage = async (event) => {
             ? packNameStatus(result)
             : method === "name_color"
               ? packNameColor(result)
-              : packResult(result);
+              : method === "channel_gmm_with_status" ||
+                  method === "channel_gmm_f32_with_status"
+                ? packChannelGmmStatus(result)
+                : packResult(result);
     self.postMessage({ id, ok: true, result: packed.result }, packed.transfer);
   } catch (err) {
     self.postMessage({

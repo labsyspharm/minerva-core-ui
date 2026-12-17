@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BaxNAmI-.js","./pako.esm-KbdoS3Oq.js","./lerc-Dr64_YAQ.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CEO6PAPW.js","./pako.esm-KbdoS3Oq.js","./lerc-BGn1H63X.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -16791,14 +16791,14 @@ let __tla = (async () => {
     newArray.splice(to < 0 ? newArray.length + to : to, 0, newArray.splice(from, 1)[0]);
     return newArray;
   }
-  function getSortedRects(items, rects) {
-    return items.reduce((accumulator, id2, index2) => {
+  function getSortedRects(items2, rects) {
+    return items2.reduce((accumulator, id2, index2) => {
       const rect = rects.get(id2);
       if (rect) {
         accumulator[index2] = rect;
       }
       return accumulator;
-    }, Array(items.length));
+    }, Array(items2.length));
   }
   function isValidIndex(index2) {
     return index2 !== null && index2 >= 0;
@@ -16916,40 +16916,40 @@ let __tla = (async () => {
     const { active: active2, dragOverlay, droppableRects, over, measureDroppableContainers } = useDndContext();
     const containerId = useUniqueId(ID_PREFIX, id2);
     const useDragOverlay = Boolean(dragOverlay.rect !== null);
-    const items = reactExports.useMemo(() => userDefinedItems.map((item2) => typeof item2 === "object" && "id" in item2 ? item2.id : item2), [
+    const items2 = reactExports.useMemo(() => userDefinedItems.map((item2) => typeof item2 === "object" && "id" in item2 ? item2.id : item2), [
       userDefinedItems
     ]);
     const isDragging = active2 != null;
-    const activeIndex = active2 ? items.indexOf(active2.id) : -1;
-    const overIndex = over ? items.indexOf(over.id) : -1;
-    const previousItemsRef = reactExports.useRef(items);
-    const itemsHaveChanged = !itemsEqual(items, previousItemsRef.current);
+    const activeIndex = active2 ? items2.indexOf(active2.id) : -1;
+    const overIndex = over ? items2.indexOf(over.id) : -1;
+    const previousItemsRef = reactExports.useRef(items2);
+    const itemsHaveChanged = !itemsEqual(items2, previousItemsRef.current);
     const disableTransforms = overIndex !== -1 && activeIndex === -1 || itemsHaveChanged;
     const disabled2 = normalizeDisabled(disabledProp);
     useIsomorphicLayoutEffect$1(() => {
       if (itemsHaveChanged && isDragging) {
-        measureDroppableContainers(items);
+        measureDroppableContainers(items2);
       }
     }, [
       itemsHaveChanged,
-      items,
+      items2,
       isDragging,
       measureDroppableContainers
     ]);
     reactExports.useEffect(() => {
-      previousItemsRef.current = items;
+      previousItemsRef.current = items2;
     }, [
-      items
+      items2
     ]);
     const contextValue = reactExports.useMemo(() => ({
       activeIndex,
       containerId,
       disabled: disabled2,
       disableTransforms,
-      items,
+      items: items2,
       overIndex,
       useDragOverlay,
-      sortedRects: getSortedRects(items, droppableRects),
+      sortedRects: getSortedRects(items2, droppableRects),
       strategy
     }), [
       activeIndex,
@@ -16957,7 +16957,7 @@ let __tla = (async () => {
       disabled2.draggable,
       disabled2.droppable,
       disableTransforms,
-      items,
+      items2,
       overIndex,
       droppableRects,
       useDragOverlay,
@@ -16968,15 +16968,15 @@ let __tla = (async () => {
     }, children);
   }
   const defaultNewIndexGetter = (_ref) => {
-    let { id: id2, items, activeIndex, overIndex } = _ref;
-    return arrayMove(items, activeIndex, overIndex).indexOf(id2);
+    let { id: id2, items: items2, activeIndex, overIndex } = _ref;
+    return arrayMove(items2, activeIndex, overIndex).indexOf(id2);
   };
   const defaultAnimateLayoutChanges = (_ref2) => {
-    let { containerId, isSorting, wasDragging, index: index2, items, newIndex, previousItems, previousContainerId, transition } = _ref2;
+    let { containerId, isSorting, wasDragging, index: index2, items: items2, newIndex, previousItems, previousContainerId, transition } = _ref2;
     if (!transition || !wasDragging) {
       return false;
     }
-    if (previousItems !== items && index2 === newIndex) {
+    if (previousItems !== items2 && index2 === newIndex) {
       return false;
     }
     if (isSorting) {
@@ -17039,24 +17039,24 @@ let __tla = (async () => {
   }
   function useSortable(_ref) {
     let { animateLayoutChanges = defaultAnimateLayoutChanges, attributes: userDefinedAttributes, disabled: localDisabled, data: customData, getNewIndex = defaultNewIndexGetter, id: id2, strategy: localStrategy, resizeObserverConfig, transition = defaultTransition } = _ref;
-    const { items, containerId, activeIndex, disabled: globalDisabled, disableTransforms, sortedRects, overIndex, useDragOverlay, strategy: globalStrategy } = reactExports.useContext(Context);
+    const { items: items2, containerId, activeIndex, disabled: globalDisabled, disableTransforms, sortedRects, overIndex, useDragOverlay, strategy: globalStrategy } = reactExports.useContext(Context);
     const disabled2 = normalizeLocalDisabled(localDisabled, globalDisabled);
-    const index2 = items.indexOf(id2);
+    const index2 = items2.indexOf(id2);
     const data2 = reactExports.useMemo(() => ({
       sortable: {
         containerId,
         index: index2,
-        items
+        items: items2
       },
       ...customData
     }), [
       containerId,
       customData,
       index2,
-      items
+      items2
     ]);
-    const itemsAfterCurrentSortable = reactExports.useMemo(() => items.slice(items.indexOf(id2)), [
-      items,
+    const itemsAfterCurrentSortable = reactExports.useMemo(() => items2.slice(items2.indexOf(id2)), [
+      items2,
       id2
     ]);
     const { rect, node: node2, isOver, setNodeRef: setDroppableNodeRef } = useDroppable({
@@ -17092,18 +17092,18 @@ let __tla = (async () => {
     }) : null;
     const newIndex = isValidIndex(activeIndex) && isValidIndex(overIndex) ? getNewIndex({
       id: id2,
-      items,
+      items: items2,
       activeIndex,
       overIndex
     }) : index2;
     const activeId = active2 == null ? void 0 : active2.id;
     const previous2 = reactExports.useRef({
       activeId,
-      items,
+      items: items2,
       newIndex,
       containerId
     });
-    const itemsHaveChanged = items !== previous2.current.items;
+    const itemsHaveChanged = items2 !== previous2.current.items;
     const shouldAnimateLayoutChanges = animateLayoutChanges({
       active: active2,
       containerId,
@@ -17111,7 +17111,7 @@ let __tla = (async () => {
       isSorting,
       id: id2,
       index: index2,
-      items,
+      items: items2,
       newIndex: previous2.current.newIndex,
       previousItems: previous2.current.items,
       previousContainerId: previous2.current.containerId,
@@ -17131,14 +17131,14 @@ let __tla = (async () => {
       if (containerId !== previous2.current.containerId) {
         previous2.current.containerId = containerId;
       }
-      if (items !== previous2.current.items) {
-        previous2.current.items = items;
+      if (items2 !== previous2.current.items) {
+        previous2.current.items = items2;
       }
     }, [
       isSorting,
       newIndex,
       containerId,
-      items
+      items2
     ]);
     reactExports.useEffect(() => {
       if (activeId === previous2.current.activeId) {
@@ -17163,7 +17163,7 @@ let __tla = (async () => {
       rect,
       index: index2,
       newIndex,
-      items,
+      items: items2,
       isOver,
       isSorting,
       isDragging,
@@ -17487,9 +17487,9 @@ let __tla = (async () => {
       throw new Error();
     }
     util2.assertNever = assertNever;
-    util2.arrayToEnum = (items) => {
+    util2.arrayToEnum = (items2) => {
       const obj = {};
-      for (const item2 of items) {
+      for (const item2 of items2) {
         obj[item2] = item2;
       }
       return obj;
@@ -20464,7 +20464,7 @@ let __tla = (async () => {
         });
         status.dirty();
       }
-      const items = [
+      const items2 = [
         ...ctx.data
       ].map((item2, itemIndex) => {
         const schema = this._def.items[itemIndex] || this._def.rest;
@@ -20472,11 +20472,11 @@ let __tla = (async () => {
         return schema._parse(new ParseInputLazyPath(ctx, item2, ctx.path, itemIndex));
       }).filter((x2) => !!x2);
       if (ctx.common.async) {
-        return Promise.all(items).then((results) => {
+        return Promise.all(items2).then((results) => {
           return ParseStatus.mergeArray(status, results);
         });
       } else {
-        return ParseStatus.mergeArray(status, items);
+        return ParseStatus.mergeArray(status, items2);
       }
     }
     get items() {
@@ -21870,7 +21870,7 @@ let __tla = (async () => {
     return PLANAR_RGB_DISPLAY_COLORS[slot];
   }
   function isGmmEligible(channel, allChannels) {
-    return isImageChannel(channel) && channel.samples !== 3 && !isRgbDisplayChannel(channel, allChannels) && planarRgbSlotFromName(channel.name ?? "") == null && !isUint8Dtype(channel.sourceDataTypeId);
+    return isImageChannel(channel) && channel.samples !== 3 && !isRgbDisplayChannel(channel, allChannels) && planarRgbSlotFromName(channel.name ?? "") == null;
   }
   function isRgbDisplayChannel(channel, allChannels) {
     if (!isImageChannel(channel)) return false;
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "69810f5b6f525c58f27ecf3ccb2b6e8b68824ebc",
+    "VITE_APP_GIT_SHA": "2c08511ea999145b26e9504477d237b6f2426165",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82551,26 +82551,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-BGA6OXJy.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-PQRqiGfN.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-C7LtXW3D.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DaO_KXdi.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BTA8PQO9.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-C6eYmp_j.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-BaxNAmI-.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BGI3S6TT.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-Dr64_YAQ.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-CEO6PAPW.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DvQahsxr.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-BGn1H63X.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B4yvNrDR.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CQGmf2yd.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-DxTxce07.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BFsoh20u.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -83216,14 +83216,14 @@ vec4 colormap(float intensity, float opacity) {
         return null;
       }
       const string2 = this.fileDirectory.GDAL_METADATA;
-      let items = findTagsByName(string2, "Item");
+      let items2 = findTagsByName(string2, "Item");
       if (sample === null) {
-        items = items.filter((item2) => getAttribute(item2, "sample") === void 0);
+        items2 = items2.filter((item2) => getAttribute(item2, "sample") === void 0);
       } else {
-        items = items.filter((item2) => Number(getAttribute(item2, "sample")) === sample);
+        items2 = items2.filter((item2) => Number(getAttribute(item2, "sample")) === sample);
       }
-      for (let i2 = 0; i2 < items.length; ++i2) {
-        const item2 = items[i2];
+      for (let i2 = 0; i2 < items2.length; ++i2) {
+        const item2 = items2[i2];
         metadata[getAttribute(item2, "name")] = item2.inner;
       }
       return metadata;
@@ -83514,23 +83514,23 @@ vec4 colormap(float intensity, float opacity) {
     }
   }
   const CRLFCRLF = "\r\n\r\n";
-  function itemsToObject(items) {
+  function itemsToObject(items2) {
     if (typeof Object.fromEntries !== "undefined") {
-      return Object.fromEntries(items);
+      return Object.fromEntries(items2);
     }
     const obj = {};
-    for (const [key2, value] of items) {
+    for (const [key2, value] of items2) {
       obj[key2.toLowerCase()] = value;
     }
     return obj;
   }
   function parseHeaders(text2) {
-    const items = text2.split("\r\n").map((line2) => {
+    const items2 = text2.split("\r\n").map((line2) => {
       const kv = line2.split(":").map((str2) => str2.trim());
       kv[0] = kv[0].toLowerCase();
       return kv;
     });
-    return itemsToObject(items);
+    return itemsToObject(items2);
   }
   function parseContentType(rawContentType) {
     const [type, ...rawParams] = rawContentType.split(";").map((s2) => s2.trim());
@@ -83751,19 +83751,19 @@ vec4 colormap(float intensity, float opacity) {
       if (!(newSize && newSize > 0)) {
         throw new TypeError("`maxSize` must be a number greater than 0");
       }
-      const items = [
+      const items2 = [
         ...this._entriesAscending()
       ];
-      const removeCount = items.length - newSize;
+      const removeCount = items2.length - newSize;
       if (removeCount < 0) {
-        this.cache = new Map(items);
+        this.cache = new Map(items2);
         this.oldCache = /* @__PURE__ */ new Map();
-        this._size = items.length;
+        this._size = items2.length;
       } else {
         if (removeCount > 0) {
-          this._emitEvictions(items.slice(0, removeCount));
+          this._emitEvictions(items2.slice(0, removeCount));
         }
-        this.oldCache = new Map(items.slice(removeCount));
+        this.oldCache = new Map(items2.slice(removeCount));
         this.cache = /* @__PURE__ */ new Map();
         this._size = 0;
       }
@@ -83804,11 +83804,11 @@ vec4 colormap(float intensity, float opacity) {
       }
     }
     *entriesDescending() {
-      let items = [
+      let items2 = [
         ...this.cache
       ];
-      for (let i2 = items.length - 1; i2 >= 0; --i2) {
-        const item2 = items[i2];
+      for (let i2 = items2.length - 1; i2 >= 0; --i2) {
+        const item2 = items2[i2];
         const [key2, value] = item2;
         const deleted = this._deleteIfExpired(key2, value);
         if (deleted === false) {
@@ -83818,11 +83818,11 @@ vec4 colormap(float intensity, float opacity) {
           ];
         }
       }
-      items = [
+      items2 = [
         ...this.oldCache
       ];
-      for (let i2 = items.length - 1; i2 >= 0; --i2) {
-        const item2 = items[i2];
+      for (let i2 = items2.length - 1; i2 >= 0; --i2) {
+        const item2 = items2[i2];
         const [key2, value] = item2;
         if (!this.cache.has(key2)) {
           const deleted = this._deleteIfExpired(key2, value);
@@ -89998,7 +89998,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
     "polygon-clipping": "^0.15.7",
-    psudo: "0.19.1",
+    psudo: "0.19.3",
     react: "^18.3.1",
     "react-dom": "^18.3.1",
     "react-is": "^18.3.1",
@@ -90877,7 +90877,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-BOIbfVDL.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-BHHKIoHU.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -94566,12 +94566,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }));
       maybePersistShapesAfterMutation(get2);
     },
-    addShapesBatch: (items) => {
-      if (items.length === 0) return;
+    addShapesBatch: (items2) => {
+      if (items2.length === 0) return;
       set2((state) => ({
         shapes: [
           ...state.shapes,
-          ...items
+          ...items2
         ]
       }));
       maybePersistShapesAfterMutation(get2);
@@ -95798,12 +95798,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   let psudoWarmupPromise = null;
   function warmupPsudoPalette() {
     if (!psudoWarmupPromise) {
-      psudoWarmupPromise = __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
+      psudoWarmupPromise = __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
     }
     return psudoWarmupPromise;
   }
   async function invokePsudoOptimize(inputs) {
-    const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
+    const psudo = await __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url);
     await warmupPsudoPalette();
     return psudo.optimize_with_status(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
   }
@@ -96285,55 +96285,41 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     stackPaletteChain = run.then(() => void 0, () => void 0);
     return run;
   }
-  function sanitizeGmmLimits(vmin, vmax) {
-    if (!Number.isFinite(vmin) || !Number.isFinite(vmax)) return null;
-    const lower = Math.max(0, Math.min(65535, Math.round(vmin)));
-    const upperRaw = Math.max(0, Math.min(65535, Math.round(vmax)));
-    const upper = upperRaw <= lower ? Math.min(65535, lower + 1) : upperRaw;
-    if (upper <= lower) return null;
-    return {
+  function toLimits(lower, upper, integer) {
+    if (!Number.isFinite(lower) || !Number.isFinite(upper)) return null;
+    if (integer) {
+      lower = Math.round(lower);
+      upper = Math.max(Math.round(upper), lower + 1);
+    }
+    return upper > lower ? {
       lower,
       upper
-    };
+    } : null;
   }
-  function approximateAutoContrastFromUint16Histogram(u16) {
-    const n2 = u16.length;
+  function approximateAutoContrast(samples, integer) {
+    const sorted = samples.filter(Number.isFinite).sort();
+    const n2 = sorted.length;
     if (n2 === 0) return null;
-    const hist = new Uint32Array(65536);
-    let positive = 0;
-    for (let i2 = 0; i2 < n2; i2++) {
-      const v2 = u16[i2];
-      hist[v2]++;
-      if (v2 > 0) positive++;
-    }
-    const zeroHeavy = hist[0] / n2 >= 1e-3 && positive >= 64;
-    const mass = zeroHeavy ? positive : n2;
-    const startV = zeroHeavy ? 1 : 0;
-    const idxLo = Math.max(0, Math.min(mass - 1, Math.floor(1e-3 * (mass - 1))));
-    const idxHi = Math.min(mass - 1, Math.ceil(0.999 * (mass - 1)));
-    const valuePastSortedIndex = (idx) => {
-      let cum = 0;
-      for (let v2 = startV; v2 < 65536; v2++) {
-        cum += hist[v2];
-        if (cum > idx) return v2;
-      }
-      return 65535;
-    };
-    return sanitizeGmmLimits(valuePastSortedIndex(idxLo), valuePastSortedIndex(idxHi));
+    let firstPositive = 0;
+    while (firstPositive < n2 && sorted[firstPositive] <= 0) firstPositive++;
+    const zeroHeavy = firstPositive / n2 >= 1e-3 && n2 - firstPositive >= 64;
+    const vals = zeroHeavy ? sorted.subarray(firstPositive) : sorted;
+    const m2 = vals.length;
+    return toLimits(vals[Math.floor(1e-3 * (m2 - 1))], vals[Math.ceil(0.999 * (m2 - 1))], integer);
   }
-  async function fitChannelGmmContrastFromUint16(u16) {
-    if (u16.length === 0) return null;
+  async function fitChannelGmmContrast(samples, integer) {
+    if (samples.length === 0) return null;
     try {
-      const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
+      const psudo = await __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url);
       await warmupPsudoPalette();
-      const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
+      const result = await psudo.channel_gmm_f32(samples, void 0, void 0, 40);
       if (result && result.length >= 2) {
-        const limits = sanitizeGmmLimits(result[0], result[1]);
+        const limits = toLimits(result[0], result[1], integer);
         if (limits) return limits;
       }
     } catch {
     }
-    return approximateAutoContrastFromUint16Histogram(u16);
+    return approximateAutoContrast(samples, integer);
   }
   function isFloatDtype(dtype) {
     return dtype != null && /float/i.test(dtype);
@@ -96362,15 +96348,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       min: min2,
       max: max2
     });
-  }
-  function quantizeFloatToUint16(v2, range2) {
-    if (!Number.isFinite(v2)) return 0;
-    const t2 = (v2 - range2.min) / (range2.max - range2.min);
-    const x2 = t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2;
-    return Math.round(x2 * 65535);
-  }
-  function dequantizeFromUint16(q2, range2) {
-    return range2.min + q2 / 65535 * (range2.max - range2.min);
   }
   function channelFloatRange(channel) {
     const stored = channel.floatRange;
@@ -96568,12 +96545,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return out;
   }
-  function sampleToUint16(v2, u8) {
-    if (u8) return v2 << 8;
-    if (!Number.isFinite(v2)) return 0;
-    return Math.max(0, Math.min(65535, Math.round(v2)));
-  }
-  async function fetchCoarsestUint16(loader, sourceIndex) {
+  async function fetchCoarsestSamples(loader, sourceIndex) {
     var _a2;
     const planes = loader.data;
     if (!(planes == null ? void 0 : planes.length)) return null;
@@ -96585,7 +96557,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       z: 0,
       c: sourceIndex
     };
-    const raw2 = new Float64Array(GMM_MAX_SAMPLES);
+    const raw2 = new Float32Array(GMM_MAX_SAMPLES);
     for (let i2 = planes.length - 1; i2 >= 0; i2--) {
       const plane = planes[i2];
       const { width, height } = planeSize$1(plane);
@@ -96596,7 +96568,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const maxTile = Math.min(ts, width) * Math.min(ts, height);
       if (maxTile > GMM_MAX_DECODE_PIXELS) continue;
       let o2 = 0;
-      let sawU8 = false;
       for (const [x2, y2] of pickTileCoords(nx, ny)) {
         if (o2 >= GMM_MAX_SAMPLES) break;
         let data2;
@@ -96611,23 +96582,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           continue;
         }
         if (!(data2 == null ? void 0 : data2.length) || data2.length > GMM_MAX_DECODE_PIXELS) continue;
-        if (data2 instanceof Uint8Array || data2 instanceof Uint8ClampedArray) {
-          sawU8 = true;
-        }
         const stride = Math.max(1, Math.ceil(data2.length / (GMM_MAX_SAMPLES - o2)));
         for (let p2 = 0; p2 < data2.length && o2 < GMM_MAX_SAMPLES; p2 += stride) {
           raw2[o2++] = Number(data2[p2]);
         }
       }
       if (o2 === 0) continue;
-      const samples = raw2.subarray(0, o2);
-      const range2 = isFloatDtype(plane.dtype) ? finiteSampleRange(samples) : null;
-      const u16 = new Uint16Array(o2);
-      for (let s2 = 0; s2 < o2; s2++) {
-        u16[s2] = range2 ? quantizeFloatToUint16(samples[s2], range2) : sampleToUint16(samples[s2], sawU8);
-      }
+      const samples = raw2.slice(0, o2);
+      const integer = !isFloatDtype(plane.dtype);
+      const range2 = integer ? null : finiteSampleRange(samples);
       return {
-        u16,
+        samples,
+        integer,
         range: range2
       };
     }
@@ -96638,7 +96604,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let sampled = null;
     try {
       if (gen !== generation) return;
-      sampled = await fetchCoarsestUint16(job.loader, job.index);
+      sampled = await fetchCoarsestSamples(job.loader, job.index);
     } finally {
       release(fetchUsedBox, fetchWaiters);
       pump();
@@ -96654,26 +96620,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let window2 = null;
     try {
       if (gen === generation) {
-        window2 = await fitChannelGmmContrastFromUint16(sampled.u16);
+        window2 = await fitChannelGmmContrast(sampled.samples, sampled.integer);
       }
     } finally {
       release(fitUsedBox, fitWaiters);
     }
     if (gen !== generation) return;
-    if (sampled.range) {
-      const range2 = sampled.range;
-      if (window2) {
-        window2 = {
-          lower: dequantizeFromUint16(window2.lower, range2),
-          upper: dequantizeFromUint16(window2.upper, range2)
-        };
-      }
-      if (!window2 || !(window2.upper > window2.lower)) {
-        window2 = {
-          lower: range2.min,
-          upper: range2.max
-        };
-      }
+    if (!window2 && sampled.range) {
+      window2 = {
+        lower: sampled.range.min,
+        upper: sampled.range.max
+      };
     }
     if (!window2) {
       failedKeys.add(job.rasterKey);
@@ -97642,17 +97599,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
   };
   function toUnit(state, sc2) {
-    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
+    if (!isImageChannel(sc2) || !isRgbImage(state, sc2.imageId)) {
+      const { id: id2, name: name2, imageId } = sc2;
+      return {
+        key: id2,
+        id: id2,
+        name: name2,
+        rgb: false,
+        renamable: true,
+        imageId
+      };
+    }
+    const packed = sc2.samples === 3;
+    return {
       key: `rgb:${sc2.imageId}`,
       id: sc2.id,
-      name: "H&E",
+      name: packed && sc2.name || "H&E",
       rgb: true,
-      imageId: sc2.imageId
-    } : {
-      key: sc2.id,
-      id: sc2.id,
-      name: sc2.name,
-      rgb: false,
+      renamable: packed,
       imageId: sc2.imageId
     };
   }
@@ -98028,7 +97992,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onClick: () => {
         if (toggle2() && !unit.rgb) onShown(unit.id);
       },
-      onRenamed: unit.rgb ? void 0 : (name2) => channelActions.renameChannel(unit.id, name2)
+      onRenamed: unit.renamable ? (name2) => channelActions.renameChannel(unit.id, name2) : void 0
     };
   }
   function useChipDrag(props) {
@@ -100185,7 +100149,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-bG5jEZTi.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-C7BBTsp9.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -101970,26 +101934,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Map(entries);
   };
   const extractChannels = (loader, modality, sourceImageId, defaultChannelKind = "channel") => {
+    var _a2;
     const init2 = initialize$1({
       planes: loader.data
     });
     const { Channels, Type } = loader.metadata.Pixels;
     const channelImageId = sourceImageId ?? modality;
+    const sourceDataTypeId = asID(Type).ID;
+    const packedRgb = Channels.length === 1 && ((_a2 = Channels[0]) == null ? void 0 : _a2.SamplesPerPixel) === 3 && sourceDataTypeId === "Uint8";
     const SourceChannels = Channels.map((channel, index2) => {
-      const name2 = (channel == null ? void 0 : channel.Name) || `Channel ${index2 + 1}`;
+      const name2 = (channel == null ? void 0 : channel.Name) || (packedRgb ? "H&E" : `Channel ${index2 + 1}`);
       return {
         id: crypto.randomUUID(),
         name: name2,
         kind: defaultChannelKind,
         samples: channel.SamplesPerPixel,
         index: init2.indices[index2].c,
-        sourceDataTypeId: asID(Type).ID,
+        sourceDataTypeId,
         imageId: channelImageId
       };
     });
-    if (SourceChannels.length === 1 && SourceChannels[0].samples === 3 && SourceChannels[0].sourceDataTypeId === "Uint8") {
-      SourceChannels[0].name = "H&E";
-    }
     return {
       SourceChannels,
       ChannelGroups: []
@@ -166846,8 +166810,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                   itemStream = stream.more(toRead);
                   read += toRead;
                   if (undef) stream.increment(8);
-                  var items = DicomMessage$3._read(itemStream, syntax);
-                  elements.push(items);
+                  var items2 = DicomMessage$3._read(itemStream, syntax);
+                  elements.push(items2);
                 }
                 if (!undefLength && read == sqlength) {
                   break;
@@ -245679,6 +245643,75 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   var api = {
     DICOMwebClient
   };
+  function dicomStringTag(value) {
+    if (value == null) return "";
+    if (typeof value === "string") return value.trim();
+    if (Array.isArray(value) && typeof value[0] === "string") {
+      return value[0].trim();
+    }
+    return "";
+  }
+  function items(value) {
+    if (Array.isArray(value)) {
+      return value.filter((v2) => v2 != null && typeof v2 === "object");
+    }
+    return value != null && typeof value === "object" ? [
+      value
+    ] : [];
+  }
+  function fileStem$1(path2) {
+    const leaf = path2.split(/[\\/]/).pop() ?? "";
+    return leaf.replace(/(\.ome)?\.[a-z][a-z0-9]{1,4}$/i, "").trim();
+  }
+  function dicomSeriesDisplayName(instance) {
+    const container2 = dicomStringTag(instance.ContainerIdentifier);
+    const file = fileStem$1(dicomStringTag(instance["00091001"]));
+    const sameAsContainer = container2 && (file.includes(container2) || container2.includes(file));
+    if (file && !sameAsContainer) return file;
+    if (container2) return container2;
+    for (const spec of items(instance.SpecimenDescriptionSequence)) {
+      const specimen = dicomStringTag(spec.SpecimenIdentifier);
+      if (specimen) return specimen;
+    }
+    const seriesDescription = dicomStringTag(instance.SeriesDescription);
+    if (seriesDescription) return seriesDescription;
+    const uid2 = dicomStringTag(instance.SeriesInstanceUID);
+    if (!uid2) return "DICOMweb";
+    return uid2.length > 18 ? `\u2026${uid2.slice(-14)}` : uid2;
+  }
+  const USING_SUBSTANCE = /* @__PURE__ */ new Set([
+    "424361007",
+    "G-C350"
+  ]);
+  const isHematoxylin = (name2) => /ha?ematoxylin/i.test(name2);
+  const isEosin = (name2) => /eosin/i.test(name2);
+  function substanceLabel(meaning) {
+    const short = meaning.replace(/\s+(Ag\s+)?(Immune\s+)?stain$/i, "");
+    return short[0].toUpperCase() + short.slice(1);
+  }
+  function dicomStainName(instance) {
+    var _a2;
+    const names = /* @__PURE__ */ new Set();
+    for (const spec of items(instance.SpecimenDescriptionSequence)) {
+      for (const step of items(spec.SpecimenPreparationSequence)) {
+        for (const item2 of items(step.SpecimenPreparationStepContentItemSequence)) {
+          const concept = items(item2.ConceptNameCodeSequence)[0];
+          if (!USING_SUBSTANCE.has(dicomStringTag(concept == null ? void 0 : concept.CodeValue))) continue;
+          const meaning = dicomStringTag((_a2 = items(item2.ConceptCodeSequence)[0]) == null ? void 0 : _a2.CodeMeaning) || dicomStringTag(item2.TextValue);
+          if (meaning) names.add(substanceLabel(meaning));
+        }
+      }
+    }
+    const all2 = [
+      ...names
+    ];
+    if (!all2.some(isHematoxylin) || !all2.some(isEosin)) return all2.join(", ");
+    const rest2 = all2.filter((n2) => !isHematoxylin(n2) && !isEosin(n2));
+    return [
+      "H&E",
+      ...rest2
+    ].join(", ");
+  }
   const MIN_UM_PER_PIXEL = 0.01;
   const MAX_UM_PER_PIXEL = 100;
   const MAX_ANISOTROPY = 0.05;
@@ -245694,93 +245727,40 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     };
   }
   const { naturalizeDataset } = data.DicomMetaDictionary;
-  const readInstances = async (series) => {
-    const response = await fetch(`${series}`);
-    const result = await response.json();
-    const naturalized = result.map((json2) => ({
-      ...naturalizeDataset(json2),
-      json: json2
-    }));
-    return naturalized;
+  const readDicomJson = async (url, init2) => {
+    const response = await fetch(url, init2);
+    if (!response.ok) {
+      throw new Error(`DICOMweb request failed (${response.status}) for ${url}`);
+    }
+    const result = response.status === 204 ? [] : await response.json();
+    if (!Array.isArray(result)) {
+      throw new Error("DICOMweb response must be a JSON array.");
+    }
+    return result;
   };
+  const SERIES_URL = /^(https?:\/\/.+)\/studies\/([^/]+)\/series\/([^/]+)$/i;
   const normalizeDicomWebSeriesUrl = (url) => {
     return String(url).trim().replace(/\/+$/, "").replace(/\/instances(?:\/.*)?$/i, "");
   };
-  const isDicomWebSeriesUrl = (url) => {
-    const root2 = normalizeDicomWebSeriesUrl(String(url).trim());
-    return /^https?:\/\/.+\/studies\/[^/]+\/series\/[^/]+$/i.test(root2);
-  };
+  const isDicomWebSeriesUrl = (url) => SERIES_URL.test(normalizeDicomWebSeriesUrl(url));
   const isDicomWeb = async (url, signal) => {
     if (!isDicomWebSeriesUrl(url)) return false;
-    const root2 = normalizeDicomWebSeriesUrl(url);
     try {
-      const response = await fetch(`${root2}/instances/?limit=1`, {
+      const [first] = await readDicomJson(`${normalizeDicomWebSeriesUrl(url)}/instances/?limit=1`, {
         signal
       });
-      if (!response.ok) return false;
-      const result = await response.json();
-      if (!Array.isArray(result) || result.length === 0) return false;
-      const first = naturalizeDataset(result[0]);
-      return Boolean(first == null ? void 0 : first.SOPInstanceUID);
+      return Boolean(first && naturalizeDataset(first).SOPInstanceUID);
     } catch {
       return false;
     }
   };
-  const readMetadata = async (series) => {
-    const response = await fetch(`${series}/metadata`);
-    if (!response.ok) {
-      throw new Error(`DICOMweb metadata request failed (${response.status}) for ${series}`);
-    }
-    const result = await response.json();
-    if (!Array.isArray(result)) {
-      throw new Error("DICOMweb metadata response must be a JSON array.");
-    }
-    const naturalized = result.map((json2) => ({
-      ...naturalizeDataset(json2),
-      json: json2
+  async function readPerInstanceMetadata(root2) {
+    const instances = await readDicomJson(`${root2}/instances/`);
+    const perInstance = await Promise.all(instances.map((json2) => {
+      const { SOPInstanceUID } = naturalizeDataset(json2);
+      return readDicomJson(`${root2}/instances/${SOPInstanceUID}/metadata`);
     }));
-    return naturalized;
-  };
-  function dicomStringTag(value) {
-    if (value == null) return "";
-    if (typeof value === "string") return value.trim();
-    if (Array.isArray(value) && typeof value[0] === "string") {
-      return value[0].trim();
-    }
-    return "";
-  }
-  const dicomSeriesDisplayName = (instance, seriesUrl = "") => {
-    var _a2;
-    const originalFile = dicomStringTag(instance == null ? void 0 : instance["00091001"]);
-    if (originalFile) return originalFile;
-    const container2 = dicomStringTag(instance == null ? void 0 : instance.ContainerIdentifier);
-    if (container2) return container2;
-    const specimen = dicomStringTag(instance == null ? void 0 : instance.SpecimenIdentifier);
-    if (specimen) return specimen;
-    const seriesDescription = dicomStringTag(instance == null ? void 0 : instance.SeriesDescription);
-    if (seriesDescription) return seriesDescription;
-    const uid2 = dicomStringTag(instance == null ? void 0 : instance.SeriesInstanceUID) || ((_a2 = String(seriesUrl).match(/\/series\/([^/]+)/i)) == null ? void 0 : _a2[1]) || "";
-    if (!uid2) return "DICOMweb";
-    return uid2.length > 18 ? `\u2026${uid2.slice(-14)}` : uid2;
-  };
-  function dicomWebLoadResult(instances, seriesUrl) {
-    const first = instances == null ? void 0 : instances[0];
-    const splitUrl2 = seriesUrl.split("/");
-    const rootUrl = splitUrl2.slice(0, -4).join("/");
-    const studyInstanceUID = splitUrl2.slice(-3)[0] || "";
-    const seriesInstanceUID = splitUrl2.slice(-3)[2] || "";
-    return {
-      displayName: dicomSeriesDisplayName(first, seriesUrl),
-      modality: dicomStringTag(first == null ? void 0 : first.Modality) || "SM",
-      studyInstanceUID,
-      seriesInstanceUID,
-      rootUrl
-    };
-  }
-  async function loadDicomWebPerInstance(root2) {
-    const instance_list = await listDicomWeb(root2);
-    const allMetadata = (await Promise.all(instance_list.map(async ({ SOPInstanceUID }) => readMetadata(`${root2}/instances/${SOPInstanceUID}`)))).flat();
-    return dicomWebLoadResult(allMetadata, root2);
+    return perInstance.flat();
   }
   function createTileLayers(meta) {
     const { channelsVisible, colors, contrastLimits, selections } = meta.settings;
@@ -245802,35 +245782,32 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       opacity
     });
   }
-  const listDicomWeb = async (series) => {
-    const root2 = normalizeDicomWebSeriesUrl(series);
-    return await readInstances(`${root2}/instances/`);
-  };
   const isLoaderPlane = (source2) => /^c,y,x(,_c)?$/.test(source2.labels.join(","));
-  const parseDicomWeb = async (meta) => {
+  const parseDicomWeb = async ({ rootUrl, studyInstanceUID, seriesInstanceUID, seriesMetadata, calibrated }) => {
     var _a2, _b2, _c2;
-    const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated } = meta;
     const client = new api.DICOMwebClient({
       url: rootUrl,
       verbose: false,
       singlepart: false
     });
-    const { data: data2, metadata } = await dicomMicroscopyViewer_bundle_minExports.viv.loadDicomWeb({
+    client.retrieveSeriesMetadata = async () => seriesMetadata;
+    const { data: data2, metadata, destroy } = await dicomMicroscopyViewer_bundle_minExports.viv.loadDicomWeb({
       client,
       studyInstanceUID,
       seriesInstanceUID
     });
     if (!data2.every(isLoaderPlane)) {
+      destroy();
       throw new Error(`[minerva] dicom: unsupported labels ${(_a2 = data2[0]) == null ? void 0 : _a2.labels}`);
     }
     const { reader, opticalPaths } = metadata;
     const channels2 = opticalPaths.map(({ identifier, description }) => {
-      const channel_metadata = reader.getOpticalPathMetadata(identifier);
-      const { SamplesPerPixel } = channel_metadata[0];
+      const [image2] = reader.getOpticalPathMetadata(identifier);
+      const rgb = image2.SamplesPerPixel === 3;
       return {
         ID: identifier,
-        Name: description,
-        SamplesPerPixel
+        Name: rgb && dicomStainName(image2) || description,
+        SamplesPerPixel: image2.SamplesPerPixel
       };
     });
     const labels = data2[0].labels;
@@ -245880,17 +245857,32 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           }))
         }
       },
-      data: data2
+      data: data2,
+      destroy
     };
   };
-  const loadDicomWeb = async (series) => {
+  const openDicomWeb = async (series, calibrated) => {
     const root2 = normalizeDicomWebSeriesUrl(series);
-    try {
-      return dicomWebLoadResult(await readMetadata(root2), root2);
-    } catch (seriesErr) {
-      console.warn("[minerva] dicom: series /metadata failed; falling back to per-instance metadata", seriesErr);
-      return loadDicomWebPerInstance(root2);
+    const [, rootUrl = "", studyInstanceUID = "", seriesInstanceUID = ""] = root2.match(SERIES_URL) ?? [];
+    const seriesMetadata = await readDicomJson(`${root2}/metadata`).catch((err2) => {
+      console.warn("[minerva] dicom: series /metadata failed; falling back to per-instance metadata", err2);
+      return readPerInstanceMetadata(root2);
+    });
+    if (seriesMetadata.length === 0) {
+      throw new Error("The server has no images in this series.");
     }
+    const first = naturalizeDataset(seriesMetadata[0]);
+    return {
+      displayName: dicomSeriesDisplayName(first),
+      modality: dicomStringTag(first.Modality) || "SM",
+      loader: await parseDicomWeb({
+        rootUrl,
+        studyInstanceUID,
+        seriesInstanceUID,
+        seriesMetadata,
+        calibrated
+      })
+    };
   };
   const EQ_THRESHOLD = 0.5;
   const MIN_PAIRS = 1e5;
@@ -248614,14 +248606,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     ]);
     acceptDroppedFilesRef.current = async (dt2) => {
       if (disabled2) return;
-      const items = [
+      const items2 = [
         ...dt2.items
       ].filter((i2) => i2.kind === "file");
-      if (items.length === 0) {
+      if (items2.length === 0) {
         failDrop("Drop a file to add it.");
         return;
       }
-      const handle2 = await fileHandleFromDataTransferItem(items[0]);
+      const handle2 = await fileHandleFromDataTransferItem(items2[0]);
       if (!handle2) {
         failDrop("Couldn't read the dropped file.");
         return;
@@ -249539,21 +249531,17 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           const { series, modality, calibrated } = im.source;
           if (dicomSeriesSeen.has(series)) break;
           dicomSeriesSeen.add(series);
-          const { rootUrl, studyInstanceUID, seriesInstanceUID } = await loadDicomWeb(series);
-          const loader = await parseDicomWeb({
-            rootUrl,
-            studyInstanceUID,
-            seriesInstanceUID,
-            calibrated
-          });
-          dicomIndexList.push({
-            series,
-            modality,
-            loader: {
-              ...loader
-            },
-            sourceImageId: im.id
-          });
+          try {
+            const { loader } = await openDicomWeb(series, calibrated);
+            dicomIndexList.push({
+              series,
+              modality,
+              loader,
+              sourceImageId: im.id
+            });
+          } catch (e2) {
+            loaderErrors.push(e2 instanceof Error ? e2.message : `Couldn't load \u201C${im.basename}\u201D.`);
+          }
           break;
         }
       }
@@ -250243,8 +250231,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-15T18:11:50.427Z";
-    const sha = "69810f5b6f525c58f27ecf3ccb2b6e8b68824ebc";
+    const iso = "2026-12-17T18:36:16.242Z";
+    const sha = "2c08511ea999145b26e9504477d237b6f2426165";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -250263,31 +250251,33 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       sha
     };
   }
-  const root$8 = "_root_cxtp0_6";
-  const masthead = "_masthead_cxtp0_19";
-  const add$1 = "_add_cxtp0_31";
-  const intakeRow = "_intakeRow_cxtp0_36";
-  const tagline = "_tagline_cxtp0_46";
-  const exampleLink = "_exampleLink_cxtp0_54";
-  const error = "_error_cxtp0_68";
-  const whisper = "_whisper_cxtp0_77";
-  const bookcase = "_bookcase_cxtp0_85";
-  const shelfBay = "_shelfBay_cxtp0_95";
-  const bayContent = "_bayContent_cxtp0_100";
-  const bayContentEmpty = "_bayContentEmpty_cxtp0_107";
-  const ghostShelf = "_ghostShelf_cxtp0_111";
-  const ghostBook = "_ghostBook_cxtp0_123";
-  const storyRow = "_storyRow_cxtp0_127";
-  const shelfBoard = "_shelfBoard_cxtp0_136";
-  const rowTitle$1 = "_rowTitle_cxtp0_144";
-  const rowOpen = "_rowOpen_cxtp0_154";
-  const rowThumb = "_rowThumb_cxtp0_178";
-  const rowThumbImg = "_rowThumbImg_cxtp0_186";
-  const rowThumbBlank = "_rowThumbBlank_cxtp0_194";
-  const rowText = "_rowText_cxtp0_201";
-  const rowDate = "_rowDate_cxtp0_210";
-  const buildInfo = "_buildInfo_cxtp0_227";
-  const buildInfoStamp = "_buildInfoStamp_cxtp0_238";
+  const root$8 = "_root_jp0ix_6";
+  const masthead = "_masthead_jp0ix_19";
+  const add$1 = "_add_jp0ix_31";
+  const intakeRow = "_intakeRow_jp0ix_36";
+  const tagline = "_tagline_jp0ix_46";
+  const exampleLink = "_exampleLink_jp0ix_54";
+  const error = "_error_jp0ix_68";
+  const opening$1 = "_opening_jp0ix_78";
+  const dots = "_dots_jp0ix_92";
+  const whisper = "_whisper_jp0ix_127";
+  const bookcase = "_bookcase_jp0ix_135";
+  const shelfBay = "_shelfBay_jp0ix_145";
+  const bayContent = "_bayContent_jp0ix_150";
+  const bayContentEmpty = "_bayContentEmpty_jp0ix_157";
+  const ghostShelf = "_ghostShelf_jp0ix_161";
+  const ghostBook = "_ghostBook_jp0ix_173";
+  const storyRow = "_storyRow_jp0ix_177";
+  const shelfBoard = "_shelfBoard_jp0ix_186";
+  const rowTitle$1 = "_rowTitle_jp0ix_194";
+  const rowOpen = "_rowOpen_jp0ix_204";
+  const rowThumb = "_rowThumb_jp0ix_228";
+  const rowThumbImg = "_rowThumbImg_jp0ix_236";
+  const rowThumbBlank = "_rowThumbBlank_jp0ix_244";
+  const rowText = "_rowText_jp0ix_251";
+  const rowDate = "_rowDate_jp0ix_260";
+  const buildInfo = "_buildInfo_jp0ix_277";
+  const buildInfoStamp = "_buildInfoStamp_jp0ix_288";
   const styles$n = {
     root: root$8,
     masthead,
@@ -250296,6 +250286,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     tagline,
     exampleLink,
     error,
+    opening: opening$1,
+    dots,
     whisper,
     bookcase,
     shelfBay,
@@ -250324,11 +250316,37 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function hasPendingLibraryImport() {
     return pendingLibraryImport != null;
   }
+  function OpeningScreen({ label: label2 }) {
+    return jsxRuntimeExports.jsxs("output", {
+      className: styles$n.opening,
+      "aria-busy": "true",
+      children: [
+        label2,
+        jsxRuntimeExports.jsxs("span", {
+          className: styles$n.dots,
+          "aria-hidden": true,
+          children: [
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            }),
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            }),
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            })
+          ]
+        })
+      ]
+    });
+  }
   function ConsumePendingLibraryImport({ importOme, importDicomWeb, onSettled }) {
     const importOmeRef = reactExports.useRef(importOme);
     importOmeRef.current = importOme;
     const importDicomWebRef = reactExports.useRef(importDicomWeb);
     importDicomWebRef.current = importDicomWeb;
+    const navigate = rootRouteApi.useNavigate();
+    const [opening2, setOpening] = reactExports.useState(hasPendingLibraryImport);
     reactExports.useEffect(() => {
       const pending2 = pendingLibraryImport;
       pendingLibraryImport = null;
@@ -250342,13 +250360,30 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         channelNames: pending2.channelNames,
         source: pending2.source
       });
-      void imported.then((result) => {
-        if (result.ok === false) window.alert(result.error);
-      }).finally(onSettled);
+      void imported.then(async (result) => {
+        if (result.ok !== false) return;
+        const doc = useDocumentStore.getState();
+        const id2 = doc.activeStoryId;
+        await doc.closeStory();
+        if (id2) await doc.deleteStory(id2);
+        navigate({
+          search: {},
+          state: {
+            importError: `Couldn't open this image. ${result.error}`
+          },
+          replace: true
+        });
+      }).finally(() => {
+        setOpening(false);
+        onSettled();
+      });
     }, [
-      onSettled
+      onSettled,
+      navigate
     ]);
-    return null;
+    return opening2 ? jsxRuntimeExports.jsx(OpeningScreen, {
+      label: "Opening image"
+    }) : null;
   }
   function formatShortDate(iso) {
     const d2 = new Date(iso);
@@ -250507,11 +250542,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     });
   }
   function MinervaLibraryPage() {
+    var _a2;
     const navigate = rootRouteApi.useNavigate();
     const launchUrl = useUrlSrc();
     const switchStory = useDocumentStore((s2) => s2.switchStory);
     const createStory = useDocumentStore((s2) => s2.createStory);
     const deleteStory = useDocumentStore((s2) => s2.deleteStory);
+    const importError2 = useLocation({
+      select: (l2) => {
+        var _a3;
+        return (_a3 = l2.state) == null ? void 0 : _a3.importError;
+      }
+    });
     const [summaries, setSummaries] = reactExports.useState(null);
     const [error2, setError] = reactExports.useState(null);
     const [busyId, setBusyId] = reactExports.useState(null);
@@ -250681,13 +250723,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const bays = reactExports.useMemo(() => buildBays(summaries), [
       summaries
     ]);
+    const shownError = error2 ?? importError2;
     const openingLaunch = Boolean(launchUrl) && error2 === null;
+    const openingStory = openingLaunch && ((_a2 = classifyViewerLaunchUrl(launchUrl)) == null ? void 0 : _a2.kind) === "story";
     return jsxRuntimeExports.jsxs("div", {
       className: styles$n.root,
       children: [
-        error2 ? jsxRuntimeExports.jsx("p", {
+        shownError ? jsxRuntimeExports.jsx("p", {
           className: styles$n.error,
-          children: error2
+          children: shownError
+        }) : null,
+        openingLaunch ? jsxRuntimeExports.jsx(OpeningScreen, {
+          label: openingStory ? "Opening story" : "Opening image"
         }) : null,
         openingLaunch ? null : jsxRuntimeExports.jsxs("header", {
           className: styles$n.masthead,
@@ -251050,7 +251097,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     itemListMarkdownEditor,
     itemListCompact
   };
-  const ItemList = ({ items, title: title7, emptyMessage: emptyMessage2 = "No items yet", className: className2 = "", variant = "default", compactRows = false, onItemClick, onItemDoubleClick, onToggleVisibility, onToggleExpand, onItemDrop, showVisibilityToggle = true, visibilityToggleLeading = false, showExpandToggle = false, headerActions: headerActions2, itemActions, noHeader = false }) => {
+  const ItemList = ({ items: items2, title: title7, emptyMessage: emptyMessage2 = "No items yet", className: className2 = "", variant = "default", compactRows = false, onItemClick, onItemDoubleClick, onToggleVisibility, onToggleExpand, onItemDrop, showVisibilityToggle = true, visibilityToggleLeading = false, showExpandToggle = false, headerActions: headerActions2, itemActions, noHeader = false }) => {
     const renderVisibilityToggle = (item2) => {
       if (!showVisibilityToggle || !onToggleVisibility) {
         return null;
@@ -251148,7 +251195,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     };
     const header = jsxRuntimeExports.jsx(CompactHeader, {
       title: title7,
-      count: `(${items.length})`,
+      count: `(${items2.length})`,
       actions: headerActions2,
       className: variant === "markdownEditor" ? styles$k.headerMarkdown : void 0
     });
@@ -251157,7 +251204,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       className: rootClass,
       children: [
         noHeader ? "" : header,
-        items.length === 0 ? jsxRuntimeExports.jsx("div", {
+        items2.length === 0 ? jsxRuntimeExports.jsx("div", {
           className: panel$1.emptyMessage,
           children: emptyMessage2
         }) : jsxRuntimeExports.jsx(DragDrop, {
@@ -251166,7 +251213,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           },
           children: jsxRuntimeExports.jsx("ul", {
             className: cx(styles$k.list, panel$1.thinScrollbar),
-            children: items.map((item2) => {
+            children: items2.map((item2) => {
               var _a2;
               return jsxRuntimeExports.jsxs(reactExports.Fragment, {
                 children: [
@@ -252024,7 +252071,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     menuItem,
     menuItemLabel
   };
-  const ToolSubmenu = ({ items, activeTool, onToolChange, parentIcon, parentTitle, buttonClassName = minervaTheme.control, activeClassName = minervaTheme.controlActive }) => {
+  const ToolSubmenu = ({ items: items2, activeTool, onToolChange, parentIcon, parentTitle, buttonClassName = minervaTheme.control, activeClassName = minervaTheme.controlActive }) => {
     const [isOpen, setIsOpen] = reactExports.useState(false);
     const toggleRef = reactExports.useRef(null);
     const menuRef = reactExports.useRef(null);
@@ -252032,8 +252079,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       top: 0,
       left: 0
     });
-    const isActive = items.some((item2) => item2.id === activeTool);
-    const activeItem = items.find((item2) => item2.id === activeTool);
+    const isActive = items2.some((item2) => item2.id === activeTool);
+    const activeItem = items2.find((item2) => item2.id === activeTool);
     useClickOutside(isOpen, () => setIsOpen(false), [
       toggleRef,
       menuRef
@@ -252089,7 +252136,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
             top: menuPos.top,
             left: menuPos.left
           },
-          children: items.map((item2) => jsxRuntimeExports.jsxs("button", {
+          children: items2.map((item2) => jsxRuntimeExports.jsxs("button", {
             type: "button",
             className: `${minervaTheme.menuItem} ${styles$i.menuItem} ${activeTool === item2.id ? minervaTheme.selectLeft : ""}`,
             onClick: () => handleSelect(item2.id),
@@ -252684,7 +252731,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-BNqbY6Xg.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Dti9ky9y.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
@@ -278348,23 +278395,23 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       currentIndex = charIndex.chars;
     }
   }
-  function createMulticharIndex(items) {
-    if (items.length === 0) {
+  function createMulticharIndex(items2) {
+    if (items2.length === 0) {
       return emptyMulticharIndex;
     }
     var index2 = {};
-    for (var _i2 = 0, items_1 = items; _i2 < items_1.length; _i2++) {
+    for (var _i2 = 0, items_1 = items2; _i2 < items_1.length; _i2++) {
       var item2 = items_1[_i2];
       extendIndex(item2, index2);
     }
     return index2;
   }
-  function createRegularIndex(items) {
-    if (items.length === 0) {
+  function createRegularIndex(items2) {
+    if (items2.length === 0) {
       return emptyRegularIndex;
     }
     var result = {};
-    for (var _i2 = 0, items_2 = items; _i2 < items_2.length; _i2++) {
+    for (var _i2 = 0, items_2 = items2; _i2 < items_2.length; _i2++) {
       var item2 = items_2[_i2];
       result[item2] = true;
     }
@@ -278411,9 +278458,9 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     var result = {};
     for (var _i2 = 0, _a2 = Object.keys(obj); _i2 < _a2.length; _i2++) {
       var category = _a2[_i2];
-      var items = obj[category];
-      if (items) {
-        for (var _b2 = 0, _c2 = items; _b2 < _c2.length; _b2++) {
+      var items2 = obj[category];
+      if (items2) {
+        for (var _b2 = 0, _c2 = items2; _b2 < _c2.length; _b2++) {
           var item2 = _c2[_b2];
           (result[item2] || (result[item2] = [])).push(category);
         }
@@ -290713,7 +290760,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function node(value) {
     return Boolean(value && typeof value === "object");
   }
-  function splice(list2, start, remove2, items) {
+  function splice(list2, start, remove2, items2) {
     const end = list2.length;
     let chunkStart = 0;
     let parameters;
@@ -290723,14 +290770,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       start = start > end ? end : start;
     }
     remove2 = remove2 > 0 ? remove2 : 0;
-    if (items.length < 1e4) {
-      parameters = Array.from(items);
+    if (items2.length < 1e4) {
+      parameters = Array.from(items2);
       parameters.unshift(start, remove2);
       list2.splice(...parameters);
     } else {
       if (remove2) list2.splice(start, remove2);
-      while (chunkStart < items.length) {
-        parameters = items.slice(chunkStart, chunkStart + 1e4);
+      while (chunkStart < items2.length) {
+        parameters = items2.slice(chunkStart, chunkStart + 1e4);
         parameters.unshift(start, 0);
         list2.splice(...parameters);
         chunkStart += 1e4;
@@ -290738,12 +290785,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       }
     }
   }
-  function push(list2, items) {
+  function push(list2, items2) {
     if (list2.length > 0) {
-      splice(list2, list2.length, 0, items);
+      splice(list2, list2.length, 0, items2);
       return list2;
     }
-    return items;
+    return items2;
   }
   const hasOwnProperty = {}.hasOwnProperty;
   function combineExtensions(extensions) {
@@ -291954,11 +292001,11 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       }
       return this.left.slice(start).concat(this.right.slice(this.right.length - stop + this.left.length).reverse());
     }
-    splice(start, deleteCount, items) {
+    splice(start, deleteCount, items2) {
       const count2 = deleteCount || 0;
       this.setCursor(Math.trunc(start));
       const removed = this.right.splice(this.right.length - count2, Number.POSITIVE_INFINITY);
-      if (items) chunkedPush(this.left, items);
+      if (items2) chunkedPush(this.left, items2);
       return removed.reverse();
     }
     pop() {
@@ -291969,17 +292016,17 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       this.setCursor(Number.POSITIVE_INFINITY);
       this.left.push(item2);
     }
-    pushMany(items) {
+    pushMany(items2) {
       this.setCursor(Number.POSITIVE_INFINITY);
-      chunkedPush(this.left, items);
+      chunkedPush(this.left, items2);
     }
     unshift(item2) {
       this.setCursor(0);
       this.right.push(item2);
     }
-    unshiftMany(items) {
+    unshiftMany(items2) {
       this.setCursor(0);
-      chunkedPush(this.right, items.reverse());
+      chunkedPush(this.right, items2.reverse());
     }
     setCursor(n2) {
       if (n2 === this.left.length || n2 > this.left.length && this.right.length === 0 || n2 < 0 && this.left.length === 0) return;
@@ -296670,7 +296717,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     let result = "";
     let lastSegmentLength = 0;
     let lastSlash = -1;
-    let dots = 0;
+    let dots2 = 0;
     let index2 = -1;
     let code2;
     let lastSlashIndex;
@@ -296683,8 +296730,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         code2 = 47;
       }
       if (code2 === 47) {
-        if (lastSlash === index2 - 1 || dots === 1) ;
-        else if (lastSlash !== index2 - 1 && dots === 2) {
+        if (lastSlash === index2 - 1 || dots2 === 1) ;
+        else if (lastSlash !== index2 - 1 && dots2 === 2) {
           if (result.length < 2 || lastSegmentLength !== 2 || result.codePointAt(result.length - 1) !== 46 || result.codePointAt(result.length - 2) !== 46) {
             if (result.length > 2) {
               lastSlashIndex = result.lastIndexOf("/");
@@ -296697,14 +296744,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                   lastSegmentLength = result.length - 1 - result.lastIndexOf("/");
                 }
                 lastSlash = index2;
-                dots = 0;
+                dots2 = 0;
                 continue;
               }
             } else if (result.length > 0) {
               result = "";
               lastSegmentLength = 0;
               lastSlash = index2;
-              dots = 0;
+              dots2 = 0;
               continue;
             }
           }
@@ -296721,11 +296768,11 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           lastSegmentLength = index2 - lastSlash - 1;
         }
         lastSlash = index2;
-        dots = 0;
-      } else if (code2 === 46 && dots > -1) {
-        dots++;
+        dots2 = 0;
+      } else if (code2 === 46 && dots2 > -1) {
+        dots2++;
       } else {
-        dots = -1;
+        dots2 = -1;
       }
     }
     return result;
@@ -335098,6 +335145,23 @@ uniform classStyleUniforms {
     });
   };
   ImageViewer.displayName = "ImageViewer";
+  function useDestroyDroppedLoaders(list2) {
+    const live2 = reactExports.useRef(/* @__PURE__ */ new Set());
+    reactExports.useEffect(() => {
+      var _a2;
+      const next2 = new Set(list2.map((d2) => d2.loader));
+      for (const loader of live2.current) {
+        if (!next2.has(loader)) (_a2 = loader.destroy) == null ? void 0 : _a2.call(loader);
+      }
+      live2.current = next2;
+    }, [
+      list2
+    ]);
+    reactExports.useEffect(() => () => {
+      var _a2;
+      for (const loader of live2.current) (_a2 = loader.destroy) == null ? void 0 : _a2.call(loader);
+    }, []);
+  }
   function normalizeImportUrl(url) {
     const trimmed = url.trim();
     try {
@@ -336086,6 +336150,7 @@ uniform classStyleUniforms {
     const [missingHandleKeys, setMissingHandleKeys] = reactExports.useState([]);
     const [missingStoryRoot, setMissingStoryRoot] = reactExports.useState(false);
     const skipLoaderHydrateRef = reactExports.useRef(false);
+    useDestroyDroppedLoaders(dicomIndexList);
     const { setActiveChannelGroup, setChannelVisibilities, setChannelGroupRowVisibilities, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering, imageOrientationPreview, imageOpacityPreview, setGroupNames } = useAppStore();
     const setChannelGroups = useDocumentStore((s2) => s2.setChannelGroups);
     const setImages = useDocumentStore((s2) => s2.setImages);
@@ -337037,30 +337102,15 @@ uniform classStyleUniforms {
       endImageLoading,
       syncRegistryFromDocument
     ]);
-    const onStartDicomWeb = async (imagePropList) => {
+    const onStartDicomWeb = async (seriesList) => {
       var _a2;
       clearOmeDerivedCaches();
       setLastOmeTiffUrl(null);
-      const indexList = await Promise.all(imagePropList.map(async ([series, modalityFallback]) => {
-        const { rootUrl, studyInstanceUID, seriesInstanceUID, displayName, modality: dicomModality } = await loadDicomWeb(series);
-        const label2 = displayName || modalityFallback;
-        const modality = dicomModality || label2;
-        const loader = await parseDicomWeb({
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          calibrated: true
-        });
-        return {
-          series,
-          modality,
-          displayName: label2,
-          loader: {
-            ...loader
-          },
-          sourceImageId: crypto.randomUUID()
-        };
-      }));
+      const indexList = await Promise.all(seriesList.map(async (series) => ({
+        series,
+        ...await openDicomWeb(series, true),
+        sourceImageId: crypto.randomUUID()
+      })));
       setFileName(indexList.length > 0 ? indexList.map((d2) => d2.displayName).join(", ") : "");
       let registry2 = {
         SourceChannels: [],
@@ -337133,6 +337183,7 @@ uniform classStyleUniforms {
       const removedIds = new Set(removedImages.map((im) => im.id));
       setOmeLoaderEntries((prev) => prev.filter((entry) => !removedIds.has(entry.sourceImageId)));
       setJpegLoaderEntries((prev) => prev.filter((entry) => !removedIds.has(entry.sourceImageId)));
+      skipLoaderHydrateRef.current = true;
       setDicomIndexList((prev) => [
         ...prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
         ...indexList
@@ -337165,7 +337216,7 @@ uniform classStyleUniforms {
       const gen = ++loaderHydrationGenRef.current;
       let cancelled = false;
       void (async () => {
-        var _a2;
+        var _a2, _b2, _c2;
         const loadEpoch = beginImageLoading();
         try {
           const result = await hydrateLoadersFromImages(missingImages, true, {
@@ -337173,6 +337224,7 @@ uniform classStyleUniforms {
             documentUrl: window.location.href
           });
           if (cancelled || gen !== loaderHydrationGenRef.current || skipLoaderHydrateRef.current) {
+            for (const d2 of result.dicomIndexList) (_b2 = (_a2 = d2.loader).destroy) == null ? void 0 : _b2.call(_a2);
             return;
           }
           setJpegLoaderEntries((prev) => reconcileLoaderEntries(prev, expectedIds, result.jpegLoaderEntries));
@@ -337188,7 +337240,7 @@ uniform classStyleUniforms {
             var _a3;
             return ((_a3 = i2.source) == null ? void 0 : _a3.kind) === "url";
           });
-          if (((_a2 = urlIm == null ? void 0 : urlIm.source) == null ? void 0 : _a2.kind) === "url") {
+          if (((_c2 = urlIm == null ? void 0 : urlIm.source) == null ? void 0 : _c2.kind) === "url") {
             setLastOmeTiffUrl(urlIm.source.url);
             setFileName(urlIm.source.url.split("/").pop() ?? "remote.ome.tif");
           }
@@ -337573,10 +337625,7 @@ uniform classStyleUniforms {
               };
             }
             await onStartDicomWeb([
-              [
-                series,
-                ""
-              ]
+              series
             ]);
             const storyId = useDocumentStore.getState().activeStoryId;
             if (storyId) {
@@ -337722,7 +337771,6 @@ uniform classStyleUniforms {
       })
     });
   };
-  window.PUBLIC_LIB_URL = new URL(`${"./"}dicom-microscopy-viewer/`, document.baseURI).href;
   const id = "react-output";
   const rootElement = document.getElementById(id);
   const root = createRoot(rootElement);

@@ -78,7 +78,7 @@ function countFreeChannels(locked_colors, channels) {
 function spawnWorkerClient() {
   const w = new Worker(new URL(
     /* @vite-ignore */
-    "" + new URL("psudo.worker-DDxi0wDB.js", import.meta.url).href,
+    "" + new URL("psudo.worker-BLZo7cAQ.js", import.meta.url).href,
     import.meta.url
   ), {
     type: "module"
@@ -503,12 +503,36 @@ function optimize_in_lens(intensities, colors, contrast_limits, luminance_values
 function channel_gmm(array, subsample, tol, max_iter, n_runs) {
   return callAny("channel_gmm", [array, subsample, tol, max_iter, n_runs]);
 }
+function channel_gmm_with_status(array, subsample, tol, max_iter, n_runs) {
+  return callAny("channel_gmm_with_status", [
+    array,
+    subsample,
+    tol,
+    max_iter,
+    n_runs
+  ]);
+}
+function channel_gmm_f32(array, subsample, tol, max_iter, n_runs) {
+  return callAny("channel_gmm_f32", [array, subsample, tol, max_iter, n_runs]);
+}
+function channel_gmm_f32_with_status(array, subsample, tol, max_iter, n_runs) {
+  return callAny("channel_gmm_f32_with_status", [
+    array,
+    subsample,
+    tol,
+    max_iter,
+    n_runs
+  ]);
+}
 function ln(array) {
   return callAny("ln", [array]);
 }
 export {
   calculate_palette_loss,
   channel_gmm,
+  channel_gmm_f32,
+  channel_gmm_f32_with_status,
+  channel_gmm_with_status,
   color_names,
   ln,
   name_color,
