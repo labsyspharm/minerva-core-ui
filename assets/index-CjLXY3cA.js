@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DexSySK7.js","./pako.esm-KbdoS3Oq.js","./lerc-Dy6KMFdE.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BWpHmN-i.js","./pako.esm-KbdoS3Oq.js","./lerc-B-WXgcDi.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -21576,6 +21576,7 @@ let __tla = (async () => {
       "segmentation"
     ]).optional(),
     rgbDisplay: booleanType().optional(),
+    rgbName: stringType().optional(),
     rotationDegrees: numberType().default(0),
     flipHorizontal: booleanType().default(false),
     flipVertical: booleanType().default(false),
@@ -21827,6 +21828,17 @@ let __tla = (async () => {
       return 2;
     }
     return null;
+  }
+  const PLANAR_RGB_SUFFIX = /(?:[_-][rgb]|\[[rgb]\])$/i;
+  function planarRgbName(image2, planes) {
+    if (image2 == null ? void 0 : image2.rgbName) return image2.rgbName;
+    const names = planes.map((p2) => p2.name ?? "");
+    const stems = names.map((n2) => n2.replace(PLANAR_RGB_SUFFIX, "").trim());
+    const suffixed = names.every((n2) => PLANAR_RGB_SUFFIX.test(n2));
+    if (suffixed && stems[0] && stems.every((s2) => s2 === stems[0])) {
+      return stems[0];
+    }
+    return "Brightfield";
   }
   function isRgbDisplaySource(channels2) {
     var _a2;
@@ -22470,7 +22482,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "3f2beeb3511aa397eb05b0d98523256fa3ee80e8"
+    "VITE_APP_GIT_SHA": "99f08248daa15d6aa6c0d51c1925d9e2fee2ebd0"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82550,26 +82562,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-C4-ZF-SI.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CTDrQ3kA.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-GYBcTZHw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CyreFhPe.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Byne-tGl.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DoWWK-re.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DexSySK7.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-QdvSYPa-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-Dy6KMFdE.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BWpHmN-i.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-Ba72MQwB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-B-WXgcDi.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BRPY3nHs.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BcFj04Bs.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-xXRq2Eph.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-OVIe-g61.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -92143,7 +92155,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       rgbDisplay: previous2.rgbDisplay ?? incoming.rgbDisplay,
       opacity: clampImageOpacity(previous2.opacity),
       shownOpacity: previous2.shownOpacity,
-      label: previous2.label
+      label: previous2.label,
+      rgbName: previous2.rgbName
     };
   }
   function replaceImageRowInDocument(images, oldImageId, replacement) {
@@ -97442,6 +97455,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         name: trimmed
       }));
     },
+    renameRgbImage(imageId, name2) {
+      const trimmed = name2.trim();
+      if (!trimmed) return;
+      const doc = useDocumentStore.getState();
+      doc.setImages(doc.images.map((im) => im.id === imageId ? {
+        ...im,
+        rgbName: trimmed
+      } : im));
+    },
     showGroup(groupId) {
       useAppStore.getState().showOnlyChannelGroup(groupId);
     },
@@ -97605,17 +97627,19 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
         id: id2,
         name: name2,
         rgb: false,
-        renamable: true,
+        planar: false,
         imageId
       };
     }
     const packed = sc2.samples === 3;
+    const image2 = state.images.find((im) => im.id === sc2.imageId);
+    const planes = channelsOfImage(state, sc2.imageId).filter(isImageChannel);
     return {
       key: `rgb:${sc2.imageId}`,
       id: sc2.id,
-      name: packed && sc2.name || "H&E",
+      name: packed ? sc2.name || "Brightfield" : planarRgbName(image2, planes),
       rgb: true,
-      renamable: packed,
+      planar: !packed,
       imageId: sc2.imageId
     };
   }
@@ -97991,7 +98015,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onClick: () => {
         if (toggle2() && !unit.rgb) onShown(unit.id);
       },
-      onRenamed: unit.renamable ? (name2) => channelActions.renameChannel(unit.id, name2) : void 0
+      onRenamed: (name2) => unit.planar ? channelActions.renameRgbImage(unit.imageId, name2) : channelActions.renameChannel(unit.id, name2)
     };
   }
   function useChipDrag(props) {
@@ -101942,7 +101966,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const sourceDataTypeId = asID(Type).ID;
     const packedRgb = Channels.length === 1 && ((_a2 = Channels[0]) == null ? void 0 : _a2.SamplesPerPixel) === 3 && sourceDataTypeId === "Uint8";
     const SourceChannels = Channels.map((channel, index2) => {
-      const name2 = (channel == null ? void 0 : channel.Name) || (packedRgb ? "H&E" : `Channel ${index2 + 1}`);
+      const name2 = (channel == null ? void 0 : channel.Name) || (packedRgb ? "Brightfield" : `Channel ${index2 + 1}`);
       return {
         id: crypto.randomUUID(),
         name: name2,
@@ -250224,8 +250248,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-17T18:39:53.388Z";
-    const sha = "3f2beeb3511aa397eb05b0d98523256fa3ee80e8";
+    const iso = "2026-12-17T18:56:33.384Z";
+    const sha = "99f08248daa15d6aa6c0d51c1925d9e2fee2ebd0";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -329217,7 +329241,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return copy2;
   }
   function WorkerWrapper$1(options) {
-    return new Worker("" + new URL("jpegExport.worker-WxSRNjLn.js", import.meta.url).href, {
+    return new Worker("" + new URL("jpegExport.worker-Cb4ZFPk7.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -329428,7 +329452,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       key: named ? slots[i2] : c2.index
     })).sort((a2, b2) => a2.key - b2.key).map(({ c: c2 }) => c2);
   }
-  function rgbFileChannel(rgb) {
+  function rgbFileChannel(rgb, image2) {
     const [first] = rgb;
     if (rgb.length === 1) return {
       ...first,
@@ -329437,7 +329461,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return {
       id: first.id,
       index: 0,
-      name: "H&E",
+      name: planarRgbName(image2, rgb),
       kind: "channel",
       samples: 3,
       sourceDataTypeId: "Uint8"
@@ -329565,7 +329589,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }
     const levels = exportPlaneLevels(layoutPlanes);
     const fileChannels = rgb ? [
-      rgbFileChannel(rgb)
+      rgbFileChannel(rgb, image2)
     ] : channels2;
     const channelLimits = channels2.map((ch2) => {
       const lim = contrastLimitsForExportedChannel(ch2, channelGroups);
@@ -335287,7 +335311,7 @@ uniform classStyleUniforms {
     let sourceChannels2 = prepareImportedSourceChannels(extracted.SourceChannels, role, basename2, existingImages);
     if (role === "intensity" && rgbDisplay === false) {
       sourceChannels2 = namePackedRgbIfChannels(sourceChannels2);
-      sourceChannels2 = sourceChannels2.map((c2, i2) => c2.name === "H&E" ? {
+      sourceChannels2 = sourceChannels2.map((c2, i2) => c2.name === "Brightfield" ? {
         ...c2,
         name: `Channel ${i2 + 1}`
       } : c2);

@@ -4270,6 +4270,8 @@ const ImageSchema = objectType({
    * false = independent IF channels. Undefined → runtime heuristics.
    */
   rgbDisplay: booleanType().optional(),
+  /** Planar RGB's name as one unit; its planes keep their R/G/B names. */
+  rgbName: stringType().optional(),
   /** Degrees clockwise around the pixel center. Omitted input parses as 0. */
   rotationDegrees: numberType().default(0),
   /** Omitted input parses as false. */
