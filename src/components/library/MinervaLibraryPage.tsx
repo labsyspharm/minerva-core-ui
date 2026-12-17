@@ -1,3 +1,4 @@
+import { useLocation } from "@tanstack/react-router";
 import * as React from "react";
 import { cx } from "@/components/shared/cx";
 import InfoIcon from "@/components/shared/icons/info.svg?react";
@@ -55,7 +56,24 @@ export function hasPendingLibraryImport(): boolean {
   return pendingLibraryImport != null;
 }
 
-/** Runs once on story mount when the library stashed an image import. */
+/** Full-screen, like the startup splash in index.html. */
+function OpeningScreen({ label }: { label: string }) {
+  return (
+    <output className={styles.opening} aria-busy="true">
+      {label}
+      <span className={styles.dots} aria-hidden>
+        <span>.</span>
+        <span>.</span>
+        <span>.</span>
+      </span>
+    </output>
+  );
+}
+
+/**
+ * Runs once on story mount when the library stashed an image import, covering
+ * the page until it settles.
+ */
 export function ConsumePendingLibraryImport({
   importOme,
   importDicomWeb,
@@ -69,6 +87,8 @@ export function ConsumePendingLibraryImport({
   importOmeRef.current = importOme;
   const importDicomWebRef = React.useRef(importDicomWeb);
   importDicomWebRef.current = importDicomWeb;
+  const navigate = rootRouteApi.useNavigate();
+  const [opening, setOpening] = React.useState(hasPendingLibraryImport);
 
   React.useEffect(() => {
     const pending = pendingLibraryImport;
@@ -90,13 +110,26 @@ export function ConsumePendingLibraryImport({
     // Always settle — Strict Mode remounts this effect after pending is already
     // taken; skipping onSettled leaves the story "Loading…" overlay stuck.
     void imported
-      .then((result) => {
-        if (result.ok === false) window.alert(result.error);
+      .then(async (result) => {
+        if (result.ok !== false) return;
+        // The story was made for this import: delete it and say why in the library.
+        const doc = useDocumentStore.getState();
+        const id = doc.activeStoryId;
+        await doc.closeStory();
+        if (id) await doc.deleteStory(id);
+        navigate({
+          search: {},
+          state: { importError: `Couldn't open this image. ${result.error}` },
+          replace: true,
+        } as never);
       })
-      .finally(onSettled);
-  }, [onSettled]);
+      .finally(() => {
+        setOpening(false);
+        onSettled();
+      });
+  }, [onSettled, navigate]);
 
-  return null;
+  return opening ? <OpeningScreen label="Opening image" /> : null;
 }
 
 function formatShortDate(iso: string): string {
@@ -278,6 +311,10 @@ export function MinervaLibraryPage() {
   const createStory = useDocumentStore((s) => s.createStory);
   const deleteStory = useDocumentStore((s) => s.deleteStory);
 
+  const importError = useLocation({
+    select: (l) => (l.state as { importError?: string } | null)?.importError,
+  });
+
   const [summaries, setSummaries] = React.useState<StorySummary[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [busyId, setBusyId] = React.useState<string | null>(null);
@@ -454,11 +491,19 @@ export function MinervaLibraryPage() {
   );
 
   const bays = React.useMemo(() => buildBays(summaries), [summaries]);
+  const shownError = error ?? importError;
   const openingLaunch = Boolean(launchUrl) && error === null;
+  const openingStory =
+    openingLaunch && classifyViewerLaunchUrl(launchUrl)?.kind === "story";
 
   return (
     <div className={styles.root}>
-      {error ? <p className={styles.error}>{error}</p> : null}
+      {shownError ? <p className={styles.error}>{shownError}</p> : null}
+      {openingLaunch ? (
+        <OpeningScreen
+          label={openingStory ? "Opening story" : "Opening image"}
+        />
+      ) : null}
 
       {openingLaunch ? null : (
         <header className={styles.masthead}>
