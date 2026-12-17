@@ -2852,7 +2852,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
  * wordmark, ink hairline case/shelves, cloth spines.
  */
 
-._root_cxtp0_6 {
+._root_jp0ix_6 {
   box-sizing: border-box;
   min-height: 100dvh;
   max-height: 100dvh;
@@ -2865,7 +2865,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   font-family: var(--minerva-font);
 }
 
-._masthead_cxtp0_19 {
+._masthead_jp0ix_19 {
   display: flex;
   align-items: baseline;
   flex-wrap: nowrap;
@@ -2877,12 +2877,12 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 }
 
 /* The "+" menu's button, quiet until under the pointer or open. */
-._add_cxtp0_31 {
+._add_jp0ix_31 {
   display: flex;
   flex: none;
 }
 
-._intakeRow_cxtp0_36 {
+._intakeRow_jp0ix_36 {
   position: relative;
   display: flex;
   align-items: center;
@@ -2892,7 +2892,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   padding: 2px 0 4px;
 }
 
-._tagline_cxtp0_46 {
+._tagline_jp0ix_46 {
   margin: 0;
   font-size: var(--minerva-size);
   font-weight: 400;
@@ -2900,7 +2900,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   color: var(--minerva-quiet);
 }
 
-._exampleLink_cxtp0_54 {
+._exampleLink_jp0ix_54 {
   margin-left: auto;
   flex-shrink: 0;
   font-size: var(--minerva-size);
@@ -2910,11 +2910,11 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   text-underline-offset: 0.15em;
 }
 
-._exampleLink_cxtp0_54:hover {
+._exampleLink_jp0ix_54:hover {
   color: var(--minerva-ink);
 }
 
-._error_cxtp0_68 {
+._error_jp0ix_68 {
   max-width: 52rem;
   margin: 0 auto 16px;
   padding: 8px 0;
@@ -2923,7 +2923,57 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   border-bottom: 1px solid var(--minerva-ink);
 }
 
-._whisper_cxtp0_77 {
+/* The startup splash's look (#global-loader in index.html). */
+._opening_jp0ix_78 {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--minerva-paper);
+  color: var(--minerva-quiet);
+  font-family: var(--minerva-font);
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+._dots_jp0ix_92 span {
+  opacity: 0;
+  animation: _blink_jp0ix_1 1.6s infinite steps(1, end);
+}
+
+._dots_jp0ix_92 span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+._dots_jp0ix_92 span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes _blink_jp0ix_1 {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._dots_jp0ix_92 span {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+._whisper_jp0ix_127 {
   margin: 0;
   padding: 4px 6px 4px 0;
   font-size: 1rem;
@@ -2931,7 +2981,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   color: var(--minerva-quiet);
 }
 
-._bookcase_cxtp0_85 {
+._bookcase_jp0ix_135 {
   position: relative;
   max-width: 52rem;
   margin: 0 auto;
@@ -2941,23 +2991,23 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   border: 1px solid var(--minerva-edge);
 }
 
-._shelfBay_cxtp0_95 {
+._shelfBay_jp0ix_145 {
   display: flex;
   flex-direction: column;
 }
 
-._bayContent_cxtp0_100 {
+._bayContent_jp0ix_150 {
   position: relative;
   display: flex;
   align-items: stretch;
   min-height: 2.5rem;
 }
 
-._bayContentEmpty_cxtp0_107 {
+._bayContentEmpty_jp0ix_157 {
   min-height: 44px;
 }
 
-._ghostShelf_cxtp0_111 {
+._ghostShelf_jp0ix_161 {
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-end;
@@ -2969,11 +3019,11 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   overflow: hidden;
 }
 
-._ghostBook_cxtp0_123 {
+._ghostBook_jp0ix_173 {
   flex: 0 0 auto;
 }
 
-._storyRow_cxtp0_127 {
+._storyRow_jp0ix_177 {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -2982,7 +3032,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   padding: 6px 0 4px;
 }
 
-._shelfBoard_cxtp0_136 {
+._shelfBoard_jp0ix_186 {
   flex: 0 0 auto;
   height: 1px;
   width: 100%;
@@ -2990,7 +3040,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 }
 
 /* Cut off with "…"; its tooltip has the whole title. */
-._rowTitle_cxtp0_144 {
+._rowTitle_jp0ix_194 {
   min-width: 0;
   font-size: 1rem;
   letter-spacing: 0.01em;
@@ -3000,7 +3050,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   white-space: nowrap;
 }
 
-._rowOpen_cxtp0_154 {
+._rowOpen_jp0ix_204 {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
@@ -3015,16 +3065,16 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   color: inherit;
 }
 
-._rowOpen_cxtp0_154:hover:not(:disabled) {
+._rowOpen_jp0ix_204:hover:not(:disabled) {
   background: var(--minerva-wash);
 }
 
-._rowOpen_cxtp0_154:disabled {
+._rowOpen_jp0ix_204:disabled {
   opacity: 0.45;
   cursor: wait;
 }
 
-._rowThumb_cxtp0_178 {
+._rowThumb_jp0ix_228 {
   flex: 0 0 auto;
   width: 32px;
   height: 32px;
@@ -3032,7 +3082,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   border: 1px solid var(--minerva-ink);
 }
 
-._rowThumbImg_cxtp0_186 {
+._rowThumbImg_jp0ix_236 {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -3040,14 +3090,14 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   display: block;
 }
 
-._rowThumbBlank_cxtp0_194 {
+._rowThumbBlank_jp0ix_244 {
   display: block;
   width: 100%;
   height: 100%;
   background: var(--minerva-wash);
 }
 
-._rowText_cxtp0_201 {
+._rowText_jp0ix_251 {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
@@ -3056,7 +3106,7 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   gap: 10px;
 }
 
-._rowDate_cxtp0_210 {
+._rowDate_jp0ix_260 {
   flex: 0 0 auto;
   font-size: 0.8rem;
   font-style: italic;
@@ -3066,14 +3116,14 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
 }
 
 @media (max-width: 540px) {
-  ._rowText_cxtp0_201 {
+  ._rowText_jp0ix_251 {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
 }
 
-._buildInfo_cxtp0_227 {
+._buildInfo_jp0ix_277 {
   position: fixed;
   right: 8px;
   bottom: 8px;
@@ -3084,16 +3134,16 @@ button:is(:hover, :focus-visible):not(:disabled) ._ghost_1v6qc_7 {
   gap: 6px;
 }
 
-._buildInfoStamp_cxtp0_238 a {
+._buildInfoStamp_jp0ix_288 a {
   color: inherit;
   text-decoration: underline;
 }
 
-._buildInfoStamp_cxtp0_238 a:hover {
+._buildInfoStamp_jp0ix_288 a:hover {
   color: var(--minerva-ink);
 }
 
-._buildInfoStamp_cxtp0_238 {
+._buildInfoStamp_jp0ix_288 {
   margin: 0;
   padding: 4px 8px;
   border: 1px solid var(--minerva-edge);

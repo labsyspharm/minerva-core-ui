@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-CBonVkb1.js","./pako.esm-KbdoS3Oq.js","./lerc-CG38uZ6q.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BSiFi7DJ.js","./pako.esm-KbdoS3Oq.js","./lerc-Bbt3bUG6.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "97bcee387d520f187947ab2bac259ec76a40bb4e"
+    "VITE_APP_GIT_SHA": "eed13f67c1c115758c7091ae3f960a1d1e63dd5a"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82550,26 +82550,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-CWyU_TlB.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-04W3DWkU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-zalORh-G.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CVHIVMQY.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-Fg4RFa3v.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-DlHNtMQl.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-CBonVkb1.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-YLXLdD-n.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-CG38uZ6q.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-BSiFi7DJ.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-C1p58HDH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-Bbt3bUG6.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-DxN_oqg5.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BeNw5apd.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-cySeEUNc.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-CxjFv7c1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -250267,8 +250267,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-17T16:43:28.018Z";
-    const sha = "97bcee387d520f187947ab2bac259ec76a40bb4e";
+    const iso = "2026-12-17T18:07:15.682Z";
+    const sha = "eed13f67c1c115758c7091ae3f960a1d1e63dd5a";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -250287,31 +250287,33 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       sha
     };
   }
-  const root$8 = "_root_cxtp0_6";
-  const masthead = "_masthead_cxtp0_19";
-  const add$1 = "_add_cxtp0_31";
-  const intakeRow = "_intakeRow_cxtp0_36";
-  const tagline = "_tagline_cxtp0_46";
-  const exampleLink = "_exampleLink_cxtp0_54";
-  const error = "_error_cxtp0_68";
-  const whisper = "_whisper_cxtp0_77";
-  const bookcase = "_bookcase_cxtp0_85";
-  const shelfBay = "_shelfBay_cxtp0_95";
-  const bayContent = "_bayContent_cxtp0_100";
-  const bayContentEmpty = "_bayContentEmpty_cxtp0_107";
-  const ghostShelf = "_ghostShelf_cxtp0_111";
-  const ghostBook = "_ghostBook_cxtp0_123";
-  const storyRow = "_storyRow_cxtp0_127";
-  const shelfBoard = "_shelfBoard_cxtp0_136";
-  const rowTitle$1 = "_rowTitle_cxtp0_144";
-  const rowOpen = "_rowOpen_cxtp0_154";
-  const rowThumb = "_rowThumb_cxtp0_178";
-  const rowThumbImg = "_rowThumbImg_cxtp0_186";
-  const rowThumbBlank = "_rowThumbBlank_cxtp0_194";
-  const rowText = "_rowText_cxtp0_201";
-  const rowDate = "_rowDate_cxtp0_210";
-  const buildInfo = "_buildInfo_cxtp0_227";
-  const buildInfoStamp = "_buildInfoStamp_cxtp0_238";
+  const root$8 = "_root_jp0ix_6";
+  const masthead = "_masthead_jp0ix_19";
+  const add$1 = "_add_jp0ix_31";
+  const intakeRow = "_intakeRow_jp0ix_36";
+  const tagline = "_tagline_jp0ix_46";
+  const exampleLink = "_exampleLink_jp0ix_54";
+  const error = "_error_jp0ix_68";
+  const opening$1 = "_opening_jp0ix_78";
+  const dots = "_dots_jp0ix_92";
+  const whisper = "_whisper_jp0ix_127";
+  const bookcase = "_bookcase_jp0ix_135";
+  const shelfBay = "_shelfBay_jp0ix_145";
+  const bayContent = "_bayContent_jp0ix_150";
+  const bayContentEmpty = "_bayContentEmpty_jp0ix_157";
+  const ghostShelf = "_ghostShelf_jp0ix_161";
+  const ghostBook = "_ghostBook_jp0ix_173";
+  const storyRow = "_storyRow_jp0ix_177";
+  const shelfBoard = "_shelfBoard_jp0ix_186";
+  const rowTitle$1 = "_rowTitle_jp0ix_194";
+  const rowOpen = "_rowOpen_jp0ix_204";
+  const rowThumb = "_rowThumb_jp0ix_228";
+  const rowThumbImg = "_rowThumbImg_jp0ix_236";
+  const rowThumbBlank = "_rowThumbBlank_jp0ix_244";
+  const rowText = "_rowText_jp0ix_251";
+  const rowDate = "_rowDate_jp0ix_260";
+  const buildInfo = "_buildInfo_jp0ix_277";
+  const buildInfoStamp = "_buildInfoStamp_jp0ix_288";
   const styles$n = {
     root: root$8,
     masthead,
@@ -250320,6 +250322,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     tagline,
     exampleLink,
     error,
+    opening: opening$1,
+    dots,
     whisper,
     bookcase,
     shelfBay,
@@ -250348,11 +250352,37 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function hasPendingLibraryImport() {
     return pendingLibraryImport != null;
   }
+  function OpeningScreen({ label: label2 }) {
+    return jsxRuntimeExports.jsxs("output", {
+      className: styles$n.opening,
+      "aria-busy": "true",
+      children: [
+        label2,
+        jsxRuntimeExports.jsxs("span", {
+          className: styles$n.dots,
+          "aria-hidden": true,
+          children: [
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            }),
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            }),
+            jsxRuntimeExports.jsx("span", {
+              children: "."
+            })
+          ]
+        })
+      ]
+    });
+  }
   function ConsumePendingLibraryImport({ importOme, importDicomWeb, onSettled }) {
     const importOmeRef = reactExports.useRef(importOme);
     importOmeRef.current = importOme;
     const importDicomWebRef = reactExports.useRef(importDicomWeb);
     importDicomWebRef.current = importDicomWeb;
+    const navigate = rootRouteApi.useNavigate();
+    const [opening2, setOpening] = reactExports.useState(hasPendingLibraryImport);
     reactExports.useEffect(() => {
       const pending2 = pendingLibraryImport;
       pendingLibraryImport = null;
@@ -250366,13 +250396,30 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         channelNames: pending2.channelNames,
         source: pending2.source
       });
-      void imported.then((result) => {
-        if (result.ok === false) window.alert(result.error);
-      }).finally(onSettled);
+      void imported.then(async (result) => {
+        if (result.ok !== false) return;
+        const doc = useDocumentStore.getState();
+        const id2 = doc.activeStoryId;
+        await doc.closeStory();
+        if (id2) await doc.deleteStory(id2);
+        navigate({
+          search: {},
+          state: {
+            importError: `Couldn't open this image. ${result.error}`
+          },
+          replace: true
+        });
+      }).finally(() => {
+        setOpening(false);
+        onSettled();
+      });
     }, [
-      onSettled
+      onSettled,
+      navigate
     ]);
-    return null;
+    return opening2 ? jsxRuntimeExports.jsx(OpeningScreen, {
+      label: "Opening image"
+    }) : null;
   }
   function formatShortDate(iso) {
     const d2 = new Date(iso);
@@ -250531,11 +250578,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     });
   }
   function MinervaLibraryPage() {
+    var _a2;
     const navigate = rootRouteApi.useNavigate();
     const launchUrl = useUrlSrc();
     const switchStory = useDocumentStore((s2) => s2.switchStory);
     const createStory = useDocumentStore((s2) => s2.createStory);
     const deleteStory = useDocumentStore((s2) => s2.deleteStory);
+    const importError2 = useLocation({
+      select: (l2) => {
+        var _a3;
+        return (_a3 = l2.state) == null ? void 0 : _a3.importError;
+      }
+    });
     const [summaries, setSummaries] = reactExports.useState(null);
     const [error2, setError] = reactExports.useState(null);
     const [busyId, setBusyId] = reactExports.useState(null);
@@ -250705,13 +250759,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const bays = reactExports.useMemo(() => buildBays(summaries), [
       summaries
     ]);
+    const shownError = error2 ?? importError2;
     const openingLaunch = Boolean(launchUrl) && error2 === null;
+    const openingStory = openingLaunch && ((_a2 = classifyViewerLaunchUrl(launchUrl)) == null ? void 0 : _a2.kind) === "story";
     return jsxRuntimeExports.jsxs("div", {
       className: styles$n.root,
       children: [
-        error2 ? jsxRuntimeExports.jsx("p", {
+        shownError ? jsxRuntimeExports.jsx("p", {
           className: styles$n.error,
-          children: error2
+          children: shownError
+        }) : null,
+        openingLaunch ? jsxRuntimeExports.jsx(OpeningScreen, {
+          label: openingStory ? "Opening story" : "Opening image"
         }) : null,
         openingLaunch ? null : jsxRuntimeExports.jsxs("header", {
           className: styles$n.masthead,
@@ -296694,7 +296753,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     let result = "";
     let lastSegmentLength = 0;
     let lastSlash = -1;
-    let dots = 0;
+    let dots2 = 0;
     let index2 = -1;
     let code2;
     let lastSlashIndex;
@@ -296707,8 +296766,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         code2 = 47;
       }
       if (code2 === 47) {
-        if (lastSlash === index2 - 1 || dots === 1) ;
-        else if (lastSlash !== index2 - 1 && dots === 2) {
+        if (lastSlash === index2 - 1 || dots2 === 1) ;
+        else if (lastSlash !== index2 - 1 && dots2 === 2) {
           if (result.length < 2 || lastSegmentLength !== 2 || result.codePointAt(result.length - 1) !== 46 || result.codePointAt(result.length - 2) !== 46) {
             if (result.length > 2) {
               lastSlashIndex = result.lastIndexOf("/");
@@ -296721,14 +296780,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                   lastSegmentLength = result.length - 1 - result.lastIndexOf("/");
                 }
                 lastSlash = index2;
-                dots = 0;
+                dots2 = 0;
                 continue;
               }
             } else if (result.length > 0) {
               result = "";
               lastSegmentLength = 0;
               lastSlash = index2;
-              dots = 0;
+              dots2 = 0;
               continue;
             }
           }
@@ -296745,11 +296804,11 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           lastSegmentLength = index2 - lastSlash - 1;
         }
         lastSlash = index2;
-        dots = 0;
-      } else if (code2 === 46 && dots > -1) {
-        dots++;
+        dots2 = 0;
+      } else if (code2 === 46 && dots2 > -1) {
+        dots2++;
       } else {
-        dots = -1;
+        dots2 = -1;
       }
     }
     return result;
