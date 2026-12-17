@@ -1,4 +1,4 @@
-import { B as BaseDecoder } from "./index-juFXtdUx.js";
+import { B as BaseDecoder } from "./index-iUMWLnOt.js";
 class WebImageDecoder extends BaseDecoder {
   constructor() {
     super();

@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DGr5jNNj.js","./pako.esm-KbdoS3Oq.js","./lerc-ul4CdZ4p.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-rVuH9r8p.js","./pako.esm-KbdoS3Oq.js","./lerc-DCdMMf2C.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "9099e823182055b9c2c9a5fe9cedd710ea2e5829",
+    "VITE_APP_GIT_SHA": "ea3d1cb09e95b95787a6f6797bb26ae81fbe83ac",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -82551,26 +82551,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-1A8edJKe.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-lI-4Ocgm.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-uOa2jZEp.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-CrGXntbQ.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-BZK_ucqT.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Cpgi1dha.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DGr5jNNj.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BxHtq4fP.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-ul4CdZ4p.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-rVuH9r8p.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-BGRhLv0e.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-DCdMMf2C.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BzTK_5Cy.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CBzvNpz4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-CWTa8pAd.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DbGhlDGw.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -97642,17 +97642,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
   };
   function toUnit(state, sc2) {
-    return isImageChannel(sc2) && isRgbImage(state, sc2.imageId) ? {
+    if (!isImageChannel(sc2) || !isRgbImage(state, sc2.imageId)) {
+      const { id: id2, name: name2, imageId } = sc2;
+      return {
+        key: id2,
+        id: id2,
+        name: name2,
+        rgb: false,
+        renamable: true,
+        imageId
+      };
+    }
+    const packed = sc2.samples === 3;
+    return {
       key: `rgb:${sc2.imageId}`,
       id: sc2.id,
-      name: sc2.samples === 3 && sc2.name || "H&E",
+      name: packed && sc2.name || "H&E",
       rgb: true,
-      imageId: sc2.imageId
-    } : {
-      key: sc2.id,
-      id: sc2.id,
-      name: sc2.name,
-      rgb: false,
+      renamable: packed,
       imageId: sc2.imageId
     };
   }
@@ -98020,7 +98027,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   }
   function toggleChip(state, unit, on2, toggle2, onShown) {
-    var _a2;
     return {
       name: unit.name,
       pressed: on2,
@@ -98029,7 +98035,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       onClick: () => {
         if (toggle2() && !unit.rgb) onShown(unit.id);
       },
-      onRenamed: unit.rgb && ((_a2 = findChannel(state, unit.id)) == null ? void 0 : _a2.samples) !== 3 ? void 0 : (name2) => channelActions.renameChannel(unit.id, name2)
+      onRenamed: unit.renamable ? (name2) => channelActions.renameChannel(unit.id, name2) : void 0
     };
   }
   function useChipDrag(props) {
@@ -245700,20 +245706,19 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const leaf = path2.split(/[\\/]/).pop() ?? "";
     return leaf.replace(/(\.ome)?\.[a-z][a-z0-9]{1,4}$/i, "").trim();
   }
-  function dicomSeriesDisplayName(instance, seriesUrl = "") {
-    var _a2;
-    const container2 = dicomStringTag(instance == null ? void 0 : instance.ContainerIdentifier);
-    const file = fileStem$1(dicomStringTag(instance == null ? void 0 : instance["00091001"]));
+  function dicomSeriesDisplayName(instance) {
+    const container2 = dicomStringTag(instance.ContainerIdentifier);
+    const file = fileStem$1(dicomStringTag(instance["00091001"]));
     const sameAsContainer = container2 && (file.includes(container2) || container2.includes(file));
     if (file && !sameAsContainer) return file;
     if (container2) return container2;
-    for (const spec of items(instance == null ? void 0 : instance.SpecimenDescriptionSequence)) {
+    for (const spec of items(instance.SpecimenDescriptionSequence)) {
       const specimen = dicomStringTag(spec.SpecimenIdentifier);
       if (specimen) return specimen;
     }
-    const seriesDescription = dicomStringTag(instance == null ? void 0 : instance.SeriesDescription);
+    const seriesDescription = dicomStringTag(instance.SeriesDescription);
     if (seriesDescription) return seriesDescription;
-    const uid2 = dicomStringTag(instance == null ? void 0 : instance.SeriesInstanceUID) || ((_a2 = String(seriesUrl).match(/\/series\/([^/?]+)/i)) == null ? void 0 : _a2[1]) || "";
+    const uid2 = dicomStringTag(instance.SeriesInstanceUID);
     if (!uid2) return "DICOMweb";
     return uid2.length > 18 ? `\u2026${uid2.slice(-14)}` : uid2;
   }
@@ -245730,7 +245735,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function dicomStainName(instance) {
     var _a2;
     const names = /* @__PURE__ */ new Set();
-    for (const spec of items(instance == null ? void 0 : instance.SpecimenDescriptionSequence)) {
+    for (const spec of items(instance.SpecimenDescriptionSequence)) {
       for (const step of items(spec.SpecimenPreparationSequence)) {
         for (const item2 of items(step.SpecimenPreparationStepContentItemSequence)) {
           const concept = items(item2.ConceptNameCodeSequence)[0];
@@ -245765,8 +245770,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     };
   }
   const { naturalizeDataset } = data.DicomMetaDictionary;
-  const readDicomJson = async (url) => {
-    const response = await fetch(url);
+  const readDicomJson = async (url, init2) => {
+    const response = await fetch(url, init2);
     if (!response.ok) {
       throw new Error(`DICOMweb request failed (${response.status}) for ${url}`);
     }
@@ -245774,52 +245779,30 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     if (!Array.isArray(result)) {
       throw new Error("DICOMweb response must be a JSON array.");
     }
-    return result.map((json2) => ({
-      ...naturalizeDataset(json2),
-      json: json2
-    }));
+    return result;
   };
+  const SERIES_URL = /^(https?:\/\/.+)\/studies\/([^/]+)\/series\/([^/]+)$/i;
   const normalizeDicomWebSeriesUrl = (url) => {
     return String(url).trim().replace(/\/+$/, "").replace(/\/instances(?:\/.*)?$/i, "");
   };
-  const isDicomWebSeriesUrl = (url) => {
-    const root2 = normalizeDicomWebSeriesUrl(String(url).trim());
-    return /^https?:\/\/.+\/studies\/[^/]+\/series\/[^/]+$/i.test(root2);
-  };
+  const isDicomWebSeriesUrl = (url) => SERIES_URL.test(normalizeDicomWebSeriesUrl(url));
   const isDicomWeb = async (url, signal) => {
     if (!isDicomWebSeriesUrl(url)) return false;
-    const root2 = normalizeDicomWebSeriesUrl(url);
     try {
-      const response = await fetch(`${root2}/instances/?limit=1`, {
+      const [first] = await readDicomJson(`${normalizeDicomWebSeriesUrl(url)}/instances/?limit=1`, {
         signal
       });
-      if (!response.ok) return false;
-      const result = await response.json();
-      if (!Array.isArray(result) || result.length === 0) return false;
-      const first = naturalizeDataset(result[0]);
-      return Boolean(first == null ? void 0 : first.SOPInstanceUID);
+      return Boolean(first && naturalizeDataset(first).SOPInstanceUID);
     } catch {
       return false;
     }
   };
-  function dicomWebLoadResult(instances, seriesUrl) {
-    const first = instances == null ? void 0 : instances[0];
-    const splitUrl2 = seriesUrl.split("/");
-    const rootUrl = splitUrl2.slice(0, -4).join("/");
-    const studyInstanceUID = splitUrl2.slice(-3)[0] || "";
-    const seriesInstanceUID = splitUrl2.slice(-3)[2] || "";
-    return {
-      displayName: dicomSeriesDisplayName(first, seriesUrl),
-      modality: dicomStringTag(first == null ? void 0 : first.Modality) || "SM",
-      studyInstanceUID,
-      seriesInstanceUID,
-      rootUrl,
-      seriesMetadata: instances.map((instance) => instance.json)
-    };
-  }
   async function readPerInstanceMetadata(root2) {
     const instances = await readDicomJson(`${root2}/instances/`);
-    const perInstance = await Promise.all(instances.map(({ SOPInstanceUID }) => readDicomJson(`${root2}/instances/${SOPInstanceUID}/metadata`)));
+    const perInstance = await Promise.all(instances.map((json2) => {
+      const { SOPInstanceUID } = naturalizeDataset(json2);
+      return readDicomJson(`${root2}/instances/${SOPInstanceUID}/metadata`);
+    }));
     return perInstance.flat();
   }
   function createTileLayers(meta) {
@@ -245843,15 +245826,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     });
   }
   const isLoaderPlane = (source2) => /^c,y,x(,_c)?$/.test(source2.labels.join(","));
-  const parseDicomWeb = async (meta) => {
+  const parseDicomWeb = async ({ rootUrl, studyInstanceUID, seriesInstanceUID, seriesMetadata, calibrated }) => {
     var _a2, _b2, _c2;
-    const { studyInstanceUID, seriesInstanceUID, rootUrl, calibrated, seriesMetadata } = meta;
     const client = new api.DICOMwebClient({
       url: rootUrl,
       verbose: false,
       singlepart: false
     });
-    if (seriesMetadata) client.retrieveSeriesMetadata = async () => seriesMetadata;
+    client.retrieveSeriesMetadata = async () => seriesMetadata;
     const { data: data2, metadata, destroy } = await dicomMicroscopyViewer_bundle_minExports.viv.loadDicomWeb({
       client,
       studyInstanceUID,
@@ -245864,7 +245846,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const { reader, opticalPaths } = metadata;
     const channels2 = opticalPaths.map(({ identifier, description }) => {
       const [image2] = reader.getOpticalPathMetadata(identifier);
-      const rgb = Number(image2.SamplesPerPixel) === 3;
+      const rgb = image2.SamplesPerPixel === 3;
       return {
         ID: identifier,
         Name: rgb && dicomStainName(image2) || description,
@@ -245922,16 +245904,28 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       destroy
     };
   };
-  const loadDicomWeb = async (series) => {
+  const openDicomWeb = async (series, calibrated) => {
     const root2 = normalizeDicomWebSeriesUrl(series);
-    const instances = await readDicomJson(`${root2}/metadata`).catch((err2) => {
+    const [, rootUrl = "", studyInstanceUID = "", seriesInstanceUID = ""] = root2.match(SERIES_URL) ?? [];
+    const seriesMetadata = await readDicomJson(`${root2}/metadata`).catch((err2) => {
       console.warn("[minerva] dicom: series /metadata failed; falling back to per-instance metadata", err2);
       return readPerInstanceMetadata(root2);
     });
-    if (instances.length === 0) {
+    if (seriesMetadata.length === 0) {
       throw new Error("The server has no images in this series.");
     }
-    return dicomWebLoadResult(instances, root2);
+    const first = naturalizeDataset(seriesMetadata[0]);
+    return {
+      displayName: dicomSeriesDisplayName(first),
+      modality: dicomStringTag(first.Modality) || "SM",
+      loader: await parseDicomWeb({
+        rootUrl,
+        studyInstanceUID,
+        seriesInstanceUID,
+        seriesMetadata,
+        calibrated
+      })
+    };
   };
   const EQ_THRESHOLD = 0.5;
   const MIN_PAIRS = 1e5;
@@ -249580,16 +249574,17 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           const { series, modality, calibrated } = im.source;
           if (dicomSeriesSeen.has(series)) break;
           dicomSeriesSeen.add(series);
-          const loader = await parseDicomWeb({
-            ...await loadDicomWeb(series),
-            calibrated
-          });
-          dicomIndexList.push({
-            series,
-            modality,
-            loader,
-            sourceImageId: im.id
-          });
+          try {
+            const { loader } = await openDicomWeb(series, calibrated);
+            dicomIndexList.push({
+              series,
+              modality,
+              loader,
+              sourceImageId: im.id
+            });
+          } catch (e2) {
+            loaderErrors.push(e2 instanceof Error ? e2.message : `Couldn't load \u201C${im.basename}\u201D.`);
+          }
           break;
         }
       }
@@ -250276,8 +250271,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-16T14:44:00.108Z";
-    const sha = "9099e823182055b9c2c9a5fe9cedd710ea2e5829";
+    const iso = "2026-12-17T16:35:45.480Z";
+    const sha = "ea3d1cb09e95b95787a6f6797bb26ae81fbe83ac";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -335131,6 +335126,23 @@ uniform classStyleUniforms {
     });
   };
   ImageViewer.displayName = "ImageViewer";
+  function useDestroyDroppedLoaders(list2) {
+    const live2 = reactExports.useRef(/* @__PURE__ */ new Set());
+    reactExports.useEffect(() => {
+      var _a2;
+      const next2 = new Set(list2.map((d2) => d2.loader));
+      for (const loader of live2.current) {
+        if (!next2.has(loader)) (_a2 = loader.destroy) == null ? void 0 : _a2.call(loader);
+      }
+      live2.current = next2;
+    }, [
+      list2
+    ]);
+    reactExports.useEffect(() => () => {
+      var _a2;
+      for (const loader of live2.current) (_a2 = loader.destroy) == null ? void 0 : _a2.call(loader);
+    }, []);
+  }
   function normalizeImportUrl(url) {
     const trimmed = url.trim();
     try {
@@ -336119,21 +336131,7 @@ uniform classStyleUniforms {
     const [missingHandleKeys, setMissingHandleKeys] = reactExports.useState([]);
     const [missingStoryRoot, setMissingStoryRoot] = reactExports.useState(false);
     const skipLoaderHydrateRef = reactExports.useRef(false);
-    const liveDicomLoadersRef = reactExports.useRef(/* @__PURE__ */ new Set());
-    reactExports.useEffect(() => {
-      var _a2;
-      const live2 = new Set(dicomIndexList.map((d2) => d2.loader));
-      for (const loader of liveDicomLoadersRef.current) {
-        if (!live2.has(loader)) (_a2 = loader.destroy) == null ? void 0 : _a2.call(loader);
-      }
-      liveDicomLoadersRef.current = live2;
-    }, [
-      dicomIndexList
-    ]);
-    reactExports.useEffect(() => () => {
-      var _a2;
-      for (const loader of liveDicomLoadersRef.current) (_a2 = loader.destroy) == null ? void 0 : _a2.call(loader);
-    }, []);
+    useDestroyDroppedLoaders(dicomIndexList);
     const { setActiveChannelGroup, setChannelVisibilities, setChannelGroupRowVisibilities, activeChannelGroupId, channelVisibilities, channelGroupRowVisibilities, channelRendering, imageOrientationPreview, imageOpacityPreview, setGroupNames } = useAppStore();
     const setChannelGroups = useDocumentStore((s2) => s2.setChannelGroups);
     const setImages = useDocumentStore((s2) => s2.setImages);
@@ -337085,24 +337083,15 @@ uniform classStyleUniforms {
       endImageLoading,
       syncRegistryFromDocument
     ]);
-    const onStartDicomWeb = async (imagePropList) => {
+    const onStartDicomWeb = async (seriesList) => {
       var _a2;
       clearOmeDerivedCaches();
       setLastOmeTiffUrl(null);
-      const indexList = await Promise.all(imagePropList.map(async ([series, modalityFallback]) => {
-        const dicom = await loadDicomWeb(series);
-        const label2 = dicom.displayName || modalityFallback;
-        return {
-          series,
-          modality: dicom.modality || label2,
-          displayName: label2,
-          loader: await parseDicomWeb({
-            ...dicom,
-            calibrated: true
-          }),
-          sourceImageId: crypto.randomUUID()
-        };
-      }));
+      const indexList = await Promise.all(seriesList.map(async (series) => ({
+        series,
+        ...await openDicomWeb(series, true),
+        sourceImageId: crypto.randomUUID()
+      })));
       setFileName(indexList.length > 0 ? indexList.map((d2) => d2.displayName).join(", ") : "");
       let registry2 = {
         SourceChannels: [],
@@ -337617,10 +337606,7 @@ uniform classStyleUniforms {
               };
             }
             await onStartDicomWeb([
-              [
-                series,
-                ""
-              ]
+              series
             ]);
             const storyId = useDocumentStore.getState().activeStoryId;
             if (storyId) {
