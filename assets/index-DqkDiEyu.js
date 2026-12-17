@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BSiFi7DJ.js","./pako.esm-KbdoS3Oq.js","./lerc-Bbt3bUG6.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DEGEbTiI.js","./pako.esm-KbdoS3Oq.js","./lerc-D2FO9Ms9.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -21870,7 +21870,7 @@ let __tla = (async () => {
     return PLANAR_RGB_DISPLAY_COLORS[slot];
   }
   function isGmmEligible(channel, allChannels) {
-    return isImageChannel(channel) && channel.samples !== 3 && !isRgbDisplayChannel(channel, allChannels) && planarRgbSlotFromName(channel.name ?? "") == null && !isUint8Dtype(channel.sourceDataTypeId);
+    return isImageChannel(channel) && channel.samples !== 3 && !isRgbDisplayChannel(channel, allChannels) && planarRgbSlotFromName(channel.name ?? "") == null;
   }
   function isRgbDisplayChannel(channel, allChannels) {
     if (!isImageChannel(channel)) return false;
@@ -22470,7 +22470,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "eed13f67c1c115758c7091ae3f960a1d1e63dd5a"
+    "VITE_APP_GIT_SHA": "43aa1eca2ca55c64cff4f49527991fc5ef4ed1d4"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -82550,26 +82550,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-zalORh-G.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-CVHIVMQY.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-BwOQCt-W.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-xoc9B613.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-DlHNtMQl.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-C0x9Pp4e.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-BSiFi7DJ.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-C1p58HDH.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-Bbt3bUG6.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-DEGEbTiI.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-Csmg730j.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-D2FO9Ms9.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BeNw5apd.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-Co3kk4f4.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-CxjFv7c1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-CW4myhjE.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -89997,7 +89997,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     "lzw-tiff-decoder": "^0.1.1",
     "onnxruntime-web": "1.24.1",
     "polygon-clipping": "^0.15.7",
-    psudo: "0.19.1",
+    psudo: "0.19.3",
     react: "^18.3.1",
     "react-dom": "^18.3.1",
     "react-is": "^18.3.1",
@@ -90876,7 +90876,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return out;
   }
   function WorkerWrapper$4(options) {
-    return new Worker("" + new URL("decoder.worker-BOIbfVDL.js", import.meta.url).href, {
+    return new Worker("" + new URL("decoder.worker-BHHKIoHU.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -95797,12 +95797,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   let psudoWarmupPromise = null;
   function warmupPsudoPalette() {
     if (!psudoWarmupPromise) {
-      psudoWarmupPromise = __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
+      psudoWarmupPromise = __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.warmup());
     }
     return psudoWarmupPromise;
   }
   async function invokePsudoOptimize(inputs) {
-    const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
+    const psudo = await __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url);
     await warmupPsudoPalette();
     return psudo.optimize_with_status(inputs.colors, inputs.locked, inputs.intensities, inputs.contrastLimits, inputs.luminance, inputs.excluded, inputs.colorNames, inputs.maxIters, inputs.confusionSamples, inputs.spatial, inputs.numRestarts);
   }
@@ -96284,55 +96284,41 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     stackPaletteChain = run.then(() => void 0, () => void 0);
     return run;
   }
-  function sanitizeGmmLimits(vmin, vmax) {
-    if (!Number.isFinite(vmin) || !Number.isFinite(vmax)) return null;
-    const lower = Math.max(0, Math.min(65535, Math.round(vmin)));
-    const upperRaw = Math.max(0, Math.min(65535, Math.round(vmax)));
-    const upper = upperRaw <= lower ? Math.min(65535, lower + 1) : upperRaw;
-    if (upper <= lower) return null;
-    return {
+  function toLimits(lower, upper, integer) {
+    if (!Number.isFinite(lower) || !Number.isFinite(upper)) return null;
+    if (integer) {
+      lower = Math.round(lower);
+      upper = Math.max(Math.round(upper), lower + 1);
+    }
+    return upper > lower ? {
       lower,
       upper
-    };
+    } : null;
   }
-  function approximateAutoContrastFromUint16Histogram(u16) {
-    const n2 = u16.length;
+  function approximateAutoContrast(samples, integer) {
+    const sorted = samples.filter(Number.isFinite).sort();
+    const n2 = sorted.length;
     if (n2 === 0) return null;
-    const hist = new Uint32Array(65536);
-    let positive = 0;
-    for (let i2 = 0; i2 < n2; i2++) {
-      const v2 = u16[i2];
-      hist[v2]++;
-      if (v2 > 0) positive++;
-    }
-    const zeroHeavy = hist[0] / n2 >= 1e-3 && positive >= 64;
-    const mass = zeroHeavy ? positive : n2;
-    const startV = zeroHeavy ? 1 : 0;
-    const idxLo = Math.max(0, Math.min(mass - 1, Math.floor(1e-3 * (mass - 1))));
-    const idxHi = Math.min(mass - 1, Math.ceil(0.999 * (mass - 1)));
-    const valuePastSortedIndex = (idx) => {
-      let cum = 0;
-      for (let v2 = startV; v2 < 65536; v2++) {
-        cum += hist[v2];
-        if (cum > idx) return v2;
-      }
-      return 65535;
-    };
-    return sanitizeGmmLimits(valuePastSortedIndex(idxLo), valuePastSortedIndex(idxHi));
+    let firstPositive = 0;
+    while (firstPositive < n2 && sorted[firstPositive] <= 0) firstPositive++;
+    const zeroHeavy = firstPositive / n2 >= 1e-3 && n2 - firstPositive >= 64;
+    const vals = zeroHeavy ? sorted.subarray(firstPositive) : sorted;
+    const m2 = vals.length;
+    return toLimits(vals[Math.floor(1e-3 * (m2 - 1))], vals[Math.ceil(0.999 * (m2 - 1))], integer);
   }
-  async function fitChannelGmmContrastFromUint16(u16) {
-    if (u16.length === 0) return null;
+  async function fitChannelGmmContrast(samples, integer) {
+    if (samples.length === 0) return null;
     try {
-      const psudo = await __vitePreload(() => import("./index-B_TWLTa1.js"), true ? [] : void 0, import.meta.url);
+      const psudo = await __vitePreload(() => import("./index-CRjevz0E.js"), true ? [] : void 0, import.meta.url);
       await warmupPsudoPalette();
-      const result = await psudo.channel_gmm(u16, void 0, void 0, 40);
+      const result = await psudo.channel_gmm_f32(samples, void 0, void 0, 40);
       if (result && result.length >= 2) {
-        const limits = sanitizeGmmLimits(result[0], result[1]);
+        const limits = toLimits(result[0], result[1], integer);
         if (limits) return limits;
       }
     } catch {
     }
-    return approximateAutoContrastFromUint16Histogram(u16);
+    return approximateAutoContrast(samples, integer);
   }
   function isFloatDtype(dtype) {
     return dtype != null && /float/i.test(dtype);
@@ -96361,15 +96347,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       min: min2,
       max: max2
     });
-  }
-  function quantizeFloatToUint16(v2, range2) {
-    if (!Number.isFinite(v2)) return 0;
-    const t2 = (v2 - range2.min) / (range2.max - range2.min);
-    const x2 = t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2;
-    return Math.round(x2 * 65535);
-  }
-  function dequantizeFromUint16(q2, range2) {
-    return range2.min + q2 / 65535 * (range2.max - range2.min);
   }
   function channelFloatRange(channel) {
     const stored = channel.floatRange;
@@ -96567,12 +96544,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return out;
   }
-  function sampleToUint16(v2, u8) {
-    if (u8) return v2 << 8;
-    if (!Number.isFinite(v2)) return 0;
-    return Math.max(0, Math.min(65535, Math.round(v2)));
-  }
-  async function fetchCoarsestUint16(loader, sourceIndex) {
+  async function fetchCoarsestSamples(loader, sourceIndex) {
     var _a2;
     const planes = loader.data;
     if (!(planes == null ? void 0 : planes.length)) return null;
@@ -96584,7 +96556,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       z: 0,
       c: sourceIndex
     };
-    const raw2 = new Float64Array(GMM_MAX_SAMPLES);
+    const raw2 = new Float32Array(GMM_MAX_SAMPLES);
     for (let i2 = planes.length - 1; i2 >= 0; i2--) {
       const plane = planes[i2];
       const { width, height } = planeSize$1(plane);
@@ -96595,7 +96567,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       const maxTile = Math.min(ts, width) * Math.min(ts, height);
       if (maxTile > GMM_MAX_DECODE_PIXELS) continue;
       let o2 = 0;
-      let sawU8 = false;
       for (const [x2, y2] of pickTileCoords(nx, ny)) {
         if (o2 >= GMM_MAX_SAMPLES) break;
         let data2;
@@ -96610,23 +96581,18 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           continue;
         }
         if (!(data2 == null ? void 0 : data2.length) || data2.length > GMM_MAX_DECODE_PIXELS) continue;
-        if (data2 instanceof Uint8Array || data2 instanceof Uint8ClampedArray) {
-          sawU8 = true;
-        }
         const stride = Math.max(1, Math.ceil(data2.length / (GMM_MAX_SAMPLES - o2)));
         for (let p2 = 0; p2 < data2.length && o2 < GMM_MAX_SAMPLES; p2 += stride) {
           raw2[o2++] = Number(data2[p2]);
         }
       }
       if (o2 === 0) continue;
-      const samples = raw2.subarray(0, o2);
-      const range2 = isFloatDtype(plane.dtype) ? finiteSampleRange(samples) : null;
-      const u16 = new Uint16Array(o2);
-      for (let s2 = 0; s2 < o2; s2++) {
-        u16[s2] = range2 ? quantizeFloatToUint16(samples[s2], range2) : sampleToUint16(samples[s2], sawU8);
-      }
+      const samples = raw2.slice(0, o2);
+      const integer = !isFloatDtype(plane.dtype);
+      const range2 = integer ? null : finiteSampleRange(samples);
       return {
-        u16,
+        samples,
+        integer,
         range: range2
       };
     }
@@ -96637,7 +96603,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let sampled = null;
     try {
       if (gen !== generation) return;
-      sampled = await fetchCoarsestUint16(job.loader, job.index);
+      sampled = await fetchCoarsestSamples(job.loader, job.index);
     } finally {
       release(fetchUsedBox, fetchWaiters);
       pump();
@@ -96653,26 +96619,17 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     let window2 = null;
     try {
       if (gen === generation) {
-        window2 = await fitChannelGmmContrastFromUint16(sampled.u16);
+        window2 = await fitChannelGmmContrast(sampled.samples, sampled.integer);
       }
     } finally {
       release(fitUsedBox, fitWaiters);
     }
     if (gen !== generation) return;
-    if (sampled.range) {
-      const range2 = sampled.range;
-      if (window2) {
-        window2 = {
-          lower: dequantizeFromUint16(window2.lower, range2),
-          upper: dequantizeFromUint16(window2.upper, range2)
-        };
-      }
-      if (!window2 || !(window2.upper > window2.lower)) {
-        window2 = {
-          lower: range2.min,
-          upper: range2.max
-        };
-      }
+    if (!window2 && sampled.range) {
+      window2 = {
+        lower: sampled.range.min,
+        upper: sampled.range.max
+      };
     }
     if (!window2) {
       failedKeys.add(job.rasterKey);
@@ -100191,7 +100148,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return ((_a2 = path2.split(/[/\\]/).pop()) == null ? void 0 : _a2.trim()) ?? "";
   }
   function WorkerWrapper$3(options) {
-    return new Worker("" + new URL("worker-bG5jEZTi.js", import.meta.url).href, {
+    return new Worker("" + new URL("worker-C7BBTsp9.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -250267,8 +250224,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-17T18:07:15.682Z";
-    const sha = "eed13f67c1c115758c7091ae3f960a1d1e63dd5a";
+    const iso = "2026-12-17T18:19:52.193Z";
+    const sha = "43aa1eca2ca55c64cff4f49527991fc5ef4ed1d4";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -252767,7 +252724,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const frame2 = effectiveWorldFrame(viewerWorldFrame, docImageWidth, docImageHeight);
     reactExports.useEffect(() => {
       if (!sharedSam2Worker) {
-        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-BNqbY6Xg.js", import.meta.url).href, import.meta.url), {
+        sharedSam2Worker = new Worker(new URL("" + new URL("sam2.worker-Dti9ky9y.js", import.meta.url).href, import.meta.url), {
           type: "module"
         });
       }
