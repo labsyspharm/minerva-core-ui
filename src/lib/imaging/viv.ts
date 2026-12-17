@@ -168,6 +168,8 @@ type Limit = [number, number];
 export type Loader = {
   data: LoaderPlane[];
   metadata: Metadata;
+  /** DICOM: cancels requests and frees the reader's cache and workers. */
+  destroy?: () => void;
 };
 
 type Settings = {
