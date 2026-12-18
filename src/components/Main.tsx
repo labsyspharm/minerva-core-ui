@@ -38,11 +38,13 @@ import {
   jpegTransferFromImageSource,
 } from "@/lib/imaging/cubeRootEncoding";
 import {
-  loadDicomWeb,
   normalizeDicomWebSeriesUrl,
-  parseDicomWeb,
+  openDicomWeb,
 } from "@/lib/imaging/dicom.js";
-import type { DicomIndex } from "@/lib/imaging/dicomIndex";
+import {
+  type DicomIndex,
+  useDestroyDroppedLoaders,
+} from "@/lib/imaging/dicomIndex";
 import {
   fileInDirectory,
   hasAuthorShellSupport,
@@ -444,6 +446,7 @@ const Content = (props: Props) => {
   const [missingStoryRoot, setMissingStoryRoot] = useState(false);
   /** Skip auto-hydrate while import sets loaders (avoids racing publishChannelState). */
   const skipLoaderHydrateRef = React.useRef(false);
+  useDestroyDroppedLoaders(dicomIndexList);
   const {
     setActiveChannelGroup,
     setChannelVisibilities,
@@ -1711,7 +1714,7 @@ const Content = (props: Props) => {
     // handle hard-coded channels for dicom-web demo
     const dicomPropList = imagePropList
       .filter(([_series, _modality, type]) => type === "DICOM-WEB")
-      .map(([series, modality]) => [series, modality]) as [string, string][];
+      .map(([series]) => series);
     // handle only one ome-tiff image ( TODO support more )
     const omeTiffPropList = imagePropList
       .filter(([_path, _modality, type]) => type === "OME-TIFF")
@@ -1754,38 +1757,15 @@ const Content = (props: Props) => {
   };
 
   // Dicom Web derived state
-  const onStartDicomWeb = async (imagePropList: [string, string][]) => {
+  const onStartDicomWeb = async (seriesList: string[]) => {
     clearOmeDerivedCaches();
     setLastOmeTiffUrl(null);
     const indexList = await Promise.all(
-      imagePropList.map(async ([series, modalityFallback]) => {
-        const {
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          displayName,
-          modality: dicomModality,
-        } = await loadDicomWeb(series);
-        const label = displayName || modalityFallback;
-        const modality = dicomModality || label;
-        const loader = await parseDicomWeb({
-          rootUrl,
-          studyInstanceUID,
-          seriesInstanceUID,
-          little_endian: true,
-        });
-        // TODO --- fix types
-        return {
-          series,
-          modality,
-          displayName: label,
-          loader: {
-            ...loader,
-            //data: loader.data.map(d => ({...d, labels: (['c', 'y', 'x'] as ['c', 'y', 'x'])}))
-          },
-          sourceImageId: crypto.randomUUID(),
-        };
-      }),
+      seriesList.map(async (series) => ({
+        series,
+        ...(await openDicomWeb(series, true)),
+        sourceImageId: crypto.randomUUID(),
+      })),
     );
     setFileName(
       indexList.length > 0
@@ -1851,6 +1831,7 @@ const Content = (props: Props) => {
         kind: "dicomWeb",
         series,
         modality,
+        calibrated: true,
       });
       nextDocImages = applyLoaderPixelSizeToImage(
         nextDocImages,
@@ -1891,6 +1872,7 @@ const Content = (props: Props) => {
     setJpegLoaderEntries((prev) =>
       prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
     );
+    skipLoaderHydrateRef.current = true;
     setDicomIndexList((prev) => [
       ...prev.filter((entry) => !removedIds.has(entry.sourceImageId)),
       ...indexList,
@@ -1939,6 +1921,7 @@ const Content = (props: Props) => {
           gen !== loaderHydrationGenRef.current ||
           skipLoaderHydrateRef.current
         ) {
+          for (const d of result.dicomIndexList) d.loader.destroy?.();
           return;
         }
         setJpegLoaderEntries((prev) =>
@@ -2436,7 +2419,7 @@ const Content = (props: Props) => {
             if (duplicate) {
               return { ok: false, error: duplicateImportError(duplicate) };
             }
-            await onStartDicomWeb([[series, ""]]);
+            await onStartDicomWeb([series]);
             const storyId = useDocumentStore.getState().activeStoryId;
             if (storyId) {
               await saveStoryDocument(

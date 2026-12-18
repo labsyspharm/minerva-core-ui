@@ -15,6 +15,7 @@ import type {
 } from "@/lib/stores/documentSchema";
 import {
   isRgbDisplayImage,
+  planarRgbName,
   planarRgbSlotFromName,
   sourceDtypeMax,
 } from "./channelKind";
@@ -142,20 +143,20 @@ function rgbExportChannels(
 }
 
 /** The single packed channel an RGB export writes. A planar triplet keeps the R id. */
-function rgbFileChannel(rgb: ImageChannel[]): ImageChannel {
+function rgbFileChannel(rgb: ImageChannel[], image: Image): ImageChannel {
   const [first] = rgb;
   if (rgb.length === 1) return { ...first, sourceDataTypeId: "Uint8" };
   return {
     id: first.id,
     index: 0,
-    name: "H&E",
+    name: planarRgbName(image, rgb),
     kind: "channel",
     samples: 3,
     sourceDataTypeId: "Uint8",
   };
 }
 
-/** Planar R/G/B group rows collapse to one H&E row on the kept (R) channel id. */
+/** Planar R/G/B group rows collapse to one row on the kept (R) channel id. */
 function collapsePlanarRgbRows(
   groups: ChannelGroup[],
   triplets: ImageChannel[][],
@@ -304,7 +305,7 @@ async function exportJpegOmeTiffImage(
   }
 
   const levels = exportPlaneLevels(layoutPlanes);
-  const fileChannels = rgb ? [rgbFileChannel(rgb)] : channels;
+  const fileChannels = rgb ? [rgbFileChannel(rgb, image)] : channels;
   const channelLimits = channels.map((ch) => {
     const lim = contrastLimitsForExportedChannel(ch, channelGroups);
     return folderLimitsForTransfer(transfer, lim.lowerLimit, lim.upperLimit);

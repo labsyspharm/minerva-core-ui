@@ -80,8 +80,8 @@ export const SourceDistributionSchema = z.object({
 });
 
 /**
- * Per-source-channel auto-fitted contrast limits (`psudo.channel_gmm` on the
- * coarse pyramid plane; histogram percentiles if GMM fails). Cached on the
+ * Per-source-channel auto-fitted contrast limits (`psudo.channel_gmm_f32` on the
+ * coarse pyramid plane; sample percentiles if GMM fails). Cached on the
  * source channel so newly created channel-group rows can pull a sensible
  * default without re-fitting. Field name keeps compatibility with persisted docs.
  */
@@ -160,6 +160,12 @@ export const ImageSourceDicomWebSchema = z.object({
   kind: z.literal("dicomWeb"),
   series: z.string(),
   modality: z.string(),
+  /**
+   * Drawn at the series' PixelSpacing. Without it the image is drawn at 1 µm
+   * per pixel, as every DICOM image was before, so older stories keep their
+   * shapes and waypoints in place.
+   */
+  calibrated: z.boolean().optional(),
 });
 
 /** How a 3D volume is drawn: volume rendering, maximum projection, surface. */
@@ -231,6 +237,8 @@ export const ImageSchema = z.object({
    * false = independent IF channels. Undefined → runtime heuristics.
    */
   rgbDisplay: z.boolean().optional(),
+  /** Planar RGB's name as one unit; its planes keep their R/G/B names. */
+  rgbName: z.string().optional(),
   /** Degrees clockwise around the pixel center. Omitted input parses as 0. */
   rotationDegrees: z.number().default(0),
   /** Omitted input parses as false. */

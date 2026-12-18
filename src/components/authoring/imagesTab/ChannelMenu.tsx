@@ -15,7 +15,7 @@ export function ChannelMenu(props: {
 }) {
   const { chip, state } = props;
   const editing = useAuthorChannelNav();
-  // Where the GMM fit applies: intensity, not 8-bit or H&E.
+  // Where the GMM fit applies: intensity, not H&E.
   const sc = findChannel(state, chip.sourceId);
   if (
     editing?.contrastEditable === false ||

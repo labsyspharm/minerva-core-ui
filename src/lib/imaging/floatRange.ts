@@ -40,19 +40,6 @@ export function finiteSampleRange(
   return snapUnitInterval({ min, max });
 }
 
-/** Map a sample into 0…65535 across `range`. Non-finite → 0. */
-export function quantizeFloatToUint16(v: number, range: FloatRange): number {
-  if (!Number.isFinite(v)) return 0;
-  const t = (v - range.min) / (range.max - range.min);
-  const x = t <= 0 ? 0 : t >= 1 ? 1 : t;
-  return Math.round(x * 65535);
-}
-
-/** Inverse of {@link quantizeFloatToUint16}. */
-export function dequantizeFromUint16(q: number, range: FloatRange): number {
-  return range.min + (q / 65535) * (range.max - range.min);
-}
-
 /**
  * Domain for a float channel: the fit's stored span, or the histogram's
  * linear axis when that was binned first.
