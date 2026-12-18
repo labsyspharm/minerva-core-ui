@@ -2,6 +2,8 @@ name: Github Pages
 on:
   push:
     branches: ["dicom-pages", "annotation", "main"]
+    tags:
+      - '[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9]*'
 
 # Pages: one deploy at a time (avoid overlapping deployments on rapid pushes)
 # Production + PR previews both publish to branch `gh-pages`. Repo Settings → Pages → **Deploy from branch**
@@ -13,6 +15,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     environment: lsp-idc-minerva
     permissions:
@@ -128,4 +131,50 @@ jobs:
           force: false
           clean: true
           clean-exclude: |
+            CNAME
             pr-preview/**
+
+  deploy-app:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 21
+
+      - uses: pnpm/action-setup@v5
+        name: Install pnpm
+        with:
+          run_install: true
+
+      - name: Build with pnpm
+        env:
+          BASE_PATH: "./"
+          VITE_APP_GIT_SHA: ${{ github.sha }}
+        run: |
+          pnpm run pages
+          echo "$GITHUB_SHA" > dist/version.txt
+          echo "$GITHUB_REF_NAME" > dist/release.txt
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.APP_DEPLOY_KEY }}
+          external_repository: labsyspharm/minerva-app-deploy
+          publish_branch: gh-pages
+          publish_dir: dist
+          cname: app.minerva.im
+
+      - name: Wait for app.minerva.im
+        run: |
+          for i in $(seq 30); do
+            live=$(curl -fsS "https://app.minerva.im/version.txt?cb=$RANDOM" || true)
+            [ "$live" = "$GITHUB_SHA" ] && exit 0
+            echo "Serving: ${live:-nothing}"
+            sleep 20
+          done
+          exit 1
