@@ -46,6 +46,33 @@ export function normalizeFeatureTableSource(raw: unknown): unknown {
   return { kind: "local", handleKey: s.handleKey };
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  v !== null && typeof v === "object" && !Array.isArray(v);
+
+/**
+ * Volume (.ims) channels of an integer type were once given the file's
+ * histogram range as `floatRange`, which made their contrast axis linear
+ * over it, and Imaris's stored histograms. Both go: the axis is then the
+ * dtype's, as for an OME-TIFF, and the histogram is read again. Applied to
+ * wire JSON and to stories as they load from the library.
+ */
+export function normalizeVolumeImage<T>(image: T): T {
+  if (!isRecord(image) || !isRecord(image.source)) return image;
+  if (image.source.kind !== "volume" || !Array.isArray(image.channels)) {
+    return image;
+  }
+  let changed = false;
+  const channels = image.channels.map((ch) => {
+    if (!isRecord(ch) || !("floatRange" in ch)) return ch;
+    const dtype = ch.sourceDataTypeId;
+    if (typeof dtype === "string" && /float/i.test(dtype)) return ch;
+    changed = true;
+    const { floatRange: _range, sourceDistribution: _hist, ...rest } = ch;
+    return rest;
+  });
+  return changed ? ({ ...image, channels } as T) : image;
+}
+
 function normalizeRawShape(shape: unknown): unknown {
   if (shape === null || typeof shape !== "object" || Array.isArray(shape)) {
     return shape;
@@ -106,6 +133,9 @@ export function preprocessDocumentDataRaw(raw: unknown): unknown {
   }
   const shapes = next.shapes;
   const waypoints = next.waypoints;
+  if (Array.isArray(next.images)) {
+    next = { ...next, images: next.images.map(normalizeVolumeImage) };
+  }
   if (Array.isArray(shapes)) {
     next = {
       ...next,

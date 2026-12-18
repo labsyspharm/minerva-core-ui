@@ -26,6 +26,7 @@ import {
 } from "@/lib/storyExport/importStoryFolder";
 import { buildStamp } from "@/lib/version/buildStamp";
 import { classifyViewerLaunchUrl } from "@/lib/viewer/launchUrl";
+import type { VolumeImportSource } from "@/lib/volume/volumeSource";
 import { rootRouteApi, useUrlSrc } from "@/router/appRouter";
 import styles from "./MinervaLibraryPage.module.css";
 
@@ -43,7 +44,8 @@ const DEMO_STORY_URL =
 /** One-shot handoff: library stash → story page consumes after navigate. */
 type PendingLibraryImport =
   | ({ kind: "ome" } & Omit<OmeImportRequest, "append">)
-  | { kind: "dicomWeb"; url: string };
+  | { kind: "dicomWeb"; url: string }
+  | { kind: "volume"; source: VolumeImportSource };
 
 let pendingLibraryImport: PendingLibraryImport | null = null;
 /**
@@ -77,16 +79,22 @@ function OpeningScreen({ label }: { label: string }) {
 export function ConsumePendingLibraryImport({
   importOme,
   importDicomWeb,
+  importVolume,
   onSettled,
 }: {
   importOme: (req: OmeImportRequest) => Promise<OmeImportResult>;
   importDicomWeb: (req: { url: string }) => Promise<OmeImportResult>;
+  importVolume: (req: {
+    source: VolumeImportSource;
+  }) => Promise<OmeImportResult>;
   onSettled: () => void;
 }) {
   const importOmeRef = React.useRef(importOme);
   importOmeRef.current = importOme;
   const importDicomWebRef = React.useRef(importDicomWeb);
   importDicomWebRef.current = importDicomWeb;
+  const importVolumeRef = React.useRef(importVolume);
+  importVolumeRef.current = importVolume;
   const navigate = rootRouteApi.useNavigate();
   const [opening, setOpening] = React.useState(hasPendingLibraryImport);
 
@@ -100,13 +108,15 @@ export function ConsumePendingLibraryImport({
     const imported =
       pending.kind === "dicomWeb"
         ? importDicomWebRef.current({ url: pending.url })
-        : importOmeRef.current({
-            role: pending.role,
-            append: false,
-            rgbDisplay: pending.rgbDisplay,
-            channelNames: pending.channelNames,
-            source: pending.source,
-          });
+        : pending.kind === "volume"
+          ? importVolumeRef.current({ source: pending.source })
+          : importOmeRef.current({
+              role: pending.role,
+              append: false,
+              rgbDisplay: pending.rgbDisplay,
+              channelNames: pending.channelNames,
+              source: pending.source,
+            });
     // Always settle — Strict Mode remounts this effect after pending is already
     // taken; skipping onSettled leaves the story "Loading…" overlay stuck.
     void imported
@@ -462,11 +472,13 @@ export function MinervaLibraryPage() {
     void startStoryWithPendingImport(
       launch.kind === "dicomWeb"
         ? { kind: "dicomWeb", url: launch.url }
-        : {
-            kind: "ome",
-            role: "intensity",
-            source: { kind: "url", url: launch.url },
-          },
+        : launch.kind === "volume"
+          ? { kind: "volume", source: { kind: "url", url: launch.url } }
+          : {
+              kind: "ome",
+              role: "intensity",
+              source: { kind: "url", url: launch.url },
+            },
       launchUrl,
     );
   }, [launchUrl, goToStory, startStoryWithPendingImport]);
@@ -588,6 +600,12 @@ export function MinervaLibraryPage() {
                   startStoryWithPendingImport({
                     kind: "dicomWeb",
                     url: req.url,
+                  })
+                }
+                onImportVolume={(req) =>
+                  startStoryWithPendingImport({
+                    kind: "volume",
+                    source: req.source,
                   })
                 }
               />

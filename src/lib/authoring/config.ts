@@ -17,6 +17,7 @@ import type {
   ChannelGroup,
   ClassView,
   StoryShape,
+  View3d,
 } from "../stores/documentSchema";
 
 export type {
@@ -128,6 +129,8 @@ export type ConfigWaypoint = WaypointProperties & {
   name?: string;
   /** Story `waypoints[].classViews`. */
   classViews?: ClassView[];
+  /** Story `waypoints[].view3d`: camera + render settings on a 3D volume. */
+  View3d?: View3d;
 };
 
 type ExtractDistributions = (
@@ -158,7 +161,9 @@ const HISTOGRAM_EXTRACT_CONCURRENCY = 6;
  * Integer dtypes parse from the Viv dtype string; float planes use a nominal depth
  * so we still produce a curve instead of skipping (NaN from `parseInt` on "Float32").
  */
-function histogramBitsFromDtype(dtype: string | undefined): number | null {
+export function histogramBitsFromDtype(
+  dtype: string | undefined,
+): number | null {
   if (dtype == null || dtype === "") {
     console.warn("[minerva] histogram: missing plane dtype");
     return null;
@@ -170,6 +175,32 @@ function histogramBitsFromDtype(dtype: string | undefined): number | null {
     `[minerva] histogram: unsupported dtype "${dtype}" (expected Uint*/Int* or Float*)`,
   );
   return null;
+}
+
+/**
+ * A channel's histogram entry from `histogramBinFromPixels` bins: over
+ * `range` (linear) when binned across one, else over the dtype's axis
+ * (linear to 8 bits, log2 above).
+ */
+export function histogramDistribution(
+  YValues: number[],
+  bits: number | null,
+  range: FloatRange | null,
+  float: boolean,
+): ConfigSourceDistribution {
+  const linear = range != null || float || (bits != null && bits <= 8);
+  return {
+    id: crypto.randomUUID(),
+    YValues,
+    XScale: linear ? "linear" : "log",
+    YScale: "linear",
+    LowerRange: range?.min ?? 0,
+    UpperRange: range
+      ? range.max
+      : bits != null && bits <= 8
+        ? 2 ** bits - 1
+        : (bits ?? 0),
+  };
 }
 
 async function mapIndicesInBatches<T>(
@@ -328,21 +359,9 @@ const extractDistributionsForSourceIndices = async (
       }
       const floatPlane =
         isFloatDtype(dtype) || isFloatDtype(loader.metadata?.Pixels?.Type);
-      const linear = range != null || floatPlane || (bits != null && bits <= 8);
       return [
         SourceIndex,
-        {
-          id: crypto.randomUUID(),
-          YValues,
-          XScale: linear ? "linear" : "log",
-          YScale: "linear",
-          LowerRange: range?.min ?? 0,
-          UpperRange: range
-            ? range.max
-            : bits != null && bits <= 8
-              ? 2 ** bits - 1
-              : (bits ?? 0),
-        },
+        histogramDistribution(YValues, bits, range, floatPlane),
       ] as [number, ConfigSourceDistribution];
     },
   );
