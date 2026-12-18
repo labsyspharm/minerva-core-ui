@@ -20,8 +20,8 @@
   "type": "module",
   "packageManager": "pnpm@10.34.4",
   "main": "build/src/components/Main.js",
-  "author": "John T. Hoffer",
-  "repository": "github:labsyspharm/minerva-core-ui",
+  "author": "Lab of Systems Pharmacology",
+  "repository": "github:labsyspharm/minerva",
   "license": "MIT",
   "exports": {
     ".": "./build/src/components/Main.js",

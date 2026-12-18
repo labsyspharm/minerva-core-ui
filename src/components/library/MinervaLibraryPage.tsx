@@ -31,7 +31,7 @@ import styles from "./MinervaLibraryPage.module.css";
 
 const APP_TAB_TITLE_PREFIX = "Minerva";
 const BUILD_STAMP = buildStamp();
-const REPO_URL = "https://github.com/labsyspharm/minerva-core-ui";
+const REPO_URL = "https://github.com/labsyspharm/minerva";
 
 /**
  * s3://lsp-private-data/Minerva/CRC01/document.json

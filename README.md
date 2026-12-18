@@ -1,4 +1,4 @@
-# Minerva Core UI
+# Minerva
 
 First, run `pnpm install`. Then run locally or build.
 

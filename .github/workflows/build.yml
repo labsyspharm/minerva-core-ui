@@ -35,7 +35,7 @@ jobs:
           run_install: true
 
       # main + annotation: relative base `./` so assets work at both
-      # `https://labsyspharm.github.io/minerva-core-ui/` (project Pages) and https://demo.minerva.im/ (custom domain).
+      # `https://labsyspharm.github.io/minerva/` (project Pages) and https://demo.minerva.im/ (custom domain).
       # A root-only base `/` would wrongly resolve JS/CSS to `https://labsyspharm.github.io/assets/...`.
       # dicom-pages: unset (`vite` default base).
       - name: Build with pnpm
